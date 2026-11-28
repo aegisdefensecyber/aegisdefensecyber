@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-09-11",
-  "count": 25,
+  "count": 26,
   "items": [
     {
       "id": "msrc_CVE-2012-6708",
@@ -693,6 +693,37 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2024:6409",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "opentelemetry-go-contrib: DoS vulnerability in otelgrpc due to unbound cardinality metrics",
+      "url": "https://access.redhat.com/errata/RHSA-2024:6409",
+      "released": "2024-09-11T13:39:54Z",
+      "updated": "2026-11-28T18:29:20Z",
+      "cves": [
+        "CVE-2023-47108",
+        "CVE-2024-6104",
+        "CVE-2024-24786"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:6409"
+        },
+        {
+          "t": "As a workaround, use a view removing the attributes. Another possibility is to disable grpc metrics instrumentation by passing otelgrpc.WithMeterProvider option with noop.NewMeterProvider.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-28"
     },
     {
       "id": "USN-6999-1",

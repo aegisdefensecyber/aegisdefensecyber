@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-10-03",
-  "count": 10,
+  "count": 11,
   "items": [
     {
       "id": "ESBA-2024:0639",
@@ -100,6 +100,38 @@
       "fix": [
         {
           "t": "Fixed in linux-azure-fde-5.15 5.15.0-1073.82~20.04.1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2024:7184",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "goproxy: Denial of service (DoS) via unspecified vectors.",
+      "url": "https://access.redhat.com/errata/RHSA-2024:7184",
+      "released": "2024-10-03T11:01:15Z",
+      "updated": "2026-11-28T18:29:22Z",
+      "cves": [
+        "CVE-2023-37788",
+        "CVE-2023-47108",
+        "CVE-2024-6104",
+        "CVE-2024-24786"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.14 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:7184"
+        },
+        {
+          "t": "As a workaround, use a view removing the attributes. Another possibility is to disable grpc metrics instrumentation by passing otelgrpc.WithMeterProvider option with noop.NewMeterProvider.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
           "u": null
         }
       ],
