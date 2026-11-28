@@ -4,7 +4,7 @@
   "publishedAt": "2026-11-28T11:55:14Z",
   "window": {
     "start": "2026-11-28T02:54:56Z",
-    "end": "2026-11-28T11:55:14Z",
+    "end": "2026-11-28T16:55:41Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
@@ -16,10 +16,13 @@
       "emergency": 0,
       "urgent": 0,
       "criticalHigh": 0,
-      "materialChanges": 0,
+      "materialChanges": 4,
       "kevTotal": 1808
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-133968: EPSS rose from 0.27 to 0.63 (score date 2026-11-28).",
+      "CVE-2026-104286: EPSS rose from 0.01 to 0.16 (score date 2026-11-28)."
+    ]
   },
   "kevLatest": {
     "date": "2026-11-27",
@@ -76,27 +79,48 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-133968",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.27 to 0.63 (score date 2026-11-28)."
+    },
+    {
+      "cve": "CVE-2026-104286",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.01 to 0.16 (score date 2026-11-28)."
+    },
+    {
+      "cve": "CVE-2026-90817",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.19 to 0.38 (score date 2026-11-28)."
+    },
+    {
+      "cve": "CVE-2026-72898",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.19 to 0.98 (score date 2026-11-28)."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "version": "2026.11.27",
       "released": "2026-11-27T18:03:12.5733Z",
-      "fetchedAt": "2026-11-28T11:55:14Z",
+      "fetchedAt": "2026-11-28T16:55:44Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-11-28T11:55:14Z",
+      "fetchedAt": "2026-11-28T16:55:44Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-11-28T11:55:14Z",
+      "fetchedAt": "2026-11-28T16:55:44Z",
       "status": "no data",
       "note": "Enrichment can lag publication by days."
     }
@@ -119,8 +143,8 @@
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-11-28T11:55:14Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-11-28T16:55:41Z",
+  "updateSlot": "12:00",
   "report": {
     "version": 1,
     "title": [
@@ -140,7 +164,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-137721 (Mitel OpenScape)**, a critical OS command injection flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-106125 (Sneeit Framework WordPress plugin)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-138005 (TRENDnet TEW-751DR)**, a critical command injection flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-137721 (Mitel OpenScape)** is another important newly highlighted issue; malicious exploitation was not confirmed."
           },
           {
             "type": "table",
@@ -151,7 +175,7 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: Mitel OpenScape, Sneeit Framework WordPress plugin and Platform"
+                "3: TRENDnet TEW-751DR, Mitel OpenScape and Platform"
               ],
               [
                 "Latest KEV baseline",
@@ -167,13 +191,13 @@
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 170 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 171 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for Mitel OpenScape (CVE-2026-137721); (2) apply the vendor fix for Sneeit Framework WordPress plugin (CVE-2026-106125); (3) apply the vendor fix for Platform (CVE-2026-137723); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Mitel OpenScape hosts for unexpected child processes and outbound connections."
+            "text": "**Top five actions:** (1) Apply the vendor fix for TRENDnet TEW-751DR (CVE-2026-138005); (2) apply the vendor fix for Mitel OpenScape (CVE-2026-137721); (3) apply the vendor fix for Platform (CVE-2026-137723); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine TRENDnet TEW-751DR hosts for unexpected child processes and outbound connections."
           },
           {
             "type": "p",
@@ -219,9 +243,15 @@
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
+                "DevOps, containers & artifact repositories",
+                "Review today",
+                "Public exploit code now available for CVE-2026-77635 (Open source (GitHub) Packagist: cakephp/cakephp)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
                 "Linux distributions",
                 "Review today",
-                "Public exploit code now available for CVE-2025-15467 (Fedora Linux) (+30 more)",
+                "Public exploit code now available for CVE-2026-27145 (Red Hat) (+34 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
@@ -235,12 +265,6 @@
                 "Review today",
                 "Exploitation likelihood jumped for CVE-2024-38193 (Microsoft Windows)",
                 "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
-              ],
-              [
-                "Endpoint & email security",
-                "Review today",
-                "Public exploit code now available for CVE-2026-114202 (Trend Micro ZDI)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Web servers, proxies, libraries & runtimes",
@@ -269,7 +293,7 @@
               [
                 "Other monitored areas (22)",
                 "No significant change",
-                "DevOps, containers & artifact repositories; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; Other firewalls, routers & wireless; PCs & motherboards; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
+                "Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; Other firewalls, routers & wireless; PCs & motherboards; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
                 "No action needed today. Monitoring continues four times a day."
               ]
             ]
@@ -288,7 +312,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-137721 - Mitel OpenScape OS command injection (CVSS 10).** A vulnerability in the Platform component of Mitel OpenScape 4000 and OpenScape 4000 Manager could allow an attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-138005 - TRENDnet TEW-751DR command injection (CVSS 9.3).** A vulnerability was detected in TRENDnet TEW-751DR 1.03B01. Affected by this vulnerability is the function gena.php::GENA_notify_init of the file htdocs/upnpinc/gena.php of the component UPnP Event Handler. Performing a manipulation of the argument uri results in os command injection. It is possible to initiate the attack remotely. The exploit is now public and may be used. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -299,7 +323,7 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "2.8% probability / 87th percentile (FIRST EPSS)"
+                "3.3% probability / 89th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
@@ -321,11 +345,11 @@
           },
           {
             "type": "p",
-            "text": "**CVE-2026-106125 - Sneeit Framework WordPress plugin code injection (CVSS 9.8).** The Sneeit Framework plugin for WordPress is vulnerable to Remote Code Execution in versions up to, and including, 8.7 via the 'callback' parameter of the sneeit_compact_menu_mega_content AJAX action. The handler sneeit_compact_menu_mega_content_callback() is registered on the wp_ajax_nopriv_ hook and passes the attacker-supplied 'callback' value directly into call_user_func() after only a function_exists() check,… Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-137721 - Mitel OpenScape OS command injection (CVSS 10).** A vulnerability in the Platform component of Mitel OpenScape 4000 and OpenScape 4000 Manager could allow an attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.2% probability / 69th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 3.2% probability / 89th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
@@ -353,7 +377,7 @@
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for Mitel OpenScape (CVE-2026-137721), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Sneeit Framework WordPress plugin (CVE-2026-106125), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Platform (CVE-2026-137723), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host."
+            "text": "**Defensive hunting:** for TRENDnet TEW-751DR (CVE-2026-138005), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Mitel OpenScape (CVE-2026-137721), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Platform (CVE-2026-137723), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host."
           }
         ]
       },
@@ -372,31 +396,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; targeting unknown"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; targeting unknown"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Mitel OpenScape, Platform and Sneeit Framework WordPress plugin dependency exposure"
+                "Potential Mitel OpenScape, Platform and TRENDnet TEW-751DR dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; no new sector-specific targeting confirmed"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; targeting unknown"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; targeting unknown"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Mitel OpenScape, Platform and Sneeit Framework WordPress plugin exposure; targeting unknown"
+                "Possible Mitel OpenScape, Platform and TRENDnet TEW-751DR exposure; targeting unknown"
               ]
             ]
           },
@@ -420,11 +444,11 @@
             ],
             "rows": [
               [
-                "Mitel OpenScape operators",
+                "TRENDnet TEW-751DR operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "Sneeit Framework WordPress plugin operators",
+                "Mitel OpenScape operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
@@ -435,7 +459,7 @@
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Mitel OpenScape, Sneeit Framework WordPress plugin and Platform services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed TRENDnet TEW-751DR, Mitel OpenScape and Platform services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -460,12 +484,12 @@
               ],
               [
                 "Urgent",
-                "Vulnerable Mitel OpenScape (CVE-2026-137721)",
+                "Vulnerable TRENDnet TEW-751DR (CVE-2026-138005)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable Sneeit Framework WordPress plugin (CVE-2026-106125)",
+                "Vulnerable Mitel OpenScape (CVE-2026-137721)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -546,12 +570,12 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-137721 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137721"
+        "label": "CVE-2026-138005 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138005"
       },
       {
-        "label": "CVE-2026-106125 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106125"
+        "label": "CVE-2026-137721 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137721"
       },
       {
         "label": "CVE-2026-137723 NVD record",
@@ -568,10 +592,10 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 28 Nov 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-11-28T12:05:35Z",
+    "generatedAt": "2026-11-28T17:10:42Z",
     "prioritized": [
+      "CVE-2026-138005",
       "CVE-2026-137721",
-      "CVE-2026-106125",
       "CVE-2026-137723"
     ]
   }
