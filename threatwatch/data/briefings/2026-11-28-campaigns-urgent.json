@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "campaigns-urgent",
+  "watchName": "Campaigns & urgent alerts",
+  "priority": "EMERGENCY",
+  "title": "CISA KEV Additions (Mitel MiCollab, Xen Orchestra, Juniper SSR, Danfoss) and ICS Advisories — Threat Intelligence Update",
+  "headline": "On 2026-11-25 CISA added 10 exploited flaws to KEV: five in Mitel MiCollab, one in Vates Xen Orchestra, one in HPE Juniper Session Smart Conductor/Router and three in Danfoss AK-SM 800A. Most federal due dates fall today, 2026-11-28. Vates confirms active exploitation of Xen Orchestra. CISA also issued three ICS advisories; none is KEV-listed.",
+  "summary": "CISA KEV data (cisagov kev-data, 2026-11-25) shows 10 additions. Eight are due 2026-11-28. CVE-2025-41450 (Danfoss) and CVE-2026-133311 (Mitel) are due 2026-12-09. Vates VSA-2026-062 (updated 2026-11-25) says CVE-2026-133469 is actively exploited. The flaw is an unauthenticated empty-object cookie login that gives admin access and XCP-ng host takeover; it is fixed in XO 6.9.2 / 6.10.1 (xo-server 5.211.2 / 5.213.1). Mitel MISA-2026-0012 (rev 2.0, 2026-11-24) covers five unauthenticated MiCollab AWV flaws, including CVSS 10.0 command injection (CVE-2026-133323), in 10.3.0.18 and earlier. A patch is available via KB000129195, and Mitel makes no exploitation statement. Juniper JSA112183 (CVE-2026-103406, CVSS 9.8, root command injection) is fixed in 7.0.5, 7.1.7 and 7.2.3. Per secondary reporting, Juniper says at least one malicious exploitation was reported. The three Danfoss AK-SM 800A KEV entries are older authenticated and auth-bypass flaws, fixed in 4.2 and later. CISA ICS advisories ICSA-26-328-01/02/03 cover AutomationDirect C-More EA9 (CVE-2026-127280, file-open heap overrun), Schneider Rapsody (CVE-2026-119055, UAF via SSD file) and Danfoss AK-SM 8xxA (CVE-2026-129713, unauthenticated CGI stack overflow, CVSS 4.0 9.3). The GeoServer/Drupal KEV alert of 2026-11-27 is covered in the confirmed-exploitation briefing.",
+  "changes": [
+    "2026-11-25: CISA KEV added 10 CVEs: Mitel MiCollab CVE-2026-133275/133303/133311/133323/133324, Vates Xen Orchestra CVE-2026-133469, HPE Juniper SSR/Conductor CVE-2026-103406, and Danfoss AK-SM 800A CVE-2023-25914/25915 and CVE-2025-41450. Due 2026-11-28, except 133311 and 41450, which are due 2026-12-09 (cisagov kev-data; AEGIS alerts 4949b8607923 and 755d37db25e2).",
+    "2026-11-24: Mitel revised MISA-2026-0012 to rev 2.0, adding CVE numbers. A patch for MiCollab 10.3.0.18 is available via KB000129195 (Mitel).",
+    "2026-11-25: Vates updated VSA-2026-062 (first published 2026-11-10). It now gives fixed XO 6.9.2 / 6.10.1 and says the flaw is actively exploited, with IOCs (Vates).",
+    "2026-11-24: Juniper updated JSA112183 (first published 2026-10-28). Per SecurityOnline, Juniper says at least one instance of malicious exploitation of CVE-2026-103406 was reported (secondary).",
+    "2026-11-24: CISA released ICS advisories ICSA-26-328-01 (AutomationDirect C-More EA9 V6.80, CVE-2026-127280), ICSA-26-328-02 (Schneider EcoStruxure Power Build Rapsody, CVE-2026-119055) and ICSA-26-328-03 (Danfoss AK-SM 8xxA, CVE-2026-129713) (AEGIS alerts e870081a7f7d, d3c137895988, b4a643acf78c, 22dafc95a059, 977d54cb1067 and ffeeb78416f1).",
+    "2026-11-24: an earlier CISA KEV alert added Idunno AntiCsrf CVE-2026-131914, Drupal CVE-2026-132165 and Optimizely Web Experimentation CVE-2026-132224, all due 2026-11-27 (AEGIS alerts 4752b54b118b and fcbbb2d286e3). Drupal was already briefed on 2026-11-27.",
+    "2026-11-27: the CISA alert adding GeoServer CVE-2026-120705/129243 and Drupal CVE-2026-136716 (AEGIS alert fa1f36b33e5e) is covered in today's confirmed-exploitation briefing."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Xen Orchestra CVE-2026-133469: 9.8 (GitHub CNA via AEGIS). Juniper CVE-2026-103406: 9.8. Mitel: 133323 10.0, 133303 9.0, 133311 5.9, 133275 and 133324 5.3 (Mitel; NVD gives 9.8 for 133303 and 133323). Danfoss: 2023-25914/25915 8.8, 2025-41450 7.5. ICS: 129713 9.3 (v4), 127280 8.4 (v4), 119055 4.6 (v4) (AEGIS, lastModified 2026-11-16 to 2026-11-27)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated: Xen Orchestra, Juniper, all five Mitel AWV flaws, Danfoss CVE-2025-41450 and CVE-2026-129713. Network, authenticated: Danfoss 2023-25914/25915. Local, needs a user to open a crafted file: C-More EA9 and Rapsody."
+    ],
+    [
+      "Potential impact",
+      "Xen Orchestra: admin takeover, then code execution as root on XCP-ng pools. Juniper: root command execution on Conductor. Mitel: command execution, file upload and data access on MiCollab. Danfoss: controller compromise (refrigeration and building OT). ICS file bugs: code execution on engineering workstations."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV lists all 10 as exploited. Vates states active exploitation by a named C2 infrastructure. Juniper reports at least one malicious exploitation (secondary). Mitel and Danfoss make no exploitation statement on the pages read. The three ICS advisory CVEs have no reported exploitation."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed for Xen Orchestra: Vates published host-level IOCs (pivot2 VM, cron and ld.so.preload persistence). The others rest on the KEV listing, and no victim details were seen."
+    ],
+    [
+      "Public PoC / exploit",
+      "Unvetted GitHub repos listed by AEGIS: Xen Orchestra (1), Juniper (2, analysis/skeleton), Mitel 133323 (1, plus a scanner), Danfoss 2025-41450 (several, e.g. fromagegate) and Danfoss 129713 (1). None for C-More EA9 or Rapsody."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: all 10 added 2026-11-25. Due 2026-11-28, except CVE-2026-133311 and CVE-2025-41450 (2026-12-09). Ransomware use unknown. The ICS advisory CVEs are not KEV. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): 133469 0.31768 (98.7th percentile); 133323 0.05628 (93.7th); 2025-41450 0.04271 (91.9th); 2023-25915 0.02485 (85.3rd); 129713 0.01899 (80.3rd); 2023-25914 0.01845 (79.6th); 103406 0.01535 (75.2nd); 133303 0.01326 (71.1st); 127280 0.00306 (15.9th); 119055 0.00175 (4.1st)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixes exist: XO 6.9.2 / 6.10.1; Juniper 7.0.5 / 7.1.7 / 7.2.3; MiCollab 10.3.0.18 plus KB000129195; Danfoss 4.2 and later (Danfoss also lists a 2025-08 fix in 4.3.1). Priority: immediate for Xen Orchestra, MiCollab and Juniper Conductor, and urgent for any internet-reachable Danfoss controller."
+    ]
+  ],
+  "affected": [
+    [
+      "Vates Xen Orchestra / XOA before 6.9.2 and 6.10.1 (xo-server before 5.211.2 / 5.213.1)",
+      "Unauthenticated admin takeover of the virtualization management plane and root on XCP-ng hosts"
+    ],
+    [
+      "Mitel MiCollab 10.3 (10.3.0.18) and earlier, AWV component",
+      "Unauthenticated command execution and data access on unified-communications servers"
+    ],
+    [
+      "HPE Juniper Session Smart Conductor (and Router, per KEV): before 7.0.5, 7.1.7 and 7.2.3",
+      "Root command execution on the SD-WAN orchestration plane"
+    ],
+    [
+      "Danfoss AK-SM 800A / 8xxA controllers (before 4.2; all versions for the 2023 flaws per Danfoss)",
+      "Tampering with refrigeration and building controls, and stock loss"
+    ],
+    [
+      "AutomationDirect C-More EA9 Programming Software V6.80",
+      "Code execution on engineering workstations through a malicious project file"
+    ],
+    [
+      "Schneider EcoStruxure Power Build Rapsody (versions up to FR-V2.9.1.0 and other regional builds)",
+      "Code execution on design workstations through a malicious SSD file"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Xen Orchestra/XOA to 6.9.2 / 6.10.1. Remove internet exposure, block the Vates-listed C2 IPs and Tor address, and hunt for Vates IOCs (authenticationToken=j:{} requests, pivot2 VM, hvm_serial file, zz-ustar cron files). If compromise is confirmed, reinstall.",
+      "Immediately (within 24 hours)"
+    ],
+    [
+      "P1",
+      "Apply the MiCollab patch from KB000129195 or upgrade. Until then, restrict external access to the AWV component.",
+      "Within 24 hours"
+    ],
+    [
+      "P1",
+      "Upgrade Juniper Session Smart Conductor/Router to 7.0.5, 7.1.7 or 7.2.3, and restrict access to the management and provisioning interfaces.",
+      "Within 24 hours"
+    ],
+    [
+      "P1",
+      "Remove Danfoss AK-SM controllers from direct internet exposure, including 4G modems, and use VPN-only access. Update to the latest firmware. Check setpoints, defrost schedules and user accounts for tampering.",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Apply vendor updates for C-More EA9 and Rapsody per the CISA ICS advisories. Block untrusted project and SSD files from reaching engineering workstations.",
+      "Within 14 days"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations. CISA KEV due dates (2026-11-28 and 2026-12-09) are binding only on US Federal Civilian Executive Branch (FCEB) agencies.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Mitel MISA-2026-0012 rev 2.0 (2026-11-24); Vates VSA-2026-062 updated 2026-11-25; Juniper JSA112183 updated 2026-11-24 (secondary)."
+    ],
+    [
+      "Release date",
+      "KEV additions 2026-11-25. ICS advisories 2026-11-24 (ICSA-26-328-01/02/03)."
+    ],
+    [
+      "New CVEs",
+      "Vates VSA-2026-063 (XO vm.import privilege issue) exists. Not reviewed."
+    ],
+    [
+      "Affected-version changes",
+      "Vates fixed versions moved from 6.9.1 / 6.10.0 (early reporting) to 6.9.2 / 6.10.1 (advisory as updated 2026-11-25)."
+    ],
+    [
+      "CVSS changes",
+      "Mitel and NVD differ (133303: 9.0 vs 9.8; 133323: 10.0 vs 9.8). Vates CVSS 4.0 not yet published."
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor-confirmed for Xen Orchestra. Juniper reports one malicious instance (secondary). Others KEV-only."
+    ],
+    [
+      "KEV additions",
+      "10 on 2026-11-25. 3 on 2026-11-24. 3 on 2026-11-27 (see confirmed-exploitation)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Next CISA ICS advisory batch expected the next working day. No fixed vendor schedules."
+    ]
+  ],
+  "limitations": "The CISA alert and ICS advisory pages (ICSA-26-328-01/02/03) could not be fetched, so ICS details come from AEGIS records and secondary pages. Danfoss DSA-2026-12-01 was not opened, and no fixed firmware for CVE-2026-129713 is confirmed. The Juniper JSA112183 page could not be opened, so its exploitation statement and fixed versions come from SecurityOnline. The Accenture MiCollab exploitation report cited by NVD was not found. Fixed versions for C-More EA9 and Rapsody were not verified. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CISA lists all 10 CVEs as exploited. Vates states active exploitation of Xen Orchestra and has published IOCs. Vendor fixes exist for Xen Orchestra, MiCollab and Danfoss, as read on the vendor pages. Reported: Juniper SIRT received at least one exploitation report (secondary source). Not confirmed: any exploitation of the three ICS advisory CVEs, or a fix for Danfoss CVE-2026-129713. Treat Xen Orchestra, MiCollab and Juniper Conductor as emergency patching, and isolate Danfoss controllers from the internet now.",
+  "sources": [
+    {
+      "title": "Vates VSA-2026-062: Empty-object login token (CVE-2026-133469)",
+      "url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/"
+    },
+    {
+      "title": "Mitel Product Security Advisory MISA-2026-0012",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "title": "Danfoss security advisories",
+      "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/"
+    },
+    {
+      "title": "cisagov/kev-data: Add Updated KEV Files for 2026-11-25",
+      "url": "https://github.com/cisagov/kev-data/commit/51e0a777743fa06957afbaeb280f8735d292c1be"
+    },
+    {
+      "title": "SecurityOnline: Juniper Session Smart Router vulnerabilities (secondary)",
+      "url": "https://securityonline.info/juniper-session-smart-router-vulnerabilities/"
+    },
+    {
+      "title": "BleepingComputer: Critical Xen Orchestra auth bypass flaw exploited (secondary)",
+      "url": "https://bleepingcomputer.com/news/security/critical-xen-orchestra-auth-bypass-flaw-exploited-to-hijack-vm-servers"
+    },
+    {
+      "title": "The Hacker News: Six unpatched Danfoss refrigeration controller flaws (secondary)",
+      "url": "https://thehackernews.com/2026/11/six-unpatched-danfoss-refrigeration.html"
+    },
+    {
+      "title": "stack.watch CVE-2026-119055 (secondary)",
+      "url": "https://stack.watch/vuln/CVE-2026-119055/"
+    },
+    {
+      "title": "AEGIS record CVE-2026-133469",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133469"
+    },
+    {
+      "title": "AEGIS record CVE-2026-133323",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133323"
+    },
+    {
+      "title": "AEGIS record CVE-2026-133303",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133303"
+    },
+    {
+      "title": "AEGIS record CVE-2026-103406",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-103406"
+    },
+    {
+      "title": "AEGIS record CVE-2025-41450",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-41450"
+    },
+    {
+      "title": "AEGIS record CVE-2023-25915",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2023-25915"
+    },
+    {
+      "title": "AEGIS record CVE-2026-129713",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-129713"
+    },
+    {
+      "title": "AEGIS record CVE-2026-127280",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127280"
+    },
+    {
+      "title": "AEGIS record CVE-2026-119055",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-119055"
+    }
+  ],
+  "alertIds": [
+    "fa1f36b33e5e",
+    "4949b8607923",
+    "4752b54b118b",
+    "e870081a7f7d",
+    "d3c137895988",
+    "b4a643acf78c",
+    "755d37db25e2",
+    "fcbbb2d286e3",
+    "22dafc95a059",
+    "977d54cb1067",
+    "ffeeb78416f1"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
