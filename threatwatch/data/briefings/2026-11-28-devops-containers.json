@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ELEVATED",
+  "title": "CakePHP (cakephp/cakephp) — Threat Intelligence Update",
+  "headline": "A first public PoC is now listed for CVE-2026-77635, a SQL injection in the CakePHP PHP framework's FunctionsBuilder::jsonValue() when used with PostgreSQL (CVSS 4.0 9.2). Fixes have been available since September 2026 (5.1.10, 5.2.15, 5.3.7). No exploitation is reported and it is not KEV-listed.",
+  "summary": "CakePHP is a PHP web application framework distributed through Packagist (cakephp/cakephp and the split package cakephp/database); it matched this DevOps watch only because AEGIS ingests the GitHub advisory database, not because it is a DevOps or container product. CVE-2026-77635 (GHSA-fxf7-vhh8-7vpq) is a SQL injection: when an application uses the PostgresDriver and passes user-controlled data as the jsonPath argument of FunctionsBuilder::jsonValue(), that value is inlined into SQL without quoting or parameter binding. Affected: 5.1.0-5.1.9, 5.2.0-5.2.14 and 5.3.0-5.3.6; fixed in 5.1.10, 5.2.15 and 5.3.7 (GitLab and OSV mirrors of the GitHub advisory, dated 2026-09-08). Exposure depends on application code: only apps that pass request data into jsonPath on PostgreSQL are reachable. AEGIS lists one unvetted GitHub PoC (abraxas/CVE-2026-77635, updated 2026-10-28) whose description claims an unauthenticated GET request, which likely describes a deliberately vulnerable demo app. EPSS is low (0.49%). No source reports exploitation.",
+  "changes": [
+    "2026-11-28: AEGIS alert c851dacd6701 lists the first public PoC reference for CVE-2026-77635 (GitHub repository abraxas/CVE-2026-77635, last updated 2026-10-28, 0 stars, unvetted).",
+    "2026-10-28: OSV record for CVE-2026-77635 last modified; it lists Debian and Ubuntu downstream records (OSV).",
+    "2026-10-12: NVD record last modified; NVD status is Deferred, so NVD has not analyzed it (AEGIS record).",
+    "2026-09-08: GitHub advisory GHSA-fxf7-vhh8-7vpq published with fixes in 5.1.10, 5.2.15 and 5.3.7 (GitLab advisory mirror; AEGIS vendor advisory feed). Not new, included for context."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-77635: CVSS 4.0 9.2 Critical (AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:L), assigned by the GitHub CNA (AEGIS record, lastModified 2026-10-12). GitLab advisory mirror shows CVSS 3.1 9.4. CWE-89."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication in the CVSS vector, but with an attack precondition (AT:P): the application must use PostgreSQL and pass user-controlled input to jsonValue()'s jsonPath parameter. Not reachable in apps that do not do this."
+    ],
+    [
+      "Potential impact",
+      "SQL injection against the application's PostgreSQL database: reading or modifying data, including exfiltration via subqueries (SecureLayer7 write-up)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported (AEGIS; no reporting found)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "1 GitHub repository, unvetted (AEGIS, abraxas/CVE-2026-77635). SecureLayer7 also publishes an illustrative PHP snippet. Neither was validated."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not listed (AEGIS record kev field null; CISA catalog version 2026.11.27 per AEGIS)."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): 0.00493 (35.2nd percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in cakephp/cakephp and cakephp/database 5.1.10, 5.2.15 and 5.3.7 (since September 2026). Priority: upgrade PostgreSQL-backed CakePHP 5.x apps first; code audit for jsonValue() use is the fastest triage."
+    ]
+  ],
+  "affected": [
+    [
+      "CakePHP 5.1.0-5.1.9, 5.2.0-5.2.14, 5.3.0-5.3.6 applications using PostgreSQL (cakephp/cakephp or cakephp/database)",
+      "Database read/modify via SQL injection where request data reaches jsonValue() jsonPath"
+    ],
+    [
+      "CakePHP apps on MySQL, SQLite or SQL Server, or that never call jsonValue() with user input",
+      "Not reachable per the advisory description; upgrade as hygiene"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory PHP applications for cakephp/cakephp or cakephp/database 5.1-5.3 (composer.lock), and check whether they use PostgreSQL and call jsonValue() with request-derived jsonPath values.",
+      "Within 3 days"
+    ],
+    [
+      "P2",
+      "Upgrade to 5.1.10, 5.2.15, 5.3.7 or later. Note the related CakePHP advisory GHSA-vjqc-q4mp-2rvf (CVE-2026-79752, other FunctionsBuilder methods) also needs 5.3.7 / 5.2.14 / 5.1.9 or later.",
+      "Within 14 days (7 days for internet-facing apps that use jsonValue with user input)"
+    ],
+    [
+      "P3",
+      "Where upgrade is delayed, allowlist or validate JSON path strings server-side and never pass raw user input to jsonPath (SecureLayer7 workaround).",
+      "Until upgraded"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations, not mandatory CISA deadlines.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-fxf7-vhh8-7vpq dated 2026-09-08 (GitLab mirror); OSV modified 2026-10-28"
+    ],
+    [
+      "Release date",
+      "2026-09-08 (advisory and fixed releases)"
+    ],
+    [
+      "New CVEs",
+      "None for this flaw. Related: CVE-2026-79752 (GHSA-vjqc-q4mp-2rvf), listed on Packagist"
+    ],
+    [
+      "Affected-version changes",
+      "None seen"
+    ],
+    [
+      "CVSS changes",
+      "None (GitHub CNA 4.0 9.2; NVD Deferred, no NVD score)"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "CakePHP has no fixed release schedule"
+    ]
+  ],
+  "limitations": "The CakePHP GitHub security advisory and the 5.1.10/5.2.15/5.3.7 release notes on github.com could not be fetched (access blocked in this run), so advisory content, affected and fixed versions are taken from the GitLab advisory database and OSV mirrors of GHSA-fxf7-vhh8-7vpq, Packagist and the AEGIS record. The PoC repository was not opened or tested; its claim of an unauthenticated GET is unverified. NVD has not analyzed the CVE. Whether any AEGIS-relevant application uses jsonValue() is unknown.",
+  "judgment": "Confirmed: a critical-rated SQL injection exists in CakePHP 5.x jsonValue() with PostgreSQL, fixes have shipped since September 2026, and a public PoC reference is now listed. Not confirmed: any exploitation, or whether the PoC works against real applications. Because exploitation requires a specific coding pattern, this is an elevated patch-and-audit item for PHP teams running CakePHP on PostgreSQL, not an emergency; note it is a PHP framework, outside the usual DevOps/container scope of this watch.",
+  "sources": [
+    {
+      "title": "GitLab Advisory Database: CVE-2026-77635 cakephp/cakephp (mirror of GHSA-fxf7-vhh8-7vpq)",
+      "url": "https://advisories.gitlab.com/composer/cakephp/cakephp/CVE-2026-77635/"
+    },
+    {
+      "title": "OSV: CVE-2026-77635 (alias GHSA-fxf7-vhh8-7vpq)",
+      "url": "https://osv.dev/vulnerability/CVE-2026-77635"
+    },
+    {
+      "title": "Packagist: cakephp/database security advisories",
+      "url": "https://root.packagist.org/packages/cakephp/database/advisories"
+    },
+    {
+      "title": "SecureLayer7: CVE-2026-77635 CakePHP jsonValue() SQL injection",
+      "url": "https://securelayer7.net/lab/cve-2026-77635-cakephp-jsonvalue-sql-injection-postgres"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page CVE-2026-77635",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-77635"
+    }
+  ],
+  "alertIds": [
+    "c851dacd6701"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
