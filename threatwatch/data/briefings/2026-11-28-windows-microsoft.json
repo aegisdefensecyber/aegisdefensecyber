@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "ROUTINE",
+  "title": "Windows AFD.sys (CVE-2024-38193) — Threat Intelligence Update",
+  "headline": "EPSS for CVE-2024-38193, a Windows Ancillary Function Driver for WinSock elevation-of-privilege flaw patched in August 2024 and in CISA KEV since then, has risen to 3.5% (90th percentile). Nothing else has changed: it is old, patched and already known exploited. The task is to confirm no Windows host is missing the August 2024 updates.",
+  "summary": "CVE-2024-38193 is a use-after-free in AFD.sys (CVSS 3.1 7.8, local, low privileges) that Microsoft fixed and marked as exploited in the August 13, 2024 Patch Tuesday (SecurityWeek). CISA added it to KEV the same day (AEGIS KEV data). Gen Digital researchers found it exploited as a zero-day in June 2024 and attribute the activity to North Korea's Lazarus group, which used it to load the FudModule v3.0 rootkit against targets in aerospace and cryptocurrency engineering (Gen Digital; Help Net Security). The attribution comes from Gen Digital, not Microsoft. Public exploit code exists (Exploit-DB 52284, published 2025-05-09; a GitHub repository, both unvetted per AEGIS). The only new signal is the EPSS move flagged on 2026-11-27 (AEGIS alert 2fdbfb10ac47). EPSS is a probability, not evidence of new campaigns; no new exploitation reporting was found. Fixed builds include Windows 11 23H2 10.0.22631.4037, Windows 10 22H2 10.0.19045.4780 and Server 2022 10.0.20348.2655 (Microsoft CNA record).",
+  "changes": [
+    "2026-11-27 17:11Z: AEGIS alert 2fdbfb10ac47 reports an EPSS jump for CVE-2024-38193 to 0.03519 (90.0th percentile). The prior EPSS value is not recorded in the alert.",
+    "No new Microsoft advisory revision, CVSS change or new exploitation reporting was found. The CVE.org record was last updated 2025-10-21 and the AEGIS (NVD) record 2026-06-17."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2024-38193: CVSS 3.1 7.8 High (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H), Microsoft CNA (AEGIS record, lastModified 2026-06-17; CVE.org record updated 2025-10-21). CWE-416."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; attacker needs code execution as a low-privileged user first. Gen Digital notes the exploit did not need administrator rights. Initial access in the Lazarus case was not determined."
+    ],
+    [
+      "Potential impact",
+      "Elevation to SYSTEM/kernel read-write; used to disable security tooling and hide activity via the FudModule rootkit (Gen Digital)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited as a zero-day before August 2024 (Microsoft exploited flag per SecurityWeek; CISA KEV; Google Project Zero per AEGIS). No new 2026 reporting found."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed historically: Gen Digital reports Lazarus used it in real intrusions (attribution is Gen Digital's, not Microsoft's). No new compromises reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: Exploit-DB 52284 (2025-05-09, unverified) and GitHub killvxk/CVE-2024-38193-Nephster (AEGIS). Unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2024-08-13; federal due date 2024-09-03; ransomware use unknown (AEGIS KEV data, catalog 2026.11.27)."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): 0.03519 (90.0th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Patched in the August 2024 cumulative updates; any later cumulative update also covers it. Priority: compliance check, not new patching, except for hosts still unpatched."
+    ]
+  ],
+  "affected": [
+    [
+      "Windows 10 and 11 (all supported versions before the August 2024 updates)",
+      "Local privilege escalation to SYSTEM after initial access; rootkit installation"
+    ],
+    [
+      "Windows Server 2008 SP2 through Server 2022 23H2 before the August 2024 updates",
+      "Privilege escalation on servers after any foothold, e.g. via a compromised service account"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Run a compliance query to confirm every Windows endpoint and server is at or above the August 2024 cumulative update builds (e.g. 10.0.22631.4037, 10.0.19045.4780, 10.0.20348.2655); patch any outliers immediately as a KEV gap.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Check EDR coverage for FudModule indicators (Gen Digital/Avast YARA rule) on hosts that were unpatched for an extended period.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "CISA's KEV due date (2024-09-03) is binding only on FCEB agencies; other targets here are AEGIS recommendations.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None seen since 2024 (MSRC page not opened; CVE.org record updated 2025-10-21)"
+    ],
+    [
+      "Release date",
+      "2024-08-13 (Patch Tuesday)"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None seen"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reporting; historical Lazarus use per Gen Digital (2024)"
+    ],
+    [
+      "KEV additions",
+      "None new; KEV-listed since 2024-08-13"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft Patch Tuesday 2026-12-08"
+    ]
+  ],
+  "limitations": "The MSRC page and the CISA KEV catalog page could not be fetched in this run, so Microsoft's exploitation flag is taken from SecurityWeek and the KEV dates from AEGIS KEV data; fixed builds come from the Microsoft-supplied CVE.org CNA record. Lazarus attribution is Gen Digital's research, not a Microsoft or CISA statement. The prior EPSS value and the cause of the jump are unknown. Exploit-DB and GitHub PoCs were not opened or tested.",
+  "judgment": "Confirmed: CVE-2024-38193 was exploited in the wild, is KEV-listed and has been patched since August 2024; public exploit code exists. Reported, not confirmed by Microsoft: the Lazarus attribution (Gen Digital). The only change is an EPSS rise, which signals model-estimated likelihood, not new attacks. This is routine: verify patch compliance and treat any unpatched host as a KEV gap.",
+  "sources": [
+    {
+      "title": "CVE.org record CVE-2024-38193 (Microsoft CNA data, references MSRC advisory)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2024-38193"
+    },
+    {
+      "title": "Gen Digital: Lazarus FudModule v3 (CVE-2024-38193)",
+      "url": "https://www.gendigital.com/blog/insights/research/lazarus-fudmodule-v3"
+    },
+    {
+      "title": "SecurityWeek: Windows zero-day attack linked to North Korea's Lazarus APT",
+      "url": "https://www.securityweek.com/windows-zero-day-attack-linked-to-north-koreas-lazarus-apt/"
+    },
+    {
+      "title": "Help Net Security: 0-day in Windows driver exploited by North Korean hackers (CVE-2024-38193)",
+      "url": "https://www.helpnetsecurity.com/2024/08/20/0-day-in-windows-driver-exploited-by-north-korean-hackers-to-deliver-rootkit-cve-2024-38193/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page CVE-2024-38193",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2024-38193"
+    }
+  ],
+  "alertIds": [
+    "2fdbfb10ac47"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
