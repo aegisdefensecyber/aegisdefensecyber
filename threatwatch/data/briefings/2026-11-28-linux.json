@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "Linux Distributions — Threat Intelligence Update",
+  "headline": "AEGIS newly lists public PoC code for about 20 distro-tracked CVEs. The ones that matter most are OpenSSL CVE-2025-15467 (EPSS 7.0%), PHP CVE-2026-129182 (EPSS 24.0%), and four kernel or container escalation and escape flaws. None is KEV-listed or reported as exploited.",
+  "summary": "Most of the 22 PoC listings on 27-28 Nov are for CVEs disclosed months ago. Many of the listed repositories are checkers, backports or tracking pages, not exploits. The most important are: OpenSSL CVE-2025-15467, a pre-authentication stack overflow in CMS AuthEnvelopedData parsing (Red Hat Important, CVSS 9.8), with public DoS and claimed command-execution PoCs; PHP CVE-2026-129182, a use-after-free in PHP-FPM/mod_php workers that needs specific per-path configuration (SUSE Critical, CVSS 4.0 9.2), with EPSS at 24.0% and a differential test PoC; and four local or guest-side flaws with named public exploits: kernel qdisc rate-table race CVE-2026-68138, VsockDrop CVE-2026-53365, the KVM guest-to-host escape Zapscape CVE-2026-64561, and the docker cp container-to-host file write CopyEscape CVE-2026-17106. Vendor CVSS for the kernel flaws is 7.8, local, not the 9.8 that AEGIS shows. The remaining items are mostly Go, Java and Node libraries shipped in OpenShift and other layered products. EPSS for CVE-2026-42508 is unchanged since the 27 Nov briefing.",
+  "changes": [
+    "2026-11-27/28: AEGIS listed first public PoC references for 22 Red Hat-, SUSE- and Fedora-tracked CVEs (alerts listed below). Most of these repositories date from January to October 2026. This is new to AEGIS, not newly published (AEGIS pocs data).",
+    "2026-11-27: EPSS for OpenSSL CVE-2025-15467 rose to 0.07043 (95.0th percentile) (AEGIS alert 4efead68ef24). The AEGIS record lists 6 GitHub PoC references, including a 'working DoS' repository and a 'command execution PoC' repository.",
+    "2026-11-27: EPSS for PHP CVE-2026-129182 rose to 0.2398 (98.3rd percentile) (AEGIS alert bc7bf1904ff6). A differential test PoC repository was updated on 2026-11-26. SUSE rates the flaw Critical, and fixes are still pending for SLES 16.1 (SUSE CVE page, last modified 2026-11-20).",
+    "Kernel: the PoC listings for CVE-2026-68138 (qdisc LPE, 34-star repository), CVE-2026-53365 (VsockDrop LPE mirror) and CVE-2026-64561 (Zapscape KVM escape mirror) date from August 2026 (AEGIS). Rocky and AlmaLinux kernel errata, including RLSA/ALSA-2026:89083 and RLSA/ALSA-2026:97873, appear in the AEGIS advisory feed.",
+    "Container tooling: four PoC or checker repositories are listed for CopyEscape CVE-2026-17106 (moby/go-archive, docker cp), and the original researcher's repository has 24 stars (AEGIS). Red Hat RHSA-2026:73038 was updated 2026-11-28 (AEGIS feed).",
+    "CVE-2026-42508 (Go net/http): EPSS is 0.06531 (94.6th percentile), unchanged from the 27 Nov briefing, and no PoC is listed. There is nothing new to report."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-15467: CVSS 3.1 9.8 per Red Hat, Important (cve.org 8.8). CVE-2026-129182: CVSS 4.0 9.2 per the PHP CNA, 3.1 9.8 per SUSE, Critical. CVE-2026-68138 and CVE-2026-53365: 7.8 per Red Hat, AV:L. CVE-2026-64561: Red Hat Bugzilla severity medium, with no CVSS. AEGIS shows 9.8 for the SUSE kernel CVEs because it inherits the score of a bundled openSUSE advisory (fetched 2026-11-28)."
+    ],
+    [
+      "Attack vector / authentication",
+      "15467: network, with no authentication, but only where an application parses untrusted CMS/PKCS#7 with AEAD (Red Hat cites Kerberos PKINIT). 129182: network, but it needs specific per-path INI or PHP-FPM configuration. 68138 and 53365: local, low privilege. 64561: actions inside a guest VM. 17106: a malicious container, triggered when a user runs docker cp against it."
+    ],
+    [
+      "Potential impact",
+      "15467: crash, with remote code execution possible. Red Hat and Ubuntu say compiler hardening likely limits it to DoS. 129182: worker memory corruption and crash, with possible RCE (SUSE). 68138 and 53365: kernel memory corruption and local root. 64561: host panic or host root from a guest. 17106: arbitrary host file write as the docker cp user, and root if it is run via sudo (Imperva)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported by Red Hat, SUSE, Ubuntu, Imperva or Phoronix (fetched 2026-11-28). AEGIS lists no exploitation reports for any of the 24 CVEs."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any CVE in this update."
+    ],
+    [
+      "Public PoC / exploit",
+      "These repositories are unvetted GitHub listings. 15467: 6, including DoS and claimed command-execution PoCs. 129182: 1 differential test. 68138: 3, including a 34-star LPE PoC. 53365: 3, mirrors of a named LPE exploit. 64561: 5, including a mirror of the researcher's PoC and fix guides. 17106: 4, the researcher's PoC plus mirrors and a checker. Many other listings are checkers or backports."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not listed for any of the 24 CVEs (AEGIS kev field, 2026-11-28)."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): 129182 0.2398 (98.3rd percentile); 15467 0.07043 (95.0th); 42508 0.06531 (94.6th); 33186 0.01902 (80.3rd); 9277 0.01704 (77.7th); 17106 0.00472 (33.0th); 53365 0.00175 (4.1st); 64561 0.00145 (1.9th); 68138 0.00132 (1.3rd)."
+    ],
+    [
+      "Patch availability / priority",
+      "OpenSSL: fixed upstream and in Ubuntu (for example 3.0.13-0ubuntu3.7 on 24.04). PHP: fixed upstream in 8.2.36/8.3.37/8.4.28/8.5.13 and in Tumbleweed, still pending for SLES 16.1. Kernel: Rocky and AlmaLinux errata listed in AEGIS, and the Red Hat Bugzilla entry for 64561 was still NEW on 2026-08-12. Docker: Engine/CLI 29.7.2. Priority: OpenSSL and PHP first, then multi-tenant and container hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "OpenSSL 3.0 to 3.6 (all major distributions) used by services that parse untrusted CMS/S-MIME/PKCS#7, such as Kerberos PKINIT",
+      "Pre-authentication crash, and possible code execution, in services that process attacker-supplied CMS content"
+    ],
+    [
+      "PHP 8.x under PHP-FPM or mod_php (SUSE php8 on Leap/SLES 16.1, BCI PHP containers)",
+      "Worker memory corruption on web servers with the required per-path configuration"
+    ],
+    [
+      "Linux kernels on multi-user hosts, especially those that allow unprivileged user namespaces",
+      "Local privilege escalation to root (qdisc CVE-2026-68138; VsockDrop CVE-2026-53365 on vsock-using VMs, with RHEL 9.2 and earlier not affected)"
+    ],
+    [
+      "KVM x86 virtualization hosts (Linux 5.9 and later)",
+      "Guest-to-host escape or host panic affecting other tenants"
+    ],
+    [
+      "Docker Engine/CLI before 29.7.2 and Red Hat products bundling moby/go-archive",
+      "Host file write and code execution when docker cp is run against an untrusted container"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Patch OpenSSL fleet-wide and restart dependent services. Do Kerberos KDCs (PKINIT), S/MIME gateways and other services that parse untrusted CMS first.",
+      "Within 7 days"
+    ],
+    [
+      "P1",
+      "Update PHP to 8.2.36/8.3.37/8.4.28/8.5.13 or the distribution equivalent on internet-facing PHP-FPM and mod_php servers. Audit .user.ini and per-directory overrides of memory_limit, zlib.output_compression and output_handler until patched.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Apply current kernel errata on KVM hypervisors and shared or multi-user hosts. Where they are not needed, restrict unprivileged user namespaces and blacklist vhost_vsock.",
+      "Within 14 days"
+    ],
+    [
+      "P2",
+      "Upgrade Docker Engine/CLI to 29.7.2 or later and the affected Red Hat layered products. Avoid sudo docker cp from untrusted containers, and stop containers before copying from them.",
+      "Within 14 days"
+    ],
+    [
+      "P3",
+      "Track the Go, Java and Node library CVEs through normal OpenShift and layered-product update cycles.",
+      "Next maintenance window"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations, not mandatory CISA deadlines.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SUSE CVE-2026-129182 page last modified 2026-11-20 (state Pending). Red Hat RHSA-2026:73038 updated 2026-11-28 (AEGIS feed)."
+    ],
+    [
+      "Release date",
+      "OpenSSL CVE-2025-15467 published 2026-01-27. PHP CVE-2026-129182 published 2026-11-19. Zapscape and CopyEscape disclosed in August 2026."
+    ],
+    [
+      "New CVEs",
+      "None new in this update. All 24 CVEs were already public."
+    ],
+    [
+      "Affected-version changes",
+      "Red Hat says RHEL 9.2 and earlier are not affected by CVE-2026-53365."
+    ],
+    [
+      "CVSS changes",
+      "None from vendors. The AEGIS 9.8 scores for SUSE kernel CVEs are inherited from a bundled advisory and should be corrected."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Ongoing distribution errata. No fixed schedule. Watch for SLES 16.1 PHP fixes and Red Hat errata for CVE-2026-64561."
+    ]
+  ],
+  "limitations": "AEGIS records for many of these CVEs carry the description and CVSS of a bundled advisory, not the CVE itself: SUSE kernel CVEs show 'CVE-2025-68214' at 9.8, and CVE-2025-15467 shows 'Oracle MySQL'. Components were identified from vendor pages and PoC repository descriptions. Only six CVEs were checked against vendor pages. The rest are summarized from AEGIS data and are unverified. The SUSE pages for CVE-2026-68138 and CVE-2026-64561 and the NVD page for CVE-2025-15467 could not be read. The CISA KEV catalog was not fetched directly. No PoC was tested.",
+  "judgment": "Confirmed: fixes exist for OpenSSL CVE-2025-15467, PHP CVE-2026-129182 (except SLES 16.1), CopyEscape and the kernel flaws in some distributions, and none of the 24 CVEs is KEV-listed or reported as exploited by any vendor read. Reported but unverified: whether the listed PoCs work. The 'command execution' claim for CVE-2025-15467 comes from a repository description and conflicts with vendor guidance that hardening limits it to DoS. Most of this batch is old PoC code newly indexed by AEGIS, so it does not mean a new threat. The OpenSSL and PHP items justify an elevated, prioritized patch cycle, not emergency action.",
+  "sources": [
+    {
+      "title": "Red Hat CVE-2025-15467 (OpenSSL CMS stack overflow)",
+      "url": "https://access.redhat.com/security/cve/CVE-2025-15467"
+    },
+    {
+      "title": "SUSE CVE-2026-129182 (PHP use-after-free)",
+      "url": "https://www.suse.com/security/cve/CVE-2026-129182/"
+    },
+    {
+      "title": "Red Hat CVE-2026-68138 (kernel net/sched qdisc)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-68138"
+    },
+    {
+      "title": "Red Hat CVE-2026-53365 (kernel vsock/virtio, VsockDrop)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-53365"
+    },
+    {
+      "title": "Red Hat Bugzilla 2510891 (CVE-2026-64561, KVM shadow MMU)",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2510891"
+    },
+    {
+      "title": "Ubuntu CVE-2025-15467",
+      "url": "https://ubuntu.com/security/CVE-2025-15467"
+    },
+    {
+      "title": "Imperva: CopyEscape, Taking Over Docker Hosts with docker cp (CVE-2026-17106)",
+      "url": "https://www.imperva.com/blog/copyescape-taking-over-docker-hosts-with-docker-cp/"
+    },
+    {
+      "title": "Phoronix: Zapscape KVM guest-to-host escape (secondary)",
+      "url": "https://www.phoronix.com/news/Linux-Zapscape-Vulnerability"
+    },
+    {
+      "title": "AEGIS record CVE-2025-15467",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-15467"
+    },
+    {
+      "title": "AEGIS record CVE-2026-129182",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-129182"
+    },
+    {
+      "title": "AEGIS record CVE-2026-68138",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-68138"
+    },
+    {
+      "title": "AEGIS record CVE-2026-53365",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-53365"
+    },
+    {
+      "title": "AEGIS record CVE-2026-64561",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-64561"
+    },
+    {
+      "title": "AEGIS record CVE-2026-17106",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-17106"
+    },
+    {
+      "title": "AEGIS record CVE-2026-42508",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42508"
+    }
+  ],
+  "alertIds": [
+    "8e5e60893733",
+    "4184f37abbcd",
+    "7432f0d54f1b",
+    "25214c759d24",
+    "7de058018858",
+    "798722923a5e",
+    "1018b5500edd",
+    "ec10bab7e7c0",
+    "9a79f1aec0cd",
+    "29350d223d0e",
+    "855a0db7eb85",
+    "cea597e23b1e",
+    "e9a426f465d0",
+    "0a0f653838ae",
+    "f5135a3b0cb5",
+    "7e554a85aaa4",
+    "77462e171afa",
+    "f856b06bd17d",
+    "9ad85dea08a9",
+    "6a06a1456602",
+    "1b2a2baf4efa",
+    "f6f72a6e3dc8",
+    "83045d222735",
+    "4efead68ef24",
+    "bc7bf1904ff6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
