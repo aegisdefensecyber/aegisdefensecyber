@@ -253,10 +253,6 @@ class Item:
             self.product = cid
         self.title = r.get("title") or b.get("name")
         self.description = _clean_text(r.get("description") or b.get("description"))
-        if self.product == cid and self.description:
-            guess = _product_from_text(self.description)
-            if guess:
-                self.vendor, self.product = "", guess
         # An affirmative exploitation statement in the CVE record text (often written by the vendor as CNA).
         # Shown as an unverified claim only: it never sets `exploited` or raises priority, and negated
         # wording ("We have not seen evidence of exploitation in the wild") is not a claim at all.
@@ -404,11 +400,11 @@ class Item:
     def fixed_phrase(self) -> str:
         fixed = self.fixed_versions()
         if fixed:
-            return "Fixed version (first unaffected release per NVD ranges): " + ", ".join(fixed) + "."
+            return "Candidate version boundary from NVD (verify against vendor advisory): " + ", ".join(fixed) + "."
         if self.fix_refs or self.vendor_refs:
             n = len(self.fix_refs) or len(self.vendor_refs)
             return f"Fixed package release: not mapped in NVD ranges; {_n(n, 'vendor patch or advisory reference')} available."
-        return "Fixed package release: none identified in tracked sources."
+        return "Fixed package release: unknown; consult the official vendor advisory."
 
     def attack_path(self) -> str:
         cv = self.cvss or {}
@@ -448,7 +444,7 @@ class Item:
             ra = _clean_text(re.sub(r"\s*\(see URL in Notes\)", "", self.kev["requiredAction"]))
             return _trim(ra, 330)
         fixed = self.fixed_versions()
-        steps = [f"Update to a fixed release ({', '.join(fixed[:2])})" if fixed else "Apply the vendor fix or mitigation"]
+        steps = [f"Verify candidate version boundaries ({', '.join(fixed[:2])}) against the vendor advisory before updating" if fixed else "Apply the vendor fix or mitigation"]
         if self.network:
             steps.append("remove untrusted network reachability until patched")
         if self.network_unauth:
@@ -693,7 +689,7 @@ def _summary(brief, items, top, tracked, catalog, w_start, w_end) -> list[dict]:
         ex = lead.exploitation_phrase()
         s += f"; it is {ex}." if ex else ". Malicious exploitation was not confirmed by tracked sources."
         fixed = lead.fixed_versions()
-        s += (f" A fixed release is identified ({fixed[0]})." if fixed else
+        s += (f" NVD lists a candidate version boundary ({fixed[0]}); verify the vendor fix." if fixed else
               " No fixed release is mapped in NVD data yet." if not lead.fix_refs else " A vendor fix reference is available.")
         if len(top) > 1:
             second = top[1]
@@ -789,7 +785,7 @@ def _top_actions(top: list[Item], tracked: dict) -> str:
         if it.priority == "Emergency" and it.network:
             acts.append(f"isolate or patch exposed {it.label} ({it.cve})")
         elif fixed:
-            acts.append(f"update {it.label} to {fixed[0].split(' ')[-1]} or later ({it.cve})")
+            acts.append(f"verify and apply the vendor-approved update for {it.label} ({it.cve})")
         else:
             acts.append(f"apply the vendor fix for {it.label} ({it.cve})")
     prev_kev = [s["label"] for s in tracked.values() if s.get("kev")][:4]
@@ -963,7 +959,7 @@ def _remediation(top: list[Item], tracked: dict) -> list[dict]:
             continue
         fixed = i.fixed_versions()
         rows.append(["Urgent", f"Vulnerable {i.label} ({i.cve})",
-                     (f"Update to {fixed[0].split(' ')[-1]} in 24-72 hours" if fixed
+                     ("Verify and apply the vendor-approved update in 24-72 hours" if fixed
                       else "Apply applicable vendor fix in 24-72 hours")])
     rows.append(["Routine", "Affected but effectively restricted software", "Controlled maintenance window"])
     rows.append(["Monitor", "Verified fixed or nonaffected software", "Watch for material new evidence"])
