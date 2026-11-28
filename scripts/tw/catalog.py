@@ -71,10 +71,12 @@ def parse_nvd_full(rec: dict) -> dict:
             for m in node.get("cpeMatch") or []:
                 if not m.get("vulnerable"):
                     continue
-                parts = str(m.get("criteria", "")).split(":")
-                if len(parts) < 6:
+                parts = re.split(r"(?<!\\)[:]", str(m.get("criteria", "")))
+                if len(parts) != 13 or parts[:2] != ["cpe", "2.3"]:
                     continue
                 part, vendor, product, version = parts[2], parts[3], parts[4], parts[5]
+                if part not in ("a", "o", "h") or vendor in ("", "*", "-") or product in ("", "*", "-"):
+                    continue
                 rng = []
                 if m.get("versionStartIncluding"):
                     rng.append(f">= {m['versionStartIncluding']}")
@@ -85,7 +87,7 @@ def parse_nvd_full(rec: dict) -> dict:
                 if m.get("versionEndExcluding"):
                     rng.append(f"< {m['versionEndExcluding']}")
                 if not rng:
-                    rng.append("all versions" if version in ("*", "-") else f"= {version}")
+                    rng.append("any version (CPE wildcard)" if version == "*" else "version not applicable" if version == "-" else f"= {version}")
                 item = {"vendor": vendor, "product": product, "versions": ", ".join(rng), "part": part}
                 if item not in affected:
                     if len(affected) >= 25:
