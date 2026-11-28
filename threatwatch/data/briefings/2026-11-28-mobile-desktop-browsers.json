@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "HIGH",
+  "title": "ChromeOS LTS-150 Security Update — Threat Intelligence Update",
+  "headline": "On 27 Nov, Google released ChromeOS LTS-150 (150.0.7871.290, platform 16700.71.0) with 25 security fixes, including CVE-2026-125350. That flaw is a Chromium XML use-after-free that CISA has listed as known exploited since 2026-11-10. The 28 Nov ChromeOS stable alert repeats the 23 Nov post already briefed.",
+  "summary": "Google's Long Term Support Channel Update for ChromeOS, posted 2026-11-27, moves LTS-150 to 150.0.7871.290 (platform 16700.71.0). It lists 25 Chromium fixes: 2 Critical (CVE-2026-126885 ServiceWorker UAF and CVE-2026-126895 CSS UAF), 18 High and 5 Medium. One of them, CVE-2026-125350 (XML use-after-free, CVSS 8.8), has been in CISA KEV since 2026-11-10, and AEGIS records it as a Chrome zero-day. Desktop Chrome fixed it in 157.0.8103.50, and ChromeOS stable included it from 13 Nov. LTS-150 devices were therefore exposed to this KEV flaw until 27 Nov. The post makes no statement about exploitation. The 'Stable Channel Update for ChromeOS / ChromeOS Flex' alert at 02:54Z on 28 Nov has the same CVE list and the same vendor release time (2026-11-24T02:54Z) as the 27 Nov alert. The newest stable post found is 16868.29.0 of 23 Nov, which was already briefed, so this alert is a repeat. The PoC-flagged CVEs in that update (CVE-2026-121038, -121047, -121063) are only flagged through Chromium bug links tagged 'Exploit' (AEGIS). The Google Cloud bulletin alerts under this watch are a watchlist mis-match (see the cloud-platforms draft). CVE-2021-30663, an old KEV-listed WebKit flaw, rose to 3.5% EPSS.",
+  "changes": [
+    "2026-11-27: Google posted the Long Term Support Channel Update for ChromeOS: LTS-150 150.0.7871.290, platform 16700.71.0, 25 security fixes including KEV-listed CVE-2026-125350 (Chrome Releases). AEGIS alerted at 11:55Z on 2026-11-28 (alert 307c4b2df0ad).",
+    "2026-11-28 02:54Z: AEGIS raised a new 'Stable Channel Update for ChromeOS / ChromeOS Flex' alert (6aaec3a0d0f1). It has the same 25 listed CVEs, the same 404-CVE count and the same release timestamp as alert 3e912eb75903 of 2026-11-27. The newest stable post found is 16868.29.0 of 2026-11-23, so this is a repeat, not a new release.",
+    "2026-11-27 17:11Z: EPSS for CVE-2021-30663 (Apple WebKit integer overflow, fixed May 2021, KEV since 2021-11-03) rose to 3.5% (AEGIS alert 317cf54be7d9).",
+    "2026-11-27 21:55Z and 2026-11-28 02:54Z: Google Cloud bulletins GCP-2026-070, -072, -079 and -085 appeared under this watch because the vendor 'Google' matched (alerts 3e292a01650b, df9c64af78da, 8a2a10d79839, e25a65c19911, f6b294c9cfe1, 12149d32b674, 778782b67a2e, ff3fe608b1ab). This is a watchlist mis-match; they are assessed in the cloud-platforms draft."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-125350: CVSS 3.1 8.8 (AEGIS record, last modified 2026-11-11). The LTS-150 post rates CVE-2026-126885 and CVE-2026-126895 Critical (NVD 9.6 and 8.8). The PoC-flagged stable CVEs per AEGIS: CVE-2026-121038 6.5, CVE-2026-121047 8.8, CVE-2026-121063 8.1. CVE-2021-30663: 8.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, through a crafted web page. User interaction is required (visiting the page), and no authentication is needed. CVE-2026-121063 also requires an already-compromised renderer."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-125350: code execution inside the renderer sandbox. Other fixes include memory-safety bugs (UAF, out-of-bounds) and site-isolation or cross-origin data leaks. CVE-2021-30663: arbitrary code execution through WebKit."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-125350: listed as exploited by CISA KEV, Google Project Zero 0-day tracking and ENISA EUVD (AEGIS). The LTS post makes no exploitation statement. CVE-2021-30663: exploited as a 0-day in 2021 (AEGIS). No exploitation is reported for the other listed CVEs."
+    ],
+    [
+      "Successful compromise",
+      "No specific compromise is confirmed in the sources read. KEV listing indicates exploitation of CVE-2026-125350, but not on ChromeOS LTS specifically."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-125350: GitHub PoC and analysis repositories (unvetted, per AEGIS). CVE-2026-121038, -121047 and -121063: only Chromium issue-tracker links tagged 'Exploit', with no public GitHub code (AEGIS). CVE-2021-30663: none listed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-125350: CISA KEV added 2026-11-10, due 2026-11-24 (AEGIS). CVE-2021-30663: KEV added 2021-11-03. No other CVE in the LTS post or in the sampled stable CVEs is KEV-listed. VulnCheck KEV was not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): CVE-2026-125350 0.068 (94.8th percentile); CVE-2026-126885 0.00462 (32.0th); CVE-2026-121047 0.0043 (29.0th); CVE-2026-121038 0.00296 (14.7th); CVE-2026-121063 0.00295 (14.6th); CVE-2021-30663 0.03521 (90.0th)."
+    ],
+    [
+      "Patch availability / priority",
+      "ChromeOS LTS-150 150.0.7871.290 (16700.71.0) released 2026-11-27. ChromeOS stable 16868.29.0 (Chrome 158.0.8127.98) released 2026-11-23. CVE-2021-30663 was fixed in iOS 14.5.1, iOS 12.5.3, Safari 14.1.1 and macOS 11.3.1. Priority: high for LTS-pinned ChromeOS fleets."
+    ]
+  ],
+  "affected": [
+    [
+      "ChromeOS devices pinned to the LTS-150 channel (enterprise and education fleets)",
+      "Renderer code execution from a malicious web page via KEV-listed CVE-2026-125350 until updated to 16700.71.0"
+    ],
+    [
+      "ChromeOS / ChromeOS Flex stable devices below 16868.29.0",
+      "Multiple Chromium memory-safety and site-isolation flaws (already briefed 2026-11-27)"
+    ],
+    [
+      "Legacy Apple devices (iOS 12/14, macOS Big Sur, Safari 14) left unpatched since 2021",
+      "WebKit code execution via CVE-2021-30663 (KEV)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "In the Google Admin console, confirm LTS-150 ChromeOS devices have received 150.0.7871.290 / 16700.71.0 and force reboots on devices that are behind.",
+      "Within 72 hours"
+    ],
+    [
+      "P2",
+      "Confirm ChromeOS stable devices are on 16868.29.0 or later. No new action is needed beyond the 27 Nov briefing.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Find and retire or update Apple devices still on pre-2021 iOS, macOS or Safari builds affected by CVE-2021-30663.",
+      "Within 30 days"
+    ],
+    [
+      "P3",
+      "Restrict vendor-name matching so Google Cloud bulletins do not land in this watch (AEGIS pipeline).",
+      "Next watchlist maintenance"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations. The CISA KEV due date for CVE-2026-125350 (2026-11-24) is binding only on FCEB agencies.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None. The 28 Nov stable alert repeats the 23 Nov post."
+    ],
+    [
+      "Release date",
+      "LTS-150 update: 2026-11-27. ChromeOS stable 16868.29.0: 2026-11-23."
+    ],
+    [
+      "New CVEs",
+      "None new. All 25 CVEs in the LTS post were already published for desktop Chrome (versions 153 to 158)."
+    ],
+    [
+      "Affected-version changes",
+      "LTS-150 fixed build is 150.0.7871.290 (previously 150.0.7871.289 on 2026-11-11)."
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reports. CVE-2026-125350 remains KEV-listed."
+    ],
+    [
+      "KEV additions",
+      "None new for this watch"
+    ],
+    [
+      "Next scheduled vendor release",
+      "ChromeOS stable and LTS updates follow Chrome's release train. No fixed date is published."
+    ]
+  ],
+  "limitations": "The Chrome Releases monthly index and ChromeOS Flex label page could not be fetched. 'Not a new stable post' rests on the individual November posts found by search (6, 13, 18 and 23 Nov) and on matching AEGIS data. The 23 Nov stable post lists no CVEs itself, and the 404-CVE list AEGIS ties to it matches the 18 Nov post's contents. CISA KEV and Apple HT212336 pages could not be fetched, so KEV dates come from AEGIS. The Chromium 'Exploit'-tagged links were not opened. Whether the EPSS rise for CVE-2021-30663 has any specific cause is unknown.",
+  "judgment": "Confirmed: Google shipped LTS-150 150.0.7871.290 on 27 Nov with 25 fixes, including KEV-listed CVE-2026-125350, which was fixed on stable Chrome and ChromeOS about two weeks earlier. LTS fleets should update promptly. No source reports exploitation targeting ChromeOS LTS specifically, and the PoC flags for the stable CVEs are only bug-tracker tags. The 28 Nov stable alert and the Google Cloud alerts in this watch are feed artefacts, not new vendor activity. The CVE-2021-30663 EPSS rise is a probability signal for a long-patched flaw.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Long Term Support Channel Update for ChromeOS (2026-11-27)",
+      "url": "https://chromereleases.googleblog.com/2026/11/long-term-support-channel-update-for_01009121915.html"
+    },
+    {
+      "title": "Chrome Releases: Long Term Support Channel Update for ChromeOS (2026-11-11)",
+      "url": "https://chromereleases.googleblog.com/2026/11/long-term-support-channel-update-for.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for ChromeOS / ChromeOS Flex (2026-11-23)",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-chromeos_01679457768.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for ChromeOS / ChromeOS Flex (2026-11-18)",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-chromeos_01891834105.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for ChromeOS / ChromeOS Flex (2026-11-13)",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-chromeos_01089491269.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-125350",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-125350"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-121038",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-121038"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-121047",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-121047"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-121063",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-121063"
+    },
+    {
+      "title": "AEGIS validate: CVE-2021-30663",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2021-30663"
+    }
+  ],
+  "alertIds": [
+    "307c4b2df0ad",
+    "6aaec3a0d0f1",
+    "317cf54be7d9",
+    "f6b294c9cfe1",
+    "12149d32b674",
+    "778782b67a2e",
+    "ff3fe608b1ab",
+    "3e292a01650b",
+    "df9c64af78da",
+    "8a2a10d79839",
+    "e25a65c19911"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
