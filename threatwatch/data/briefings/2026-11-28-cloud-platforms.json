@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "HIGH",
+  "title": "Google Cloud Bulletins (PHP, Brotli, vCenter) and Amazon Linux NGINX PoC — Threat Intelligence Update",
+  "headline": "Google Cloud bulletins GCP-2026-070, -072, -079 and -085 cover four CISA KEV-listed flaws: PHP2Shell, Brotli and a vCenter authentication bypass. The bulletins are not new. They were published 21 Oct to 19 Nov, and the AEGIS feed raised them again because of a feed timestamp. Separately, a first public PoC is listed for NGINX flaw CVE-2026-93479, which Amazon Linux has fixed.",
+  "summary": "AEGIS raised alerts for four Google Cloud security bulletins twice, at 21:55Z on 27 Nov and 02:54Z on 28 Nov. The bulletins page shows they are not new: GCP-2026-070 (PHP, published 2026-10-21, updated 2026-10-28), GCP-2026-072 (PHP for Apigee developer portals, 2026-10-24), GCP-2026-079 (Brotli for VMware solution on Google Cloud, 2026-11-05) and GCP-2026-085 (vCenter, 2026-11-19). Google's bulletin feed stamps every entry with the same updated time, 2026-11-25T19:59Z, which is the likely cause of the repeat alerts. All four CVEs are in CISA KEV (AEGIS). For customers, the main work is in PHP workloads they deploy: redeploy with PHP 8.2.35, 8.3.36, 8.4.27 or 8.5.12. On Google Cloud VMware Engine, Google is applying Broadcom's vCenter patches and no customer patching is required. Google and Mandiant report that the vCenter flaw was exploited as a zero-day by the China-linked actor ARMORY CASTLE (secondary reporting). Separately, AEGIS lists a first public PoC (unvetted) for CVE-2026-93479, an NGINX map/regex heap overflow. Amazon rates it Medium 6.5 and fixed it on 2026-10-24 in Amazon Linux 2 (Nginx1 Extra) and Amazon Linux 2023. The flaw is not KEV-listed.",
+  "changes": [
+    "2026-11-27 21:55Z and 2026-11-28 02:54Z: AEGIS raised 'new advisory' alerts for GCP-2026-070, -072, -079 and -085 (alerts 51e2975753ce, d7dc3e17a841, 48714e3d9761, 2e77cd997aa3; repeated as 23c6f2c10ca3, 4addd1f86770, 1e0e8f9ebbdb, 15f13d437253). The Google Cloud bulletins page shows no new publication and no update after 2026-10-28 for any of them. These are repeat alerts, not new bulletins.",
+    "2026-11-25 19:59Z: every entry in Google's security bulletin Atom feed carries the same <updated> timestamp, which is the probable trigger for the re-ingestion (Google Cloud bulletin feed).",
+    "2026-11-19: Google published GCP-2026-085 for VMware vCenter CVE-2026-123890 (VMSA-2026-0009). VMware Engine bulletin: Google is applying Broadcom patches and no customer patch action is required. Secondary reporting (Rapid7, updated 2026-11-23) says Mandiant confirmed exploitation from September 2026.",
+    "2026-11-05: Google published GCP-2026-079 for Brotli CVE-2026-111497 (VMSA-2026-0008). It affects VMware solution on Google Cloud with VCF 9.1.x, and customers apply Broadcom workarounds. Google Cloud VMware Engine is not affected.",
+    "2026-10-21 to 2026-10-28: Google published GCP-2026-070 for PHP CVE-2026-109618/109619, updated 2026-10-28 to say PHP 8.2+ runtimes on Cloud Run, Cloud Run functions and App Engine Standard are patched. GCP-2026-072 (2026-10-24) covers Drupal-based Apigee developer portals.",
+    "2026-11-27 22:10Z: AEGIS listed the first public PoC repository for NGINX CVE-2026-93479 (alert a428093fb1ab, googlesky/CVE-2026-93479, unvetted). Amazon Linux fixed it on 2026-10-24 (ALAS2NGINX1-2026-017, ALAS2023-2026-3263)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-109618 and CVE-2026-109619 (PHP): CVSS 4.0 9.2. CVE-2026-111497 (Brotli): CVSS 4.0 9.2. CVE-2026-123890 (vCenter): CVSS 3.1 9.8. CVE-2026-93479 (NGINX): 9.2 per F5 via NVD, but Amazon rates it Medium 6.5. Sources: AEGIS records (last modified 2026-10-15 to 2026-11-27) and Amazon ALAS."
+    ],
+    [
+      "Attack vector / authentication",
+      "All are network-reachable without authentication. The PHP flaws need specific memory conditions (AC:H/AT:P). Brotli needs a crafted compressed stream. vCenter is reached through the VMware Directory Service, and a PoC describes the vmdird DCE/RPC endpoint. NGINX is only affected when a map directive uses regex captures."
+    ],
+    [
+      "Potential impact",
+      "PHP and Brotli: remote code execution. vCenter: administrator-level access without credentials, and secondary reports describe forged SAML tokens and backdoors afterwards. NGINX: worker crash (DoS), with code execution only if ASLR is disabled or bypassed."
+    ],
+    [
+      "Exploitation attempts",
+      "PHP, Brotli and vCenter are in CISA KEV and ENISA EUVD as exploited (AEGIS). Rapid7 and SecurityWeek report that Google/Mandiant attribute vCenter zero-day exploitation to ARMORY CASTLE (secondary). For NGINX CVE-2026-93479, none is reported."
+    ],
+    [
+      "Successful compromise",
+      "vCenter: compromises are reported by Google/Mandiant via secondary sources, and Broadcom's advisory itself was not read. PHP and Brotli: KEV listing indicates exploitation, but no specific victims were identified in the sources read. Google says Google Cloud itself is not vulnerable to PHP2Shell. NGINX: not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "PHP: an Exploit-DB entry (52704) and several GitHub repositories. Brotli: GitHub PoCs and scanners. vCenter: GitHub PoC dinosn/CVE-2026-123890. NGINX: 1 new GitHub repository (googlesky). All per AEGIS, and none has been vetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV (AEGIS): CVE-2026-109618 and CVE-2026-109619 added 2026-10-26, due 2026-10-29. CVE-2026-111497 added 2026-10-27, due 2026-11-10. CVE-2026-123890 added 2026-11-20, due 2026-11-23. CVE-2026-93479 is not listed. VulnCheck KEV was not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): CVE-2026-111497 0.99987 (99.99th percentile); CVE-2026-109618 0.45083 (99.1st); CVE-2026-109619 0.20754 (98.1st); CVE-2026-123890 0.05009 (93.0th); CVE-2026-93479 0.01405 (72.8th)."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP: 8.2.35, 8.3.36, 8.4.27 and 8.5.12. There is no fix for 8.1 or earlier. vCenter on VMware Engine: Google is patching. Self-managed or VMware solution vCenter: 9.1.1.0200, 9.0.2.0200, 8.0 U3m or VCF 5.2.5. Brotli (VCF 9.1.x on Google Cloud): Broadcom workarounds. NGINX on Amazon Linux: fixed 2026-10-24. Priority: high, focused on PHP and self-managed vCenter."
+    ]
+  ],
+  "affected": [
+    [
+      "PHP workloads on Cloud Run, Cloud Run functions, App Engine, GKE and Compute Engine (customer-deployed)",
+      "Unauthenticated remote code execution in web applications (KEV). Workloads without automatic runtime updates must be redeployed."
+    ],
+    [
+      "Drupal-based Apigee developer portals (customer-operated)",
+      "Remote code execution on the API developer portal via PHP2Shell"
+    ],
+    [
+      "VMware solution on Google Cloud (VCF 9.1.x SDDC Manager)",
+      "Brotli decoder RCE (KEV). Customers apply Broadcom workarounds."
+    ],
+    [
+      "Google Cloud VMware Engine and self-managed vCenter",
+      "vCenter administrator takeover. Google patches VMware Engine, and self-managed vCenter is the customer's responsibility."
+    ],
+    [
+      "Amazon Linux 2 (Nginx1 Extra) and Amazon Linux 2023 nginx",
+      "Worker crash or possible code execution with regex map configurations. The Nginx1.12 Extra package has no fix planned."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory PHP workloads on Google Cloud, including Apigee Drupal portals. Redeploy them on PHP 8.2.35, 8.3.36, 8.4.27 or 8.5.12, and migrate workloads still on PHP 8.1 or earlier.",
+      "Within 72 hours"
+    ],
+    [
+      "P1",
+      "For any vCenter you manage yourself, including VMware solution on Google Cloud, apply the VMSA-2026-0009 fixed builds and hunt for unknown SSO administrator accounts. On VMware Engine, confirm with Google that patching is complete and watch for unusual activity.",
+      "Within 72 hours"
+    ],
+    [
+      "P2",
+      "On VMware solution on Google Cloud with VCF 9.1.x, apply the Broadcom VMSA-2026-0008 workarounds for Brotli CVE-2026-111497.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Update nginx on Amazon Linux 2 (Nginx1 Extra) and 2023 to the ALAS-fixed builds. Move off the Nginx1.12 Extra package, which has no fix planned.",
+      "Within 14 days"
+    ],
+    [
+      "P3",
+      "Suppress duplicate AEGIS alerts from feed-wide timestamp changes on the Google Cloud bulletin feed (AEGIS pipeline).",
+      "Next feed maintenance"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations. The CISA KEV due dates (2026-10-29, 2026-11-10 and 2026-11-23) are binding only on FCEB agencies.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GCP-2026-070 was last updated 2026-10-28. GCP-2026-072, -079 and -085 show no updates. The feed-wide timestamp change on 2026-11-25 did not change content."
+    ],
+    [
+      "Release date",
+      "GCP-2026-070: 2026-10-21. GCP-2026-072: 2026-10-24. GCP-2026-079: 2026-11-05. GCP-2026-085: 2026-11-19. ALAS fixes for CVE-2026-93479: 2026-10-24."
+    ],
+    [
+      "New CVEs",
+      "None in these bulletins. Newer Google Cloud bulletins go up to GCP-2026-091 (2026-11-25) and were not reviewed here."
+    ],
+    [
+      "Affected-version changes",
+      "None seen. The Amazon Linux 2027 Preview nginx fix is still pending."
+    ],
+    [
+      "CVSS changes",
+      "None. The NVD/F5 score (9.2) and the Amazon score (6.5) differ for CVE-2026-93479."
+    ],
+    [
+      "Exploitation intelligence",
+      "The vCenter zero-day attribution to ARMORY CASTLE comes from secondary reporting. There is nothing new for the PHP or Brotli flaws."
+    ],
+    [
+      "KEV additions",
+      "None since 2026-11-20 for these CVEs. CVE-2026-93479 is not listed."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Google Cloud bulletins are released as needed. Watch whether the VMware Engine bulletin confirms that vCenter patching is complete."
+    ]
+  ],
+  "limitations": "Broadcom VMSA-2026-0009 and F5 K000162607 could not be fetched. Fixed vCenter builds and the exploitation attribution come from Rapid7 and SecurityWeek (secondary), and the NGINX version range comes from AEGIS/NVD. CISA KEV dates come from AEGIS data, because the CISA catalog page could not be fetched. The Apigee bulletin and the GCP-2026-086 VMware solution bulletin were not read. Whether Google has finished patching vCenter on VMware Engine is not stated. The PoCs are unvetted. The cause of the repeat alerts (a shared feed timestamp) is inferred.",
+  "judgment": "Confirmed: all four Google bulletins predate this week, their content has not changed since 2026-10-28 at the latest, and their four CVEs are in CISA KEV. The 27 and 28 Nov alerts are repeats, not new vendor activity. Reported but not verified first-hand: Mandiant's attribution of zero-day vCenter exploitation to ARMORY CASTLE. The urgent customer work is PHP workloads and any vCenter outside Google's managed VMware Engine. The NGINX PoC is a routine patch-hygiene item.",
+  "sources": [
+    {
+      "title": "Google Cloud security bulletins (GCP-2026-070, -072, -079, -085)",
+      "url": "https://docs.cloud.google.com/support/bulletins"
+    },
+    {
+      "title": "Google Cloud VMware Engine security bulletins (GCP-2026-085)",
+      "url": "https://docs.cloud.google.com/vmware-engine/docs/security-bulletins"
+    },
+    {
+      "title": "Google Cloud security bulletins Atom feed",
+      "url": "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml"
+    },
+    {
+      "title": "Amazon Linux Security Center: CVE-2026-93479",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-93479.html"
+    },
+    {
+      "title": "Rapid7: CVE-2026-123890 critical authentication bypass in VMware vCenter",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123890-critical-authentication-bypass-vmware-vcenter"
+    },
+    {
+      "title": "SecurityWeek: newly patched vCenter flaw exploited as zero-day by Chinese APT",
+      "url": "https://securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-109618",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-109618"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-109619",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-109619"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-111497",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-111497"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123890",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123890"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-93479",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-93479"
+    }
+  ],
+  "alertIds": [
+    "23c6f2c10ca3",
+    "4addd1f86770",
+    "1e0e8f9ebbdb",
+    "15f13d437253",
+    "a428093fb1ab",
+    "51e2975753ce",
+    "d7dc3e17a841",
+    "48714e3d9761",
+    "2e77cd997aa3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
