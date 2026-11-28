@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ROUTINE",
+  "title": "Oracle Communications / Oracle Java SE (CVE-2026-22018) — Threat Intelligence Update",
+  "headline": "AEGIS flagged a first public PoC for CVE-2026-22018 as a CVSS 9.8 Oracle Communications flaw, but Oracle's November 2026 Critical Security Patch Update rates it 3.7: a low-impact Oracle Java SE (Libraries) flaw from April 2026, inherited by Communications Element Manager. The listed PoC appears to be about Jenkins, not this CVE.",
+  "summary": "Oracle's November 2026 Critical Security Patch Update (Rev 1, 2026-11-17) lists CVE-2026-22018 in the Oracle Communications risk matrix for Communications Element Manager 9.0.0-9.0.5, component Core (Java), HTTP, remotely exploitable without authentication, CVSS 3.1 base 3.7. The underlying component is Oracle Java SE / GraalVM (Libraries), first fixed in the April 2026 Java SE CPU (published 2026-04-21); Ubuntu describes it as difficult to exploit, causing partial denial of service (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L) and ships fixed OpenJDK 8u492, 11.0.31, 17.0.19, 21.0.11, 25.0.3 and 26.0.1 builds. The 9.8 in the AEGIS record is the highest score in Oracle's Communications matrix (held by CVE-2026-111497, CVE-2026-1229 and CVE-2026-41889), apparently applied to every CVE in the CERT advisory; it is not this CVE's score. The single GitHub repository AEGIS lists as a PoC is named for a Jenkins Pipeline Shared Library code execution, and was last updated 2026-08-04, so it likely does not relate to this CVE. No exploitation is reported.",
+  "changes": [
+    "2026-11-27 22:10Z: AEGIS alert 57325b1fb6f5 lists a first public PoC reference for CVE-2026-22018 (GitHub repository George0Papasotiriou/CVE-2026-22018-Jenkins-Pipeline-Shared-Library-Code-Execution-via-Grab-, updated 2026-08-04). The repository name points to Jenkins, not Oracle Java SE (AEGIS record).",
+    "2026-11-26: CERT-Bund WID-SEC-2026-4616 (Oracle Communications, 27 CVEs) updated (AEGIS vendor advisory feed).",
+    "2026-11-25: Ubuntu CVE-2026-22018 page last updated; fixed OpenJDK packages listed across supported releases (Ubuntu).",
+    "2026-11-17: Oracle November 2026 Critical Security Patch Update, Rev 1, lists CVE-2026-22018 for Communications Element Manager 9.0.0-9.0.5 at CVSS 3.1 3.7 (Oracle).",
+    "2026-04-21: CVE-2026-22018 originally published as an Oracle Java SE / GraalVM flaw in the April 2026 CPU (Ubuntu; Vulners). Not new, context only."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-22018: CVSS 3.1 3.7 Low per Oracle CSPU November 2026 (Communications Element Manager) and Ubuntu. AEGIS record shows 9.8 'Oracle advisory' (no lastModified; published 2026-09-18 in AEGIS); that is the Communications matrix maximum, not this CVE's score."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, high attack complexity (Oracle; Ubuntu). Reachable through APIs of the affected Java component, for example a web service that passes data to them (Ubuntu)."
+    ],
+    [
+      "Potential impact",
+      "Low: partial denial of service, availability only per Ubuntu's vector. Oracle's matrix entry was summarised as a low single-impact score; no confidentiality impact."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for this CVE. Oracle's advisory carries its generic statement that it periodically receives reports of attempts to exploit already-patched flaws; this is not specific to CVE-2026-22018."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "1 GitHub repository listed by AEGIS, unvetted and not opened; its name describes a Jenkins Pipeline Shared Library code execution via Grab, so it very likely does not exercise this Java SE flaw (likely a mislabelled CVE ID)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not listed (AEGIS record kev field null)."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-27): 0.0034 (19.9th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Patches available: Oracle CSPU November 2026 for Communications Element Manager; Oracle Java SE April 2026 CPU (26.0.1, 25.0.3, 21.0.11, 17.0.19, 11.0.31, 8u491+) and distribution OpenJDK updates. Priority: normal patch cycle."
+    ]
+  ],
+  "affected": [
+    [
+      "Oracle Communications Element Manager 9.0.0-9.0.5",
+      "Partial denial of service via embedded Java component (low)"
+    ],
+    [
+      "Oracle Java SE, GraalVM for JDK and GraalVM Enterprise Edition before the April 2026 CPU, and OpenJDK builds in Linux distributions",
+      "Partial denial of service in Java services that pass untrusted data to the affected library APIs (low)"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply the Oracle November 2026 CSPU patches to Communications Element Manager 9.0.x in the normal cycle; prioritise that CSPU instead for its 9.8-rated entries (CVE-2026-111497, CVE-2026-1229, CVE-2026-41889) if Unified Assurance or Diameter Signaling Router is in use.",
+      "Within 30 days (9.8 entries: within 14 days)"
+    ],
+    [
+      "P3",
+      "Confirm Java runtimes are at or above the April 2026 CPU levels (or a later CPU) through normal JDK patching.",
+      "Next maintenance cycle"
+    ],
+    [
+      "P3",
+      "Correct the AEGIS record for CVE-2026-22018: CVSS 3.7 (Oracle), vendor Oracle Java SE, and review whether the Jenkins-named PoC link is mismatched.",
+      "Before next AEGIS data refresh"
+    ],
+    [
+      "Note",
+      "Response targets are AEGIS recommendations, not mandatory CISA deadlines.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Oracle CSPU November 2026 Rev 1 (2026-11-17); CERT-Bund WID-SEC-2026-4616 updated 2026-11-26"
+    ],
+    [
+      "Release date",
+      "2026-11-17 (Oracle CSPU); 2026-04-21 (original Java SE CPU)"
+    ],
+    [
+      "New CVEs",
+      "None for this flaw"
+    ],
+    [
+      "Affected-version changes",
+      "None seen"
+    ],
+    [
+      "CVSS changes",
+      "AEGIS 9.8 conflicts with Oracle's 3.7; Oracle's figure is authoritative"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Oracle CSPU 2026-12-15; next quarterly CPU 2027-01-19 (Oracle)"
+    ]
+  ],
+  "limitations": "The NVD page did not load and the GitHub PoC repository could not be fetched, so the PoC's content and any link to this CVE are inferred only from its name and the AEGIS listing. Oracle's advisory is 220k characters and only the first half was read; the CVE-2026-22018 entry was within it. Oracle's matrix was summarised by a tool as low integrity impact while Ubuntu gives availability-only impact; the exact Oracle vector is unverified. The original April 2026 Java SE CPU advisory was not opened; the April date and component come from Ubuntu and Vulners.",
+  "judgment": "Confirmed by Oracle: CVE-2026-22018 is a CVSS 3.7, high-complexity Java component flaw affecting Communications Element Manager 9.0.0-9.0.5, with patches available. The AEGIS 9.8 score and the 'first PoC' trigger look like data errors (advisory-maximum score inheritance and a likely mislabelled Jenkins repository); no exploitation is reported. This is a routine patching item and an AEGIS data-quality correction, not an elevated threat.",
+  "sources": [
+    {
+      "title": "Oracle Critical Security Patch Update - November 2026",
+      "url": "https://www.oracle.com/security-alerts/cspunov2026.html"
+    },
+    {
+      "title": "Ubuntu: CVE-2026-22018",
+      "url": "https://ubuntu.com/security/CVE-2026-22018"
+    },
+    {
+      "title": "Vulners: CVE-2026-22018",
+      "url": "https://vulners.com/cve/CVE-2026-22018"
+    },
+    {
+      "title": "Oracle Java Management release notes: CPU April 2026 for Oracle Java SE",
+      "url": "https://docs.oracle.com/iaas/releasenotes/java-management/jdk-cpu-april-2026.htm"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page CVE-2026-22018",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-22018"
+    }
+  ],
+  "alertIds": [
+    "57325b1fb6f5"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
