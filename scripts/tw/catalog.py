@@ -117,13 +117,15 @@ def build_record(cve: str, nvd: dict | None, kev: dict | None, detections: list[
     vendor_refs = [r for r in refs if "Vendor Advisory" in r["tags"]][:6]
     affected = nvd.get("affected") or []
     vendor, product = (kev["vendor"], kev["product"]) if kev else _primary(affected)
-    if not vendor and fallback:
-        vendor, product = fallback.get("vendor"), fallback.get("product")
+    # Advisory publishers and feed labels are not authoritative affected-product identities.
+    identity = {"source": "CISA KEV" if kev else "NVD CPE" if vendor else None,
+                "status": "identified" if kev else "candidate" if vendor else "unresolved"}
     return {
         "schemaVersion": SCHEMA_VERSION,
         "cve": cve,
         "vendor": vendor,
         "product": product,
+        "productIdentity": identity,
         "title": kev["name"] if kev else None,
         "description": nvd.get("description") or (kev or {}).get("description") or (fallback or {}).get("description"),
         "published": nvd.get("published"),
@@ -153,15 +155,12 @@ def build_record(cve: str, nvd: dict | None, kev: dict | None, detections: list[
 
 
 def _primary(affected: list[dict]) -> tuple[str | None, str | None]:
-    """Most-listed vendor/product, plus how many other products are affected."""
-    if not affected:
+    """Return a candidate only when affected CPEs identify one unique product."""
+    pairs = {(a["vendor"], a["product"]) for a in affected}
+    if len(pairs) != 1:
         return None, None
-    from collections import Counter
-    pairs = Counter((a["vendor"], a["product"]) for a in affected)
-    (v, p), _ = pairs.most_common(1)[0]
-    others = len(pairs) - 1
-    nice = lambda x: x.replace("_", " ").title()  # noqa: E731
-    return nice(v), nice(p) + (f" (+{others} other product{'s' if others > 1 else ''})" if others else "")
+    v, p = next(iter(pairs))
+    return v.replace("_", " ").title(), p.replace("_", " ").title()
 
 
 def index_row(r: dict) -> list:
