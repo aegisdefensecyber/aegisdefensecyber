@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "Fortinet FortiMail (FG-IR-26-175) — Threat Intelligence Update",
+  "headline": "EPSS for CVE-2026-104286, the KEV-listed unauthenticated file-write flaw in FortiMail, has jumped to 15.7% (97th percentile). It has been exploited since at least 2026-10-01; any FortiMail still below 8.0.2, 7.6.7 or 7.4.9 should be patched and checked for compromise now.",
+  "summary": "CVE-2026-104286 is a path traversal in FortiMail that lets an unauthenticated remote attacker write arbitrary files via crafted HTTP or HTTPS requests (CVSS 9.8). CISA added it to KEV on 2026-10-01 with a federal due date of 2026-10-04, and AEGIS records it as exploited (CISA KEV, ENISA EUVD). What changed: on 2026-11-28 AEGIS recorded an EPSS jump to 15.7% (scores dated 2026-11-28), and watchTowr updated its fixed-version table on 2026-11-28. AEGIS lists public GitHub repositories, including one described as an exploit. Fixed releases per watchTowr: 8.0.2, 7.6.7 and 7.4.9; the 7.2 and 7.0 paths are unclear. Censys counted about 2,800 internet-facing FortiMail hosts on 2026-10-02.",
+  "changes": [
+    "2026-11-28 17:10Z: AEGIS alerts 1ca4fa38be8c and 2f0bc5adcb91 recorded an EPSS jump for CVE-2026-104286 to 15.7% (top 3% of CVEs).",
+    "2026-11-28: watchTowr updated its FortiMail FAQ affected and fixed-version table from the vendor advisory (watchTowr).",
+    "2026-10-29: a GitHub repository described as an exploit for unauthenticated file write to code execution was last updated (AEGIS PoC tracking; unvetted).",
+    "2026-10-01: Fortinet published FG-IR-26-175 and CISA added the CVE to KEV, due 2026-10-04 (AEGIS KEV data; watchTowr; Censys). Covered in the October AEGIS monthly."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-104286, CVSS 3.1 9.8 Critical, AV:N/AC:L/PR:N/UI:N, CWE-22 (NVD record via AEGIS, lastModified 2026-10-28; score source psirt@fortinet.com)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via crafted HTTP/HTTPS requests. Censys ties it to the IBE/webmail interface (POST to /ibe); watchTowr says the web management interface. Vendor wording not verified."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary file write on the appliance, which watchTowr says can lead to command execution and control of the mail gateway."
+    ],
+    [
+      "Exploitation attempts",
+      "Yes. Exploited in the wild per CISA KEV (added 2026-10-01) and ENISA EUVD (AEGIS). Censys paraphrases Fortinet as reporting exploitation in the wild."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per CISA KEV; no public victim count or attribution (watchTowr: no attribution made public)."
+    ],
+    [
+      "Public PoC / exploit",
+      "AEGIS lists several GitHub repositories, mostly checkers; one (maxprog-svg/CVE-2026-104286) is described as an exploit. Unvetted. Censys reported no public PoC as of 2026-10-02."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-10-01, due 2026-10-04, ransomware use unknown (AEGIS KEV catalog 2026.11.27). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.157 (15.7%), 97.5th percentile (AEGIS EPSS file, scores dated 2026-11-28)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 8.0.2, 7.6.7 and 7.4.9 (watchTowr, 2026-11-28). 7.2: watchTowr says 7.2.10 upcoming, Censys says move to 7.4 or later. 7.0: affected per NVD, no fix listed. KEV deadline has passed: immediate priority."
+    ]
+  ],
+  "affected": [
+    [
+      "Fortinet FortiMail 7.0, 7.2, 7.4 before 7.4.9, 7.6 before 7.6.7, 8.0 before 8.0.2",
+      "Unauthenticated takeover of the email gateway, exposing mail flow and giving attackers a foothold at the network edge."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade FortiMail to 8.0.2, 7.6.7 or 7.4.9 or later; move 7.0 and 7.2 systems to a fixed branch. KEV due date 2026-10-04 has passed.",
+      "Immediately (within 24 hours)"
+    ],
+    [
+      "P1",
+      "Until patched, disable IBE or block internet access to the webmail/IBE interface; if a WAF is in front, block POST requests to /ibe containing ../ (Censys).",
+      "Immediately"
+    ],
+    [
+      "P1",
+      "Hunt for compromise on any system that was unpatched after 2026-10-01: cron entries referencing /migadmin, archive accounts with remote destinations, IBE decryption errors (Censys), plus the vendor IOCs in FG-IR-26-175.",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Confirm no FortiMail management or webmail interface is exposed to the internet beyond what is required.",
+      "Within 7 days"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "FG-IR-26-175 published 2026-10-01; this run could not open it, so the latest revision is unchecked. watchTowr updated its table from it on 2026-11-28."
+    ],
+    [
+      "Release date",
+      "2026-10-01."
+    ],
+    [
+      "New CVEs",
+      "None seen for this issue."
+    ],
+    [
+      "Affected-version changes",
+      "7.2 and 7.0 fix paths unclear across sources; check the vendor advisory."
+    ],
+    [
+      "CVSS changes",
+      "None; 9.8."
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploited per KEV since 2026-10-01; EPSS rising as of 2026-11-28; no attribution public."
+    ],
+    [
+      "KEV additions",
+      "Already listed (2026-10-01)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Fortinet's monthly PSIRT release, expected the second Tuesday of December (2026-12-08)."
+    ]
+  ],
+  "limitations": "The Fortinet advisory and the CISA KEV page could not be opened by this run. Vendor exploitation wording, fixed versions and IOCs come from watchTowr and Censys, and KEV dates from the AEGIS KEV catalog copy. watchTowr and Censys disagree on the 7.2 fix path and on which web interface is affected. The listed exploit repository has not been validated. The Censys exposure count dates from 2026-10-02.",
+  "judgment": "Confirmed: CVE-2026-104286 is on CISA KEV as exploited since 2026-10-01, fixes exist for 7.4, 7.6 and 8.0, and EPSS rose sharply on 2026-11-28. Not confirmed: who is exploiting it, how widely, or whether the listed exploit code works. The new signal is rising exploitation likelihood, not a new flaw, so this is rated HIGH as a renewed warning; any FortiMail still unpatched should be treated as an emergency and checked for compromise.",
+  "sources": [
+    {
+      "title": "Fortinet PSIRT FG-IR-26-175 (vendor advisory; page could not be opened by this run)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-175"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog: CVE-2026-104286 (page could not be opened; dates from AEGIS KEV copy)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104286"
+    },
+    {
+      "title": "watchTowr: Fortinet FortiMail CVE-2026-104286 FAQ (updated 2026-11-28)",
+      "url": "https://watchtowr.com/intelligence/fortinet-fortimail-cve-2026-104286-faq/"
+    },
+    {
+      "title": "Censys advisory: Fortinet FortiMail path traversal (2026-10-02)",
+      "url": "https://censys.com/advisory/cve-2026-10426/"
+    },
+    {
+      "title": "NVD: CVE-2026-104286",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104286"
+    },
+    {
+      "title": "ENISA EUVD: EUVD-2026-91042",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-91042"
+    }
+  ],
+  "alertIds": [
+    "1ca4fa38be8c",
+    "2f0bc5adcb91"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
