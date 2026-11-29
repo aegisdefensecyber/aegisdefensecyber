@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "HIGH",
+  "title": "VMware vCenter (VMSA-2026-0011) — Threat Intelligence Update",
+  "headline": "EPSS for CVE-2026-123903, an unauthenticated CVSS 9.8 authentication bypass in the vCenter Directory Service (vmdir), has risen to 9.2% (96th percentile), and public PoC code is listed. No exploitation is reported and it is not on CISA KEV. Patch to vCenter 8.0 U3m, 9.0.2.0300 or 9.1.2.",
+  "summary": "CVE-2026-123903 was fixed in Broadcom VMSA-2026-0011 on 2026-11-24. Per Rapid7, an attacker who can reach vCenter's vmdir service over the network (LDAP) can gain access without authenticating. AEGIS lists two GitHub PoC repositories (updated 2026-11-24 and 2026-11-25) and a community nuclei detection template, and Rapid7 reports it validated a public PoC that achieves the bypass. EPSS (AEGIS, scores dated 2026-11-28) is 9.2%, 96.1st percentile. No source reports exploitation and the CVE is not in CISA KEV (AEGIS KEV catalog 2026.11.27). A related earlier vmdir bypass, CVE-2026-123890, has been reported as exploited, which raises the likelihood that attackers will turn to this one. Broadcom lists no workaround.",
+  "changes": [
+    "2026-11-24: Broadcom published VMSA-2026-0011 fixing CVE-2026-123903 (CVSS 9.8) and other vCenter, ESX, Workstation, Fusion and Tools CVEs (per Rapid7 and Kudelski Security; the Broadcom page could not be opened by this run).",
+    "2026-11-24 to 2026-11-25: public GitHub PoC repositories dinosn/CVE-2026-123903 and Hann1bl3L3ct3r/CVE-2026-123903 appeared (AEGIS PoC tracking). Rapid7 (2026-11-25) says it validated a public PoC.",
+    "2026-11-28 17:10Z: AEGIS alert 879809f7b808 recorded an EPSS jump to 9.2% (top 4% of CVEs). The alert fired under the Mobile, desktop and browsers watch because a CERT-Bund CSAF feed labels the vendor as Google Cloud Platform; the flaw is in VMware vCenter, so this draft is filed under Virtualization and private cloud."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-123903, CVSS 3.1 9.8 Critical, AV:N/AC:L/PR:N/UI:N, CWE-287 (NVD record via AEGIS, lastModified 2026-11-26; score source security@vmware.com)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated. Requires network reach to vCenter's VMware Directory Service (vmdir) over LDAP (Rapid7, 2026-11-25)."
+    ],
+    [
+      "Potential impact",
+      "Authentication bypass giving unauthenticated access to vCenter, the control plane for ESX hosts and VMs. Claims of full administrative takeover are third-party analysis, not vendor statements."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. Rapid7: no known public reports of exploitation in the wild (2026-11-25). Kudelski: VMSA-2026-0011 makes no statement on exploitation."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No source reports a compromise via this CVE."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes. Two GitHub PoC repositories listed by AEGIS; Rapid7 says it validated a public PoC. A community nuclei template (safe probe) exists. PoCs are unvetted by AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV (AEGIS KEV catalog 2026.11.27, fetched 2026-11-29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.092 (9.2%), 96.1st percentile (AEGIS EPSS file, scores dated 2026-11-28)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed: vCenter 8.0 U3m, VCF/vSphere Foundation 9.0.2.0300 and 9.1.2, VCF 5.2.5; Telco Cloud Platform/Infrastructure via KB463501; vCenter 7.0 contact Broadcom Support (per Rapid7). No workaround. High priority."
+    ]
+  ],
+  "affected": [
+    [
+      "VMware vCenter Server 8.0, 9.0, 9.1 and VMware Cloud Foundation 5.x/9.x",
+      "Unauthenticated access to the virtualization control plane, putting every managed host and VM at risk."
+    ],
+    [
+      "VMware Telco Cloud Platform 3.0 to 5.2 and Telco Cloud Infrastructure 3.0",
+      "Same vCenter exposure in service-provider deployments; fix via KB463501."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify all vCenter appliances and confirm vmdir/LDAP is not reachable from untrusted networks; restrict to management networks now.",
+      "Within 24 hours"
+    ],
+    [
+      "P1",
+      "Upgrade to vCenter 8.0 U3m, 9.0.2.0300 or 9.1.2 (or VCF 5.2.5 / KB463501 as applicable).",
+      "Within 72 hours"
+    ],
+    [
+      "P2",
+      "Review vCenter and vmdir logs for unexpected LDAP binds and new or changed SSO accounts since 2026-11-24.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Plan support for vCenter 7.0 systems with Broadcom, which lists no fixed release here.",
+      "Within 14 days"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "VMSA-2026-0011 released 2026-11-24; this run could not open the Broadcom page, so revisions are unchecked."
+    ],
+    [
+      "Release date",
+      "2026-11-24."
+    ],
+    [
+      "New CVEs",
+      "Same advisory also fixes CVE-2026-123904 to -123909 (high/medium, per Rapid7)."
+    ],
+    [
+      "Affected-version changes",
+      "None seen in secondary sources."
+    ],
+    [
+      "CVSS changes",
+      "None; 9.8 per NVD record 2026-11-26."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported for CVE-2026-123903; related CVE-2026-123890 reported exploited. Watch for KEV addition."
+    ],
+    [
+      "KEV additions",
+      "Not listed as of catalog 2026.11.27."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Broadcom publishes VMSAs as needed; no fixed schedule."
+    ]
+  ],
+  "limitations": "The Broadcom advisory page could not be opened by this run, so the fixed versions, absence of a workaround and the exploitation statement come from Rapid7 and Kudelski Security, not from Broadcom directly. Sources disagree on a public PoC: Rapid7 says it validated one, while Kudelski and Aviatrix (both 2026-11-24) say none was identified. The PoCs have not been validated by AEGIS. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: a critical unauthenticated authentication bypass in vCenter is patched, public PoC code is listed, and EPSS has risen into the top 4%. Not confirmed: any exploitation or compromise; the CVE is not on CISA KEV. Given a working public PoC and an exploited sibling flaw, this is a high-priority patch for any vCenter reachable beyond a tightly controlled management network, but it is not yet an emergency.",
+  "sources": [
+    {
+      "title": "Broadcom VMSA-2026-0011 security advisory 39626 (vendor reference; page could not be opened by this run)",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "title": "Rapid7: CVE-2026-123903 critical VMware Directory Service authentication bypass affects vCenter (2026-11-25)",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+    },
+    {
+      "title": "Kudelski Security: VMware vCenter authentication bypass in VMware Directory Service (2026-11-24)",
+      "url": "https://kudelskisecurity.com/research/vmware-vcenter-authentication-bypass-in-vmware-directory-service---critical"
+    },
+    {
+      "title": "Aviatrix: VMware vCenter CVE-2026-123903 critical auth bypass (2026-11-24)",
+      "url": "https://aviatrix.ai/threat-research-center/vmware-vcenter-critical-auth-bypass-cve-2026-123903-armory-castle/"
+    },
+    {
+      "title": "NVD: CVE-2026-123903",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    },
+    {
+      "title": "GitHub PoC: dinosn/CVE-2026-123903",
+      "url": "https://github.com/dinosn/CVE-2026-123903"
+    },
+    {
+      "title": "ProjectDiscovery nuclei template CVE-2026-123903",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-123903.yaml"
+    }
+  ],
+  "alertIds": [
+    "879809f7b808"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
