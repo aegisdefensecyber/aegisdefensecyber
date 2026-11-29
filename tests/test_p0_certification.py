@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from tw.report import Item
+from tw.catalog import _primary, build_record
 
 class P0Regression(unittest.TestCase):
     def item(self, **record):
@@ -28,6 +29,17 @@ class P0Regression(unittest.TestCase):
 
     def test_kev_confirms(self):
         self.assertTrue(self.item(kev={"dateAdded":"2026-11-28"}).exploited)
+
+    def test_ambiguous_cpe_identity(self):
+        self.assertEqual(_primary([{"vendor":"a","product":"x"}, {"vendor":"b","product":"y"}]), (None,None))
+
+    def test_duplicate_cpe_identity(self):
+        self.assertEqual(_primary([{"vendor":"a","product":"x"}]*3), ("A","X"))
+
+    def test_publisher_not_product(self):
+        r = build_record("CVE-2026-99999", None, None, [], {}, {}, {"vendor":"Publisher","product":"Bulletin"})
+        self.assertIsNone(r["vendor"])
+        self.assertEqual(r["productIdentity"]["status"], "unresolved")
 
 if __name__ == "__main__":
     unittest.main()
