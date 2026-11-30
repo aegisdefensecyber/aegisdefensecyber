@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "watch": "self-hosted-web-collab",
+  "watchName": "Self-hosted websites, email & collaboration",
+  "priority": "EMERGENCY",
+  "title": "Drupal Core SA-CORE-2026-019 — Threat Intelligence Update",
+  "headline": "The CISA KEV deadline for exploited Drupal core flaw CVE-2026-136716 falls today, 2026-11-30, and its EPSS has jumped to 5.5% (93rd percentile). Any site not yet on 10.6.23, 11.3.23 or 11.4.14 with update.php run should be patched and checked for takeover now.",
+  "summary": "CVE-2026-136716 (SA-CORE-2026-019, 2026-11-25) lets attackers reach the Drupal installer on sites left in an unusual or incomplete install state after the SA-CORE-2026-017 fix, leading to site takeover. Drupal states it is being exploited in the wild, and CISA added it to KEV on 2026-11-27 with a federal due date of 2026-11-30. What changed since the 2026-11-27 AEGIS briefing: AEGIS recorded an EPSS jump to about 5.5% on 2026-11-28 (5.46%, 93.5th percentile in scores dated 2026-11-29), NVD gained a CISA-ADP CVSS 3.1 score of 9.8 (record lastModified 2026-11-28), and the KEV due date has arrived. No newer Drupal releases or advisory revisions were found. Secondary reporting notes that an update hook must run, so upgrading code without running update.php may not fix existing sites.",
+  "changes": [
+    "2026-11-30: CISA KEV federal due date for CVE-2026-136716 (AEGIS KEV data; CISA page not opened by this run).",
+    "2026-11-28 17:10Z: AEGIS alerts e0c7dfb1f3f8 and eb21cefbb48e recorded an EPSS jump for CVE-2026-136716 to 5.5% (top 6%); the 2026-11-29 EPSS file shows 0.0546, 93.5th percentile.",
+    "2026-11-28: NVD record updated (lastModified 2026-11-28) with a CISA-ADP CVSS 3.1 score of 9.8 (AEGIS record; pk-sharma briefing).",
+    "2026-11-27: CISA added CVE-2026-136716 to KEV, due 2026-11-30 (AEGIS KEV data; already covered in the 2026-11-27 AEGIS briefing)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-136716, CVSS 3.1 9.8 Critical, AV:N/AC:L/PR:N/UI:N (CISA-ADP via NVD, AEGIS record lastModified 2026-11-28). Drupal rates it Highly critical; secondary sources give 21/25."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via the installer (core/install.php) on sites left in an unusual or incomplete install state."
+    ],
+    [
+      "Potential impact",
+      "Site takeover, including control of the administrative (user 1) account, per Drupal's advisory listing."
+    ],
+    [
+      "Exploitation attempts",
+      "Yes. Drupal: \"This is being exploited in the wild.\" (security advisory listing, read 2026-11-30)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per Drupal and CISA KEV; no public victim counts or indicators of compromise found."
+    ],
+    [
+      "Public PoC / exploit",
+      "AEGIS lists one GitHub repository (googlesky/CVE-2026-136716, 2026-11-26); unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-11-27, due 2026-11-30, ransomware use unknown (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0546 (5.5%), 93.5th percentile (AEGIS EPSS file, scores dated 2026-11-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 10.6.23, 11.3.23 and 11.4.14 (released 2026-11-25); run update.php after upgrading. KEV due today: immediate priority."
+    ]
+  ],
+  "affected": [
+    [
+      "Drupal core before 10.6.23, 11.0 to before 11.3.23, 11.4 to before 11.4.14",
+      "Unauthenticated takeover of the website and its admin account, enabling defacement, data theft or malware hosting."
+    ],
+    [
+      "End-of-life Drupal 8 and 9 sites",
+      "No fix; secondary reporting counts about 15,000 internet-facing EOL Drupal services exposed to the related installer flaw."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Drupal core to 10.6.23, 11.3.23 or 11.4.14 and run update.php so the update hook fixes existing sites. CISA KEV due date is today, 2026-11-30.",
+      "Immediately (today)"
+    ],
+    [
+      "P1",
+      "Check logs for unauthorized access to core/install.php, set the user 1 email to an address you control and consider resetting the user 1 password (Drupal advice).",
+      "Within 24 hours"
+    ],
+    [
+      "P2",
+      "Block or remove core/install.php on production sites (do not block update.php) as defence in depth.",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Migrate or isolate end-of-life Drupal 8/9 sites.",
+      "Within 7 days"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SA-CORE-2026-019 published 2026-11-25; no revision found (direct page not opened; advisory listing read 2026-11-30)."
+    ],
+    [
+      "Release date",
+      "2026-11-25."
+    ],
+    [
+      "New CVEs",
+      "None found since SA-CORE-2026-019."
+    ],
+    [
+      "Affected-version changes",
+      "None found."
+    ],
+    [
+      "CVSS changes",
+      "CISA-ADP 9.8 added to NVD on 2026-11-28."
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploited in the wild per Drupal; EPSS rising; no scale or attribution public."
+    ],
+    [
+      "KEV additions",
+      "Listed 2026-11-27; due 2026-11-30."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Drupal core security window, Wednesday 2026-12-02 (routine; not confirmed)."
+    ]
+  ],
+  "limitations": "This run could not open the SA-CORE-2026-019 page itself, the CISA alert, the KEV catalog or NVD. Drupal's exploitation wording comes from the drupal.org security advisory listing, which did open; the 21/25 score, the update hook note and the KEV dates come from secondary sources and AEGIS data. No exploitation counts or IOCs are public. The listed PoC repository was not examined. EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: Drupal states CVE-2026-136716 is exploited in the wild, it is on CISA KEV with a due date of today, and fixes have been available since 2026-11-25. Reported but not confirmed: the 21/25 score and the need to run update.php come from secondary sources quoting Drupal. The new signals (rising EPSS and the KEV deadline) do not change the facts, but any unpatched site should be treated as an emergency and checked for compromise.",
+  "sources": [
+    {
+      "title": "Drupal SA-CORE-2026-019 (vendor advisory; this run read the drupal.org security advisory listing, not the advisory page)",
+      "url": "https://www.drupal.org/sa-core-2026-019"
+    },
+    {
+      "title": "Drupal security advisories listing (opened 2026-11-30)",
+      "url": "https://www.drupal.org/security/release-2022"
+    },
+    {
+      "title": "Drupal SA-CORE-2026-017 (related; opened)",
+      "url": "https://www.drupal.org/sa-core-2026-017"
+    },
+    {
+      "title": "CISA: CISA Adds Three Known Exploited Vulnerabilities to Catalog, 2026-11-27 (not opened; dates from AEGIS KEV data)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "pk-sharma: Drupal SA-CORE-2026-019 active exploitation (updated 2026-11-28; secondary)",
+      "url": "https://www.pk-sharma.com/briefing/drupal-sa-core-2026-019-cve-2026-136716-active-exploitation"
+    },
+    {
+      "title": "Cybaverse: Drupal core SA-CORE-2026-019 (secondary)",
+      "url": "https://www.cybaverse.co.uk/threats/drupal-core-sa-core-2026-019-cve-2026-136716"
+    },
+    {
+      "title": "Hive Security: Drupal installer takeover exposure figures (secondary)",
+      "url": "https://hivesecurity.gitlab.io/blog/drupal-cve-2026-136716-installer-takeover/"
+    },
+    {
+      "title": "AEGIS record: CVE-2026-136716",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-136716"
+    }
+  ],
+  "alertIds": [
+    "e0c7dfb1f3f8",
+    "eb21cefbb48e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
