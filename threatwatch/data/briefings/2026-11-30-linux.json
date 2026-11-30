@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "Linux kernel nfsd & distro packages — Threat Intelligence Update",
+  "headline": "New public PoC repositories, including one claiming root, have appeared for CVE-2026-99362, a remote, unauthenticated Linux kernel NFS server flaw that Red Hat rates urgent. AEGIS also lists PoCs for four other distro-tracked flaws. None is KEV-listed or reported as exploited; patch NFS servers first.",
+  "summary": "Between 2026-11-28 and 2026-11-29 AEGIS recorded first public exploit references for five CVEs tracked by Linux distributions. The most important is CVE-2026-99362 (published 2026-11-19), a slab out-of-bounds write in the kernel NFS server (nfsd) that any client with TCP access to an NFS server can trigger without mounting anything. Vendors describe a crash or memory leak; new GitHub repositories (\"NFS2ROOT\", 2026-11-26 to 2026-11-29) claim root, which no reputable source has confirmed. The others: CVE-2026-46331 \"pedit COW\", a local privilege escalation with a working public exploit since June; CVE-2026-11824, a SQLite FTS5 heap overflow; CVE-2026-19445, a CPython TLS server use-after-free; and CVE-2026-102422, a shell-quote command injection. AEGIS records for 46331 and 11824 contain errors (see limitations).",
+  "changes": [
+    "2026-11-28 22:03Z: AEGIS alert 02fb9e0c9fcf listed new PoC repositories for CVE-2026-99362 (Rocky kernel-rt), including Anhydrite/nfs2root (updated 2026-11-29). PoC code for this CVE was first noted in the 2026-11-27 AEGIS briefing.",
+    "2026-11-28 22:03Z: AEGIS alert 5d8a7c717f05 listed PoC code for shell-quote CVE-2026-102422 (SUSE).",
+    "2026-11-29 17:10Z: AEGIS alerts bdf5bb8d7ae2, 786ba6693e16, d5c96c88374f listed PoC code for CVE-2026-11824 (SQLite), CVE-2026-19445 (CPython) and CVE-2026-46331 (kernel act_pedit).",
+    "2026-11-28: AEGIS record for CVE-2026-99362 updated (lastModified 2026-11-28) with CVSS 3.1 9.8."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-99362: CVSS 3.1 9.8, AV:N/AC:L/PR:N/UI:N (AEGIS record, lastModified 2026-11-28); Red Hat severity urgent (Bugzilla). CVE-2026-46331: 7.8 (Canonical), 6.7 local (NVD via Tenable). CVE-2026-11824: 7.8, Oracle Important. CVE-2026-19445: CVSS 4.0 9.2 (PSF CNA), Red Hat Important 8.1. CVE-2026-102422: 3.1 8.1 / 4.0 9.2 (GHSA)."
+    ],
+    [
+      "Attack vector / authentication",
+      "99362: remote, unauthenticated, TCP access to an NFSv4.1 server. 46331: local user with unprivileged user namespaces. 11824: local, crafted database file. 19445: remote TLS client, only servers whose sni_callback swaps SSL contexts. 102422: depends on an application passing attacker strings to shell-quote quote()."
+    ],
+    [
+      "Potential impact",
+      "99362: kernel crash or host panic and slab memory leak per vendor text; root claimed by unvetted PoC. 46331: root on the host. 11824: memory corruption in apps using SQLite FTS5. 19445: server crash, possible code execution. 102422: shell command execution in the calling application."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for any of the five."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed by AEGIS (GitHub, unvetted): 99362 Anhydrite/nfs2root, al00000000al/nfs2root_demo and others; 46331 sgkdev/packet_edit_meme, described by The Hacker News as a working exploit; 11824 googlesky/CVE-2026-11824; 19445 abraxas/cve-2026-19445-sni-uaf; 102422 DevVaibhav07/CVE-2026-102422."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None of the five is in CISA KEV (AEGIS records; TrueNAS statement for 46331). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "99362 1.11% (65.7th pct); 102422 0.69% (48.2th); 19445 0.68% (47.3th); 11824 0.24% (8.7th); 46331 0.20% (5.8th). AEGIS EPSS file, scores dated 2026-11-29."
+    ],
+    [
+      "Patch availability / priority",
+      "99362: kernel 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2; RHEL 8 RHSA-2026:103817/:103838 and RHEL 8.6/10 EUS errata. 46331: Ubuntu and RHEL kernel updates; act_pedit blacklist mitigation. 19445: Python 3.10.22, 3.11.17, 3.12.15, 3.13.16, 3.14.8. 102422: shell-quote 1.11.0. 11824: SQLite 3.53.2 and distro sqlite errata."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux NFS servers (nfsd with NFSv4.1) on unpatched kernels, including RHEL 8 and 10 EUS",
+      "Remote crash of file servers and possible memory disclosure; a working root exploit would mean full server compromise."
+    ],
+    [
+      "Multi-user Linux hosts and container hosts with unprivileged user namespaces (CVE-2026-46331)",
+      "Local users or compromised containers gaining root."
+    ],
+    [
+      "Python TLS servers using per-connection SSL contexts (CVE-2026-19445)",
+      "Remote denial of service of affected services."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Patch kernels on NFS servers for CVE-2026-99362; until patched, restrict NFS (TCP 2049) to trusted client networks.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Apply kernel updates for CVE-2026-46331 on multi-user and container hosts, or blacklist the act_pedit module and disable unprivileged user namespaces where not needed.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Update python3, sqlite and node shell-quote packages through normal distro channels.",
+      "Within 14 days"
+    ],
+    [
+      "P3",
+      "Track distro errata for remaining kernel streams and re-check if exploitation is reported.",
+      "Ongoing"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Red Hat Bugzilla 2576719 (99362) read; Red Hat, Ubuntu and SUSE CVE pages not opened."
+    ],
+    [
+      "Release date",
+      "99362 published 2026-11-19; 46331 June 2026; others June-September 2026."
+    ],
+    [
+      "New CVEs",
+      "None seen."
+    ],
+    [
+      "Affected-version changes",
+      "None seen."
+    ],
+    [
+      "CVSS changes",
+      "99362 now 9.8 in the AEGIS record (2026-11-28)."
+    ],
+    [
+      "Exploitation intelligence",
+      "No in-the-wild reports; the NFS2ROOT root claim is unverified."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Distro kernel updates on vendor cadence; no specific date."
+    ]
+  ],
+  "limitations": "This run could not open the Red Hat, Ubuntu or SUSE CVE pages, USN-8715-2, NVD or the CISA KEV catalog, and did not inspect the PoC repositories. Details come from Red Hat Bugzilla, the Canonical blog, OSV, Oracle Linux, Debian's tracker and secondary sites (threatint, Tenable, The Hacker News, TrueNAS, stack.watch). AEGIS data errors: CVE-2026-46331 is shown with CVSS 10.0 from a Siemens advisory, which no source supports; CVE-2026-11824 is mapped to a Red Hat zod advisory that belongs to a different CVE (likely CVE-2023-54404).",
+  "judgment": "Confirmed: CVE-2026-99362 is a remote, unauthenticated kernel memory-corruption flaw with fixes available and Red Hat rating it urgent, and CVE-2026-46331 has had a working local root exploit since June. Not confirmed: that the new NFS2ROOT code achieves root, or any exploitation in the wild of these five CVEs. This stays ELEVATED; it would rise to HIGH if the root claim is validated or exploitation is reported.",
+  "sources": [
+    {
+      "title": "Red Hat Bugzilla 2576719: CVE-2026-99362 nfsd SEQUENCE out-of-bounds write (vendor; opened)",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576719"
+    },
+    {
+      "title": "Red Hat CVE page CVE-2026-99362 (vendor; not opened)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-99362"
+    },
+    {
+      "title": "Rocky Linux RLSA-2026:103817 kernel (vendor; not opened)",
+      "url": "https://errata.rockylinux.org/RLSA-2026:103817"
+    },
+    {
+      "title": "threatint: CVE-2026-99362",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-99362"
+    },
+    {
+      "title": "Canonical: pedit COW Linux vulnerability fixes available (CVE-2026-46331)",
+      "url": "https://ubuntu.com/blog/pedit-cow-linux-vulnerability-fixes-available"
+    },
+    {
+      "title": "The Hacker News: New Linux pedit COW exploit (2026-06-26)",
+      "url": "https://thehackernews.com/2026/06/new-linux-pedit-cow-exploit-enables.html"
+    },
+    {
+      "title": "Tenable: CVE-2026-46331",
+      "url": "https://www.tenable.com/cve/CVE-2026-46331"
+    },
+    {
+      "title": "TrueNAS impact statement: CVE-2026-46331",
+      "url": "https://security.truenas.com/scale/impact-statements/cve-2026-46331-pedit-cow/"
+    },
+    {
+      "title": "OSV: CVE-2026-11824 (SQLite FTS5)",
+      "url": "https://osv.dev/vulnerability/CVE-2026-11824"
+    },
+    {
+      "title": "Oracle Linux: CVE-2026-11824",
+      "url": "https://linux.oracle.com/cve/CVE-2026-11824.html"
+    },
+    {
+      "title": "Red Hat CVE page CVE-2026-19445",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-19445"
+    },
+    {
+      "title": "OSV: CVE-2026-19445 (CPython)",
+      "url": "https://osv.dev/vulnerability/CVE-2026-19445"
+    },
+    {
+      "title": "OSV: GHSA-pqg4-j6r4-53mv (shell-quote CVE-2026-102422)",
+      "url": "https://osv.dev/GHSA-pqg4-j6r4-53mv"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-102422",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-102422"
+    },
+    {
+      "title": "Red Hat CVE page CVE-2023-54404 (zod; shows AEGIS mapping error)",
+      "url": "https://access.redhat.com/security/cve/CVE-2023-54404"
+    }
+  ],
+  "alertIds": [
+    "02fb9e0c9fcf",
+    "5d8a7c717f05",
+    "bdf5bb8d7ae2",
+    "786ba6693e16",
+    "d5c96c88374f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
