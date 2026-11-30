@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "Apache Tomcat, SiYuan & Vikunja — Threat Intelligence Update",
+  "headline": "AEGIS now lists public PoC code for four Apache Tomcat flaws fixed on 2026-11-19 and for three critical SiYuan and Vikunja flaws. None is KEV-listed or reported as exploited. Upgrade Tomcat to 11.0.29, 10.1.62 or 9.0.124 and review clustering settings.",
+  "summary": "On 2026-11-29 AEGIS recorded first public exploit references for seven critical-scored CVEs. Four are in Apache Tomcat (published 2026-11-19): CVE-2026-116561 (Jakarta Authentication error returns HTTP 200), CVE-2026-118028 (RewriteValve [F]/[G]/[R] rules do not stop processing), CVE-2026-95517 (cluster EncryptInterceptor weaknesses) and CVE-2026-133325 (unauthenticated node can join a TLS 1.3 TLS-PSK cluster). CISA-ADP scores them 9.1 to 9.8, but Apache rates them Low to Critical, and three need specific features (Jakarta Authentication, rewrite rules or clustering). The other three are in self-hosted Go apps: SiYuan CVE-2026-69083 and CVE-2026-69084 (SQL execution via the publish service, fixed in 3.7.3) and Vikunja CVE-2026-68582 (link-share token reads other tenants' kanban metadata, fixed in 2.4.0). All PoC repositories are unvetted; the Tomcat ones all come from one account.",
+  "changes": [
+    "2026-11-29 17:10Z: AEGIS alerts 2b1006b6141d, 44835d0bcbfc, 299e37a1b990, 268fd2732578 listed public PoC repositories (cveForge, updated 2026-11-23) for Tomcat CVE-2026-116561, -118028, -133325 and -95517.",
+    "2026-11-29 22:55Z: AEGIS alerts 06143f6201af, 8457219ef16a, 86c82a0fe4a2 listed PoC repositories for Vikunja CVE-2026-68582 and SiYuan CVE-2026-69083 and CVE-2026-69084 (repos dated 2026-08 to 2026-10).",
+    "2026-11-19: Apache published the four Tomcat CVEs with fixes in 11.0.29, 10.1.62 and 9.0.124; the CVE-2026-133325 fix (11.0.30, 10.1.63, 9.0.125) was not yet released as of 2026-11-22 (secondary reporting)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Tomcat: CVE-2026-133325 9.8; CVE-2026-116561, -118028, -95517 9.1 (CVSS 3.1, CISA-ADP via NVD; AEGIS records lastModified 2026-11-20/21). Apache ratings per secondary source: 133325 Critical, 118028 Important, 95517 Moderate, 116561 Low. SiYuan 69083/69084: 4.0 9.9 (VulnCheck), 3.1 10.0 (GitLab). Vikunja 68582: CVSS 4.0 9.3 (VulnCheck). (AEGIS, lastModified 2026-10-23)."
+    ],
+    [
+      "Attack vector / authentication",
+      "All network. Tomcat: unauthenticated, but each needs a specific configuration (Jakarta Authentication, RewriteValve rules, or session clustering). SiYuan: publish service running, with the RoleReader token or none if publish auth is disabled. Vikunja: any project link-share token."
+    ],
+    [
+      "Potential impact",
+      "Tomcat: authentication-error bypass, rules not enforced, cluster traffic tampering or a rogue cluster node. SiYuan: read and modify notebook data via arbitrary SQL. Vikunja: cross-tenant disclosure of bucket titles and user names (no task contents)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. No in-the-wild statements found from Apache, SiYuan, Vikunja or reporting."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed by AEGIS (GitHub): Tomcat cveForge/CVE-2026-116561, -118028, -133325, -95517 (2026-11-23); SiYuan 0xdak/CVE-2026-69083_exploit, Boreas37/CVE-2026-69084-PoC; Vikunja comradezephyr/CVE-2026-68582-PoC. Unvetted and not opened by this run; HeroDevs reported no public exploit for CVE-2026-133325."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV (AEGIS records; OpenCVE for 133325). VulnCheck KEV not checked. Note: an earlier, different Tomcat EncryptInterceptor flaw, CVE-2026-34486, was added to KEV in 2026-08."
+    ],
+    [
+      "EPSS",
+      "Tomcat: 116561 0.60% (43rd pct), 133325 0.58% (42nd), 118028 0.53% (38th), 95517 0.11% (0.5th). SiYuan 69083 1.62% (76th), 69084 1.57% (76th). Vikunja 68582 0.36% (22nd). AEGIS EPSS file, scores dated 2026-11-29."
+    ],
+    [
+      "Patch availability / priority",
+      "Tomcat 11.0.29 / 10.1.62 / 9.0.124 fix three; CVE-2026-133325 fix pending in 11.0.30 / 10.1.63 / 9.0.125, workaround TLS 1.2 TLS-PSK. SiYuan 3.7.3. Vikunja 2.4.0. Priority: routine patch cycle, faster for internet-facing SiYuan publish services and clustered Tomcat."
+    ]
+  ],
+  "affected": [
+    [
+      "Apache Tomcat 9.0, 10.1 and 11.0 before the November 2026 releases (including Bitnami images)",
+      "Bypass of authentication error handling or rewrite rules on Java web applications; tampering or rogue nodes in clustered deployments."
+    ],
+    [
+      "SiYuan before 3.7.3 with the publish service enabled",
+      "Unauthenticated read and modification of personal or team knowledge-base content."
+    ],
+    [
+      "Vikunja 0.24.0 to 2.3.0",
+      "Disclosure of other tenants' board names and user identities to anyone holding a share link."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Apache Tomcat to 11.0.29, 10.1.62 or 9.0.124 (and update Bitnami or vendor-bundled images).",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P2",
+      "For Tomcat clusters on 11.0.28-11.0.29, 10.1.62 or 9.0.124 using TLS-PSK, set TLS 1.2 until 11.0.30 / 10.1.63 / 9.0.125 ship; move clusters off EncryptInterceptor to TLS-PSK.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Upgrade SiYuan to 3.7.3 or later, or disable the publish service or enable publish authentication; keep it off the internet.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Upgrade Vikunja to 2.4.0 or later and revoke unneeded link shares.",
+      "Within 30 days"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Apache Tomcat security pages not opened by this run; no revision known."
+    ],
+    [
+      "Release date",
+      "Tomcat CVEs 2026-11-19; SiYuan and Vikunja advisories 2026-08."
+    ],
+    [
+      "New CVEs",
+      "None seen."
+    ],
+    [
+      "Affected-version changes",
+      "CVE-2026-133325 9.0.x fix version conflicts between the CVE record (9.0.123) and Apache (9.0.125), per HeroDevs."
+    ],
+    [
+      "CVSS changes",
+      "CVE-2026-133325 raised from 8.1 to 9.8 by CISA-ADP on 2026-11-20 (secondary)."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported; PoCs unvetted."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Tomcat 11.0.30 / 10.1.63 / 9.0.125 pending; no date announced."
+    ]
+  ],
+  "limitations": "This run could not open Apache's Tomcat security pages, the GitHub advisories for SiYuan and Vikunja, the PoC repositories, NVD or the CISA KEV catalog. Apache severity ratings come from a secondary blog (safewebacademy, status as of 2026-11-22); SiYuan and Vikunja details come from the GitLab advisory database, VulnCheck and OSV mirrors. Whether the CVE-2026-133325 fix releases have shipped since 2026-11-22 is unverified. Secondary sources disagree on whether CVE-2026-95517 is fixed or the interceptor only deprecated.",
+  "judgment": "Confirmed: fixes exist for all but CVE-2026-133325, and no source reports exploitation or a KEV listing for any of the seven CVEs. Not confirmed: whether the listed PoC repositories work; the Tomcat ones come from a single account and one vendor says no public exploit exists for 133325. The CISA-ADP 9+ scores overstate Tomcat risk for most deployments, which are only exposed if they use the affected features, so this is ELEVATED rather than HIGH.",
+  "sources": [
+    {
+      "title": "Apache Tomcat 11 security vulnerabilities (vendor advisory; page could not be opened by this run)",
+      "url": "https://tomcat.apache.org/security-11.html"
+    },
+    {
+      "title": "Apache Tomcat 10 security vulnerabilities (vendor; not opened)",
+      "url": "https://tomcat.apache.org/security-10.html"
+    },
+    {
+      "title": "Apache Tomcat 9 security vulnerabilities (vendor; not opened)",
+      "url": "https://tomcat.apache.org/security-9.html"
+    },
+    {
+      "title": "SiYuan GHSA-fph3-ghq9-vw66 (vendor advisory; read via GitLab mirror below)",
+      "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-fph3-ghq9-vw66"
+    },
+    {
+      "title": "SiYuan GHSA-vh22-h7hf-www7 (vendor advisory; read via GitLab mirror below)",
+      "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-vh22-h7hf-www7"
+    },
+    {
+      "title": "Vikunja GHSA-rj9j-8772-4h6c (vendor advisory; read via OSV below)",
+      "url": "https://github.com/go-vikunja/vikunja/security/advisories/GHSA-rj9j-8772-4h6c"
+    },
+    {
+      "title": "safewebacademy: Apache Tomcat security update November 2026 (secondary)",
+      "url": "https://safewebacademy.com/apache-tomcat-security-update-november-2026/"
+    },
+    {
+      "title": "HeroDevs: CVE-2026-133325 Tomcat cluster TLS 1.3 PSK authentication bypass",
+      "url": "https://www.herodevs.com/blog-posts/cve-2026-133325-tomcat-cluster-tls-1-3-psk-authentication-bypass"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-133325",
+      "url": "https://app.opencve.io/cve/CVE-2026-133325"
+    },
+    {
+      "title": "GitLab advisory: SiYuan CVE-2026-69083",
+      "url": "https://advisories.gitlab.com/golang/github.com/siyuan-note/siyuan/kernel/CVE-2026-69083/"
+    },
+    {
+      "title": "GitLab advisory: SiYuan CVE-2026-69084",
+      "url": "https://advisories.gitlab.com/golang/github.com/siyuan-note/siyuan/kernel/CVE-2026-69084/"
+    },
+    {
+      "title": "VulnCheck: SiYuan SQL injection via fullTextSearchAssetContent",
+      "url": "https://www.vulncheck.com/advisories/siyuan-before-sql-injection-via-fulltextsearchassetcontent"
+    },
+    {
+      "title": "OSV: CVE-2026-68582 (Vikunja)",
+      "url": "https://osv.dev/vulnerability/CVE-2026-68582"
+    },
+    {
+      "title": "The Hacker News: CISA flags Tomcat EncryptInterceptor CVE-2026-34486 (context, 2026-08)",
+      "url": "https://thehackernews.com/2026/08/cisa-flags-langflow-rce-tomcat-and-n.html"
+    }
+  ],
+  "alertIds": [
+    "2b1006b6141d",
+    "44835d0bcbfc",
+    "299e37a1b990",
+    "268fd2732578",
+    "06143f6201af",
+    "8457219ef16a",
+    "86c82a0fe4a2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
