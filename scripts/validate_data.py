@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Validate committed ThreatWatch public data (CI gate)."""
+"""Validate committed public data (CI gate).
+
+    python scripts/validate_data.py                     # everything (pull requests, local checks)
+    python scripts/validate_data.py --scope threatwatch # ThreatWatch + advisories data only
+    python scripts/validate_data.py --scope global      # Global Intelligence only
+
+Each scheduled workflow validates only the data it publishes, so a problem in one product (for
+example an unapproved Global Intelligence draft on main) cannot stop the others from running.
+Pull requests run the full check, so nothing invalid should reach main in the first place.
+"""
+import argparse
 import json
 import re
 import sys
@@ -13,7 +23,7 @@ from tw.detections import load_reviews  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
 
 
-def main() -> int:
+def threatwatch_errors() -> list[str]:
     errs = []
     rel = DATA_DIR / "relationships.json"
     errs += [f"relationships: {e}" for e in validate_relationships(json.loads(rel.read_text()))]
@@ -100,8 +110,23 @@ def main() -> int:
         elif str(bf.get("date") or "") >= REVIEW_GATE_FROM and not (
                 rv.get("status") == "reviewed" and rv.get("by") and rv.get("at")):
             errs.append(f"briefings/{p.name}: not human-reviewed (run scripts/approve_briefing.py before merging)")
+    return errs
+
+
+def global_errors() -> list[str]:
     from tw.global_intel import build as build_global
-    errs += [f"global-intelligence: {e}" for e in build_global(REPO_ROOT, write=False)[1]]
+    return [f"global-intelligence: {e}" for e in build_global(REPO_ROOT, write=False)[1]]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate committed public data.")
+    ap.add_argument("--scope", choices=("all", "threatwatch", "global"), default="all")
+    scope = ap.parse_args(argv).scope
+    errs = []
+    if scope in ("all", "threatwatch"):
+        errs += threatwatch_errors()
+    if scope in ("all", "global"):
+        errs += global_errors()
     for e in errs:
         print("ERROR:", e)
     print("OK" if not errs else f"{len(errs)} error(s)")

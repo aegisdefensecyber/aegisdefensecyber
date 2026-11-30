@@ -86,7 +86,9 @@ jobs:
       - name: Unit tests (offline fixtures)
         run: python -m unittest discover -s tests -v
       - name: Validate committed public data
-        run: python scripts/validate_data.py
+        # Pull requests check everything; scheduled runs check only ThreatWatch data, so a Global
+        # Intelligence problem on main (e.g. an unapproved draft) cannot stop the brief.
+        run: python scripts/validate_data.py --scope ${{ github.event_name == 'pull_request' && 'all' || 'threatwatch' }}
 
   publish:
     needs: [gate, test]

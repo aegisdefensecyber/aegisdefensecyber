@@ -1,0 +1,49 @@
+name: Global Intelligence review gate
+
+# Runs on every pull request that touches Global Intelligence (including the gi-drafts/* PRs opened by
+# the source-scan task). It FAILS while any draft on the PR branch is unapproved, so the PR shows a red X
+# until each draft is approved with scripts/approve_global.py (or deleted) on that branch.
+# Merging a PR is not an approval: on 30 Nov 2026 PR #16 merged an unapproved draft to main and blocked
+# every workflow for about 19 hours. Make this check required in the main branch protection rule.
+on:
+  pull_request:
+    paths:
+      - "global-intelligence/**"
+      - "scripts/build_global.py"
+      - "scripts/approve_global.py"
+      - "scripts/review_global.py"
+      - "scripts/tw/global_intel.py"
+      - "scripts/validate_data.py"
+      - "tests/test_global.py"
+      - ".github/workflows/global-intelligence-pr.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gi-review-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review-gate:
+    name: Every draft approved
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO before production: pin these actions to full commit SHAs.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pending drafts on this branch
+        run: python scripts/approve_global.py --list
+      - name: Tests
+        run: python -m unittest tests.test_global -v
+      - name: Block merge while any draft is unapproved
+        run: |
+          if ! python scripts/validate_data.py --scope global; then
+            echo "::error::Unapproved Global Intelligence drafts on this branch. Review them, then on this branch run: python scripts/approve_global.py --editor \"Your Name\" <ids> (or delete rejected drafts), push, and merge once this check is green."
+            exit 1
+          fi
