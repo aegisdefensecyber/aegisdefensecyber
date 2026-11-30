@@ -50,8 +50,16 @@ Everything on `main` is served publicly by GitHub Pages, so **drafts never go to
    `scripts/review_global.py` there, and opens a pull request into `main` with the review pack.
 2. Review each draft against its sources. On the PR branch, delete rejected drafts and run
    `python scripts/approve_global.py --editor "Your Name" <ids>` for the approved ones (one by one).
-3. Merge the PR. `build_global.py` (and the PR's CI) refuse to build while any unapproved draft is on the
-   branch, so a PR can only merge once every draft in it is approved or removed.
+3. Merge the PR once its **"Global Intelligence review gate / Every draft approved"** check is green.
+   That check (`.github/workflows/global-intelligence-pr.yml`) fails while any draft on the branch is
+   unapproved. **Merging is not approval**: approve on the branch first. Make the check required in the
+   `main` branch protection rule so GitHub refuses the merge while it is red.
+
+If an unapproved draft does reach `main`, only the Global Intelligence build stops (published data stays as
+it was). ThreatWatch publishing and advisory collection validate only their own data
+(`validate_data.py --scope threatwatch`), so they keep running. Fix it by approving or deleting the draft on
+`main`. (On 30 Nov 2026, before this split, PR #16 merged draft GI-2026-0029 unapproved and every workflow
+was blocked from 02:16 to 21:27 UTC, including the 07:00 ET edition.)
 The 8 drafts written before this change (GI-2026-0014 to 0021) are on branch `gi-drafts/20261128-backlog`.
 
 ## Going live

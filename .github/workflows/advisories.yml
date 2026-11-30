@@ -71,7 +71,8 @@ jobs:
           CIRCL_API_KEY: ${{ secrets.CIRCL_API_KEY }}
         run: python scripts/build_advisories.py
       - name: Validate committed public data
-        run: python scripts/validate_data.py
+        # ThreatWatch scope only, so a Global Intelligence problem on main cannot block collection.
+        run: python scripts/validate_data.py --scope threatwatch
       - name: Commit advisory repository
         run: |
           git config user.name "aegis-threatwatch-bot"
