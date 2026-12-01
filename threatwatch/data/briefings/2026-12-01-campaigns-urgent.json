@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "campaigns-urgent",
+  "watchName": "Campaigns & urgent alerts",
+  "priority": "EMERGENCY",
+  "title": "CISA KEV Alerts: Rejetto HFS, TYPO3 CMS, GeoServer and Drupal Core — Threat Intelligence Update",
+  "headline": "On 2026-11-30 CISA added Rejetto HFS CVE-2026-61500 (forged admin session to RCE, due 2026-12-03) and TYPO3 CMS CVE-2026-125160 (form upload path disclosure, due 2026-12-14) to KEV. TYPO3 says its flaw is actively exploited. The 2026-11-27 alert (GeoServer x2, Drupal core) has passed its 2026-11-30 federal due date.",
+  "summary": "Two CISA alerts qualify for this watch. The 2026-11-30 alert adds two CVEs. Rejetto HTTP File Server CVE-2026-61500 (CVSS 4.0 9.3) lets an unauthenticated attacker recover the session-signing key, forge an admin cookie and run code; HFS 3.0.0 to 3.2.0 is affected and 3.2.1 (July 2026) fixes it. Per secondary reporting, VulnCheck saw probing in October and GreyNoise reports an HFS server was compromised and used as a relay in a campaign against Check Point management servers. TYPO3 CMS CVE-2026-125160 (CVSS 4.0 6.3) discloses the upload storage path in Form Framework errors, which can lead to XSS; TYPO3 advisory TYPO3-CORE-SA-2026-029 (2026-11-17) says it is known to be actively exploited (as quoted by secondary sources). The 2026-11-27 alert added GeoServer CVE-2026-120705 and CVE-2026-129243 and Drupal core CVE-2026-136716; these were briefed on 2026-11-27/28 and are covered here only for what changed. For all five, CISA's required action is to apply vendor mitigations under BOD 26-04, follow its forensics triage requirements, or stop using the product. KEV due dates bind US federal civilian agencies only.",
+  "changes": [
+    "2026-11-30: CISA alert 'CISA Adds Two Known Exploited Vulnerabilities to Catalog' added Rejetto HFS CVE-2026-61500 (due 2026-12-03) and TYPO3 CMS CVE-2026-125160 (due 2026-12-14), ransomware use unknown (AEGIS alert 29cd3fdc4140; AEGIS KEV data; THN 2026-12-01).",
+    "2026-11-30: KEV required action for both now references BOD 26-04 and CISA's Forensics Triage Requirements, i.e. check for compromise before patching removes evidence (AEGIS KEV data; Rescana, secondary).",
+    "2026-11-25: per The Hacker News, GreyNoise reported campaign GT13 compromised 24 Check Point Security Management servers at 22 organisations (activity 2026-10-17 to 2026-11-02) and used a Rejetto HFS server, taken over in early October via CVE-2026-61500, as a relay (secondary; GreyNoise report not opened).",
+    "2026-11-17: TYPO3 released 14.3.12, 13.4.40, 12.4.52 ELTS, 11.5.57 ELTS and 10.4.63 ELTS fixing CVE-2026-125160; the advisory states the flaw is known to be actively exploited (per SecurityOnline and THN quoting TYPO3-CORE-SA-2026-029).",
+    "2026-11-29: AEGIS raised a second event (3e42fc5d8899) for the CISA alert dated 2026-11-27 (GeoServer CVE-2026-120705, CVE-2026-129243; Drupal CVE-2026-136716). The same alert was already logged as fa1f36b33e5e and briefed on 2026-11-28 (confirmed-exploitation) and 2026-11-27 (self-hosted-web-collab).",
+    "2026-11-30: NVD published and analysed the GeoServer CVE records: CVE-2026-120705 CVSS 3.1 8.6 and CVE-2026-129243 CVSS 4.0 8.8 (AEGIS records, lastModified 2026-11-30). The previous briefing had no AEGIS CVSS for either.",
+    "2026-11-30: federal KEV due date passed for GeoServer CVE-2026-120705/129243 and Drupal CVE-2026-136716 (AEGIS KEV data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-61500 Rejetto HFS: CVSS 4.0 9.3 (VulnCheck CNA). CVE-2026-125160 TYPO3: CVSS 4.0 6.3 (TYPO3 CNA). CVE-2026-136716 Drupal: CVSS 3.1 9.8 (CNA); Drupal rates Highly critical 21/25. CVE-2026-120705 GeoServer: CVSS 3.1 8.6; CVE-2026-129243: CVSS 4.0 8.8 (GitHub CNA). AEGIS records lastModified 2026-11-30."
+    ],
+    [
+      "Attack vector / authentication",
+      "All five are network-reachable without authentication. TYPO3 needs a public form with a file upload element; Drupal needs a remotely reachable installer on a site in an unusual or incomplete install state; GeoServer needs WFS exposed."
+    ],
+    [
+      "Potential impact",
+      "Rejetto HFS: full admin access and code execution via server_code. TYPO3: disclosure of upload paths, possible stored XSS if executable files are accepted and no CSP is applied. Drupal: site takeover. GeoServer: file read/SSRF and anonymous stored-query creation, steps in a published unauthenticated RCE chain."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV lists all five as exploited. Rejetto: VulnCheck saw small-scale probing from 2026-10-01 (THN, secondary). GeoServer: watchTowr honeypots saw stored-query probing on 2026-11-25 (THN, secondary). TYPO3 and Drupal: vendors state active exploitation (quoted by secondary sources; vendor pages not opened)."
+    ],
+    [
+      "Successful compromise",
+      "Reported, not independently verified: GreyNoise (via THN) says one Rejetto HFS server was compromised and used as a relay. No victim details for TYPO3, Drupal or GeoServer. GeoServer reporting describes probing, not confirmed RCE."
+    ],
+    [
+      "Public PoC / exploit",
+      "AEGIS flags a public exploit reference for Rejetto CVE-2026-61500 and Drupal CVE-2026-136716 (unvetted). Horizon3.ai published technical details for Rejetto (per THN). None flagged by AEGIS for TYPO3 or the GeoServer CVEs."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: CVE-2026-61500 and CVE-2026-125160 added 2026-11-30, due 2026-12-03 and 2026-12-14. CVE-2026-120705, CVE-2026-129243 and CVE-2026-136716 added 2026-11-27, due 2026-11-30. Ransomware use unknown for all (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-30): CVE-2026-136716 0.05483 (93.6th percentile); CVE-2026-61500 0.02274 (83.8th); CVE-2026-125160 0.00524 (37.8th). No AEGIS EPSS for CVE-2026-120705 or CVE-2026-129243."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixes exist for all: HFS 3.2.1 or later (current 3.4.2); TYPO3 14.3.12 / 13.4.40 / 12.4.52 / 11.5.57 / 10.4.63; Drupal 11.4.14 / 11.3.23 / 10.6.23 plus update.php; GeoServer 3.0.2 / 2.28.6 / 2.27.7. Priority: immediate for HFS, Drupal and GeoServer; urgent for TYPO3 sites with public upload forms."
+    ]
+  ],
+  "affected": [
+    [
+      "Rejetto HTTP File Server (HFS) 3.0.0 to 3.2.0",
+      "Unauthenticated admin takeover and code execution; reported use of compromised HFS hosts as attack relays"
+    ],
+    [
+      "TYPO3 CMS Form Framework (fixed in 14.3.12, 13.4.40, 12.4.52, 11.5.57, 10.4.63)",
+      "Exposure of uploaded file locations and possible cross-site scripting against site visitors"
+    ],
+    [
+      "Drupal core before 10.6.23, 11.0.0 to 11.3.22, 11.4.0 to 11.4.13 (EOL branches unfixed)",
+      "Site takeover where the installer is reachable and the site is in an incomplete install state"
+    ],
+    [
+      "OSGeo GeoServer before 2.27.7, 2.28.0 to 2.28.5, 3.0.0 to 3.0.1",
+      "Unauthenticated file read, SSRF and stored-query tampering, chainable toward code execution on map servers"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Find all Rejetto HFS instances. Remove internet exposure, preserve config.yaml, logs and plugins, check for unexpected server_code, accounts and root SSH keys, then upgrade to 3.2.1 or later and reset passwords.",
+      "KEV due 2026-12-03 (FCEB); recommended target within 24 hours"
+    ],
+    [
+      "P1",
+      "Confirm Drupal core is on 11.4.14, 11.3.23 or 10.6.23, run update.php on every site, block remote access to install.php, and review for unexpected admin accounts.",
+      "KEV due date 2026-11-30 has passed; recommended target immediately"
+    ],
+    [
+      "P1",
+      "Confirm GeoServer is on 3.0.2, 2.28.6 or 2.27.7; if not, restrict anonymous WFS access and review stored queries for entries nobody created.",
+      "KEV due date 2026-11-30 has passed; recommended target immediately"
+    ],
+    [
+      "P1",
+      "Update TYPO3 to a fixed release, restrict allowed file types on form upload fields, and serve the form upload folder with TYPO3's recommended Content-Security-Policy (manual on nginx).",
+      "KEV due 2026-12-14 (FCEB); recommended target within 72 hours"
+    ],
+    [
+      "P2",
+      "For each KEV item on an internet-facing asset, follow CISA's forensics triage expectation: collect evidence and check for compromise before or while patching.",
+      "Recommended target alongside patching"
+    ],
+    [
+      "Note",
+      "KEV due dates are binding only on US Federal Civilian Executive Branch agencies under BOD 26-04; other targets are AEGIS recommendations.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "TYPO3-CORE-SA-2026-029 (2026-11-17) and Drupal SA-CORE-2026-019 (2026-11-25) not opened directly; watch for revisions. No Rejetto advisory beyond release notes."
+    ],
+    [
+      "Release date",
+      "CISA alerts 2026-11-27 and 2026-11-30. HFS 3.2.1 2026-07-13; TYPO3 fixes 2026-11-17; Drupal fixes 2026-11-25; GeoServer fixes October 2026."
+    ],
+    [
+      "New CVEs",
+      "None new in these alerts beyond the five listed. GeoServer chain CVEs 129242/129244/129245 are not KEV-listed."
+    ],
+    [
+      "Affected-version changes",
+      "None observed since previous briefing."
+    ],
+    [
+      "CVSS changes",
+      "GeoServer CVE-2026-120705 (8.6) and CVE-2026-129243 (8.8) now carry CVSS in AEGIS (2026-11-30)."
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor-stated for TYPO3 and Drupal (secondary quotes). Reported compromise for Rejetto (GreyNoise via THN). Probing only for GeoServer."
+    ],
+    [
+      "KEV additions",
+      "2 on 2026-11-30 (Rejetto, TYPO3). 3 on 2026-11-27 (GeoServer x2, Drupal)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "No fixed schedules for these vendors. CISA KEV additions are unscheduled."
+    ]
+  ],
+  "limitations": "Both CISA alert pages, the TYPO3 and Drupal advisories, the GeoServer GHSA pages, the VulnCheck advisory, the HFS release page and the GreyNoise report could not be opened (fetch not permitted in this run). CVE lists for the alerts come from AEGIS's CISA feed and KEV data; vendor statements, fixed versions and exploitation details come from secondary reporting quoting those pages. AEGIS event 3e42fc5d8899 duplicates the already-briefed 2026-11-27 alert. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed in AEGIS KEV data: CISA lists all five CVEs as exploited, with Rejetto HFS due 2026-12-03 and TYPO3 due 2026-12-14. Reported by secondary sources quoting vendors: TYPO3 and Drupal state active exploitation, and GreyNoise reports a compromised HFS server used as a relay; none of these primary pages could be opened. GeoServer evidence remains probing, not confirmed compromise. Treat internet-facing HFS, Drupal and GeoServer as emergency patching with compromise checks, and patch TYPO3 sites with public upload forms promptly.",
+  "sources": [
+    {
+      "title": "TYPO3-CORE-SA-2026-029 (not opened; cited via secondary sources)",
+      "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+    },
+    {
+      "title": "Drupal SA-CORE-2026-019 (not opened; cited via secondary sources)",
+      "url": "https://www.drupal.org/sa-core-2026-019"
+    },
+    {
+      "title": "CISA alert 2026-11-30: CISA Adds Two Known Exploited Vulnerabilities to Catalog (not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA alert 2026-11-27: CISA Adds Three Known Exploited Vulnerabilities to Catalog (not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "The Hacker News: Hackers exploit Rejetto HFS to target Check Point servers as CISA flags two flaws (secondary)",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+    },
+    {
+      "title": "The Hacker News: Hackers compromise 24 Check Point servers (GreyNoise GT13, secondary)",
+      "url": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html"
+    },
+    {
+      "title": "The Hacker News: Attackers target Rejetto HFS flaw (VulnCheck, secondary)",
+      "url": "https://thehackernews.com/2026/10/attackers-target-rejetto-hfs-flaw-that.html"
+    },
+    {
+      "title": "Rescana: Rejetto HFS CVE-2026-61500 exploited and in CISA KEV (secondary)",
+      "url": "https://www.rescana.com/post/rejetto-hfs-cve-2026-61500-exploited-and-in-cisa-kev-forged-admin-sessions-lead-to-rce-update-now"
+    },
+    {
+      "title": "SecurityOnline: TYPO3 CVE-2026-125160 exploited (secondary)",
+      "url": "https://securityonline.info/typo3-vulnerability-cve-2026-125160-exploited/"
+    },
+    {
+      "title": "Kudelski Security: Drupal core access bypass via the installer (secondary)",
+      "url": "https://kudelskisecurity.com/research/drupal-core-access-bypass-allows-site-takeover-via-the-installer"
+    },
+    {
+      "title": "PK Sharma briefing: Drupal SA-CORE-2026-019 active exploitation (secondary)",
+      "url": "https://www.pk-sharma.com/briefing/drupal-sa-core-2026-019-cve-2026-136716-active-exploitation"
+    },
+    {
+      "title": "The Hacker News: Hackers exploit two GeoServer flaws (secondary)",
+      "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html"
+    },
+    {
+      "title": "PK Sharma briefing: CISA lists two GeoServer flaws as exploited (secondary)",
+      "url": "https://www.pk-sharma.com/briefing/cisa-lists-two-geoserver-flaws-as-exploited-due-30-november-project-says-october-updates-fix-them"
+    },
+    {
+      "title": "AEGIS record CVE-2026-61500",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-61500"
+    },
+    {
+      "title": "AEGIS record CVE-2026-125160",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-125160"
+    },
+    {
+      "title": "AEGIS record CVE-2026-136716",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-136716"
+    },
+    {
+      "title": "AEGIS record CVE-2026-120705",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-120705"
+    },
+    {
+      "title": "AEGIS record CVE-2026-129243",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-129243"
+    }
+  ],
+  "alertIds": [
+    "29cd3fdc4140",
+    "3e42fc5d8899"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
