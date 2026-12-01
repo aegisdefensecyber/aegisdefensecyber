@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "EMERGENCY",
+  "title": "Apache Axis 1.x (Confluence Data Center, N-central) & curl — Threat Intelligence Update",
+  "headline": "Apache Axis 1.x flaw CVE-2026-90436 is in CISA KEV (due date 2026-11-21 has passed), Rapid7 reports a confirmed Confluence Data Center compromise, and EPSS is now 6.55% (95th percentile). Patch Confluence to 9.2.28 or 10.x, apply N-central 2026.4 HF3, and hunt for compromise. The curl CVE-2026-8932 PoC listing is low risk.",
+  "summary": "CVE-2026-90436 (Apache Axis 1.x through 1.4, end of life) lets an unauthenticated attacker make Axis load and instantiate an arbitrary class from a SOAP fault, leading to remote code execution where a suitable class is on the classpath. Apache will not ship a fixed 1.x release; it published a patch commit and recommends migrating to another SOAP engine. Products that embed Axis 1 are the real exposure: Rapid7 reports a confirmed compromise of Confluence Data Center (Remote API enabled) on 2026-11-13, with data theft and pivoting into a cloud data warehouse and Microsoft 365, and N-able reported exploitation of N-central (Legacy API). CISA added it to KEV on 2026-11-18. This watch had not covered it before; the trigger is an AEGIS EPSS jump on 2026-11-30. Separately, AEGIS listed public PoC repositories for curl CVE-2026-8932 (libcurl connection reuse ignores some mTLS private-key settings). curl rates it Low and Red Hat 7.5; the 9.8 in the AEGIS record appears to come from an unrelated METTLER TOLEDO advisory. It is fixed in curl 8.21.0 and Rocky Linux errata.",
+  "changes": [
+    "2026-11-30 21:43Z: AEGIS alert c3c4023f4904 recorded an EPSS jump for Apache Axis CVE-2026-90436 to 6.55% (94.6th percentile, AEGIS EPSS file dated 2026-11-30). First coverage of this KEV-listed CVE in this watch.",
+    "2026-11-18: CISA added CVE-2026-90436 to KEV with a federal due date of 2026-11-21 (AEGIS KEV data, catalog version 2026.11.30; also reported by SecurityWeek).",
+    "2026-11-13 to 2026-11-19: Rapid7 reported confirmed exploitation of Confluence Data Center and cited N-able reports of N-central exploitation. A Metasploit module for Confluence was released on 2026-11-17 (Rapid7). Previdian reported 50 attempts from 14 IPs between 2026-11-12 and 2026-11-19 (via SecurityWeek).",
+    "2026-11-30 22:04Z: AEGIS alert 16f7e1e63675 listed public PoC repositories for curl CVE-2026-8932 (GitHub, dated 2026-06-26 and 2026-09-21). The flaw was published by curl on 2026-06-24 and fixed in curl 8.21.0. Rocky Linux errata RLSA-2026:100685 and RLSA-2026:100686 were released on 2026-11-21 and updated on 2026-11-30 (AEGIS advisory feed)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-90436: CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (NVD Analyzed; AEGIS record lastModified 2026-11-19); Apache rates it Critical; SUSE 8.1. CVE-2026-8932: curl rates it Low (2026-06-24); Red Hat Important, CVSS 3.1 7.5. The AEGIS record shows 9.8 sourced from a METTLER TOLEDO CSAF covering 100 CVEs, which looks mis-attributed (record lastModified not set)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Axis: network, unauthenticated, a crafted SOAP fault to any Axis endpoint; parsed before per-service auth handlers run. Confluence is exposed only with Remote API (XML-RPC and SOAP) enabled, off by default since 3.0; N-central only with Legacy API enabled. curl: affects only libcurl apps that change mTLS client key settings on reused handles; not the curl CLI."
+    ],
+    [
+      "Potential impact",
+      "Axis: remote code execution as the application user. In the Rapid7 case this led to database access, credential theft, cloud data warehouse queries and Microsoft 365 sign-in. curl: a transfer can run over a connection authenticated with a different client certificate or key than requested (authentication or integrity weakness)."
+    ],
+    [
+      "Exploitation attempts",
+      "Axis: Previdian reported 50 attempts from 14 IPs between 2026-11-12 and 2026-11-19 (via SecurityWeek, not opened directly). curl: none reported."
+    ],
+    [
+      "Successful compromise",
+      "Axis: confirmed by Rapid7 MDR on one Confluence Data Center customer (2026-11-13). N-able reported N-central exploitation, which Rapid7 says strongly correlates with this CVE but did not confirm. curl: none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Axis: Metasploit module for Confluence (rank excellent, 2026-11-17), several GitHub PoCs and a lab (AEGIS), and a nuclei detection template (unreviewed). curl: two GitHub repos (ashrafzaryouh, nimaarek). They are unvetted, were not opened, and predate the AEGIS alert (June and September 2026)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-90436 in CISA KEV since 2026-11-18, due date 2026-11-21, ransomware use unknown (AEGIS KEV data 2026-11-30); ENISA EUVD also lists it as exploited. CVE-2026-8932 is not in KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-90436: 6.55%, 94.6th percentile. CVE-2026-8932: 0.40%, 25.4th percentile. AEGIS EPSS file dated 2026-11-30."
+    ],
+    [
+      "Patch availability / priority",
+      "Axis 1.x: no release; patch commit 41f3b4e8 or migrate. Confluence Data Center 9.2.28 or 10.x (9.3 to 9.5 have no fix), or disable Remote API. N-central 2026.4 HF3 (2026.4.1.39). SUSE axis package update. Priority: emergency. curl: 8.21.0 or later; Rocky curl 7.76.1-44.el9_9.1 (EL9) and 8.12.1-9.el10_3 (EL10). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Atlassian Confluence Data Center 9.2.27 and earlier and 9.3 to 9.5, with Remote API (XML-RPC and SOAP) enabled",
+      "Unauthenticated remote code execution; theft of wiki content, attachments and stored credentials; pivot to cloud and Microsoft 365 (confirmed in one Rapid7 case)."
+    ],
+    [
+      "N-able N-central before 2026.4 HF3 with Legacy API enabled",
+      "Exploitation reported by N-able; compromise of an RMM platform that manages many endpoints."
+    ],
+    [
+      "Custom or third-party Java applications bundling Apache Axis 1.x through 1.4",
+      "Unauthenticated remote code execution where a suitable class is on the classpath; no upstream release fix."
+    ],
+    [
+      "Applications embedding libcurl 7.7 to 8.20.0 with changing mTLS client keys (Rocky, RHEL, Debian and other distro packages)",
+      "Requests sent under the wrong client identity on reused connections."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory Confluence Data Center, N-central and any Java apps with axis-1.x jars. Upgrade Confluence to 9.2.28 or 10.x and N-central to 2026.4 HF3, or immediately disable Confluence Remote API and the N-central Legacy API.",
+      "Immediately; KEV due date was 2026-11-21"
+    ],
+    [
+      "P1",
+      "Hunt on exposed systems: unauthenticated POSTs to /plugins/servlet/soap-axis1/confluenceservice-v2, Java processes spawning shell or curl, legacy-auth Microsoft 365 sign-ins by service accounts, and Rapid7 IOCs. Rotate credentials stored in Confluence if compromise is suspected.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "For in-house Axis 1.x applications, block external access to Axis endpoints, apply patch commit 41f3b4e8, and plan migration to Axis 2 or another SOAP engine.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Update curl and libcurl to 8.21.0 or later, or apply distro errata (Rocky RLSA-2026:100685 and 100686); prioritise services using libcurl mTLS client certificates.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Apache Axis advisory (oss-security, 2026-11-06) unchanged. Atlassian advisory not opened by this run. curl advisory dated 2026-06-24. Rocky errata updated 2026-11-30."
+    ],
+    [
+      "Release date",
+      "Axis CVE 2026-11-06; Atlassian 2026-11-09; N-central HF3 2026-11-16; curl 8.21.0 2026-06-24; Rocky errata 2026-11-21."
+    ],
+    [
+      "New CVEs",
+      "None seen. N-central HF3 also addresses 17 other CVEs (Rapid7)."
+    ],
+    [
+      "Affected-version changes",
+      "Atlassian tracker reportedly lists 9.3 to 9.5 as affected with no fix on those lines (secondary)."
+    ],
+    [
+      "CVSS changes",
+      "AEGIS 9.8 for CVE-2026-8932 appears mis-attributed; curl Low, Red Hat 7.5. No change for CVE-2026-90436."
+    ],
+    [
+      "Exploitation intelligence",
+      "Axis: confirmed compromise (Rapid7) and attempts (Previdian). Watch for further actor or ransomware attribution. curl: none."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-90436 added 2026-11-18 (not new since 2026-11-30, first time covered here). No other additions."
+    ],
+    [
+      "Next scheduled vendor release",
+      "None announced for Axis 1.x (EOL). Next curl release not checked."
+    ]
+  ],
+  "limitations": "This run could not open the Apache mailing-list advisory (read the oss-security copy instead), the Atlassian advisory, the CISA KEV page, NVD or the Rocky errata. KEV dates come from AEGIS KEV data and SecurityWeek. Confluence fixed versions come from Rapid7, SecurityWeek and Prophet Security. Rocky fixed packages come from the AEGIS advisory feed. Previdian attempt data and N-able exploitation reports are second-hand. PoC repositories were not opened. The previous EPSS value for CVE-2026-90436 was not checked. The curl PoC listings predate the alert.",
+  "judgment": "Confirmed: CVE-2026-90436 is in CISA KEV, its federal due date has passed, Apache will ship no Axis 1.x release, and Rapid7 directly observed a Confluence Data Center compromise. N-central exploitation and the Previdian attempt counts are reported but not independently verified here. Exposure needs non-default APIs in Confluence and N-central, but the impact is full RCE and data theft, so this is EMERGENCY for any organisation running them. Curl CVE-2026-8932 is a low-severity mTLS connection-reuse flaw with unvetted PoCs; the 9.8 in the AEGIS record is likely a data error and should be corrected.",
+  "sources": [
+    {
+      "title": "Apache Axis CVE-2026-90436 advisory (oss-security copy, 2026-11-06)",
+      "url": "https://openwall.com/lists/oss-security/2026/11/06/12"
+    },
+    {
+      "title": "curl: CVE-2026-8932 Incomplete mTLS config matching in conn reuse",
+      "url": "https://curl.se/docs/CVE-2026-8932.html"
+    },
+    {
+      "title": "Apache Axis advisory on lists.apache.org (vendor; not opened)",
+      "url": "https://lists.apache.org/thread.html/8slf0j9gz35z56t0glt5h0ncwlbn4bdz"
+    },
+    {
+      "title": "Atlassian: CVE-2026-90436 RCE in Confluence Data Center (vendor; not opened)",
+      "url": "https://confluence.atlassian.com/security/cve-2026-90436-remote-code-execution-in-confluence-data-center-1874560038.html"
+    },
+    {
+      "title": "Apache Axis 1.x patch commit 41f3b4e8",
+      "url": "https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd"
+    },
+    {
+      "title": "Rapid7: exploitation of CVE-2026-90436 against Confluence Data Center and N-central",
+      "url": "https://rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited"
+    },
+    {
+      "title": "SecurityWeek: Critical Apache Roller, Axis vulnerabilities exploited in attacks",
+      "url": "https://www.securityweek.com/critical-apache-roller-axis-vulnerabilities-exploited-in-attacks/"
+    },
+    {
+      "title": "Prophet Security: Confluence CVE-2026-90436 (secondary)",
+      "url": "https://www.prophetsecurity.ai/blog/confluence-vulnerability-cve-2026-90436"
+    },
+    {
+      "title": "CISA KEV catalog entry CVE-2026-90436 (not opened; AEGIS KEV data used)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436"
+    },
+    {
+      "title": "ENISA EUVD-2026-118323",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-118323"
+    },
+    {
+      "title": "Metasploit module atlassian_confluence_rce_cve_2026_90436 (listed by AEGIS)",
+      "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/atlassian_confluence_rce_cve_2026_90436.rb"
+    },
+    {
+      "title": "Red Hat: CVE-2026-8932",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-8932"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-8932",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-8932"
+    },
+    {
+      "title": "Rocky Linux RLSA-2026:100686 curl (not opened; AEGIS feed)",
+      "url": "https://errata.rockylinux.org/RLSA-2026:100686"
+    },
+    {
+      "title": "Rocky Linux RLSA-2026:100685 curl (not opened; AEGIS feed)",
+      "url": "https://errata.rockylinux.org/RLSA-2026:100685"
+    }
+  ],
+  "alertIds": [
+    "c3c4023f4904",
+    "16f7e1e63675"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
