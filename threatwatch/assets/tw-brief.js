@@ -122,6 +122,8 @@
     have[b.edition] = true;
     var newest = (editions && editions.length ? editions[0].edition : b.edition);
     var end = Date.parse(newest + "T12:00:00Z");
+    // No archive is kept: show the day strip only if more than one edition is available.
+    if (Object.keys(have).length < 2) { bar.appendChild(printButton()); return; }
     var strip = el("div", { cls: "day-strip", role: "group", "aria-label": "Editions from the last 7 days" });
     for (var i = 6; i >= 0; i--) {
       (function (day) {
@@ -375,7 +377,7 @@
       buttons[m.month] = btn;
       strip.appendChild(btn);
     });
-    bar.appendChild(strip);
+    if (index.months.length > 1) bar.appendChild(strip);  // no month archive: hide a one-button picker
     bar.appendChild(printButton());
     function load(m) {
       if (!/^\d{4}-\d{2}$/.test(m)) return;

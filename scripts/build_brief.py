@@ -36,7 +36,10 @@ SLOTS_ET = [((6, 45), "07:00"), ((11, 45), "12:00"), ((16, 45), "17:00"), ((21, 
 EARLIEST_ET = SLOTS_ET[0][0]
 REPORT_STATE = "report-state.json"
 BASE_STATE = "state-base.json"   # the state the current edition is measured against
-RETENTION_DAYS = int(os.environ.get("TW_RETENTION_DAYS", "365"))
+# Only the current edition and the current month are kept (no archive), to save storage.
+# TW_RETENTION_DAYS=0 keeps today's edition only; TW_MONTHS_KEPT=1 keeps the current month only.
+RETENTION_DAYS = int(os.environ.get("TW_RETENTION_DAYS", "0"))
+MONTHS_KEPT = max(1, int(os.environ.get("TW_MONTHS_KEPT", "1")))
 
 
 def current_slot(now_et):
@@ -96,7 +99,7 @@ def main() -> int:
     try:
         kev = collect_kev()
         by_date = sorted(kev["records"], key=lambda r: r["dateAdded"], reverse=True)
-        months = recent_months(now, 6)
+        months = recent_months(now, MONTHS_KEPT)
         month_cves = [r["cve"] for r in kev["records"] if r["dateAdded"][:7] in months]
         epss = collect_epss(month_cves)
         current_state = read_json(DATA_DIR / "state.json", {}) or {}
@@ -148,6 +151,7 @@ def main() -> int:
     write_json(DATA_DIR / "monthly" / "index.json",
                {"months": [{"month": m, "kevAdded": monthlies[m]["metrics"][0]["value"],
                             "complete": monthlies[m]["complete"]} for m in months]})
+    _prune_months(months)
     _prune_and_index(now)
     write_json(DATA_DIR / "latest.json", brief)
     write_json(DATA_DIR / "state.json", new_state)
@@ -298,6 +302,13 @@ def _prune_and_index(now) -> None:
         editions.append({"edition": p.stem, "kevAdded": b.get("executive", {}).get("counts", {}).get("kevAdded"),
                          "emergency": b.get("executive", {}).get("counts", {}).get("emergency")})
     write_json(bdir / "index.json", {"editions": editions})
+
+
+def _prune_months(keep: list[str]) -> None:
+    """Delete monthly summaries outside the kept window (no monthly archive)."""
+    for p in (DATA_DIR / "monthly").glob("????-??.json"):
+        if p.stem not in keep:
+            p.unlink()
 
 
 if __name__ == "__main__":

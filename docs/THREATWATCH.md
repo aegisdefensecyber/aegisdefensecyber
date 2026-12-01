@@ -9,7 +9,7 @@ Spec: *Aegis ThreatWatch Complete Project Blueprint* (21 Nov 2026).
 |---|---|
 | Homepage “Threat Intelligence” link (desktop nav, mobile nav, footer) | Done |
 | `/threatwatch/` daily brief — all 9 editorial sections, freshness/stale flag, CVE details | Done |
-| Monthly summary — 4 reconciled metrics, collapsible chronology, 6-month archive | Done |
+| Monthly summary — 4 reconciled metrics, collapsible chronology, current month only (no archive) | Done |
 | `/threatwatch/map.html` relationship explorer — filters, keyboard, details, table fallback | Done, **demo data** |
 | Publisher: CISA KEV + FIRST EPSS + NVD enrichment, prioritisation, quality gate | Done |
 | ET-aware schedule, idempotent, last-good-edition retained on failure | Done |
@@ -27,6 +27,7 @@ threatwatch/subscription-config.json    public signup URL only — never secrets
 threatwatch/data/relationships.json     graph data (status: demo | verified)
 threatwatch/data/editorial/YYYY-MM-DD.json  optional reviewed analyst overlay
 threatwatch/data/{latest,status,state}.json, briefs/, monthly/   generated — do not hand-edit
+(Retention: only the current daily edition and the current month are kept; older files are deleted each run. Override with TW_RETENTION_DAYS / TW_MONTHS_KEPT.)
 scripts/build_brief.py                  publisher entry point
 scripts/tw/                             sources, brief composition, validation
 scripts/validate_data.py                CI gate for committed data
@@ -215,7 +216,7 @@ After committing an editorial file for a day already published, run the workflow
 
 ## Monthly summary page (`threatwatch/monthly.html`)
 
-Same framed-document format as the daily brief, one per month for the last six months, recomposed every morning:
+Same framed-document format as the daily brief, current month only (earlier months are deleted to save storage), recomposed every morning:
 1 Executive Intelligence Summary (KEV additions, vendors, ransomware, EPSS ≥ 90th, exploited/zero-day outside KEV,
 public exploit count, NVD publications) · 2 Most Significant Vulnerabilities · 3 Exploitation and Zero-Day Activity ·
 4 Vendor and Industry Concentration · 5 Threat Actor Intelligence · 6 Enterprise Risk and Remediation Decisions

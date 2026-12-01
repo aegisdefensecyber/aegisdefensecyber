@@ -138,7 +138,9 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(b["cves"], [])
         self.assertIn("does not mean no new threats", b["executive"]["summary"])
         idx = self.load("briefs/index.json")
-        self.assertEqual([e["edition"] for e in idx["editions"]], ["2026-11-22", "2026-11-21"])
+        # no archive: only the current edition is kept
+        self.assertEqual([e["edition"] for e in idx["editions"]], ["2026-11-22"])
+        self.assertFalse((self.data / "briefs" / "2026-11-21.json").exists())
 
     def test_ransomware_flag_change(self):
         self.run_pub("2026-11-21T12:10:00+00:00")
