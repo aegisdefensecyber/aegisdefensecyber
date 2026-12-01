@@ -60,4 +60,100 @@ Former Philippine president Rodrigo Duterte, 81, pleaded not guilty to all three
 
 ---
 
-2 draft(s).
+## GI-2026-0040 — Houthi missile strike reportedly kills 60 Yemeni government soldiers at a border unit inside Saudi Arabia
+
+**HIGH** · Reported · Military · Middle East · Yemen, Saudi Arabia · event 2026-11-30 · trend Escalating
+
+Yemen's Houthis launched a missile attack overnight into 1 December 2026 that killed 60 Yemeni soldiers and wounded more than 150 at a military unit just across the border inside Saudi Arabia, three Yemeni military sources told AFP. One source said three missiles hit a unit near the village of Al-Thuwaylah in southern Saudi Arabia, and casualties were taken to hospitals in Asir province. The troops, Yemeni forces under Saudi command, had recently crossed into Saudi Arabia while redeploying from the Bab el-Mandeb area towards Aden. If confirmed, it is one of the deadliest single attacks of the renewed Saudi-Houthi war. No Saudi, Yemeni government or Houthi statement on the strike was found.
+
+**Reported claims**
+- A Houthi missile attack overnight killed 60 Yemeni soldiers and wounded more than 150 across the Saudi border. _(attributed to Three Yemeni military sources speaking to AFP)_ [1][2]
+- Three missiles targeted a military unit close to the border in the village of Al-Thuwaylah in southern Saudi Arabia, and casualties were taken to hospitals in Asir province. _(attributed to Yemeni military sources speaking to AFP)_ [1][2]
+- The troops had recently crossed from Yemen into Saudi Arabia while moving from the Bab el-Mandeb area, recently seized by the Houthis, towards Aden; Yemeni forces along the border are under direct Saudi command. _(attributed to Yemeni military officials speaking to AFP)_ [1][2]
+
+**Priority rationale:** HIGH: a reported mass-casualty strike on military forces inside a G20 state during an escalating regional war; kept at Reported until a second independent source or an official statement confirms the toll.
+
+**Sources**
+1. Al-Monitor, "Houthi strike kills 60 Yemeni soldiers across Saudi border: Yemeni military sources to AFP" (2026-12-01) https://www.al-monitor.com/originals/2026/12/houthi-strike-kills-60-yemeni-soldiers-across-saudi-border-yemeni-military — republished from AFP
+2. CBS News, "Iran War Updates: U.N. accuses Israel of war crimes in Lebanon as Houthis kill dozens of Yemeni soldiers" (2026-12-01) https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/ — republished from AFP
+
+---
+
+## GI-2026-0041 — Iran's Revolutionary Guards say three oil tankers hit naval mines leaving the Strait of Hormuz on a route Tehran calls unauthorised
+
+**HIGH** · Reported · Critical Infrastructure · Middle East, Global · Iran, Oman · event 2026-12-01 · trend Escalating
+
+Iran's Revolutionary Guards navy said on 1 December 2026 that three oil tankers struck naval mines while trying to leave the Strait of Hormuz, causing explosions and fires. It said the third tanker caught fire north of Oman's Musandam peninsula, on a southern route that Iran considers unauthorised but the US military says is safe and open. The Guards did not name the ships, their flags or any casualties, and independent maritime agencies did not immediately corroborate the claims. UKMTO said on 29 November that 17 tankers had been struck since 1 November. Iran keeps the strait closed to normal shipping while the US maintains a naval blockade of Iranian ports.
+
+**Confirmed facts**
+- Iran's Revolutionary Guards navy said on 1 December that three oil tankers struck mines while leaving the Strait of Hormuz, the third catching fire north of Oman's Musandam peninsula. [1][2]
+
+**Reported claims**
+- The tankers were on a route Iran considers unauthorised; the Guards did not identify the ships, their flags or possible casualties. _(attributed to Islamic Revolutionary Guard Corps navy (as reported by Reuters))_ [1][3]
+- Independent maritime agencies did not immediately corroborate the claim; maritime security agencies' reports of incidents tend to cover fewer ships than the Guards report. _(attributed to CBS News and Reuters reporting)_ [2][3]
+- UKMTO said on Sunday that 17 tankers had been struck since 1 November. _(attributed to UK Maritime Trade Operations (as reported by CBS News))_ [2]
+
+**Priority rationale:** HIGH: a claimed mining campaign against commercial tankers in the world's most important oil chokepoint; kept at Reported because the strikes rest on the Revolutionary Guards' statement and have not been independently confirmed.
+
+**Sources**
+1. WHBL (Reuters), "Iran says three tankers hit naval mines near the Strait of Hormuz" (2026-12-01) https://whbl.com/2026/12/01/iran-says-three-tankers-hit-naval-mines-near-the-strait-of-hormuz/ — republished from Reuters
+2. CBS News, "Iran War Updates: U.N. accuses Israel of war crimes in Lebanon as Houthis kill dozens of Yemeni soldiers" (2026-12-01) https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/
+3. Asharq Al-Awsat, "Iran Says Three Tankers Hit Naval Mines Near Strait of Hormuz" (2026-12-01) https://english.aawsat.com/world/5347654-iran-says-three-tankers-hit-naval-mines-near-strait-hormuz — republished from Reuters
+
+---
+
+## GI-2026-0042 — Greece's cybersecurity chief says a known Chinese group likely breached the foreign and justice ministries
+
+**MODERATE** · Confirmed · Cybersecurity · Europe · Greece, China · event 2026-12-01 · trend Stable
+
+Hackers breached systems of Greece's foreign and justice ministries, and on 1 December 2026 the head of Greece's National Cybersecurity Authority, Michalis Bletsas, said the attack appeared to be the work of a Chinese group known to the security community. Greek media report that the intrusion was found not by ministry staff but by a private cybersecurity firm that discovered the ministries' files online and alerted the authorities. Sources say the foreign ministry's unclassified email system was targeted while the classified diplomatic network stayed secure. Prime Minister Kyriakos Mitsotakis chaired a cybersecurity meeting on 30 November. The government spokesman said there was nothing concerning about the case, and AFP described the hacking as low-level.
+
+**Confirmed facts**
+- Hackers breached systems of Greece's foreign and justice ministries. [1][2][3]
+- National Cybersecurity Authority head Michalis Bletsas said a known Chinese group was likely responsible. [1][2][3]
+- Prime Minister Kyriakos Mitsotakis chaired a cybersecurity meeting on Monday 30 November. [1][2][3]
+
+**Reported claims**
+- The attack was detected not by ministry staff but by a private cybersecurity company that found digital files on the internet and informed the Greek authorities. _(attributed to Greek media reports (as cited by AFP and Turkiye Today))_ [1][3]
+- The attack targeted the foreign ministry's unclassified email system; the classified network used for diplomatic documents remains secure. _(attributed to Sources speaking to Greek media (as reported by Keep Talking Greece))_ [2]
+- Government spokesman Pavlos Marinakis said the national cybersecurity authority found nothing concerning in the case. _(attributed to Greek government spokesman Pavlos Marinakis)_ [1][3]
+
+**Priority rationale:** MODERATE: a suspected state-sponsored breach of two ministries in an EU and NATO state, limited so far to unclassified systems; to be raised if classified data, partner governments or wider campaigns are involved.
+
+**Sources**
+1. Arab News (AFP), "'Chinese group' likely behind Greek ministries hacking: official" (2026-12-01) https://www.arabnews.com/world/chinese-group-likely-behind-greek-ministries-hacking-official-3014717 — republished from AFP
+2. Keep Talking Greece, "Chinese hackers behind cyberattacks on Greece's Foreign & Justice Ministries" (2026-12-01) https://www.keeptalkinggreece.com/2026/12/01/chinese-hackers-behind-cyberattacks-at-greeces-foreign-and-justice-ministries/
+3. Turkiye Today, "Chinese hackers suspected in cyberattacks on Greek ministries, official says" (2026-12-01) https://www.turkiyetoday.com/region/chinese-hackers-suspected-in-cyberattacks-on-greek-ministries-official-says-3233616
+
+---
+
+## GI-2026-0043 — Estonia closes its road border crossings with Russia for at least six months, blaming Moscow for sabotage and arson plots
+
+**MODERATE** · Confirmed · Geopolitical · Europe · Estonia, Russia · event 2026-11-30 · trend Escalating
+
+Estonia shut its road border crossings with Russia from 7 pm local time on 30 November 2026, for at least six months, citing Russian hostile acts against Estonia and Europe. Officials blame Russian military intelligence for an August arson at defence firm Milrem Robotics and an attempted explosion and arson at drone maker Threod Systems on 14 November. Soldiers blocked the Luhamaa road with concrete anti-tank barriers and barbed wire on 1 December. Rail crossings remain open for now. Interior Minister Igor Taro said the aim is to make Estonia and Europe an unfriendly operating environment for Russian intelligence. Russia called the move an anti-Russian stunt and hostile, and denies the sabotage accusations.
+
+**Confirmed facts**
+- Estonia closed its road border crossings with Russia. [1][2][3][4]
+- The Narva crossing closed at 7 pm local time on Monday 30 November. [2][3]
+- Estonian officials say the closure responds to Russian hostile actions, including sabotage and arson plots blamed on Russian intelligence. [1][2][4]
+- Russia's foreign ministry called the closure an anti-Russian stunt and Moscow criticised it as hostile. [1][3][4]
+
+**Reported claims**
+- Estonian soldiers blocked the road outside the Luhamaa crossing with concrete anti-tank barriers and barbed wire on 1 December. _(attributed to AP reporting)_ [1]
+- Estonia's internal security service blamed Russian intelligence for an arson at Milrem Robotics on 15 August and an attempted explosion and arson at Threod Systems on 14 November; suspects in both cases were from Latvia. _(attributed to Estonian Internal Security Service (as reported by AP))_ [1]
+- The closure is for at least six months, with a government review after six months and no guarantee of reopening. _(attributed to AFP and Xinhua reporting)_ [2][3]
+- Railway crossings are not covered by the decision for now, partly because industrial firms in north-eastern Estonia depend on raw materials brought by rail from Russia. _(attributed to Estonian Interior Minister Igor Taro (as reported by Xinhua) and Al Jazeera reporting)_ [3][4]
+- Deputy Foreign Minister Alexander Grushko said Russia would take Estonia's hostile actions into account in military planning. _(attributed to Russian Deputy Foreign Minister Alexander Grushko (as reported by Xinhua, citing RIA Novosti))_ [3]
+
+**Priority rationale:** MODERATE: a significant NATO-Russia border escalation tied to a hybrid sabotage campaign, without direct military confrontation; to be raised if Russia retaliates militarily or other states close their borders.
+
+**Sources**
+1. PBS NewsHour (AP), "Estonia closes border with Russia after officials blame Moscow for acts of sabotage" (2026-12-01) https://www.pbs.org/newshour/world/estonia-closes-border-with-russia-after-officials-blame-moscow-for-acts-of-sabotage — republished from AP
+2. Korea Times (AFP), "Estonia shuts Russia border over Ukraine war, alleged sabotage" (2026-12-01) https://www.koreatimes.co.kr/world/20261201/estonia-shuts-russia-border-over-ukraine-war-alleged-sabotage — republished from AFP
+3. Xinhua, "Estonia closes road border crossings with Russia" (2026-12-01) https://english.news.cn/20261201/8bb78138c7f74adfab30dbc0b06f18ad/c.html — state-affiliated
+4. Al Jazeera, "Why is Estonia closing all border crossings with Russia?" (2026-12-01) https://www.aljazeera.com/news/2026/12/1/why-is-estonia-closing-all-border-crossings-with-russia — republished from AP and Reuters — state-affiliated
+
+---
+
+6 draft(s).
