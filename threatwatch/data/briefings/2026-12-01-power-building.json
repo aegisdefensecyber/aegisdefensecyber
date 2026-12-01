@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "power-building",
+  "watchName": "Power, utilities & building systems",
+  "priority": "HIGH",
+  "title": "ABB MNS Digital Gateway/MLink (PHP2Shell, NTFS-3G) — Threat Intelligence Update",
+  "headline": "ABB rates its MNS Digital Gateway/MLink HW2/3 advisory Critical: the devices ship PHP affected by PHP2Shell (CVE-2026-109618/109619), which CISA lists as exploited, plus NTFS-3G flaws. No ABB fix appears available yet; keep these gateways off the internet and untrusted networks.",
+  "summary": "On 2026-11-30 ABB published advisory 4TZ00000006088 for MNS Digital Gateway/MLink HW2/3 (low-voltage motor control centre gateways), listing 10 CVEs with a top CVSS of 9.8. Two are the PHP2Shell flaws in PHP, CVE-2026-109618 and CVE-2026-109619 (unauthenticated remote code execution, CVSS 4.0 9.2), which CISA added to KEV on 2026-10-26 after confirmed exploitation of general PHP web servers. Six are NTFS-3G heap overflows (CVSS 3.1 7.1 to 8.1, local or crafted-image vectors), and two, CVE-2026-40706 and CVE-2026-56135, have no NVD detail in AEGIS. Per the advisory text captured by AEGIS, affected versions are up to 1TGE131172R0010, ABB requires that the system not be exposed to the internet or other unsecured networks, and ABB is working on corrections. No source seen reports exploitation of ABB MNS devices themselves. The full ABB document could not be opened by this run.",
+  "changes": [
+    "2026-11-30 (released 00:30Z, AEGIS alerts 102d4669350f and 3a90ae9e4919 at 21:54Z): ABB published advisory 4TZ00000006088, MNS Digital Gateway/MLink HW2/3 PHP2Shell and NTFS-3G Vulnerabilities, severity Critical, CVSS 9.8, 10 CVEs (source: ABB CSAF feed via AEGIS).",
+    "Context, not new: CISA added CVE-2026-109618 and CVE-2026-109619 (PHP2Shell) to KEV on 2026-10-26 with a due date of 2026-10-29 (AEGIS records, KEV catalog version 2026.11.30; The Hacker News 2026-10-27).",
+    "Context: ABB has issued several earlier PHP2Shell advisories in 2026-10/11 (Arctic Wireless and M2M Gateway, APROL, Netcontrol, IPEC iSM, ACF5000) per ABB's alerts listing; this is the first in this watch's scope."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "ABB advisory overall CVSS 9.8 Critical (ABB CSAF via AEGIS, 2026-11-30). PHP CVE-2026-109618 and -109619: CVSS 4.0 9.2 Critical (PHP Group; AEGIS records lastModified 2026-11-24). NTFS-3G CVE-2026-42616 7.8, -42617 7.1, -42618 7.1, -46569 7.7, -46570 8.1, -46572 7.4 (CVSS 3.1; lastModified 2026-10-08 to 2026-10-19). CVE-2026-40706 and -56135: ABB-only, 9.8 per ABB, no NVD record yet."
+    ],
+    [
+      "Attack vector / authentication",
+      "PHP2Shell: network, unauthenticated, high complexity (reported reliable mainly on mod_php setups). NTFS-3G: local or crafted NTFS image. Exposure of the gateway's web interface to a reachable network is the key precondition; ABB says the devices are not intended to be internet-facing."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on the gateway via PHP, and root-level code execution via the SUID ntfs-3g binary, could give an attacker a foothold on the motor control centre network and the ability to tamper with device data or configuration. Process impact on MNS devices is not described in any source read."
+    ],
+    [
+      "Exploitation attempts",
+      "For PHP2Shell generally: widespread scanning and exploit attempts since 2026-10-17 (secondary reports: Amazon, Cloudflare, watchTowr). No reports of attempts against ABB MNS devices."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed for PHP generally: CISA KEV listing; honeypot RCE on PHP 8.4.26 mod_php on 2026-10-24 (reported by The Hacker News). Not confirmed for any ABB MNS device; no source reports OT devices exploited."
+    ],
+    [
+      "Public PoC / exploit",
+      "PHP2Shell: Exploit-DB 52704 (2026-10-22) and many GitHub PoCs and scanners listed by AEGIS (795 repos, e.g. ikow/php2shell-poc); a nuclei detection template exists. Unvetted and not opened by this run. None listed for the NTFS-3G CVEs or for CVE-2026-40706/56135."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-109618 and -109619 in CISA KEV since 2026-10-26, due 2026-10-29, ransomware use unknown (AEGIS, catalog 2026.11.30). Other eight CVEs not in KEV (AEGIS). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS file dated 2026-11-30: CVE-2026-109618 45.1% (99.1st pct); -109619 20.8% (98.1st). NTFS-3G and ABB-only CVEs 0.14% to 0.22% (1.8th to 7.4th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP fixed upstream in 8.5.12, 8.4.27, 8.3.36 and 8.2.35 (2026-10-21), but MNS owners depend on ABB firmware. AEGIS captured ABB text saying ABB is working on corrections; no fixed firmware version identified. Priority: apply network isolation now and contact ABB for remediation."
+    ]
+  ],
+  "affected": [
+    [
+      "ABB MNS Digital Gateway/MLink HW2/3, versions up to 1TGE131172R0010 (ABB CSAF via AEGIS)",
+      "Unauthenticated remote code execution on a gateway in low-voltage switchgear / motor control centres, giving a foothold for tampering with motor control data or moving deeper into the OT network."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify MNS Digital Gateway/MLink HW2/3 units; confirm none is reachable from the internet, corporate IT or other untrusted networks; restrict access to their web interfaces to named engineering hosts behind a firewall.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Review web and firewall logs for these gateways for PHP2Shell-style requests (large multipart uploads using session.upload_progress) since 2026-10-17; use the public detection rules only on non-production or with vendor agreement, since the nuclei check is intrusive.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Contact ABB support for the full advisory 4TZ00000006088 and corrected firmware; plan installation in the next maintenance window once released.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Avoid mounting untrusted NTFS media on the gateways and limit local accounts, to reduce exposure to the NTFS-3G flaws.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "ABB 4TZ00000006088 released and updated 2026-11-30 (AEGIS); full document not opened by this run."
+    ],
+    [
+      "Release date",
+      "2026-11-30 (ABB); PHP2Shell CVEs published 2026-10-21; NTFS-3G CVEs 2026-10-07."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-40706 and CVE-2026-56135 appear only in ABB data; NVD detail pending."
+    ],
+    [
+      "Affected-version changes",
+      "None seen; affected up to 1TGE131172R0010."
+    ],
+    [
+      "CVSS changes",
+      "None seen."
+    ],
+    [
+      "Exploitation intelligence",
+      "PHP2Shell exploited in the wild against general PHP servers; none reported against ABB MNS."
+    ],
+    [
+      "KEV additions",
+      "None new; PHP2Shell CVEs already in KEV since 2026-10-26."
+    ],
+    [
+      "Next scheduled vendor release",
+      "ABB corrected firmware not announced; no date."
+    ]
+  ],
+  "limitations": "The ABB advisory (search.abb.com), ABB CSAF feed, CISA KEV page, PHP GitHub advisory and NVD could not be opened by this run (proxy or permission refusals). ABB details come from the advisory excerpt stored by AEGIS's CSAF collector, which is truncated; ABB's exact fix status, workarounds and any exploitation statement are unverified. KEV status comes from AEGIS records and The Hacker News. CVE-2026-40706 and -56135 could not be identified. Exploitation details are from secondary reporting, some of which was later retracted (Sophos, Unit 42).",
+  "judgment": "Confirmed: PHP2Shell (CVE-2026-109618/109619) is KEV-listed and exploited against general PHP web servers, and ABB says its MNS Digital Gateway/MLink HW2/3 is affected. Not confirmed: any exploitation of ABB MNS devices, or availability of an ABB fix. Because these gateways are meant to sit on isolated OT networks and exploitation needs network reach, this is rated HIGH rather than EMERGENCY; any MNS gateway reachable from untrusted networks should be treated as an emergency.",
+  "sources": [
+    {
+      "title": "ABB advisory 4TZ00000006088: MNS Digital Gateway/MLink HW2/3 PHP2Shell and NTFS-3G Vulnerabilities (vendor; could not be opened by this run, details via AEGIS CSAF data)",
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4TZ00000006088&LanguageCode=en&DocumentPartId=&Action=Launch"
+    },
+    {
+      "title": "ABB cyber security alerts and notifications (vendor listing)",
+      "url": "https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications"
+    },
+    {
+      "title": "PHP GHSA-w8hw-w9fx-j79w (vendor advisory for PHP2Shell; not opened)",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w"
+    },
+    {
+      "title": "CISA KEV entry CVE-2026-109618 (not opened; status via AEGIS)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-109618"
+    },
+    {
+      "title": "The Hacker News: CISA confirms active exploitation of PHP2Shell (2026-10-27)",
+      "url": "https://thehackernews.com/2026/10/cisa-confirms-active-exploitation-of.html"
+    },
+    {
+      "title": "Shieldworkz: PHP2Shell update, first confirmed exploitation and OT vendor fallout (secondary)",
+      "url": "https://shieldworkz.com/blogs/php2shell-update-first-confirmed-exploitation-ot-vendor-fallout-and-the-ciso-response-plan"
+    },
+    {
+      "title": "Madaro: PHP2Shell security advisory and vendor tracker (secondary, updated 2026-11-03)",
+      "url": "https://madaro.co.uk/insights/php2shell"
+    },
+    {
+      "title": "Exploit-DB 52704: PHP2Shell RCE (listed by AEGIS; not opened)",
+      "url": "https://www.exploit-db.com/exploits/52704"
+    }
+  ],
+  "alertIds": [
+    "102d4669350f",
+    "3a90ae9e4919"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
