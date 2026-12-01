@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "EMERGENCY",
+  "title": "Linux kernel Fragnesia, Debian apache2, gpgme & SUSE packages — Threat Intelligence Update",
+  "headline": "Fragnesia (CVE-2026-46300), a Linux kernel local root flaw in CISA KEV since 2026-10-28 and used in PHP2Shell attack chains, saw its EPSS jump to 23.6%; unpatched hosts are overdue. The critical alert for Apache CVE-2011-3192 is not new: it is a 2011 flaw fixed long ago and is not in CISA KEV.",
+  "summary": "The material item is CVE-2026-46300 (Fragnesia), a Linux kernel XFRM ESP-in-TCP flaw that lets any local user gain root. CISA added it to KEV on 2026-10-28 (federal due date 2026-10-31) after it was chained with PHP flaws CVE-2026-109618/109619 to root web servers; Metasploit and Exploit-DB modules exist. Its EPSS rose from 0.03 to 0.24 in the AEGIS 2026-11-30 data, which is what triggered this alert; this is the first Linux briefing to cover it. The critical \"new exploitation\" alert for CVE-2011-3192 (Apache \"Range\" header DoS) is a feed artifact: the bug dates from August 2011, was exploited then, was fixed by Debian in 2011 (DSA-2298-1), and only re-surfaced because ENISA EUVD flagged it exploited on 2026-11-23 and Debian's tracker entry was re-ingested with a 2026-11-19 date. It is not in CISA KEV. Supported Debian releases ship apache2 2.4, which is not affected. The other alerts are lower risk: a gpgme double free (CVE-2026-129975, CVSS 8.1, EPSS 4.8%) with distro fixes out; an Apache OpenNLP 3.x deserialization flaw (CVE-2026-43825) that Debian marks not affected; and a DOMPurify XSS (CVE-2026-47423) bundled in SUSE's velociraptor package whose \"PoC\" is a detector script.",
+  "changes": [
+    "2026-11-30 21:43Z: AEGIS alert 91e30c4d85bb: EPSS for kernel CVE-2026-46300 rose from 0.03 to 0.236 (98.3rd percentile, EPSS 2026-11-30, per AEGIS daily brief 2026-11-30). KEV listing itself dates from 2026-10-28 (CISA, via SecurityAffairs and BleepingComputer) and is not new.",
+    "2026-11-30 21:43Z: AEGIS alerts 942bae9422e7 (critical, exploitation) and 3dd4767f04b7 (first PoC) for CVE-2011-3192 (Debian apache2). Source: ENISA EUVD marked EUVD-2011-3156 exploited on 2026-11-23. This is a re-surfacing of a 2011 flaw, not new exploitation; the listed PoCs (Metasploit apache_range_dos, Exploit-DB 17696) date from 2011.",
+    "2026-11-30 22:04Z: AEGIS alert 026491e62d29: EPSS for gpgme CVE-2026-129975 (Fedora) at 4.8% (92.7th percentile). AEGIS record lastModified 2026-11-30.",
+    "2026-11-30 22:04Z: AEGIS alert 4b70ec54f27f: EPSS for Apache OpenNLP CVE-2026-43825 (SUSE opennlp package) at 13.9% (97.2nd percentile).",
+    "2026-11-30 22:04Z: AEGIS alert 2c2eab18185d: first PoC listing for CVE-2026-47423 (DOMPurify XSS bundled in SUSE velociraptor). The listed repo is an XSS detector last updated 2026-06-04, not a new exploit.",
+    "2026-11-20: Debian uploaded gpgme1.0 security builds 1.18.0-3+deb12u1 (bookworm) and 1.24.2-3+deb13u1 (trixie), and 2.3.1-1 to unstable (Debian package tracker). That these fix CVE-2026-129975 is inferred, not confirmed."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-46300: CVSS 3.1 7.8, AV:L/PR:L (NVD via AEGIS, lastModified 2026-10-29); Red Hat Bugzilla severity high. CVE-2011-3192: CVSS 3.0 7.5 / v2 7.8 (NVD via Tenable), Red Hat v2 5.0; AEGIS record lacks CVSS. CVE-2026-129975: 3.1 8.1 (Red Hat, AEGIS lastModified 2026-11-30). CVE-2026-43825: Apache: Moderate (AEGIS 9.8 is advisory-level). CVE-2026-47423: 8.2 (GHSA via OSV)."
+    ],
+    [
+      "Attack vector / authentication",
+      "46300: local, any unprivileged user; uses user/network namespaces (default on most distros). In observed attacks it followed remote code execution via PHP2Shell. 3192: remote, unauthenticated HTTP request. 129975: crafted data processed by gpgme, AV:N/AC:H. 43825: app must deserialize untrusted OpenNLP 3.x SVM models. 47423: XSS needing user interaction."
+    ],
+    [
+      "Potential impact",
+      "46300: root on the host via page-cache writes to read-only files. 3192: memory/CPU exhaustion DoS of Apache 1.3/2.0/2.2.19 and earlier. 129975: memory corruption, possible code execution or crash. 43825: code execution only if a gadget chain is on the classpath. 47423: XSS in a web UI using DOMPurify 3.4.4."
+    ],
+    [
+      "Exploitation attempts",
+      "46300: CISA KEV listing; BleepingComputer (2026-10-29) cites Dream Security reporting ~25 servers rooted via the PHP2Shell chain and honeypot RCE observed by a researcher (secondary). 3192: exploited in the wild in August 2011 (NVD description); ENISA EUVD flag 2026-11-23 gives no new campaign detail seen. Others: none reported."
+    ],
+    [
+      "Successful compromise",
+      "46300: compromises reported by Dream Security via BleepingComputer (secondary, not independently verified). 3192: no 2026 compromise reported. 129975, 43825, 47423: none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "46300: Metasploit exploit/linux/local/cve_2026_46300_fragnesia, Exploit-DB 52591, public PoC since disclosure 2026-05-13 (Tenable). 3192: Metasploit auxiliary/dos/http/apache_range_dos, Exploit-DB 17696 and 18221, all from 2011. 129975: GitHub googlesky/CVE-2026-129975 and techdevfun/gpgme2shell (unvetted, 2026-11-22/24). 47423: detector repo only. 43825: none listed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "46300: CISA KEV, added 2026-10-28, due 2026-10-31 (AEGIS record; SecurityAffairs). 3192: NOT in CISA KEV (absent from AEGIS KEV mirror, catalog 2026.11.30, 1,810 entries; KEVIntel entry says not in CISA KEV). Others: not in KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-11-30: 3192 98.9% (99.96th pct, reflects a 2011 mass-exploited bug); 46300 23.6% (98.3rd); 43825 13.9% (97.2nd); 129975 4.8% (92.7th); 47423 0.41% (26.8th)."
+    ],
+    [
+      "Patch availability / priority",
+      "46300: kernel stable fixes; RHEL 8/9/10 and OpenShift 4.12-4.21 errata (34 RHSAs, from RHSA-2026:19521); mitigation blacklist esp4, esp6, rxrpc. Top priority, KEV due date passed. 3192: fixed in 2011 (Apache 2.2.20, Debian DSA-2298-1); no action on supported Debian. 129975: gpgme 2.3.1, RHSA-2026:102781, Debian and Azure Linux updates. 43825: OpenNLP 3.0.0-M4. 47423: DOMPurify 3.4.5."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux servers and container hosts on unpatched kernels (RHEL 8/9/10, OpenShift, Ubuntu, SUSE and others) - CVE-2026-46300",
+      "Any foothold (web shell, compromised account, container) becomes root; already used after PHP RCE to root web servers."
+    ],
+    [
+      "Internet-facing Apache httpd 2.2.19 or older (legacy/unsupported systems only) - CVE-2011-3192",
+      "Remote denial of service of web services."
+    ],
+    [
+      "Applications and mail/package tooling using gpgme before 2.3.1 - CVE-2026-129975",
+      "Crash or possible code execution when processing crafted signed or encrypted data."
+    ],
+    [
+      "SUSE/openSUSE velociraptor package with bundled DOMPurify 3.4.4 - CVE-2026-47423",
+      "XSS against users of the Velociraptor web console."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm all Linux kernels carry the CVE-2026-46300 fix (vendor errata); where not, blacklist and unload esp4, esp6 and rxrpc, and restrict unprivileged user namespaces. Prioritise internet-facing PHP/Apache servers and check them for web shells.",
+      "Immediately; CISA KEV due date 2026-10-31 already passed"
+    ],
+    [
+      "P2",
+      "Update gpgme packages (Debian, RHEL, Fedora, Azure Linux) for CVE-2026-129975.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Verify no legacy Apache 2.2.19 or older is exposed (e.g. nmap http-vuln-cve2011-3192); otherwise no action for CVE-2011-3192.",
+      "Within 30 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Apply SUSE velociraptor and opennlp package updates through normal patching; confirm whether any in-house app uses OpenNLP 3.x SvmDoccatModel.",
+      "Normal patch cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Red Hat Bugzilla 2477015 (46300) last modified 2026-10-27; Apache OpenNLP advisory 2026-07-06. Debian and Red Hat CVE pages for 3192 and 129975 not opened."
+    ],
+    [
+      "Release date",
+      "46300 disclosed 2026-05-13; 3192 2011-08-29; 43825 2026-07-06; 47423 2026-07-14; 129975 published 2026-11-23."
+    ],
+    [
+      "New CVEs",
+      "None new beyond 129975; PHP2Shell CVE-2026-109618/109619 are the initial-access pair for Fragnesia chains."
+    ],
+    [
+      "Affected-version changes",
+      "None seen."
+    ],
+    [
+      "CVSS changes",
+      "None; note AEGIS shows advisory-level 9.8/9.9 for 43825 and 47423 that do not match the per-CVE scores."
+    ],
+    [
+      "Exploitation intelligence",
+      "46300 exploited in chains (CISA KEV; Dream Security via press). 3192: EUVD flag only, no new campaign evidence."
+    ],
+    [
+      "KEV additions",
+      "None for this watch since 2026-10-28 (46300)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Distro kernel and package updates on vendor cadence; no specific date."
+    ]
+  ],
+  "limitations": "Could not open Debian security tracker CVE pages for CVE-2011-3192 and CVE-2026-129975, ENISA EUVD, Red Hat CVE page for 129975, GNU and Debian LTS announcements, or the CISA KEV catalog/JSON (KEV status from AEGIS KEV mirror 2026.11.30 and press). NVD pages did not render. PoC repos not inspected. Dream Security compromise figures are secondary. AEGIS record errors: 3192 published 2026-11-19 and missing CVSS/KEV context; 43825 and 47423 carry SUSE advisory-level scores and link to unrelated SUSE CVE pages.",
+  "judgment": "Confirmed: CVE-2026-46300 is in CISA KEV (2026-10-28) with public Metasploit modules, so unpatched Linux hosts are an active risk; this warrants EMERGENCY even though only the EPSS figure is new. Reported, not independently verified: the PHP2Shell compromise counts. CVE-2011-3192 is a 15-year-old, long-fixed DoS that is not KEV-listed; its critical alert is a data re-surfacing and needs no action on supported Debian. The gpgme, OpenNLP and DOMPurify items are routine patching.",
+  "sources": [
+    {
+      "title": "Red Hat Bugzilla 2477015: CVE-2026-46300 Fragnesia (vendor; opened)",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2477015"
+    },
+    {
+      "title": "SecurityAffairs: CISA adds Linux Kernel and VMware ESX flaws to KEV (2026-10-29)",
+      "url": "https://securityaffairs.com/202050/hacking/u-s-cisa-adds-linux-kernel-and-broadcom-vmware-esx-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "BleepingComputer: CISA warns of Fragnesia Linux flaw chained in PHP2Shell attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-fragnesia-linux-flaw-chained-in-php2shell-attacks/"
+    },
+    {
+      "title": "Tenable: Fragnesia (CVE-2026-46300) FAQ",
+      "url": "https://tenable.com/blog/fragnesia-cve-2026-46300-faq-about-new-linux-kernel-xfrm-esp-in-tcp-priv-esc"
+    },
+    {
+      "title": "Qualys ThreatPROTECT: Fragnesia (May 2026)",
+      "url": "https://threatprotect.qualys.com/2026/05/15/linux-kernel-local-privilege-escalation-vulnerability-exploited-in-attacks-fragnesia-cve-2026-46300/"
+    },
+    {
+      "title": "Red Hat CVE page CVE-2011-3192 (vendor; opened)",
+      "url": "https://access.redhat.com/security/cve/CVE-2011-3192"
+    },
+    {
+      "title": "OSV: CVE-2011-3192 (lists DSA-2298-1)",
+      "url": "https://osv.dev/vulnerability/CVE-2011-3192"
+    },
+    {
+      "title": "Tenable CVE-2011-3192",
+      "url": "https://tenable.com/cve/CVE-2011-3192"
+    },
+    {
+      "title": "CIRCL KEVIntel entry CVE-2011-3192 (not in CISA KEV)",
+      "url": "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/3a39c880-be07-4e7e-8e8e-804effaed4d5"
+    },
+    {
+      "title": "Debian security tracker: gpgme1.0 source package",
+      "url": "https://security-tracker.debian.org/tracker/source-package/gpgme1.0"
+    },
+    {
+      "title": "Debian package tracker: gpgme1.0 news",
+      "url": "https://tracker.debian.org/pkg/gpgme1.0/news/"
+    },
+    {
+      "title": "Apache OpenNLP security advisories (CVE-2026-43825)",
+      "url": "https://security.apache.org/projects/opennlp/"
+    },
+    {
+      "title": "oss-security: Apache OpenNLP CVE-2026-43825 (2026-07-06)",
+      "url": "https://openwall.com/lists/oss-security/2026/07/06/9"
+    },
+    {
+      "title": "Debian security tracker CVE-2026-43825",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-43825"
+    },
+    {
+      "title": "stack.watch CVE-2026-43825",
+      "url": "https://stack.watch/vuln/CVE-2026-43825/"
+    },
+    {
+      "title": "OSV: CVE-2026-47423 (DOMPurify)",
+      "url": "https://osv.dev/vulnerability/CVE-2026-47423"
+    }
+  ],
+  "alertIds": [
+    "91e30c4d85bb",
+    "942bae9422e7",
+    "3dd4767f04b7",
+    "026491e62d29",
+    "4b70ec54f27f",
+    "2c2eab18185d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
