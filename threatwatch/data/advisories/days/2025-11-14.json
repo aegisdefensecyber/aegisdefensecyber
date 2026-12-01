@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-11-14",
-  "count": 26,
+  "count": 27,
   "items": [
     {
       "id": "openSUSE-SU-2025:15735-1",
@@ -606,7 +606,7 @@
       "title": "PostgreSQL libpq undersizes allocations, via integer wraparound",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-12818.json",
       "released": "2025-11-14T14:01:19Z",
-      "updated": "2026-11-16T22:27:07Z",
+      "updated": "2026-12-01T01:12:01Z",
       "cves": [
         "CVE-2025-12818"
       ],
@@ -616,9 +616,8 @@
         "Azure Linux",
         "rust",
         "postgresql",
-        "azl4 libecpg 0:16.4-6.azl4",
-        "azl4 libpq 0:18.0-6.azl4",
-        "azl4 rust 0:1.99.0-2.azl4"
+        "libpq",
+        "azl4 libecpg 0:16.4-6.azl4"
       ],
       "fix": [
         {
@@ -636,6 +635,38 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2025-12817",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL CREATE STATISTICS does not check for schema CREATE privilege",
+      "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-12817.json",
+      "released": "2025-11-14T14:01:24Z",
+      "updated": "2026-12-01T01:11:49Z",
+      "cves": [
+        "CVE-2025-12817"
+      ],
+      "sev": "LOW",
+      "cvss": 3.1,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libecpg",
+        "azl4 libpq 0:18.0-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:14.20-1.cbl2:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:16.11-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-01"
     },
     {
       "id": "BIT-elk-2025-37734",
