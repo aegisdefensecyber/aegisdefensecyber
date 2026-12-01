@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "ChromeOS LTS and Browser Watch (no new vendor activity) — Threat Intelligence Update",
+  "headline": "No new material threat to browsers, mobile or desktop since the 28 Nov briefing. The 29 Nov ChromeOS LTS alert re-reports the 27 Nov LTS-150 update (same 25 CVEs, same release time), and the other alerts in this watch are Google Cloud, PHP and VMware vCenter items matched only via the vendor name Google.",
+  "summary": "AEGIS raised 10 high-level alerts for this watch between 28 Nov and 30 Nov. The ChromeOS alert of 29 Nov 02:55Z (ae591184ed3c) points to the same Chrome Releases post that was briefed on 28 Nov: AEGIS advisory data shows one 'Long Term Support Channel Update for ChromeOS' item, released 2026-11-27T18:52:47Z, with the identical 25-CVE list (including KEV-listed CVE-2026-125350). AEGIS advisory feeds for 28 Nov to 1 Dec contain no newer Chrome Releases post. The remaining 9 alerts concern products outside this watch: CVE-2026-123903 (EPSS jump) is a VMware vCenter authentication bypass; CVE-2026-115560 and CVE-2026-126714 (first PoC and EPSS jumps) are PHP session-handling flaws; and bulletins GCP-2026-070/072/079/085 cover PHP, Google Brotli and VMware vCenter in Google Cloud. They are assessed in the Cloud platforms briefing. The only standing action for this watch is the existing one: confirm LTS-150 ChromeOS devices are on 150.0.7871.290 (platform 16700.71.0).",
+  "changes": [
+    "2026-11-29 02:55Z: AEGIS raised 'New advisory: Long Term Support Channel Update for ChromeOS' (alert ae591184ed3c, 25 CVEs). AEGIS advisory data ties it to the post released 2026-11-27T18:52:47Z with the same 25 CVEs already briefed on 28 Nov (alert 307c4b2df0ad). This is a repeat alert, not a new release.",
+    "2026-11-28 17:10Z: EPSS for CVE-2026-123903 rose to 9.2% (alert 879809f7b808). The AEGIS record labels the vendor 'Google Cloud', but the CVE is a VMware vCenter (Broadcom) authentication bypass, CVSS 9.8. It does not affect browsers, mobile or desktop; see the Cloud platforms briefing.",
+    "2026-11-30 22:04Z: First public PoC and EPSS jump alerts for CVE-2026-115560 (EPSS 86.6%) and CVE-2026-126714 (alerts cda0c3859ed9, 68ab194d16a9, fb5df15bf280, 7c69e2e60791). Both are PHP session-handling RCE flaws (PHP before 8.2.36/8.3.37/8.4.28/8.5.13) that AEGIS lists under vendor 'Google Cloud'. They are not browser, mobile or desktop flaws.",
+    "2026-11-30 21:54Z: Google Cloud bulletins GCP-2026-070 and -072 (PHP CVE-2026-109618/-109619), GCP-2026-079 (Brotli CVE-2026-111497) and GCP-2026-085 (VMware vCenter CVE-2026-123890) re-alerted under this watch (alerts 7cd3788dd3cb, 62b9d7bef65f, be13d1c9e041, 050cfe56afcf). This is the same watchlist mis-match noted on 28 Nov."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "No new in-scope CVEs. The 25 CVEs in the repeated LTS-150 alert are unchanged; for example CVE-2026-125350 CVSS 3.1 8.8 (AEGIS record, last modified 2026-11-11) and CVE-2026-126885 9.6 (last modified 2026-11-13). Out of scope: CVE-2026-123903 9.8 (vCenter, last modified 2026-11-30); CVE-2026-115560 and -126714 CVSS 4.0 9.2 (PHP, last modified 2026-11-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "In-scope Chromium flaws: network, crafted web page, user interaction required, no authentication. Some (e.g. CVE-2026-106393) also need an already-compromised renderer."
+    ],
+    [
+      "Potential impact",
+      "Unchanged from 28 Nov: renderer code execution, sandbox escape for some flaws, and cross-origin data leaks on ChromeOS LTS devices not yet on 16700.71.0."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-125350 remains listed as exploited (CISA KEV, Google Project Zero 0-day tracking, ENISA EUVD, per AEGIS). No new exploitation reports for any in-scope CVE were found."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No source read reports compromise of ChromeOS LTS devices specifically."
+    ],
+    [
+      "Public PoC / exploit",
+      "No new PoC for an in-scope CVE. The new PoC alerts (CVE-2026-115560, -126714) concern PHP, not browsers; AEGIS lists unvetted GitHub repositories for them."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "No new KEV additions for this watch. CVE-2026-125350: CISA KEV added 2026-11-10, due 2026-11-24 (AEGIS). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-11-30: CVE-2026-125350 0.068 (94.8th percentile, unchanged); CVE-2026-126885 0.00462 (32.0th). Out of scope: CVE-2026-123903 0.0923 (96.1th); CVE-2026-115560 0.866 (99.8th); CVE-2026-126714 0.316 (98.7th)."
+    ],
+    [
+      "Patch availability / priority",
+      "ChromeOS LTS-150 150.0.7871.290 (platform 16700.71.0) available since 2026-11-27; ChromeOS stable 16868.29.0 since 2026-11-23. No new patch. Priority routine, beyond finishing the LTS-150 rollout started after the 28 Nov briefing."
+    ]
+  ],
+  "affected": [
+    [
+      "ChromeOS devices on the LTS-150 channel not yet at 16700.71.0",
+      "Renderer code execution via KEV-listed CVE-2026-125350 and other Chromium flaws (unchanged since the 28 Nov briefing)"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Finish the 28 Nov action: confirm in the Google Admin console that LTS-150 ChromeOS devices report 150.0.7871.290 / 16700.71.0, and force reboots on devices that are behind.",
+      "Recommended target: within 7 days"
+    ],
+    [
+      "P3",
+      "Fix the watchlist so vendor 'Google' items from Google Cloud bulletins, and CVEs AEGIS labels 'Google Cloud' (PHP, VMware vCenter), stop matching this watch. Also deduplicate repeated Chrome Releases alerts for the same post.",
+      "Recommended target: next watchlist maintenance"
+    ],
+    [
+      "Note",
+      "Targets are AEGIS recommendations. The CISA KEV due date for CVE-2026-125350 (2026-11-24) has passed and binds only FCEB agencies.",
+      "—"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None found. AEGIS advisory feeds for 28 Nov to 1 Dec contain no new Chrome Releases item."
+    ],
+    [
+      "Release date",
+      "LTS-150 update: 2026-11-27. ChromeOS stable 16868.29.0: 2026-11-23."
+    ],
+    [
+      "New CVEs",
+      "None for browsers, mobile or desktop in this window."
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None for in-scope CVEs"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reports. CVE-2026-125350 remains KEV-listed."
+    ],
+    [
+      "KEV additions",
+      "None for this watch"
+    ],
+    [
+      "Next scheduled vendor release",
+      "ChromeOS stable and LTS updates follow Chrome's release train. No fixed date is published."
+    ]
+  ],
+  "limitations": "The 27 Nov Chrome Releases LTS post could not be reopened this run (fetch permission timed out) and the LTS label page returned a stale 2025 index. The 'repeat alert' finding rests on AEGIS advisory data (same title, release time and 25 CVEs) and on the 28 Nov briefing, which read the post. Out-of-scope CVEs were classified from their AEGIS records only; Broadcom, PHP and Google Cloud pages were not opened. Brotli CVE-2026-111497 (KEV) is a library flaw; AEGIS lists no browser among affected products, and Chrome's exposure was not checked.",
+  "judgment": "Confirmed: there is no new vendor release, CVE, KEV addition or exploitation report for browsers, mobile or desktop since the 28 Nov briefing. The 29 Nov ChromeOS alert repeats the 27 Nov LTS-150 post. The high-scoring EPSS and PoC signals in this window belong to VMware vCenter and PHP and reach this watch only through the vendor-name match; they are covered in the Cloud platforms briefing. Priority is ROUTINE; the only open action is finishing the LTS-150 rollout.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Long Term Support Channel Update for ChromeOS (2026-11-27), read for the 28 Nov briefing, not reopened this run",
+      "url": "https://chromereleases.googleblog.com/2026/11/long-term-support-channel-update-for_01009121915.html"
+    },
+    {
+      "title": "HelenTech: ChromeOS LTS 150 minor update (11 Nov 2026, prior LTS build 150.0.7871.289)",
+      "url": "https://helentech.jp/?p=93483"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-125350",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-125350"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123903",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123903"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115560",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115560"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-126714",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-126714"
+    }
+  ],
+  "alertIds": [
+    "ae591184ed3c",
+    "879809f7b808",
+    "cda0c3859ed9",
+    "68ab194d16a9",
+    "fb5df15bf280",
+    "7c69e2e60791",
+    "7cd3788dd3cb",
+    "62b9d7bef65f",
+    "be13d1c9e041",
+    "050cfe56afcf"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
