@@ -60,4 +60,57 @@ Former Philippine president Rodrigo Duterte, 81, pleaded not guilty to all three
 
 ---
 
-2 draft(s).
+## GI-2026-0036 — Canada detects suspected AI-enabled intrusion on federal networks; Global Affairs export-permit system NEXCOL breached
+
+**HIGH** · Confirmed · Cybersecurity · North America · Canada · event 2026-11-30 · trend Escalating
+
+Canada's federal Office of the Chief Information Officer said on 30 November 2026 that it had detected unauthorized activity on government networks over the past several weeks, which officials believe is linked to malicious actors using AI-enabled tools, and warned that some public-facing government websites and services may be temporarily taken offline as a precaution while security patches are applied. The same day Foreign Affairs Minister Anita Anand confirmed that New Export Controls Online (NEXCOL), the Global Affairs Canada system used to apply for export and arms import permits, had been breached. The department became aware of the breach on 25 November, took the system offline and restored it on 28 November, and is contacting affected users with the Canadian Centre for Cyber Security. The government has not named the attackers, said what evidence points to AI tools, or said whether any data was accessed.
+
+**Confirmed facts**
+- The Canadian government said it had detected unauthorized activity on its networks over the past several weeks, which officials link to malicious actors using AI-enabled tools. [1][2][3]
+- The Office of the Chief Information Officer warned that some public-facing government websites and services may be temporarily taken offline as a precaution while security patches are applied. [1][2]
+- Foreign Affairs Minister Anita Anand confirmed that Global Affairs Canada's New Export Controls Online (NEXCOL) system was breached; the department became aware of it on 25 November, took the system offline and restored services on 28 November. [1][2]
+- Global Affairs Canada is working with the Canadian Centre for Cyber Security and is contacting affected NEXCOL users. [1][2]
+
+**Reported claims**
+- NEXCOL is the web application through which companies apply for export permits, arms import permits and related certificates; a federal procurement record describes it as mission-critical and it handled 5,724 export permit applications in 2025. _(attributed to The Hacker News, citing a federal procurement record and Global Affairs Canada's annual report)_ [2]
+- Neither the minister's nor the OCIO's statement says what evidence points to the use of AI tools, and the government has not said whether any information was accessed or stolen. _(attributed to The Hacker News reporting)_ [2]
+
+**Priority rationale:** HIGH: a G7 government has confirmed a breach of a sensitive export-controls system and ongoing unauthorized activity across federal networks, with possible further service outages; the scope, data impact and attribution are not yet known.
+
+**Sources**
+1. Help Net Security, "Canada warns public websites could go offline after detecting AI-enabled cyberattack" (2026-12-01) https://www.helpnetsecurity.com/2026/12/01/canada-ai-cyberattack-nexcol-breach/
+2. The Hacker News, "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack" (2026-12-01) https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html
+3. CTV News (Reuters), "Canada detects AI-enabled cyber intrusion, may take public websites offline" (2026-11-30) https://www.ctvnews.ca/politics/article/canada-detects-ai-enabled-cyber-intrusion-may-take-public-websites-offline/ — republished from Reuters
+
+---
+
+## GI-2026-0037 — Rare daytime Russian missile and drone attack on Kyiv kills four as the capital's Dnipro bridges are closed
+
+**MODERATE** · Reported · Military · Europe · Ukraine, Russia · event 2026-12-01 · trend Escalating
+
+Russia launched a drone and missile attack on Kyiv and other Ukrainian cities on 1 December 2026, including a rare daytime strike on the capital after President Volodymyr Zelenskyy warned of a possible missile attack. Kyiv authorities closed the bridges over the Dnipro for several hours and people sheltered in metro stations. AP, citing Ukrainian officials, reported four people killed and 13 injured in Kyiv and five killed and more than 20 wounded nationwide, including one killed when a residential building partly collapsed in Zaporizhzhia. Overnight, Ukraine's air force reported 105 drones launched, and energy attacks caused power outages in nine regions. Russia's Defense Ministry said it struck energy and transport infrastructure in the Dnipropetrovsk and Odesa regions.
+
+**Confirmed facts**
+- Kyiv's bridges over the Dnipro were closed after Zelenskyy warned of a possible Russian missile attack on 1 December, and people sheltered in metro stations. [1][3]
+- A Russian strike on Zaporizhzhia early on 1 December killed one person and injured others when a residential building was hit. [1][3]
+- Two people, including a child, were injured in Odesa. [1][3]
+- Explosions and fires were reported in Kyiv on 1 December during the Russian attack. [1][2]
+
+**Reported claims**
+- Four people were killed and 13 injured in Kyiv, and five killed and more than 20 wounded across Ukraine, in the 1 December drone and missile attack. _(attributed to Ukrainian officials (as reported by AP))_ [1]
+- A large fire broke out at a non-residential building, which the city military administration called a warehouse, in Kyiv's Sviatoshynskyi district, and drone debris fell on an infrastructure facility in the Podilskyi district. _(attributed to Kyiv Mayor Vitali Klitschko and the Kyiv City Military Administration (as reported by the Kyiv Independent))_ [2]
+- Ukraine's air force said Russia launched 105 drones overnight, of which 76 were downed or suppressed by 8 a.m. _(attributed to Ukrainian Air Force (as reported by the Kyiv Independent))_ [3]
+- Energy attacks caused power outages in nine regions. _(attributed to Deputy Energy Minister Artem Nekrasov (as reported by AP))_ [1]
+- Russian forces struck energy and transport infrastructure in the Dnipropetrovsk and Odesa regions that it said served Ukraine's military industry, and 408 Ukrainian drones were downed overnight over Russia, Crimea and the Black Sea. _(attributed to Russian Defense Ministry (as reported by AP))_ [1]
+
+**Priority rationale:** MODERATE: a deadly and unusual daytime strike on the capital that closed its bridges, part of an established and intensifying pattern of Russian strikes on Ukrainian cities and energy; the toll is so far limited.
+
+**Sources**
+1. CP24 (AP), "Russian aerial attack on Kyiv and other areas of Ukraine kills 5, wounds more than 20 others" (2026-12-01) https://www.cp24.com/news/world/2026/12/01/russian-aerial-attack-on-kyiv-and-other-areas-of-ukraine-kills-5-wounds-more-than-20-others/ — republished from AP
+2. The Kyiv Independent, "Fires reported at warehouse, near critical infrastructure in Kyiv amid Russian drone attack" (2026-12-01) https://kyivindependent.com/fires-reported-at-warehouse-near-critical-infrastructure-in-kyiv-amid-russian-drone-attack/
+3. The Kyiv Independent, "Russian attacks kill 6, injure 49 across Ukraine over past day" (2026-12-01) https://kyivindependent.com/russian-attacks-kill-6-injure-49-across-ukraine-over-past-day/
+
+---
+
+4 draft(s).
