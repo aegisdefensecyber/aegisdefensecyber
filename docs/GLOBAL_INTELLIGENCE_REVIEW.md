@@ -60,4 +60,59 @@ Former Philippine president Rodrigo Duterte, 81, pleaded not guilty to all three
 
 ---
 
-2 draft(s).
+## GI-2026-0038 — UN human rights office finds reasonable grounds to believe Israel committed war crimes, and possibly crimes against humanity, in Lebanon
+
+**MODERATE** · Confirmed · Humanitarian · Middle East · Lebanon, Israel · event 2026-12-01 · trend Stable
+
+On 1 December 2026 the UN human rights office (OHCHR) published a report saying it found reasonable grounds to believe Israel committed war crimes in its war with Hezbollah in Lebanon since March 2026, and that its conduct may have amounted to crimes against humanity, including the forcible transfer of hundreds of thousands of civilians in southern Lebanon. The report says Israeli airstrikes appeared to deliberately target journalists and medical first responders, and recommends criminal investigations. It also cites Hezbollah attacks on northern Israel that could amount to war crimes. Israel rejected the report as biased. A ceasefire has held since June, but Israeli forces still occupy a large part of southern Lebanon and UNIFIL's mandate ends at the end of 2026.
+
+**Confirmed facts**
+- The UN human rights office published a report on 1 December 2026 saying it found reasonable grounds to believe Israel committed war crimes in Lebanon since March 2026, and that its conduct may have amounted to crimes against humanity. [1][2]
+- The report says UN investigators found signs that Israeli strikes targeted journalists and medical first responders, including Red Cross staff and paramedics. [1][2]
+- Israel rejected the report, calling it biased. [1][2]
+- UNIFIL's mandate in Lebanon ends at the end of 2026. [1][2]
+
+**Reported claims**
+- The report covers March to June 2026, found that Israeli attacks killed at least 3,798 people in that period, including 247 children and 133 medical workers, and is based on interviews with more than 350 people. _(attributed to UN human rights office report (as reported by Al Jazeera, citing AFP and Reuters))_ [1]
+- Israel may have committed crimes against humanity by forcibly transferring hundreds of thousands of civilians in southern Lebanon, and dozens of Shiite-majority villages were emptied and demolished. _(attributed to UN human rights office report (as reported by AP))_ [2]
+- Israel used scorched earth tactics to collectively punish an entire civilian population. _(attributed to UN High Commissioner for Human Rights Volker Turk (as reported by AP))_ [2]
+- Hezbollah carried out indiscriminate and targeted attacks on northern Israel that could amount to war crimes. _(attributed to UN human rights office report (as reported by AP))_ [2]
+- More than 4,000 people have been killed by Israeli strikes in Lebanon since 2 March, about 1.2 million were displaced at the height of the conflict and about 300,000 remain displaced. _(attributed to Lebanese health ministry and other figures (as reported by AP))_ [2]
+- The report is nothing more than an ode to Hezbollah. _(attributed to Israel's ambassador in Geneva, Jonathan Peled (as reported by AP))_ [2]
+
+**Priority rationale:** MODERATE: a significant legal and diplomatic finding about a conflict with large civilian harm, but the report is not legally binding and the ceasefire has held since June.
+
+**Sources**
+1. Al Jazeera (AFP, Reuters), "UN investigation says Israel committed war crimes in Lebanon" (2026-12-01) https://www.aljazeera.com/news/2026/12/1/un-says-israel-may-have-committed-war-crimes-in-lebanon-since-march-2026 — republished from AFP/Reuters — state-affiliated
+2. Live 5 News (AP), "UN says it believes Israel may have committed crimes against humanity in Lebanon" (2026-12-01) https://www.live5news.com/2026/12/01/un-says-it-believes-israel-may-have-committed-crimes-against-humanity-lebanon/ — republished from AP
+
+---
+
+## GI-2026-0039 — Kim Jong Un holds talks with Xi Jinping in Beijing on North Korea's first state visit to China since 1982
+
+**MODERATE** · Confirmed · Geopolitical · Asia-Pacific · North Korea, China · event 2026-12-01 · trend Stable
+
+North Korean leader Kim Jong Un arrived in Beijing by armoured train on 1 December 2026 for his first state visit to China, the first by a North Korean leader since Kim Il Sung in 1982, and held talks with Xi Jinping after a welcome ceremony at the Great Hall of the People. He travelled with Foreign Minister Choe Son Hui, senior party secretary Jo Yong Won and his wife Ri Sol Ju. No agreements have been reported. Chinese state media quoted Xi as calling for practical cooperation, including cross-border infrastructure. South Korean officials expect Kim to return on Thursday and observers are watching whether the visit carries a message to Washington after North Korea rebuffed US approaches for talks.
+
+**Confirmed facts**
+- Kim Jong Un left Pyongyang by private train on the evening of 30 November for his first state visit to China and arrived in Beijing on 1 December. [1][2][3]
+- Kim met Xi in Beijing on 1 December. [1][2]
+- It is the first state visit to China by a North Korean leader since Kim Il Sung's in 1982. [1][2]
+- Foreign Minister Choe Son Hui, party secretary Jo Yong Won and Kim's wife Ri Sol Ju accompanied him. [1][2][3]
+- South Korean officials expect Kim to return home on Thursday. [2][3]
+
+**Reported claims**
+- Xi held a welcome ceremony for Kim at the Great Hall of the People at 4:30 p.m., followed by a summit and a state banquet. _(attributed to Chinese state broadcaster CCTV (as reported by Korea JoongAng Daily))_ [2]
+- The delegation also includes Kim Yo Jong, Vice Foreign Minister Kim Myong Su and several senior party officials. _(attributed to South Korea's Unification Ministry (as reported by Korea JoongAng Daily))_ [2]
+- Talks were expected to cover economic cooperation and coordination between Beijing and Pyongyang before Xi attends the G20 summit in the United States. _(attributed to The Korea Times)_ [1]
+
+**Priority rationale:** MODERATE: a symbolically significant shift in a nuclear-armed state's main alliance, but no agreements or military moves have been announced.
+
+**Sources**
+1. The Korea Times, "Kim, Xi hold talks in Beijing on 1st state visit" (2026-12-01) https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261201/kim-xi-hold-talks-in-beijing-on-1st-state-visit
+2. Korea JoongAng Daily, "Kim Jong-un meets Xi Jinping in Beijing on North Korea's first state visit in 44 years" (2026-12-01) https://www.koreajoongangdaily.com/korea/kim-jongun-meets-xi-jinping-in-beijing-on-north-koreas-first-state-visit-in-44-years/12999949
+3. Yahoo News (AFP), "North Korea's Kim Jong Un in China for state visit with Xi" (2026-12-01) https://www.yahoo.com/news/world/articles/north-koreas-kim-jong-un-044628466.html — republished from AFP
+
+---
+
+4 draft(s).
