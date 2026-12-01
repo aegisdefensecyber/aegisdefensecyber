@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "HIGH",
+  "title": "Google Cloud PHP Session Flaws (GCP-2026-090) and Amazon Linux 2 PoC Alerts — Threat Intelligence Update",
+  "headline": "Public PoCs are now listed for two critical PHP session flaws that Google Cloud covers in bulletin GCP-2026-090, CVE-2026-126714 (phpAfterShell) and CVE-2026-115560, and AEGIS EPSS for CVE-2026-115560 is 86.6%. Neither flaw is KEV-listed or confirmed exploited. The GCP-2026-070/-072/-079/-085 alerts are repeats again, and the three Amazon Linux 2 PoC alerts look like mis-attributions.",
+  "summary": "The material new item is GCP-2026-090 (Critical, published 2026-11-20, with a 2026-11-23 update note). It covers two PHP session-handling flaws that can lead to unauthenticated code execution when the application contains a suitable gadget chain. Both are fixed in PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13. Google says App Engine Standard (PHP 8.2-8.5) and Cloud Run and Cloud Run functions with automatic base image updates receive patched runtimes, released 2026-11-21. Self-built containers, App Engine Flexible, Cloud Run jobs and worker pools, Cloud Functions 1st gen and pinned deployments must be rebuilt and redeployed. Google's interim mitigation is session.upload_progress.enabled = 0. On 2026-11-30, AEGIS added the first PoC listings for both CVEs (unvetted) and recorded EPSS jumps. Google's bulletin makes no exploitation statement, and AEGIS shows neither CVE in KEV. AEGIS also raised GCP-2026-070, -072, -079 and -085 as new for a third time. Their content has not changed since the 2026-11-28 briefing. The Amazon Linux 2 alerts for CVE-2026-46595, -56852 and -96760 stem from a CERT-Bund advisory about IBM Concert that lists Amazon Linux 2. These are Go and Python library flaws with low EPSS, and Amazon's own status could not be checked.",
+  "changes": [
+    "2026-11-20 (updated 2026-11-23): Google published GCP-2026-090 (Critical) for PHP CVE-2026-126714 and CVE-2026-115560. The 2026-11-23 note adds the patched PHP runtime versions for App Engine, Cloud Run and Cloud Run functions. Patched runtimes were released 2026-11-21. The 2026-11-28 briefing did not cover this bulletin (Google Cloud security bulletin feed).",
+    "2026-11-30 22:04Z: AEGIS listed the first public PoCs for CVE-2026-115560 (alert f1a8820dbb90; 13 GitHub repositories, e.g. googlesky/CVE-2026-115560) and CVE-2026-126714 (alert c37c54d3d74e; 6 repositories, e.g. tani2shell/phpaftershell-lab). All are unvetted. Several of the repositories are dated 2026-11-19 to 2026-11-25, so AEGIS's 'first' reflects when it first saw them, not when they were published.",
+    "2026-11-30 22:04Z: AEGIS recorded EPSS jumps (alerts 39b2ab06375b, d82242595baa). In the AEGIS EPSS file dated 2026-11-30, CVE-2026-115560 is 0.86584 (99.82nd percentile) and CVE-2026-126714 is 0.31600 (98.69th percentile).",
+    "2026-11-30 21:54Z: AEGIS raised 'new advisory' alerts for GCP-2026-070, -072, -079 and -085 for a third time (alerts b8c3b594c3de, 7aebd36c909a, 6c5e61ea9b01, 2be194150d18). AEGIS stamped all four as updated 2026-11-30T20:05:54Z. The Google feed shows the same publication dates as before (2026-10-21/28, 2026-10-24, 2026-11-05, 2026-11-19) and no new content. These are repeat alerts.",
+    "2026-11-30 22:04Z: AEGIS raised first-PoC alerts for CVE-2026-46595 (fa70c5579963), CVE-2026-56852 (4a0a9b922290) and CVE-2026-96760 (118558f4a3e0), tagged Amazon Linux 2. AEGIS ties all three to CERT-Bund WID-SEC-W-2026-4738 ('IBM Concert: Mehrere Schwachstellen', updated 2026-11-29), which lists Amazon Linux 2 among its products. No AWS or ALAS advisory is in the AEGIS records."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-115560 and CVE-2026-126714 (PHP): CVSS 4.0 9.2 Critical from security@php.net (AEGIS records, last modified 2026-11-22). CVE-2026-96760 (Authlib): CVSS 3.1 9.8 (AEGIS, last modified 2026-11-11). CVE-2026-46595 at 9.1 and CVE-2026-56852 at 9.9 are AEGIS scores attributed to a 'Red Hat advisory', with no NVD record. They appear to come from unrelated bundled RHSAs and are unreliable."
+    ],
+    [
+      "Attack vector / authentication",
+      "PHP: network, no authentication. CVE-2026-115560 needs session upload progress enabled and a serializer mismatch (AC:H/AT:P). CVE-2026-126714 needs the default files session handler, attacker-influenced session data and an interrupted write (AT:P). Authlib CVE-2026-96760: network, unauthenticated JWS signature bypass in apps using deserialize_json."
+    ],
+    [
+      "Potential impact",
+      "PHP: object injection that can lead to remote code execution when the application has a suitable gadget chain, otherwise session corruption or denial of service (Google bulletin, PHP descriptions). Authlib: forged JWS payloads accepted as verified, which can bypass authentication. CVE-2026-56852 (golang.org/x/text): an infinite loop, so denial of service, per the description in AEGIS data."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in the sources read. Google's GCP-2026-090 makes no statement on active exploitation. AEGIS shows no exploitation reports for any of the five CVEs (inTheWild false). The EPSS rise is a model forecast, not evidence of attacks."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any of the five CVEs. Google's bulletin feed contains no exploitation statement for GCP-2026-070 to -090."
+    ],
+    [
+      "Public PoC / exploit",
+      "Per AEGIS, all unvetted. CVE-2026-115560 has 13 GitHub repositories. Some predate the 2026-11-19 CVE publication and may be repurposed PHP2Shell tooling. CVE-2026-126714 has 6 GitHub labs. CVE-2026-96760 has 2 repositories. CVE-2026-46595 has 1 repository whose content is unknown. The single CVE-2026-56852 'PoC' (katekeiroz-dev/golang-x-text) is described as a fix backport, not an exploit."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None of the five CVEs is in CISA KEV per AEGIS records. The CISA catalog page and VulnCheck KEV were not checked directly. The repeat-alert CVEs remain KEV-listed, as covered in the 2026-11-28 briefing."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-11-30): CVE-2026-115560 0.86584 (99.82nd percentile); CVE-2026-126714 0.31600 (98.69th); CVE-2026-56852 0.00609 (43.4th); CVE-2026-46595 0.00602 (42.9th); CVE-2026-96760 0.00429 (28.9th)."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP: fixed in 8.2.36, 8.3.37, 8.4.28 and 8.5.13. PHP 8.1 and earlier get no fix. Google-patched runtimes were released 2026-11-21, and other workloads must be rebuilt and redeployed. Mitigation: session.upload_progress.enabled = 0, or an external session store. Priority: high for PHP. Authlib: upgrade past 1.8.0. Amazon Linux status unverified, low priority."
+    ]
+  ],
+  "affected": [
+    [
+      "PHP apps on App Engine Flexible, Cloud Run jobs and worker pools, Cloud Functions 1st gen, pinned runtimes and self-built containers on Google Cloud",
+      "Possible unauthenticated code execution in web applications. These workloads are not patched automatically and need a rebuild and redeploy (GCP-2026-090)."
+    ],
+    [
+      "App Engine Standard PHP 8.2-8.5 and Cloud Run or Cloud Run functions with automatic base image updates",
+      "Google ships the patched runtimes. Residual risk is limited to deployments that have not picked up the 2026-11-21 runtimes (GCP-2026-090)."
+    ],
+    [
+      "PHP 7.2 to 8.1 runtimes (end of life)",
+      "No upstream fix will be released. They stay exposed unless upgraded to PHP 8.2 or later or mitigated (GCP-2026-090)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory PHP workloads on Google Cloud. Rebuild and redeploy every one not on automatic runtime updates with PHP 8.2.36, 8.3.37, 8.4.28 or 8.5.13. Until then, set session.upload_progress.enabled = 0 where upload progress is not needed.",
+      "Recommended target: within 72 hours"
+    ],
+    [
+      "P1",
+      "Migrate or isolate PHP 8.1 and older workloads, which will not be patched. Where feasible, move sessions from the files handler to Redis, Memcache or a database.",
+      "Recommended target: within 7 days"
+    ],
+    [
+      "P2",
+      "Confirm that App Engine Standard and auto-updating Cloud Run services are running the 2026-11-21 patched runtimes, for example by redeploying or checking the runtime version.",
+      "Recommended target: within 7 days"
+    ],
+    [
+      "P3",
+      "Check Python services, including any on Amazon Linux, for Authlib 1.8.0 or older (CVE-2026-96760), and check Amazon's ALAS status for CVE-2026-46595, -56852 and -96760 before acting on the AEGIS Amazon Linux 2 tag.",
+      "Recommended target: within 14 days"
+    ],
+    [
+      "P3",
+      "AEGIS pipeline: suppress repeat 'new advisory' alerts when only the GCP feed timestamp changes. Do not treat CERT-Bund product lists as vendor attribution.",
+      "Recommended target: next feed maintenance"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GCP-2026-090: published 2026-11-20 with an in-text 2026-11-23 update. GCP-2026-070 was last updated 2026-10-28. GCP-2026-072, -079 and -085 show no updates."
+    ],
+    [
+      "Release date",
+      "GCP-2026-090: 2026-11-20. Patched Google PHP runtimes: 2026-11-21. PHP CVEs published 2026-11-19."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-115560 and CVE-2026-126714 are new to this watch. Feed bulletins GCP-2026-086 to -089 (VMware Aria, nginx, GKE) were seen but not triaged here."
+    ],
+    [
+      "Affected-version changes",
+      "None since GCP-2026-090's 2026-11-23 update."
+    ],
+    [
+      "CVSS changes",
+      "None. NVD status for both PHP CVEs is Awaiting Analysis (AEGIS)."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported for the PHP session flaws. Watch for KEV listing, given the EPSS of 0.866."
+    ],
+    [
+      "KEV additions",
+      "None for the CVEs covered (AEGIS)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Google Cloud bulletins are released as needed. PHP releases follow the PHP project schedule."
+    ]
+  ],
+  "limitations": "WebFetch permission timed out, so the Google bulletins page, the ALAS pages for CVE-2026-46595, -56852 and -96760, the CISA KEV catalog and the PHP GHSAs were not opened. Google content comes from its security bulletin Atom feed, which was read. Amazon Linux status is unverified. The Amazon attribution and the 9.1/9.9 scores rest only on AEGIS data. PoC repositories were not inspected. GCP-2026-086 to -089 were triaged out as not part of these events.",
+  "judgment": "Confirmed: Google rates GCP-2026-090 Critical and has published fixes and mitigations, but makes no exploitation statement, and neither PHP CVE is KEV-listed per AEGIS. Reported only by AEGIS data: unvetted PoC listings and EPSS forecasts of 0.866 and 0.316, which justify prompt patching but are not evidence of attacks. The GCP-2026-070/-072/-079/-085 alerts are repeats with no new content, and the Amazon Linux 2 alerts look like a watchlist mis-attribution via a CERT-Bund IBM advisory.",
+  "sources": [
+    {
+      "title": "Google Cloud security bulletins Atom feed (GCP-2026-070 to GCP-2026-090)",
+      "url": "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115560",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115560"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-126714",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-126714"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-46595",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-46595"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-56852",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-56852"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-96760",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-96760"
+    },
+    {
+      "title": "CERT-Bund WID-SEC-W-2026-4738 (as recorded in AEGIS data; not opened)",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4738"
+    }
+  ],
+  "alertIds": [
+    "f1a8820dbb90",
+    "c37c54d3d74e",
+    "39b2ab06375b",
+    "d82242595baa",
+    "b8c3b594c3de",
+    "7aebd36c909a",
+    "6c5e61ea9b01",
+    "2be194150d18",
+    "fa70c5579963",
+    "4a0a9b922290",
+    "118558f4a3e0"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "pending"
+  },
+  "corrections": []
+}
