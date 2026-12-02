@@ -26,6 +26,10 @@ from tw.validate import validate_brief, validate_month, validate_relationships  
 from tw.catalog import validate_record  # noqa: E402
 from tw.detections import load_reviews  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
+from tw import scoring  # noqa: E402
+
+SIGNIFICANCE_PROBLEMS: list[str] = []  # filled by threatwatch_errors(); strict or active => errors
+SCORING_ACTIVE = False
 
 
 def threatwatch_errors() -> list[str]:
@@ -56,6 +60,19 @@ def threatwatch_errors() -> list[str]:
             errs.append(f"editorial/{p.name}: {exc}")
     for p in sorted((DATA_DIR / "monthly").glob("????-??.json")):
         errs += [f"{p.name}: {e}" for e in validate_month(json.loads(p.read_text()))]
+    global SCORING_ACTIVE
+    SIGNIFICANCE_PROBLEMS.clear()
+    scfg = None
+    try:
+        scfg = json.loads((DATA_DIR / "validation" / "scoring.json").read_text())
+        cfg_errs = scoring.validate_config(scfg)
+        errs += [f"scoring.json: {e}" for e in cfg_errs]
+        if cfg_errs:
+            scfg = None
+    except (ValueError, FileNotFoundError) as exc:
+        errs.append(f"scoring.json: {exc}")
+    SCORING_ACTIVE = bool(scfg and scfg.get("status") == "active")
+    tier_names = [t["name"] for t in (scfg or {}).get("tiers", [])]
     idx = DATA_DIR / "cves" / "index.json"
     if idx.exists():
         index = json.loads(idx.read_text())
@@ -64,7 +81,14 @@ def threatwatch_errors() -> list[str]:
         if ids != set(files):
             errs.append(f"cves: index has {len(ids)} ids but {len(files)} record files")
         for p in files.values():
-            errs += [f"cves: {e}" for e in validate_record(json.loads(p.read_text()))]
+            rec = json.loads(p.read_text())
+            errs += [f"cves: {e}" for e in validate_record(rec)]
+            sig = rec.get("significance")
+            if sig is not None and scfg:
+                if sig.get("tier") not in tier_names:
+                    SIGNIFICANCE_PROBLEMS.append(f"cves: {rec.get('cve')}: unknown significance tier {sig.get('tier')!r}")
+                else:
+                    SIGNIFICANCE_PROBLEMS.extend(f"cves: {e}" for e in scoring.invariant_errors(rec, sig, scfg))
     try:
         load_reviews(json.loads((DATA_DIR / "validation" / "reviews.json").read_text()))
     except (ValueError, FileNotFoundError) as exc:
@@ -149,6 +173,11 @@ def main(argv: list[str] | None = None) -> int:
     errs = []
     if scope in ("all", "threatwatch"):
         errs += threatwatch_errors()
+        for w in SIGNIFICANCE_PROBLEMS:
+            if args.strict or SCORING_ACTIVE:
+                errs.append(w)
+            else:
+                print(f"::warning::{w} (significance in shadow mode: not blocking)")
         for w in briefing_problems():
             if args.strict:
                 errs.append(w)

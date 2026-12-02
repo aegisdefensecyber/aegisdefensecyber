@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tw import catalog as C  # noqa: E402
 from tw import intel as I  # noqa: E402
+from tw import scoring as SC  # noqa: E402
 from tw.common import DATA_DIR, SourceError, fetch_json, fetch_text, iso, now_utc, read_json, write_json  # noqa: E402
 from tw.detections import combine, index_nmap, index_nuclei, load_reviews, merge  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
@@ -373,6 +374,32 @@ def build(now, warnings: list[str]) -> dict:
     if len(records) + sum(1 for c in quarantined if c not in records and c in kev_by) < len(kev_by):
         raise ValueError("Catalog smaller than KEV catalog — refusing to publish")
 
+    # ---- significance scoring v1.1 (validation/scoring.json; AEGIS Weighting and Tracking Criteria)
+    scfg = read_json(VAL_DIR / "scoring.json", None)
+    sig: dict[str, dict] = {}
+    if scfg is None:
+        warnings.append("validation/scoring.json not found; significance not computed")
+    else:
+        cerrs = SC.validate_config(scfg)
+        if cerrs:  # a broken rules file is a software fault, not a data problem: stop
+            raise ValueError("scoring.json invalid:\n  - " + "\n  - ".join(cerrs[:30]))
+        epss_scores = (read_json(epss_path, {}) or {}).get("scores", {})
+        deltas: dict[str, float] = {}
+        if os.environ.get("TW_EPSS_DELTA", "1") == "1":
+            try:
+                deltas = SC.epss_deltas(epss_scores, scfg, lambda u: fetch_json(u, retries=2, timeout=60))
+            except SourceError as exc:
+                warnings.append(f"EPSS 7-day history unavailable; floor F7 uses the current score only ({exc})"[:300])
+        sig, serrs = SC.score_all(records, epss_scores, scfg, now, deltas)
+        if serrs and scfg.get("status") == "active":
+            raise ValueError("Significance quality gate failed (hard tracking rule):\n  - " + "\n  - ".join(serrs[:30]))
+        for e in serrs[:50]:
+            print(f"::warning::Significance (shadow): {e}")
+        if serrs:
+            warnings.append(f"{len(serrs)} significance hard-rule breach(es) in shadow mode; not blocking")
+        for cid, s in sig.items():
+            records[cid]["significance"] = s
+
     # ---- write (only changed files), prune removed
     written = 0
     for cid, r in records.items():
@@ -466,6 +493,7 @@ def build(now, warnings: list[str]) -> dict:
                    "withDetection": sum(1 for r in records.values() if r["detections"]),
                    "nvdPending": pending, "nvdSynced": synced, "nvdLookups": looked,
                    "written": written, "removed": removed},
+        "significance": SC.summary(sig, scfg) if sig else None,
         "sources": {"kevCatalogVersion": kev.get("catalogVersion"), "nucleiCommit": nuclei_meta.get("commit"),
                     "nucleiIndexedAt": nuclei_meta.get("indexedAt"), "nmapCommit": nuclei_meta.get("nmapCommit"),
                     "curatedPlaybooks": len(playbooks), "intel": imeta,
