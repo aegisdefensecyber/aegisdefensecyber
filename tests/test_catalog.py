@@ -1,6 +1,7 @@
 """Offline tests for the Vulnerability Validation catalog (synthetic CVE-2099 data)."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,7 @@ class CatalogTests(unittest.TestCase):
         (self.nuc / "http/cves/2099/CVE-2099-0001.yaml").write_text(TEMPLATE.format(cid="CVE-2099-0001", verified="true", extra="intrusive,oast,"))
         (self.nuc / "http/cves/2099/CVE-2099-0010.yaml").write_text(TEMPLATE.format(cid="CVE-2099-0010", verified="false", extra=""))
         (self.data / "briefs" / "2026-11-21.json").write_text(json.dumps({"cves": [{"cve": "CVE-2099-0001"}]}))
+        shutil.copy(ROOT / "threatwatch" / "data" / "validation" / "scoring.json", self.data / "validation" / "scoring.json")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -111,6 +113,15 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("CVE-2099-0010", epss["scores"])  # missing EPSS is absent, never 0
         st = json.loads((self.data / "cves" / "status.json").read_text())
         self.assertTrue(st["ok"])
+        # significance v1.1: KEV + OS command injection (Total impact) => F1 Critical; every record scored
+        a_sig = self.rec("CVE-2099-0001")["significance"]
+        self.assertEqual((a_sig["tier"], a_sig["decidedBy"]), ("Critical", "F1"))
+        self.assertIn("kev", a_sig["trackingSignals"])
+        self.assertTrue(all("significance" in self.rec(c) for c in ids))
+        self.assertTrue(self.rec("CVE-2099-0002")["significance"]["tracked"])  # KEV with no CVSS still tracked
+        self.assertIsNone(self.rec("CVE-2099-0002")["significance"]["ratings"]["feasibility"])  # unknown, not 0
+        self.assertEqual(st["significance"]["version"], "1.1")
+        self.assertEqual(sum(st["significance"]["tiers"].values()), 4)
 
     def test_bad_record_is_quarantined_not_fatal(self):
         self.assertEqual(self.run_cat().returncode, 0)
