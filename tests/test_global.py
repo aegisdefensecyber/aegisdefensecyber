@@ -1,6 +1,7 @@
 """Editorial-integrity tests for the Global Threat Intelligence build."""
 import copy
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -12,13 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from tw import global_intel as G  # noqa: E402
+import autopublish_global as A  # noqa: E402
 
 NOW = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
 
 
 def base(**k):
     r = {
-        "id": "GI-2026-0001", "record_type": "event", "publication_status": "published",
+        "id": "GI-2026-0001", "record_type": "event", "publication_status": "published", "ai_generated": True,
         "title": "Test event", "regions": ["Europe"], "countries": ["Testland"], "primary_category": "Cybersecurity",
         "priority": "MODERATE", "evidence_status": "Reported", "event_date": "2026-11-20",
         "published_at": "2026-11-20T10:00:00Z", "last_verified": "2026-11-22T10:00:00Z",
@@ -37,13 +39,30 @@ class RecordRules(unittest.TestCase):
     def test_valid_record(self):
         self.assertEqual(G.validate_record(base())["id"], "GI-2026-0001")
 
-    def test_high_needs_approval(self):
-        with self.assertRaisesRegex(G.RecordError, "editorial approval"):
-            G.validate_record(base(priority="HIGH"))
+    def test_human_approval_is_optional(self):
+        G.validate_record(base(priority="HIGH"))
         G.validate_record(base(priority="HIGH", approved_by="Editor", approved_at="2026-11-21T10:00:00Z"))
+        with self.assertRaisesRegex(G.RecordError, "go together"):
+            G.validate_record(base(approved_by="Editor"))
 
-    def test_draft_high_does_not_need_approval_yet(self):
-        G.validate_record(base(priority="HIGH", publication_status="verification_pending"))
+    def test_unreviewed_publication_must_disclose_ai(self):
+        with self.assertRaisesRegex(G.RecordError, "ai_generated"):
+            G.validate_record(base(ai_generated=False))
+        # a human-reviewed record need not be AI-generated; a draft is not checked until it publishes
+        G.validate_record(base(ai_generated=False, approved_by="Editor", approved_at="2026-11-21T10:00:00Z"))
+        G.validate_record(base(ai_generated=False, publication_status="verification_pending"))
+
+    def test_automated_records_keep_facts_and_claims_apart(self):
+        two = base()["sources"] + [dict(base()["sources"][0], publisher="Pub B", url="https://b.example/1")]
+        wire = base()["sources"] + [dict(base()["sources"][0], publisher="Pub B", url="https://b.example/1",
+                                         syndicated_from="Pub A")]
+        with self.assertRaisesRegex(G.RecordError, "two independent sources"):
+            G.validate_record(base(sources=two, confirmed_facts=[{"text": "Fact.", "sources": [0]}]))
+        with self.assertRaisesRegex(G.RecordError, "two independent sources"):
+            G.validate_record(base(sources=wire, confirmed_facts=[{"text": "Fact.", "sources": [0, 1]}]))
+        G.validate_record(base(sources=two, confirmed_facts=[{"text": "Fact.", "sources": [0, 1]}]))
+        with self.assertRaisesRegex(G.RecordError, "attributed_to"):
+            G.validate_record(base(reported_claims=[{"text": "A claim.", "sources": [0]}]))
 
     def test_confirmed_needs_two_independent_sources(self):
         rec = base(evidence_status="Confirmed", approved_by="E", approved_at="2026-11-21T10:00:00Z",
@@ -108,23 +127,47 @@ class BuildRules(unittest.TestCase):
         edited = copy.deepcopy(rec)
         edited["update_history"][0]["summary"] = "Rewritten."
         self.put(edited)
-        _, errs = G.build(self.root, NOW)
+        _, errs = G.build(self.root, NOW, write=False, strict=True)
         self.assertTrue(any("changed or removed" in e for e in errs))
-        # priority change without a history entry is blocked; with one it passes
+        # priority change without a history entry is rejected; with one it passes
         changed = copy.deepcopy(rec)
         changed.update(priority="LOW")
         self.put(changed)
-        self.assertTrue(any("without a new update_history" in e for e in G.build(self.root, NOW)[1]))
+        self.assertTrue(any("without a new update_history" in e
+                            for e in G.build(self.root, NOW, write=False, strict=True)[1]))
         changed["update_history"].append({"date": "2026-11-22T10:00:00Z", "type": "priority", "summary": "Lowered."})
         changed["last_substantive_update"] = "2026-11-22T10:00:00Z"
         self.put(changed)
-        self.assertEqual(G.build(self.root, NOW)[1], [])
+        self.assertEqual(G.build(self.root, NOW, strict=True)[1], [])
 
     def test_published_record_cannot_vanish(self):
         self.put(base())
         G.build(self.root, NOW)
         (self.recs / "GI-2026-0001.json").unlink()
-        self.assertTrue(any("removed" in e for e in G.build(self.root, NOW)[1]))
+        self.assertTrue(any("removed" in e for e in G.build(self.root, NOW, write=False, strict=True)[1]))
+        # scheduled build: the last good public version stays live and the build still succeeds
+        q = []
+        out, errs = G.build(self.root, NOW, write=False, quarantine=q)
+        self.assertEqual(errs, [])
+        self.assertEqual([r["id"] for r in out["active-threats.json"]["records"]], ["GI-2026-0001"])
+        self.assertTrue(q[0]["kept_last_good"])
+
+    def test_bad_record_is_quarantined_not_fatal(self):
+        self.put(base())
+        G.build(self.root, NOW)
+        broken = base(summary="Updated summary.")
+        broken["sources"][0]["url"] = "http://insecure.example/"
+        self.put(broken)                                            # a later bad edit to a public record
+        self.put(base(id="GI-2026-0002", title="Second event"))     # an unrelated good record
+        self.put(base(id="GI-2026-0003", priority="SEVERE"))        # a new bad record
+        q = []
+        out, errs = G.build(self.root, NOW, write=False, quarantine=q)
+        self.assertEqual(errs, [])
+        live = {r["id"]: r for r in out["active-threats.json"]["records"]}
+        self.assertEqual(set(live), {"GI-2026-0001", "GI-2026-0002"})
+        self.assertEqual(live["GI-2026-0001"]["summary"], "Summary.")    # last known good, not the bad edit
+        self.assertEqual({x["id"]: x["kept_last_good"] for x in q}, {"GI-2026-0001": True, "GI-2026-0003": False})
+        self.assertEqual(out["last-updated.json"]["quarantined"], 2)
 
     def test_demo_and_live_never_mix(self):
         self.put(base())
@@ -140,11 +183,19 @@ class BuildRules(unittest.TestCase):
         self.assertEqual(len(out["historical-threats.json"]["records"]), 1)
         self.assertEqual(out["active-threats.json"]["records"], [])
 
-    def test_drafts_blocked_on_published_branch(self):
+    def test_drafts_are_not_public_and_do_not_block(self):
         self.put(base())
         self.put(base(id="GI-2026-0002", publication_status="verification_pending"))
-        _, errs = G.build(self.root, NOW, write=False)
-        self.assertTrue(any("unreviewed draft records" in e and "GI-2026-0002" in e for e in errs), errs)
+        out, errs = G.build(self.root, NOW, write=False, strict=True)
+        self.assertEqual(errs, [])
+        self.assertEqual([r["id"] for r in out["active-threats.json"]["records"]], ["GI-2026-0001"])
+
+    def test_public_records_disclose_review_mode(self):
+        self.put(base())
+        self.put(base(id="GI-2026-0002", approved_by="Editor", approved_at="2026-11-21T10:00:00Z"))
+        out, _ = G.build(self.root, NOW, write=False)
+        modes = {r["id"]: (r["review_mode"], r["ai_generated"]) for r in out["active-threats.json"]["records"]}
+        self.assertEqual(modes, {"GI-2026-0001": ("automated", True), "GI-2026-0002": ("editor", True)})
 
     def put_registry(self, sources):
         (self.recs.parent / "sources.json").write_text(json.dumps({"schemaVersion": 1, "sources": sources}))
@@ -161,12 +212,12 @@ class BuildRules(unittest.TestCase):
         src = {"publisher": "Comment", "title": "Op-ed", "published": "2026-11-20", "type": "news",
                "url": "https://comment.example/opinion/1", "accessed": "2026-11-21"}
         self.put(base(sources=[src]))
-        _, errs = G.build(self.root, NOW, write=False)
+        _, errs = G.build(self.root, NOW, write=False, strict=True)
         self.assertTrue(any("commentary source" in e for e in errs), errs)
         ok = base(sources=[base()["sources"][0], src],
-                  international_perspectives=[{"text": "A view.", "sources": [1], "perspective": "Columnist"}])
+                  international_perspectives=[{"text": "A view.", "sources": [1], "attributed_to": "Columnist"}])
         self.put(ok)
-        _, errs = G.build(self.root, NOW, write=False)
+        _, errs = G.build(self.root, NOW, write=False, strict=True)
         self.assertFalse(any("commentary source" in e for e in errs), errs)
 
     def test_registry_is_validated(self):
@@ -176,9 +227,60 @@ class BuildRules(unittest.TestCase):
         self.assertTrue(any("role must be" in e for e in errs))
         self.assertTrue(any("url must be https" in e for e in errs))
 
+    # Scheduled workflows set AEGIS_TEST_SCOPE=code: they check the committed data themselves (with
+    # quarantine), so one bad record can never stop an unrelated product from publishing.
+    @unittest.skipIf(os.environ.get("AEGIS_TEST_SCOPE") == "code", "data checks run in the build step")
     def test_repository_records_build(self):
-        _, errs = G.build(ROOT, NOW, write=False)
+        _, errs = G.build(ROOT, NOW, write=False, strict=True)
         self.assertEqual(errs, [])
+
+
+class AutoPublish(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.recs = self.root / "global-intelligence" / "editorial" / "records"
+        self.recs.mkdir(parents=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def put(self, rec):
+        (self.recs / f"{rec['id']}.json").write_text(json.dumps(rec))
+
+    def load(self, rid):
+        return json.loads((self.recs / f"{rid}.json").read_text())
+
+    def test_valid_drafts_publish_and_failing_drafts_are_quarantined(self):
+        draft = base(id="GI-2026-0002", publication_status="verification_pending", priority="HIGH")
+        draft["update_history"][0]["summary"] = "Draft created for editorial review (not published)"
+        self.put(base())
+        self.put(draft)
+        self.put(base(id="GI-2026-0003", publication_status="verification_pending", ai_generated=False))
+        published, quarantined, errs = A.run(self.root, NOW)
+        self.assertEqual((published, errs), (["GI-2026-0002"], []))
+        self.assertEqual([q["id"] for q in quarantined], ["GI-2026-0003"])
+        rec = self.load("GI-2026-0002")
+        self.assertEqual(rec["publication_status"], "published")
+        self.assertEqual(rec["published_at"], "2026-11-23T12:00:00Z")
+        self.assertIn("not reviewed by a person", rec["update_history"][0]["summary"])
+        self.assertNotIn("approved_by", rec)
+        self.assertEqual(self.load("GI-2026-0003")["publication_status"], "verification_pending")  # untouched
+        out, errs = G.build(self.root, NOW, write=False, strict=True)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(out["active-threats.json"]["records"]), 2)
+
+    def test_dry_run_changes_nothing(self):
+        self.put(base(publication_status="verification_pending"))
+        published, _, _ = A.run(self.root, NOW, dry_run=True)
+        self.assertEqual(published, ["GI-2026-0001"])
+        self.assertEqual(self.load("GI-2026-0001")["publication_status"], "verification_pending")
+
+    def test_recorded_human_approval_is_kept(self):
+        self.put(base(publication_status="approved", approved_by="Editor", approved_at="2026-11-22T10:00:00Z"))
+        A.run(self.root, NOW)
+        rec = self.load("GI-2026-0001")
+        self.assertEqual(rec["approved_by"], "Editor")
+        self.assertIn("editorial review by Editor", rec["update_history"][0]["summary"])
 
 
 if __name__ == "__main__":

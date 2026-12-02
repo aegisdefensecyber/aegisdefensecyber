@@ -41,24 +41,29 @@ class GateTests(unittest.TestCase):
         self.assertEqual(slot_gate.SLOTS, build_brief.SLOTS_ET)
 
     def test_threatwatch(self):
-        self.status("2026-11-24 22:00")
+        self.status("2026-11-24 19:00")
         self.assertFalse(slot_gate.threatwatch_due(at("2026-11-25T06:30"))[0])   # before first slot
         self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T06:52"))[0])
         self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T10:37"))[0])    # missed 07:00 still due
         self.status("2026-11-25 07:00")
         self.assertFalse(slot_gate.threatwatch_due(at("2026-11-25T10:37"))[0])
-        self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T11:52"))[0])
+        self.assertFalse(slot_gate.threatwatch_due(at("2026-11-25T12:07"))[0])   # no midday slot any more
+        self.assertFalse(slot_gate.threatwatch_due(at("2026-11-25T18:37"))[0])
+        self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T18:52"))[0])    # 19:00 opens at 18:45
         self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T23:59"))[0])
+        self.status("2026-11-25 19:00")
+        self.assertFalse(slot_gate.threatwatch_due(at("2026-11-25T23:59"))[0])
         (self.root / "threatwatch/data/status.json").unlink()
         self.assertTrue(slot_gate.threatwatch_due(at("2026-11-25T07:07"))[0])
 
     def test_global(self):
         self.gi("2026-11-25T12:10:00Z")   # 07:10 EST
         self.assertFalse(slot_gate.global_due(at("2026-11-25T10:00"))[0])
-        self.assertTrue(slot_gate.global_due(at("2026-11-25T11:50"))[0])
-        self.gi("2026-11-25T03:00:00Z")   # 22:00 EST on the 24th
-        self.assertFalse(slot_gate.global_due(at("2026-11-25T05:00"))[0])    # still the 22:00 slot
-        self.gi("2026-11-25T02:00:00Z")   # 21:00 EST on the 24th, before that slot
+        self.assertFalse(slot_gate.global_due(at("2026-11-25T17:50"))[0])   # no midday/afternoon slot
+        self.assertTrue(slot_gate.global_due(at("2026-11-25T18:50"))[0])
+        self.gi("2026-11-25T00:00:00Z")   # 19:00 EST on the 24th
+        self.assertFalse(slot_gate.global_due(at("2026-11-25T05:00"))[0])    # still the 19:00 slot
+        self.gi("2026-11-24T23:00:00Z")   # 18:00 EST on the 24th, before that slot
         self.assertTrue(slot_gate.global_due(at("2026-11-25T05:00"))[0])
         (self.root / "global-intelligence/data/last-updated.json").unlink()
         self.assertTrue(slot_gate.global_due(at("2026-11-25T08:00"))[0])

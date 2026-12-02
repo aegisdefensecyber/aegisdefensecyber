@@ -1,19 +1,20 @@
 name: Publish ThreatWatch
 
-# Four updates a day at the 07:00, 12:00, 17:00 and 22:00 America/New_York slots.
-# The 07:00 slot publishes the day's new edition (and emails subscribers); later
-# slots refresh that edition with fresh data (website only).
+# Two updates a day at the 07:00 and 19:00 America/New_York slots (since 2 Dec 2026, docs/PUBLISHING.md).
+# The 07:00 slot publishes the day's new edition (and emails subscribers); the 19:00
+# slot refreshes that edition with fresh data (website only).
 # GitHub's cron is best effort and on this repository it drops most fires, so the
-# workflow wakes every 15 minutes and a cheap gate job (scripts/slot_gate.py, sparse
+# workflow wakes every 30 minutes, only in the hours around the two slots (UTC hours
+# cover both EST and EDT), and a cheap gate job (scripts/slot_gate.py, sparse
 # checkout, a few seconds) decides whether a slot is due. Only then do the tests and
 # the full publish run. Manual runs and pull requests skip the gate. A push to .github/heartbeat
 # whose commit message contains [force-update] runs a forced update (no email: same-day edition).
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,37 10-15,22-23,0-3 * * *"
   push:
     branches: [main]
-    paths: [".github/heartbeat"]   # backup trigger: a scheduled task touches this file 4x a day
+    paths: [".github/heartbeat"]   # backup trigger: a scheduled task touches this file around each slot
   repository_dispatch:
     types: [threatwatch-update]   # external scheduler (cron-job.org): wakes both workflows
   workflow_dispatch:
@@ -84,11 +85,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests (offline fixtures)
+        # Scheduled runs test the code only (AEGIS_TEST_SCOPE=code): the committed-data tests run on pull
+        # requests, so an intelligence record on main can never stop the brief from publishing.
+        env:
+          AEGIS_TEST_SCOPE: ${{ github.event_name == 'pull_request' && 'all' || 'code' }}
         run: python -m unittest discover -s tests -v
       - name: Validate committed public data
-        # Pull requests check everything; scheduled runs check only ThreatWatch data, so a Global
-        # Intelligence problem on main (e.g. an unapproved draft) cannot stop the brief.
-        run: python scripts/validate_data.py --scope ${{ github.event_name == 'pull_request' && 'all' || 'threatwatch' }}
+        # Pull requests check everything strictly; scheduled runs check only ThreatWatch data, so a Global
+        # Intelligence problem on main cannot stop the brief.
+        run: python scripts/validate_data.py --scope ${{ github.event_name == 'pull_request' && 'all --strict' || 'threatwatch' }}
 
   publish:
     needs: [gate, test]

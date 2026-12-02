@@ -55,7 +55,7 @@
     t.textContent = "";
     var lu = $("gi-last-updated");
     if (lu) lu.textContent = "Last updated " + fmt(upd.collected_at || upd.generated_at, true);
-    t.appendChild(document.createTextNode("Last editorial verification "));
+    t.appendChild(document.createTextNode("Last verification "));
     t.appendChild(el("b", { text: fmt(upd.last_verified, true) }));
     if (upd.demo) $("gi-demo").hidden = false;
     // executive summary: first paragraph visible, the rest expandable

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write a Markdown review pack of pending Global Intelligence drafts (docs/GLOBAL_INTELLIGENCE_REVIEW.md)."""
+"""Write a Markdown review pack of pending Global Intelligence drafts (docs/GLOBAL_INTELLIGENCE_REVIEW.md).
+
+Optional since 2 Dec 2026: drafts that pass automated validation are published automatically
+(docs/PUBLISHING.md); the pack is for a person who wants to read them first."""
 import json
 import sys
 from pathlib import Path
