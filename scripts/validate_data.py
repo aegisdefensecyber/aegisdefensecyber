@@ -5,6 +5,10 @@
     python scripts/validate_data.py --scope threatwatch # ThreatWatch + advisories data only
     python scripts/validate_data.py --scope global      # Global Intelligence only
     python scripts/validate_data.py --strict            # also fail on records the build would quarantine
+                                                        # and on briefing problems
+
+Without --strict (scheduled runs), a problem with an individual briefing is reported as a warning and
+does not stop ThreatWatch from publishing (docs/PUBLISHING.md §3). Pull requests run with --strict.
 
 Each scheduled workflow validates only the data it publishes, so a problem in one product (for
 example an unapproved Global Intelligence draft on main) cannot stop the others from running.
@@ -99,22 +103,35 @@ def threatwatch_errors() -> list[str]:
             txt = page.read_text()
             if 'id="subscribe-form"' in txt and f"https://{host}" not in txt.split("form-action", 1)[-1].split(">", 1)[0]:
                 errs.append(f"{page.relative_to(REPO_ROOT)}: CSP form-action does not allow the signup host {host}")
-    # Briefings: every one says who drafted it; from the gate date onward none reaches main still pending
-    # (it must be published after automated validation, or human-reviewed).
+    return errs
+
+
+def briefing_problems(briefings_dir: Path | None = None) -> list[str]:
+    """Per-briefing problems. Every briefing says who drafted it; from the gate date onward none reaches main
+    still pending (it must be published after automated validation, or human-reviewed).
+
+    These concern one briefing each, so scheduled runs report them as warnings and keep publishing; pull
+    requests (--strict) treat them as errors so they are fixed before merge.
+    """
     from publish_briefing import REVIEW_GATE_FROM, REVIEW_STATUSES
-    for p in sorted((DATA_DIR / "briefings").glob("20*.json")):
-        bf = json.loads(p.read_text())
+    out = []
+    for p in sorted((briefings_dir or DATA_DIR / "briefings").glob("20*.json")):
+        try:
+            bf = json.loads(p.read_text())
+        except ValueError as exc:
+            out.append(f"briefings/{p.name}: not valid JSON ({exc})")
+            continue
         rv = bf.get("review") or {}
         if not str(bf.get("draftedBy") or "").strip():
-            errs.append(f"briefings/{p.name}: draftedBy is required (disclose who or what drafted it)")
+            out.append(f"briefings/{p.name}: draftedBy is required (disclose who or what drafted it)")
         if rv.get("status") not in REVIEW_STATUSES:
-            errs.append(f"briefings/{p.name}: review.status must be one of {REVIEW_STATUSES}")
+            out.append(f"briefings/{p.name}: review.status must be one of {REVIEW_STATUSES}")
         elif str(bf.get("date") or "") >= REVIEW_GATE_FROM and not (
                 (rv.get("status") == "reviewed" and rv.get("by") and rv.get("at"))
                 or (rv.get("status") == "automated" and rv.get("at"))):
-            errs.append(f"briefings/{p.name}: still pending; publish it with scripts/publish_briefing.py --auto "
-                        "(automated validation) or record a review with scripts/approve_briefing.py")
-    return errs
+            out.append(f"briefings/{p.name}: still pending; publish it with scripts/publish_briefing.py --auto "
+                       "(automated validation) or record a review with scripts/approve_briefing.py")
+    return out
 
 
 def global_errors(strict: bool = False) -> list[str]:
@@ -132,6 +149,11 @@ def main(argv: list[str] | None = None) -> int:
     errs = []
     if scope in ("all", "threatwatch"):
         errs += threatwatch_errors()
+        for w in briefing_problems():
+            if args.strict:
+                errs.append(w)
+            else:
+                print(f"::warning::{w} (not blocking: other ThreatWatch data still publishes)")
     if scope in ("all", "global"):
         errs += global_errors(args.strict)
     for e in errs:

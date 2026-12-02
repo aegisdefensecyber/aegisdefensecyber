@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,18 @@ class BriefingReviewGate(unittest.TestCase):
         out = json.loads((self.tmp / "briefings" / "2026-11-28-linux.json").read_text())
         self.assertEqual(out["review"]["status"], "automated")
         self.assertIn("not reviewed by a person", out["review"]["note"])
+
+    def test_pending_briefing_warns_on_schedule_but_fails_pull_requests(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import validate_data
+        self.run_py("scripts/publish_briefing.py", "--draft", self.write(briefing()))
+        problems = validate_data.briefing_problems(self.tmp / "briefings")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("still pending", problems[0])
+        with mock.patch.object(validate_data, "briefing_problems", return_value=problems), \
+                mock.patch.object(validate_data, "threatwatch_errors", return_value=[]):
+            self.assertEqual(validate_data.main(["--scope", "threatwatch"]), 0)          # scheduled: warning only
+            self.assertEqual(validate_data.main(["--scope", "threatwatch", "--strict"]), 1)  # PR: error
 
     def test_draftedby_required(self):
         b = briefing()
