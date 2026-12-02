@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2021-05-05",
-  "count": 1,
+  "count": 3,
   "items": [
+    {
+      "id": "RHBA-2021:1503",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Bug Fix Advisory: samba bug fix update",
+      "url": "https://access.redhat.com/errata/RHBA-2021:1503",
+      "released": "2021-05-05T07:40:56Z",
+      "updated": "2026-11-07T06:08:24Z",
+      "cves": [
+        "CVE-2020-1472",
+        "CVE-2020-14318",
+        "CVE-2020-14323"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Gluster Storage",
+        "Red Hat Gluster 3.5 Samba on RHEL-8"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHBA-2021:1503"
+        },
+        {
+          "t": "This flaw can be mitigated by using \"server schannel = yes\" in the smb.conf configuration file.",
+          "u": null
+        },
+        {
+          "t": "As Samba internally opens an underlying file system handle on a directory when a client requests an open, even for FILE_READ_ATTRIBUTES then if the underlying …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-01"
+    },
     {
       "id": "openSUSE-SU-2021:0670-1",
       "src": "csaf_opensuse",
@@ -32,6 +68,39 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SUSE-RU-2021:1517-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Recommended update for open-iscsi",
+      "url": "https://lists.suse.com/pipermail/sle-updates/2021-May/018830.html",
+      "released": "2021-05-05T15:43:58Z",
+      "updated": "2026-11-15T11:33:01Z",
+      "cves": [
+        "CVE-2020-13987",
+        "CVE-2020-13988",
+        "CVE-2020-17437",
+        "CVE-2020-17438"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Module for Basesystem 15 SP2",
+        "SUSE Linux Enterprise Server 15 SP2",
+        "SUSE Linux Enterprise Desktop 15 SP2",
+        "SUSE Linux Enterprise Server for SAP Applications 15 SP2",
+        "SUSE Linux Enterprise High Performance Computing 15 SP2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-01"
     }
   ]
 }

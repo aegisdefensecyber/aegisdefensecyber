@@ -5,8 +5,8 @@ fetch → validate schema → normalize → dedupe → enrich → prioritize →
 → quality gate → publish versioned JSON. On any failure the last good edition
 is left untouched and the process exits non-zero.
 
-Schedule: four updates a day, at the 07:00, 12:00, 17:00 and 22:00 ET slots.
-The 07:00 slot issues the day's new edition; the later slots re-build that same
+Schedule: two updates a day, at the 07:00 and 19:00 ET slots (since 2 Dec 2026,
+docs/PUBLISHING.md). The 07:00 slot issues the day's new edition; the 19:00 slot re-builds that same
 edition with fresh KEV/EPSS/NVD data, still measured against the previous day's
 edition (so "new today" keeps meaning new since yesterday's brief).
 
@@ -32,7 +32,7 @@ from tw.report import (Catalog, M_SECTION_IDS, compose, compose_month, safe_repo
                        validate_report)
 
 # Update slots (ET). Each opens 15 minutes early so a cron fired at :50 lands in it.
-SLOTS_ET = [((6, 45), "07:00"), ((11, 45), "12:00"), ((16, 45), "17:00"), ((21, 45), "22:00")]
+SLOTS_ET = [((6, 45), "07:00"), ((18, 45), "19:00")]
 EARLIEST_ET = SLOTS_ET[0][0]
 REPORT_STATE = "report-state.json"
 BASE_STATE = "state-base.json"   # the state the current edition is measured against

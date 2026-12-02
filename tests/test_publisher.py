@@ -99,7 +99,7 @@ class PublisherTests(unittest.TestCase):
         again = self.run_pub("2026-11-21T13:30:00+00:00")  # 08:30 EST: still the 07:00 slot
         self.assertIn("already ran", again.stdout)
 
-    def test_four_daily_updates(self):
+    def test_two_daily_updates(self):
         r = self.run_pub("2026-11-21T12:10:00+00:00")           # 07:10 EST: new edition
         self.assertEqual(r.returncode, 0, r.stderr)
         morning = self.load("latest.json")
@@ -111,7 +111,8 @@ class PublisherTests(unittest.TestCase):
         kev["vulnerabilities"].append(kev_record(9, "2026-11-21", vendor="LateCo"))
         self.write("kev.json", kev)
         (self.data.parent / "email" / "2026-11-21.html").unlink()
-        r = self.run_pub("2026-11-21T17:05:00+00:00")           # 12:05 EST: update, same edition
+        self.assertIn("already ran", self.run_pub("2026-11-21T17:05:00+00:00").stdout)  # 12:05 EST: no slot
+        r = self.run_pub("2026-11-21T23:55:00+00:00")           # 18:55 EST: evening update, same edition
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Updated edition 2026-11-21", r.stdout)
         noon = self.load("latest.json")
@@ -122,10 +123,9 @@ class PublisherTests(unittest.TestCase):
         # still measured against the previous day: morning CVEs kept, the late KEV addition included
         self.assertTrue({"CVE-2099-0001", "CVE-2099-0002", "CVE-2099-0003", "CVE-2099-0009"} <= set(ids))
         self.assertFalse((self.data.parent / "email" / "2026-11-21.html").exists())  # updates never email
-        self.assertIn("already ran", self.run_pub("2026-11-21T17:50:00+00:00").stdout)
-        for t in ("2026-11-21T22:00:00+00:00", "2026-11-22T03:00:00+00:00"):   # 17:00 and 22:00 EST
-            self.assertIn("Updated edition 2026-11-21", self.run_pub(t).stdout)
-        self.assertEqual(self.load("status.json")["lastSlot"], "2026-11-21 22:00")
+        for t in ("2026-11-22T00:30:00+00:00", "2026-11-22T03:00:00+00:00"):   # 19:30 and 22:00 EST: same slot
+            self.assertIn("already ran", self.run_pub(t).stdout)
+        self.assertEqual(self.load("status.json")["lastSlot"], "2026-11-21 19:00")
         nxt = self.run_pub("2026-11-22T12:00:00+00:00")         # next morning: new edition, diff vs day 1
         self.assertIn("Published edition 2026-11-22", nxt.stdout)
         self.assertEqual(self.load("latest.json")["cves"], [])

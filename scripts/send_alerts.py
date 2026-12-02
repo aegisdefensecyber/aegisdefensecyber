@@ -8,7 +8,7 @@ Two steps around the commit in the publish workflow:
             audience: ZOHO_ALERTS_LIST_KEY; or, with ZOHO_ALERTS_SEGMENT_ID set, the daily-brief list; or the
             Zoho list named ZOHO_ALERTS_LIST_NAME (default "ThreatWatch Alerts"); optionally narrowed by ZOHO_ALERTS_SEGMENT_ID (the segment
             of the daily-brief list whose "ThreatWatch alerts" field is Yes). Not configured = no email.
-Alert emails are batched per update (four times a day) and never resend an alert.
+Alert emails are batched per update (twice a day) and never resend an alert.
 """
 from __future__ import annotations
 

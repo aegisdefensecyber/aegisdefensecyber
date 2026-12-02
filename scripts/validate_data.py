@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Validate committed ThreatWatch public data (CI gate)."""
+"""Validate committed public data (CI gate).
+
+    python scripts/validate_data.py                     # everything (pull requests, local checks)
+    python scripts/validate_data.py --scope threatwatch # ThreatWatch + advisories data only
+    python scripts/validate_data.py --scope global      # Global Intelligence only
+    python scripts/validate_data.py --strict            # also fail on records the build would quarantine
+
+Each scheduled workflow validates only the data it publishes, so a problem in one product (for
+example an unapproved Global Intelligence draft on main) cannot stop the others from running.
+Pull requests run the full check, so nothing invalid should reach main in the first place.
+"""
+import argparse
 import json
 import re
 import sys
@@ -13,7 +24,7 @@ from tw.detections import load_reviews  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
 
 
-def main() -> int:
+def threatwatch_errors() -> list[str]:
     errs = []
     rel = DATA_DIR / "relationships.json"
     errs += [f"relationships: {e}" for e in validate_relationships(json.loads(rel.read_text()))]
@@ -88,7 +99,8 @@ def main() -> int:
             txt = page.read_text()
             if 'id="subscribe-form"' in txt and f"https://{host}" not in txt.split("form-action", 1)[-1].split(">", 1)[0]:
                 errs.append(f"{page.relative_to(REPO_ROOT)}: CSP form-action does not allow the signup host {host}")
-    # Briefings: every one says who drafted it; from the review gate onward none reaches main unreviewed.
+    # Briefings: every one says who drafted it; from the gate date onward none reaches main still pending
+    # (it must be published after automated validation, or human-reviewed).
     from publish_briefing import REVIEW_GATE_FROM, REVIEW_STATUSES
     for p in sorted((DATA_DIR / "briefings").glob("20*.json")):
         bf = json.loads(p.read_text())
@@ -98,10 +110,30 @@ def main() -> int:
         if rv.get("status") not in REVIEW_STATUSES:
             errs.append(f"briefings/{p.name}: review.status must be one of {REVIEW_STATUSES}")
         elif str(bf.get("date") or "") >= REVIEW_GATE_FROM and not (
-                rv.get("status") == "reviewed" and rv.get("by") and rv.get("at")):
-            errs.append(f"briefings/{p.name}: not human-reviewed (run scripts/approve_briefing.py before merging)")
+                (rv.get("status") == "reviewed" and rv.get("by") and rv.get("at"))
+                or (rv.get("status") == "automated" and rv.get("at"))):
+            errs.append(f"briefings/{p.name}: still pending; publish it with scripts/publish_briefing.py --auto "
+                        "(automated validation) or record a review with scripts/approve_briefing.py")
+    return errs
+
+
+def global_errors(strict: bool = False) -> list[str]:
+    """Repository-wide Global Intelligence errors; with strict, also every record that would be quarantined."""
     from tw.global_intel import build as build_global
-    errs += [f"global-intelligence: {e}" for e in build_global(REPO_ROOT, write=False)[1]]
+    return [f"global-intelligence: {e}" for e in build_global(REPO_ROOT, write=False, strict=strict)[1]]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate committed public data.")
+    ap.add_argument("--scope", choices=("all", "threatwatch", "global"), default="all")
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args(argv)
+    scope = args.scope
+    errs = []
+    if scope in ("all", "threatwatch"):
+        errs += threatwatch_errors()
+    if scope in ("all", "global"):
+        errs += global_errors(args.strict)
     for e in errs:
         print("ERROR:", e)
     print("OK" if not errs else f"{len(errs)} error(s)")

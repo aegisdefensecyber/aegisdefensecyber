@@ -4,7 +4,7 @@
  */
 (function () {
   "use strict";
-  var STALE_HOURS = 8;   // four updates a day: anything older than ~2 missed slots is stale
+  var STALE_HOURS = 14;  // two updates a day (7:00 AM / 7:00 PM ET): stale once a slot is missed
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -154,7 +154,7 @@
         new Date(b.edition + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
       document.getElementById("brief-meta").textContent = "Published " + fmtTime(b.publishedAt) +
         (b.updatedAt && b.updatedAt !== b.publishedAt ? " · last updated " + fmtTime(b.updatedAt) : "") +
-        " · new edition every morning at 7:00 AM ET, updated at 12:00 PM, 5:00 PM and 10:00 PM ET";
+        " · new edition every morning at 7:00 AM ET, updated at 7:00 PM ET";
       freshness(b, status);
       renderToolbar(b, status, editions);
       renderReport(b.report, body);
@@ -387,7 +387,7 @@
         body.textContent = "";
         document.getElementById("month-title").textContent = "Monthly Threat Intelligence Summary — " + monthName(d.month);
         document.getElementById("month-meta").textContent = (d.complete ? "Final summary" : "Month to date") +
-          " · updated " + fmtTime(d.updatedAt) + " · " + "updated four times a day: 7:00 AM, 12:00 PM, 5:00 PM and 10:00 PM ET";
+          " · updated " + fmtTime(d.updatedAt) + " · " + "updated twice a day: 7:00 AM and 7:00 PM ET";
         if (d.report && d.report.sections) renderReport(d.report, body);
         else body.appendChild(monthCard(d));
       }).catch(function () { body.textContent = ""; body.appendChild(el("p", { cls: "notice", text: "Monthly data unavailable." })); });
