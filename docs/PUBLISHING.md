@@ -51,6 +51,9 @@ wake-up is caught on the next one. The brief turns **Stale** after 14 hours (one
 - **CVE catalog** (`scripts/build_catalog.py`): a CVE record that fails validation is quarantined, and its last
   good record is kept if that record is still valid. If more than 5% of records fail at once (minimum 25), the
   cause is a broken source or parser rather than bad records, so the catalog keeps the last good build.
+- **Briefings** (`scripts/validate_data.py`): a problem with one briefing, for example one merged while still
+  pending review, is a warning on scheduled runs, and ThreatWatch keeps publishing. Pull requests run with
+  `--strict`, so the same problem fails the PR check before merge.
 - **Email**: delivery failures never block website updates (`continue-on-error`, unchanged). The morning email
   goes out only after the website commit.
 - **Tests**: scheduled runs set `AEGIS_TEST_SCOPE=code`. They test the code, then each product validates its own
