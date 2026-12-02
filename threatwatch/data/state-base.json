@@ -1,7 +1,7 @@
 {
-  "edition": "2026-11-30",
+  "edition": "2026-12-01",
   "state": {
-    "catalogVersion": "2026.11.27",
+    "catalogVersion": "2026.11.30",
     "kevIds": [
       "CVE-2002-0367",
       "CVE-2004-0210",
@@ -1617,6 +1617,7 @@
       "CVE-2026-123218",
       "CVE-2026-123890",
       "CVE-2026-124194",
+      "CVE-2026-125160",
       "CVE-2026-125350",
       "CVE-2026-12569",
       "CVE-2026-1281",
@@ -1750,6 +1751,7 @@
       "CVE-2026-59822",
       "CVE-2026-60004",
       "CVE-2026-60137",
+      "CVE-2026-61500",
       "CVE-2026-63030",
       "CVE-2026-63077",
       "CVE-2026-64849",
@@ -1813,6 +1815,8 @@
       "CVE-2026-97229"
     ],
     "ransomware": {
+      "CVE-2026-125160": "unknown",
+      "CVE-2026-61500": "unknown",
       "CVE-2026-120705": "unknown",
       "CVE-2026-129243": "unknown",
       "CVE-2026-136716": "unknown",
@@ -3623,7 +3627,6 @@
       "CVE-2020-29583": "unknown"
     },
     "epss": {
-      "CVE-2026-25089": 0.04072,
       "CVE-2026-21962": 0.01303,
       "CVE-2026-21589": 0.04275,
       "CVE-2026-20349": 0.0101,
@@ -3642,7 +3645,7 @@
       "CVE-2026-16232": 0.79552,
       "CVE-2026-15410": 0.11791,
       "CVE-2026-15409": 0.06795,
-      "CVE-2026-136716": 0.05461,
+      "CVE-2026-136716": 0.05483,
       "CVE-2026-134624": 0.0186,
       "CVE-2026-133968": 0.6275,
       "CVE-2026-133469": 0.33324,
@@ -3657,6 +3660,7 @@
       "CVE-2026-129448": 0.24159,
       "CVE-2026-12569": 0.01602,
       "CVE-2026-125350": 0.068,
+      "CVE-2026-125160": 0.00524,
       "CVE-2026-124194": 0.01042,
       "CVE-2026-123890": 0.05009,
       "CVE-2026-123218": 0.0078,
@@ -3666,7 +3670,7 @@
       "CVE-2026-118527": 0.00835,
       "CVE-2026-116779": 0.43693,
       "CVE-2026-116606": 0.13801,
-      "CVE-2026-11645": 0.00974,
+      "CVE-2026-11645": 0.01077,
       "CVE-2026-115731": 0.12579,
       "CVE-2026-114713": 0.10202,
       "CVE-2026-114625": 0.00939,
@@ -3721,8 +3725,6 @@
       "CVE-2015-3306": 0.99497,
       "CVE-2015-3246": 0.14434,
       "CVE-2008-4128": 0.35238,
-      "CVE-2026-96951": 0.00976,
-      "CVE-2026-96656": 0.14893,
       "CVE-2026-96655": 0.05451,
       "CVE-2026-96654": 0.05729,
       "CVE-2026-96652": 0.05451,
@@ -3732,7 +3734,7 @@
       "CVE-2026-93616": 0.91605,
       "CVE-2026-9198": 0.28658,
       "CVE-2026-90817": 0.37584,
-      "CVE-2026-90436": 0.02695,
+      "CVE-2026-90436": 0.06551,
       "CVE-2026-88779": 0.01199,
       "CVE-2026-88772": 0.01447,
       "CVE-2026-88771": 0.02182,
@@ -3778,6 +3780,7 @@
       "CVE-2026-64849": 0.10929,
       "CVE-2026-63077": 0.09939,
       "CVE-2026-63030": 0.10649,
+      "CVE-2026-61500": 0.02274,
       "CVE-2026-60137": 0.05323,
       "CVE-2026-60004": 0.23988,
       "CVE-2026-59822": 0.00836,
@@ -3805,7 +3808,7 @@
       "CVE-2026-48356": 0.07854,
       "CVE-2026-48282": 0.42388,
       "CVE-2026-46817": 0.00814,
-      "CVE-2026-46300": 0.02959,
+      "CVE-2026-46300": 0.23562,
       "CVE-2026-45659": 0.02704,
       "CVE-2026-45247": 0.19064,
       "CVE-2026-42271": 0.07311,
@@ -3821,10 +3824,13 @@
       "CVE-2026-34486": 0.06561,
       "CVE-2026-33824": 0.01682,
       "CVE-2026-28318": 0.18718,
-      "CVE-2026-97229": 0.74315
+      "CVE-2026-25089": 0.04072,
+      "CVE-2026-97229": 0.74315,
+      "CVE-2026-96951": 0.00976,
+      "CVE-2026-96656": 0.14893
     },
-    "lastPublishedAt": "2026-11-29T22:46:13Z",
-    "lastEdition": "2026-11-29"
+    "lastPublishedAt": "2026-11-30T21:54:44Z",
+    "lastEdition": "2026-11-30"
   },
   "reportState": {
     "editions": {
@@ -7344,6 +7350,796 @@
           "fix": false,
           "nvdStatus": "Received",
           "priority": "Routine"
+        }
+      },
+      "2026-11-30": {
+        "CVE-2026-61500": {
+          "label": "Rejetto HTTP File Server (HFS)",
+          "firstReported": "2026-11-30",
+          "kev": true,
+          "kevDate": "2026-11-30",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 1,
+          "epss": 0.02274,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Undergoing Analysis",
+          "priority": "Emergency"
+        },
+        "CVE-2026-125160": {
+          "label": "TYPO3 CMS",
+          "firstReported": "2026-11-30",
+          "kev": true,
+          "kevDate": "2026-11-30",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.00524,
+          "cvss": 6.3,
+          "fix": false,
+          "nvdStatus": "Undergoing Analysis",
+          "priority": "Emergency"
+        },
+        "CVE-2026-138286": {
+          "label": "CVE-2026-138286",
+          "firstReported": "2026-11-30",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01519,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-138223": {
+          "label": "CVE-2026-138223",
+          "firstReported": "2026-11-30",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01012,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-138445": {
+          "label": "Umami",
+          "firstReported": "2026-11-30",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.0056,
+          "cvss": 9.4,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-133968": {
+          "label": "Project MONAI MONAI Label",
+          "firstReported": "2026-11-22",
+          "kev": true,
+          "kevDate": "2026-11-23",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 4,
+          "epss": 0.6275,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-102769": {
+          "label": "Meta WhatsApp",
+          "firstReported": "2026-11-22",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.00288,
+          "cvss": 6.8,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Routine"
+        },
+        "CVE-2026-120539": {
+          "label": "Restrictions for BuddyPress WordPress plugin",
+          "firstReported": "2026-11-22",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 2,
+          "epss": 0.01393,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-133993": {
+          "label": "D-Link DIR-600L",
+          "firstReported": "2026-11-22",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01444,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-125294": {
+          "label": "Nexter Blocks Pro WordPress plugin",
+          "firstReported": "2026-11-22",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.00641,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-133469": {
+          "label": "Vates Xen Orchestra",
+          "firstReported": "2026-11-23",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 3,
+          "epss": 0.33324,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-134624": {
+          "label": "N-able MailAssure",
+          "firstReported": "2026-11-23",
+          "kev": true,
+          "kevDate": "2026-11-23",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 1,
+          "epss": 0.0186,
+          "cvss": 9.3,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-134815": {
+          "label": "CVE-2026-134815",
+          "firstReported": "2026-11-23",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 3,
+          "epss": 0.00742,
+          "cvss": 9.2,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Urgent"
+        },
+        "CVE-2026-134814": {
+          "label": "CVE-2026-134814",
+          "firstReported": "2026-11-23",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 3,
+          "epss": 0.02126,
+          "cvss": 9.2,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Urgent"
+        },
+        "CVE-2026-134838": {
+          "label": "Weblate",
+          "firstReported": "2026-11-23",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.00521,
+          "cvss": 9.1,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-131914": {
+          "label": "Idunno AntiCsrf",
+          "firstReported": "2026-11-24",
+          "kev": true,
+          "kevDate": "2026-11-24",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 5,
+          "epss": 0.04238,
+          "cvss": 9.3,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-132165": {
+          "label": "Drupal Core",
+          "firstReported": "2026-11-24",
+          "kev": true,
+          "kevDate": "2026-11-24",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 7,
+          "epss": 0.13979,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-132224": {
+          "label": "Optimizely Web Experimentation",
+          "firstReported": "2026-11-24",
+          "kev": true,
+          "kevDate": "2026-11-24",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.01055,
+          "cvss": 7.1,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-129514": {
+          "label": "CVE-2026-129514",
+          "firstReported": "2026-11-24",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.03162,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Urgent"
+        },
+        "CVE-2026-134882": {
+          "label": "TOTOLINK A7100RU",
+          "firstReported": "2026-11-24",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.032,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-120382": {
+          "label": "Synology DSM",
+          "firstReported": "2026-11-24",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01565,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Urgent"
+        },
+        "CVE-2026-135211": {
+          "label": "BISHENG",
+          "firstReported": "2026-11-24",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01755,
+          "cvss": 9.2,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2025-34035": {
+          "label": "Engeniustech Esr600 Firmware",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 5,
+          "epss": 0.23265,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Modified",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133323": {
+          "label": "Mitel MiCollab",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 3,
+          "epss": 0.12422,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-103406": {
+          "label": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 2,
+          "epss": 0.01535,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2025-41450": {
+          "label": "Danfoss AK-SM 800A Series",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 4,
+          "epss": 0.05092,
+          "cvss": 7.5,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2023-25915": {
+          "label": "Danfoss AK-SM 800A Series",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.0294,
+          "cvss": 8.8,
+          "fix": false,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2023-25914": {
+          "label": "Danfoss AK-SM 800A Series",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.02184,
+          "cvss": 8.8,
+          "fix": false,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2025-49931": {
+          "label": "Crocoblock JetSearch",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.00608,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Emergency"
+        },
+        "CVE-2026-3496": {
+          "label": "JetBooking WordPress plugin",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.00537,
+          "cvss": 7.5,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133303": {
+          "label": "Mitel MiCollab",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.01551,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133324": {
+          "label": "Mitel MiCollab",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.00973,
+          "cvss": 5.3,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133311": {
+          "label": "Mitel MiCollab",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.01128,
+          "cvss": 5.9,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133275": {
+          "label": "Mitel MiCollab",
+          "firstReported": "2026-11-25",
+          "kev": true,
+          "kevDate": "2026-11-25",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": 0.00903,
+          "cvss": 5.3,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-133335": {
+          "label": "CVE-2026-133335",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02612,
+          "cvss": 9.2,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-135202": {
+          "label": "CVE-2026-135202",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.02672,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-136404": {
+          "label": "CVE-2026-136404",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.02001,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-136411": {
+          "label": "Microsoft Azure Linux",
+          "firstReported": "2026-11-25",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01507,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-77230": {
+          "label": "Open Source Camunda",
+          "firstReported": "2026-11-26",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01629,
+          "cvss": 9.2,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-135150": {
+          "label": "In Eclipse Ditto",
+          "firstReported": "2026-11-26",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01277,
+          "cvss": 9.1,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-125812": {
+          "label": "WP Media WP Rocket",
+          "firstReported": "2026-11-26",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 3,
+          "epss": 0.01307,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-136716": {
+          "label": "Drupal Core",
+          "firstReported": "2026-11-27",
+          "kev": true,
+          "kevDate": "2026-11-27",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 1,
+          "epss": 0.05483,
+          "cvss": 9.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-120705": {
+          "label": "OSGeo GeoServer",
+          "firstReported": "2026-11-27",
+          "kev": true,
+          "kevDate": "2026-11-27",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": null,
+          "cvss": 8.6,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-129243": {
+          "label": "OSGeo GeoServer",
+          "firstReported": "2026-11-27",
+          "kev": true,
+          "kevDate": "2026-11-27",
+          "zeroDay": false,
+          "itw": [
+            "ENISA EUVD (exploited)"
+          ],
+          "poc": 0,
+          "epss": null,
+          "cvss": 8.8,
+          "fix": true,
+          "nvdStatus": "Analyzed",
+          "priority": "Emergency"
+        },
+        "CVE-2026-123903": {
+          "label": "Google Cloud",
+          "firstReported": "2026-11-27",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 2,
+          "epss": 0.09228,
+          "cvss": 9.8,
+          "fix": false,
+          "nvdStatus": "Awaiting Analysis",
+          "priority": "Urgent"
+        },
+        "CVE-2026-137043": {
+          "label": "TOTOLINK N350RT",
+          "firstReported": "2026-11-27",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 1,
+          "epss": 0.01009,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-133336": {
+          "label": "CVE-2026-133336",
+          "firstReported": "2026-11-27",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 2,
+          "epss": 0.00763,
+          "cvss": 9.5,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-138005": {
+          "label": "TRENDnet TEW-751DR",
+          "firstReported": "2026-11-28",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02145,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-137721": {
+          "label": "Mitel OpenScape",
+          "firstReported": "2026-11-28",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.03226,
+          "cvss": 10.0,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Urgent"
+        },
+        "CVE-2026-137723": {
+          "label": "Platform",
+          "firstReported": "2026-11-28",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02627,
+          "cvss": 9.6,
+          "fix": false,
+          "nvdStatus": "Received",
+          "priority": "Routine"
+        },
+        "CVE-2026-138165": {
+          "label": "D-Link R15",
+          "firstReported": "2026-11-29",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02517,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-138090": {
+          "label": "Tenda AC10U",
+          "firstReported": "2026-11-29",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02278,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
+        },
+        "CVE-2026-138082": {
+          "label": "Tenda AC10U",
+          "firstReported": "2026-11-29",
+          "kev": false,
+          "kevDate": null,
+          "zeroDay": false,
+          "itw": [],
+          "poc": 0,
+          "epss": 0.02206,
+          "cvss": 9.3,
+          "fix": false,
+          "nvdStatus": "Deferred",
+          "priority": "Urgent"
         }
       }
     }
