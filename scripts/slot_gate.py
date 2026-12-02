@@ -5,7 +5,7 @@ GitHub's cron is best effort and on this repository it drops most fires, so the
 workflows are woken every 15 minutes and this script decides, in a second or two
 and without the full checkout, whether an update slot is due:
 
-  threatwatch  due when the current ET slot (07:00/12:00/17:00/22:00, opening at
+  threatwatch  due when the current ET slot (07:00/19:00, opening at
                :45 the hour before) has not been recorded in
                threatwatch/data/status.json → lastSlot.
   global       due when global-intelligence/data/last-updated.json → collected_at
@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
 # Must match SLOTS_ET in scripts/build_brief.py
-SLOTS = [((6, 45), "07:00"), ((11, 45), "12:00"), ((16, 45), "17:00"), ((21, 45), "22:00")]
+SLOTS = [((6, 45), "07:00"), ((18, 45), "19:00")]
 
 
 def slot_at(now_et: datetime) -> tuple[str | None, datetime | None]:
@@ -71,7 +71,7 @@ def threatwatch_due(now_et: datetime) -> tuple[bool, str]:
 
 def global_due(now_et: datetime) -> tuple[bool, str]:
     label, start = slot_at(now_et)
-    if start is None:   # before 06:45: the previous evening's 22:00 slot is the current one
+    if start is None:   # before 06:45: the previous evening's 19:00 slot is the current one
         y = now_et - timedelta(days=1)
         label, start = SLOTS[-1][1], y.replace(hour=SLOTS[-1][0][0], minute=SLOTS[-1][0][1],
                                                 second=0, microsecond=0)

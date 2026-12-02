@@ -2,16 +2,19 @@
 """Validate a threat intelligence briefing (Layer 2) and add it to threatwatch/data/briefings/.
 
 Usage:
-    python scripts/publish_briefing.py --draft path/to/briefing.json   # AI draft, review pending
+    python scripts/publish_briefing.py --auto path/to/briefing.json    # AI briefing, published after validation
+    python scripts/publish_briefing.py --draft path/to/briefing.json   # AI draft held for optional human review
     python scripts/publish_briefing.py path/to/briefing.json           # needs review.status "reviewed"
 
 The briefing task writes the JSON; this script enforces the schema, safe links and sizes,
 writes data/briefings/<date>-<watch>.json and updates data/briefings/index.json.
 
-Human review gate: every briefing names who drafted it (`draftedBy`) and carries a `review`
-object. Drafts are written with review.status "pending" on a pull-request branch; a person
-approves them with scripts/approve_briefing.py, and scripts/validate_data.py rejects any
-briefing dated on or after REVIEW_GATE_FROM that reaches main without a completed review.
+Automated publishing (since 2 Dec 2026, docs/PUBLISHING.md): every briefing names who drafted it
+(`draftedBy`) and carries a `review` object. `--auto` publishes an AI-drafted briefing once it passes
+this script's validation, with review.status "automated"; its draftedBy must disclose the AI drafting.
+Human review is optional: approve_briefing.py records a reviewer on any briefing. scripts/validate_data.py
+rejects any briefing dated on or after REVIEW_GATE_FROM that reaches main still "pending" (neither
+validated for automated publication nor reviewed).
 Corrections are appended to `corrections` and stay visible; they are never silently overwritten.
 """
 from __future__ import annotations
@@ -19,6 +22,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,7 +30,8 @@ from tw.common import DATA_DIR, read_json, safe_url, write_json  # noqa: E402
 
 OUT = DATA_DIR / "briefings"
 PRIORITIES = ("EMERGENCY", "HIGH", "ELEVATED", "ROUTINE")
-REVIEW_STATUSES = ("reviewed", "pending", "not-reviewed")
+REVIEW_STATUSES = ("reviewed", "automated", "pending", "not-reviewed")
+AI_DISCLOSURE = re.compile(r"\bAI\b|artificial intelligence|Claude|automated", re.I)
 REVIEW_GATE_FROM = "2026-11-28"   # briefings dated on/after this must be human-reviewed before they reach main
 
 
@@ -59,9 +64,15 @@ def rows(v, width, name, n=40) -> list[list[str]]:
     return out
 
 
-def review_block(v, draft: bool) -> dict:
+def review_block(v, draft: bool, auto: bool = False, drafted_by: str = "") -> dict:
     if draft:
         return {"status": "pending"}
+    if auto:
+        if not AI_DISCLOSURE.search(drafted_by):
+            fail("draftedBy must disclose AI drafting (e.g. \"AI-drafted by Claude (AEGIS briefing task)\") "
+                 "for automated publication")
+        return {"status": "automated", "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "note": "AI-generated; published after automated quality validation, not reviewed by a person."}
     if not isinstance(v, dict) or v.get("status") != "reviewed":
         fail('review.status must be "reviewed" (use --draft for an unreviewed AI draft, then approve_briefing.py)')
     at = v.get("at") or ""
@@ -82,7 +93,7 @@ def corrections_list(v) -> list[dict]:
     return out[:20]
 
 
-def main(path: str, draft: bool = False) -> int:
+def main(path: str, draft: bool = False, auto: bool = False) -> int:
     b = json.loads(Path(path).read_text(encoding="utf-8"))
     date = b.get("date") or ""
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
@@ -111,7 +122,7 @@ def main(path: str, draft: bool = False) -> int:
         "judgment": text(b.get("judgment"), 900, "judgment"), "sources": srcs[:20],
         "alertIds": [a for a in (b.get("alertIds") or []) if re.fullmatch(r"[0-9a-f]{12}", str(a))][:50],
         "draftedBy": text(b.get("draftedBy"), 120, "draftedBy"),
-        "review": review_block(b.get("review"), draft),
+        "review": review_block(b.get("review"), draft, auto, str(b.get("draftedBy") or "")),
         "corrections": corrections_list(b.get("corrections")),
     }
     if b.get("updatedAt"):
@@ -126,15 +137,16 @@ def main(path: str, draft: bool = False) -> int:
                      "corrected": bool(clean["corrections"])})
     items.sort(key=lambda x: (x["date"], x["file"]), reverse=True)
     write_json(OUT / "index.json", {"schemaVersion": 1, "briefings": items[:400]})
-    state = "DRAFT (review pending)" if draft else f"reviewed by {clean['review']['by']}"
+    state = ("DRAFT (review pending)" if draft else "published after automated validation" if auto
+             else f"reviewed by {clean['review']['by']}")
     print(f"Wrote briefing {name} ({clean['priority']}, {state}): {clean['title']}")
     return 0
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    is_draft = "--draft" in args
-    args = [a for a in args if a != "--draft"]
-    if len(args) != 1:
-        fail("usage: publish_briefing.py [--draft] briefing.json")
-    sys.exit(main(args[0], is_draft))
+    is_draft, is_auto = "--draft" in args, "--auto" in args
+    args = [a for a in args if a not in ("--draft", "--auto")]
+    if len(args) != 1 or (is_draft and is_auto):
+        fail("usage: publish_briefing.py [--auto | --draft] briefing.json")
+    sys.exit(main(args[0], is_draft, is_auto))

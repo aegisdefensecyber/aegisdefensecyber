@@ -149,6 +149,7 @@
     var who = b.draftedBy || "Drafted automatically";
     var r = b.review || {};
     if (r.status === "reviewed") return who + ". Reviewed by " + r.by + (r.at ? " on " + r.at.slice(0, 10) : "") + ".";
+    if (r.status === "automated") return who + ". AI-generated; published after automated quality validation" + (r.at ? " on " + r.at.slice(0, 10) : "") + ", not reviewed by a person.";
     if (r.status === "pending") return who + ". Not yet reviewed by a person.";
     return who + ". " + (r.note || "Not reviewed by a person.");
   }
@@ -175,7 +176,7 @@
   getJSON("data/watch/alerts.json").then(function (d) {
     ALL = d.events || [];
     var tot = (d.watches || []).length;
-    $("al-watches").textContent = "Watching " + tot + " technology areas from the AEGIS consolidated vendor watchlist. Checked with every update, four times a day; significant changes are alerted as they are found.";
+    $("al-watches").textContent = "Watching " + tot + " technology areas from the AEGIS consolidated vendor watchlist. Checked with every update, twice a day; significant changes are alerted as they are found.";
     WATCHES = d.watches || [];
     WATCHES.forEach(function (w) { $("al-watch").appendChild(el("option", { value: w.id, text: w.name })); });
     var hw = /watch=([a-z0-9-]+)/.exec(location.hash);

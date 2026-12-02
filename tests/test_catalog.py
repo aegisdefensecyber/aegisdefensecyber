@@ -112,6 +112,26 @@ class CatalogTests(unittest.TestCase):
         st = json.loads((self.data / "cves" / "status.json").read_text())
         self.assertTrue(st["ok"])
 
+    def test_bad_record_is_quarantined_not_fatal(self):
+        self.assertEqual(self.run_cat().returncode, 0)
+        # second run: CVE-2099-0001 (already published) and CVE-2099-0011 now fail validation
+        wrapper = ("import sys; sys.path.insert(0, %r); import tw.catalog as C; v = C.validate_record; "
+                   "C.validate_record = lambda r: ['synthetic failure'] if r.get('cve') in "
+                   "('CVE-2099-0001', 'CVE-2099-0011') else v(r); "
+                   "import build_catalog; sys.exit(build_catalog.main())") % str(ROOT / "scripts")
+        e = {**os.environ, "TW_DATA_DIR": str(self.data), "TW_FIXTURES": str(self.fx), "TW_NOW": NOW,
+             "TW_NUCLEI_DIR": str(self.nuc), "TW_NUCLEI_COMMIT": "abc1234"}
+        r = subprocess.run([sys.executable, "-c", wrapper], env=e, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Quarantined CVE-2099-0011", r.stdout)
+        idx = json.loads((self.data / "cves" / "index.json").read_text())
+        ids = sorted(row[0] for row in idx["items"])
+        self.assertIn("CVE-2099-0010", ids)           # unrelated records still publish
+        self.assertNotIn("CVE-2099-0011", ids)        # quarantined; its old record also fails, so left out
+        st = json.loads((self.data / "cves" / "status.json").read_text())
+        self.assertTrue(any("quarantined" in w for w in st["warnings"]))
+        self.assertNotIn("CVE-2099-0001", ids)  # its last good record now fails too, so it is left out
+
     def test_cached_index_and_reviews(self):
         self.assertEqual(self.run_cat().returncode, 0)
         (self.data / "validation" / "reviews.json").write_text(json.dumps({"entries": [

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Approve and publish Global Intelligence drafts after editorial review.
+"""Approve and publish Global Intelligence drafts after (optional) editorial review.
+
+Human approval is optional since 2 Dec 2026: drafts that pass automated validation are published by
+scripts/autopublish_global.py anyway (docs/PUBLISHING.md). Use this to publish a draft with your review
+recorded, before the next automated run.
 
     python scripts/approve_global.py --editor "Marcel Dera" --all          # every pending draft
     python scripts/approve_global.py --editor "Marcel Dera" GI-2026-0001 GI-2026-0004

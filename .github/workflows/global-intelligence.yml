@@ -1,12 +1,14 @@
 name: Global Intelligence
 
-# Builds global-intelligence/data/ from approved editorial records four times a day
-# (07:00, 12:00, 17:00, 22:00 ET) and on every record change. GitHub's cron drops fires on
-# this repository, so it wakes every 15 minutes and a cheap gate job (scripts/slot_gate.py)
-# decides whether the current slot still needs a build.
+# Builds global-intelligence/data/ twice a day (07:00 and 19:00 ET) and on every record change
+# (docs/PUBLISHING.md). Drafts that pass automated quality validation are published automatically
+# (scripts/autopublish_global.py); human editorial approval is optional. A record that fails validation is
+# quarantined and reported as a warning, and every other record still publishes. GitHub's cron drops fires
+# on this repository, so it wakes every 30 minutes in the hours around the two slots and a cheap gate job
+# (scripts/slot_gate.py) decides whether the current slot still needs a build.
 on:
   schedule:
-    - cron: "12,27,42,57 * * * *"
+    - cron: "12,42 10-15,22-23,0-3 * * *"
   push:
     branches: [main]
     paths: ["global-intelligence/editorial/**", "scripts/tw/global_intel.py", "scripts/build_global.py", ".github/heartbeat"]
@@ -56,15 +58,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Tests
+      - name: Tests (code only; the committed records are checked by the next two steps)
+        env:
+          AEGIS_TEST_SCOPE: code
         run: python -m unittest tests.test_global -v
-      - name: Build public data (blocked on any editorial-rule error)
+      - name: Publish drafts that pass automated quality validation (failing drafts are quarantined)
+        run: python scripts/autopublish_global.py
+      - name: Build public data (failing records quarantined; last good versions kept)
         run: python scripts/build_global.py
-      - name: Commit generated data
+      - name: Commit published records and generated data
         run: |
           git config user.name "aegis-global-intel-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add global-intelligence/data
+          git add global-intelligence/editorial/records global-intelligence/data
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
           git commit -m "Global Intelligence: data build $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"

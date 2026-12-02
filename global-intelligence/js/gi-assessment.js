@@ -52,6 +52,15 @@
     render(r);
   }).catch(function () { fail("The assessment could not be loaded. Please try again later."); });
 
+  // AI disclosure, always shown: who or what produced the assessment and how it was checked.
+  function reviewText(r) {
+    var ai = r.ai_generated || r.review_mode === "automated";
+    if (r.approved) return (ai ? "AI-generated; " : "") + "reviewed and approved by " + r.approved_by + ", " + fmt(r.approved_at, true);
+    return "AI-generated assessment, published automatically after passing automated quality validation" +
+      (r.automated_validation && r.automated_validation.passed_at ? " (" + fmt(r.automated_validation.passed_at, true) + ")" : "") +
+      ". Not reviewed by a person.";
+  }
+
   function render(r) {
     document.title = r.title + " · AEGIS Global Intelligence";
     if (r.demo) document.getElementById("gi-demo").hidden = false;
@@ -59,6 +68,7 @@
     box.appendChild(el("p", { cls: "kicker", text: (r.record_type === "signal" ? "Emerging security signal" : "Global intelligence assessment") + " · " + r.id }));
     box.appendChild(el("h1", { cls: "doc-title", text: r.title }));
     box.appendChild(el("p", { cls: "doc-meta" }, [el("strong", { text: r.location || r.countries.join(", ") }), " | " + r.regions.join(", ") + " | Last verified " + fmt(r.last_verified, true) + "."]));
+    box.appendChild(el("p", { cls: "doc-meta", text: reviewText(r) }));
 
     var ident = [
       ["Threat ID", r.id], ["Location", r.location || "—"], ["Countries", r.countries.join(", ")],
@@ -68,7 +78,7 @@
       ["Event date", fmt(r.event_date)], ["First published", fmt(r.published_at, true)],
       ["Last verified", fmt(r.last_verified, true)], ["Last substantive update", fmt(r.last_substantive_update, true)],
       ["Independent sources", String(r.independent_sources)],
-      ["Editorial approval", r.approved ? "Approved by " + r.approved_by + ", " + fmt(r.approved_at, true) : "Not required at this priority / evidence level"]
+      ["How it was produced", reviewText(r)]
     ];
     box.appendChild(el("div", { cls: "doc-tbl-wrap" }, [el("table", { cls: "doc-tbl cols-2" }, [
       el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Identification" }), el("th", { scope: "col", text: "Value" })])]),

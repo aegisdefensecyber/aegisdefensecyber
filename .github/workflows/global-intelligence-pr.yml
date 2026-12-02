@@ -1,0 +1,46 @@
+name: Global Intelligence record validation
+
+# Runs on every pull request that touches Global Intelligence. Since 2 Dec 2026 (docs/PUBLISHING.md)
+# AI-generated assessments publish automatically once they pass automated quality validation, and human
+# editorial approval is optional, so this check no longer waits for an approval. It FAILS when any record
+# on the branch, draft or published, would fail validation (and so be quarantined after merge), or when a
+# repository-wide rule is broken. Make "Records pass validation" a required check for main.
+on:
+  pull_request:
+    paths:
+      - "global-intelligence/**"
+      - "scripts/build_global.py"
+      - "scripts/approve_global.py"
+      - "scripts/autopublish_global.py"
+      - "scripts/review_global.py"
+      - "scripts/tw/global_intel.py"
+      - "scripts/validate_data.py"
+      - "tests/test_global.py"
+      - ".github/workflows/global-intelligence-pr.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gi-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Records pass validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO before production: pin these actions to full commit SHAs.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest tests.test_global -v
+      - name: Drafts that would publish automatically after merge
+        run: python scripts/autopublish_global.py --dry-run --strict
+      - name: Every record passes validation
+        run: python scripts/build_global.py --check --strict

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-31",
-  "count": 240,
+  "count": 245,
   "items": [
     {
       "id": "ELA-1874-1",
@@ -542,17 +542,17 @@
       "title": "socket.getaddrinfo() accepts embedded null bytes in host and port",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-116566.json",
       "released": "2026-10-31T01:01:34Z",
-      "updated": "2026-11-16T22:44:09Z",
+      "updated": "2026-12-01T01:15:02Z",
       "cves": [
         "CVE-2026-116566"
       ],
       "products": [
         "Azure Linux",
+        "python3.14",
         "python3",
         "python-py",
-        "azl4 python3-docs 0:3.14.10-2.azl4",
-        "azl4 python3.14 0:3.14.10-6.azl4",
-        "azl3 python-py 0:1.11.0-1.azl3"
+        "python3-docs",
+        "azl4 python3.14 0:3.14.10-6.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -564,7 +564,7 @@
       "title": "pyasn1: Quadratic-time denial of service in constructed string and indefinite-length ANY decoding",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119195.json",
       "released": "2026-10-31T01:01:40Z",
-      "updated": "2026-11-21T01:20:17Z",
+      "updated": "2026-12-01T01:16:55Z",
       "cves": [
         "CVE-2026-119195"
       ],
@@ -575,11 +575,16 @@
         "firefox",
         "mozjs140",
         "python-pyasn1",
-        "azl4 firefox 0:158.0.1-15.azl4"
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 mozjs140 0:140.17.0-4.azl4"
       ],
       "fix": [
         {
           "t": "0:0.6.5-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:0.4.8-4.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -593,7 +598,7 @@
       "title": "pyasn1: Quadratic CPU consumption in constructed BIT STRING decoding",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119196.json",
       "released": "2026-10-31T01:01:45Z",
-      "updated": "2026-11-21T01:20:27Z",
+      "updated": "2026-12-01T01:17:00Z",
       "cves": [
         "CVE-2026-119196"
       ],
@@ -604,11 +609,16 @@
         "firefox",
         "mozjs140",
         "python-pyasn1",
-        "azl4 firefox 0:158.0.1-15.azl4"
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 mozjs140 0:140.17.0-4.azl4"
       ],
       "fix": [
         {
           "t": "0:0.6.5-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:0.4.8-4.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -622,7 +632,7 @@
       "title": "pyasn1: Quadratic-complexity denial of service in binary REAL decoding",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119197.json",
       "released": "2026-10-31T01:01:50Z",
-      "updated": "2026-11-21T01:20:37Z",
+      "updated": "2026-12-01T01:17:04Z",
       "cves": [
         "CVE-2026-119197"
       ],
@@ -633,11 +643,16 @@
         "firefox",
         "mozjs140",
         "python-pyasn1",
-        "azl4 firefox 0:158.0.1-15.azl4"
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 mozjs140 0:140.17.0-4.azl4"
       ],
       "fix": [
         {
           "t": "0:0.6.5-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:0.4.8-4.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -686,17 +701,19 @@
       "title": "Github.com/go-viper/mapstructure/v2: go-viper's mapstructure may leak sensitive information in logs in github.com/go-viper/mapstructure",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2025-11065.json",
       "released": "2026-10-31T01:03:07Z",
-      "updated": "2026-11-16T22:32:49Z",
+      "updated": "2026-12-01T01:07:25Z",
       "cves": [
         "CVE-2025-11065"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "golang-github-mitchellh-mapstructure",
+        "image-builder",
         "azl4 cri-o 0:1.32.0-7.azl4",
-        "azl4 golang-github-mitchellh-mapstructure 0:1.5.0-7.azl4",
         "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 gvisor-tap-vsock 6:0.8.9-2.azl4",
-        "azl4 image-builder 0:84.0.0-5.azl4"
+        "azl4 gvisor-tap-vsock 6:0.8.9-2.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1141,17 +1158,17 @@
       "title": "Go JOSE: Panics in JSON parsing",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-116586.json",
       "released": "2026-10-31T01:08:21Z",
-      "updated": "2026-11-18T14:06:14Z",
+      "updated": "2026-12-01T01:15:48Z",
       "cves": [
         "CVE-2026-116586"
       ],
       "products": [
         "Azure Linux",
+        "grafana",
         "buildah",
         "cri-o",
         "image-builder",
-        "moby-engine",
-        "osbuild-composer"
+        "moby-engine"
       ],
       "fix": [
         {
@@ -1215,17 +1232,17 @@
       "title": "Go JOSE: Panic during CBC-HMAC processing",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-116585.json",
       "released": "2026-10-31T01:09:42Z",
-      "updated": "2026-11-18T14:06:33Z",
+      "updated": "2026-12-01T01:15:31Z",
       "cves": [
         "CVE-2026-116585"
       ],
       "products": [
         "Azure Linux",
+        "grafana",
         "buildah",
         "cri-o",
         "image-builder",
-        "moby-engine",
-        "osbuild-composer"
+        "moby-engine"
       ],
       "fix": [
         {
@@ -1480,12 +1497,15 @@
       "title": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE: 8u503, 8u503-perf, 11.…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-83376.json",
       "released": "2026-10-31T01:13:24Z",
-      "updated": "2026-10-31T01:13:24Z",
+      "updated": "2026-12-01T01:15:05Z",
       "cves": [
         "CVE-2026-83376"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
+        "bazel",
         "azl3 python-tensorboard 0:2.16.2-6.azl3"
       ],
       "lang": "en",
@@ -1498,12 +1518,15 @@
       "title": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Security). Supported versions that are affected are Oracle Java SE: 8u503, 8u503-perf,…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-83374.json",
       "released": "2026-10-31T01:13:27Z",
-      "updated": "2026-11-04T01:50:09Z",
+      "updated": "2026-12-01T01:14:39Z",
       "cves": [
         "CVE-2026-83374"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
       "products": [
         "Azure Linux",
+        "bazel",
         "azl3 python-tensorboard 0:2.16.2-6.azl3"
       ],
       "lang": "en",
@@ -1552,12 +1575,15 @@
       "title": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Networking). Supported versions that are affected are Oracle Java SE: 8u503, 8u503-per…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-87292.json",
       "released": "2026-10-31T01:13:35Z",
-      "updated": "2026-10-31T01:13:35Z",
+      "updated": "2026-12-01T01:08:41Z",
       "cves": [
         "CVE-2026-87292"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
+        "bazel",
         "azl3 python-tensorboard 0:2.16.2-6.azl3"
       ],
       "lang": "en",
@@ -1570,12 +1596,15 @@
       "title": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Security). Supported versions that are affected are Oracle Java SE: 8u503, 8u503-perf,…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-87294.json",
       "released": "2026-10-31T01:13:37Z",
-      "updated": "2026-11-04T01:50:14Z",
+      "updated": "2026-12-01T01:15:11Z",
       "cves": [
         "CVE-2026-87294"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "bazel",
         "azl3 python-tensorboard 0:2.16.2-6.azl3"
       ],
       "lang": "en",
@@ -1606,7 +1635,7 @@
       "title": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115921.json",
       "released": "2026-10-31T01:13:42Z",
-      "updated": "2026-11-21T14:04:54Z",
+      "updated": "2026-12-01T01:14:21Z",
       "cves": [
         "CVE-2026-115921"
       ],
@@ -1614,9 +1643,9 @@
       "cvss": 6.2,
       "products": [
         "Azure Linux",
-        "pytorch",
-        "azl4 onnx 0:1.17.0-15.azl4",
-        "azl4 python-torch 0:2.8.0-9.azl4"
+        "onnx",
+        "python-torch",
+        "pytorch"
       ],
       "fix": [
         {
@@ -1634,7 +1663,7 @@
       "title": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115919.json",
       "released": "2026-10-31T01:13:45Z",
-      "updated": "2026-11-21T14:05:00Z",
+      "updated": "2026-12-01T01:12:44Z",
       "cves": [
         "CVE-2026-115919"
       ],
@@ -1643,8 +1672,8 @@
       "products": [
         "Azure Linux",
         "onnx",
-        "pytorch",
-        "azl4 python-torch 0:2.8.0-9.azl4"
+        "python-torch",
+        "pytorch"
       ],
       "fix": [
         {
@@ -1662,7 +1691,7 @@
       "title": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115920.json",
       "released": "2026-10-31T01:13:48Z",
-      "updated": "2026-11-21T14:05:06Z",
+      "updated": "2026-12-01T01:14:04Z",
       "cves": [
         "CVE-2026-115920"
       ],
@@ -1670,9 +1699,9 @@
       "cvss": 6.2,
       "products": [
         "Azure Linux",
-        "pytorch",
-        "azl4 onnx 0:1.17.0-15.azl4",
-        "azl4 python-torch 0:2.8.0-9.azl4"
+        "onnx",
+        "python-torch",
+        "pytorch"
       ],
       "fix": [
         {
@@ -1918,7 +1947,7 @@
       "title": "zip: AES Entry HMAC Authentication Bypass on Premature EOF",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115906.json",
       "released": "2026-10-31T01:14:30Z",
-      "updated": "2026-11-16T22:36:30Z",
+      "updated": "2026-12-01T01:12:36Z",
       "cves": [
         "CVE-2026-115906"
       ],
@@ -1926,11 +1955,11 @@
       "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "rust",
+        "keylime-agent-rust",
         "mozjs140",
+        "rust",
         "rust-zip",
-        "azl4 firefox 0:158.0.1-15.azl4",
-        "azl4 keylime-agent-rust 0:0.2.9-6.azl4"
+        "rust-zip0.6"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1999,6 +2028,45 @@
           "t": "Fixed in prometheus-alertmanager 0.31.1-r0",
           "u": null
         }
+      ],
+      "seen": "2026-11-28"
+    },
+    {
+      "id": "CVE-2026-120194",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Json-glib: json-glib: infinite loop in json_path_query() with negative jsonpath slice step",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120194",
+      "released": "2026-10-31T10:11:47Z",
+      "updated": "2026-11-23T14:47:05Z",
+      "cves": [
+        "CVE-2026-120194"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 7",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9",
+        "Red Hat Red Hat OpenShift AI (RHOAI)",
+        "Red Hat Red Hat OpenShift AI (RHOAI)"
+      ],
+      "seen": "2026-11-30"
+    },
+    {
+      "id": "AZL-112750",
+      "src": "osv_azurelinux",
+      "vendor": "Azurelinux",
+      "title": "CVE-2026-120194 affecting package json-glib 1.8.0-1",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120194",
+      "released": "2026-10-31T10:16:38Z",
+      "updated": "2026-11-18T05:33:41Z",
+      "cves": [
+        "CVE-2026-120194"
+      ],
+      "products": [
+        "Azure Linux: json-glib"
       ],
       "seen": "2026-11-28"
     },
@@ -5802,6 +5870,105 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SUSE-SU-2026:4960-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel RT (Live Patch 20 for SUSE Linux Enterprise 15 SP7)",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20264960-1/",
+      "released": "2026-10-31T14:04:49Z",
+      "updated": "2026-11-04T21:54:07Z",
+      "cves": [
+        "CVE-2026-74469",
+        "CVE-2026-89544",
+        "CVE-2026-89551",
+        "CVE-2026-89674",
+        "CVE-2026-98432"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP7"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-11-30"
+    },
+    {
+      "id": "SUSE-SU-2026:4969-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel RT (Live Patch 6 for SUSE Linux Enterprise 15 SP7)",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20264969-1/",
+      "released": "2026-10-31T17:04:46Z",
+      "updated": "2026-11-04T21:54:09Z",
+      "cves": [
+        "CVE-2026-53016",
+        "CVE-2026-63968",
+        "CVE-2026-64217",
+        "CVE-2026-68426",
+        "CVE-2026-72262",
+        "CVE-2026-74469",
+        "CVE-2026-74669",
+        "CVE-2026-89544",
+        "CVE-2026-89551",
+        "CVE-2026-89674",
+        "CVE-2026-98432"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP7"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-11-30"
+    },
+    {
+      "id": "SUSE-SU-2026:4972-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 75 for SUSE Linux Enterprise 12 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20264972-1/",
+      "released": "2026-10-31T22:34:17Z",
+      "updated": "2026-11-04T21:54:11Z",
+      "cves": [
+        "CVE-2026-53016",
+        "CVE-2026-68426",
+        "CVE-2026-74469",
+        "CVE-2026-74669",
+        "CVE-2026-89544",
+        "CVE-2026-89551",
+        "CVE-2026-89674",
+        "CVE-2026-98432"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 12 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-11-30"
     }
   ]
 }

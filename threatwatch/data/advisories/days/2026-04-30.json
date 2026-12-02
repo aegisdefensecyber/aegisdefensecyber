@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-04-30",
-  "count": 96,
+  "count": 106,
   "items": [
     {
       "id": "openSUSE-SU-2026:10661-1",
@@ -1418,6 +1418,37 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "USN-8225-1",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "python-marshmallow vulnerabilities",
+      "url": "https://ubuntu.com/security/notices/USN-8225-1",
+      "released": "2026-04-30T02:19:38Z",
+      "updated": "2026-11-24T09:38:39Z",
+      "cves": [
+        "CVE-2018-17175",
+        "CVE-2025-68480"
+      ],
+      "products": [
+        "Ubuntu: python-marshmallow"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in python-marshmallow 3.0.0b3-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in python-marshmallow 3.4.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in python-marshmallow 3.13.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-29"
+    },
+    {
       "id": "AZL-85184",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -1987,6 +2018,72 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:12220",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:12220",
+      "released": "2026-04-30T09:30:23Z",
+      "updated": "2026-11-10T17:52:27Z",
+      "cves": [
+        "CVE-2026-40355",
+        "CVE-2026-40356"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:12220"
+        },
+        {
+          "t": "To mitigate this issue, remove the NegoEx mechanism registration from the system's GSSAPI configuration if it is not required. This can typically be achieved b…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, ensure that the NegoEx mechanism is not registered in the `/etc/gss/mech` configuration file. Removing the corresponding entry from thi…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-01"
+    },
+    {
+      "id": "SUSE-SU-2026:21396-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for libssh",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202621396-1/",
+      "released": "2026-04-30T09:40:57Z",
+      "updated": "2026-10-15T17:06:29Z",
+      "cves": [
+        "CVE-2025-8114",
+        "CVE-2025-8277",
+        "CVE-2026-0964",
+        "CVE-2026-0965",
+        "CVE-2026-0966",
+        "CVE-2026-0967",
+        "CVE-2026-0968"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-11-29"
+    },
+    {
       "id": "SUSE-SU-2026:21428-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -2018,6 +2115,57 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "AZL-85115",
+      "src": "osv_azurelinux",
+      "vendor": "Azurelinux",
+      "title": "CVE-2026-31692 affecting package kernel 6.6.161.1-1",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31692",
+      "released": "2026-04-30T11:16:20Z",
+      "updated": "2026-11-18T05:33:41Z",
+      "cves": [
+        "CVE-2026-31692"
+      ],
+      "products": [
+        "Azure Linux: kernel"
+      ],
+      "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:12279",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: archive/tar: Unbounded allocation when parsing GNU sparse map",
+      "url": "https://access.redhat.com/errata/RHSA-2026:12279",
+      "released": "2026-04-30T11:36:26Z",
+      "updated": "2026-11-30T21:35:48Z",
+      "cves": [
+        "CVE-2025-58183",
+        "CVE-2025-61726",
+        "CVE-2025-61729",
+        "CVE-2026-4800",
+        "CVE-2026-33036",
+        "CVE-2026-33186",
+        "CVE-2026-34986"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:12279"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-30"
     },
     {
       "id": "RUSTSEC-2026-0114",
@@ -2076,6 +2224,58 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "USN-8218-1",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "zulucrypt vulnerability",
+      "url": "https://ubuntu.com/security/notices/USN-8218-1",
+      "released": "2026-04-30T13:50:22Z",
+      "updated": "2026-11-24T09:38:39Z",
+      "cves": [
+        "CVE-2025-53391"
+      ],
+      "products": [
+        "Ubuntu: zulucrypt"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in zulucrypt 5.4.0-2ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in zulucrypt 5.7.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in zulucrypt 5.7.1-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-29"
+    },
+    {
+      "id": "AZL-86910",
+      "src": "osv_azurelinux",
+      "vendor": "Azurelinux",
+      "title": "CVE-2026-7246 affecting package python-click for versions less than 8.1.7-3",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-7246",
+      "released": "2026-04-30T14:16:36Z",
+      "updated": "2026-11-18T05:33:41Z",
+      "cves": [
+        "CVE-2026-7246"
+      ],
+      "products": [
+        "Azure Linux: python-click"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in python-click 8.1.7-3",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-30"
     },
     {
       "id": "PYSEC-2026-2132",
@@ -2160,6 +2360,66 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "USN-8226-1",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "kmod update",
+      "url": "https://ubuntu.com/security/notices/USN-8226-1",
+      "released": "2026-04-30T15:55:28Z",
+      "updated": "2026-11-24T09:38:39Z",
+      "cves": [
+        "CVE-2026-31431"
+      ],
+      "products": [
+        "Ubuntu: kmod"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kmod 29-1ubuntu1.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in kmod 31+20240202-2ubuntu7.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kmod 34.2-2ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-29"
+    },
+    {
+      "id": "USN-8226-2",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "kmod update",
+      "url": "https://ubuntu.com/security/notices/USN-8226-2",
+      "released": "2026-04-30T16:19:47Z",
+      "updated": "2026-11-24T09:38:39Z",
+      "cves": [
+        "CVE-2026-31431"
+      ],
+      "products": [
+        "Ubuntu: kmod"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kmod 15-0ubuntu7+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in kmod 22-1ubuntu5.2+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in kmod 24-1ubuntu3.5+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-29"
     },
     {
       "id": "openSUSE-SU-2026:20662-1",
@@ -2323,6 +2583,28 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "AZL-85332",
+      "src": "osv_azurelinux",
+      "vendor": "Azurelinux",
+      "title": "CVE-2026-28532 affecting package frr for versions less than 10.5.0-3",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28532",
+      "released": "2026-04-30T21:16:31Z",
+      "updated": "2026-11-18T05:33:41Z",
+      "cves": [
+        "CVE-2026-28532"
+      ],
+      "products": [
+        "Azure Linux: frr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in frr 10.5.0-3",
+          "u": null
+        }
+      ],
+      "seen": "2026-11-30"
     }
   ]
 }
