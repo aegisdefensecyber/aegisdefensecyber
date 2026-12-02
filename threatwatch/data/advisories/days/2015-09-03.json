@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2015-09-03",
-  "count": 14,
+  "count": 22,
   "items": [
     {
       "id": "UBUNTU-CVE-2015-0272",
@@ -38,6 +38,52 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-3247",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Race condition in the worker_update_monitors_config function in SPICE 0.12.4 allows a remote authenticated guest user to cause a denial of service (heap-based memory corruption and QEMU-KVM crash) or possibly execute ar…",
+      "url": "https://ubuntu.com/security/notices/USN-2736-1",
+      "released": "2015-09-03T00:00:00Z",
+      "updated": "2026-11-24T09:40:46Z",
+      "cves": [
+        "CVE-2015-3247"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: spice"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in spice 0.12.4-0nocelt2ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-5239",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Integer overflow in the VNC display driver in QEMU before 2.1.0 allows attachers to cause a denial of service (process crash) via a CLIENT_CUT_TEXT message, which triggers an infinite loop.",
+      "url": "https://ubuntu.com/security/notices/USN-2745-1",
+      "released": "2015-09-03T00:00:00Z",
+      "updated": "2026-11-24T09:40:49Z",
+      "cves": [
+        "CVE-2015-5239"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 2.0.0+dfsg-2ubuntu1.19",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "RHSA-2015:1707",
@@ -155,6 +201,66 @@
       ],
       "lang": "en",
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-6654",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The xenmem_add_to_physmap_one function in arch/arm/mm.c in Xen 4.5.x, 4.4.x, and earlier does not limit the number of printk console messages when reporting a failure to retrieve a reference on a foreign page, which all…",
+      "released": "2015-09-03T14:59:00Z",
+      "updated": "2026-11-24T09:40:51Z",
+      "cves": [
+        "CVE-2015-6654"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.4.2-0ubuntu0.14.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2015:1712",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: chromium-browser security update",
+      "url": "https://access.redhat.com/errata/RHSA-2015:1712",
+      "released": "2015-09-03T16:06:28Z",
+      "updated": "2026-11-12T10:23:39Z",
+      "cves": [
+        "CVE-2015-1291",
+        "CVE-2015-1292",
+        "CVE-2015-1293",
+        "CVE-2015-1294",
+        "CVE-2015-1295",
+        "CVE-2015-1296",
+        "CVE-2015-1297",
+        "CVE-2015-1298",
+        "CVE-2015-1299",
+        "CVE-2015-1300",
+        "CVE-2015-1301"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.8,
+      "products": [
+        "Red Hat Enterprise Linux Supplementary",
+        "Red Hat Enterprise Linux Desktop Supplementary (v. 6)",
+        "Red Hat Enterprise Linux Server Supplementary (v. 6)",
+        "Red Hat Enterprise Linux Workstation Supplementary (v. 6)"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2015:1712"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
     },
     {
       "id": "USN-2729-1",
@@ -368,6 +474,105 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-6580",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Multiple unspecified vulnerabilities in Google V8 before 4.5.103.29, as used in Google Chrome before 45.0.2454.85, allow attackers to cause a denial of service or possibly have other impact via unknown vectors.",
+      "released": "2015-09-03T22:59:00Z",
+      "updated": "2026-11-24T09:40:50Z",
+      "cves": [
+        "CVE-2015-6580"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser",
+        "Ubuntu: libv8-3.14",
+        "Ubuntu: oxide-qt"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 45.0.2454.85-0ubuntu0.14.04.1.1097",
+          "u": null
+        },
+        {
+          "t": "Fixed in oxide-qt 1.9.1-0ubuntu0.14.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-6581",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Double free vulnerability in the opj_j2k_copy_default_tcp_and_create_tcd function in j2k.c in OpenJPEG before r3002, as used in PDFium in Google Chrome before 45.0.2454.85, allows remote attackers to execute arbitrary c…",
+      "released": "2015-09-03T22:59:00Z",
+      "updated": "2026-11-24T09:40:50Z",
+      "cves": [
+        "CVE-2015-6581"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 45.0.2454.85-0ubuntu0.14.04.1.1097",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-6582",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The decompose function in platform/transforms/TransformationMatrix.cpp in Blink, as used in Google Chrome before 45.0.2454.85, does not verify that a matrix inversion succeeded, which allows remote attackers to cause a …",
+      "released": "2015-09-03T22:59:00Z",
+      "updated": "2026-11-24T09:40:50Z",
+      "cves": [
+        "CVE-2015-6582"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser",
+        "Ubuntu: oxide-qt"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 45.0.2454.85-0ubuntu0.14.04.1.1097",
+          "u": null
+        },
+        {
+          "t": "Fixed in oxide-qt 1.9.1-0ubuntu0.14.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2015-6583",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Google Chrome before 45.0.2454.85 does not display a location bar for a hosted app's window after navigation away from the installation site, which might make it easier for remote attackers to spoof content via a crafte…",
+      "released": "2015-09-03T22:59:00Z",
+      "updated": "2026-11-24T09:40:50Z",
+      "cves": [
+        "CVE-2015-6583"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 45.0.2454.85-0ubuntu0.14.04.1.1097",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     }
   ]
 }

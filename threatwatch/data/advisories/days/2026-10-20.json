@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-20",
-  "count": 1171,
+  "count": 1176,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1343",
@@ -13369,6 +13369,43 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "RHSA-2026:85846",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "google.golang.org/grpc/grpc-go: google.golang.org/grpc/authz: gRPC-Go: Authorization bypass due to improper HTTP/2 path validation",
+      "url": "https://access.redhat.com/errata/RHSA-2026:85846",
+      "released": "2026-10-20T08:18:40Z",
+      "updated": "2026-12-02T02:05:31Z",
+      "cves": [
+        "CVE-2026-33186",
+        "CVE-2026-59879",
+        "CVE-2026-69153",
+        "CVE-2026-84445",
+        "CVE-2026-87776",
+        "CVE-2026-88031",
+        "CVE-2026-90711",
+        "CVE-2026-92599",
+        "CVE-2026-93749"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:85846"
+        },
+        {
+          "t": "To mitigate this issue, implement infrastructure-level normalization to ensure all incoming HTTP/2 `:path` headers are properly formatted with a leading slash before reaching the gRPC-Go server. This can be achieved by configuring a revers…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, applications should implement input validation to reject or clamp any externally supplied List index or key-path segment that exceeds a sane maximum, specifically values greater than or equal to 2^30. Additionally, …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "SUSE-SU-2026:24376-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -14764,6 +14801,36 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:85916",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: perl-DBI:1.641 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:85916",
+      "released": "2026-10-20T11:37:24Z",
+      "updated": "2026-11-12T10:31:30Z",
+      "cves": [
+        "CVE-2026-88815"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:85916"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
     },
     {
       "id": "ROOT-APP-PYPI-CVE-2019-20916",
@@ -16625,6 +16692,36 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:85959",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: fetchmail security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:85959",
+      "released": "2026-10-20T17:15:05Z",
+      "updated": "2026-11-11T19:10:51Z",
+      "cves": [
+        "CVE-2026-94184"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:85959"
+        },
+        {
+          "t": "Rebuild fetchmail without --enable-NTLM (omit NTLM at configure time). Confirm with `fetchmail -V` that the build does not list +NTLM.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
       "id": "USN-8945-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -16805,6 +16902,37 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "RHSA-2026:86056",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: lrzsz security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:86056",
+      "released": "2026-10-20T18:57:10Z",
+      "updated": "2026-11-11T19:10:55Z",
+      "cves": [
+        "CVE-2026-105840",
+        "CVE-2026-105841"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:86056"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
       "id": "AZL-110103",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -16885,6 +17013,31 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:86201",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:86201",
+      "released": "2026-10-20T19:51:31Z",
+      "updated": "2026-11-13T13:30:39Z",
+      "cves": [
+        "CVE-2026-112046"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:86201"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
     },
     {
       "id": "RHSA-2026:86200",

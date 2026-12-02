@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-22",
-  "count": 155,
+  "count": 157,
   "items": [
     {
       "id": "openSUSE-SU-2026:11573-1",
@@ -342,7 +342,7 @@
       "title": "Libevent: HTTP Header smuggling",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63379.json",
       "released": "2026-08-22T01:03:02Z",
-      "updated": "2026-11-16T22:57:20Z",
+      "updated": "2026-12-01T01:25:34Z",
       "cves": [
         "CVE-2026-63379"
       ],
@@ -428,7 +428,7 @@
       "title": "Libevent: Dangling Pointer in `evbuffer_add_buffer_reference`",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63381.json",
       "released": "2026-08-22T01:03:27Z",
-      "updated": "2026-11-16T22:58:22Z",
+      "updated": "2026-12-01T01:25:41Z",
       "cves": [
         "CVE-2026-63381"
       ],
@@ -480,13 +480,55 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "msrc_CVE-2026-53586",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "libgit2: HTTP transport can leak credentials to an offsite redirect target",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-53586.json",
+      "released": "2026-08-22T01:03:46Z",
+      "updated": "2026-12-01T01:25:48Z",
+      "cves": [
+        "CVE-2026-53586"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Azure Linux",
+        "libgit2",
+        "rust"
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "msrc_CVE-2026-53585",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "libgit2: Unbounded Memory Allocation via Delta Object Result-Size Header",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-53585.json",
+      "released": "2026-08-22T01:03:52Z",
+      "updated": "2026-12-01T01:25:42Z",
+      "cves": [
+        "CVE-2026-53585"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Azure Linux",
+        "rust",
+        "libgit2"
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
       "id": "msrc_CVE-2026-53583",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
       "title": "libgit2: Inverted IP SubjectAltName Comparison in OpenSSL Backend",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-53583.json",
       "released": "2026-08-22T01:04:06Z",
-      "updated": "2026-11-16T23:01:34Z",
+      "updated": "2026-12-01T01:25:25Z",
       "cves": [
         "CVE-2026-53583"
       ],
@@ -495,8 +537,7 @@
       "products": [
         "Azure Linux",
         "rust",
-        "libgit2",
-        "azl4 rust 0:1.99.0-2.azl4"
+        "libgit2"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -508,7 +549,7 @@
       "title": "libgit2: Submodule path traversal",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-53584.json",
       "released": "2026-08-22T01:04:13Z",
-      "updated": "2026-11-16T23:01:40Z",
+      "updated": "2026-12-01T01:25:36Z",
       "cves": [
         "CVE-2026-53584"
       ],
@@ -518,9 +559,13 @@
         "Azure Linux",
         "libgit2",
         "rust",
-        "azl4 libgit2 0:1.9.7-2.azl4",
-        "azl4 rust 0:1.99.0-2.azl4",
         "azl4 rust-libgit2-sys 0:0.18.8-2.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:1.9.7-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"

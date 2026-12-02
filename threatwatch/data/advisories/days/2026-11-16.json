@@ -1969,15 +1969,15 @@
       "title": "Out-of-bounds read vulnerability in QTextCodec TSCII encoding impacts Qt",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-107472.json",
       "released": "2026-11-16T01:05:59Z",
-      "updated": "2026-11-16T22:40:31Z",
+      "updated": "2026-12-01T01:21:17Z",
       "cves": [
         "CVE-2026-107472"
       ],
       "products": [
         "Azure Linux",
         "qt",
-        "azl4 qt5-qtbase 0:5.15.18-4.azl4",
-        "azl4 qt6-qt5compat 0:6.10.3-6.azl4"
+        "qt6-qt5compat",
+        "azl4 qt5-qtbase 0:5.15.18-4.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -2168,14 +2168,14 @@
       "title": "Out-of-bounds read in QTextCodec::codecForName() in Qt",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-9499.json",
       "released": "2026-11-16T01:07:24Z",
-      "updated": "2026-11-16T23:22:13Z",
+      "updated": "2026-12-01T01:20:32Z",
       "cves": [
         "CVE-2026-9499"
       ],
       "products": [
         "Azure Linux",
+        "qt6-qt5compat",
         "azl4 qt5-qtbase 0:5.15.18-4.azl4",
-        "azl4 qt6-qt5compat 0:6.10.3-6.azl4",
         "azl4 qt 1:4.8.7-84.azl4"
       ],
       "lang": "en",
@@ -14840,12 +14840,15 @@
       "title": "In Libsixel prior to and including v1.10.3, a NULL pointer dereference in the stb_image.h component of libsixel allows attackers to cause a denial of service (DOS) via a crafted PICT file.",
       "url": "https://msrc.microsoft.com/csaf/vex/2022/msrc_cve-2021-45340.json",
       "released": "2026-11-16T22:17:13Z",
-      "updated": "2026-11-16T22:17:13Z",
+      "updated": "2026-12-01T01:17:22Z",
       "cves": [
         "CVE-2021-45340"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "texlive-base",
         "azl4 texlive-base 11:20230311-95.azl4.2.azl4"
       ],
       "lang": "en",
@@ -19258,12 +19261,15 @@
       "title": "An access control vulnerability was discovered in Grafana OSS where an Organization administrator could permanently delete the Server administrator account. This vulnerability exists in the DELETE /api/org/users/ endpoi…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-3580.json",
       "released": "2026-11-16T22:29:47Z",
-      "updated": "2026-11-16T22:29:47Z",
+      "updated": "2026-12-01T01:17:35Z",
       "cves": [
         "CVE-2025-3580"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "grafana",
         "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
@@ -19764,13 +19770,15 @@
       "title": "An issue was discovered in Matrix libolm through 3.2.16. There is Ed25519 signature malleability due to lack of validation criteria (does not ensure that S < n). This refers to the libolm implementation of Olm. NOTE: Th…",
       "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-45193.json",
       "released": "2026-11-16T22:30:18Z",
-      "updated": "2026-11-16T22:30:18Z",
+      "updated": "2026-12-01T01:20:48Z",
       "cves": [
         "CVE-2024-45193"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
       "products": [
         "Azure Linux",
-        "azl4 libimobiledevice 0:1.3.0^20240916gited9703d-9.azl4"
+        "libimobiledevice"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -19828,13 +19836,15 @@
       "title": "JWCrypto vulnerable to JWT bomb Attack in `deserialize` function",
       "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-28102.json",
       "released": "2026-11-16T22:30:23Z",
-      "updated": "2026-11-16T22:30:23Z",
+      "updated": "2026-12-01T01:17:39Z",
       "cves": [
         "CVE-2024-28102"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.8,
       "products": [
         "Azure Linux",
-        "azl4 python-jwcrypto 0:1.4.2-19.azl4"
+        "python-jwcrypto"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -20537,15 +20547,13 @@
       "title": "AIOHTTP is vulnerable to HTTP Request/Response Smuggling through incorrect parsing of chunked trailer sections",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-53643.json",
       "released": "2026-11-16T22:31:03Z",
-      "updated": "2026-11-27T01:06:03Z",
+      "updated": "2026-12-01T01:23:47Z",
       "cves": [
         "CVE-2025-53643"
       ],
-      "sev": "HIGH",
-      "cvss": 7.5,
       "products": [
         "Azure Linux",
-        "firefox",
+        "azl4 firefox 0:148.0-6.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
       "lang": "en",
@@ -20737,13 +20745,21 @@
       "title": "Firebird XDR Message Parsing NULL Pointer Dereference Denial-of-Service Vulnerability",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-54989.json",
       "released": "2026-11-16T22:31:24Z",
-      "updated": "2026-11-16T22:31:24Z",
+      "updated": "2026-12-01T01:24:04Z",
       "cves": [
         "CVE-2025-54989"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 firebird 0:4.0.7.3271-5.azl4"
+        "firebird"
+      ],
+      "fix": [
+        {
+          "t": "0:4.0.6.3221-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -21191,12 +21207,13 @@
       "title": "Active Record logging vulnerable to ANSI escape injection",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-55193.json",
       "released": "2026-11-16T22:31:50Z",
-      "updated": "2026-11-16T22:31:50Z",
+      "updated": "2026-12-01T01:24:11Z",
       "cves": [
         "CVE-2025-55193"
       ],
       "products": [
         "Azure Linux",
+        "rubygem-activerecord",
         "azl4 rubygem-activerecord 1:8.0.2-5.azl4"
       ],
       "lang": "en",
@@ -21692,14 +21709,16 @@
       "title": "The ejs (aka Embedded JavaScript templates) package before 3.1.10 for Node.js lacks certain pollution protection.",
       "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-33883.json",
       "released": "2026-11-16T22:32:42Z",
-      "updated": "2026-11-16T22:32:42Z",
+      "updated": "2026-12-01T01:18:09Z",
       "cves": [
         "CVE-2024-33883"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
-        "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 yarnpkg 0:1.22.22-23.azl4"
+        "yarnpkg",
+        "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -21729,14 +21748,22 @@
       "title": "ImageMagick BlobStream Forward-Seek Under-Allocation",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-57807.json",
       "released": "2026-11-16T22:32:44Z",
-      "updated": "2026-11-21T01:13:23Z",
+      "updated": "2026-12-01T01:24:17Z",
       "cves": [
         "CVE-2025-57807"
       ],
+      "sev": "LOW",
+      "cvss": 3.8,
       "products": [
         "Azure Linux",
-        "azl4 ImageMagick 1:7.1.2.35-7.azl4",
+        "ImageMagick",
         "azl4 ImageMagick 1:7.1.1.47-10.azl4"
+      ],
+      "fix": [
+        {
+          "t": "1:7.1.2.32-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -22065,17 +22092,19 @@
       "title": "Quadratic parsing complexity in golang.org/x/net/html",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2025-47911.json",
       "released": "2026-11-16T22:33:21Z",
-      "updated": "2026-11-16T22:33:21Z",
+      "updated": "2026-12-01T01:21:04Z",
       "cves": [
         "CVE-2025-47911"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 containernetworking-plugins 0:1.9.1-6.azl4",
-        "azl4 cri-o 0:1.32.0-7.azl4",
-        "azl4 cri-tools 0:1.29.0-12.azl4",
-        "azl4 golang-code-cloudfoundry-bytefmt 0:0-0.23.git41ef4d1.azl4",
-        "azl4 golang-x-net 0:0.42.0-7.azl4"
+        "containernetworking-plugins",
+        "cri-o",
+        "cri-tools",
+        "golang-code-cloudfoundry-bytefmt",
+        "golang-x-net"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -22231,17 +22260,19 @@
       "title": "Infinite parsing loop in golang.org/x/net",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2025-58190.json",
       "released": "2026-11-16T22:33:41Z",
-      "updated": "2026-11-16T22:33:41Z",
+      "updated": "2026-12-01T01:25:00Z",
       "cves": [
         "CVE-2025-58190"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 containernetworking-plugins 0:1.9.1-6.azl4",
-        "azl4 cri-o 0:1.32.0-7.azl4",
-        "azl4 cri-tools 0:1.29.0-12.azl4",
-        "azl4 golang-code-cloudfoundry-bytefmt 0:0-0.23.git41ef4d1.azl4",
-        "azl4 golang-x-net 0:0.42.0-7.azl4"
+        "containernetworking-plugins",
+        "cri-o",
+        "cri-tools",
+        "golang-code-cloudfoundry-bytefmt",
+        "golang-x-net"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -22584,7 +22615,7 @@
       "title": "aiohttp server lacks an initial request/header timeout",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-111064.json",
       "released": "2026-11-16T22:35:12Z",
-      "updated": "2026-11-27T01:09:16Z",
+      "updated": "2026-12-01T01:24:48Z",
       "cves": [
         "CVE-2026-111064"
       ],
@@ -22593,6 +22624,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -22773,16 +22805,19 @@
       "title": "AIOHTTP: Connector pool exhaustion via Max-Age overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-111065.json",
       "released": "2026-11-16T22:35:21Z",
-      "updated": "2026-11-27T01:09:22Z",
+      "updated": "2026-12-01T01:25:02Z",
       "cves": [
         "CVE-2026-111065"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
         "firefox",
-        "azl4 firefox 0:156.0.1-13.azl4",
-        "azl4 mozjs140 0:140.13.0-6.azl4",
-        "azl4 python-aiohttp 0:3.13.5-5.azl4"
+        "mozjs140",
+        "python-aiohttp",
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 firefox 0:156.0.1-13.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -22957,13 +22992,16 @@
       "title": "AIOHTTP: File descriptor exhaustion in multipart requests",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-111066.json",
       "released": "2026-11-16T22:35:28Z",
-      "updated": "2026-11-27T01:09:28Z",
+      "updated": "2026-12-01T01:25:07Z",
       "cves": [
         "CVE-2026-111066"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -24256,7 +24294,7 @@
       "title": "Mistune before 3.3.3 Denial of Service via Balanced Bracket Link Parsing",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-121438.json",
       "released": "2026-11-16T22:36:15Z",
-      "updated": "2026-11-27T01:10:29Z",
+      "updated": "2026-12-01T01:17:09Z",
       "cves": [
         "CVE-2026-121438"
       ],
@@ -24264,8 +24302,8 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "firefox",
         "python-mistune",
+        "azl4 firefox 0:159.0-16.azl4",
         "azl4 firefox 0:158.0.1-15.azl4"
       ],
       "fix": [
@@ -25006,13 +25044,15 @@
       "title": "dask HLL hyperloglog.py nunique_approx resource consumption",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-10705.json",
       "released": "2026-11-16T22:36:44Z",
-      "updated": "2026-11-16T22:36:44Z",
+      "updated": "2026-12-01T01:20:47Z",
       "cves": [
         "CVE-2026-10705"
       ],
+      "sev": "LOW",
+      "cvss": 3.1,
       "products": [
         "Azure Linux",
-        "azl4 python-dask 0:2025.10.0-5.azl4"
+        "python-dask"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -25068,14 +25108,15 @@
       "title": "KaTeX: Existing prototype pollution can bypass trust restrictions",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-103923.json",
       "released": "2026-11-16T22:36:46Z",
-      "updated": "2026-11-16T22:36:46Z",
+      "updated": "2026-12-01T01:17:11Z",
       "cves": [
         "CVE-2026-103923"
       ],
       "products": [
         "Azure Linux",
-        "azl4 python-jupytext 0:1.19.4-2.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "python-jupytext",
+        "python-nbdime",
+        "azl4 python-jupytext 0:1.19.4-2.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -25500,15 +25541,13 @@
       "title": "libheif 1.18.0 before 1.23.3 Heap Buffer Overflow via unci Mixed-Interleave Decoder",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-120208.json",
       "released": "2026-11-16T22:37:01Z",
-      "updated": "2026-11-21T01:05:51Z",
+      "updated": "2026-12-01T01:17:06Z",
       "cves": [
         "CVE-2026-120208"
       ],
-      "sev": "HIGH",
-      "cvss": 7.5,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -26462,12 +26501,15 @@
       "title": "Sssd: sssd: denial of service via packet length underflow in autofs responder",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-104037.json",
       "released": "2026-11-16T22:37:34Z",
-      "updated": "2026-11-16T22:37:34Z",
+      "updated": "2026-12-01T01:17:31Z",
       "cves": [
         "CVE-2026-104037"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -27021,12 +27063,15 @@
       "title": "Sssd: sssd: denial of service via crafted passkey kerberos authentication request",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-104044.json",
       "released": "2026-11-16T22:37:56Z",
-      "updated": "2026-11-16T22:37:56Z",
+      "updated": "2026-12-01T01:17:37Z",
       "cves": [
         "CVE-2026-104044"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.2,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -28184,12 +28229,15 @@
       "title": "Trivy before 0.71.0 allows directory traversal in Terraform filesystem functions when they try to access pathnames above the scan root. The risk occurs when using misconf scanning on untrusted input (e.g., upon a third-…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-104994.json",
       "released": "2026-11-16T22:38:42Z",
-      "updated": "2026-11-16T22:38:42Z",
+      "updated": "2026-12-01T01:17:45Z",
       "cves": [
         "CVE-2026-104994"
       ],
+      "sev": "LOW",
+      "cvss": 2.5,
       "products": [
         "Azure Linux",
+        "trivy",
         "azl4 trivy 0:0.69.3-2.azl4"
       ],
       "lang": "en",
@@ -29067,13 +29115,14 @@
       "title": "hex_core decompresses registry and Erlang term API responses without size limits",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-105274.json",
       "released": "2026-11-16T22:39:23Z",
-      "updated": "2026-11-16T22:39:23Z",
+      "updated": "2026-12-01T01:18:03Z",
       "cves": [
         "CVE-2026-105274"
       ],
       "products": [
         "Azure Linux",
-        "azl4 erlang-hex_core 0:0.19.0-2.azl4",
+        "erlang-rebar3",
+        "erlang-hex_core",
         "azl4 erlang-rebar3 0:3.27.0-9.azl4"
       ],
       "lang": "en",
@@ -31175,13 +31224,15 @@
       "title": "MariaDB: `qc_info` plugin can do OOB reads if query contains \\0",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-107816.json",
       "released": "2026-11-16T22:41:42Z",
-      "updated": "2026-11-16T22:41:42Z",
+      "updated": "2026-12-01T01:23:07Z",
       "cves": [
         "CVE-2026-107816"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
       "products": [
         "Azure Linux",
-        "azl4 mariadb10.11 3:10.11.18-2.azl4"
+        "mariadb10.11"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -31255,13 +31306,15 @@
       "title": "MariaDB: mysql_json plugin OOB reads",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-107817.json",
       "released": "2026-11-16T22:41:45Z",
-      "updated": "2026-11-16T22:41:45Z",
+      "updated": "2026-12-01T01:23:20Z",
       "cves": [
         "CVE-2026-107817"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.4,
       "products": [
         "Azure Linux",
-        "azl4 mariadb10.11 3:10.11.18-2.azl4"
+        "mariadb10.11"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -31615,7 +31668,7 @@
       "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-110095.json",
       "released": "2026-11-16T22:42:45Z",
-      "updated": "2026-11-27T01:08:46Z",
+      "updated": "2026-12-01T01:23:30Z",
       "cves": [
         "CVE-2026-110095"
       ],
@@ -34508,7 +34561,7 @@
       "title": "AIOHTTP WebSocket frame reassembly permits excessive memory consumption from tiny reads",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-123817.json",
       "released": "2026-11-16T22:46:24Z",
-      "updated": "2026-11-27T01:10:35Z",
+      "updated": "2026-12-01T01:20:40Z",
       "cves": [
         "CVE-2026-123817"
       ],
@@ -34517,6 +34570,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:158.0.1-15.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
       ],
@@ -34919,12 +34973,15 @@
       "title": "MuJS 1.3.6 before 1.3.9 Heap Out-of-Bounds Read/Write via Array.prototype.sort",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-110715.json",
       "released": "2026-11-16T22:46:33Z",
-      "updated": "2026-11-16T22:46:33Z",
+      "updated": "2026-12-01T01:24:09Z",
       "cves": [
         "CVE-2026-110715"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
+        "mupdf",
         "azl4 mupdf 0:1.27.2-3.azl4"
       ],
       "lang": "en",
@@ -35585,13 +35642,15 @@
       "title": "Uncontrolled Resource Consumption vulnerability in Samsung Open Source rlottie allows Excessive Allocation.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19587.json",
       "released": "2026-11-16T22:47:01Z",
-      "updated": "2026-11-16T22:47:01Z",
+      "updated": "2026-12-01T01:23:50Z",
       "cves": [
         "CVE-2026-19587"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -35649,13 +35708,15 @@
       "title": "Integer Overflow to Buffer Overflow vulnerability in Samsung Open Source rlottie allows Overflow Buffers.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19588.json",
       "released": "2026-11-16T22:47:05Z",
-      "updated": "2026-11-16T22:47:05Z",
+      "updated": "2026-12-01T01:23:58Z",
       "cves": [
         "CVE-2026-19588"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -35779,13 +35840,15 @@
       "title": "Dulwich through 1.1.0 was found to be missing SSH host key verification in contrib/paramiko_vendor.py.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-38974.json",
       "released": "2026-11-16T22:47:08Z",
-      "updated": "2026-11-16T22:47:08Z",
+      "updated": "2026-12-01T01:25:33Z",
       "cves": [
         "CVE-2026-38974"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 python-dulwich 0:0.25.0-4.azl4"
+        "python-dulwich"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -35931,13 +35994,15 @@
       "title": "JWCrypto: JWE ZIP decompression bomb",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-39373.json",
       "released": "2026-11-16T22:47:14Z",
-      "updated": "2026-11-16T22:47:14Z",
+      "updated": "2026-12-01T01:25:39Z",
       "cves": [
         "CVE-2026-39373"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 python-jwcrypto 0:1.4.2-19.azl4"
+        "python-jwcrypto"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -35975,13 +36040,15 @@
       "title": "nbconvert has an Arbitrary File Write via Path Traversal in Cell Attachment Filenames",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-39377.json",
       "released": "2026-11-16T22:47:16Z",
-      "updated": "2026-11-16T22:47:16Z",
+      "updated": "2026-12-01T01:25:45Z",
       "cves": [
         "CVE-2026-39377"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 python-nbconvert 0:7.16.4-15.azl4"
+        "python-nbconvert"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -36110,13 +36177,15 @@
       "title": "nbconvert has an Arbitrary File Read via Path Traversal in HTMLExporter Image Embedding",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-39378.json",
       "released": "2026-11-16T22:47:20Z",
-      "updated": "2026-11-16T22:47:20Z",
+      "updated": "2026-12-01T01:25:50Z",
       "cves": [
         "CVE-2026-39378"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 python-nbconvert 0:7.16.4-15.azl4"
+        "python-nbconvert"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -36219,15 +36288,13 @@
       "title": "strukturag libheif HEIF File decoder_vvdec.cc vvdec_push_data2 out-of-bounds",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-3949.json",
       "released": "2026-11-16T22:47:24Z",
-      "updated": "2026-11-21T01:14:47Z",
+      "updated": "2026-12-01T01:25:52Z",
       "cves": [
         "CVE-2026-3949"
       ],
-      "sev": "LOW",
-      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -36330,15 +36397,13 @@
       "title": "strukturag libheif stsz/stts track.cc load out-of-bounds",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-3950.json",
       "released": "2026-11-16T22:47:28Z",
-      "updated": "2026-11-21T01:14:52Z",
+      "updated": "2026-12-01T01:25:54Z",
       "cves": [
         "CVE-2026-3950"
       ],
-      "sev": "LOW",
-      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -37084,13 +37149,15 @@
       "title": "Pcp: pcp: arbitrary file creation via path traversal in pmproxy logger servlet",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-16531.json",
       "released": "2026-11-16T22:47:59Z",
-      "updated": "2026-11-16T22:47:59Z",
+      "updated": "2026-12-01T01:17:59Z",
       "cves": [
         "CVE-2026-16531"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 pcp 0:7.1.0-10.azl4"
+        "pcp"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -37643,13 +37710,22 @@
       "title": "Podman: podman: quadlet install --replace non-truncating write retains removed host-access directives",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19730.json",
       "released": "2026-11-16T22:48:37Z",
-      "updated": "2026-11-16T22:48:37Z",
+      "updated": "2026-12-01T01:24:20Z",
       "cves": [
         "CVE-2026-19730"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.2,
       "products": [
         "Azure Linux",
+        "podman",
         "azl4 podman 5:5.8.8-2.azl4"
+      ],
+      "fix": [
+        {
+          "t": "5:5.8.8-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -37679,7 +37755,7 @@
       "title": "AIOHTTP: Secure attribute not enforced for shared cookie",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-111063.json",
       "released": "2026-11-16T22:48:41Z",
-      "updated": "2026-11-27T01:09:10Z",
+      "updated": "2026-12-01T01:24:45Z",
       "cves": [
         "CVE-2026-111063"
       ],
@@ -37688,9 +37764,10 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "python-aiohttp",
+        "mozjs140",
         "azl4 firefox 0:156.0.1-13.azl4",
-        "azl4 mozjs140 0:140.13.0-6.azl4",
-        "azl4 python-aiohttp 0:3.13.5-5.azl4"
+        "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -39197,14 +39274,15 @@
       "title": "Libxml2: memory leak leading to local denial of service in xmllint interactive shell",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-1757.json",
       "released": "2026-11-16T22:51:41Z",
-      "updated": "2026-11-16T22:51:41Z",
+      "updated": "2026-12-01T01:20:21Z",
       "cves": [
         "CVE-2026-1757"
       ],
       "products": [
         "Azure Linux",
         "azl4 libxml2 0:2.12.10-8.azl4",
-        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4"
+        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4",
+        "azl4 rubygem-nokogiri 0:1.19.7-1.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -39238,12 +39316,15 @@
       "title": "Public Dashboards time range restriction on annotations can be bypassed",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-21722.json",
       "released": "2026-11-16T22:51:42Z",
-      "updated": "2026-11-16T22:51:42Z",
+      "updated": "2026-12-01T01:24:43Z",
       "cves": [
         "CVE-2026-21722"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "grafana",
         "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
@@ -39327,14 +39408,15 @@
       "title": "HDF5 SOHM List Index Heap Buffer Overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-17572.json",
       "released": "2026-11-16T22:51:43Z",
-      "updated": "2026-11-16T22:51:43Z",
+      "updated": "2026-12-01T01:20:30Z",
       "cves": [
         "CVE-2026-17572"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -39352,14 +39434,13 @@
       "title": "Double Free in H5D__chunk_copy() in HDF5 via a Crafted Chunk-Index Size Field",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-17573.json",
       "released": "2026-11-16T22:51:44Z",
-      "updated": "2026-11-16T22:51:44Z",
+      "updated": "2026-12-01T01:20:37Z",
       "cves": [
         "CVE-2026-17573"
       ],
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -39439,14 +39520,15 @@
       "title": "NULL Pointer Dereference in HDF5 via Invalid Variable-Length Datatype Type Tag",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-17574.json",
       "released": "2026-11-16T22:51:46Z",
-      "updated": "2026-11-16T22:51:46Z",
+      "updated": "2026-12-01T01:20:43Z",
       "cves": [
         "CVE-2026-17574"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -39637,13 +39719,15 @@
       "title": "Libsoup: soupserver: denial of service via http request smuggling",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-1760.json",
       "released": "2026-11-16T22:51:52Z",
-      "updated": "2026-11-16T22:51:52Z",
+      "updated": "2026-12-01T01:20:48Z",
       "cves": [
         "CVE-2026-1760"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 libsoup 0:2.74.3-12.azl4"
+        "libsoup"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -40158,7 +40242,7 @@
       "title": "AIOHTTP: C parser (llhttp) accepts null bytes and control characters in response header values - header injection / security bypass",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-34520.json",
       "released": "2026-11-16T22:52:36Z",
-      "updated": "2026-11-27T01:09:29Z",
+      "updated": "2026-12-01T01:17:13Z",
       "cves": [
         "CVE-2026-34520"
       ],
@@ -40167,6 +40251,8 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "mozjs140",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
@@ -40225,15 +40311,15 @@
       "title": "AIOHTTP: Duplicate Host header accepted",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-34525.json",
       "released": "2026-11-16T22:52:55Z",
-      "updated": "2026-11-27T01:09:34Z",
+      "updated": "2026-12-01T01:17:24Z",
       "cves": [
         "CVE-2026-34525"
       ],
-      "sev": "MEDIUM",
-      "cvss": 5.3,
       "products": [
         "Azure Linux",
         "firefox",
+        "mozjs140",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
@@ -40681,13 +40767,15 @@
       "title": "openCryptoki incorrectly calculates the buffer size in C_WrapKey with CKM_ECDH_AES_KEY_WRAP",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-22791.json",
       "released": "2026-11-16T22:53:21Z",
-      "updated": "2026-11-16T22:53:21Z",
+      "updated": "2026-12-01T01:25:25Z",
       "cves": [
         "CVE-2026-22791"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.6,
       "products": [
         "Azure Linux",
-        "azl4 opencryptoki 0:3.26.0-7.azl4"
+        "opencryptoki"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -40725,14 +40813,14 @@
       "title": "Out-of-bounds read and integer underflow vulnerability in QNdefNfcTextRecord impacts Qt NFC module",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-13326.json",
       "released": "2026-11-16T22:53:23Z",
-      "updated": "2026-11-16T22:53:23Z",
+      "updated": "2026-12-01T01:18:00Z",
       "cves": [
         "CVE-2026-13326"
       ],
       "products": [
         "Azure Linux",
+        "qt5-qtconnectivity",
         "azl4 qt5-qtbase 0:5.15.18-4.azl4",
-        "azl4 qt5-qtconnectivity 0:5.15.18-4.azl4",
         "azl4 qt6-qtconnectivity 0:6.10.3-6.azl4"
       ],
       "lang": "en",
@@ -40943,12 +41031,15 @@
       "title": "Libsoup: heap out-of-bounds read in libsoup due to integer truncation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-12548.json",
       "released": "2026-11-16T22:53:37Z",
-      "updated": "2026-11-16T22:53:37Z",
+      "updated": "2026-12-01T01:23:53Z",
       "cves": [
         "CVE-2026-12548"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.2,
       "products": [
         "Azure Linux",
+        "libsoup3",
         "azl4 libsoup3 0:3.6.6-11.azl4"
       ],
       "lang": "en",
@@ -41397,7 +41488,7 @@
       "title": "AIOHTTP: Uncapped memory usage possible through aiohttp allowing unlimited trailer headers",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-22815.json",
       "released": "2026-11-16T22:54:02Z",
-      "updated": "2026-11-27T01:08:14Z",
+      "updated": "2026-12-01T01:25:55Z",
       "cves": [
         "CVE-2026-22815"
       ],
@@ -41406,8 +41497,10 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "mozjs140",
         "azl4 firefox 0:156.0.1-13.azl4",
-        "azl4 mozjs140 0:140.13.0-6.azl4"
+        "azl4 mozjs140 0:140.13.0-6.azl4",
+        "azl4 firefox 0:161.0-17.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -41419,7 +41512,7 @@
       "title": "AIOHTTP Vulnerable to Deserialization of Untrusted Data",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-34993.json",
       "released": "2026-11-16T22:54:02Z",
-      "updated": "2026-11-27T01:09:40Z",
+      "updated": "2026-12-01T01:20:18Z",
       "cves": [
         "CVE-2026-34993"
       ],
@@ -41428,6 +41521,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -42234,14 +42328,16 @@
       "title": "Dask distributed Vulnerable to Remote Code Execution via Jupyter Proxy and Dashboard",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-23528.json",
       "released": "2026-11-16T22:54:47Z",
-      "updated": "2026-11-16T22:54:47Z",
+      "updated": "2026-12-01T01:26:07Z",
       "cves": [
         "CVE-2026-23528"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 python-dask 0:2025.10.0-5.azl4",
-        "azl4 python-distributed 0:2025.10.0-4.azl4"
+        "python-distributed",
+        "azl4 python-dask 0:2025.10.0-5.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42273,13 +42369,15 @@
       "title": "uutils coreutils dd Silent Data Corruption via Unconditional Truncation Error Suppression",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35344.json",
       "released": "2026-11-16T22:54:48Z",
-      "updated": "2026-11-16T22:54:48Z",
+      "updated": "2026-12-01T01:21:09Z",
       "cves": [
         "CVE-2026-35344"
       ],
+      "sev": "LOW",
+      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_dd 0:0.7.0-4.azl4"
+        "rust-uu_dd"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42541,13 +42639,15 @@
       "title": "uutils coreutils cp Unexpected Privileged Executable Creation with -p",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35350.json",
       "released": "2026-11-16T22:55:00Z",
-      "updated": "2026-11-16T22:55:00Z",
+      "updated": "2026-12-01T01:21:16Z",
       "cves": [
         "CVE-2026-35350"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.6,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_cp 0:0.7.0-4.azl4"
+        "rust-uu_cp"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42615,13 +42715,15 @@
       "title": "Improperly controlled sequential memory allocation vulnerability in Samsung Open Source rlottie allows Exponential Data Expansion.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-18772.json",
       "released": "2026-11-16T22:55:03Z",
-      "updated": "2026-11-16T22:55:03Z",
+      "updated": "2026-12-01T01:21:19Z",
       "cves": [
         "CVE-2026-18772"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42651,13 +42753,15 @@
       "title": "uutils coreutils mv Silent Ownership Loss in Cross-Device Operations",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35351.json",
       "released": "2026-11-16T22:55:04Z",
-      "updated": "2026-11-16T22:55:04Z",
+      "updated": "2026-12-01T01:22:13Z",
       "cves": [
         "CVE-2026-35351"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.2,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_mv 0:0.7.0-3.azl4"
+        "rust-uu_mv"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42859,13 +42963,15 @@
       "title": "uutils coreutils cp Information Disclosure via Permission Handling Race",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35357.json",
       "released": "2026-11-16T22:55:14Z",
-      "updated": "2026-11-16T22:55:14Z",
+      "updated": "2026-12-01T01:22:18Z",
       "cves": [
         "CVE-2026-35357"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_cp 0:0.7.0-4.azl4"
+        "rust-uu_cp"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -42959,13 +43065,15 @@
       "title": "uutils coreutils cp Information Disclosure via Time-of-Check to Time-of-Use Symlink Swap",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35359.json",
       "released": "2026-11-16T22:55:17Z",
-      "updated": "2026-11-16T22:55:17Z",
+      "updated": "2026-12-01T01:23:10Z",
       "cves": [
         "CVE-2026-35359"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_cp 0:0.7.0-4.azl4"
+        "rust-uu_cp"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -43141,13 +43249,15 @@
       "title": "uutils coreutils rm Safeguard Bypass via Improper Path Normalization",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35363.json",
       "released": "2026-11-16T22:55:26Z",
-      "updated": "2026-11-16T22:55:26Z",
+      "updated": "2026-12-01T01:23:19Z",
       "cves": [
         "CVE-2026-35363"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.6,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_rm 0:0.7.0-3.azl4"
+        "rust-uu_rm"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -43249,13 +43359,15 @@
       "title": "uutils coreutils id Incorrect Access-Control Decisions via Misrepresented Group Membership",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35370.json",
       "released": "2026-11-16T22:55:32Z",
-      "updated": "2026-11-16T22:55:32Z",
+      "updated": "2026-12-01T01:23:26Z",
       "cves": [
         "CVE-2026-35370"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.4,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_id 0:0.7.0-4.azl4"
+        "rust-uu_id"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -43491,13 +43603,15 @@
       "title": "uutils coreutils ln Local Denial of Service via Improper Handling of Non-UTF-8 Filenames",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35373.json",
       "released": "2026-11-16T22:55:42Z",
-      "updated": "2026-11-16T22:55:42Z",
+      "updated": "2026-12-01T01:23:51Z",
       "cves": [
         "CVE-2026-35373"
       ],
+      "sev": "LOW",
+      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_ln 0:0.7.0-3.azl4"
+        "rust-uu_ln"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -43893,13 +44007,22 @@
       "title": "ImageMagick has a NULL pointer dereference in MSL parser via tag before image load",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-23952.json",
       "released": "2026-11-16T22:56:03Z",
-      "updated": "2026-11-16T22:56:03Z",
+      "updated": "2026-12-01T01:27:32Z",
       "cves": [
         "CVE-2026-23952"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "ImageMagick",
         "azl4 ImageMagick 1:7.1.1.47-10.azl4"
+      ],
+      "fix": [
+        {
+          "t": "1:7.1.2.32-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44021,13 +44144,15 @@
       "title": "uutils coreutils env Local Denial of Service via Improper Handling of Backslashes in Split-String Mode",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-35377.json",
       "released": "2026-11-16T22:56:13Z",
-      "updated": "2026-11-16T22:56:13Z",
+      "updated": "2026-12-01T01:24:22Z",
       "cves": [
         "CVE-2026-35377"
       ],
+      "sev": "LOW",
+      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "azl4 rust-uu_env 0:0.7.0-3.azl4"
+        "rust-uu_env"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44320,13 +44445,15 @@
       "title": "Access of uninitialized pointer, Uncontrolled Recursion vulnerability in Samsung Open Source rlottie allows Pointer Manipulation, Oversized Serialized Data Payloads. This issue affects rlottie: before eae37633fda13ac05b…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47320.json",
       "released": "2026-11-16T22:56:44Z",
-      "updated": "2026-11-16T22:56:44Z",
+      "updated": "2026-12-01T01:17:23Z",
       "cves": [
         "CVE-2026-47320"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44445,13 +44572,15 @@
       "title": "Improper Validation of Specified Quantity in Input and Allocation of Resources Without Limits or Throttling vulnerability in Samsung Open Source rlottie allows Excessive Allocation.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19517.json",
       "released": "2026-11-16T22:56:49Z",
-      "updated": "2026-11-16T22:56:49Z",
+      "updated": "2026-12-01T01:23:35Z",
       "cves": [
         "CVE-2026-19517"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44463,13 +44592,15 @@
       "title": "jackson-databind: @JsonIgnore on a Record property is bypassed with a PropertyNamingStrategy",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59888.json",
       "released": "2026-11-16T22:56:50Z",
-      "updated": "2026-11-16T22:56:50Z",
+      "updated": "2026-12-01T01:20:02Z",
       "cves": [
         "CVE-2026-59888"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 jackson-databind 0:2.18.2-7.azl4"
+        "jackson-databind"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44517,13 +44648,15 @@
       "title": "Improper Validation of Specified Quantity in Input vulnerability in Samsung Open Source rlottie allows Input Data Manipulation.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19518.json",
       "released": "2026-11-16T22:56:52Z",
-      "updated": "2026-11-16T22:56:52Z",
+      "updated": "2026-12-01T01:23:41Z",
       "cves": [
         "CVE-2026-19518"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44561,13 +44694,19 @@
       "title": "GDAL Bundled zlib (inftree9.c) Pointer Offset Optimization Undefined Behavior Allows Heap Corruption or Remote Code Execution",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-4738.json",
       "released": "2026-11-16T22:56:53Z",
-      "updated": "2026-11-16T22:56:53Z",
+      "updated": "2026-12-01T01:17:32Z",
       "cves": [
         "CVE-2026-4738"
       ],
       "products": [
         "Azure Linux",
-        "azl4 gdal 0:3.11.5-7.azl4"
+        "gdal"
+      ],
+      "fix": [
+        {
+          "t": "0:3.11.5-3.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44579,13 +44718,15 @@
       "title": "jackson-databind: @JsonView ypassed for @JsonUnwrapped container properties on deserialization",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59889.json",
       "released": "2026-11-16T22:56:53Z",
-      "updated": "2026-11-16T22:56:53Z",
+      "updated": "2026-12-01T01:20:08Z",
       "cves": [
         "CVE-2026-59889"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 jackson-databind 0:2.18.2-7.azl4"
+        "jackson-databind"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44651,13 +44792,15 @@
       "title": "OFFIS DCMTK ofxml.cc parseFile heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-12805.json",
       "released": "2026-11-16T22:56:58Z",
-      "updated": "2026-11-16T22:56:58Z",
+      "updated": "2026-12-01T01:24:16Z",
       "cves": [
         "CVE-2026-12805"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.3,
       "products": [
         "Azure Linux",
-        "azl4 dcmtk 0:3.6.9-6.azl4"
+        "dcmtk"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44775,12 +44918,13 @@
       "title": "Trivy: Path Traversal in Trivy Plugin Manager Allows Arbitrary File Write",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63328.json",
       "released": "2026-11-16T22:57:02Z",
-      "updated": "2026-11-16T22:57:02Z",
+      "updated": "2026-12-01T01:25:28Z",
       "cves": [
         "CVE-2026-63328"
       ],
       "products": [
         "Azure Linux",
+        "trivy",
         "azl4 trivy 0:0.69.3-2.azl4"
       ],
       "lang": "en",
@@ -44793,15 +44937,13 @@
       "title": "libheif has a NULL pointer dereference in heif_image_handle_get_image_tiling for malformed unci image missing ispe",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47709.json",
       "released": "2026-11-16T22:57:05Z",
-      "updated": "2026-11-21T01:20:08Z",
+      "updated": "2026-12-01T01:17:40Z",
       "cves": [
         "CVE-2026-47709"
       ],
-      "sev": "MEDIUM",
-      "cvss": 5.5,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44849,13 +44991,15 @@
       "title": "Dulwich doesn't sanitize commit subjects in `porcelain.format_patch`",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47712.json",
       "released": "2026-11-16T22:57:08Z",
-      "updated": "2026-11-16T22:57:08Z",
+      "updated": "2026-12-01T01:17:49Z",
       "cves": [
         "CVE-2026-47712"
       ],
+      "sev": "LOW",
+      "cvss": 3.3,
       "products": [
         "Azure Linux",
-        "azl4 python-dulwich 0:0.25.0-4.azl4"
+        "python-dulwich"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44903,15 +45047,13 @@
       "title": "libheif has integer overflow in inline mask size calculation that causes undersized buffer allocation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47714.json",
       "released": "2026-11-16T22:57:11Z",
-      "updated": "2026-11-21T01:20:14Z",
+      "updated": "2026-12-01T01:17:52Z",
       "cves": [
         "CVE-2026-47714"
       ],
-      "sev": "MEDIUM",
-      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -44961,13 +45103,15 @@
       "title": "Dulwich has unbounded memory allocation in receive-pack from crafted thin packs",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47734.json",
       "released": "2026-11-16T22:57:15Z",
-      "updated": "2026-11-16T22:57:15Z",
+      "updated": "2026-12-01T01:18:13Z",
       "cves": [
         "CVE-2026-47734"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.7,
       "products": [
         "Azure Linux",
-        "azl4 python-dulwich 0:0.25.0-4.azl4"
+        "python-dulwich"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -45337,13 +45481,15 @@
       "title": "Samsung rlottie: Numeric truncation in gray_hline() leads to heap-based buffer overflow when rendering a crafted Lottie animation at native canvas size",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-15551.json",
       "released": "2026-11-16T22:57:57Z",
-      "updated": "2026-11-16T22:57:57Z",
+      "updated": "2026-12-01T01:17:16Z",
       "cves": [
         "CVE-2026-15551"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -45542,15 +45688,13 @@
       "title": "libheif: heap OOB read in ImageItem_Grid::decode_grid_tile via irot-induced tile-coordinate underflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-48029.json",
       "released": "2026-11-16T22:58:36Z",
-      "updated": "2026-11-21T01:20:36Z",
+      "updated": "2026-12-01T01:20:08Z",
       "cves": [
         "CVE-2026-48029"
       ],
-      "sev": "HIGH",
-      "cvss": 7.1,
       "products": [
         "Azure Linux",
-        "glycin"
+        "azl4 glycin 0:2.0.8-9.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -46039,15 +46183,23 @@
       "title": "Nothings stb GIF Decoder stb_image.h stbi__gif_load_next denial of service",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5313.json",
       "released": "2026-11-16T22:59:04Z",
-      "updated": "2026-11-16T22:59:04Z",
+      "updated": "2026-12-01T01:24:54Z",
       "cves": [
         "CVE-2026-5313"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
       "products": [
         "Azure Linux",
-        "azl4 assimp 0:6.0.5-9.azl4",
-        "azl4 stb 0:0^20260802.2c980bb-5.azl4",
+        "assimp",
+        "stb",
         "azl4 texlive-base 11:20230311-95.azl4.2.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:6.0.6-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -46158,13 +46310,15 @@
       "title": "Nothings stb stb_vorbis.c setup_free allocation of resources",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5316.json",
       "released": "2026-11-16T22:59:06Z",
-      "updated": "2026-11-16T22:59:06Z",
+      "updated": "2026-12-01T01:25:01Z",
       "cves": [
         "CVE-2026-5316"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
       "products": [
         "Azure Linux",
-        "azl4 stb 0:0^20260802.2c980bb-5.azl4"
+        "stb"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -46567,13 +46721,15 @@
       "title": "Mail: Email address spoofing via malformed RFC 2047 encoded-words",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63435.json",
       "released": "2026-11-16T22:59:34Z",
-      "updated": "2026-11-16T22:59:34Z",
+      "updated": "2026-12-01T01:25:47Z",
       "cves": [
         "CVE-2026-63435"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 rubygem-mail 0:2.8.1-9.azl4"
+        "rubygem-mail"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -46585,13 +46741,15 @@
       "title": "LibRaw TIFF/NEF decoders_libraw.cpp nikon_load_padded_packed_raw out-of-bounds",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5342.json",
       "released": "2026-11-16T22:59:39Z",
-      "updated": "2026-11-16T22:59:39Z",
+      "updated": "2026-12-01T01:25:08Z",
       "cves": [
         "CVE-2026-5342"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 LibRaw 0:0.21.5-4.azl4"
+        "LibRaw"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -46714,14 +46872,15 @@
       "title": "VLC: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4592",
       "released": "2026-11-16T23:00:00Z",
-      "updated": "2026-11-16T23:00:00Z",
+      "updated": "2026-11-30T23:00:00Z",
       "cves": [
         "CVE-2026-28731",
         "CVE-2026-32789"
       ],
       "sev": "MEDIUM",
       "products": [
-        "VLC"
+        "VLC",
+        "Ubuntu Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"
@@ -47432,7 +47591,7 @@
       "title": "musl libc GB18030 4-byte Decoder iconv.c iconv algorithmic complexity",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-6042.json",
       "released": "2026-11-16T23:00:43Z",
-      "updated": "2026-11-16T23:00:43Z",
+      "updated": "2026-12-01T01:22:46Z",
       "cves": [
         "CVE-2026-6042"
       ],
@@ -47440,9 +47599,9 @@
       "cvss": 3.3,
       "products": [
         "Azure Linux",
+        "firefox",
         "musl",
-        "azl4 firefox 0:148.0-6.azl4",
-        "azl4 rust 0:1.99.0-2.azl4"
+        "rust"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -47648,13 +47807,15 @@
       "title": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-48817.json",
       "released": "2026-11-16T23:01:00Z",
-      "updated": "2026-11-16T23:01:00Z",
+      "updated": "2026-12-01T01:20:44Z",
       "cves": [
         "CVE-2026-48817"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 python-starlette 0:0.52.1-6.azl4"
+        "python-starlette"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -48127,12 +48288,15 @@
       "title": "TeX Live SyncTeX Parser Heap Use-After-Free via Malformed SyncTeX File",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63729.json",
       "released": "2026-11-16T23:01:19Z",
-      "updated": "2026-11-16T23:01:19Z",
+      "updated": "2026-12-01T01:26:14Z",
       "cves": [
         "CVE-2026-63729"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.6,
       "products": [
         "Azure Linux",
+        "texlive-base",
         "azl4 texlive-base 11:20230311-95.azl4.2.azl4"
       ],
       "lang": "en",
@@ -48317,17 +48481,19 @@
       "title": "js-yaml: Quadratic-complexity DoS in merge key handling via repeated aliases",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-53550.json",
       "released": "2026-11-16T23:01:32Z",
-      "updated": "2026-11-16T23:01:32Z",
+      "updated": "2026-12-01T01:25:20Z",
       "cves": [
         "CVE-2026-53550"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "python-furo",
+        "python-nbdime",
         "azl4 grafana 0:10.2.6-25.azl4",
         "azl4 grafana-pcp 0:5.3.0-6.azl4",
-        "azl4 python-furo 0:2025.09.25-5.azl4",
-        "azl4 python-jupytext 0:1.19.4-2.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "azl4 python-jupytext 0:1.19.4-2.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -49536,13 +49702,15 @@
       "title": "RabbitMQ: AMQP 1.0 management `GET /bindings` exposes full binding topology to any authenticated AMQP user without resource/management permission checks",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-61837.json",
       "released": "2026-11-16T23:03:23Z",
-      "updated": "2026-11-16T23:03:23Z",
+      "updated": "2026-12-01T01:24:24Z",
       "cves": [
         "CVE-2026-61837"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 rabbitmq-server 0:4.0.9-9.azl4"
+        "rabbitmq-server"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -49625,13 +49793,15 @@
       "title": "Gstreamer1-plugins-good: gstreamer: unsigned integer underflow in avidemux fujifilm strd parsing leading to out-of-bounds read/write",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-73433.json",
       "released": "2026-11-16T23:03:25Z",
-      "updated": "2026-11-16T23:03:25Z",
+      "updated": "2026-12-01T01:17:08Z",
       "cves": [
         "CVE-2026-73433"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.6,
       "products": [
         "Azure Linux",
-        "azl4 gstreamer1-plugins-good 0:1.26.11-6.azl4"
+        "gstreamer1-plugins-good"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -49667,13 +49837,15 @@
       "title": "Gstreamer1-plugins-good: gstreamer: out-of-bounds read in avidemux vprp video field descriptor parsing",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-73434.json",
       "released": "2026-11-16T23:03:29Z",
-      "updated": "2026-11-16T23:03:29Z",
+      "updated": "2026-12-01T01:17:15Z",
       "cves": [
         "CVE-2026-73434"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 gstreamer1-plugins-good 0:1.26.11-6.azl4"
+        "gstreamer1-plugins-good"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50057,13 +50229,15 @@
       "title": "Loofah: SVG `href` attribute bypasses local-reference restriction",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-73490.json",
       "released": "2026-11-16T23:04:46Z",
-      "updated": "2026-11-16T23:04:46Z",
+      "updated": "2026-12-01T01:17:23Z",
       "cves": [
         "CVE-2026-73490"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
       "products": [
         "Azure Linux",
-        "azl4 rubygem-loofah 0:2.22.0-9.azl4"
+        "rubygem-loofah"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50075,7 +50249,7 @@
       "title": "AIOHTTP: HTTP/1 Pipelined Requests Queue Without Limit",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54273.json",
       "released": "2026-11-16T23:04:49Z",
-      "updated": "2026-11-27T01:10:09Z",
+      "updated": "2026-12-01T01:25:57Z",
       "cves": [
         "CVE-2026-54273"
       ],
@@ -50084,6 +50258,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -50150,7 +50325,7 @@
       "title": "libheif: Wrapped icef compressed-unit range check causes out-of-bounds read in uncompressed HEIF decoder",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49271.json",
       "released": "2026-11-16T23:04:51Z",
-      "updated": "2026-11-16T23:04:51Z",
+      "updated": "2026-12-01T01:21:07Z",
       "cves": [
         "CVE-2026-49271"
       ],
@@ -50256,7 +50431,7 @@
       "title": "AIOHTTP: DigestAuthMiddleware Applies Credentials to Cross-Origin Redirect Challenges",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54276.json",
       "released": "2026-11-16T23:04:54Z",
-      "updated": "2026-11-27T01:10:14Z",
+      "updated": "2026-12-01T01:26:05Z",
       "cves": [
         "CVE-2026-54276"
       ],
@@ -50265,8 +50440,9 @@
       "products": [
         "Azure Linux",
         "firefox",
-        "azl4 firefox 0:156.0.1-13.azl4",
-        "azl4 python-aiohttp 0:3.13.5-5.azl4"
+        "python-aiohttp",
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 firefox 0:156.0.1-13.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50278,13 +50454,15 @@
       "title": "kin-openapi openapi3filter: unauthenticated nil-pointer panic when validating a request against a `content` parameter whose media type has no schema",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-73502.json",
       "released": "2026-11-16T23:04:55Z",
-      "updated": "2026-11-16T23:04:55Z",
+      "updated": "2026-12-01T01:17:29Z",
       "cves": [
         "CVE-2026-73502"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 osbuild-composer 0:176-5.azl4"
+        "osbuild-composer"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50340,7 +50518,7 @@
       "title": "AIOHTTP: C HTTP Parser Bypasses max_line_size for Fragmented Lines",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54277.json",
       "released": "2026-11-16T23:05:04Z",
-      "updated": "2026-11-27T01:10:21Z",
+      "updated": "2026-12-01T01:26:08Z",
       "cves": [
         "CVE-2026-54277"
       ],
@@ -50349,6 +50527,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -50477,14 +50656,16 @@
       "title": "DOMPurify: Cross-realm IN_PLACE sanitization leaves executable markup intact via realm-bound `instanceof` checks",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49458.json",
       "released": "2026-11-16T23:05:11Z",
-      "updated": "2026-11-16T23:05:11Z",
+      "updated": "2026-12-01T01:22:12Z",
       "cves": [
         "CVE-2026-49458"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "python-nbdime",
+        "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50496,7 +50677,7 @@
       "title": "AIOHTTP: Payload Response Resources Are Not Closed After Mid-Body Disconnect",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54280.json",
       "released": "2026-11-16T23:05:14Z",
-      "updated": "2026-11-27T01:10:26Z",
+      "updated": "2026-12-01T01:26:10Z",
       "cves": [
         "CVE-2026-54280"
       ],
@@ -50505,6 +50686,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -50668,13 +50850,15 @@
       "title": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54282.json",
       "released": "2026-11-16T23:05:18Z",
-      "updated": "2026-11-16T23:05:18Z",
+      "updated": "2026-12-01T01:26:15Z",
       "cves": [
         "CVE-2026-54282"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
-        "azl4 python-starlette 0:0.52.1-6.azl4"
+        "python-starlette"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50888,7 +51072,7 @@
       "title": "Out-of-bounds read vulnerability in Samsung Opensource rLottie allows Overread Buffers. This issue affects rLottie: 25648aef19187b3f87f4d9420b8d761453ad4630.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49509.json",
       "released": "2026-11-16T23:05:33Z",
-      "updated": "2026-11-16T23:05:33Z",
+      "updated": "2026-12-01T01:22:22Z",
       "cves": [
         "CVE-2026-49509"
       ],
@@ -50896,6 +51080,7 @@
       "cvss": 4.4,
       "products": [
         "Azure Linux",
+        "texlive-base",
         "rlottie",
         "azl4 texlive-base 11:20230311-95.azl4.2.azl4"
       ],
@@ -50909,13 +51094,15 @@
       "title": "Silent channel-binding authentication downgrade via unsupported certificate algorithms",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54291.json",
       "released": "2026-11-16T23:05:34Z",
-      "updated": "2026-11-16T23:05:34Z",
+      "updated": "2026-12-01T01:26:22Z",
       "cves": [
         "CVE-2026-54291"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
       "products": [
         "Azure Linux",
-        "azl4 postgresql-jdbc 0:42.7.7-10.azl4"
+        "postgresql-jdbc"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50979,13 +51166,15 @@
       "title": "Integer overflow or wraparound vulnerability in Samsung Open Source rlottie allows Integer Attacks. This issue affects rlottie: before 21292665023e5074b38254432716866d00f1985f.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49510.json",
       "released": "2026-11-16T23:05:36Z",
-      "updated": "2026-11-16T23:05:36Z",
+      "updated": "2026-12-01T01:23:12Z",
       "cves": [
         "CVE-2026-49510"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51259,13 +51448,13 @@
       "title": "rails-html-sanitizer: Possible XSS vulnerability with certain configurations",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-73648.json",
       "released": "2026-11-16T23:05:54Z",
-      "updated": "2026-11-16T23:05:54Z",
+      "updated": "2026-12-01T01:17:36Z",
       "cves": [
         "CVE-2026-73648"
       ],
       "products": [
         "Azure Linux",
-        "azl4 rubygem-rails-html-sanitizer 0:1.6.0-8.azl4"
+        "rubygem-rails-html-sanitizer"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51329,13 +51518,15 @@
       "title": "Apache Log4j API: Improper serialization of non-finite floating-point values in MapMessage.asJson()",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49844.json",
       "released": "2026-11-16T23:06:03Z",
-      "updated": "2026-11-16T23:06:03Z",
+      "updated": "2026-12-01T01:23:21Z",
       "cves": [
         "CVE-2026-49844"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
       "products": [
         "Azure Linux",
-        "azl4 log4j 0:2.20.0-27.azl4"
+        "log4j"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51573,12 +51764,15 @@
       "title": "Trivy: Helm chart tar bomb causes OOM via unbounded io.ReadAll in parser",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54448.json",
       "released": "2026-11-16T23:06:21Z",
-      "updated": "2026-11-16T23:06:21Z",
+      "updated": "2026-12-01T01:26:29Z",
       "cves": [
         "CVE-2026-54448"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "trivy",
         "azl4 trivy 0:0.69.3-2.azl4"
       ],
       "lang": "en",
@@ -51627,14 +51821,16 @@
       "title": "DOMPurify IN_PLACE Sanitization Bypass via Attached Shadow Root Inside .content",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-49978.json",
       "released": "2026-11-16T23:06:25Z",
-      "updated": "2026-11-16T23:06:25Z",
+      "updated": "2026-12-01T01:23:29Z",
       "cves": [
         "CVE-2026-49978"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "python-nbdime",
+        "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51776,13 +51972,15 @@
       "title": "jackson-databind: InetSocketAddress deserialization triggers eager DNS resolution (SSRF)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54514.json",
       "released": "2026-11-16T23:06:33Z",
-      "updated": "2026-11-16T23:06:33Z",
+      "updated": "2026-12-01T01:26:37Z",
       "cves": [
         "CVE-2026-54514"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 jackson-databind 0:2.18.2-7.azl4"
+        "jackson-databind"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51884,13 +52082,13 @@
       "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-64847.json",
       "released": "2026-11-16T23:06:36Z",
-      "updated": "2026-11-16T23:06:36Z",
+      "updated": "2026-12-01T01:27:45Z",
       "cves": [
         "CVE-2026-64847"
       ],
       "products": [
         "Azure Linux",
-        "azl4 python-anyio 0:4.13.0-6.azl4"
+        "python-anyio"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51902,13 +52100,15 @@
       "title": "jackson-databind: Case-insensitive deserialization bypasses per-property @JsonIgnoreProperties",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54515.json",
       "released": "2026-11-16T23:06:37Z",
-      "updated": "2026-11-16T23:06:37Z",
+      "updated": "2026-12-01T01:27:32Z",
       "cves": [
         "CVE-2026-54515"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 jackson-databind 0:2.18.2-7.azl4"
+        "jackson-databind"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -51920,7 +52120,7 @@
       "title": "libheif: unbounded heap allocation in HEIF sequence parser (stsz fixed-size mode missing bound check)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-50142.json",
       "released": "2026-11-16T23:06:38Z",
-      "updated": "2026-11-16T23:06:38Z",
+      "updated": "2026-12-01T01:23:39Z",
       "cves": [
         "CVE-2026-50142"
       ],
@@ -51956,7 +52156,7 @@
       "title": "libheif: Integer underflow in Fraction constructor via double clap transform application",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-62289.json",
       "released": "2026-11-16T23:06:38Z",
-      "updated": "2026-11-16T23:06:38Z",
+      "updated": "2026-12-01T01:24:26Z",
       "cves": [
         "CVE-2026-62289"
       ],
@@ -52029,7 +52229,7 @@
       "title": "libheif: Heap out of bounds write in libheif uncompressed encoder when writing images with mismatched auxiliary alpha dimensions",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-62291.json",
       "released": "2026-11-16T23:06:41Z",
-      "updated": "2026-11-16T23:06:41Z",
+      "updated": "2026-12-01T01:24:29Z",
       "cves": [
         "CVE-2026-62291"
       ],
@@ -52101,13 +52301,19 @@
       "title": "OpenSlide: openslide_read_region() returns uninitialized memory with libtiff 4.7.1",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54604.json",
       "released": "2026-11-16T23:06:45Z",
-      "updated": "2026-11-16T23:06:45Z",
+      "updated": "2026-12-01T01:27:50Z",
       "cves": [
         "CVE-2026-54604"
       ],
       "products": [
         "Azure Linux",
-        "azl4 openslide 0:4.0.0-18.azl4"
+        "openslide"
+      ],
+      "fix": [
+        {
+          "t": "0:4.0.0-18.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52119,7 +52325,7 @@
       "title": "libheif: Out-of-bounds read in uncompressed unci tile range slicing",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-62292.json",
       "released": "2026-11-16T23:06:45Z",
-      "updated": "2026-11-16T23:06:45Z",
+      "updated": "2026-12-01T01:24:31Z",
       "cves": [
         "CVE-2026-62292"
       ],
@@ -52173,13 +52379,15 @@
       "title": "CRMF/CMP password-MAC honours unbounded iteration count",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59647.json",
       "released": "2026-11-16T23:06:48Z",
-      "updated": "2026-11-16T23:06:48Z",
+      "updated": "2026-12-01T01:17:09Z",
       "cves": [
         "CVE-2026-59647"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 bouncycastle 0:1.77-8.azl4"
+        "bouncycastle"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52209,13 +52417,13 @@
       "title": "sqlite3-ruby has Use-After-Free When Redefining SQLite Functions with Different Arity",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54619.json",
       "released": "2026-11-16T23:06:50Z",
-      "updated": "2026-11-16T23:06:50Z",
+      "updated": "2026-12-01T01:27:55Z",
       "cves": [
         "CVE-2026-54619"
       ],
       "products": [
         "Azure Linux",
-        "azl4 rubygem-sqlite3 0:2.5.0-5.azl4"
+        "rubygem-sqlite3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52279,13 +52487,13 @@
       "title": "sqlite3-ruby has Use-After-Free in SQLite Aggregate Function Callbacks",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54620.json",
       "released": "2026-11-16T23:06:53Z",
-      "updated": "2026-11-16T23:06:53Z",
+      "updated": "2026-12-01T01:28:01Z",
       "cves": [
         "CVE-2026-54620"
       ],
       "products": [
         "Azure Linux",
-        "azl4 rubygem-sqlite3 0:2.5.0-5.azl4"
+        "rubygem-sqlite3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52297,13 +52505,15 @@
       "title": "OpenPGP Argon2 S2K honours attacker-chosen memory and passes",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59648.json",
       "released": "2026-11-16T23:06:54Z",
-      "updated": "2026-11-16T23:06:54Z",
+      "updated": "2026-12-01T01:17:17Z",
       "cves": [
         "CVE-2026-59648"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 bouncycastle 0:1.77-8.azl4"
+        "bouncycastle"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52315,7 +52525,7 @@
       "title": "libheif: Reachable assertion in HeifContext::get_track() aborts on a valid-but-empty HEIF sequence file (context.cc:2110)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-62377.json",
       "released": "2026-11-16T23:06:55Z",
-      "updated": "2026-11-16T23:06:55Z",
+      "updated": "2026-12-01T01:24:33Z",
       "cves": [
         "CVE-2026-62377"
       ],
@@ -52489,13 +52699,15 @@
       "title": "LDAP filter injection in legacy jdk1.4 LDAPStoreHelper",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59652.json",
       "released": "2026-11-16T23:07:07Z",
-      "updated": "2026-11-16T23:07:07Z",
+      "updated": "2026-12-01T01:17:27Z",
       "cves": [
         "CVE-2026-59652"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 bouncycastle 0:1.77-8.azl4"
+        "bouncycastle"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52507,12 +52719,15 @@
       "title": "Sssd: out-of-bounds read in the sssd",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-6245.json",
       "released": "2026-11-16T23:07:09Z",
-      "updated": "2026-11-16T23:07:09Z",
+      "updated": "2026-12-01T01:24:39Z",
       "cves": [
         "CVE-2026-6245"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -52551,13 +52766,22 @@
       "title": "Heap-based Buffer Overflow in Wireshark",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-76918.json",
       "released": "2026-11-16T23:07:16Z",
-      "updated": "2026-11-16T23:07:16Z",
+      "updated": "2026-12-01T01:20:48Z",
       "cves": [
         "CVE-2026-76918"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "wireshark",
         "azl4 wireshark 1:4.6.9-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "1:4.6.9-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52675,13 +52899,22 @@
       "title": "Out-of-bounds Read in Wireshark",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-76929.json",
       "released": "2026-11-16T23:07:23Z",
-      "updated": "2026-11-16T23:07:23Z",
+      "updated": "2026-12-01T01:20:54Z",
       "cves": [
         "CVE-2026-76929"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
       "products": [
         "Azure Linux",
+        "wireshark",
         "azl4 wireshark 1:4.6.9-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "1:4.6.9-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -52737,7 +52970,7 @@
       "title": "AIOHTTP: CRLF injection in multipart headers",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-50269.json",
       "released": "2026-11-16T23:08:33Z",
-      "updated": "2026-11-27T01:10:02Z",
+      "updated": "2026-12-01T01:24:30Z",
       "cves": [
         "CVE-2026-50269"
       ],
@@ -52746,6 +52979,7 @@
       "products": [
         "Azure Linux",
         "firefox",
+        "azl4 firefox 0:161.0-17.azl4",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 mozjs140 0:140.13.0-6.azl4",
         "azl4 python-aiohttp 0:3.13.5-5.azl4"
@@ -52854,13 +53088,15 @@
       "title": "AsyncSSH: asyncio event-loop freeze via SSH maximum packet size = 0 in SSH_MSG_CHANNEL_OPEN / OPEN_CONFIRMATION",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-62949.json",
       "released": "2026-11-16T23:08:41Z",
-      "updated": "2026-11-16T23:08:41Z",
+      "updated": "2026-12-01T01:24:53Z",
       "cves": [
         "CVE-2026-62949"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "azl4 python-asyncssh 0:2.23.1-2.azl4"
+        "python-asyncssh"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -53337,12 +53573,15 @@
       "title": "An out-of-bounds read vulnerability exists in FreeType 2.14.3 and versions before commit 5a280ecde6f324de0d226261036e736e0cb49a71 in src/truetype/ttgxvar.c, in the TT_Get_Var_Design implementation used by FT_Get_Var_Des…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-50811.json",
       "released": "2026-11-16T23:09:10Z",
-      "updated": "2026-11-16T23:09:10Z",
+      "updated": "2026-12-01T01:24:36Z",
       "cves": [
         "CVE-2026-50811"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "firefox",
         "azl4 firefox 0:156.0.1-13.azl4",
         "azl4 qt6-qtbase 0:6.10.3-6.azl4"
       ],
@@ -53657,7 +53896,7 @@
       "title": "Nothings stb_image Multi-frame GIF File stb_image.h stbi__gif_load_next heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5185.json",
       "released": "2026-11-16T23:10:34Z",
-      "updated": "2026-11-18T01:06:54Z",
+      "updated": "2026-12-01T01:24:42Z",
       "cves": [
         "CVE-2026-5185"
       ],
@@ -53665,6 +53904,7 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "texlive-base",
         "assimp",
         "azl4 stb 0:0^20260802.2c980bb-5.azl4",
         "azl4 texlive-base 11:20230311-95.azl4.2.azl4"
@@ -53945,16 +54185,17 @@
       "title": "AIOHTTP: WebSocket client accepts compressed frames without negotiated permessage-deflate",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-59881.json",
       "released": "2026-11-16T23:10:54Z",
-      "updated": "2026-11-27T01:10:33Z",
+      "updated": "2026-12-01T01:17:56Z",
       "cves": [
         "CVE-2026-59881"
       ],
       "products": [
         "Azure Linux",
+        "mozjs140",
         "firefox",
-        "azl4 firefox 0:156.0.1-13.azl4",
-        "azl4 mozjs140 0:140.13.0-6.azl4",
-        "azl4 python-aiohttp 0:3.13.5-5.azl4"
+        "python-aiohttp",
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 firefox 0:156.0.1-13.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -53966,15 +54207,15 @@
       "title": "DOMPurify before 3.4.13 Cross-Site Scripting via IN_PLACE hook",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-75838.json",
       "released": "2026-11-16T23:10:54Z",
-      "updated": "2026-11-16T23:10:54Z",
+      "updated": "2026-12-01T01:20:19Z",
       "cves": [
         "CVE-2026-75838"
       ],
       "products": [
         "Azure Linux",
         "python-jupytext",
-        "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "python-nbdime",
+        "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "fix": [
         {
@@ -54643,13 +54884,15 @@
       "title": "Stack-based buffer overflow vulnerability in Samsung Open Source rlottie allows Overflow Buffers. This issue affects rlottie: before ce72b35a7ad0dded03051d3aa0ef75321c3bd035.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47318.json",
       "released": "2026-11-16T23:11:37Z",
-      "updated": "2026-11-16T23:11:37Z",
+      "updated": "2026-12-01T01:17:09Z",
       "cves": [
         "CVE-2026-47318"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -54679,13 +54922,15 @@
       "title": "Memory allocation with excessive size value vulnerability in Samsung Open Source rlottie allows Excessive Allocation. This issue affects rlottie: before 0b4e308fa88c72cbb60cc8a2c1d2c2ad89b101dd.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47319.json",
       "released": "2026-11-16T23:11:40Z",
-      "updated": "2026-11-16T23:11:40Z",
+      "updated": "2026-12-01T01:17:14Z",
       "cves": [
         "CVE-2026-47319"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
       "products": [
         "Azure Linux",
-        "azl4 rlottie 0:0.2-20.azl4"
+        "rlottie"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -54835,13 +55080,21 @@
       "title": "Heap-based Buffer Overflow in Wireshark",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-76888.json",
       "released": "2026-11-16T23:11:55Z",
-      "updated": "2026-11-16T23:11:55Z",
+      "updated": "2026-12-01T01:20:41Z",
       "cves": [
         "CVE-2026-76888"
       ],
+      "sev": "LOW",
+      "cvss": 3.1,
       "products": [
         "Azure Linux",
-        "azl4 wireshark 1:4.6.9-6.azl4"
+        "wireshark"
+      ],
+      "fix": [
+        {
+          "t": "1:4.6.9-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -54853,12 +55106,15 @@
       "title": "NLTK before 3.10.3 Quadratic CPU Exhaustion via XMLCorpusView",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-81723.json",
       "released": "2026-11-16T23:11:56Z",
-      "updated": "2026-11-16T23:11:56Z",
+      "updated": "2026-12-01T01:25:19Z",
       "cves": [
         "CVE-2026-81723"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
+        "python-nltk",
         "azl4 python-nltk 1:3.9.1-9.azl4"
       ],
       "lang": "en",
@@ -54943,12 +55199,15 @@
       "title": "NLTK before 3.10.3 Denial of Service via Uncontrolled Recursion",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-81724.json",
       "released": "2026-11-16T23:12:00Z",
-      "updated": "2026-11-16T23:12:00Z",
+      "updated": "2026-12-01T01:25:25Z",
       "cves": [
         "CVE-2026-81724"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "python-nltk",
         "azl4 python-nltk 1:3.9.1-9.azl4"
       ],
       "lang": "en",
@@ -55083,12 +55342,15 @@
       "title": "NLTK before 3.10.3 Regular Expression Denial of Service via Pl196xCorpusReader",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-81725.json",
       "released": "2026-11-16T23:12:57Z",
-      "updated": "2026-11-16T23:12:57Z",
+      "updated": "2026-12-01T01:25:30Z",
       "cves": [
         "CVE-2026-81725"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
+        "python-nltk",
         "azl4 python-nltk 1:3.9.1-9.azl4"
       ],
       "lang": "en",
@@ -55193,13 +55455,15 @@
       "title": "geopy: Regular Expression Denial of Service (ReDoS) in geopy.Point",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-77387.json",
       "released": "2026-11-16T23:13:03Z",
-      "updated": "2026-11-16T23:13:03Z",
+      "updated": "2026-12-01T01:21:12Z",
       "cves": [
         "CVE-2026-77387"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
-        "azl4 python-geopy 0:2.4.1-14.azl4"
+        "python-geopy"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -55477,13 +55741,13 @@
       "title": "RabbitMQ amqp091-go: Connection Configuration Overwrite via Unsanitized TLS Path Parameter Injection",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-77404.json",
       "released": "2026-11-16T23:13:17Z",
-      "updated": "2026-11-21T01:15:36Z",
+      "updated": "2026-12-01T01:21:18Z",
       "cves": [
         "CVE-2026-77404"
       ],
       "products": [
         "Azure Linux",
-        "telegraf"
+        "azl4 telegraf 0:1.38.2-5.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -56553,13 +56817,15 @@
       "title": "OSGeo gdal SWapi.c SWSDfldsrch heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-8212.json",
       "released": "2026-11-16T23:14:58Z",
-      "updated": "2026-11-16T23:14:58Z",
+      "updated": "2026-12-01T01:26:02Z",
       "cves": [
         "CVE-2026-8212"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 gdal 0:3.11.5-7.azl4"
+        "gdal"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -56614,13 +56880,15 @@
       "title": "OSGeo gdal Grid File GDapi.c GDSDfldsrch heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-8213.json",
       "released": "2026-11-16T23:15:02Z",
-      "updated": "2026-11-16T23:15:02Z",
+      "updated": "2026-12-01T01:26:08Z",
       "cves": [
         "CVE-2026-8213"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "azl4 gdal 0:3.11.5-7.azl4"
+        "gdal"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -57323,7 +57591,7 @@
       "title": "libjxl < 0.12.0 Container Box Parser Integer Underflow via 32-bit Size Truncation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-82522.json",
       "released": "2026-11-16T23:16:16Z",
-      "updated": "2026-11-16T23:16:16Z",
+      "updated": "2026-12-01T01:26:35Z",
       "cves": [
         "CVE-2026-82522"
       ],
@@ -57332,7 +57600,8 @@
       "products": [
         "Azure Linux",
         "firefox",
-        "azl4 jpegxl 1:0.11.2-2.azl4",
+        "jpegxl",
+        "mozjs140",
         "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
       "lang": "en",
@@ -57473,13 +57742,15 @@
       "title": "qs.parse does not enforce arrayLimit on comma groups under bracket-push keys when throwOnLimitExceeded is set (incomplete fix for CVE-2026-2391)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-82562.json",
       "released": "2026-11-16T23:17:11Z",
-      "updated": "2026-11-16T23:17:11Z",
+      "updated": "2026-12-01T01:27:24Z",
       "cves": [
         "CVE-2026-82562"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
-        "azl4 yarnpkg 0:1.22.22-23.azl4"
+        "yarnpkg"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -57627,13 +57898,15 @@
       "title": "rclone before 1.75.1 Path Traversal via Directory Listing Names",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-93986.json",
       "released": "2026-11-16T23:17:21Z",
-      "updated": "2026-11-16T23:17:21Z",
+      "updated": "2026-12-01T01:20:20Z",
       "cves": [
         "CVE-2026-93986"
       ],
+      "sev": "LOW",
+      "cvss": 3.1,
       "products": [
         "Azure Linux",
-        "azl4 telegraf 0:1.38.2-5.azl4"
+        "telegraf"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -58056,15 +58329,13 @@
       "title": "Apache MINA SSHD: LDAP password authentication ineffective",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-94052.json",
       "released": "2026-11-16T23:18:13Z",
-      "updated": "2026-11-23T19:04:39Z",
+      "updated": "2026-12-01T01:20:22Z",
       "cves": [
         "CVE-2026-94052"
       ],
-      "sev": "CRITICAL",
-      "cvss": 9.1,
       "products": [
         "Azure Linux",
-        "apache-sshd"
+        "azl4 apache-sshd 1:2.11.0-11.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -58120,15 +58391,13 @@
       "title": "Apache MINA SSHD: LDAP injection in sshd-ldap",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-94053.json",
       "released": "2026-11-16T23:18:17Z",
-      "updated": "2026-11-23T19:04:44Z",
+      "updated": "2026-12-01T01:20:25Z",
       "cves": [
         "CVE-2026-94053"
       ],
-      "sev": "CRITICAL",
-      "cvss": 9.1,
       "products": [
         "Azure Linux",
-        "apache-sshd"
+        "azl4 apache-sshd 1:2.11.0-11.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -58972,13 +59241,13 @@
       "title": "An out-of-bounds read in the stbtt_GetGlyphShape component of nothings stb commit 31c1ad3 allows attackers to cause a Denial of Service (DoS) via sending a crafted TTF file.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-79515.json",
       "released": "2026-11-16T23:21:06Z",
-      "updated": "2026-11-16T23:21:06Z",
+      "updated": "2026-12-01T01:23:30Z",
       "cves": [
         "CVE-2026-79515"
       ],
       "products": [
         "Azure Linux",
-        "azl4 stb 0:0^20260802.2c980bb-5.azl4"
+        "stb"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -60233,14 +60502,22 @@
       "title": "Dpdk: dpdk: guest-triggered out-of-bounds walk via vhost indirect descriptor length toctou",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-93683.json",
       "released": "2026-11-16T23:23:28Z",
-      "updated": "2026-11-16T23:23:28Z",
+      "updated": "2026-12-01T01:20:10Z",
       "cves": [
         "CVE-2026-93683"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
       "products": [
         "Azure Linux",
-        "azl4 ceph 2:19.2.6-5.azl4",
-        "azl4 dpdk 2:24.11.4-4.azl4"
+        "dpdk",
+        "azl4 ceph 2:19.2.6-5.azl4"
+      ],
+      "fix": [
+        {
+          "t": "2:24.11.8-1.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -61052,13 +61329,15 @@
       "title": "Forced local Unix socket connection via dot-sock KMS endpoint in client-side field encryption",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-96747.json",
       "released": "2026-11-16T23:26:53Z",
-      "updated": "2026-11-16T23:26:53Z",
+      "updated": "2026-12-01T01:23:45Z",
       "cves": [
         "CVE-2026-96747"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.0,
       "products": [
         "Azure Linux",
-        "azl4 python-pymongo 0:4.13.2-6.azl4"
+        "python-pymongo"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -61832,13 +62111,13 @@
       "title": "Uncontrolled recursion vulnerability in QXmlSimpleReader XML parsing impacts Qt",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-97845.json",
       "released": "2026-11-16T23:30:41Z",
-      "updated": "2026-11-16T23:30:41Z",
+      "updated": "2026-12-01T01:24:42Z",
       "cves": [
         "CVE-2026-97845"
       ],
       "products": [
         "Azure Linux",
-        "azl4 qt5-qtbase 0:5.15.18-6.azl4",
+        "qt5-qtbase",
         "azl4 qt6-qt5compat 0:6.10.3-6.azl4"
       ],
       "lang": "en",
@@ -61869,12 +62148,15 @@
       "title": "Bypass of GRUB lockdown restriction in Secure Boot mode via serial command MMIO base address",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-97876.json",
       "released": "2026-11-16T23:30:50Z",
-      "updated": "2026-11-16T23:30:50Z",
+      "updated": "2026-12-01T01:24:50Z",
       "cves": [
         "CVE-2026-97876"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
       "products": [
         "Azure Linux",
+        "grub2",
         "azl4 grub2 1:2.12-53.azl4"
       ],
       "lang": "en",
