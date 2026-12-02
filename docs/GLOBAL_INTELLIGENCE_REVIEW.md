@@ -60,4 +60,37 @@ Former Philippine president Rodrigo Duterte, 81, pleaded not guilty to all three
 
 ---
 
-2 draft(s).
+## GI-2026-0044 — Soldier killed as Hezbollah supporters block Beirut roads after Lebanon's cabinet refers the group's explosives case to the Judicial Council
+
+**MODERATE** · Confirmed · Geopolitical · Middle East · Lebanon · event 2026-12-01 · trend Escalating
+
+On 1 December 2026 Lebanon's cabinet referred the case of explosives seized from Hezbollah to the Judicial Council, the special court for state security crimes, on the recommendation of Prime Minister Nawaf Salam. Two Hezbollah-affiliated ministers walked out. Hezbollah, which has acknowledged that the explosives were its own and says they were meant for use against Israeli forces, called it a decision of discord and an American-Israeli decision. Hezbollah supporters blocked roads across Beirut, including the airport road, with vehicles, dumpsters and burning tyres, and the army said a soldier was hit by a car and killed during the unrest. The US welcomed the decision. Al Jazeera's Beirut correspondent called the referral unprecedented.
+
+**Confirmed facts**
+- Lebanon's cabinet on Tuesday 1 December referred the case of explosives seized from Hezbollah to the Judicial Council. [1][2][4]
+- Two Hezbollah-affiliated ministers, including Health Minister Rakan Nassereddine, withdrew from the session in protest. [1][2]
+- Hezbollah supporters blocked major roads in Beirut with vehicles, dumpsters and burning tyres. [1][2][4]
+- The airport road was among the routes briefly blocked before it was reopened. [2][4]
+- A Lebanese soldier was hit by a car and killed during the unrest. [1][2][3]
+- Hezbollah has acknowledged that the seized explosives belonged to the group and says they were intended for use against Israel. [1][4]
+- A military court has charged 13 people in the case. [1][2][4]
+
+**Reported claims**
+- The soldier was struck intentionally. _(attributed to An unnamed Lebanese security official (as reported by AP))_ [1]
+- The soldier, Sgt. Wissam Mahmoud Ali, was run over while carrying out security measures on the airport road in Beirut's southern suburbs; the army arrested the driver. _(attributed to Lebanese army statement (as reported by Al-Monitor))_ [3]
+- The decision is a decision of discord and an American-Israeli decision in its objectives and repercussions, and the authorities bear responsibility for its consequences. _(attributed to Hezbollah statement (as reported by AFP))_ [2]
+- Freedom of expression can never justify rioting, violence and attacks on security force personnel; the perpetrator of the soldier's killing will face justice. _(attributed to Prime Minister Nawaf Salam (as reported by AFP))_ [2]
+- The decision is an important milestone in asserting Lebanon's independence. _(attributed to US Secretary of State Marco Rubio (as reported by AFP))_ [2]
+- The referral is unprecedented, and the Judicial Council has authority to prosecute Hezbollah as an organisation. _(attributed to Al Jazeera correspondent Zeina Khodr)_ [4]
+
+**Priority rationale:** MODERATE: a direct state-versus-Hezbollah confrontation with one death and short-lived road blockades; to be raised if clashes spread, the army is drawn into sustained fighting, or the case moves to prosecuting Hezbollah as an organisation.
+
+**Sources**
+1. WRAL (AP), "Soldier killed during Hezbollah supporters' protests as Lebanon Cabinet decides on weapons case" (2026-12-01) https://www.wral.com/news/ap/4e38f-beirut-roads-blocked-by-hezbollah-supporters-as-lebanons-cabinet-votes-on-weapons-shipment/ — republished from AP
+2. Malay Mail (AFP), "Hezbollah slams 'decision of discord' as Lebanese Cabinet refers arms seizure to judicial council" (2026-12-02) https://www.malaymail.com/news/world/2026/12/02/hezbollah-slams-decision-of-discord-as-lebanese-cabinet-refers-arms-seizure-to-judicial-council/245585 — republished from AFP
+3. Al-Monitor, "Lebanon: Soldier killed as Hezbollah supporters riot, block roads in Beirut" (2026-12-01) https://www.al-monitor.com/originals/2026/12/lebanon-soldier-killed-hezbollah-supporters-riot-block-roads-beirut
+4. Al Jazeera, "Protests erupt as Lebanon refers Hezbollah case to Judicial Council" (2026-12-01) https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council — state-affiliated
+
+---
+
+3 draft(s).
