@@ -3,11 +3,12 @@ name: Collect security advisories
 # Twice a day: CIRCL Vulnerability-Lookup (vendor & CERT CSAF, CERT-FR, JVN, NCSC-NL, CERT-Bund, CISA,
 # GitHub reviewed + unreviewed, OSV distro/package feeds, Debian, CVE List) plus direct vendor feeds,
 # into threatwatch/data/advisories/. The CVE catalog build reads these files.
-# GitHub's scheduler can skip runs, so the heartbeat push (4x a day) also wakes this workflow;
-# the gate only lets it run when the last collection is more than 11 hours old.
+# Runs shortly before the 07:00 and 19:00 ET publishing slots (docs/PUBLISHING.md), so each update uses fresh
+# advisories. Two UTC hours each cover EST and EDT; the gate only lets one run per half-day (last collection
+# more than 11 hours old). GitHub's scheduler can skip runs, so the heartbeat push also wakes this workflow.
 on:
   schedule:
-    - cron: "23 10,22 * * *"          # ~5:23 AM and 5:23 PM ET
+    - cron: "23 10,11,22,23 * * *"    # 6:23 AM and 6:23 PM ET (EDT and EST)
   push:
     branches: [main]
     paths: [".github/heartbeat"]

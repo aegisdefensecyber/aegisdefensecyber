@@ -229,16 +229,16 @@ existed are reconstructed from catalog data (marked "reconstructed") the next ti
 
 ## Update schedule and email (since 24 Nov 2026)
 
-- **Four updates a day** at the 07:00, 12:00, 17:00 and 22:00 ET slots (`SLOTS_ET` in
-  `scripts/build_brief.py`). The 07:00 slot issues the day's new edition. The later slots
-  re-build the same edition with fresh KEV, EPSS and NVD data, still measured against the
+- **Two updates a day** (since 2 Dec 2026, docs/PUBLISHING.md) at the 07:00 and 19:00 ET slots
+  (`SLOTS_ET` in `scripts/build_brief.py`). The 07:00 slot issues the day's new edition. The 19:00 slot
+  re-builds the same edition with fresh KEV, EPSS and NVD data, still measured against the
   previous day's edition (`threatwatch/data/state-base.json`), so "new today" keeps its meaning.
   Each slot runs at most once (`status.json` → `lastSlot`); extra cron fires are no-ops and act
-  as retries. The brief shows "Published … · last updated …" and turns **Stale** after 8 hours.
+  as retries. The brief shows "Published … · last updated …" and turns **Stale** after 14 hours.
 - **Morning email.** After a new edition, `scripts/build_digest.py` writes an email copy of the
   brief to `threatwatch/email/<edition>.html` (14 kept), and the workflow runs
   `scripts/send_digest.py`, which creates and sends a Zoho Campaigns campaign with that page as
-  content. Updates at 12:00/17:00/22:00 never email. Email failures never block publishing.
+  content. The 19:00 update never emails. Email failures never block publishing.
   Secrets: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN` (the list "ThreatWatch Daily Brief" is found by name; `ZOHO_LIST_KEY` optional);
   variables: `ZOHO_FROM_EMAIL` (and optional `ZOHO_FROM_NAME`, `ZOHO_TOPIC_ID`,
   `ZOHO_ACCOUNTS_URL`, `ZOHO_CAMPAIGNS_URL` for non-US Zoho data centres).
@@ -247,9 +247,9 @@ existed are reconstructed from catalog data (marked "reconstructed") the next ti
   in `threatwatch/subscription-config.json`; this site never stores addresses.
 
 - **Reliable scheduling (since 25 Nov 2026).** GitHub's cron dropped most fires on this
-  repository, so both workflows now wake every 15 minutes and a gate job
+  repository, so both workflows wake every 30 minutes in the hours around the two slots and a gate job
   (`scripts/slot_gate.py`, sparse checkout, seconds) checks whether a slot is due; the full
-  test and publish jobs run only then. A missed fire is caught 15 minutes later.
+  test and publish jobs run only then. A missed fire is caught 30 minutes later.
 
 - **Threat Map (since 25 Nov 2026)** is laid out in six horizontal bands: ATT&CK technique →
   threat actor → campaign → CVE → IOC → industry / category. Industries come from the wording of
@@ -258,16 +258,24 @@ existed are reconstructed from catalog data (marked "reconstructed") the next ti
   actor tag (needs the `THREATFOX_AUTH_KEY` secret; skipped without it). IOCs are shown defanged
   and never as links. A failing IOC source keeps its previous IOCs.
 
-## Analyst briefings: human review gate (since 28 Nov 2026)
+## Analyst briefings: automated publishing (since 2 Dec 2026)
 Briefings (`threatwatch/data/briefings/`) are AI-drafted by the "AEGIS threat intelligence briefing"
-scheduled task. Every briefing records `draftedBy` and a `review` object, both shown on the Alerts page.
-1. The task runs `scripts/publish_briefing.py --draft <file>` on a branch `briefing/<date>` and opens a pull
-   request; nothing reaches the live site yet.
-2. A person checks the draft against its sources, then runs
-   `python scripts/approve_briefing.py --editor "Your Name" <date>-<watch>.json` on that branch and merges.
-3. `scripts/validate_data.py` (CI) rejects any briefing dated 2026-11-28 or later that is not reviewed.
-Corrections are added to a briefing's (or brief edition's) `corrections` list with a date; they are shown
+scheduled task. Every briefing records `draftedBy` and a `review` object, and the Alerts page shows both.
+1. The task runs `scripts/publish_briefing.py --auto <file>`. The script validates the briefing (schema, safe
+   links, cited sources, no markup) and requires `draftedBy` to disclose AI drafting. It then publishes it with
+   `review.status: "automated"`, shown as "AI-generated; published after automated quality validation, not
+   reviewed by a person".
+2. Human review is optional: `python scripts/approve_briefing.py --editor "Your Name" <date>-<watch>.json`
+   records a reviewer. `--draft` still writes a held draft (`pending`) for a briefing you want to review first.
+3. `scripts/validate_data.py` (CI) rejects any briefing dated 2026-11-28 or later that reaches main still
+   `pending`.
+Corrections are added to a briefing's (or brief edition's) `corrections` list with a date. They are shown
 in red on the page and never silently overwritten.
+
+## Quarantine of individual CVE records (since 2 Dec 2026)
+A CVE record that fails the catalog's validation is quarantined: it keeps its last good record if that is
+still valid, or is left out, and every other CVE publishes. If more than 5% of records fail at once, the
+whole catalog keeps its last good build. See docs/PUBLISHING.md.
 
 ## Exploitation evidence rule (since 28 Nov 2026)
 Only CISA KEV, Google Project Zero, ENISA EUVD, VulnCheck KEV and structured vendor-advisory flags count

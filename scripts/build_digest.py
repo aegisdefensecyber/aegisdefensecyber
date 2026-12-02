@@ -6,8 +6,8 @@ HTML email page at threatwatch/email/<edition>.html. The page is published with 
 site, and the email service (Zoho Campaigns) fetches it by URL when the morning
 campaign is created (see send_digest.py).
 
-Only the morning edition gets an email page; the 12:00, 17:00 and 22:00 updates
-refresh the website only. All feed text is HTML-escaped.
+Only the morning edition gets an email page; the 7:00 PM update refreshes the
+website only. All feed text is HTML-escaped.
 
 Usage:
   python scripts/build_digest.py              # (re)write the page for the latest edition
@@ -122,7 +122,7 @@ def render(brief: dict) -> tuple[str, str]:
   <div style="font:bold 20px/1.3 {FONT};color:{NAVY}">{html.escape(title)}</div>
   <div style="font:14px/1.5 {FONT};color:{MUTED};margin-top:6px">{html.escape(rep.get("dateLabel", day))} · {html.escape(rep.get("window", ""))}</div>
   <div style="margin:16px 0 4px"><a href="{html.escape(web, quote=True)}" style="display:inline-block;background:{BLUE};color:#ffffff;text-decoration:none;font:bold 14px/1 {FONT};padding:11px 18px;border-radius:4px">Read the brief on the web</a></div>
-  <div style="font:13px/1.5 {FONT};color:{MUTED};margin-top:8px">The website version is updated at 12:00, 5:00 and 10:00 PM ET with fresh data.</div>
+  <div style="font:13px/1.5 {FONT};color:{MUTED};margin-top:8px">The website version is updated again at 7:00 PM ET with fresh data.</div>
 </td></tr>
 <tr><td style="padding:0 28px 8px">{sections}</td></tr>
 <tr><td style="padding:6px 28px 20px">

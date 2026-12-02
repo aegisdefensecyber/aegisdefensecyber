@@ -296,7 +296,8 @@ def build(now, warnings: list[str]) -> dict:
         warnings.append(f"EPSS refresh failed; previous scores kept ({exc})"[:300])
 
     # ---- records
-    records, errs = {}, []
+    records: dict[str, dict] = {}
+    quarantined: dict[str, list[str]] = {}
     for cid in universe:
         nvd = nvd_cache.get(cid)
         prov = {
@@ -348,11 +349,28 @@ def build(now, warnings: list[str]) -> dict:
         if advs and not r.get("published"):
             r["published"] = min((a.get("released") or "9999")[:10] for a in advs).replace("9999", "") or None
         ex["reportedExploitation"] = ", ".join(x["source"] for x in r["exploitation"]["sources"]) or None
-        errs += C.validate_record(r)
+        bad = C.validate_record(r)
+        if bad:
+            # Quarantine this CVE only (docs/PUBLISHING.md): keep its last good published record if that is
+            # still valid, otherwise leave it out. Every other CVE still publishes.
+            quarantined[cid] = bad
+            old = existing.get(cid)
+            if old and not C.validate_record(old):
+                records[cid] = old
+            continue
         records[cid] = r
-    if errs:
-        raise ValueError("Catalog quality gate failed:\n  - " + "\n  - ".join(errs[:30]))
-    if len(records) < len(kev_by):
+    if quarantined:
+        for cid, bad in sorted(quarantined.items()):
+            kept = "kept last good record" if cid in records else "left out"
+            print(f"::warning::Quarantined {cid} ({kept}; other CVEs published): {'; '.join(bad)[:400]}")
+        warnings.append(f"{len(quarantined)} CVE record(s) failed validation and were quarantined: "
+                        + ", ".join(sorted(quarantined)[:20]))
+        # Many failures at once means a broken source or parser, not bad individual records: stop.
+        if len(quarantined) > max(25, len(records) // 20):
+            raise ValueError("Catalog quality gate failed: too many records failed validation "
+                             f"({len(quarantined)}), likely a source or parser fault:\n  - "
+                             + "\n  - ".join(f"{c}: {'; '.join(e)}" for c, e in list(quarantined.items())[:30]))
+    if len(records) + sum(1 for c in quarantined if c not in records and c in kev_by) < len(kev_by):
         raise ValueError("Catalog smaller than KEV catalog — refusing to publish")
 
     # ---- write (only changed files), prune removed

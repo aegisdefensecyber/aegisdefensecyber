@@ -2,7 +2,7 @@
 """Send the morning ThreatWatch brief to subscribers through Zoho Campaigns.
 
 Called by the publish workflow only when a NEW edition was published (the 7:00 AM
-slot); the 12:00, 17:00 and 22:00 updates never email. Steps:
+slot); the 7:00 PM update never emails. Steps:
 
   1. wait until the email page (threatwatch/email/<edition>.html) is live on the site,
   2. exchange the Zoho refresh token for an access token,

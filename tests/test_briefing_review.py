@@ -51,6 +51,19 @@ class BriefingReviewGate(unittest.TestCase):
         idx = json.loads((self.tmp / "briefings" / "index.json").read_text())
         self.assertEqual(idx["briefings"][0]["review"], "reviewed")
 
+    def test_automated_publication_needs_ai_disclosure(self):
+        b = briefing()
+        b["draftedBy"] = "Aegis analyst"
+        r = self.run_py("scripts/publish_briefing.py", "--auto", self.write(b))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("disclose AI", r.stderr)
+        b["draftedBy"] = "AI-drafted by Claude (AEGIS briefing task)"
+        r = self.run_py("scripts/publish_briefing.py", "--auto", self.write(b))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads((self.tmp / "briefings" / "2026-11-28-linux.json").read_text())
+        self.assertEqual(out["review"]["status"], "automated")
+        self.assertIn("not reviewed by a person", out["review"]["note"])
+
     def test_draftedby_required(self):
         b = briefing()
         del b["draftedBy"]

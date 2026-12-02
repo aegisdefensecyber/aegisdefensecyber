@@ -9,14 +9,20 @@ Source of truth: one JSON file per event in global-intelligence/editorial/record
   global-intelligence/data/executive-summary.json   counts + a 200-300 word summary computed from records
   global-intelligence/data/last-updated.json        collection time vs. last editorial verification time
 
-Editorial rules enforced here (spec §6-§8, §13):
+Editorial rules enforced here (spec §6-§8, §13; automated publishing since 2 Dec 2026, docs/PUBLISHING.md):
   * every published record has dates, sources, evidence status, priority rationale and an update history;
-  * CRITICAL/HIGH priority and CONFIRMED evidence need editorial approval (approved_by / approved_at);
+  * human editorial approval (approved_by / approved_at) is optional; a record published without it must
+    disclose that it is AI-generated (ai_generated: true) and passes the stricter automated checks:
+    every confirmed fact cites >= 2 independent sources and every reported claim names who makes it;
   * CONFIRMED evidence needs >= 2 genuinely independent sources (syndicated copies count once);
   * update history and corrections are append-only: an entry already published can never change or vanish;
   * links must be https; nothing but structured text reaches the page (rendered with textContent);
   * demonstration records can never be published alongside live records.
 Only records with publication_status published / updated / archived appear publicly.
+
+A record that fails validation is quarantined: it is left out (or, if it was already public, its last good
+public version is kept) and the build carries on for every other record. Only repository-wide problems
+(an invalid source registry, demo records mixed with live ones) stop the build.
 """
 from __future__ import annotations
 
@@ -222,6 +228,8 @@ def validate_record(raw: Any) -> dict:
         "publication_status": status,
         "approved_by": _text(raw.get("approved_by"), "approved_by", rid, required=False, max_len=120) or None,
         "approved_at": _ts(raw["approved_at"], "approved_at", rid) if raw.get("approved_at") else None,
+        "ai_generated": bool(raw.get("ai_generated")),
+        "automated_validation": _automated_validation(raw.get("automated_validation"), rid),
         "threatwatch_cves": [],
     }
     if rtype == "signal":
@@ -240,10 +248,13 @@ def validate_record(raw: Any) -> dict:
         if independent_count(sources) < 2:
             raise RecordError(f"{rid}: Confirmed evidence needs at least two independent sources "
                               "(syndicated copies of the same report count once)")
-    needs_approval = rec["priority"] in ("CRITICAL", "HIGH") or rec["evidence_status"] == "Confirmed"
-    if status in PUBLIC_STATUSES | {"approved"} and needs_approval and not (rec["approved_by"] and rec["approved_at"]):
-        raise RecordError(f"{rid}: {rec['priority']} priority / {rec['evidence_status']} evidence requires editorial "
-                          "approval (approved_by and approved_at) before publication")
+    if bool(rec["approved_by"]) != bool(rec["approved_at"]):
+        raise RecordError(f"{rid}: approved_by and approved_at go together (human review is optional, but if "
+                          "recorded it needs both)")
+    if status in PUBLIC_STATUSES and not rec["demo"] and not rec["approved_by"]:
+        errs = automated_quality_errors(rec)
+        if errs:
+            raise RecordError(f"{rid}: failed automated quality validation: " + "; ".join(errs))
     if rtype == "signal" and rec["priority"] in ("CRITICAL", "HIGH") and not rec["priority_rationale"]:
         raise RecordError(f"{rid}: signals do not automatically receive HIGH/CRITICAL priority; justify it")
     if _day(rec["last_verified"]) < _day(rec["published_at"]) and status in PUBLIC_STATUSES:
@@ -254,6 +265,37 @@ def validate_record(raw: Any) -> dict:
     if status in PUBLIC_STATUSES and rec["update_history"][0]["type"] != "published":
         raise RecordError(f"{rid}: the first update_history entry must be the publication entry")
     return rec
+
+
+def _automated_validation(v: Any, rid: str) -> dict | None:
+    if not v:
+        return None
+    if not isinstance(v, dict):
+        raise RecordError(f"{rid}: automated_validation must be an object")
+    return {"passed_at": _ts(v.get("passed_at"), "automated_validation.passed_at", rid),
+            "checks": _text(v.get("checks") or "global-intel-v1", "automated_validation.checks", rid, max_len=60)}
+
+
+def automated_quality_errors(rec: dict) -> list[str]:
+    """Extra checks for records published without a human reviewer (docs/PUBLISHING.md §2).
+
+    * AI-generated content is disclosed (ai_generated: true);
+    * confirmed facts and attributed claims stay clearly apart: each confirmed fact is backed by at least
+      two independent sources, and each reported claim or perspective says who makes it;
+    * the impact assessment separates what was observed from what is assessed.
+    """
+    errs = []
+    if not rec["ai_generated"]:
+        errs.append("published without human review, so it must disclose ai_generated: true")
+    for c in rec["confirmed_facts"]:
+        if independent_count([rec["sources"][i] for i in c["sources"]]) < 2:
+            errs.append(f"confirmed fact needs two independent sources (else move it to reported_claims): "
+                        f"{c['text'][:80]!r}")
+    for field in ("reported_claims", "international_perspectives"):
+        for c in rec[field]:
+            if not c.get("attributed_to"):
+                errs.append(f"{field} entry needs attributed_to: {c['text'][:80]!r}")
+    return errs
 
 
 # ------------------------------------------------------------------ history preservation
@@ -288,6 +330,8 @@ def _public(rec: dict) -> dict:
     out = {k: v for k, v in rec.items() if k not in ("publication_status",)}
     out["status"] = "historical" if (rec["trend"] == "Resolved" or rec["publication_status"] == "archived") else "active"
     out["approved"] = bool(rec["approved_by"] and rec["approved_at"])
+    # Shown on every assessment: who or what produced it and how it was checked (AI disclosure).
+    out["review_mode"] = "editor" if out["approved"] else "automated"
     out["independent_sources"] = independent_count(rec["sources"])
     return out
 
@@ -438,44 +482,48 @@ def perspective_violations(rec: dict, registry: list[dict]) -> list[str]:
 
 
 def build(root: Path, now: datetime | None = None, write: bool = True,
-          allow_drafts: bool = False) -> tuple[dict, list[str]]:
+          allow_drafts: bool = True, strict: bool = False,
+          quarantine: list[dict] | None = None) -> tuple[dict, list[str]]:
     """Validate all records and (optionally) write the public data files. Returns (outputs, errors).
 
-    Unreviewed drafts must stay on a review branch (gi-drafts/*), because everything on main is served
-    publicly by GitHub Pages. On main (`allow_drafts=False`) any non-public live record blocks the build;
-    approve_global.py, which runs on the review branch, passes allow_drafts=True.
+    A record that fails validation is quarantined, not fatal: it is left out of the public data, or, if it
+    was already public, its last good public version is kept, and every other record still publishes. Each
+    quarantined record is appended to `quarantine` as {"id", "file", "errors", "kept_last_good"}.
+    `errors` lists only problems that stop the whole build (an invalid source registry, demo records mixed
+    with live ones). With strict=True (pull requests, local checks) quarantined records are errors too.
+    Records that are not yet published (drafts) are simply not public; scripts/autopublish_global.py
+    publishes them once they pass validation. `allow_drafts` is kept for older callers and has no effect.
     """
     now = now or datetime.now(timezone.utc)
     rec_dir = root / "global-intelligence" / "editorial" / "records"
     data_dir = root / "global-intelligence" / "data"
     errs: list[str] = []
+    quar: list[dict] = []
     records: list[dict] = []
     seen = set()
     registry, reg_errs = load_source_registry(root)
     errs += reg_errs
+
+    def bad(rid: str, file: str, problems: list[str]) -> None:
+        quar.append({"id": rid, "file": file, "errors": problems, "kept_last_good": False})
+
     for p in sorted(rec_dir.glob("*.json")):
         try:
             rec = validate_record(json.loads(p.read_text(encoding="utf-8")))
         except (RecordError, ValueError) as exc:
-            errs.append(f"{p.name}: {exc}")
+            bad(p.stem, p.name, [str(exc)])
             continue
+        problems = []
         if rec["id"] in seen:
-            errs.append(f"{p.name}: duplicate id {rec['id']}")
+            problems.append(f"duplicate id {rec['id']}")
         if p.stem != rec["id"]:
-            errs.append(f"{p.name}: file name must be {rec['id']}.json")
+            problems.append(f"file name must be {rec['id']}.json")
+        problems += perspective_violations(rec, registry)
+        if problems:
+            bad(rec["id"], p.name, problems)
+            continue
         seen.add(rec["id"])
-        errs += perspective_violations(rec, registry)
         records.append(rec)
-    if not allow_drafts:
-        drafts = [r["id"] for r in records if r["publication_status"] not in PUBLIC_STATUSES and not r["demo"]]
-        if drafts:
-            errs.append(f"unreviewed draft records are on the published branch: {', '.join(drafts)}; "
-                        "keep drafts on a gi-drafts/* review branch and merge only after approve_global.py")
-    public = [r for r in records if r["publication_status"] in PUBLIC_STATUSES]
-    demo = {r["demo"] for r in public}
-    if len(demo) > 1:
-        errs.append("demonstration records cannot be published alongside live records; archive or delete the demo "
-                    "records (publication_status) before publishing live intelligence")
     # history preservation against what is already public
     prev = {}
     for name in ("active-threats.json", "historical-threats.json", "signals.json"):
@@ -484,21 +532,44 @@ def build(root: Path, now: datetime | None = None, write: bool = True,
                 prev[r["id"]] = r
         except (OSError, ValueError):
             pass
-    pub_ids = {r["id"] for r in public}
-    for rid in prev:
-        if rid not in pub_ids and not prev[rid].get("demo"):
-            errs.append(f"{rid}: a published record was removed; set publication_status to archived instead")
-    for r in public:
-        errs += check_history_preserved(r, prev.get(r["id"]))
+    public = []
+    for r in records:
+        if r["publication_status"] not in PUBLIC_STATUSES:
+            continue
+        h = check_history_preserved(r, prev.get(r["id"]))
+        if h:
+            bad(r["id"], f"{r['id']}.json", h)
+        else:
+            public.append(r)
+    items = [_public(r) for r in public]
+    # Last known good: a previously public record that is now quarantined or missing stays as it was.
+    have = {r["id"] for r in items}
+    for rid, old in prev.items():
+        if rid in have or old.get("demo"):
+            continue
+        q = next((x for x in quar if x["id"] == rid), None)
+        if q:
+            q["kept_last_good"] = True
+        else:
+            quar.append({"id": rid, "file": f"{rid}.json", "kept_last_good": True,
+                         "errors": ["a published record was removed; set publication_status to archived instead"]})
+        items.append(old)
+    demo = {bool(r.get("demo")) for r in items}
+    if len(demo) > 1:
+        errs.append("demonstration records cannot be published alongside live records; archive or delete the demo "
+                    "records (publication_status) before publishing live intelligence")
+    if quarantine is not None:
+        quarantine.extend(quar)
+    if strict:
+        errs += [f"{q['file']}: {e}" for q in quar for e in q["errors"]]
     if errs:
         return {}, errs
 
-    items = [_public(r) for r in public]
     events = sorted([r for r in items if r["record_type"] == "event"], key=_sort_key)
     signals = sorted([r for r in items if r["record_type"] == "signal" and r["status"] == "active"],
                      key=lambda r: r["last_substantive_update"], reverse=True)
     old_signals = [r for r in items if r["record_type"] == "signal" and r["status"] == "historical"]
-    is_demo = bool(public) and all(r["demo"] for r in public)
+    is_demo = bool(items) and all(r.get("demo") for r in items)
     stamp = {"demo": is_demo, "generated_at": now.isoformat().replace("+00:00", "Z")}
     outputs = {
         "active-threats.json": {**stamp, "records": [r for r in events if r["status"] == "active"]},
@@ -513,7 +584,10 @@ def build(root: Path, now: datetime | None = None, write: bool = True,
             "reporting_date": now.astimezone(timezone(timedelta(hours=-5))).date().isoformat(),
             "pending_review": sum(1 for r in records if r["publication_status"] in
                                   ("collected", "analyzed", "verification_pending", "approved")),
-            "cadence": "Rebuilt four times a day (7:00 AM, 12:00 PM, 5:00 PM, 10:00 PM Eastern). Not real-time.",
+            "quarantined": len(quar),
+            "cadence": "Rebuilt twice a day (7:00 AM and 7:00 PM Eastern). Not real-time.",
+            "publishing": "Assessments are drafted with AI and published automatically after automated quality "
+                          "validation. Human editorial review is optional; each assessment states whether it had one.",
         },
     }
     if write:

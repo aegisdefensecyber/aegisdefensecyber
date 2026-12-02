@@ -5,11 +5,13 @@ Spec: *AEGIS Global Threat Intelligence Dashboard — Feature Development Specif
 
 ## How data flows
 `global-intelligence/editorial/records/<ID>.json` (one file per event, edited by analysts)
-→ `python scripts/build_global.py` (validates every editorial rule; any error blocks the build and leaves
-the published data unchanged)
+→ `python scripts/autopublish_global.py` (publishes drafts that pass automated quality validation)
+→ `python scripts/build_global.py` (validates every editorial rule; a failing record is quarantined and the
+rest publish; only a repository-wide fault blocks the build and leaves the published data unchanged)
 → `global-intelligence/data/*.json` (generated; never edit by hand) → static dashboard.
 
-The workflow `.github/workflows/global-intelligence.yml` runs the build four times a day (7:00 AM, 12:00 PM, 5:00 PM, 10:00 PM ET) and whenever a
+The workflow `.github/workflows/global-intelligence.yml` runs the build twice a day (7:00 AM and 7:00 PM ET; see
+docs/PUBLISHING.md) and whenever a
 record changes. The dashboard says "not real-time" and shows collection time vs. last editorial verification.
 
 ## Workflow states (`publication_status`)
@@ -20,7 +22,9 @@ Only `published`, `updated` and `archived` appear publicly. Drafts never do.
 - Required fields per spec §11; enums for region, category, priority, evidence, trend, source type.
 - Every claim (`confirmed_facts`, `reported_claims`, `international_perspectives`) cites source numbers.
 - **Confirmed** evidence needs ≥ 2 independent sources. Mark republished copies with `syndicated_from`; they
-  count once. **Critical/High** priority or **Confirmed** evidence needs `approved_by` + `approved_at`.
+  count once. Human approval (`approved_by` + `approved_at`) is optional. A record published without it must
+  set `ai_generated: true`, cite ≥ 2 independent sources for every confirmed fact, and name the source of every
+  reported claim and perspective (`attributed_to`).
 - Signals (`record_type: "signal"`) need `observed_action` and `interpretation`, shown separately.
 - `update_history` is append-only. A change to priority, evidence status or trend needs a new history entry
   (`priority`, `evidence_status`, `trend`, `correction` or `resolved`). `published_at` never changes.
@@ -42,25 +46,21 @@ this list guides drafting. Nothing ingests it automatically yet.
   independent.
 - `feed_verified: false` means the feed address has not been confirmed by fetching it.
 
-## Draft review flow (since 28 Nov 2026)
-Everything on `main` is served publicly by GitHub Pages, so **drafts never go to main**.
-1. The "AEGIS Global Intelligence source scan" scheduled task writes drafts (`publication_status:
-   "verification_pending"`; `published_at` and the history entry are reset by approve_global.py on approval)
-   on a new branch `gi-drafts/<YYYYMMDD-HHMM>`, runs
-   `scripts/review_global.py` there, and opens a pull request into `main` with the review pack.
-2. Review each draft against its sources. On the PR branch, delete rejected drafts and run
-   `python scripts/approve_global.py --editor "Your Name" <ids>` for the approved ones (one by one).
-3. Merge the PR once its **"Global Intelligence review gate / Every draft approved"** check is green.
-   That check (`.github/workflows/global-intelligence-pr.yml`) fails while any draft on the branch is
-   unapproved. **Merging is not approval**: approve on the branch first. Make the check required in the
-   `main` branch protection rule so GitHub refuses the merge while it is red.
-
-If an unapproved draft does reach `main`, only the Global Intelligence build stops (published data stays as
-it was). ThreatWatch publishing and advisory collection validate only their own data
-(`validate_data.py --scope threatwatch`), so they keep running. Fix it by approving or deleting the draft on
-`main`. (On 30 Nov 2026, before this split, PR #16 merged draft GI-2026-0029 unapproved and every workflow
-was blocked from 02:16 to 21:27 UTC, including the 07:00 ET edition.)
-The 8 drafts written before this change (GI-2026-0014 to 0021) are on branch `gi-drafts/20261128-backlog`.
+## Automated publishing (since 2 Dec 2026)
+Replaces the mandatory draft review flow of 28 Nov 2026. Full rules: docs/PUBLISHING.md.
+1. The "AEGIS Global Intelligence source scan" scheduled task writes new records as drafts
+   (`publication_status: "verification_pending"`, `ai_generated: true`). They can go straight to `main`.
+2. On the next run, the Global Intelligence workflow runs `scripts/autopublish_global.py`. Each draft that
+   passes every check is published with its publication time, a fresh history entry ("Published automatically
+   after passing automated quality validation (AI-generated; not reviewed by a person)") and an
+   `automated_validation` stamp. A failing draft stays a draft. It is listed as a warning with the reason and
+   retried on every run, and it never blocks other records.
+3. `scripts/build_global.py` builds the public data. A published record that later fails validation keeps its
+   last good public version until it is fixed.
+4. **Optional human review:** `python scripts/approve_global.py --editor "Your Name" <ids>` still publishes a
+   draft with your approval recorded. Delete a draft to reject it before it publishes, or set a published record
+   to `archived`.
+Older drafts still on `gi-drafts/*` branches publish automatically once merged.
 
 ## Going live
 1. Write the first real records as `GI-2026-0001.json` etc. (copy a demo file for the structure).
