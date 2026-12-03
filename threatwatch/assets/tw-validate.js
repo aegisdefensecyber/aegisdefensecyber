@@ -35,6 +35,14 @@
   }
   function unknown(v) { return v == null || v === "" ? "Unknown" : String(v); }
   function row(r) { var o = {}; F.forEach(function (f, i) { o[f] = r[i]; }); return o; }
+  // significance tiers (validation/scoring.json): Emerging and higher are "tracked"
+  var TRACKED = { "Critical": 1, "High": 1, "Emerging": 1 }, scoring = null;
+  var TIER_CLS = { "Critical": "t-crit", "High": "t-high", "Emerging": "t-emerg", "Watch": "t-watch", "Ledger only": "t-ledger" };
+  function tierChip(t) { return t ? el("span", { cls: "chip tier " + (TIER_CLS[t] || ""), text: t }) : el("span", { cls: "muted", text: "Not scored" }); }
+  function floorText(id) {
+    var f = scoring && (scoring.floors || []).filter(function (x) { return x.id === id; })[0];
+    return f ? f.description.split(". ")[0].replace(/\.$/, "") : id;
+  }
   function ep(cve) { var s = epss.scores[cve]; return s ? { score: s[0], percentile: s[1] } : null; }
 
   // ------------------------------------------------------------------ routing
@@ -52,8 +60,9 @@
   }
 
   // ------------------------------------------------------------------ search
-  function filtered() {
+  function filtered(ignoreTier) {
     if (!idx) return [];
+    var tierSel = ignoreTier || F.indexOf("tier") < 0 ? "" : $("vf-tier").value;
     var q = $("vv-q").value.trim().toLowerCase(), sev = $("vf-sev").value, minE = parseFloat($("vf-epss").value) || 0,
         kev = $("vf-kev").checked, det = $("vf-det").checked, exp = $("vf-exp").checked,
         zd = $("vf-zd").checked, itw = $("vf-itw").checked, att = $("vf-att").checked,
@@ -65,6 +74,7 @@
         var hay = (o.cve + " " + o.vendor + " " + o.product).toLowerCase().replace(/[_:]+/g, " ");
         for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) < 0) return false;
       }
+      if (tierSel === "tracked" ? !TRACKED[o.tier] : tierSel && o.tier !== tierSel) return false;
       if (adv && !o.vendorAdv) return false;
       if (vonly && o.vendorAdv !== 2) return false;
       if (sev === "NONE" ? o.severity : sev && o.severity !== sev) return false;
@@ -85,13 +95,21 @@
     page = Math.min(page, pages - 1);
     $("vv-count").textContent = total + " CVE" + (total === 1 ? "" : "s") + " match" + (total === 1 ? "es" : "") +
       (total ? "." : ". Try a CVE ID, vendor or product, or clear the filters.");
+    if (F.indexOf("tier") >= 0 && $("vf-tier").value) {
+      var hidden = filtered(true).length - total;
+      if (hidden > 0) {
+        var sa = el("button", { type: "button", cls: "linkbtn", text: "show all screened CVEs" });
+        sa.addEventListener("click", function () { $("vf-tier").value = ""; page = 0; renderResults(); });
+        $("vv-count").appendChild(el("span", null, [" " + hidden.toLocaleString() + " more match outside the selected significance tier: ", sa, "."]));
+      }
+    }
     var qtext = $("vv-q").value.trim();
     if (qtext.length > 2 && !/^CVE-/i.test(qtext)) {
       $("vv-count").appendChild(el("span", null, [" The catalog covers recent, exploited and vendor-advisory CVEs; for every CVE ever filed against “" + qtext.slice(0, 60) + "”, ",
         link("https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&search_type=all&query=" + encodeURIComponent(qtext.replace(/_/g, " ")), "search NVD"), "."]));
     }
     var qid = $("vv-q").value.trim().toUpperCase();
-    if (CVE_RE.test(qid) && !last.some(function (r) { return r[0] === qid; })) {
+    if (CVE_RE.test(qid) && !last.some(function (r) { return r[0] === qid; }) && !filtered(true).some(function (r) { return r[0] === qid; })) {
       var la = el("a", { href: "?cve=" + qid, text: "Look up " + qid + " in the official CVE List" });
       la.addEventListener("click", function (ev) { ev.preventDefault(); go(qid, true); window.scrollTo(0, 0); });
       $("vv-count").appendChild(el("span", null, [" " + qid + " isn’t in the ThreatWatch catalog. ", la, "."]));
@@ -106,6 +124,7 @@
       tb.appendChild(el("tr", null, [
         el("td", null, [cb]),
         el("td", null, [a]),
+        el("td", null, [tierChip(o.tier)]),
         el("td", { text: [o.vendor, o.product].filter(Boolean).join(" ") || "Unknown" }),
         el("td", { text: o.cvss != null ? o.cvss + " " + (o.severity || "") : "Not scored" }),
         el("td", { text: e ? pct(e.percentile) : "Unknown" }),
@@ -262,6 +281,14 @@
     asb.addEventListener("click", function () { renderAssessment(r, asb); });
     d.appendChild(el("p", null, [asb, " ", pb, " ", el("a", { href: "#plan", text: "View plan" })]));
     d.appendChild(el("div", { id: "assess-out" }));
+    var sg = r.significance;
+    if (sg) {
+      var why = sg.decidedBy === "weights" ? "weighted score across the seven significance dimensions" : floorText(sg.decidedBy) + " (rule " + sg.decidedBy + ")";
+      var SIGN = { kev: "KEV", itw: "Exploited", poc: "Public PoC", likely: "Likely to be exploited" };
+      d.appendChild(el("p", { cls: "vv-sig" }, [el("b", { text: "Significance: " }), tierChip(sg.tier),
+        " " + (sg.tracked ? "Tracked" : "Not tracked") + " · " + why + ".",
+        (sg.trackingSignals || []).length ? el("span", { cls: "muted", text: " Always tracked because: " + sg.trackingSignals.map(function (k) { return SIGN[k] || k; }).join(", ") + "." }) : null]));
+    }
     if (r.title) d.appendChild(el("p", { cls: "lead", text: r.title }));
     if (r.description) d.appendChild(el("p", { text: r.description }));
     var advs = r.vendorAdvisories || [];
@@ -849,11 +876,12 @@
     s.appendChild(document.createTextNode(" " + idx.count.toLocaleString() + " CVEs in the catalog · updated " + fmtTime((status && status.lastSuccessAt) || idx.generatedAt) +
       " · EPSS model date " + (epss.date || "unknown") + ". " + ((status && status.coverage) || "") +
       " The total stays near the same number because new CVEs are added each update while ones older than 90 days (and not exploited) roll off." +
-      " Any CVE outside the catalog can still be searched: it is fetched live from the official CVE List."));
+      " Any CVE outside the catalog can still be searched: it is fetched live from the official CVE List." +
+      (F.indexOf("tier") >= 0 ? " The list shows tracked CVEs by default (significance tier Emerging or higher: anything in KEV, exploited, with a public PoC or likely to be exploited, whatever its CVSS, plus high-consequence flaws). Choose “All screened CVEs” to see the rest." : "")));
     if (status && status.ok === false) s.appendChild(el("span", { cls: "notice", text: " The latest refresh failed checks; the last verified catalog is shown." }));
   }
 
-  ["vf-sev", "vf-epss", "vf-kev", "vf-det", "vf-exp", "vf-zd", "vf-itw", "vf-att", "vf-adv", "vf-vonly"].forEach(function (id) { $(id).addEventListener("change", function () { page = 0; renderResults(); }); });
+  ["vf-tier", "vf-sev", "vf-epss", "vf-kev", "vf-det", "vf-exp", "vf-zd", "vf-itw", "vf-att", "vf-adv", "vf-vonly"].forEach(function (id) { $(id).addEventListener("change", function () { page = 0; renderResults(); }); });
   $("vv-q").addEventListener("input", function () { page = 0; if (!current()) renderResults(); suggest(); });
   // vendor / product suggestions from the NVD CPE dictionary (data/cpe/<first letter>.json, loaded on demand)
   var cpeCache = {}, sugT = null;
@@ -899,8 +927,10 @@
     getJSON("data/cves/status.json").catch(function () { return null; }),
     getJSON("data/latest.json").catch(function () { return null; }),
     getJSON("data/validation/products.json").catch(function () { return { products: [] }; }),
-    getJSON("data/validation/playbooks.json").catch(function () { return { playbooks: [] }; })
+    getJSON("data/validation/playbooks.json").catch(function () { return { playbooks: [] }; }),
+    getJSON("data/validation/scoring.json").catch(function () { return null; })
   ]).then(function (res) {
+    scoring = res[6];
     idx = res[0]; epss = res[1] || { scores: {} }; status = res[2];
     ctx.products = (res[4] && res[4].products) || [];
     (res[5] && res[5].playbooks || []).forEach(function (p) { ctx.playbooks[p.cve] = p; });

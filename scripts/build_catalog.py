@@ -391,7 +391,7 @@ def build(now, warnings: list[str]) -> dict:
             except SourceError as exc:
                 warnings.append(f"EPSS 7-day history unavailable; floor F7 uses the current score only ({exc})"[:300])
         sig, serrs = SC.score_all(records, epss_scores, scfg, now, deltas)
-        if serrs and scfg.get("status") == "active":
+        if serrs and scfg.get("status") == "active":  # pages filter on tiers: a breach must never publish
             raise ValueError("Significance quality gate failed (hard tracking rule):\n  - " + "\n  - ".join(serrs[:30]))
         for e in serrs[:50]:
             print(f"::warning::Significance (shadow): {e}")
@@ -471,6 +471,11 @@ def build(now, warnings: list[str]) -> dict:
 
     write_json(CVE_DIR / "index.json", {"schemaVersion": 1, "generatedAt": iso(now), "fields": C.INDEX_FIELDS,
                                         "count": len(rows), "items": rows})
+    if sig:  # compact tracked list (tier >= Emerging) for pages that only need to know what is significant
+        write_json(CVE_DIR / "tracked.json", {
+            "schemaVersion": 1, "generatedAt": iso(now), "scoringVersion": scfg["version"],
+            "codes": {v: k for k, v in SC.TIER_CODES.items()},
+            "cves": {c: SC.TIER_CODES[s["tier"]] for c, s in sorted(sig.items()) if s["tracked"]}})
     if nvd_ok:
         write_json(CVE_DIR / "state.json", {"nvdCursor": iso(now), "scope": scope})
     vonly = sum(1 for r in records.values() if r.get("vendorPublishedOnly"))

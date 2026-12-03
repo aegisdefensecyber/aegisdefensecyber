@@ -46,12 +46,15 @@
   <section class="vv-hero" aria-labelledby="ax-title">
     <div class="eyebrow" id="last-updated" data-src="data/advisories/sources.json" data-field="generatedAt">Last updated …</div>
     <h1 id="ax-title">Advisory Explorer</h1>
-    <p class="lead">Every security advisory AEGIS collects, twice a day: vendor PSIRTs, national CERTs (CERT-FR, CERT-Bund, NCSC-NL, JVN, CISA), CSAF feeds, GitHub and Linux distributions. Advisories without a CVE ID and advisories covering many CVEs are kept whole. Nothing is filtered by severity.</p>
+    <p class="lead">Every security advisory AEGIS collects, twice a day: vendor PSIRTs, national CERTs (CERT-FR, CERT-Bund, NCSC-NL, JVN, CISA), CSAF feeds, GitHub and Linux distributions. Advisories without a CVE ID and advisories covering many CVEs are kept whole. By default the list shows significant advisories: those with a tracked CVE (significance tier Emerging or higher) or where exploitation is reported. Choose “All advisories” to see everything collected.</p>
     <p class="meta" id="ax-summary" role="status">Loading…</p>
   </section>
 
   <form id="ax-filters" class="ax-filters" aria-label="Filter advisories">
     <label class="wide">Search<input type="search" id="ax-q" placeholder="Vendor, product, CVE, advisory ID or title…" autocomplete="off" spellcheck="false"></label>
+    <label>Significance
+      <select id="ax-sig"><option value="significant" selected>Significant only</option><option value="">All advisories</option></select>
+    </label>
     <label>Period
       <select id="ax-days"><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select>
     </label>

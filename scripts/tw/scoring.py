@@ -13,7 +13,8 @@ from datetime import datetime, timedelta
 from typing import Any, Callable
 
 DIMENSIONS = ("evidence", "feasibility", "impact", "exposure", "likelihood", "adversary", "chain")
-HARD_RULE_FLOORS = ("F2", "F7", "F13")  # with F1/F6 these implement the hard tracking rule
+HARD_RULE_FLOORS = ("F2", "F7", "F13")
+TIER_CODES = {"Critical": "C", "High": "H", "Emerging": "E", "Watch": "W", "Ledger only": "L"}  # with F1/F6 these implement the hard tracking rule
 
 TOTAL_RE = re.compile(
     r"(execut\w* (of )?arbitrary (code|commands?|os commands?))|remote code execution|\bRCE\b|code execution"
@@ -51,6 +52,10 @@ def validate_config(cfg: Any) -> list[str]:
     uf = cfg.get("unknownFactor")
     if not isinstance(uf, (int, float)) or not 0 <= uf <= 1:
         errs.append("unknownFactor must be between 0 and 1")
+    ufs = cfg.get("unknownFactors", {})
+    if not isinstance(ufs, dict) or not set(ufs) <= set(DIMENSIONS) \
+            or not all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in ufs.values()):
+        errs.append("unknownFactors must map dimensions to values between 0 and 1")
     tiers = cfg.get("tiers")
     names: list[str] = []
     if not isinstance(tiers, list) or len(tiers) < 2:
@@ -252,10 +257,13 @@ def rate(r: dict, epss: tuple[float, float] | None, comp: dict, cfg: dict) -> tu
 def combine_scores(ratings: dict, fired: list[str], cfg: dict, comp: dict | None = None) -> dict:
     """Weighted bounds + floors -> final score and tier. `fired` may be in any order."""
     comp = comp or _compile(cfg)
-    w, uf = cfg["weights"], cfg["unknownFactor"]
+    w = cfg["weights"]
+    uf = {d: cfg.get("unknownFactors", {}).get(d, cfg["unknownFactor"]) for d in DIMENSIONS}
     known = sum(ratings[d] * w[d] for d in DIMENSIONS if ratings.get(d) is not None)
-    unk = sum(w[d] for d in DIMENSIONS if ratings.get(d) is None)
-    lower, mid, upper = known, known + uf * unk, known + unk
+    unk = [d for d in DIMENSIONS if ratings.get(d) is None]
+    lower = known
+    mid = known + sum(uf[d] * w[d] for d in unk)
+    upper = known + sum(w[d] for d in unk)
     fired = sorted((f for f in fired if comp["floors"].get(f, {}).get("wired")),
                    key=lambda f: (-comp["floors"][f]["score"], int(f[1:])))
     floor = comp["floors"][fired[0]]["score"] if fired else 0
@@ -280,13 +288,15 @@ def score(r: dict, ratings: dict, ctx: dict, cfg: dict, comp: dict, *, epss: tup
         "F2": exploited,
         "F3": sig["ransomware"] or (sig["actors"] and exploited),
         "F4": net and vec.get("PR") == "N" and total and ctx["cls"] == "strategic",
-        "F5": net and vec.get("PR") == "N" and vec.get("UI") == "N" and total,
+        "F5": net and vec.get("PR") == "N" and vec.get("UI") == "N" and total
+              and (ctx["cls"] is not None or not comp["floors"].get("F5", {}).get("requiresProductClass")),
         "F6": sig["weaponized"] and net,
         "F7": likely,
         "F9": total and bool(hot_products) and bool(product_keys(r) & hot_products),
         "F10": bool(ESCAPE_RE.search(desc)) and sig["poc"],
         "F13": sig["poc"],
         "F14": bool(CHAIN_RE.search(desc)) or bool(cwes & comp["fam"]["credentialTheft"]),
+        "F15": likely and ctx["cls"] == "strategic",
     }
     combined = combine_scores(ratings, [f for f, ok in tests.items() if ok], cfg, comp)
     track = [k for k, v in (("kev", sig["kev"]), ("itw", sig["itw"]), ("poc", sig["poc"]), ("likely", likely)) if v]

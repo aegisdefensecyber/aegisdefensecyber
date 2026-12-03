@@ -4,6 +4,14 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var PAGE = 200, shown = PAGE, all = [], view = [], SRC = {}, dayCache = {}, idx = { days: {} };
+  // significance (data/cves/tracked.json): CVEs at tier Emerging or higher, as tier codes C/H/E
+  var TRACKED = null, TIER = { C: "Critical", H: "High", E: "Emerging" }, RANK = { C: 3, H: 2, E: 1 }, hiddenCount = 0;
+  function topTier(a) {
+    var best = null;
+    (a.cves || []).forEach(function (c) { var t = TRACKED && TRACKED[c]; if (t && (!best || RANK[t] > RANK[best])) best = t; });
+    return best;
+  }
+  function significant(a) { return !!a.expl || !!topTier(a); }
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -56,7 +64,9 @@
   function apply() {
     var n = parseInt($("ax-days").value, 10) || 7, since = ymd(new Date(Date.now() - (n - 1) * 864e5)),
         kind = $("ax-kind").value, grp = $("ax-group").value, sev = $("ax-sev").value, cve = $("ax-cve").value,
-        expl = $("ax-expl").checked, toks = $("ax-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        expl = $("ax-expl").checked, toks = $("ax-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),
+        sigOnly = TRACKED && $("ax-sig").value === "significant";
+    hiddenCount = 0;
     view = all.filter(function (a) {
       var rel = (a.released || a.updated || "").slice(0, 10), upd = (a.updated || "").slice(0, 10);
       var isNew = rel >= since, isUpd = upd >= since && rel < since;
@@ -70,6 +80,7 @@
         var hay = [a.id, a.title, a.vendor, label(a.src)].concat(a.products || [], a.cves || []).join(" ").toLowerCase();
         for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) < 0) return false;
       }
+      if (sigOnly && !significant(a)) { hiddenCount++; return false; }
       return true;
     }).sort(function (x, y) { return (y.updated || y.released || "").localeCompare(x.updated || x.released || ""); });
     shown = PAGE;
@@ -82,12 +93,19 @@
     var noCve = view.filter(function (a) { return !(a.cves || []).length; }).length;
     $("ax-count").textContent = view.length.toLocaleString() + " advisor" + (view.length === 1 ? "y" : "ies") + " match · " +
       noCve.toLocaleString() + " without a CVE ID.";
+    if (hiddenCount) {
+      var sa = el("button", { type: "button", cls: "linkbtn", text: "show all advisories" });
+      sa.addEventListener("click", function () { $("ax-sig").value = ""; apply(); });
+      $("ax-count").appendChild(el("span", null, [" " + hiddenCount.toLocaleString() + " more match but don’t meet the significance rules (no tracked CVE and no reported exploitation): ", sa, "."]));
+    }
     view.slice(0, shown).forEach(function (a) {
       var cves = a.cves || [], rel = (a.released || "").slice(0, 10), upd = (a.updated || "").slice(0, 10);
       var cveCell = el("td", null, cves.slice(0, 3).map(function (c, i) {
         return el("span", null, [i ? ", " : "", el("a", { href: "validate.html?cve=" + c, text: c })]);
       }).concat(cves.length > 3 ? [" +" + (cves.length - 3) + " more"] : cves.length ? [] : [el("span", { cls: "muted", text: "No CVE" })]));
       cveCell.title = cves.join(", ");
+      var tt = topTier(a);
+      if (tt) cveCell.appendChild(el("div", null, [el("span", { cls: "tchip t" + tt, text: TIER[tt] })]));
       tb.appendChild(el("tr", null, [
         el("td", null, [rel || "—", upd && upd !== rel ? el("div", { cls: "muted", text: "updated " + upd }) : null]),
         el("td", null, [label(a.src), el("div", { cls: "muted", text: group(a.src) })]),
@@ -143,14 +161,17 @@
   }
 
   // ---------------------------------------------------------------- boot
-  ["ax-kind", "ax-group", "ax-sev", "ax-cve", "ax-expl"].forEach(function (id) { $(id).addEventListener("change", apply); });
+  ["ax-sig", "ax-kind", "ax-group", "ax-sev", "ax-cve", "ax-expl"].forEach(function (id) { $(id).addEventListener("change", apply); });
   var qt; $("ax-q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(apply, 200); });
   $("ax-days").addEventListener("change", load);
   $("ax-more").addEventListener("click", function () { shown += PAGE; render(); });
   $("ax-filters").addEventListener("submit", function (e) { e.preventDefault(); });
   Promise.all([getJSON("data/advisories/sources.json").catch(function () { return { sources: {} }; }),
-               getJSON("data/advisories/days/index.json").catch(function () { return { days: {} }; })]).then(function (r) {
+               getJSON("data/advisories/days/index.json").catch(function () { return { days: {} }; }),
+               getJSON("data/cves/tracked.json").catch(function () { return null; })]).then(function (r) {
     SRC = r[0].sources || {}; idx = r[1];
+    TRACKED = r[2] && r[2].cves ? r[2].cves : null;
+    if (!TRACKED) { $("ax-sig").value = ""; $("ax-sig").disabled = true; }  // no significance data: show everything
     renderSources(r[0]);
     if (!Object.keys(idx.days || {}).length) { $("ax-count").textContent = "The first collection hasn’t run yet. Advisories appear after the next twice-daily run."; return; }
     load();

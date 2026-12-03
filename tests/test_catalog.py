@@ -120,7 +120,14 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(all("significance" in self.rec(c) for c in ids))
         self.assertTrue(self.rec("CVE-2099-0002")["significance"]["tracked"])  # KEV with no CVSS still tracked
         self.assertIsNone(self.rec("CVE-2099-0002")["significance"]["ratings"]["feasibility"])  # unknown, not 0
-        self.assertEqual(st["significance"]["version"], "1.1")
+        cfg_version = json.loads((self.data / "validation" / "scoring.json").read_text())["version"]
+        self.assertEqual(st["significance"]["version"], cfg_version)
+        idx = json.loads((self.data / "cves" / "index.json").read_text())
+        ti = idx["fields"].index("tier")
+        self.assertEqual({r[0]: r[ti] for r in idx["items"]}["CVE-2099-0001"], "Critical")
+        tracked = json.loads((self.data / "cves" / "tracked.json").read_text())
+        self.assertEqual(tracked["cves"]["CVE-2099-0001"], "C")
+        self.assertTrue(set(tracked["cves"].values()) <= {"C", "H", "E"})
         self.assertEqual(sum(st["significance"]["tiers"].values()), 4)
 
     def test_bad_record_is_quarantined_not_fatal(self):
