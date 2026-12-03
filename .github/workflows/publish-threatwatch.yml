@@ -127,6 +127,12 @@ jobs:
         run: |
           python scripts/build_watch.py
           python scripts/send_alerts.py --render
+      - name: Build threat hunting & investigation data
+        # MITRE ATT&CK plus public detection-rule repositories (sparse clones, files read, never executed).
+        # Never blocks the brief: a failed source keeps its last valid records and is labelled stale.
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/build_hunt.py
       - name: Commit generated data
         run: |
           git config user.name "aegis-threatwatch-bot"

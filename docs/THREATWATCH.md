@@ -290,3 +290,45 @@ edition (`threatwatch/email/digest-state.json`, committed by the workflow) and (
 the window); `force_resend` is the only override. Both emails need `legalName` and `postalAddress` in
 `threatwatch/subscription-config.json` (CAN-SPAM); with no postal address nothing is sent and the run
 shows an error annotation. Privacy notice: `/privacy/`.
+
+## Unified threat hunting & investigation (spec v3.0, since 3 Dec 2026)
+
+The Threat Map (`threatwatch/map.html`) is the investigation workspace. There is no separate hunting dashboard.
+
+**Routes** (validated in `assets/tw-investigate.js`; malformed values are rejected, nothing from them is rendered as HTML):
+
+| Route | Opens |
+|---|---|
+| `map.html?investigate=CVE-YYYY-NNNN[&stage=1-9][&from=<origin>][&ref=<id>]` | Investigation of a CVE, preselected on the map |
+| `map.html?hunt=<type>:<key>[&stage=…]` | Investigation of a searched entity: `technique:T1059.001`, `tactic:persistence`, `actor:G0016`, `software:S0367`, `process:powershell.exe`, `cmd:-enc`, `event:WinEventLog:Security:4688`, `logsource:saas:okta`, `os:Linux` |
+| `validate.html?cve=…&inv=…&stage=…&from=…&ref=…` / `advisories.html?q=…&inv=…` | Round trip from stage 3 or 8, with a "Return to the investigation" bar |
+
+`from` is one of `brief`, `monthly`, `validate`, `advisories`, `alerts`, `home`, `assessment`, `map`; `ref` matches `^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$` (edition date, month, advisory or alert ID, GI record ID).
+
+**Shared component.** Every CVE rendered by `tw-brief.js` (daily and monthly), `tw-validate.js`, `tw-advisories.js`, `tw-alerts.js`, `tw-map.js` and `global-intelligence/js/gi-assessment.js` gets `TWInv.button(cve, {from, ref})`. New features must use the same call.
+
+**Lifecycle.** Nine selectable stages (events, actor/campaign, vulnerabilities, techniques, logs/rules, hunt, validate, remediate, monitor) in `assets/tw-hunt.js`. Missing data is shown as missing: no verified event, no attribution, no rule, no vendor fix. Rules show their upstream status and "Not validated by AEGIS". Analyst findings (six outcomes and notes) are kept in the browser's localStorage only and printed as a separate Part B of the report.
+
+**Data** (`threatwatch/data/hunt/`, built by `scripts/build_hunt.py` in the twice-daily workflow, never blocking the brief):
+
+| File | Content |
+|---|---|
+| `index.json` | Sources (licence, commit, status, last success), tactics, technique index, counts, quarantine sample |
+| `t/<technique>.json` | ATT&CK technique, detection strategies and analytics (log source + channel), mitigations, LOLBAS binaries, Atomic tests, detection rules |
+| `cve-rules.json` | Rules their source tags with a CVE |
+| `entities.json` | Groups, software, processes, command-line fragments and log sources for search |
+| `events.json` | Copy of the curated catalogue `data/validation/log-events.json` (provider, channel, event ID, fields, audit prerequisites, false positives, vendor reference) |
+
+| Source | Licence | Published |
+|---|---|---|
+| MITRE ATT&CK | ATT&CK Terms of Use | Techniques, analytics, log sources, mitigations, groups, software |
+| SigmaHQ | DRL 1.1 | Rule logic with author and link |
+| Splunk security_content | Apache-2.0 | SPL with link |
+| Microsoft Sentinel | MIT | KQL with link |
+| MITRE CAR | Apache-2.0 | Pseudocode/implementations with link |
+| Elastic detection-rules | Elastic License 2.0 | Metadata and link only |
+| LOLBAS | GPL-3.0 | Binary names, techniques and link only |
+| Atomic Red Team | MIT | Test names and link only (authorised testing) |
+| ThreatHunter-Playbook, Hayabusa, Velociraptor | various | Linked as methodology/tools |
+
+**Failure handling.** A failed or shrunken source (under half its previous count) keeps its last valid rules, read back from the shards, and is labelled stale with its last success date. A malformed rule file is quarantined and listed in `index.json` without affecting other records. If ATT&CK cannot be loaded, the whole previous dataset is kept and marked stale. Shards are rewritten only when their content changes. Run locally with `python scripts/build_hunt.py`, or offline with `--src <dir> --attack <file>`.

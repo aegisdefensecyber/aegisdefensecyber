@@ -138,7 +138,8 @@
     view.slice(0, shown).forEach(function (a) {
       var cves = a.cves || [], rel = (a.released || "").slice(0, 10), upd = (a.updated || "").slice(0, 10);
       var cveCell = el("td", null, cves.slice(0, 3).map(function (c, i) {
-        return el("span", null, [i ? ", " : "", el("a", { href: "validate.html?cve=" + c, text: c })]);
+        return el("span", null, [i ? ", " : "", el("a", { href: "validate.html?cve=" + c, text: c }),
+          window.TWInv ? window.TWInv.button(c, { from: "advisories", ref: a.id, compact: true }) : null]);
       }).concat(cves.length > 3 ? [" +" + (cves.length - 3) + " more"] : cves.length ? [] : [el("span", { cls: "muted", text: "No CVE" })]));
       cveCell.title = cves.join(", ");
       var tt = topTier(a);
@@ -210,6 +211,15 @@
     TRACKED = r[2] && r[2].cves ? r[2].cves : null;
     if (!TRACKED) { $("ax-sig").value = ""; $("ax-sig").disabled = true; }  // no significance data: show everything
     renderSources(r[0]);
+    // Deep link from an investigation or another page: ?q=<CVE or advisory ID> pre-fills the search,
+    // widens the window and shows every advisory (not only significant ones) so nothing is hidden.
+    var q0 = new URLSearchParams(location.search).get("q");
+    if (q0 && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/.test(q0)) {
+      $("ax-q").value = q0;
+      $("ax-sig").value = "";
+      $("ax-days").value = "90";
+    }
+    if (window.TWInv) window.TWInv.returnBar();
     if (!Object.keys(idx.days || {}).length) { $("ax-count").textContent = "The first collection hasn’t run yet. Advisories appear after the next twice-daily run."; return; }
     load();
   });

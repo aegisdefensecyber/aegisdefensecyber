@@ -115,7 +115,8 @@
       box.appendChild(section(h("ThreatWatch Cross-References"), [
         el("p", { text: "Technical vulnerability details, exploitation status and remediation for related CVEs are in ThreatWatch:" }),
         el("ul", { cls: "gi-list" }, r.threatwatch_cves.map(function (c) {
-          return el("li", null, [el("a", { href: "../threatwatch/validate.html?cve=" + encodeURIComponent(c), text: c })]);
+          return el("li", null, [el("a", { href: "../threatwatch/validate.html?cve=" + encodeURIComponent(c), text: c }),
+            window.TWInv ? window.TWInv.button(c, { from: "assessment", ref: r.id }) : null]);
         }))]));
     }
     box.appendChild(section(h("Sources"), [el("ol", { cls: "gi-list gi-src" }, r.sources.map(function (s) {
