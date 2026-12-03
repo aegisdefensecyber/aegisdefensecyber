@@ -465,7 +465,10 @@
     if (n.url) d.appendChild(el("p", null, [link(n.url, "MITRE ATT&CK entry")]));
     if (n.type === "cve") {
       if (n.description) d.appendChild(el("p", { text: n.description.length > 600 ? n.description.slice(0, 599) + "…" : n.description }));
+      var invB = window.TWInv ? window.TWInv.button(n.label, { from: "map", ref: n.label }) : null;
+      if (invB && window.TWHunt) invB.addEventListener("click", function (ev) { ev.preventDefault(); window.TWHunt.open(n.label, { from: "map" }); });
       d.appendChild(el("p", { cls: "ioc-links" }, [
+        invB,
         el("a", { href: "validate.html?cve=" + encodeURIComponent(n.label), text: "Open in Vulnerability Validation" }),
         newTab(link("https://www.cve.org/CVERecord?id=" + n.label, "CVE.org record ↗")),
         newTab(link("https://nvd.nist.gov/vuln/detail/" + n.label, "NVD ↗"))]));
@@ -530,6 +533,23 @@
     if (lab) lab.hidden = !items.length;
   }
 
+  // ------------------------------------------------------------ API for investigation mode (tw-hunt.js)
+  var readyRes, ready = new Promise(function (res) { readyRes = res; });
+  window.TWMap = {
+    ready: ready,
+    // Put a CVE in the explorer's search (the existing any-CVE lookup) and select its node when it exists.
+    focusCve: function (id) {
+      $("f-q").value = id;
+      onQuery();
+      return ensureCve(id).then(function () { if (byId["c-" + id]) { selected = "c-" + id; render(); } return byId["c-" + id] || null; });
+    },
+    focusText: function (q) { $("f-q").value = q || ""; selected = null; onQuery(); },
+    clear: function () { $("filters").reset(); selected = null; lookupStatus(""); clearDetails(); render(); },
+    node: function (id) { return byId[id] || null; },
+    edgesOf: function (id) { return (G ? G.edges : []).filter(function (e) { return e.source === id || e.target === id; }); },
+    graph: function () { return G; }
+  };
+
   fetch("data/relationships.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (g) {
     G = g;
     G.nodes.forEach(function (n) { byId[n.id] = n; });
@@ -551,11 +571,13 @@
     $("filters").addEventListener("submit", function (e) { e.preventDefault(); });
     var q0 = new URLSearchParams(location.search).get("q");
     if (q0) { $("f-q").value = q0.slice(0, 80); setTimeout(onQuery, 0); }
+    readyRes(true);
     $("f-reset").addEventListener("click", function () { $("filters").reset(); selected = null; clearDetails(); render(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && selected) { selected = null; clearDetails(); render(); } });
     render();
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(render, 150); });
   }).catch(function () {
+    readyRes(false);
     $("dataset-banner").appendChild(el("p", { cls: "notice", text: "Relationship data could not be loaded." }));
   });
 })();

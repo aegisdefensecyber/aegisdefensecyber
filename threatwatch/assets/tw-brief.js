@@ -42,6 +42,9 @@
 
   // ------------------------------------------------------------------ report (framed document)
   var CVE_RE = /(CVE-\d{4}-\d{4,7})/g;
+  // Shared Investigate action (tw-investigate.js): opens the Threat Map with this CVE and returns here.
+  var INV = { from: document.getElementById("month-body") ? "monthly" : "brief", ref: null };
+  function inv(cve, compact) { return window.TWInv ? window.TWInv.button(cve, { from: INV.from, ref: INV.ref, compact: compact !== false }) : null; }
   // Text → nodes: **bold** runs become <strong>, CVE ids link to the validation page. No HTML is parsed.
   function rich(text, linkCves) {
     var out = [];
@@ -54,7 +57,7 @@
         if (m) { kids.push(el("a", { href: m[2], text: m[1] })); return; }
         seg.split(CVE_RE).forEach(function (bit, j) {
           if (!bit) return;
-          if (j % 2 === 1 && linkCves) kids.push(el("a", { cls: "cve-link", href: "validate.html?cve=" + encodeURIComponent(bit), text: bit }));
+          if (j % 2 === 1 && linkCves) { kids.push(el("a", { cls: "cve-link", href: "validate.html?cve=" + encodeURIComponent(bit), text: bit })); var ib = inv(bit); if (ib) kids.push(ib); }
           else kids.push(document.createTextNode(bit));
         });
       });
@@ -146,6 +149,7 @@
 
   // ------------------------------------------------------------------ brief
   function renderBrief(b, status, editions) {
+    INV.ref = b.edition || null;
     if (!window.__twNewest) window.__twNewest = (editions && editions.length) ? editions[0].edition : b.edition;
     var body = document.getElementById("brief-body");
     if (b.report && b.report.sections) {
@@ -277,7 +281,7 @@
     // 8. Changes
     var s8 = el("section", { "aria-labelledby": "s8" }, [h2(8, "What Changed Since Yesterday", "s8")]);
     s8.appendChild(b.changes.length ? el("ul", { cls: "plain" }, b.changes.map(function (ch) {
-      return el("li", null, [el("span", { cls: "mono", text: ch.cve }), " — " + ch.detail]);
+      return el("li", null, [el("span", { cls: "mono", text: ch.cve }), inv(ch.cve), " — " + ch.detail]);
     })) : el("p", { cls: "muted", text: "No material changes since the previous edition." }));
     body.appendChild(s8);
 
@@ -315,7 +319,7 @@
     facts.forEach(function (f) { dl.appendChild(el("dt", { text: f[0] })); dl.appendChild(el("dd", { text: f[1] })); });
     return el("details", { cls: "cve" }, [
       el("summary", null, [
-        el("span", { cls: "line1" }, [badge(v.priority), el("strong", { text: v.cve }), el("span", { text: v.vendor + " " + v.product })]),
+        el("span", { cls: "line1" }, [badge(v.priority), el("strong", { text: v.cve }), inv(v.cve), el("span", { text: v.vendor + " " + v.product })]),
         el("span", { cls: "line2", text: v.name + (cv ? " · CVSS " + cv.score : "") + (ep ? " · EPSS " + pct(ep.percentile) + " pct" : "") })
       ]),
       el("div", { cls: "cve-body" }, [
@@ -323,7 +327,7 @@
         el("div", { cls: "why" }, [el("strong", { text: "Why it matters: " }), v.rationale]),
         dl,
         el("div", { cls: "srcs" }, ["Sources: "].concat(v.sources.map(function (s) { return link(s.url, s.label); }))),
-        el("p", null, [el("a", { href: "validate.html?cve=" + encodeURIComponent(v.cve), text: "Validation guidance for " + v.cve + " →" })])
+        el("p", null, [el("a", { href: "validate.html?cve=" + encodeURIComponent(v.cve), text: "Validation guidance for " + v.cve + " →" }), inv(v.cve, false)])
       ])
     ]);
   }
@@ -384,6 +388,7 @@
         buttons[k].setAttribute("aria-pressed", k === m ? "true" : "false");
       });
       getJSON("data/monthly/" + m + ".json").then(function (d) {
+        INV.ref = m;
         body.textContent = "";
         document.getElementById("month-title").textContent = "Monthly Threat Intelligence Summary — " + monthName(d.month);
         document.getElementById("month-meta").textContent = (d.complete ? "Final summary" : "Month to date") +
@@ -399,7 +404,7 @@
 
   function monthCard(d) {
     var rows = d.events.map(function (e) {
-      return el("tr", null, [el("td", { cls: "mono", text: e.date }), el("td", { cls: "mono" }, [el("a", { href: "validate.html?cve=" + encodeURIComponent(e.cve), text: e.cve })]),
+      return el("tr", null, [el("td", { cls: "mono", text: e.date }), el("td", { cls: "mono" }, [el("a", { href: "validate.html?cve=" + encodeURIComponent(e.cve), text: e.cve }), inv(e.cve)]),
         el("td", { text: e.vendor + " " + e.product }), el("td", { text: e.concern + (e.ransomware === "known" ? " (ransomware use known)" : "") }),
         el("td", { text: e.confidence }), el("td", null, [link(e.source, "CISA KEV")])]);
     });
@@ -427,7 +432,14 @@
   }
   var statusP = getJSON("data/status.json").catch(function () { return null; });
   var editionsP = getJSON("data/briefs/index.json").then(function (d) { return d.editions || []; }).catch(function () { return []; });
-  Promise.all([getJSON("data/latest.json"), statusP, editionsP]).then(function (r) { renderBrief(r[0], r[1], r[2]); })
+  Promise.all([getJSON("data/latest.json"), statusP, editionsP]).then(function (r) {
+    // #YYYY-MM-DD opens that edition (used when returning from an investigation); otherwise the latest.
+    var want = (location.hash || "").slice(1);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(want) && want !== r[0].edition && (r[2] || []).some(function (e) { return e.edition === want; })) {
+      return getJSON("data/briefs/" + want + ".json").then(function (nb) { renderBrief(nb, r[1], r[2]); }, function () { renderBrief(r[0], r[1], r[2]); });
+    }
+    renderBrief(r[0], r[1], r[2]);
+  })
     .catch(function () {
       document.getElementById("brief-meta").textContent = "";
       document.getElementById("brief-body").appendChild(el("p", { cls: "notice",

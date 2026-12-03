@@ -30,8 +30,9 @@
     try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " ET"; }
     catch (e) { return iso || ""; }
   }
-  function cveLinks(cves) {
-    return (cves || []).slice(0, 8).map(function (c, i) { return el("span", null, [i ? ", " : "", el("a", { href: "validate.html?cve=" + c, text: c })]); })
+  function cveLinks(cves, ref) {
+    return (cves || []).slice(0, 8).map(function (c, i) { return el("span", null, [i ? ", " : "", el("a", { href: "validate.html?cve=" + c, text: c }),
+      window.TWInv ? window.TWInv.button(c, { from: "alerts", ref: ref, compact: true }) : null]); })
       .concat((cves || []).length > 8 ? [" +" + (cves.length - 8) + " more"] : []);
   }
 
@@ -50,7 +51,7 @@
         el("p", { cls: "al-title", text: e.title }),
         e.plain ? el("p", { cls: "al-plain", text: e.plain }) : null,
         el("p", { cls: "muted", text: e.detail }),
-        (e.cves || []).length ? el("p", { cls: "al-cves" }, cveLinks(e.cves)) : null,
+        (e.cves || []).length ? el("p", { cls: "al-cves" }, cveLinks(e.cves, e.id)) : null,
         (e.links || []).length ? el("p", { cls: "al-links" }, e.links.map(function (l, i) { return el("span", null, [i ? " · " : "", link(l.u, l.t)]); })) : null
       ]));
     });

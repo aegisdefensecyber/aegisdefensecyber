@@ -11,9 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tw.css?v=20261128a">
 <script src="assets/tw-subscribe.js?v=20261128a" defer></script>
+<link rel="stylesheet" href="assets/tw-investigate.css?v=1">
+<script src="assets/tw-investigate.js?v=1" defer></script>
 <link rel="stylesheet" href="assets/tw-map.css?v=20261126f">
 <script src="assets/tw-cvelist.js?v=1" defer></script>
-<script src="assets/tw-map.js?v=20261126g" defer></script>
+<script src="assets/tw-map.js?v=20261203a" defer></script>
+<link rel="stylesheet" href="assets/tw-hunt.css?v=1">
+<script src="assets/tw-hunt.js?v=1" defer></script>
 </head>
 <body class="wide">
 <a class="skip" href="#main">Skip to the explorer</a>
@@ -47,6 +51,23 @@
   <h1>Techniques, threat actors, campaigns, CVEs, IOCs &amp; industries</h1>
   <p class="meta">Built from <a href="https://attack.mitre.org/campaigns/">MITRE ATT&amp;CK</a>: exploitation techniques → threat groups → the campaigns ATT&amp;CK attributes to them → the CVEs they exploited → indicators of compromise from <a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA advisories</a> and <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a> → the industries ATT&amp;CK describes them targeting. Every link cites its source. Select a node to see the evidence; IOCs are shown defanged.</p>
   <div id="dataset-banner" role="status"></div>
+
+  <details id="hunt-search" class="hunt-search">
+    <summary>Threat hunt search: CVE, actor or malware, ATT&amp;CK technique, process, command line, event ID, log source, OS or tactic</summary>
+    <form id="hs-form" class="hs-form" role="search" aria-label="Threat hunt search">
+      <label class="hs-q">Search<input type="search" id="hs-q" autocomplete="off" maxlength="80" placeholder="e.g. CVE-2021-44228, APT29, Emotet, T1059.001, powershell.exe, -enc, 4688, Sysmon, Okta, Persistence"></label>
+      <label>Category<select id="hs-cat"></select></label>
+      <label>Operating system<select id="hs-plat"><option value="">All platforms</option></select></label>
+      <label>Tactic<select id="hs-tac"><option value="">All tactics</option></select></label>
+    </form>
+    <div id="hs-results" class="hs-results"></div>
+  </details>
+
+  <section id="inv" class="inv" hidden aria-labelledby="inv-h">
+    <div id="inv-head" class="inv-head"></div>
+    <nav id="inv-stages" class="inv-stages" aria-label="Investigation stages"></nav>
+    <section id="inv-panel" class="inv-panel" aria-live="polite" aria-labelledby="inv-stage-h"></section>
+  </section>
 
   <form id="filters" class="filters" aria-label="Filter relationships">
     <label>Search actor, alias or CVE<input type="search" id="f-q" autocomplete="off" placeholder="e.g. APT28, Volt Typhoon or CVE-2021-44228"></label>
@@ -124,6 +145,7 @@
     </ul></nav>
   </div>
 </footer>
+<div id="inv-print" class="inv-print"></div>
 <script src="assets/tw-updated.js?v=20261125a"></script>
 </body>
 </html>

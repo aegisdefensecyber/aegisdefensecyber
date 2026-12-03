@@ -167,7 +167,7 @@
       cb.addEventListener("change", function () { togglePlan(o.cve); });
       tb.appendChild(el("tr", null, [
         el("td", null, [cb]),
-        el("td", null, [a]),
+        el("td", null, [a, window.TWInv ? window.TWInv.button(o.cve, { from: "validate", ref: o.cve, compact: true }) : null]),
         el("td", null, [tierChip(o.tier)]),
         el("td", { text: [o.vendor, o.product].filter(Boolean).join(" ") || "Unknown" }),
         el("td", { text: o.cvss != null ? o.cvss + " " + (o.severity || "") : "Not scored" }),
@@ -241,7 +241,8 @@
   function renderLive(d, r, groups) {
     var cv = r.cvss, e = ep(r.cve);
     d.appendChild(el("div", { cls: "vv-head" }, [el("h2", { text: r.cve }),
-      el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product not stated" })]));
+      el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product not stated" }),
+      window.TWInv ? window.TWInv.button(r.cve, { from: "validate", ref: r.cve }) : null]));
     d.appendChild(el("p", { cls: "notice info", text: "This CVE isn’t in the ThreatWatch catalog, so this record was fetched live from the official CVE List (CVE Program, with CISA’s added scores). Exploit, detection and test-plan data are only available for catalog CVEs." }));
     if (r.state === "REJECTED") d.appendChild(el("p", { cls: "notice", text: "This CVE ID was REJECTED by the CVE Program and does not describe a valid vulnerability." }));
     if (r.title) d.appendChild(el("p", { cls: "lead", text: r.title }));
@@ -316,7 +317,8 @@
   function renderRecord(d, r) {
     var e = ep(r.cve), cv = r.cvss;
     d.appendChild(el("div", { cls: "vv-head" }, [el("h2", { text: r.cve }),
-      el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product unknown" })]));
+      el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product unknown" }),
+      window.TWInv ? window.TWInv.button(r.cve, { from: "validate", ref: r.cve }) : null]));
     var pb = el("button", { type: "button", cls: "btn secondary", id: "plan-toggle" });
     function pbText() { pb.textContent = inPlan(r.cve) ? "✓ In test plan — remove" : "Add to controlled test plan"; pb.disabled = !inPlan(r.cve) && plan.length >= PLAN_MAX; }
     pb.addEventListener("click", function () { togglePlan(r.cve); pbText(); });
@@ -983,6 +985,7 @@
     initSort();
     renderStatus();
     if (idx) renderResults(); else $("vv-count").textContent = "";
+    if (window.TWInv) window.TWInv.returnBar();   // opened from an investigation: offer the way back
     route();
     renderPlan();
   });
