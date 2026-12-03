@@ -63,6 +63,9 @@
 
   <div id="vv-search-view">
     <form id="vv-filters" class="filters" aria-label="Filter CVEs">
+      <label>Significance
+        <select id="vf-tier"><option value="tracked" selected>Tracked (Emerging+)</option><option value="Critical">Critical</option><option value="High">High</option><option value="Emerging">Emerging</option><option value="Watch">Watch</option><option value="Ledger only">Ledger only</option><option value="">All screened CVEs</option></select>
+      </label>
       <label>Severity (CVSS)
         <select id="vf-sev"><option value="">Any</option><option value="CRITICAL">Critical</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option><option value="NONE">Not scored</option></select>
       </label>
@@ -84,7 +87,7 @@
       <table id="vv-results">
         <caption class="sr-only">CVE search results</caption>
         <thead><tr>
-          <th scope="col"><span class="sr-only">Add to test plan</span>Plan</th><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">CVSS</th>
+          <th scope="col"><span class="sr-only">Add to test plan</span>Plan</th><th scope="col">CVE</th><th scope="col">Significance</th><th scope="col">Vendor / product</th><th scope="col">CVSS</th>
           <th scope="col">EPSS pct</th><th scope="col">Evidence</th><th scope="col">Published</th>
         </tr></thead>
         <tbody></tbody>

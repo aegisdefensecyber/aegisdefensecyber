@@ -174,11 +174,12 @@ def index_row(r: dict) -> list:
             1 if (r.get("exploitation") or {}).get("inTheWild") else 0,
             (r.get("pocs") or {}).get("count", 0),
             1 if (r.get("attack") or {}).get("techniques") or (r.get("intel") or {}).get("groups") else 0,
-            (2 if r.get("vendorPublishedOnly") else 1) if r.get("vendorAdvisories") else 0]
+            (2 if r.get("vendorPublishedOnly") else 1) if r.get("vendorAdvisories") else 0,
+            (r.get("significance") or {}).get("tier")]
 
 
 INDEX_FIELDS = ["cve", "vendor", "product", "cvss", "severity", "kev", "detection",
-                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv"]
+                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv", "tier"]
 
 
 def keep_non_kev(nvd: dict, now: datetime, retain_days: int) -> bool:

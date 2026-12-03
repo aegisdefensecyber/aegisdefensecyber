@@ -1,7 +1,8 @@
-"""Significance scoring v1.1 (AEGIS Weighting and Tracking Criteria, approved for backtest 2 Dec 2026).
+"""Significance scoring v1.2 (AEGIS Weighting and Tracking Criteria v1.1 + option C and floor F15, 3 Dec 2026).
 
 The 18 archetype cases are the regression fixtures from the review Sheet (revision 12): a weight or floor
-change that re-introduces an under-ranking fails here before it reaches the site.
+change that re-introduces an under-ranking fails here before it reaches the site. Final scores reflect
+option C (unknown exposure, adversary and chain earn no midpoint credit).
 """
 import copy
 import json
@@ -23,8 +24,8 @@ N = None  # unknown
 SPEC = [
     ("1 KEV local privesc, ransomware", (1, .25, .75, .5, .2, 1, .75), ["F2", "F3"], "High", 75),
     ("2 day-0 pre-auth RCE, VPN", (0, 1, 1, 1, N, N, N), ["F4", "F5"], "High", 70),
-    ("3 IdP auth bypass, public PoC", (.5, 1, 1, 1, .4, N, .5), ["F4", "F13"], "High", 76.5),
-    ("4 MFT traversal, EPSS 0.40", (.5, .75, .5, 1, .8, .5, N), ["F7", "F13"], "High", 65.5),
+    ("3 IdP auth bypass, public PoC", (.5, 1, 1, 1, .4, N, .5), ["F4", "F13"], "High", 74),
+    ("4 MFT traversal, EPSS 0.40", (.5, .75, .5, 1, .8, .5, N), ["F7", "F13", "F15"], "High", 65),
     ("5 browser zero-day UAF", (1, .5, .75, 1, N, .5, .5), ["F2"], "High", 75),
     ("6 kernel local DoS", (0, .25, 0, .5, .04, 0, 0), [], "Ledger only", 12.9),
     ("7 small-plugin XSS", (0, .5, .25, .25, .1, 0, 0), [], "Ledger only", 19.75),
@@ -32,10 +33,10 @@ SPEC = [
     ("9 EOS edge router RCE", (0, 1, 1, 1, N, N, N), ["F4", "F11"], "High", 70),
     ("10 malicious npm package", (1, 1, 1, .75, N, N, .75), ["F12"], "Critical", 90),
     ("11 SSRF to cloud credentials", (0, .5, .75, .75, .1, N, 1), ["F14"], "Emerging", 50),
-    ("12 internal deserialization RCE, MSF", (.5, 1, 1, .5, .75, N, N), ["F6", "F13"], "High", 72.5),
+    ("12 internal deserialization RCE, MSF", (.5, 1, 1, .5, .75, N, N), ["F6", "F13"], "High", 67.5),
     ("13 rare-config DoS", (0, .25, .25, .25, .01, 0, 0), [], "Ledger only", 13.85),
     ("14 2015 router newly in KEV", (1, 1, 1, .5, .8, 1, .25), ["F1", "F2"], "Critical", 90),
-    ("15 firewall auth bypass, no CVE yet", (N, 1, 1, 1, N, N, N), ["F4", "F8"], "High", 77.5),
+    ("15 firewall auth bypass, no CVE yet", (N, 1, 1, 1, N, N, N), ["F4", "F8"], "High", 72.5),
     ("16 KEV info disclosure CVSS 4.3", (1, .75, .25, .5, .3, N, .25), ["F2"], "High", 70),
     ("17 PoC local privesc CVSS 5.5", (.5, .25, .75, .5, .1, 0, .25), ["F13"], "Emerging", 45),
     ("18 medium web flaw EPSS 0.35", (0, .5, .25, .5, .7, N, 0), ["F7"], "Emerging", 50),
@@ -97,6 +98,7 @@ class SpecCases(unittest.TestCase):
         v1["weights"] = {"evidence": 25, "feasibility": 20, "impact": 15, "exposure": 20, "likelihood": 10,
                          "adversary": 5, "chain": 5}
         v1["unknownFactor"] = 0
+        v1["unknownFactors"] = {}
         under = 0
         for (name, t, _, expected, _), old in zip(SPEC, V1_TIERS):
             with self.subTest(name):
@@ -105,10 +107,13 @@ class SpecCases(unittest.TestCase):
                 under += ORDER.index(tier) > ORDER.index(expected)
         self.assertEqual(under, 11)
 
-    def test_unknown_counts_half_and_bounds(self):
+    def test_unknown_factors_option_c(self):
+        # likelihood unknown: half of 10; adversary and chain unknown: no midpoint credit (option C)
         res = S.combine_scores(ratings((0, 1, 1, 1, N, N, N)), [], CFG)
-        self.assertEqual((res["scoreLower"], res["scoreMid"], res["scoreUpper"]), (55, 65, 75))
+        self.assertEqual((res["scoreLower"], res["scoreMid"], res["scoreUpper"]), (55, 60, 75))
         self.assertEqual(res["decidedBy"], "weights")
+        # unknown exposure no longer lifts an ordinary flaw into Emerging
+        self.assertEqual(S.combine_scores(ratings((0, 1, .75, N, 0, N, N)), [], CFG)["tier"], "Watch")
 
     def test_unwired_floor_is_ignored(self):
         res = S.combine_scores(ratings((0, .5, .25, .5, .1, 0, 0)), ["F8"], CFG)  # F8 not wired in v1.1
@@ -117,6 +122,23 @@ class SpecCases(unittest.TestCase):
 
 class RecordScoring(unittest.TestCase):
     """Ratings and floors derived from real record fields."""
+
+    def test_f5_needs_a_known_product_class(self):
+        body = dict(vector="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", desc="Unauthenticated remote code execution.")
+        plugin, _ = run(rec(vendor="smallshop", product="gallery_plugin", **body), epss=(0.001, 0.2))
+        self.assertNotIn("F5", plugin["floorsFired"])
+        self.assertFalse(plugin["tracked"])  # low EPSS, unknown product: not tracked
+        day0, _ = run(rec(vendor="smallshop", product="gallery_plugin", **body))
+        self.assertEqual(day0["tier"], "Emerging")  # day 0, no EPSS yet: provisionally tracked until EPSS arrives
+        tomcat, _ = run(rec(cve="CVE-2099-1002", vendor="apache", product="tomcat", **body))
+        self.assertIn("F5", tomcat["floorsFired"])
+
+    def test_likely_on_strategic_product_is_high(self):
+        r = rec(vendor="progress", product="moveit_transfer", desc="Path traversal in the upload handler.",
+                vector="CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N")
+        s, _ = run(r, epss=(0.40, 0.99))
+        self.assertIn("F15", s["floorsFired"])
+        self.assertEqual(s["tier"], "High")
 
     def test_kev_low_cvss_is_high(self):
         r = rec(desc="Information disclosure in the admin page.", vector="CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
