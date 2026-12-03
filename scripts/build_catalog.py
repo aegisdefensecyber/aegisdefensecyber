@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tw import catalog as C  # noqa: E402
 from tw import intel as I  # noqa: E402
 from tw import scoring as SC  # noqa: E402
+from tw import cna as CNA  # noqa: E402
 from tw.common import DATA_DIR, SourceError, fetch_json, fetch_text, iso, now_utc, read_json, write_json  # noqa: E402
 from tw.detections import combine, index_nmap, index_nuclei, load_reviews, merge  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
@@ -101,6 +102,33 @@ def cached_source(name: str, label: str, fn, warnings: list[str], meta: dict, ke
 
 
 GROUP_LABEL = {"github": "GitHub Advisory Database", "direct_csaf": "CSAF", "fortinet": "Vendor feed", "paloalto": "Vendor feed"}
+
+
+def identity_fallback(cid: str, src: dict, advs: list[dict], c5: dict | None, cna_pair: list | None) -> tuple[dict | None, str | None]:
+    """Vendor/product (and a description) for CVEs that KEV and NVD CPE data don't identify, in order:
+    the official CVE List record (CNA, else CISA ADP), Project Zero / VulnCheck, then the product vendor's
+    own advisory or a national CERT. Distro and package-feed advisories never name the vendor: a SUSE or
+    Red Hat advisory about a Go library would otherwise label the CVE "SUSE" or "Red Hat"."""
+    other = (src.get("p0") or {}).get(cid) or (src.get("vulncheck") or {}).get(cid) or {}
+    desc = other.get("description") or (c5 or {}).get("title")
+    adv_ok = [a for a in advs if a.get("source") != "Distro / package advisory" and CNA._clean(a.get("vendor"))]
+    if adv_ok and not desc:
+        desc = adv_ok[0].get("description") or adv_ok[0].get("title")
+    if c5 and CNA._clean(c5.get("vendor")):
+        v = CNA._clean(c5["vendor"])
+        p = CNA._clean((c5.get("products") or [None])[0])
+        return {"vendor": v, "product": CNA._strip_vendor(v, p) if p else p, "description": desc}, "CVE List (CNA)"
+    if cna_pair and (cna_pair[0] or cna_pair[1]):
+        return {"vendor": cna_pair[0] or None, "product": cna_pair[1] or None, "description": desc}, "CVE List (CNA)"
+    if other.get("vendor"):
+        return {"vendor": other.get("vendor"), "product": other.get("product"), "description": desc}, (
+            "Google Project Zero" if cid in (src.get("p0") or {}) else "VulnCheck KEV")
+    if adv_ok:
+        a0 = adv_ok[0]
+        v = CNA._clean(a0["vendor"])
+        p = CNA._clean((a0.get("products") or [None])[0])
+        return {"vendor": v, "product": CNA._strip_vendor(v, p) if p else p, "description": desc}, (a0.get("source") or "Vendor") + " advisory"
+    return ({"vendor": None, "product": None, "description": desc} if desc else None), None
 
 
 def advisories_by_cve(items: list[dict]) -> tuple[dict[str, list[dict]], dict[str, dict]]:
@@ -221,6 +249,18 @@ def build(now, warnings: list[str]) -> dict:
         time.sleep(pause)
     universe = {c for c in universe if c in nvd_cache or c in kev_by or c in exploited or c in adv_new}  # brief CVE with neither: skip
 
+    # ---- vendor / product from the official CVE List record where KEV and NVD (CPE) don't name them.
+    # NVD often publishes a CVE long before it adds CPE configurations; the CNA's record names the product.
+    cna_cache = read_json(CVE_DIR / "cna.json", {}) or {}
+    need_ident = [c for c in universe if c not in kev_by and not (nvd_cache.get(c) or {}).get("affected") and c not in cve5_by]
+    if os.environ.get("TW_CNA_FETCH", "0" if os.environ.get("TW_FIXTURES") else "1") == "1":
+        n_look, n_got, cna_errs = CNA.lookup(need_ident, cna_cache, lambda u: fetch_json(u, retries=1, timeout=20), now,
+                                             limit=int(os.environ.get("TW_CNA_LOOKUPS") or 20000))
+        print(f"CVE List vendor/product: {n_look} looked up, {n_got} found, {len(cna_errs)} errors")
+        if len(cna_errs) > 50:
+            warnings.append(f"CVE List lookups: {len(cna_errs)} failed this run (retried next run); e.g. {cna_errs[0]}"[:300])
+    cna_found = cna_cache.get("found", {})
+
     # ---- public exploits / PoCs and ATT&CK (links and metadata only; nothing is executed)
     if intel_on:
         src["msf"] = cached_source("metasploit", "Metasploit module metadata",
@@ -307,21 +347,11 @@ def build(now, warnings: list[str]) -> dict:
                     "catalogVersion": kev.get("catalogVersion"), "fetchedAt": kev["fetchedAt"]} if cid in kev_by else None,
             "detections": {"source": "nuclei-templates / nmap", "commitInStatus": True} if cid in detections else None,
         }
-        fb = (src.get("p0") or {}).get(cid) or (src.get("vulncheck") or {}).get(cid)
         advs = adv_by.get(cid) or []
-        if not fb and not nvd and cid in cve5_by:
-            c5 = cve5_by[cid]
-            prod5 = (c5.get("products") or [None])[0]
-            if prod5 and c5.get("vendor") and prod5.lower().startswith(c5["vendor"].lower() + " "):
-                prod5 = prod5[len(c5["vendor"]) + 1:]
-            fb = {"vendor": c5.get("vendor"), "product": prod5, "description": c5.get("title")}
-        if not fb and advs:
-            a0 = advs[0]
-            prod0 = (a0.get("products") or [None])[0]
-            if prod0 and a0.get("vendor") and prod0.lower().startswith(a0["vendor"].lower() + " "):
-                prod0 = prod0[len(a0["vendor"]) + 1:]
-            fb = {"vendor": a0.get("vendor"), "product": prod0, "description": a0.get("description") or a0.get("title")}
+        fb, ident_src = identity_fallback(cid, src, advs, cve5_by.get(cid), cna_found.get(cid))
         r = C.build_record(cid, nvd, kev_by.get(cid), detections.get(cid, []), appears.get(cid, {}), prov, fb)
+        r["vendorSource"] = ("CISA KEV" if cid in kev_by else "NVD (CPE)" if (nvd or {}).get("affected") else
+                             ident_src if r.get("vendor") or r.get("product") else None)
         r.update(I.assemble(cid, kev_by.get(cid), src, r["exploitRefs"]))
         ex = r["exploitStatus"]
         ex["publicExploitReference"] = r["pocs"]["count"] > 0
@@ -469,6 +499,7 @@ def build(now, warnings: list[str]) -> dict:
     except Exception as exc:  # never block the catalog on the map
         warnings.append(f"Threat Map not rebuilt: {exc}")
 
+    write_json(CVE_DIR / "cna.json", CNA.prune(cna_cache, set(records)))
     write_json(CVE_DIR / "index.json", {"schemaVersion": 1, "generatedAt": iso(now), "fields": C.INDEX_FIELDS,
                                         "count": len(rows), "items": rows})
     if sig:  # compact tracked list (tier >= Emerging) for pages that only need to know what is significant
