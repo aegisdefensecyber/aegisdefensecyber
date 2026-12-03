@@ -88,8 +88,52 @@
       return true;
     });
   }
+  // column sorting: click a header to sort, click again to reverse. Unknown values always sort last.
+  var sortKey = "published", sortDir = -1;
+  var TIER_RANK = { "Critical": 5, "High": 4, "Emerging": 3, "Watch": 2, "Ledger only": 1 };
+  function sortVal(o, k) {
+    switch (k) {
+      case "cve": var m = /^CVE-(\d+)-(\d+)$/.exec(o.cve); return m ? +m[1] * 1e7 + +m[2] : null;
+      case "tier": return TIER_RANK[o.tier] || null;
+      case "vendor": return ([o.vendor, o.product].filter(Boolean).join(" ") || "").toLowerCase() || null;
+      case "cvss": return o.cvss == null ? null : +o.cvss;
+      case "epss": var e = ep(o.cve); return e ? e.percentile : null;
+      case "evidence": return (o.zeroDay ? 32 : 0) + (o.kev ? 16 : 0) + (o.itw ? 8 : 0) + ((o.poc || o.exploitRef) ? 4 : 0) + (o.attack ? 2 : 0) + (o.detection ? 1 : 0);
+      case "published": return o.published || null;
+    }
+    return null;
+  }
+  function sortRows(list) {
+    if (!sortKey) return list;
+    var keyed = list.map(function (r, i) { return [sortVal(row(r), sortKey), i, r]; });
+    keyed.sort(function (a, b) {
+      if (a[0] == null || b[0] == null) return a[0] == null && b[0] == null ? a[1] - b[1] : a[0] == null ? 1 : -1;
+      var c = typeof a[0] === "string" ? a[0].localeCompare(b[0]) : a[0] - b[0];
+      return c ? c * sortDir : a[1] - b[1];
+    });
+    return keyed.map(function (k) { return k[2]; });
+  }
+  function initSort() {
+    Array.prototype.forEach.call(document.querySelectorAll("#vv-results th[data-sort]"), function (th) {
+      var label = th.textContent, b = el("button", { type: "button", cls: "sortbtn", text: label });
+      th.textContent = ""; th.appendChild(b);
+      b.addEventListener("click", function () {
+        var k = th.getAttribute("data-sort");
+        if (sortKey === k) sortDir = -sortDir;
+        else { sortKey = k; sortDir = (k === "cve" || k === "vendor") ? 1 : -1; }   // text A→Z first; numbers and dates high→low first
+        page = 0; renderResults();
+      });
+    });
+  }
+  function markSort() {
+    Array.prototype.forEach.call(document.querySelectorAll("#vv-results th[data-sort]"), function (th) {
+      var on = th.getAttribute("data-sort") === sortKey;
+      if (on) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+    });
+  }
   function renderResults() {
-    last = filtered();
+    last = sortRows(filtered());
+    markSort();
     var tb = $("vv-results").querySelector("tbody"); tb.textContent = "";
     var total = last.length, pages = Math.max(1, Math.ceil(total / PAGE));
     page = Math.min(page, pages - 1);
@@ -936,6 +980,7 @@
     (res[5] && res[5].playbooks || []).forEach(function (p) { ctx.playbooks[p.cve] = p; });
     if (status && res[3]) status.latestEdition = res[3].edition;
     if (idx) F = idx.fields;
+    initSort();
     renderStatus();
     if (idx) renderResults(); else $("vv-count").textContent = "";
     route();
