@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-11",
-  "count": 3352,
+  "count": 3369,
   "items": [
     {
       "id": "ELA-1884-1",
@@ -8335,7 +8335,7 @@
       "title": "Podman: containers-common: containers-common: default seccomp af_vsock/netlink_audit deny rules bypassable via 32-bit truncation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-123876.json",
       "released": "2026-11-11T01:06:03Z",
-      "updated": "2026-11-29T14:05:30Z",
+      "updated": "2026-12-02T01:10:11Z",
       "cves": [
         "CVE-2026-123876"
       ],
@@ -8350,6 +8350,10 @@
         "podman"
       ],
       "fix": [
+        {
+          "t": "2:1.43.6-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "5:5.8.10-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -8862,6 +8866,45 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:98108",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98108",
+      "released": "2026-11-11T01:45:45Z",
+      "updated": "2026-12-02T23:19:57Z",
+      "cves": [
+        "CVE-2026-27145",
+        "CVE-2026-32281",
+        "CVE-2026-33810",
+        "CVE-2026-33811",
+        "CVE-2026-33818",
+        "CVE-2026-39821",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98108"
+        },
+        {
+          "t": "A flaw was found in the Go standard library crypto/x509 package. When verifying a TLS certificate hostname, VerifyHostname processed each DNS Subject Alternative Name (SAN) entry in a loop and repeatedly split the candidate hostname on \".\"…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-63192",
@@ -11618,6 +11661,32 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:98403",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98403",
+      "released": "2026-11-11T07:57:06Z",
+      "updated": "2026-12-02T23:19:57Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-97031"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98403"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-116468",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -12097,6 +12166,40 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:98086",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98086",
+      "released": "2026-11-11T08:26:52Z",
+      "updated": "2026-12-02T23:19:57Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56853",
+        "CVE-2026-56862",
+        "CVE-2026-78667",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98086"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-126609",
       "src": "cvelistv5",
       "vendor": "Progressive Robot Ltd",
@@ -12427,7 +12530,7 @@
       "title": "grafana: Grafana: Denial of Service via unbounded memory growth in OAuth login route",
       "url": "https://access.redhat.com/errata/RHSA-2026:98056",
       "released": "2026-11-11T08:51:37Z",
-      "updated": "2026-11-27T15:19:16Z",
+      "updated": "2026-12-02T23:19:56Z",
       "cves": [
         "CVE-2026-8609",
         "CVE-2026-15815",
@@ -13488,7 +13591,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98579",
       "released": "2026-11-11T11:28:43Z",
-      "updated": "2026-11-27T15:19:17Z",
+      "updated": "2026-12-02T23:20:01Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -13615,7 +13718,7 @@
       "title": "github.com/moby/go-archive: moby/go-archive: Arbitrary file write via link following in tar extraction",
       "url": "https://access.redhat.com/errata/RHSA-2026:98554",
       "released": "2026-11-11T11:36:49Z",
-      "updated": "2026-11-27T15:19:16Z",
+      "updated": "2026-12-02T23:20:01Z",
       "cves": [
         "CVE-2026-17106",
         "CVE-2026-33818",
@@ -13660,6 +13763,41 @@
         "DEV Institute Restrict User Access – Membership Plugin with Force"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:98610",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98610",
+      "released": "2026-11-11T11:40:15Z",
+      "updated": "2026-12-02T23:20:03Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56853",
+        "CVE-2026-56862",
+        "CVE-2026-78667",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98610"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-124413",
@@ -13759,7 +13897,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98556",
       "released": "2026-11-11T11:43:18Z",
-      "updated": "2026-11-27T15:19:16Z",
+      "updated": "2026-12-02T23:20:01Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -14079,7 +14217,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98448",
       "released": "2026-11-11T11:48:05Z",
-      "updated": "2026-11-27T15:19:14Z",
+      "updated": "2026-12-02T23:19:57Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -14134,7 +14272,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98450",
       "released": "2026-11-11T11:51:19Z",
-      "updated": "2026-11-27T15:19:18Z",
+      "updated": "2026-12-02T23:19:59Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -14266,7 +14404,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98479",
       "released": "2026-11-11T11:54:18Z",
-      "updated": "2026-11-27T15:19:15Z",
+      "updated": "2026-12-02T23:20:04Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -15824,6 +15962,27 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:98451",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/url: golang: golang net/url: Denial of Service from quadratic complexity in path resolution",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98451",
+      "released": "2026-11-11T12:00:02Z",
+      "updated": "2026-12-02T23:19:59Z",
+      "cves": [
+        "CVE-2026-56860"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98451"
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "RLSA-2026:98102",
       "src": "osv_rocky",
       "vendor": "Rocky",
@@ -16000,6 +16159,41 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:98502",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98502",
+      "released": "2026-11-11T12:12:45Z",
+      "updated": "2026-12-02T23:20:00Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56853",
+        "CVE-2026-56862",
+        "CVE-2026-78667",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98502"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-112201",
       "src": "cvelistv5",
       "vendor": "Keycloak",
@@ -16037,6 +16231,31 @@
         "Apache Software Foundation Apache DataSketches Java"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:98452",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "xdgmime: heap-based buffer overflow in _xdg_mime_magic_parse_magic_line() in xdgmimemagic.c",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98452",
+      "released": "2026-11-11T12:14:09Z",
+      "updated": "2026-12-02T23:19:59Z",
+      "cves": [
+        "CVE-2026-16118"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98452"
+        },
+        {
+          "t": "Do not install a MIME magic file or content from untrusted sources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "ROOT-APP-NPM-CVE-2026-115887",
@@ -16136,7 +16355,7 @@
       "title": "grafana: Grafana: Denial of Service via unbounded memory growth in OAuth login route",
       "url": "https://access.redhat.com/errata/RHSA-2026:98454",
       "released": "2026-11-11T12:22:39Z",
-      "updated": "2026-11-27T15:19:15Z",
+      "updated": "2026-12-02T23:19:59Z",
       "cves": [
         "CVE-2026-8609",
         "CVE-2026-15815",
@@ -19874,7 +20093,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:98794",
       "released": "2026-11-11T12:40:00Z",
-      "updated": "2026-11-27T15:19:18Z",
+      "updated": "2026-12-02T23:20:03Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-27145",
@@ -20084,7 +20303,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98555",
       "released": "2026-11-11T12:46:01Z",
-      "updated": "2026-11-27T15:19:16Z",
+      "updated": "2026-12-02T23:20:01Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -20135,6 +20354,31 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:98557",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "xdgmime: heap-based buffer overflow in _xdg_mime_magic_parse_magic_line() in xdgmimemagic.c",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98557",
+      "released": "2026-11-11T12:50:50Z",
+      "updated": "2026-12-02T23:20:01Z",
+      "cves": [
+        "CVE-2026-16118"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98557"
+        },
+        {
+          "t": "Do not install a MIME magic file or content from untrusted sources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "RHSA-2026:98562",
@@ -20274,7 +20518,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98449",
       "released": "2026-11-11T12:56:31Z",
-      "updated": "2026-11-27T15:19:14Z",
+      "updated": "2026-12-02T23:19:58Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -20412,7 +20656,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98447",
       "released": "2026-11-11T13:03:29Z",
-      "updated": "2026-11-27T15:19:13Z",
+      "updated": "2026-12-02T23:19:58Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -20737,6 +20981,98 @@
         "AMD AMD Ryzen™ Embedded V2000 Series Processors"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:98593",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98593",
+      "released": "2026-11-11T13:36:26Z",
+      "updated": "2026-12-02T23:20:03Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56853",
+        "CVE-2026-56862",
+        "CVE-2026-78669",
+        "CVE-2026-97031"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98593"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2026:98592",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/tls: golang: Golang crypto/tls: Denial of Service via indefinite KeyUpdate messages",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98592",
+      "released": "2026-11-11T13:41:42Z",
+      "updated": "2026-12-02T23:20:05Z",
+      "cves": [
+        "CVE-2026-56862",
+        "CVE-2026-78669"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98592"
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2026:98617",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98617",
+      "released": "2026-11-11T13:48:45Z",
+      "updated": "2026-12-02T23:20:03Z",
+      "cves": [
+        "CVE-2026-27145",
+        "CVE-2026-33818",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-78669"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98617"
+        },
+        {
+          "t": "A flaw was found in the Go standard library crypto/x509 package. When verifying a TLS certificate hostname, VerifyHostname processed each DNS Subject Alternative Name (SAN) entry in a loop and repeatedly split the candidate hostname on \".\"…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-123040",
@@ -21300,6 +21636,29 @@
         "Grafana Grafana OSS"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "CVE-2026-123710",
+      "src": "cvelistv5",
+      "vendor": "Project Quay",
+      "title": "Quay: red hat quay: unauthenticated registry signing-key takeover via service key rotation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123710",
+      "released": "2026-11-11T15:02:31Z",
+      "updated": "2026-11-23T22:16:51Z",
+      "cves": [
+        "CVE-2026-123710"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Project Quay quay",
+        "Red Hat mirror registry for Red Hat OpenShift 2.0",
+        "Red Hat Red Hat Quay 3.10",
+        "Red Hat Red Hat Quay 3.12",
+        "Red Hat Red Hat Quay 3.14",
+        "Red Hat Red Hat Quay 3.15"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-111024",
@@ -22400,7 +22759,7 @@
       "title": "Wire provides gRPC and protocol buffers for Android, Kotlin, Swift, and Java. Prior to 6.3.0 and 7.0.0-alpha03…",
       "url": "https://scout.docker.com/v/DHI-okxf-aql6-o6hb-2qbe",
       "released": "2026-11-11T15:32:10Z",
-      "updated": "2026-11-24T23:15:31Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-45799"
       ],
@@ -22613,7 +22972,7 @@
       "title": "node-csv is a full-featured CSV parser with a simple API that is tested against large datasets. Prior to 7.0.2…",
       "url": "https://scout.docker.com/v/DHI-2znf-ztmx-o2du-fyp4",
       "released": "2026-11-11T15:37:37Z",
-      "updated": "2026-12-01T00:33:36Z",
+      "updated": "2026-12-01T18:41:59Z",
       "cves": [
         "CVE-2026-85063"
       ],
@@ -23930,7 +24289,7 @@
       "title": "The same as the `hono` core [Path traversal in `serve-static` on Windows via encoded backslash…",
       "url": "https://scout.docker.com/v/DHI-pr5x-jcmn-xrm3-mjgc",
       "released": "2026-11-11T15:39:09Z",
-      "updated": "2026-11-24T18:52:22Z",
+      "updated": "2026-12-01T14:38:13Z",
       "products": [
         "Docker Hardened Images: langfuse-3"
       ],
@@ -23980,7 +24339,7 @@
       "title": "MariaDB Connector/J is used to connect applications developed in Java to MariaDB and MySQL databases. From 3.0.0 until…",
       "url": "https://scout.docker.com/v/DHI-xfou-4fsu-qeav-5tqe",
       "released": "2026-11-11T15:39:09Z",
-      "updated": "2026-11-28T21:36:39Z",
+      "updated": "2026-12-01T15:39:39Z",
       "cves": [
         "CVE-2026-119279"
       ],
@@ -25631,7 +25990,7 @@
       "title": "geopy is a geocoding library for Python. Prior to 2.5.0, geopy.Point and Point.from_string() can spend excessive CPU…",
       "url": "https://scout.docker.com/v/DHI-qeus-3vk3-udgx-p4xd",
       "released": "2026-11-11T15:41:44Z",
-      "updated": "2026-12-01T00:32:52Z",
+      "updated": "2026-12-01T15:27:21Z",
       "cves": [
         "CVE-2026-77387"
       ],
@@ -25729,12 +26088,9 @@
       "title": "In this scenario, libcurl first uses a proper HTTP/3 server for the initial",
       "url": "https://scout.docker.com/v/DHI-zhil-jnmh-bvs7-lvw2",
       "released": "2026-11-11T15:41:44Z",
-      "updated": "2026-11-23T20:49:00Z",
+      "updated": "2026-11-29T11:39:29Z",
       "cves": [
         "CVE-2026-9545"
-      ],
-      "products": [
-        "Docker Hardened Images: curl"
       ],
       "seen": "2026-11-26"
     },
@@ -25761,7 +26117,7 @@
       "title": "github.com/moby/buildkit: BuildKit: Denial of Service via malicious client request",
       "url": "https://access.redhat.com/errata/RHSA-2026:99023",
       "released": "2026-11-11T15:42:14Z",
-      "updated": "2026-11-27T15:19:20Z",
+      "updated": "2026-12-02T23:20:03Z",
       "cves": [
         "CVE-2026-15792",
         "CVE-2026-32283",
@@ -28414,7 +28770,7 @@
       "title": "Net::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Prior to 0.6.5 and 0.5.15…",
       "url": "https://scout.docker.com/v/DHI-gtou-q7zs-ur7p-twho",
       "released": "2026-11-11T15:54:13Z",
-      "updated": "2026-11-28T04:01:49Z",
+      "updated": "2026-11-29T14:54:43Z",
       "cves": [
         "CVE-2026-47241"
       ],
@@ -28482,7 +28838,7 @@
       "title": "Net::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Prior to 0.6.5 and 0.5.15…",
       "url": "https://scout.docker.com/v/DHI-y7ih-gvvc-mm6l-wwph",
       "released": "2026-11-11T15:54:13Z",
-      "updated": "2026-11-26T03:08:03Z",
+      "updated": "2026-11-29T14:54:43Z",
       "cves": [
         "CVE-2026-47242"
       ],
@@ -28675,7 +29031,7 @@
       "title": "go-git is an extensible git implementation library written in pure Go. Prior to 5.19.0 and 6.0.0-alpha.3, go-git may…",
       "url": "https://scout.docker.com/v/DHI-qltw-khzh-f77u-g57c",
       "released": "2026-11-11T15:54:32Z",
-      "updated": "2026-11-27T13:31:31Z",
+      "updated": "2026-11-29T15:24:38Z",
       "cves": [
         "CVE-2026-45022"
       ],
@@ -28697,7 +29053,7 @@
           "u": null
         },
         {
-          "t": "Fixed in trivy-dev 0.70.0-r2",
+          "t": "Fixed in scout-sbom-indexer-dev 1.20.4-r3",
           "u": null
         }
       ],
@@ -28737,7 +29093,7 @@
       "title": "go-git is an extensible git implementation library written in pure Go. Prior to 5.19.1 and 6.0.0-alpha.4, go-git's SSH…",
       "url": "https://scout.docker.com/v/DHI-uceg-znfa-66fp-5oea",
       "released": "2026-11-11T15:54:32Z",
-      "updated": "2026-11-27T15:01:45Z",
+      "updated": "2026-11-28T11:16:05Z",
       "cves": [
         "CVE-2026-45570"
       ],
@@ -28759,7 +29115,7 @@
           "u": null
         },
         {
-          "t": "Fixed in scout-cli-dev 1.21.0-0",
+          "t": "Fixed in scout-sbom-indexer-dev 1.20.4-r5",
           "u": null
         }
       ],
@@ -30026,7 +30382,7 @@
       "title": "An issue in the component IPAddressBitsDivision of IPAddress v5.1.0 leads to an infinite loop. This is disputed because…",
       "url": "https://scout.docker.com/v/DHI-7e4h-rl75-yzwz-33nu",
       "released": "2026-11-11T15:57:36Z",
-      "updated": "2026-11-26T03:35:33Z",
+      "updated": "2026-12-01T12:27:00Z",
       "cves": [
         "CVE-2023-50570"
       ],
@@ -30711,7 +31067,7 @@
       "title": "slug is vulnerable to regular expression denial of service is specially crafted untrusted input is passed as input…",
       "url": "https://scout.docker.com/v/DHI-y67i-apbl-iejo-rntv",
       "released": "2026-11-11T15:59:03Z",
-      "updated": "2026-11-30T17:05:08Z",
+      "updated": "2026-12-01T15:58:06Z",
       "products": [
         "Docker Hardened Images: trigger-dev-4",
         "Docker Hardened Images: unleash-8"
@@ -32034,7 +32390,7 @@
       "title": "cJSON through 1.7.19 applies RFC 6902 JSON Patch operations non-atomically in apply_patch() in cJSON_Utils.c. For a…",
       "url": "https://scout.docker.com/v/DHI-2dh7-hgqy-wzw2-pvdc",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:53:42Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-67217"
       ],
@@ -32050,7 +32406,7 @@
       "title": "cJSON through 1.7.19 is vulnerable to uncontrolled recursion leading to stack exhaustion when an untrusted RFC 6902…",
       "url": "https://scout.docker.com/v/DHI-7xmd-pao2-jymt-ctj5",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:52:25Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-67215"
       ],
@@ -32066,12 +32422,9 @@
       "title": "A vulnerability was found in DaveGamble cJSON up to 1.7.19. The affected element is the function cJSONUtils_MergePatch…",
       "url": "https://scout.docker.com/v/DHI-anzv-cvvf-47as-wi3a",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:52:25Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-87933"
-      ],
-      "products": [
-        "Docker Hardened Images: cjson"
       ],
       "seen": "2026-11-26"
     },
@@ -32124,12 +32477,9 @@
       "title": "cJSON versions 1.5.0 through 1.7.19 contain an incorrectly-resolved name or reference vulnerability in the…",
       "url": "https://scout.docker.com/v/DHI-iicg-wequ-hxtx-fcic",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:53:16Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-29036"
-      ],
-      "products": [
-        "Docker Hardened Images: cjson"
       ],
       "seen": "2026-11-26"
     },
@@ -32176,7 +32526,7 @@
       "title": "Aircompressor is a library with ports of the Snappy, LZO, LZ4, and Zstandard compression algorithms to Java. In…",
       "url": "https://scout.docker.com/v/DHI-ozw3-dgnn-ich3-dao5",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-25T02:57:18Z",
+      "updated": "2026-12-01T12:35:50Z",
       "cves": [
         "CVE-2025-67721"
       ],
@@ -32197,7 +32547,7 @@
       "title": "cJSON through 1.7.19 contains an inefficient algorithmic complexity flaw in cJSON_Compare(). When comparing objects…",
       "url": "https://scout.docker.com/v/DHI-pwsh-nftg-aigg-3r6c",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:52:25Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-67216"
       ],
@@ -32234,7 +32584,7 @@
       "title": "nanotar through 0.2.0 has a path traversal vulnerability in parseTar() and parseTarGzip() that allows remote attackers…",
       "url": "https://scout.docker.com/v/DHI-rpd2-bcns-s3q4-bxxl",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-24T21:54:05Z",
+      "updated": "2026-12-01T13:35:15Z",
       "cves": [
         "CVE-2025-69874"
       ],
@@ -32250,7 +32600,7 @@
       "title": "cJSON library is vulnerable to an integer overflow in the print_string_ptr() function in cJSON.c on 32-bit platforms…",
       "url": "https://scout.docker.com/v/DHI-xrec-ocgz-pj53-acx7",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-11-23T14:53:28Z",
+      "updated": "2026-11-29T17:22:44Z",
       "cves": [
         "CVE-2026-16554"
       ],
@@ -32544,7 +32894,7 @@
       "title": "MIT Kerberos 5 (krb5) through 1.22.2 contains a NULL pointer dereference in make_cred_list() in rd_cred.c that allows…",
       "url": "https://scout.docker.com/v/DHI-fxoj-eyiv-ezta-bts3",
       "released": "2026-11-11T16:06:05Z",
-      "updated": "2026-12-01T09:36:06Z",
+      "updated": "2026-12-01T17:22:26Z",
       "cves": [
         "CVE-2026-107778"
       ],
@@ -32990,7 +33340,7 @@
       "title": "Spring MVC and WebFlux applications are vulnerable to stream corruption when using Server-Sent Events (SSE) with view…",
       "url": "https://scout.docker.com/v/DHI-3xk3-nwi6-zdjd-cget",
       "released": "2026-11-11T16:08:47Z",
-      "updated": "2026-11-27T08:38:26Z",
+      "updated": "2026-12-01T13:50:53Z",
       "cves": [
         "CVE-2026-47890"
       ],
@@ -33045,7 +33395,7 @@
       "title": "Use of XsltView in a Spring MVC application can result in SSRF and RCE attack if the application has an \"/**\" mapping…",
       "url": "https://scout.docker.com/v/DHI-6cv3-v63k-tako-k4en",
       "released": "2026-11-11T16:08:47Z",
-      "updated": "2026-11-27T08:38:26Z",
+      "updated": "2026-12-01T13:50:53Z",
       "cves": [
         "CVE-2026-47884"
       ],
@@ -33482,7 +33832,7 @@
       "title": "Webpack is a module bundler. From version 5.49.0 to before 5.104.1, when experiments.buildHttp is enabled, webpack’s…",
       "url": "https://scout.docker.com/v/DHI-l6g2-3h6j-fh4i-hnvl",
       "released": "2026-11-11T16:09:05Z",
-      "updated": "2026-11-24T18:51:44Z",
+      "updated": "2026-12-01T12:48:13Z",
       "cves": [
         "CVE-2025-68458"
       ],
@@ -33499,7 +33849,7 @@
       "title": "Webpack is a module bundler. From version 5.49.0 to before 5.104.0, when experiments.buildHttp is enabled, webpack’s…",
       "url": "https://scout.docker.com/v/DHI-pti7-6dfc-rbo7-p4sq",
       "released": "2026-11-11T16:09:05Z",
-      "updated": "2026-11-24T18:52:03Z",
+      "updated": "2026-12-01T12:48:13Z",
       "cves": [
         "CVE-2025-68157"
       ],
@@ -33660,7 +34010,7 @@
       "title": "RE2JS is the JavaScript port of RE2, a regular expression engine that provides linear time matching. From 2.2.0 until…",
       "url": "https://scout.docker.com/v/DHI-vrle-chiu-v5ni-3icg",
       "released": "2026-11-11T16:09:28Z",
-      "updated": "2026-11-24T05:52:19Z",
+      "updated": "2026-12-01T17:22:26Z",
       "cves": [
         "CVE-2026-116795"
       ],
@@ -34827,7 +35177,7 @@
       "title": "DOMPurify is a DOM-only cross-site scripting sanitizer for HTML, MathML, and SVG. Starting in version 1.0.10 and prior…",
       "url": "https://scout.docker.com/v/DHI-4uex-zkee-obla-ixha",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-41239"
       ],
@@ -34859,7 +35209,7 @@
       "title": "DOMPurify before 3.4.11 fails to clone the ALLOWED_ATTR allowlist when setConfig() is used with an…",
       "url": "https://scout.docker.com/v/DHI-ewis-xw77-mh2l-rw4d",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65898"
       ],
@@ -34891,7 +35241,7 @@
       "title": "DOMPurify is a DOM-only cross-site scripting sanitizer for HTML, MathML, and SVG. Versions prior to 3.4.0 have an…",
       "url": "https://scout.docker.com/v/DHI-jsln-l7co-34yu-26xg",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-41240"
       ],
@@ -34923,7 +35273,7 @@
       "title": "DOMPurify is a DOM-only cross-site scripting sanitizer for HTML, MathML, and SVG. Prior to 3.4.6…",
       "url": "https://scout.docker.com/v/DHI-mscs-easl-ahng-caq6",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-49458"
       ],
@@ -34939,7 +35289,7 @@
       "title": "DOMPurify is a DOM-only cross-site scripting sanitizer for HTML, MathML, and SVG. Prior to 3.4.6…",
       "url": "https://scout.docker.com/v/DHI-n5a6-tkok-ckem-vfnw",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-49459"
       ],
@@ -34955,7 +35305,7 @@
       "title": "DOMPurify through 3.4.6 contains a cross-site scripting vulnerability in IN_PLACE mode that trusts attacker-controlled…",
       "url": "https://scout.docker.com/v/DHI-nj3a-txpb-dbs4-wcii",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65901"
       ],
@@ -34987,7 +35337,7 @@
       "title": "DOMPurify 3.0.0 before 3.4.9 does not reset the retained Trusted Types policy when clearConfig() is called, so a…",
       "url": "https://scout.docker.com/v/DHI-oncs-dg2b-lqqq-qafw",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65899"
       ],
@@ -35035,7 +35385,7 @@
       "title": "Uncontrolled Resource Consumption vulnerability in the HTTP/1.1 message parser in Apache HttpComponents Core (5.4.2…",
       "url": "https://scout.docker.com/v/DHI-w7s4-akew-bjun-xtpj",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:30:11Z",
+      "updated": "2026-12-01T17:47:11Z",
       "cves": [
         "CVE-2026-54399"
       ],
@@ -35072,7 +35422,7 @@
       "title": "Allocation of resources without limits or throttling in the HTTP/2 HPACK decoder in Apache HttpComponents Core (5.4.2…",
       "url": "https://scout.docker.com/v/DHI-yx7t-rdtl-rq2g-fyo6",
       "released": "2026-11-11T16:37:28Z",
-      "updated": "2026-12-01T00:31:06Z",
+      "updated": "2026-12-01T17:51:10Z",
       "cves": [
         "CVE-2026-54428"
       ],
@@ -35093,7 +35443,7 @@
       "title": "DOMPurify before 3.4.7 passes direct references to the module-level DEFAULT_ALLOWED_TAGS and DEFAULT_ALLOWED_ATTR sets…",
       "url": "https://scout.docker.com/v/DHI-jegv-gqwr-qyzg-kehf",
       "released": "2026-11-11T16:37:46Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65902"
       ],
@@ -35109,7 +35459,7 @@
       "title": "DOMPurify is a DOM-only cross-site scripting sanitizer for HTML, MathML, and SVG. Prior to 3.4.7, DOMPurify IN_PLACE…",
       "url": "https://scout.docker.com/v/DHI-re5c-hkrs-jg4j-xghu",
       "released": "2026-11-11T16:37:46Z",
-      "updated": "2026-12-01T00:37:43Z",
+      "updated": "2026-12-01T14:36:03Z",
       "cves": [
         "CVE-2026-49978"
       ],
@@ -35125,7 +35475,7 @@
       "title": "DOMPurify before 3.4.0 contains a logic error in the ADD_TAGS function where short-circuit evaluation allows forbidden…",
       "url": "https://scout.docker.com/v/DHI-ddbw-ulav-va2q-srtk",
       "released": "2026-11-11T16:39:06Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65903"
       ],
@@ -35141,7 +35491,7 @@
       "title": "DOMPurify before 3.3.2 contains a mutation-XSS vulnerability when sanitized HTML is reinserted into special parsing…",
       "url": "https://scout.docker.com/v/DHI-gfxf-i535-w6kx-3lo6",
       "released": "2026-11-11T16:39:06Z",
-      "updated": "2026-12-01T00:34:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-65914"
       ],
@@ -35157,7 +35507,7 @@
       "title": "DOMPurify before 3.3.2 contains a URI validation bypass vulnerability when ADD_ATTR is provided as a predicate function…",
       "url": "https://scout.docker.com/v/DHI-qypd-pxa6-uqbe-ikbs",
       "released": "2026-11-11T16:39:06Z",
-      "updated": "2026-12-01T00:37:43Z",
+      "updated": "2026-12-01T14:36:03Z",
       "cves": [
         "CVE-2026-65912"
       ],
@@ -35173,7 +35523,7 @@
       "title": "DOMPurify before 3.3.2 contains a prototype pollution vulnerability in USE_PROFILES mode that allows attackers to…",
       "url": "https://scout.docker.com/v/DHI-sxkd-xsj6-g77w-sfd5",
       "released": "2026-11-11T16:39:06Z",
-      "updated": "2026-12-01T00:37:43Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-65913"
       ],
@@ -35189,7 +35539,7 @@
       "title": "DOMPurify before 3.4.12 fails to execute afterSanitizeElements hook for custom elements allowed via…",
       "url": "https://scout.docker.com/v/DHI-z4qe-2rxg-twgh-kvnv",
       "released": "2026-11-11T16:39:06Z",
-      "updated": "2026-12-01T00:37:43Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-66010"
       ],
@@ -36617,7 +36967,7 @@
       "title": "In Apache Thrift 0.9.3 to 0.13.0, malicious RPC clients could send short messages which would result in a large memory…",
       "url": "https://scout.docker.com/v/DHI-4jnf-2yg4-isn7-6wae",
       "released": "2026-11-11T16:54:20Z",
-      "updated": "2026-11-25T03:07:46Z",
+      "updated": "2026-12-01T14:07:50Z",
       "cves": [
         "CVE-2020-13949"
       ],
@@ -36969,7 +37319,7 @@
       "title": "Allocation of resources without limits or throttling in .NET Framework allows an unauthorized attacker to deny service…",
       "url": "https://scout.docker.com/v/DHI-3sau-xpfu-avpx-ixwj",
       "released": "2026-11-11T16:59:50Z",
-      "updated": "2026-11-25T02:58:55Z",
+      "updated": "2026-11-29T15:09:29Z",
       "cves": [
         "CVE-2026-50648"
       ],
@@ -36980,11 +37330,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in dotnet8-runtime 8.0.29-r0",
+          "t": "Fixed in dotnet10-runtime 10.0.10-r0",
           "u": null
         },
         {
-          "t": "Fixed in dotnet9-runtime 9.0.18-r0",
+          "t": "Fixed in dotnet10-runtime 10.0.10-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in dotnet8-runtime 8.0.29-r0",
           "u": null
         }
       ],
@@ -38823,7 +39177,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-4ugr-acfz-qker-4dkv",
       "released": "2026-11-11T17:00:58Z",
-      "updated": "2026-11-24T17:31:49Z",
+      "updated": "2026-11-28T12:41:02Z",
       "cves": [
         "CVE-2026-70196"
       ],
@@ -38858,7 +39212,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-5nni-zkf4-tfll-garh",
       "released": "2026-11-11T17:00:58Z",
-      "updated": "2026-11-24T17:31:41Z",
+      "updated": "2026-11-28T12:40:58Z",
       "cves": [
         "CVE-2026-70188"
       ],
@@ -38893,7 +39247,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-bkpl-epzz-4xd5-l5f7",
       "released": "2026-11-11T17:00:58Z",
-      "updated": "2026-11-24T17:31:26Z",
+      "updated": "2026-11-28T12:22:24Z",
       "cves": [
         "CVE-2026-70181"
       ],
@@ -39005,7 +39359,7 @@
       "title": "Improper link resolution before file access ('link following') in .NET allows an authorized attacker to elevate…",
       "url": "https://scout.docker.com/v/DHI-sesz-5jew-bbkg-rolt",
       "released": "2026-11-11T17:00:58Z",
-      "updated": "2026-11-27T16:33:42Z",
+      "updated": "2026-11-29T12:12:26Z",
       "cves": [
         "CVE-2026-96231"
       ],
@@ -39088,7 +39442,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-ikj7-l3mg-xa7j-hbce",
       "released": "2026-11-11T17:01:18Z",
-      "updated": "2026-11-27T04:25:41Z",
+      "updated": "2026-11-28T12:41:06Z",
       "cves": [
         "CVE-2026-88092"
       ],
@@ -39255,7 +39609,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-kddo-we3l-vqgm-eh4f",
       "released": "2026-11-11T17:01:34Z",
-      "updated": "2026-11-24T17:31:31Z",
+      "updated": "2026-11-28T12:22:30Z",
       "cves": [
         "CVE-2026-70183"
       ],
@@ -39338,7 +39692,7 @@
       "title": "## Executive summary",
       "url": "https://scout.docker.com/v/DHI-fqaf-hctz-vjur-t5ex",
       "released": "2026-11-11T17:01:51Z",
-      "updated": "2026-11-24T17:31:35Z",
+      "updated": "2026-11-28T12:40:53Z",
       "cves": [
         "CVE-2026-70186"
       ],
@@ -39522,7 +39876,7 @@
       "title": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
       "url": "https://scout.docker.com/v/DHI-copp-5bbh-tjgw-4xai",
       "released": "2026-11-11T17:02:28Z",
-      "updated": "2026-11-24T09:31:59Z",
+      "updated": "2026-11-29T15:09:32Z",
       "cves": [
         "CVE-2026-96958"
       ],
@@ -39536,15 +39890,15 @@
       ],
       "fix": [
         {
+          "t": "Fixed in dotnet10-runtime 10.0.14-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in dotnet10-runtime 10.0.13-r0",
+          "u": null
+        },
+        {
           "t": "Fixed in dotnet10-sdk 10.0.303-r1",
-          "u": null
-        },
-        {
-          "t": "Fixed in dotnet8-runtime 8.0.32-r0",
-          "u": null
-        },
-        {
-          "t": "Fixed in dotnet8-runtime 8.0.32-r0",
           "u": null
         }
       ],
@@ -39627,6 +39981,29 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "CVE-2026-110697",
+      "src": "cvelistv5",
+      "vendor": "Project Quay",
+      "title": "Quay: quay: sql like wildcard injection in robot listing leaks cross-tenant robot tokens",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-110697",
+      "released": "2026-11-11T17:06:13Z",
+      "updated": "2026-11-23T22:16:45Z",
+      "cves": [
+        "CVE-2026-110697"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.9,
+      "products": [
+        "Project Quay quay",
+        "Red Hat mirror registry for Red Hat OpenShift 2.0",
+        "Red Hat Red Hat Quay 3.10",
+        "Red Hat Red Hat Quay 3.12",
+        "Red Hat Red Hat Quay 3.14",
+        "Red Hat Red Hat Quay 3.15"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "RHSA-2026:99073",
@@ -40217,7 +40594,7 @@
       "title": "HttpClient based on the classic i/o model fails to correctly release the underlying connection back to the connection…",
       "url": "https://scout.docker.com/v/DHI-i6oo-qaxr-w2e4-pzlu",
       "released": "2026-11-11T17:16:16Z",
-      "updated": "2026-12-01T00:24:46Z",
+      "updated": "2026-12-01T17:42:01Z",
       "cves": [
         "CVE-2026-64607"
       ],
@@ -40238,7 +40615,7 @@
       "title": "A TraceQL query in Grafana Tempo with a large exemplars hint value can cause the Tempo instance to allocate an…",
       "url": "https://scout.docker.com/v/DHI-cnzw-2e5u-h4bp-5imj",
       "released": "2026-11-11T17:17:41Z",
-      "updated": "2026-11-30T14:31:45Z",
+      "updated": "2026-12-01T14:10:03Z",
       "cves": [
         "CVE-2026-27878"
       ],
@@ -40835,7 +41212,7 @@
       "title": "Billy is an interface filesystem abstraction for Go. Prior to 5.9.0, multiple path traversal issues exist across…",
       "url": "https://scout.docker.com/v/DHI-2fep-mc7h-kxev-4kko",
       "released": "2026-11-11T17:24:30Z",
-      "updated": "2026-11-27T13:31:27Z",
+      "updated": "2026-11-29T15:09:59Z",
       "cves": [
         "CVE-2026-44973"
       ],
@@ -40857,7 +41234,7 @@
           "u": null
         },
         {
-          "t": "Fixed in trivy-dev 0.70.0-r1",
+          "t": "Fixed in scout-sbom-indexer-dev 1.20.4-r2",
           "u": null
         }
       ],
@@ -42509,7 +42886,7 @@
       "title": "The author has archived the GitHub repository and mentions deprecation in",
       "url": "https://scout.docker.com/v/DHI-a3t7-wzur-pjay-7fs4",
       "released": "2026-11-11T17:53:18Z",
-      "updated": "2026-11-28T09:29:11Z",
+      "updated": "2026-12-01T13:57:10Z",
       "products": [
         "Docker Hardened Images: teleport-17",
         "Docker Hardened Images: teleport-17-dev",
@@ -43262,7 +43639,7 @@
       "title": "file-type detects the file type of a file, stream, or data. From 20.0.0 to 21.3.1, a crafted ZIP file can trigger…",
       "url": "https://scout.docker.com/v/DHI-q7fw-dial-5nna-pzpt",
       "released": "2026-11-11T18:12:48Z",
-      "updated": "2026-11-26T14:50:24Z",
+      "updated": "2026-12-01T14:49:56Z",
       "cves": [
         "CVE-2026-32630"
       ],
@@ -43645,7 +44022,7 @@
       "title": "Out-of-bounds write possible in Git when git-merge(1) used on tag with more than two GPG signatures",
       "url": "https://scout.docker.com/v/DHI-4aak-rmbh-jmwt-7ueu",
       "released": "2026-11-11T18:18:24Z",
-      "updated": "2026-12-01T09:36:06Z",
+      "updated": "2026-12-01T17:35:16Z",
       "cves": [
         "CVE-2026-114467"
       ],
@@ -43675,7 +44052,7 @@
       "title": "Affected versions of Git have a heap buffer overflow in the three-way merge",
       "url": "https://scout.docker.com/v/DHI-j3aq-eg6h-4chc-kjcz",
       "released": "2026-11-11T18:18:24Z",
-      "updated": "2026-12-01T09:36:06Z",
+      "updated": "2026-12-01T17:35:16Z",
       "cves": [
         "CVE-2026-105437"
       ],
@@ -43705,7 +44082,7 @@
       "title": "Git is a fast, scalable, distributed revision control system with an unusually rich command set that provides both…",
       "url": "https://scout.docker.com/v/DHI-puim-lxki-z3po-daep",
       "released": "2026-11-11T18:18:24Z",
-      "updated": "2026-12-01T09:36:06Z",
+      "updated": "2026-12-01T17:35:16Z",
       "cves": [
         "CVE-2026-111760"
       ],
@@ -43735,7 +44112,7 @@
       "title": "Arbitrary data can be read or written through git-fast-import(1) and git-fast-export(1) features not marked unsafe",
       "url": "https://scout.docker.com/v/DHI-qulb-dotz-kuaa-qxub",
       "released": "2026-11-11T18:18:24Z",
-      "updated": "2026-12-01T09:36:06Z",
+      "updated": "2026-12-01T17:35:16Z",
       "cves": [
         "CVE-2026-114466"
       ],
@@ -45739,7 +46116,7 @@
       "title": "This is a follow up to CVE-2026-22030 to address related CSRF flows in unstable RSC code paths.",
       "url": "https://scout.docker.com/v/DHI-qal6-g25c-oxch-uneq",
       "released": "2026-11-11T18:40:10Z",
-      "updated": "2026-11-28T16:32:23Z",
+      "updated": "2026-12-01T17:42:01Z",
       "products": [
         "Docker Hardened Images: jaeger-fips",
         "Docker Hardened Images: jaeger-fips-dev"
@@ -46264,7 +46641,7 @@
       "title": "This affects versions of the package bn.js before 5.2.3. Calling maskn(0) on any BN instance corrupts the internal…",
       "url": "https://scout.docker.com/v/DHI-2nrj-75qz-vha5-5p55",
       "released": "2026-11-11T18:48:41Z",
-      "updated": "2026-12-01T00:33:36Z",
+      "updated": "2026-12-01T14:31:09Z",
       "cves": [
         "CVE-2026-2739"
       ],
@@ -47174,7 +47551,7 @@
       "title": "extract-zip does not validate symlink targets when extracting zip archives. When processing a malicious zip file…",
       "url": "https://scout.docker.com/v/DHI-wkf4-uptu-wuyp-cpim",
       "released": "2026-11-11T18:51:16Z",
-      "updated": "2026-11-24T11:28:13Z",
+      "updated": "2026-12-01T15:05:48Z",
       "cves": [
         "CVE-2026-56876"
       ],
@@ -47191,7 +47568,7 @@
       "title": "extract-zip through 2.0.1 containment-checks only the parent directory of each archive entry and never the entry's own…",
       "url": "https://scout.docker.com/v/DHI-z6ph-u2gh-aemu-otwy",
       "released": "2026-11-11T18:51:16Z",
-      "updated": "2026-11-24T11:28:29Z",
+      "updated": "2026-12-01T15:39:39Z",
       "cves": [
         "CVE-2026-19693"
       ],
@@ -47381,7 +47758,7 @@
       "title": "tRPC allows users to build and consume fully typesafe APIs without schemas or code generation. Starting in version…",
       "url": "https://scout.docker.com/v/DHI-3x4i-7caq-vhgd-4nzu",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2025-68130"
       ],
@@ -47486,7 +47863,7 @@
       "title": "Type confusion regarding input of PostgreSQL ctid data type selectivity estimator allows an object creator to view a…",
       "url": "https://scout.docker.com/v/DHI-6tun-cubd-4fmi-mdc6",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-27T08:25:51Z",
+      "updated": "2026-12-01T12:51:49Z",
       "cves": [
         "CVE-2026-14668"
       ],
@@ -47714,7 +48091,7 @@
       "title": "Vitest is a testing framework powered by Vite. From 2.1.0 until 4.1.11 and 5.0.0-rc.2, the public mockerPlugin and…",
       "url": "https://scout.docker.com/v/DHI-fzsl-7opr-lbtt-gtcf",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-24T13:18:13Z",
+      "updated": "2026-12-01T12:48:13Z",
       "cves": [
         "CVE-2026-84373"
       ],
@@ -47730,7 +48107,7 @@
       "title": "Heap buffer overflow in PostgreSQL to_char(timestamptz) allows the party choosing the timezone to execute arbitrary…",
       "url": "https://scout.docker.com/v/DHI-g36h-o4xw-hato-6kio",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-28T01:27:03Z",
+      "updated": "2026-12-01T12:51:52Z",
       "cves": [
         "CVE-2026-14669"
       ],
@@ -48075,7 +48452,7 @@
       "title": "Heap buffer overflow in PostgreSQL plperl return of a tied hash allows the function owner to execute arbitrary code as…",
       "url": "https://scout.docker.com/v/DHI-oj6n-zy7s-n6bq-ktpe",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-25T17:06:32Z",
+      "updated": "2026-12-01T13:28:12Z",
       "cves": [
         "CVE-2026-14670"
       ],
@@ -48124,7 +48501,7 @@
       "title": "Type confusion in PostgreSQL module \"refint\" allows an object creator to execute arbitrary code as the operating system…",
       "url": "https://scout.docker.com/v/DHI-pjn7-dhbp-feqz-jmap",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-11-25T17:18:04Z",
+      "updated": "2026-12-01T12:52:02Z",
       "cves": [
         "CVE-2026-14671"
       ],
@@ -48867,7 +49244,7 @@
       "title": "HAProxy through 3.4.0, fixed in commit 9a6d1fe, contains a null pointer dereference vulnerability in…",
       "url": "https://scout.docker.com/v/DHI-ekm4-is3x-mopo-hamv",
       "released": "2026-11-11T18:54:50Z",
-      "updated": "2026-11-23T17:23:13Z",
+      "updated": "2026-12-01T19:31:36Z",
       "cves": [
         "CVE-2026-55204"
       ],
@@ -49167,7 +49544,7 @@
       "title": "An issue was discovered in HAProxy before 3.3.6. The HTTP/3 parser does not check that the received body length matches…",
       "url": "https://scout.docker.com/v/DHI-necn-svaz-rajj-2a24",
       "released": "2026-11-11T18:54:50Z",
-      "updated": "2026-11-23T17:23:13Z",
+      "updated": "2026-12-01T19:23:49Z",
       "cves": [
         "CVE-2026-33555"
       ],
@@ -49457,7 +49834,7 @@
       "title": "HAProxy through 3.4.0, fixed in commit 5985276, contains an integer overflow vulnerability in the fcgi_conn structure's…",
       "url": "https://scout.docker.com/v/DHI-uva3-4irh-kadh-zbzn",
       "released": "2026-11-11T18:54:50Z",
-      "updated": "2026-11-23T17:23:13Z",
+      "updated": "2026-12-01T19:30:20Z",
       "cves": [
         "CVE-2026-55203"
       ],
@@ -49522,12 +49899,22 @@
       "title": "In OpenSSH before 10.3, a file downloaded by scp may be installed setuid or setgid, an outcome contrary to some users'…",
       "url": "https://scout.docker.com/v/DHI-wda4-4hjz-k2zl-snxy",
       "released": "2026-11-11T18:54:50Z",
-      "updated": "2026-11-24T23:54:34Z",
+      "updated": "2026-11-29T12:29:09Z",
       "cves": [
         "CVE-2026-35385"
       ],
       "products": [
         "Docker Hardened Images: openssh"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssh 10.3_p1-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssh 1:10.0p1-7+deb13u4+dhi1",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -49962,7 +50349,7 @@
       "title": "Kysely is a type-safe TypeScript SQL query builder. From 0.26.0 to 0.28.16, DefaultQueryCompiler.visitJSONPathLeg does…",
       "url": "https://scout.docker.com/v/DHI-2bkg-l3cz-lljx-3taw",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-44635"
       ],
@@ -49978,7 +50365,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.4.0 to before 15.5.16 and 16.2.5, App…",
       "url": "https://scout.docker.com/v/DHI-2tz5-nj4g-s3yl-3mij",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-44581"
       ],
@@ -49994,7 +50381,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 14.1.1 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-4bq4-63ra-lv32-3tkg",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-64649"
       ],
@@ -50010,7 +50397,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. Starting in version 10.0.0 and prior to version…",
       "url": "https://scout.docker.com/v/DHI-4lt6-fjnn-w7x3-uvo5",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-27980"
       ],
@@ -50026,7 +50413,7 @@
       "title": "A vulnerability in the underlying `libheif` library used by `sharp` which Next.js uses for image optimization can lead…",
       "url": "https://scout.docker.com/v/DHI-7cf2-cbzm-6uz4-wuqp",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T18:51:27Z",
+      "updated": "2026-12-01T14:31:09Z",
       "products": [
         "Docker Hardened Images: homepage",
         "Docker Hardened Images: langfuse-2",
@@ -50041,7 +50428,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 12.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-awea-ff45-dcmd-lisx",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-64647"
       ],
@@ -50092,7 +50479,7 @@
       "title": "ajv (Another JSON Schema Validator) before 8.18.0 is vulnerable to Regular Expression Denial of Service (ReDoS) when…",
       "url": "https://scout.docker.com/v/DHI-bxbc-j4uq-5srp-nzci",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-28T08:30:20Z",
+      "updated": "2026-12-01T14:42:11Z",
       "cves": [
         "CVE-2025-69873"
       ],
@@ -50112,7 +50499,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 12.2.0 to before 15.5.16 and 16.2.5…",
       "url": "https://scout.docker.com/v/DHI-cxh6-cyzt-3ebv-6frs",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-44573"
       ],
@@ -50128,7 +50515,7 @@
       "title": "Kysely is a type-safe TypeScript SQL query builder. Prior to version 0.28.14, Kysely's…",
       "url": "https://scout.docker.com/v/DHI-drob-x24u-wong-wars",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-33468"
       ],
@@ -50179,7 +50566,7 @@
       "title": "Rollup is a module bundler for JavaScript. Versions prior to 2.80.0, 3.30.0, and 4.59.0 of the Rollup module bundler…",
       "url": "https://scout.docker.com/v/DHI-el4j-kchk-hs6u-euz7",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-27606"
       ],
@@ -50195,7 +50582,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 14.2.0 to before 15.5.16 and 16.2.5…",
       "url": "https://scout.docker.com/v/DHI-fbla-6qae-27wk-uayq",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-44576"
       ],
@@ -50227,7 +50614,7 @@
       "title": "A vulnerability affects certain React Server Components packages for versions 19.x and frameworks that use the affected…",
       "url": "https://scout.docker.com/v/DHI-gxny-coo5-3pf6-mdfk",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "products": [
         "Docker Hardened Images: langfuse-2"
       ],
@@ -50240,7 +50627,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-jckv-oyx4-weaf-wcqf",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:47:01Z",
       "products": [
         "Docker Hardened Images: langfuse-2"
       ],
@@ -50271,7 +50658,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 12.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-k3wp-ml3w-jelr-o5br",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-64648"
       ],
@@ -50287,7 +50674,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.4.13 to before 15.5.16 and 16.2.5…",
       "url": "https://scout.docker.com/v/DHI-mfm3-ca5i-pdxk-2xll",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-44578"
       ],
@@ -50303,7 +50690,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 12.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-mgbd-slp3-hjir-t72t",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-64643"
       ],
@@ -50319,7 +50706,7 @@
       "title": "Serialize JavaScript to a superset of JSON that includes regular expressions and functions. Prior to version 7.0.5…",
       "url": "https://scout.docker.com/v/DHI-ncwv-fxvn-yl24-fwcj",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:47:01Z",
       "cves": [
         "CVE-2026-34043"
       ],
@@ -50335,7 +50722,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 12.2.0 to before 15.5.16 and 16.2.5, an…",
       "url": "https://scout.docker.com/v/DHI-njuq-rttf-acxe-4bm7",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-44572"
       ],
@@ -50386,7 +50773,7 @@
       "title": "Kysely is a type-safe TypeScript SQL query builder. Versions up to and including 0.28.11 has a SQL injection…",
       "url": "https://scout.docker.com/v/DHI-pakl-3vpo-tgiu-2pyp",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-32763"
       ],
@@ -50402,7 +50789,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 13.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-pleo-e34x-2rx6-dfub",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-64646"
       ],
@@ -50418,7 +50805,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 10.0.0 to before 15.5.16 and 16.2.5, when…",
       "url": "https://scout.docker.com/v/DHI-q3ne-oq3e-kkaw-kpkm",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-44577"
       ],
@@ -50455,7 +50842,7 @@
       "title": "A vulnerability affects certain React Server Components packages for versions 19.x and frameworks that use the affected…",
       "url": "https://scout.docker.com/v/DHI-rei4-ik3e-vyn4-3ahr",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "products": [
         "Docker Hardened Images: langfuse-2"
       ],
@@ -50468,7 +50855,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 12.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-rzik-zkhs-hea5-ce6b",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-64645"
       ],
@@ -50484,7 +50871,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.0.0 until 15.5.28 and 16.4.1, crafted…",
       "url": "https://scout.docker.com/v/DHI-s764-pl5i-oev2-2cgs",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-26T18:04:56Z",
+      "updated": "2026-12-01T18:42:31Z",
       "cves": [
         "CVE-2026-94482"
       ],
@@ -50505,7 +50892,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.4.0 until 15.5.24 and 16.3.3, Next.js…",
       "url": "https://scout.docker.com/v/DHI-t6m6-fmxn-2vmq-mriy",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T18:52:03Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-75604"
       ],
@@ -50523,7 +50910,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.4.6 to before 15.5.16 and 16.2.5, React…",
       "url": "https://scout.docker.com/v/DHI-tajy-4rot-uatc-4ed3",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-44582"
       ],
@@ -50539,7 +50926,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. Starting in version 9.5.0 and prior to versions…",
       "url": "https://scout.docker.com/v/DHI-tvuu-tvow-gkgo-tdri",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-29057"
       ],
@@ -50555,7 +50942,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. In versions 13.0.0 through 15.5.20 and 16.0.0…",
       "url": "https://scout.docker.com/v/DHI-uw3x-a63n-vkqg-2hdg",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "cves": [
         "CVE-2026-64641"
       ],
@@ -50604,7 +50991,7 @@
       "title": "A denial of service vulnerability exists in self-hosted Next.js applications that have `remotePatterns` configured for…",
       "url": "https://scout.docker.com/v/DHI-xgh6-jxm5-gmk4-7krg",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2025-59471"
       ],
@@ -50655,7 +51042,7 @@
       "title": "A vulnerability affects certain React Server Components packages for versions 19.0.x, 19.1.x, and 19.2.x and frameworks…",
       "url": "https://scout.docker.com/v/DHI-yeo5-owuc-6347-7mli",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:44:54Z",
       "products": [
         "Docker Hardened Images: langfuse-2"
       ],
@@ -50668,7 +51055,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.0.0 to before 15.5.16 and 16.2.5…",
       "url": "https://scout.docker.com/v/DHI-yud2-3bcp-wraw-qzcv",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-11-24T07:09:10Z",
+      "updated": "2026-12-01T12:39:25Z",
       "cves": [
         "CVE-2026-44580"
       ],
@@ -51209,7 +51596,7 @@
       "title": "multer is a Node.js middleware for handling multipart/form-data uploads. In versions 2.2.0 through 2.3.0, when a…",
       "url": "https://scout.docker.com/v/DHI-dlxg-zrqi-4jc3-hp7n",
       "released": "2026-11-11T19:00:00Z",
-      "updated": "2026-11-26T14:39:02Z",
+      "updated": "2026-12-01T14:42:11Z",
       "cves": [
         "CVE-2026-88932"
       ],
@@ -51843,7 +52230,7 @@
       "title": "A malicious X server could send malformed RECORD EnableContext reolies that can cause a X client using…",
       "url": "https://scout.docker.com/v/DHI-tqcl-vpr5-t53i-scfx",
       "released": "2026-11-11T19:00:00Z",
-      "updated": "2026-12-01T05:21:49Z",
+      "updated": "2026-12-01T15:44:33Z",
       "cves": [
         "CVE-2026-109088"
       ],
@@ -51881,7 +52268,7 @@
       "title": "multer is a middleware for Node.js that handles multipart/form-data file uploads. In versions from 2.0.0 before 2.5.0…",
       "url": "https://scout.docker.com/v/DHI-u4yb-k5kc-4kle-hvdn",
       "released": "2026-11-11T19:00:00Z",
-      "updated": "2026-11-26T14:50:24Z",
+      "updated": "2026-12-01T14:51:06Z",
       "cves": [
         "CVE-2026-113872"
       ],
@@ -52687,12 +53074,22 @@
       "title": "OpenSSH before 10.3 can use unintended ECDSA algorithms. Listing of any ECDSA algorithm in PubkeyAcceptedAlgorithms or…",
       "url": "https://scout.docker.com/v/DHI-ukmt-5xrg-k3fh-djhn",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-11-24T23:54:34Z",
+      "updated": "2026-11-29T12:29:17Z",
       "cves": [
         "CVE-2026-35387"
       ],
       "products": [
         "Docker Hardened Images: openssh"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssh 10.3_p1-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssh 1:10.0p1-7+deb13u4+dhi1",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -52719,12 +53116,22 @@
       "title": "In OpenSSH before 10.3, command execution can occur via shell metacharacters in a username within a command line. This…",
       "url": "https://scout.docker.com/v/DHI-wxof-hgum-wdcp-nyrg",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-11-24T23:54:34Z",
+      "updated": "2026-11-29T12:29:14Z",
       "cves": [
         "CVE-2026-35386"
       ],
       "products": [
         "Docker Hardened Images: openssh"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssh 10.3_p1-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssh 1:10.0p1-7+deb13u4+dhi1",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -53452,7 +53859,7 @@
       "title": "Impact:",
       "url": "https://scout.docker.com/v/DHI-dp4l-3avm-g2vl-dwyh",
       "released": "2026-11-11T19:07:25Z",
-      "updated": "2026-11-24T12:26:58Z",
+      "updated": "2026-12-01T14:38:13Z",
       "cves": [
         "CVE-2026-4867"
       ],
@@ -53468,7 +53875,7 @@
       "title": "path-to-regexp turns path strings into a regular expressions. In certain cases, path-to-regexp will output a regular…",
       "url": "https://scout.docker.com/v/DHI-yagg-hzjr-urit-sokz",
       "released": "2026-11-11T19:07:25Z",
-      "updated": "2026-11-24T12:26:58Z",
+      "updated": "2026-12-01T14:39:09Z",
       "cves": [
         "CVE-2024-52798"
       ],
@@ -54498,7 +54905,7 @@
       "title": "JavaScript is vulnerable to prototype pollution in Mafintosh's protocol-buffers-schema Version 3.6.0, where an attacker…",
       "url": "https://scout.docker.com/v/DHI-nbsh-bgck-quuy-oy4n",
       "released": "2026-11-11T19:10:43Z",
-      "updated": "2026-12-01T00:32:52Z",
+      "updated": "2026-12-01T15:22:19Z",
       "cves": [
         "CVE-2026-5758"
       ],
@@ -54629,7 +55036,7 @@
       "title": "MapLibre GL JS is an interactive vector tile map library for web browsers. Prior to 6.4.1, DOM.sanitize() in…",
       "url": "https://scout.docker.com/v/DHI-n3wb-r25h-omru-uu6c",
       "released": "2026-11-11T19:11:06Z",
-      "updated": "2026-11-24T11:27:40Z",
+      "updated": "2026-12-01T17:35:16Z",
       "cves": [
         "CVE-2026-85061"
       ],
@@ -55224,7 +55631,7 @@
       "title": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.43.0, the otlp HTTP exporters…",
       "url": "https://scout.docker.com/v/DHI-hxar-kh6a-ipbx-o6kq",
       "released": "2026-11-11T19:16:44Z",
-      "updated": "2026-11-25T09:27:39Z",
+      "updated": "2026-12-01T14:03:49Z",
       "cves": [
         "CVE-2026-39882"
       ],
@@ -55594,7 +56001,7 @@
       "title": "In FasterXML jackson-databind before 2.13.4, resource exhaustion can occur because of a lack of a check in…",
       "url": "https://scout.docker.com/v/DHI-5ouh-5fu4-55ml-n6vh",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:00:01Z",
+      "updated": "2026-12-01T12:27:00Z",
       "cves": [
         "CVE-2022-42004"
       ],
@@ -55647,7 +56054,7 @@
       "title": "In Eclipse Jetty versions 9.4.0 thru 9.4.46, and 10.0.0 thru 10.0.9, and 11.0.0 thru 11.0.9 versions, the parsing of…",
       "url": "https://scout.docker.com/v/DHI-dncn-regc-in7t-lig6",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:00:01Z",
+      "updated": "2026-12-01T12:27:45Z",
       "cves": [
         "CVE-2022-2047"
       ],
@@ -55716,7 +56123,7 @@
       "title": "Those using Woodstox to parse XML data may be vulnerable to Denial of Service attacks (DOS) if DTD support is enabled…",
       "url": "https://scout.docker.com/v/DHI-ntew-7qph-plc2-466c",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:08:51Z",
+      "updated": "2026-12-01T12:35:05Z",
       "cves": [
         "CVE-2022-40152"
       ],
@@ -55737,7 +56144,7 @@
       "title": "Prior to Apache Commons Net 3.9.0, Net's FTP client trusts the host from PASV response by default. A malicious server…",
       "url": "https://scout.docker.com/v/DHI-rlm3-jdon-laiw-rifq",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:08:51Z",
+      "updated": "2026-12-01T12:35:50Z",
       "cves": [
         "CVE-2021-37533"
       ],
@@ -55758,7 +56165,7 @@
       "title": "GzipSource does not handle an exception that might be raised when parsing a malformed gzip buffer. This may lead to…",
       "url": "https://scout.docker.com/v/DHI-rnru-2bbi-t6ei-fed5",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:08:51Z",
+      "updated": "2026-12-01T11:27:46Z",
       "cves": [
         "CVE-2023-3635"
       ],
@@ -55811,7 +56218,7 @@
       "title": "In FasterXML jackson-databind before versions 2.13.4.1 and 2.12.17.1, resource exhaustion can occur because of a lack…",
       "url": "https://scout.docker.com/v/DHI-vpgg-m64l-rf4o-rei3",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-11-25T03:00:01Z",
+      "updated": "2026-12-01T12:36:31Z",
       "cves": [
         "CVE-2022-42003"
       ],
@@ -56629,7 +57036,7 @@
       "title": "A buffer overread caused by casting a negative integer to CARD32 in XvQueryImageAttributes in X.Org X Server before…",
       "url": "https://scout.docker.com/v/DHI-2amq-6ri3-2e2g-752t",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:02:41Z",
       "cves": [
         "CVE-2026-109903"
       ],
@@ -56645,7 +57052,7 @@
       "title": "Incorrectly handled negative sizes when processing ProcXvShmPutImage requests in the X.Org xwayland before 24.1.15 and…",
       "url": "https://scout.docker.com/v/DHI-337g-553t-xybi-47u6",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:02:41Z",
       "cves": [
         "CVE-2026-109092"
       ],
@@ -56693,7 +57100,7 @@
       "title": "A buffer overread caused by an integer-overflow in Proc/SProcXResQueryClientIds in X.Org xwayland before 24.1.15 and X…",
       "url": "https://scout.docker.com/v/DHI-5n5t-squr-26ck-gr3u",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:10:56Z",
       "cves": [
         "CVE-2026-109904"
       ],
@@ -56775,7 +57182,7 @@
       "title": "A buffer overflow in handling EDID Display-Range descriptors in X.Org xwayland before 24.1.15 and X Server before…",
       "url": "https://scout.docker.com/v/DHI-ck7i-x7rj-a5re-wvy5",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:02:41Z",
       "cves": [
         "CVE-2026-109091"
       ],
@@ -56807,7 +57214,7 @@
       "title": "A stack buffer overflow in ProcXTestFakeInput DeviceValuator handling in X.Org xwayland before 24.1.15 and X server…",
       "url": "https://scout.docker.com/v/DHI-dpxn-vvgw-3b7s-gpmu",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:10:56Z",
       "cves": [
         "CVE-2026-109093"
       ],
@@ -56839,7 +57246,7 @@
       "title": "Incorrect handling of negative returns from ddQueryImageAttributes() when processing XvPutImage requests in X.Org…",
       "url": "https://scout.docker.com/v/DHI-ejfq-yhgp-meet-lmnr",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:02:41Z",
       "cves": [
         "CVE-2026-109096"
       ],
@@ -56983,7 +57390,7 @@
       "title": "A integer overflow in glamor Xv Image Size handling in X.Org xwayland before 24.1.15 and X server before 21.1.26 could…",
       "url": "https://scout.docker.com/v/DHI-q3qv-aopm-x7kg-fcke",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:02:41Z",
       "cves": [
         "CVE-2026-109095"
       ],
@@ -57015,7 +57422,7 @@
       "title": "A integer overflow that can lead to a buffer overrread in the XRes QueryResourceBytes Swap Path in the X.Org xwayland…",
       "url": "https://scout.docker.com/v/DHI-svpv-5w2d-p7f3-d2we",
       "released": "2026-11-11T19:26:06Z",
-      "updated": "2026-11-23T23:56:05Z",
+      "updated": "2026-12-01T18:10:56Z",
       "cves": [
         "CVE-2026-109094"
       ],
@@ -57231,7 +57638,7 @@
       "title": "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. From 17.0.0 until…",
       "url": "https://scout.docker.com/v/DHI-gldg-g7yy-ifsr-haw5",
       "released": "2026-11-11T19:27:42Z",
-      "updated": "2026-11-27T11:08:20Z",
+      "updated": "2026-12-01T15:13:56Z",
       "cves": [
         "CVE-2026-115895"
       ],
@@ -57450,7 +57857,7 @@
       "title": "OGNL is an Object Graph Navigation Library for Java. Prior to 3.4.13, the optional stricter-invocation mode in…",
       "url": "https://scout.docker.com/v/DHI-sllj-gytt-2hgl-bkwr",
       "released": "2026-11-11T19:27:42Z",
-      "updated": "2026-12-01T05:30:44Z",
+      "updated": "2026-12-01T17:09:36Z",
       "cves": [
         "CVE-2026-113730"
       ],
@@ -57469,7 +57876,7 @@
       "title": "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. Prior to 21.0.0, Happy…",
       "url": "https://scout.docker.com/v/DHI-tj5a-yei3-fwv5-3iun",
       "released": "2026-11-11T19:27:42Z",
-      "updated": "2026-11-27T11:09:01Z",
+      "updated": "2026-12-01T15:31:08Z",
       "cves": [
         "CVE-2026-118660"
       ],
@@ -58660,7 +59067,7 @@
       "title": "Improper Validation of Certificate with Host Mismatch vulnerability in Apache Thrift.",
       "url": "https://scout.docker.com/v/DHI-2gqp-sfsb-kcu4-npwk",
       "released": "2026-11-11T19:35:05Z",
-      "updated": "2026-11-25T03:07:46Z",
+      "updated": "2026-12-01T14:06:02Z",
       "cves": [
         "CVE-2026-41603"
       ],
@@ -59853,7 +60260,7 @@
       "title": "The package com.h2database:h2 from 1.4.198 and before 2.0.202 are vulnerable to XML External Entity (XXE) Injection via…",
       "url": "https://scout.docker.com/v/DHI-xh2r-iske-imnt-x7mb",
       "released": "2026-11-11T19:44:20Z",
-      "updated": "2026-11-27T11:20:58Z",
+      "updated": "2026-11-28T09:35:36Z",
       "cves": [
         "CVE-2021-23463"
       ],
@@ -60418,7 +60825,7 @@
       "title": "Path traversal vulnerability in Apache FreeMarker template loading mechanism, if the attacker can specify an arbitrary…",
       "url": "https://scout.docker.com/v/DHI-7r5y-wn4d-dfqj-y44s",
       "released": "2026-11-11T19:53:46Z",
-      "updated": "2026-12-01T00:20:30Z",
+      "updated": "2026-12-01T17:42:01Z",
       "cves": [
         "CVE-2026-84939"
       ],
@@ -61415,7 +61822,7 @@
       "title": "In mongo-express 1.0.2, /admin allows CSRF, as demonstrated by deletion of a Collection.",
       "url": "https://scout.docker.com/v/DHI-3kge-mu4i-fegs-lcjo",
       "released": "2026-11-11T20:00:57Z",
-      "updated": "2026-11-24T21:54:41Z",
+      "updated": "2026-12-01T12:50:57Z",
       "cves": [
         "CVE-2023-52555"
       ],
@@ -61431,7 +61838,7 @@
       "title": "All versions of package mongo-express are vulnerable to Denial of Service (DoS) when exporting an empty collection as…",
       "url": "https://scout.docker.com/v/DHI-b2ja-wsof-iepc-jvbk",
       "released": "2026-11-11T20:00:57Z",
-      "updated": "2026-11-24T21:54:41Z",
+      "updated": "2026-12-01T12:50:57Z",
       "cves": [
         "CVE-2021-23372"
       ],
@@ -61924,7 +62331,7 @@
       "title": "MariaDB Connector/J is used to connect applications developed in Java to MariaDB and MySQL databases. Prior to 2.7.14…",
       "url": "https://scout.docker.com/v/DHI-vx44-hlyy-elrs-3grm",
       "released": "2026-11-11T20:40:52Z",
-      "updated": "2026-11-27T08:55:14Z",
+      "updated": "2026-11-28T09:35:36Z",
       "cves": [
         "CVE-2026-61700"
       ],
@@ -61945,7 +62352,7 @@
       "title": "A WebFlux application using functional endpoints and deployed with DispatcherServlet may be vulnerable to a header…",
       "url": "https://scout.docker.com/v/DHI-tn56-6k4d-wvev-6hu5",
       "released": "2026-11-11T20:43:57Z",
-      "updated": "2026-11-24T18:54:40Z",
+      "updated": "2026-12-01T12:01:08Z",
       "cves": [
         "CVE-2026-47892"
       ],
@@ -63608,6 +64015,25 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "CVE-2026-126180",
+      "src": "cvelistv5",
+      "vendor": "Fortinet",
+      "title": "A improper neutralization of special elements used in a template engine vulnerability in Fortinet FortiManager 8.0.0 through 8.0.1, FortiManager 7.6.0 through 7.6.7, FortiManager 7.4.0 through 7.4.11, FortiManager Cloud…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126180",
+      "released": "2026-11-11T21:30:00Z",
+      "updated": "2026-11-24T15:00:22Z",
+      "cves": [
+        "CVE-2026-126180"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "Fortinet FortiManager",
+        "Fortinet FortiManager Cloud"
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-126170",
       "src": "cvelistv5",
       "vendor": "Fortinet",
@@ -63685,6 +64111,27 @@
         "Fortinet FortiAnalyzer Cloud"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "CVE-2026-126175",
+      "src": "cvelistv5",
+      "vendor": "Fortinet",
+      "title": "A improper neutralization of special elements used in an sql command ('sql injection') vulnerability in Fortinet FortiAnalyzer 7.6.0 through 7.6.7, FortiAnalyzer 7.4.0 through 7.4.11, FortiAnalyzer 7.2.2 through 7.2.12,…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126175",
+      "released": "2026-11-11T21:30:07Z",
+      "updated": "2026-11-24T15:00:18Z",
+      "cves": [
+        "CVE-2026-126175"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Fortinet FortiManager",
+        "Fortinet FortiAnalyzer",
+        "Fortinet FortiAnalyzer Cloud",
+        "Fortinet FortiManager Cloud"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-126178",
@@ -63852,6 +64299,27 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "CVE-2026-126231",
+      "src": "cvelistv5",
+      "vendor": "Fortinet",
+      "title": "A improper neutralization of special elements used in an os command ('os command injection') vulnerability in Fortinet FortiAnalyzer 8.0.0, FortiAnalyzer 7.6.0 through 7.6.7, FortiAnalyzer 7.4.0 through 7.4.11, FortiAna…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126231",
+      "released": "2026-11-11T21:30:39Z",
+      "updated": "2026-11-24T14:59:49Z",
+      "cves": [
+        "CVE-2026-126231"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "Fortinet FortiManager",
+        "Fortinet FortiManager Cloud",
+        "Fortinet FortiAnalyzer",
+        "Fortinet FortiAnalyzer Cloud"
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-126230",
       "src": "cvelistv5",
       "vendor": "Fortinet",
@@ -63892,6 +64360,27 @@
         "Fortinet FortiAnalyzer Cloud"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "CVE-2026-126232",
+      "src": "cvelistv5",
+      "vendor": "Fortinet",
+      "title": "A improper certificate validation vulnerability in Fortinet FortiAnalyzer 8.0.0 through 8.0.1, FortiAnalyzer 7.6.0 through 7.6.7, FortiAnalyzer 7.4.0 through 7.4.11, FortiAnalyzer 7.2.0 through 7.2.13, FortiAnalyzer Clo…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126232",
+      "released": "2026-11-11T21:30:46Z",
+      "updated": "2026-11-24T14:59:37Z",
+      "cves": [
+        "CVE-2026-126232"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Fortinet FortiManager",
+        "Fortinet FortiAnalyzer",
+        "Fortinet FortiAnalyzer Cloud",
+        "Fortinet FortiManager Cloud"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "CVE-2026-126185",
@@ -68812,7 +69301,7 @@
       "title": "Node.js: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4525",
       "released": "2026-11-11T23:00:00Z",
-      "updated": "2026-11-30T23:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
       "cves": [
         "CVE-2026-106071",
         "CVE-2026-123828",
@@ -68834,6 +69323,7 @@
       "sev": "HIGH",
       "products": [
         "Node.js",
+        "Oracle Linux",
         "RESF Rocky Linux",
         "Red Hat Enterprise Linux",
         "SUSE Linux"
@@ -68912,13 +69402,14 @@
       "title": "rsyslog: Schwachstelle ermöglicht SQL-Injection",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4528",
       "released": "2026-11-11T23:00:00Z",
-      "updated": "2026-11-16T23:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
       "cves": [
         "CVE-2026-93404"
       ],
       "sev": "HIGH",
       "products": [
         "rsyslog",
+        "Red Hat Enterprise Linux",
         "SUSE Linux"
       ],
       "lang": "de",
@@ -68968,14 +69459,15 @@
       "title": "QT: Mehrere Schwachstellen ermöglichen Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4531",
       "released": "2026-11-11T23:00:00Z",
-      "updated": "2026-11-12T23:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
       "cves": [
         "CVE-2026-114369",
         "CVE-2026-97845"
       ],
       "sev": "MEDIUM",
       "products": [
-        "QT"
+        "QT",
+        "Oracle Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"
@@ -69175,7 +69667,7 @@
       "title": "Red Hat Enterprise Linux: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4542",
       "released": "2026-11-11T23:00:00Z",
-      "updated": "2026-11-30T23:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
       "cves": [
         "CVE-2026-109832",
         "CVE-2026-96541",

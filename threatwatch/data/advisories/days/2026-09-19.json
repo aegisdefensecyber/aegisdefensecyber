@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-19",
-  "count": 917,
+  "count": 920,
   "items": [
     {
       "id": "openSUSE-SU-2026:11819-1",
@@ -3289,7 +3289,7 @@
       "title": "OpenTelemetry-Go: UTF-8 replacement rune bypasses attribute length truncation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-81869.json",
       "released": "2026-09-19T01:08:19Z",
-      "updated": "2026-11-20T14:02:09Z",
+      "updated": "2026-12-01T14:01:29Z",
       "cves": [
         "CVE-2026-81869"
       ],
@@ -3477,7 +3477,7 @@
       "title": "Podman: arbitrary file write when importing oci archive",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2025-11395.json",
       "released": "2026-09-19T01:08:50Z",
-      "updated": "2026-11-25T01:05:48Z",
+      "updated": "2026-12-01T14:01:34Z",
       "cves": [
         "CVE-2025-11395"
       ],
@@ -3487,9 +3487,9 @@
         "Azure Linux",
         "containerized-data-importer",
         "skopeo",
-        "conmon",
-        "runc",
-        "azl3 libcontainers-common 0:20240213-3.azl3"
+        "azl3 libcontainers-common 0:20240213-3.azl3",
+        "azl3 conmon 0:2.1.8-1.azl3",
+        "azl3 runc 0:1.4.3-2.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -4174,6 +4174,34 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "msrc_CVE-2026-92499",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "ext4: validate readdir offset before accessing dirent",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-92499.json",
+      "released": "2026-09-19T01:11:36Z",
+      "updated": "2026-12-02T01:01:32Z",
+      "cves": [
+        "CVE-2026-92499"
+      ],
+      "products": [
+        "Azure Linux",
+        "kernel"
+      ],
+      "fix": [
+        {
+          "t": "0:6.18.57-1.1.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:6.6.163.1-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
       "id": "msrc_CVE-2026-77409",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -4836,7 +4864,7 @@
       "title": "gitoxide gix-transport before 0.59.2 CR/LF/NUL Injection",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-91986.json",
       "released": "2026-09-19T01:13:57Z",
-      "updated": "2026-11-16T23:17:53Z",
+      "updated": "2026-12-01T01:32:58Z",
       "cves": [
         "CVE-2026-91986"
       ],
@@ -4845,8 +4873,8 @@
       "products": [
         "Azure Linux",
         "rust",
-        "azl4 rust 0:1.99.0-2.azl4",
-        "azl4 rust-gix-transport 0:0.57.2-2.azl4"
+        "rust-gix-transport",
+        "azl4 rust 0:1.99.0-2.azl4"
       ],
       "fix": [
         {
@@ -12049,12 +12077,18 @@
       "title": "BELL-CVE-2026-90237",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-90237",
       "released": "2026-09-19T06:06:17Z",
-      "updated": "2026-09-19T06:20:14Z",
+      "updated": "2026-12-01T20:04:12Z",
       "cves": [
         "CVE-2026-90237"
       ],
       "products": [
         "Alpaquita: linux-lts"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts 6.12.120-r0",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -17747,7 +17781,7 @@
       "title": "BELL-CVE-2026-92499",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-92499",
       "released": "2026-09-19T06:06:30Z",
-      "updated": "2026-09-25T20:02:46Z",
+      "updated": "2026-12-01T20:04:12Z",
       "cves": [
         "CVE-2026-92499"
       ],
@@ -17755,6 +17789,10 @@
         "Alpaquita: linux-lts"
       ],
       "fix": [
+        {
+          "t": "Fixed in linux-lts 6.12.120-r0",
+          "u": null
+        },
         {
           "t": "Fixed in linux-lts 6.18.53-r0",
           "u": null
@@ -23132,6 +23170,50 @@
       "fix": [
         {
           "t": "Fixed in litecli 1.17.1_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-mlx-lm-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-19T10:43:37Z",
+      "updated": "2026-10-02T11:08:24Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: mlx-lm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mlx-lm 0.31.3_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-mlx-lm-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-19T10:43:37Z",
+      "updated": "2026-10-02T11:08:24Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: mlx-lm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mlx-lm 0.31.3_3",
           "u": null
         }
       ],

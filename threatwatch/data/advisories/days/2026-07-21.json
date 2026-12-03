@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-21",
-  "count": 368,
+  "count": 377,
   "items": [
     {
       "id": "openSUSE-SU-2026:11319-1",
@@ -676,7 +676,7 @@
       "title": "FFC-DH Peer Validation Uses Attacker-Supplied q",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-42770.json",
       "released": "2026-07-21T01:05:50Z",
-      "updated": "2026-11-16T22:51:49Z",
+      "updated": "2026-12-01T01:33:28Z",
       "cves": [
         "CVE-2026-42770"
       ],
@@ -686,9 +686,9 @@
         "Azure Linux",
         "openssl",
         "edk2",
-        "azl3 openvmm 0:0.2.0-1.azl3",
-        "azl3 kata-containers 0:3.32.0.kata0-1.azl3",
-        "azl3 cloud-hypervisor 0:51.1.101-2.azl3"
+        "linux-sgx",
+        "qemu",
+        "azl3 openvmm 0:0.2.0-1.azl3"
       ],
       "fix": [
         {
@@ -5622,6 +5622,27 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "CVE-2026-15370",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Libssh: libssh: stack buffer overflow in sftp server longname construction",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-15370",
+      "released": "2026-07-21T09:07:34Z",
+      "updated": "2026-11-24T10:23:26Z",
+      "cves": [
+        "CVE-2026-15370"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.7,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Hardened Images",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9"
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CLEANSTART-2026-XS03563",
       "src": "cleanstart",
       "title": "Security fixes for CVE-2025-15558, CVE-2026-25680, CVE-2026-25681, CVE-2026-27136, CVE-2026-27145, CVE-2026-33186, CVE-2026-33811, CVE-2026-33814, CVE-2026-35469, CVE-2026-39817, CVE-2026-39819, CVE-2026-39820, CVE-2026…",
@@ -9109,6 +9130,28 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "CVE-2026-16461",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Rpcbind: rpcbind: stack buffer overflow in rpcinfo rpcbdump() short-mode version-list formatting",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-16461",
+      "released": "2026-07-21T11:42:03Z",
+      "updated": "2026-11-24T10:18:21Z",
+      "cves": [
+        "CVE-2026-16461"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9",
+        "Red Hat Red Hat OpenShift Container Platform 4",
+        "Red Hat Red Hat OpenShift Container Platform 5"
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "RHSA-2026:42692",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -10235,6 +10278,24 @@
       ],
       "reviewed": true,
       "seen": "2026-12-01"
+    },
+    {
+      "id": "CVE-2026-12548",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Libsoup: heap out-of-bounds read in libsoup due to integer truncation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-12548",
+      "released": "2026-07-21T18:40:52Z",
+      "updated": "2026-11-24T11:32:41Z",
+      "cves": [
+        "CVE-2026-12548"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.2,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 10"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "SUSE-SU-2026:3168-1",
@@ -11436,6 +11497,35 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "GHSA-7p4h-3gxq-x3h3",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Gitea: Token public-only scope bypassed on Limited-visibility owners (Repository + Package categories) — residual after CVE-2026-25714 / PR #37118",
+      "url": "https://github.com/advisories/GHSA-7p4h-3gxq-x3h3",
+      "released": "2026-07-21T20:17:19Z",
+      "updated": "2026-09-24T15:53:00Z",
+      "cves": [
+        "CVE-2026-56443"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: code.gitea.io/gitea",
+        "Go: gitea.dev"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in code.gitea.io/gitea 1.27.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in gitea.dev 1.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-65314",
       "src": "cvelistv5",
       "vendor": "ElectricSQL",
@@ -11452,6 +11542,59 @@
         "ElectricSQL Electric Postgres Sync"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "GHSA-4xjf-493q-98p3",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Gitea SSH Key Parser Denial of Service",
+      "url": "https://github.com/advisories/GHSA-4xjf-493q-98p3",
+      "released": "2026-07-21T21:09:57Z",
+      "updated": "2026-09-24T15:23:08Z",
+      "cves": [
+        "CVE-2026-56657"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: code.gitea.io/gitea",
+        "Go: gitea.dev"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in code.gitea.io/gitea 1.27.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in gitea.dev 1.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "GHSA-2fcr-jfvc-vgg2",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Gitea: Two SSRF findings",
+      "url": "https://github.com/advisories/GHSA-2fcr-jfvc-vgg2",
+      "released": "2026-07-21T21:16:00Z",
+      "updated": "2026-09-24T15:37:14Z",
+      "cves": [
+        "CVE-2026-58314"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: code.gitea.io/gitea"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in code.gitea.io/gitea 1.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-02"
     },
     {
       "id": "AZL-92879",
@@ -11490,6 +11633,35 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "GHSA-2wm4-vwp6-v7xc",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Gitea: SSRF via Migration Asset Downloads Bypasses hostmatcher — Reads Internal Files and Cloud Metadata",
+      "url": "https://github.com/advisories/GHSA-2wm4-vwp6-v7xc",
+      "released": "2026-07-21T21:55:31Z",
+      "updated": "2026-09-24T15:29:33Z",
+      "cves": [
+        "CVE-2026-59765"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: code.gitea.io/gitea",
+        "Go: gitea.dev"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in code.gitea.io/gitea 1.27.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in gitea.dev 1.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-02"
     },
     {
       "id": "WID-SEC-W-2026-2436",
@@ -12041,7 +12213,7 @@
       "title": "QT: Schwachstelle ermöglicht Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2459",
       "released": "2026-07-21T22:00:00Z",
-      "updated": "2026-11-23T23:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
       "cves": [
         "CVE-2026-9499"
       ],
@@ -12055,6 +12227,27 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "WID-SEC-W-2026-2462",
+      "src": "csaf_certbund",
+      "vendor": "Open Source",
+      "title": "Ansible: Schwachstelle ermöglicht Codeausführung",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2462",
+      "released": "2026-07-21T22:00:00Z",
+      "updated": "2026-12-01T23:00:00Z",
+      "cves": [
+        "CVE-2026-16493"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ansible",
+        "Red Hat Enterprise Linux",
+        "SUSE Linux",
+        "SUSE openSUSE"
+      ],
+      "lang": "de",
+      "seen": "2026-12-02"
     },
     {
       "id": "WID-SEC-W-2026-2466",
@@ -12079,6 +12272,30 @@
       ],
       "lang": "de",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "GHSA-rwj8-pgh3-r573",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "GitPython: Environment-variable exfiltration via os.path.expandvars() on Repo.clone_from() URL",
+      "url": "https://github.com/advisories/GHSA-rwj8-pgh3-r573",
+      "released": "2026-07-21T22:06:09Z",
+      "updated": "2026-09-24T14:40:12Z",
+      "cves": [
+        "CVE-2026-67322"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: GitPython"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in GitPython 3.1.52",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-02"
     },
     {
       "id": "AZL-116699",

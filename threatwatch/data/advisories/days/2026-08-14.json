@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-14",
-  "count": 114,
+  "count": 119,
   "items": [
     {
       "id": "openSUSE-SU-2026:11511-1",
@@ -274,6 +274,29 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "CVE-2026-19617",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Libdm: lvm2: libdm: denial of service via uncontrolled recursion in config parser",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-19617",
+      "released": "2026-08-14T05:59:29Z",
+      "updated": "2026-11-24T11:09:51Z",
+      "cves": [
+        "CVE-2026-19617"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Red Hat Red Hat Hardened Images",
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "Red Hat Red Hat Enterprise Linux 7",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9"
+      ],
+      "seen": "2026-12-02"
     },
     {
       "id": "RLSA-2026:54485",
@@ -1950,6 +1973,29 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "CVE-2026-19879",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Io.undertow/undertow: undertow: http response header integrity issue due to character truncation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-19879",
+      "released": "2026-08-14T14:51:36Z",
+      "updated": "2026-11-24T11:10:12Z",
+      "cves": [
+        "CVE-2026-19879"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Red Hat Red Hat build of Apache Camel for Spring Boot 4",
+        "Red Hat Red Hat build of Apache Camel for Spring Boot 4",
+        "Red Hat Red Hat build of Apache Camel for Spring Boot 4",
+        "Red Hat Red Hat build of Apache Camel for Spring Boot 4",
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 8"
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "AZL-95888",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -2334,17 +2380,25 @@
       "title": "libgit2 v0.27.0-v1.9.0 Shell Command Injection via ssh_libssh2 Backend",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5917.json",
       "released": "2026-08-14T18:42:54Z",
-      "updated": "2026-11-16T23:03:26Z",
+      "updated": "2026-12-01T01:32:39Z",
       "cves": [
         "CVE-2026-5917"
       ],
+      "sev": "HIGH",
+      "cvss": 8.8,
       "products": [
         "Azure Linux",
+        "libgit2",
         "azl3 libgit2 0:1.7.2-1.azl3",
         "azl3 rust 0:1.75.0-30.azl3",
         "azl3 rust 0:1.90.0-10.azl3",
-        "azl4 libgit2 0:1.9.7-2.azl4",
         "azl4 rust 0:1.99.0-2.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:1.9.7-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -2356,7 +2410,7 @@
       "title": "Nmap 7.99 Denial of Service via Zero-Length TCP Option Packet",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-72712.json",
       "released": "2026-08-14T18:43:46Z",
-      "updated": "2026-11-16T23:00:09Z",
+      "updated": "2026-12-01T01:35:33Z",
       "cves": [
         "CVE-2026-72712"
       ],
@@ -2364,8 +2418,7 @@
       "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "nmap",
-        "azl4 nmap 4:7.92-12.azl4"
+        "nmap"
       ],
       "fix": [
         {
@@ -2680,6 +2733,35 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "msrc_CVE-2026-14673",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL amcheck does not clear untrusted search path",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-14673.json",
+      "released": "2026-08-14T19:15:47Z",
+      "updated": "2026-12-01T01:33:20Z",
+      "cves": [
+        "CVE-2026-14673"
+      ],
+      "sev": "LOW",
+      "cvss": 3.8,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libecpg",
+        "azl3 postgresql 0:16.14-1.azl3",
+        "azl4 libpq 0:18.0-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:16.15-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
       "id": "msrc_CVE-2026-6471",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -2752,6 +2834,62 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2026-14663",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL pgcrypto, for OpenSSL-disabled ciphers, silently encrypts to and decrypts from cleartext",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-14663.json",
+      "released": "2026-08-14T19:28:51Z",
+      "updated": "2026-12-01T01:33:04Z",
+      "cves": [
+        "CVE-2026-14663"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libpq",
+        "azl4 libecpg 0:16.4-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:16.15-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
+    },
+    {
+      "id": "msrc_CVE-2026-14666",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL row security caching disregards role modifications",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-14666.json",
+      "released": "2026-08-14T19:29:43Z",
+      "updated": "2026-12-01T01:33:10Z",
+      "cves": [
+        "CVE-2026-14666"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.2,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libecpg",
+        "azl4 libpq 0:18.0-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:16.15-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-02"
     },
     {
       "id": "GHSA-8rw6-p7m8-63jp",
