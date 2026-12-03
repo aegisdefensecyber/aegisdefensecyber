@@ -12,6 +12,42 @@
     return best;
   }
   function significant(a) { return !!a.expl || !!topTier(a); }
+  // column sorting: click a header to sort, click again to reverse. Unknown values always sort last.
+  var sortKey = "date", sortDir = -1, SEVR = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1 };
+  function sortVal(a, k) {
+    switch (k) {
+      case "date": var r = (a.released || a.updated || "").slice(0, 10); return r ? r + "|" + (a.updated || "") : null;  // release day, then latest update
+      case "source": return (label(a.src) || "").toLowerCase() || null;
+      case "title": return (a.title || a.id || "").toLowerCase() || null;
+      case "vendor": return (a.vendor || "").toLowerCase() || null;
+      case "cves": var t = topTier(a), n = (a.cves || []).length; return n ? (t ? RANK[t] * 1e5 : 0) + n : null;  // tracked tier first, then count
+      case "sev": return a.cvss != null ? +a.cvss : a.sev ? SEVR[a.sev] || null : null;
+      case "fix": return (a.fix || []).length || null;
+    }
+    return null;
+  }
+  function sortView() {
+    var keyed = view.map(function (a, i) { return [sortVal(a, sortKey), i, a]; });
+    keyed.sort(function (x, y) {
+      if (x[0] == null || y[0] == null) return x[0] == null && y[0] == null ? x[1] - y[1] : x[0] == null ? 1 : -1;
+      var c = typeof x[0] === "string" ? x[0].localeCompare(y[0]) : x[0] - y[0];
+      return c ? c * sortDir : x[1] - y[1];
+    });
+    view = keyed.map(function (k) { return k[2]; });
+    Array.prototype.forEach.call(document.querySelectorAll("#ax-table th[data-sort]"), function (th) {
+      if (th.getAttribute("data-sort") === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#ax-table th[data-sort]"), function (th) {
+    var b = el("button", { type: "button", cls: "sortbtn", text: th.textContent });
+    th.textContent = ""; th.appendChild(b);
+    b.addEventListener("click", function () {
+      var k = th.getAttribute("data-sort");
+      if (sortKey === k) sortDir = -sortDir;
+      else { sortKey = k; sortDir = (k === "source" || k === "title" || k === "vendor") ? 1 : -1; }
+      sortView(); shown = PAGE; render();
+    });
+  });
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -82,7 +118,8 @@
       }
       if (sigOnly && !significant(a)) { hiddenCount++; return false; }
       return true;
-    }).sort(function (x, y) { return (y.updated || y.released || "").localeCompare(x.updated || x.released || ""); });
+    });
+    sortView();
     shown = PAGE;
     render();
   }

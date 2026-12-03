@@ -30,3 +30,10 @@ main.full { max-width: none; padding-left: 24px; padding-right: 24px; }
 .tchip.tH { color: #ffb3b3; }
 .tchip.tE { color: #ffd0a8; }
 .linkbtn { background: none; border: 0; padding: 0; color: #56B9F4; text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* sortable column headers */
+.sortbtn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+.sortbtn::after { content: "↕"; opacity: .35; font-size: 11px; }
+th[aria-sort="ascending"] .sortbtn::after { content: "▲"; opacity: 1; }
+th[aria-sort="descending"] .sortbtn::after { content: "▼"; opacity: 1; }
+.sortbtn:focus-visible { outline: 2px solid #56B9F4; outline-offset: 2px; }
