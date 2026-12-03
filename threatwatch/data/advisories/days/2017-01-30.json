@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2017-01-30",
-  "count": 10,
+  "count": 13,
   "items": [
     {
       "id": "UBUNTU-CVE-2016-2519",
@@ -25,6 +25,41 @@
         }
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2016-7798",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The openssl gem for Ruby uses the same initialization vector (IV) in GCM Mode (aes-*-gcm) when the IV is set before the key, which makes it easier for context-dependent attackers to bypass the encryption protection mech…",
+      "url": "https://ubuntu.com/security/notices/USN-3365-1",
+      "released": "2017-01-30T00:00:00Z",
+      "updated": "2026-11-24T09:41:19Z",
+      "cves": [
+        "CVE-2016-7798"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: ruby-attr-encrypted",
+        "Ubuntu: ruby-encryptor",
+        "Ubuntu: ruby1.9.1",
+        "Ubuntu: ruby2.0",
+        "Ubuntu: ruby2.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ruby1.9.1 1.9.3.484-2ubuntu1.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in ruby2.0 2.0.0.484-1ubuntu2.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in ruby2.3 2.3.1-2~16.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-03"
     },
     {
       "id": "SUSE-SU-2017:0331-1",
@@ -267,6 +302,44 @@
         }
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2016-5026",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "hs.py in OnionShare before 0.9.1 allows local users to modify the hiddenservice by pre-creating the /tmp/onionshare directory.",
+      "released": "2017-01-30T22:59:00Z",
+      "updated": "2026-11-24T09:41:13Z",
+      "cves": [
+        "CVE-2016-5026"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: onionshare"
+      ],
+      "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2016-9132",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Botan 1.8.0 through 1.11.33, when decoding BER data an integer overflow could occur, which would cause an incorrect length field to be computed. Some API callers may use the returned (incorrect and attacker controlle…",
+      "released": "2017-01-30T22:59:00Z",
+      "updated": "2026-11-24T09:41:22Z",
+      "cves": [
+        "CVE-2016-9132"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: botan1.10"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in botan1.10 1.10.5-1+deb7u1ubuntu0.14.04.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-03"
     }
   ]
 }
