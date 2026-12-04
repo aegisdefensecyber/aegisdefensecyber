@@ -511,11 +511,12 @@
       head(el, "Prioritized intelligence feed", "Last " + days + " days of watchlist alerts, grouped by what you should do. What changed, why it matters, and what to do.");
       var groups = [["critical", "Act now", "Immediate action or investigation"], ["high", "Review today", "Important new developments"], ["medium", "Monitoring", "Relevant changes without immediate urgency"]];
       groups.forEach(function (g, gi) {
-        var items = evs.filter(function (e) { return e.level === g[0]; });
+        var seenT = {}, items = evs.filter(function (e) { if (e.level !== g[0] || seenT[e.title]) return false; seenT[e.title] = 1; return true; });
+        var cap = limit(el, gi === 0 ? 12 : 8);
         var det = h("details", { cls: "ax-fgroup lv-" + lv(g[0]).k, open: gi < 2 ? true : null });
         det.appendChild(h("summary", null, [h("span", { cls: "ax-fg-t", text: g[1] }), h("span", { cls: "ax-fg-n", text: String(items.length) }), h("span", { cls: "muted", text: g[2] })]));
         var ol = h("ol", { cls: "ax-feed" });
-        items.slice(0, gi === 0 ? 12 : 8).forEach(function (e) {
+        items.slice(0, cap).forEach(function (e) {
           ol.appendChild(h("li", null, [
             h("div", { cls: "ax-feed-m" }, [chip(e.watchName || e.watch), h("span", { cls: "muted", text: ago(e.ts) })]),
             h("p", { cls: "ax-feed-t", text: e.title }),
@@ -526,7 +527,7 @@
             }))
           ]));
         });
-        if (items.length > (gi === 0 ? 12 : 8)) ol.appendChild(h("li", { cls: "more" }, h("a", { href: "#al-events", text: "See all " + items.length + " in the full alert list ↓" })));
+        if (items.length > cap) ol.appendChild(h("li", { cls: "more" }, h("a", { href: ROOT + "threatwatch/alerts.html#al-events", text: "See all " + items.length + " in the full alert list ↓" })));
         det.appendChild(ol);
         el.appendChild(det);
       });
@@ -628,9 +629,9 @@
       head(el, "Intelligence reports", "Daily briefs and monthly summaries; each is also available as a printable report.");
       var g = h("div", { cls: "ax-reports" });
       var a = h("ul", { cls: "ax-rep" }, [h("li", { cls: "hd", text: "Daily briefs" })]);
-      (r[0].editions || []).slice(0, limit(el, 5)).forEach(function (e) { a.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/?edition=" + e.edition, text: fmtDate(e.edition) }), h("span", { cls: "muted", text: e.kevAdded + " KEV · " + e.emergency + " act-now" })])); });
+      (r[0].editions || []).slice(0, limit(el, 5)).forEach(function (e) { a.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/#" + e.edition, text: fmtDate(e.edition) }), h("span", { cls: "muted", text: e.kevAdded + " KEV · " + e.emergency + " act-now" })])); });
       var b = h("ul", { cls: "ax-rep" }, [h("li", { cls: "hd", text: "Monthly summaries" })]);
-      (r[1].months || []).slice(0, limit(el, 5)).forEach(function (m) { b.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/monthly.html?month=" + m.month, text: MON[+m.month.slice(5) - 1] + " " + m.month.slice(0, 4) }), h("span", { cls: "muted", text: m.kevAdded + " KEV" + (m.complete ? "" : " · in progress") })])); });
+      (r[1].months || []).slice(0, limit(el, 5)).forEach(function (m) { b.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/monthly.html#" + m.month, text: MON[+m.month.slice(5) - 1] + " " + m.month.slice(0, 4) }), h("span", { cls: "muted", text: m.kevAdded + " KEV" + (m.complete ? "" : " · in progress") })])); });
       g.appendChild(a); g.appendChild(b);
       el.appendChild(g);
     });
@@ -682,14 +683,15 @@
   W.briefpri = function (el) {
     return D.latest().then(function (lt) {
       var g = (lt.remediation && lt.remediation.groups) || {}, gd = (lt.remediation && lt.remediation.guidance) || {};
-      head(el, "Priority intelligence", "Today's edition at a glance. Select a CVE to open its intelligence record.");
+      var dr = document.body.hasAttribute("data-drawer");
+      head(el, "Priority intelligence", "Today's edition at a glance. Select a CVE to " + (dr ? "open its intelligence record." : "see its full vulnerability record."));
       var row = h("div", { cls: "ax-pri3" });
       [["emergency", "Act now", "crit"], ["urgent", "High priority", "high"], ["routine", "Routine", "mod"], ["monitor", "Monitor", "low"]].forEach(function (k) {
         var ids = g[k[0]] || [];
         row.appendChild(h("div", { cls: "ax-pri lv-" + k[2] }, [
           h("div", { cls: "ax-pri-h" }, [h("span", { text: k[1] }), h("b", { text: String(ids.length) })]),
           h("p", { cls: "ax-sub2", text: gd[k[0]] || "" }),
-          h("ul", null, ids.slice(0, 6).map(function (c) { return h("li", null, [h("a", { cls: "mono", href: "#" + c, text: c, data: { rec: "cve", id: c } }), " ", h("a", { cls: "ax-act sm", href: L.investigate(c, "brief"), text: "Investigate" })]); }))
+          h("ul", null, ids.slice(0, 6).map(function (c) { return h("li", null, [h("a", { cls: "mono", href: L.validate(c), text: c, data: { rec: "cve", id: c } }), " ", h("a", { cls: "ax-act sm", href: L.investigate(c, "brief"), text: "Investigate" })]); }))
         ]));
       });
       el.appendChild(row);
