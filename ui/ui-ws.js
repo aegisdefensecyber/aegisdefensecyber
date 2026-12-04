@@ -221,7 +221,7 @@
   }
   function perspNote() {
     var lab = (PERSP[setFor].filter(function (p) { return p[0] === ctx.persp; })[0] || [0, "Global"])[1];
-    return ctx.persp === "all" ? null : h("p", { cls: "ws-persp-note" }, ["Perspective: ", h("strong", { text: lab }), " · ", h("button", { type: "button", cls: "linkish", text: "change", on: { click: openProfile } })]);
+    return ctx.persp === "all" ? null : h("p", { cls: "ws-persp-note" }, ["Perspective: ", h("strong", { text: lab }), " · ", h("a", { href: "#", role: "button", cls: "linkish", text: "change", on: { click: openProfile } })]);
   }
   function needGate(panel) {
     var n = needs(ctx.persp);
@@ -579,7 +579,7 @@
         if (ctx.sel) { cveAssessment(LP, ctx.sel); return; }
         var rs = rows(), crit = rs.filter(function (x) { return x[F.tier] === "Critical"; }), kev = rs.filter(function (x) { return x[F.kev]; });
         LP.appendChild(h("p", { cls: "as-lede" }, [h("strong", { text: num(rs.length) + " significant vulnerabilities" }), " in this view: " + num(crit.length) + " critical, " + num(kev.length) + " confirmed exploited (CISA KEV). The full catalog of " + num(items.length) + " CVEs stays searchable below."]));
-        LP.appendChild(sec("Immediate concerns", h("ul", { cls: "as-list" }, crit.slice(0, 4).map(function (x) { return h("li", null, [h("button", { type: "button", cls: "linkish mono", text: x[F.cve], on: { click: function () { AX.ctx.set({ sel: x[F.cve] }); } } }), " " + (x[F.vendor] + " " + x[F.product]).trim()]); }))));
+        LP.appendChild(sec("Immediate concerns", h("ul", { cls: "as-list" }, crit.slice(0, 4).map(function (x) { return h("li", null, [h("a", { href: "#", role: "button", cls: "linkish mono", text: x[F.cve], on: { click: function () { AX.ctx.set({ sel: x[F.cve] }); } } }), " " + (x[F.vendor] + " " + x[F.product]).trim()]); }))));
         var em = rs.filter(function (x) { return x[F.tier] === "Emerging" && x[F.poc]; }).slice(0, 3);
         LP.appendChild(sec("Emerging threats", em.length ? h("ul", { cls: "as-list" }, em.map(function (x) { return h("li", null, [h("span", { cls: "mono", text: x[F.cve] }), " " + (x[F.vendor] + " " + x[F.product]).trim() + ": public PoC, exploitation not confirmed"]); })) : h("p", { cls: "muted", text: "None in this view." })));
         LP.appendChild(sec("Why they matter", h("p", { text: "AEGIS significance combines confirmed exploitation, exploit availability, exposure and EPSS. It is kept separate from CVSS (technical severity) and EPSS (probability), so a high CVSS alone does not make a vulnerability significant." })));
@@ -650,7 +650,7 @@
           LP.appendChild(h("p", { cls: "as-kick", text: (a.vendor || "Unknown vendor") + " · " + ((srcs[a.src] && srcs[a.src].label) || a.src) }));
           LP.appendChild(h("p", { cls: "as-lede", text: a.title }));
           LP.appendChild(sec("Affected products", h("p", { text: (a.products || []).join(", ") || "Not listed" })));
-          LP.appendChild(sec("Linked vulnerabilities", (a.cves || []).length ? h("ul", { cls: "as-list" }, a.cves.slice(0, 8).map(function (c) { return h("li", null, [h("button", { type: "button", cls: "linkish mono", text: c, on: { click: function () { location.href = L.validate(c); } } }), tr[c] ? " · AEGIS " + TN[tr[c]] [0] : ""]); })) : h("p", { cls: "muted", text: "No CVE listed." })));
+          LP.appendChild(sec("Linked vulnerabilities", (a.cves || []).length ? h("ul", { cls: "as-list" }, a.cves.slice(0, 8).map(function (c) { return h("li", null, [h("a", { href: "#", role: "button", cls: "linkish mono", text: c, on: { click: function () { location.href = L.validate(c); } } }), tr[c] ? " · AEGIS " + TN[tr[c]] [0] : ""]); })) : h("p", { cls: "muted", text: "No CVE listed." })));
           LP.appendChild(sec("Fix", h("p", { text: a.fix ? String(a.fix) : "Unknown: see the advisory." })));
           LP.appendChild(h("div", { cls: "ax-dacts" }, [a.url ? h("a", { cls: "ax-act pri", href: a.url, rel: "noopener noreferrer", target: "_blank", text: "Open advisory" }) : null, (a.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(a.cves[0], "advisories"), text: "Investigate" }) : null,
             h("button", { type: "button", cls: "ax-act", text: "Clear selection", on: { click: function () { AX.ctx.set({ sel: null }); } } })]));
@@ -658,7 +658,7 @@
         }
         var sig = rows().filter(function (x) { return tierOf(x) === "C"; }).slice(0, 5);
         LP.appendChild(h("p", { cls: "as-lede", text: "Vendor and distribution advisories collected from " + Object.keys(srcs).length + " sources since " + fmtDate(r[0].sinceDay) + ". Advisories that fix a Critical-significance CVE come first in priority." }));
-        LP.appendChild(sec("Linked to critical vulnerabilities", sig.length ? h("ul", { cls: "as-list" }, sig.map(function (x) { return h("li", null, [h("button", { type: "button", cls: "linkish", text: x.vendor + ": " + x.title.slice(0, 90), on: { click: function () { AX.ctx.set({ sel: x.id }); } } })]); })) : h("p", { cls: "muted", text: "None in this view." })));
+        LP.appendChild(sec("Linked to critical vulnerabilities", sig.length ? h("ul", { cls: "as-list" }, sig.map(function (x) { return h("li", null, [h("a", { href: "#", role: "button", cls: "linkish", text: x.vendor + ": " + x.title.slice(0, 90), on: { click: function () { AX.ctx.set({ sel: x.id }); } } })]); })) : h("p", { cls: "muted", text: "None in this view." })));
         LP.appendChild(sec("How to use this", h("p", { text: "Select an advisory to see its products, linked CVEs and fix. The full historical archive (" + num(src.total) + " advisories) and source health stay available below." })));
       }
       function drawR() {
@@ -726,8 +726,8 @@
         }
         var rs = rows(), seenT = {}, uniq = rs.filter(function (x) { if (seenT[x.title]) return false; seenT[x.title] = 1; return true; });
         var crit = uniq.filter(function (x) { return x.level === "critical"; }), high = uniq.filter(function (x) { return x.level === "high"; });
-        LP.appendChild(sec("Act now", crit.length ? h("ul", { cls: "as-list" }, crit.slice(0, 4).map(function (x) { return h("li", null, [h("button", { type: "button", cls: "linkish", text: x.title, on: { click: function () { AX.ctx.set({ sel: x.id }); } } }), x.plain ? h("span", { cls: "as-why", text: x.plain }) : null]); })) : h("p", { cls: "muted", text: "Nothing requires immediate action in this view." }), "lv-crit"));
-        LP.appendChild(sec("Review today", high.length ? h("ul", { cls: "as-list" }, high.slice(0, 3).map(function (x) { return h("li", null, h("button", { type: "button", cls: "linkish", text: x.title, on: { click: function () { AX.ctx.set({ sel: x.id }); } } })); })) : h("p", { cls: "muted", text: "None." }), "lv-high"));
+        LP.appendChild(sec("Act now", crit.length ? h("ul", { cls: "as-list" }, crit.slice(0, 4).map(function (x) { return h("li", null, [h("a", { href: "#", role: "button", cls: "linkish", text: x.title, on: { click: function () { AX.ctx.set({ sel: x.id }); } } }), x.plain ? h("span", { cls: "as-why", text: x.plain }) : null]); })) : h("p", { cls: "muted", text: "Nothing requires immediate action in this view." }), "lv-crit"));
+        LP.appendChild(sec("Review today", high.length ? h("ul", { cls: "as-list" }, high.slice(0, 3).map(function (x) { return h("li", null, h("a", { href: "#", role: "button", cls: "linkish", text: x.title, on: { click: function () { AX.ctx.set({ sel: x.id }); } } })); })) : h("p", { cls: "muted", text: "None." }), "lv-high"));
         var red = ws.filter(function (x) { return x.status === "red"; });
         LP.appendChild(sec("Technology areas needing action", red.length ? h("ul", { cls: "as-list" }, red.map(function (x) { return h("li", null, [h("strong", { text: x.name + ": " }), x.headline || ""]); })) : h("p", { cls: "muted", text: "None." })));
         var w = watchlist();
@@ -797,6 +797,8 @@
       return h("li", null, h("a", { href: s[1] }, [h("span", { cls: "stg-n", text: String(i + 1).padStart(2, "0") }), h("span", { text: s[0] })]));
     }))]));
   };
+
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a.linkish[href="#"]'); if (a) e.preventDefault(); });
 
   /* ---------------- boot ---------------- */
   renderPersp(); freshness();
