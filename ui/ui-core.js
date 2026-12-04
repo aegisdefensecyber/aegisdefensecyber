@@ -175,7 +175,7 @@
     assessment: function (id) { return ROOT + "global-intelligence/assessment.html?id=" + encodeURIComponent(id); },
     map: function (q) { return ROOT + "threatwatch/map.html" + (q ? "?q=" + encodeURIComponent(q) : ""); },
     advisories: function (q) { return ROOT + "threatwatch/advisories.html" + (q ? "?q=" + encodeURIComponent(q) : ""); },
-    brief: function () { return ROOT + "threatwatch/"; }
+    brief: function () { return ROOT + "threatwatch/index.html"; }
   };
   AX.route = function (q) {
     q = String(q || "").trim();
@@ -239,9 +239,9 @@
       var red = (ws.summary || []).filter(function (x) { return x.status === "red"; }).length;
       var crit24 = (al.events || []).filter(function (e) { return e.level === "critical" && Date.now() - new Date(e.ts) < 7 * 864e5; }).length;
       var tiles = [
-        { k: "Active global events", v: c.active, s: (c.critical || 0) + " critical · " + (c.high || 0) + " high", lv: c.critical ? "crit" : "high", href: ROOT + "global-intelligence/" },
-        { k: "Countries affected", v: c.countries, s: (c.updated_24h || 0) + " events updated in 24 h", lv: "info", href: ROOT + "global-intelligence/" },
-        { k: "Act-now vulnerabilities", v: ex.emergency, s: (ex.kevAdded || 0) + " new KEV in today's edition", lv: ex.emergency ? "crit" : "ok", href: ROOT + "threatwatch/" },
+        { k: "Active global events", v: c.active, s: (c.critical || 0) + " critical · " + (c.high || 0) + " high", lv: c.critical ? "crit" : "high", href: ROOT + "global-intelligence/index.html" },
+        { k: "Countries affected", v: c.countries, s: (c.updated_24h || 0) + " events updated in 24 h", lv: "info", href: ROOT + "global-intelligence/index.html" },
+        { k: "Act-now vulnerabilities", v: ex.emergency, s: (ex.kevAdded || 0) + " new KEV in today's edition", lv: ex.emergency ? "crit" : "ok", href: ROOT + "threatwatch/index.html" },
         { k: "Critical significance CVEs", v: sig.Critical, s: num(cs.significance && cs.significance.tracked) + " tracked of " + num(cs.counts && cs.counts.total), lv: "high", href: ROOT + "threatwatch/validate.html" },
         { k: "Exploited in the wild", v: cs.counts && cs.counts.inTheWild, s: num(cs.counts && cs.counts.kev) + " in CISA KEV · " + num(cs.counts && cs.counts.zeroDay) + " zero-days", lv: "high", href: ROOT + "threatwatch/validate.html" },
         { k: "Technology areas: act now", v: red, s: "of " + (ws.summary || []).length + " watched areas · " + crit24 + " critical alerts (7 d)", lv: red ? "crit" : "ok", href: ROOT + "threatwatch/alerts.html" }
@@ -275,8 +275,8 @@
       if (acts && el.getAttribute("data-actions") !== "no") body.appendChild(h("p", { cls: "ax-actions-p" }, rich(acts.text)));
       el.appendChild(body);
       el.appendChild(h("p", { cls: "ax-w-foot" }, [
-        h("a", { href: ROOT + "threatwatch/", text: "Read today's Daily Brief" }), " · ",
-        h("a", { href: ROOT + "global-intelligence/", text: "Global threat picture" }), " · ",
+        h("a", { href: ROOT + "threatwatch/index.html", text: "Read today's Daily Brief" }), " · ",
+        h("a", { href: ROOT + "global-intelligence/index.html", text: "Global threat picture" }), " · ",
         h("span", { cls: "muted", text: "Reporting date " + fmtDate(gi.last.reporting_date || lt.edition) })
       ]));
     });
@@ -293,7 +293,7 @@
     return Promise.all([D.gi(), D.world()]).then(function (r) {
       var gi = r[0], wd = r[1], cat = "All", sel = null;
       var all = gi.events.concat(gi.signals);
-      head(el, "Global threat map", "Countries shaded by the highest priority among active AEGIS assessments that name them. Event counts measure published assessments, not a country's overall risk.", ["Full global picture →", ROOT + "global-intelligence/"]);
+      head(el, "Global threat map", "Countries shaded by the highest priority among active AEGIS assessments that name them. Event counts measure published assessments, not a country's overall risk.", ["Full global picture →", ROOT + "global-intelligence/index.html"]);
       var tabs = h("div", { cls: "ax-tabs", role: "tablist", "aria-label": "Risk category" });
       var wrap = h("div", { cls: "ax-map-grid" });
       var mapBox = h("div", { cls: "ax-map-box" });
@@ -412,7 +412,7 @@
   /* Top priority developments (global) */
   W.priority = function (el) {
     return D.gi().then(function (gi) {
-      head(el, "Priority developments", "Highest-priority active assessments, most recently updated first.", ["All events →", ROOT + "global-intelligence/"]);
+      head(el, "Priority developments", "Highest-priority active assessments, most recently updated first.", ["All events →", ROOT + "global-intelligence/index.html"]);
       var evs = gi.events.slice().sort(function (a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); });
       var l = h("div", { cls: "ax-evlist" });
       evs.slice(0, limit(el, 5)).forEach(function (e, i) { l.appendChild(eventRow(e, el.getAttribute("data-style") || (i === 0 ? true : false))); });
@@ -629,7 +629,7 @@
       head(el, "Intelligence reports", "Daily briefs and monthly summaries; each is also available as a printable report.");
       var g = h("div", { cls: "ax-reports" });
       var a = h("ul", { cls: "ax-rep" }, [h("li", { cls: "hd", text: "Daily briefs" })]);
-      (r[0].editions || []).slice(0, limit(el, 5)).forEach(function (e) { a.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/#" + e.edition, text: fmtDate(e.edition) }), h("span", { cls: "muted", text: e.kevAdded + " KEV · " + e.emergency + " act-now" })])); });
+      (r[0].editions || []).slice(0, limit(el, 5)).forEach(function (e) { a.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/index.html#" + e.edition, text: fmtDate(e.edition) }), h("span", { cls: "muted", text: e.kevAdded + " KEV · " + e.emergency + " act-now" })])); });
       var b = h("ul", { cls: "ax-rep" }, [h("li", { cls: "hd", text: "Monthly summaries" })]);
       (r[1].months || []).slice(0, limit(el, 5)).forEach(function (m) { b.appendChild(h("li", null, [h("a", { href: ROOT + "threatwatch/monthly.html#" + m.month, text: MON[+m.month.slice(5) - 1] + " " + m.month.slice(0, 4) }), h("span", { cls: "muted", text: m.kevAdded + " KEV" + (m.complete ? "" : " · in progress") })])); });
       g.appendChild(a); g.appendChild(b);
@@ -663,7 +663,7 @@
   /* Global Intelligence matrix as cards (portal / unified overview) */
   W.events = function (el) {
     return D.gi().then(function (gi) {
-      head(el, "Global threat overview", "Every active assessment, highest priority first.", ["Priority matrix →", ROOT + "global-intelligence/#matrix-title"]);
+      head(el, "Global threat overview", "Every active assessment, highest priority first.", ["Priority matrix →", ROOT + "global-intelligence/index.html#matrix-title"]);
       var cat = el.getAttribute("data-cat");
       var evs = gi.events.filter(function (e) { return !cat || e.primary_category === cat; }).sort(function (a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); });
       var g = h("div", { cls: "ax-cards" });
