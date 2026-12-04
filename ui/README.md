@@ -1,18 +1,14 @@
-# AEGIS redesign — Version 3: Unified Intelligence Platform (recommended direction)
+# AEGIS Version 2.1 — Variant C: Intelligence Desk
 
-Prototype branch `redesign/enterprise-intelligence`. Design direction: the readability of an intelligence
-publication combined with the functionality of an enterprise cybersecurity workstation, serving executives,
-analysts, researchers and public visitors from one site.
+Branch `redesign/enterprise-intelligence`. Implements the *AEGIS Version 2.1 Design Specification* on top of Version 2:
+persistent header (AEGIS, universal search, update status, subscription), persistent left navigation, page title /
+purpose / freshness, perspective selector (Global · My Region · My Sector · My Interests · My Watchlist, or the
+vulnerability and alert sets), context filters, and the three-column workspace — **Understand** (assessment, 25%) ·
+**Explore** (workspace, 55%) · **Quantify** (statistics, 20%) — with every existing capability kept below it.
 
-| Component | Design |
-|---|---|
-| Navigation | Collapsible left sidebar (remembers your choice), grouped by Intelligence / Vulnerabilities / Investigations / Monitoring / Resources |
-| Header | Universal search (`/` to focus), system status, density switch, light/dark theme switch, alerts |
-| Reading pages | Light, readable content surfaces (default); full dark mode available |
-| Investigation pages | Dark analytical workspace (Threat Map) |
-| Typography | Inter, unified across the platform; IBM Plex Mono for identifiers |
-| Information density | Adjustable (Comfortable / Compact), saved in the browser |
-| Experiences | Intelligence Overview · Intelligence Explorer · Investigation Workspace |
-| Records | Every CVE and event opens the same intelligence record (progressive disclosure: what happened → why it matters → evidence → what to do) with the universal actions |
+The three panels share one context: selecting a country, CVE, advisory, alert or graph node updates the assessment and the
+statistics together. Unknown information is labelled *Unknown*, never zero. Only Overview and Global Intelligence use the
+geographic map; vulnerability and monitoring pages use tables; the Investigation Center uses the relationship graph.
 
-All data is read live from `global-intelligence/data/` and `threatwatch/data/` — no sample data.
+Variant C visual treatment: Intelligence Desk. All three 2.1 variants share the same architecture and data; they differ in
+header/navigation colour, map style (markers) and panel/statistic styling. Light theme by default, dark mode in the header.
