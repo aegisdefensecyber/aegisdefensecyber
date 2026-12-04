@@ -1,29 +1,25 @@
 {
   "schemaVersion": 1,
-  "edition": "2026-12-03",
-  "publishedAt": "2026-12-03T11:58:06Z",
+  "edition": "2026-12-04",
+  "publishedAt": "2026-12-04T11:56:48Z",
   "window": {
-    "start": "2026-12-03T03:45:19Z",
-    "end": "2026-12-03T23:57:04Z",
+    "start": "2026-12-03T23:57:04Z",
+    "end": "2026-12-04T11:56:48Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA added 1 vulnerability to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Acronis. 1 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
+    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 1,
+      "kevAdded": 0,
       "kevRansomware": 0,
-      "emergency": 1,
+      "emergency": 0,
       "urgent": 0,
-      "criticalHigh": 1,
-      "materialChanges": 4,
+      "criticalHigh": 0,
+      "materialChanges": 0,
       "kevTotal": 1811
     },
-    "developments": [
-      "CVE-2026-87887 — Acronis Acronis Backup: Acronis Acronis Backup Incorrect Authorization Vulnerability (emergency)",
-      "CVE-2026-76504: EPSS rose from 0.44 to 0.64 (score date 2026-12-03).",
-      "CVE-2026-61500: EPSS rose from 0.06 to 0.55 (score date 2026-12-03)."
-    ]
+    "developments": []
   },
   "kevLatest": {
     "date": "2026-12-03",
@@ -38,85 +34,8 @@
       }
     ]
   },
-  "actions": [
-    {
-      "rank": 1,
-      "cve": "CVE-2026-87887",
-      "priority": "emergency",
-      "title": "Patch or mitigate Acronis Acronis Backup (CVE-2026-87887)",
-      "why": "Exploitation confirmed by CISA KEV; CVSS 3.0 7.5; network-reachable without authentication.",
-      "steps": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "Identify internet-facing and internal Acronis Acronis Backup instances.",
-        "Confirm fixed versions in the vendor advisory before closing the action.",
-        "CISA due date for federal agencies: 2026-12-17."
-      ],
-      "evidence": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-        "https://security-advisory.acronis.com/advisories/SEC-12645"
-      ]
-    }
-  ],
-  "cves": [
-    {
-      "cve": "CVE-2026-87887",
-      "vendor": "Acronis",
-      "product": "Acronis Backup",
-      "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-      "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
-      "kev": {
-        "dateAdded": "2026-12-03",
-        "dueDate": "2026-12-17",
-        "ransomware": "unknown",
-        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
-      },
-      "exploitation": {
-        "status": "Confirmed exploited",
-        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
-      },
-      "exploitMaturity": null,
-      "cvss": {
-        "version": "3.0",
-        "score": 7.5,
-        "severity": "HIGH",
-        "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "attackVector": "NETWORK",
-        "privileges": "NONE",
-        "userInteraction": "NONE",
-        "source": "security@acronis.com"
-      },
-      "epss": null,
-      "affectedVersions": null,
-      "fixedVersions": null,
-      "cwes": [
-        "CWE-863"
-      ],
-      "nvdStatus": "Analyzed",
-      "priority": "emergency",
-      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.0 7.5; network-reachable without authentication.",
-      "sources": [
-        {
-          "label": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "label": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
-        },
-        {
-          "label": "Vendor advisory",
-          "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
-        }
-      ],
-      "unknown": [
-        "EPSS",
-        "Affected versions",
-        "Fixed versions",
-        "Exploit maturity"
-      ]
-    }
-  ],
+  "actions": [],
+  "cves": [],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -135,9 +54,7 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [
-        "CVE-2026-87887"
-      ],
+      "emergency": [],
       "urgent": [],
       "routine": [],
       "monitor": []
@@ -149,54 +66,28 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [
-    {
-      "cve": "CVE-2026-87887",
-      "type": "kev_added",
-      "detail": "Added to CISA KEV on 2026-12-03."
-    },
-    {
-      "cve": "CVE-2026-76504",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.44 to 0.64 (score date 2026-12-03)."
-    },
-    {
-      "cve": "CVE-2026-61500",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.06 to 0.55 (score date 2026-12-03)."
-    },
-    {
-      "cve": "CVE-2026-59822",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.01 to 0.14 (score date 2026-12-03)."
-    },
-    {
-      "cve": "CVE-2026-55255",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.31 to 0.69 (score date 2026-12-03)."
-    }
-  ],
+  "changes": [],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "version": "2026.12.03",
       "released": "2026-12-03T17:50:29.3601Z",
-      "fetchedAt": "2026-12-03T23:57:04Z",
+      "fetchedAt": "2026-12-04T11:56:49Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-03T23:57:04Z",
+      "fetchedAt": "2026-12-04T11:56:49Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-03T23:57:04Z",
-      "status": "ok",
+      "fetchedAt": "2026-12-04T11:56:49Z",
+      "status": "no data",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -211,28 +102,23 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [
-      "Affected versions",
-      "EPSS",
-      "Exploit maturity",
-      "Fixed versions"
-    ],
+    "unknownFields": [],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-03T23:57:04Z",
-  "updateSlot": "19:00",
+  "updatedAt": "2026-12-04T11:56:48Z",
+  "updateSlot": "07:00",
   "report": {
     "version": 1,
     "title": [
       "DAILY ENTERPRISE CYBERSECURITY",
       "THREAT INTELLIGENCE BRIEF"
     ],
-    "dateLabel": "Thursday, December 3, 2026",
-    "window": "Reporting window: December 2-3, 2026",
+    "dateLabel": "Friday, December 4, 2026",
+    "window": "Reporting window: December 3-4, 2026",
     "prepared": "Automated edition, issued 7:00 AM ET and updated at 7:00 PM ET",
     "sourceNote": "This brief is compiled automatically from public sources (CISA KEV, NVD, FIRST EPSS, Google Project Zero, ENISA EUVD, Metasploit, Exploit-DB, PoC-in-GitHub, MITRE ATT&CK). Exploitation statuses reflect what those sources report; anything they do not establish is stated as not established or not verified.",
     "sections": [
@@ -244,7 +130,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-87887 (Acronis Backup)**, a high incorrect authorization flaw; it is listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03. A fixed release is identified (acronis backup 1.8.12). **CVE-2026-137330 (vBulletin)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-139934 (Microsoft Azure API Management (APIM))**, a critical incorrect authorization flaw; it is reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No fixed release is mapped in NVD data yet. **CVE-2026-141455 (xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar)** is another important newly highlighted issue; malicious exploitation was not confirmed."
           },
           {
             "type": "table",
@@ -255,7 +141,7 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "4: Acronis Backup, vBulletin, IBM AIX and ncarlier webhookd"
+                "4: Microsoft Azure API Management (APIM), xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar, Synology MailPlus Server and Dolibarr ERP CRM"
               ],
               [
                 "Latest KEV baseline",
@@ -263,29 +149,29 @@
               ],
               [
                 "New KEV additions",
-                "CVE-2026-87887 (Acronis Backup)"
+                "None verified in reporting window"
               ],
               [
                 "New zero-day / in-the-wild reports",
-                "CVE-2026-87887 (Acronis Backup)"
+                "CVE-2026-139934 (Microsoft Azure API Management (APIM))"
               ],
               [
                 "Emergency candidates",
-                "1 newly highlighted: exposed Acronis Backup"
+                "1 newly highlighted: exposed Microsoft Azure API Management (APIM)"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 559 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 431 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Isolate or patch exposed Acronis Backup (CVE-2026-87887); (2) apply the vendor fix for vBulletin (CVE-2026-137330); (3) apply the vendor fix for IBM AIX (CVE-2026-121835); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Acronis Backup hosts for unauthorized administrative access and configuration changes."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Microsoft Azure API Management (APIM) (CVE-2026-139934); (2) apply the vendor fix for xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar (CVE-2026-141455); (3) apply the vendor fix for Synology MailPlus Server (CVE-2026-13136); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Microsoft Azure API Management (APIM) hosts for unauthorized administrative access and configuration changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **10** need action now, **12** should be reviewed today, **3** had routine vendor security updates and **10** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **6** need action now, **5** should be reviewed today, **2** had routine vendor security updates and **22** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -299,146 +185,74 @@
               [
                 "Confirmed exploitation (CISA KEV)",
                 "Act now",
-                "New exploitation evidence for CVE-2026-133275 (Mitel MiCollab) (+4 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Mitel and prioritise the fix."
+                "CVE-2026-87887 (Acronis Acronis Backup) added to CISA Known Exploited Vulnerabilities (+1 more)",
+                "Attackers are actively using this flaw. If your organization runs Acronis, patch or mitigate it now."
               ],
               [
                 "DevOps, containers & artifact repositories",
                 "Act now",
-                "New exploitation evidence for CVE-2024-37152 (argoproj argo-cd) (+8 more)",
+                "New exploitation evidence for CVE-2024-37152 (argoproj argo-cd)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run argoproj and prioritise the fix."
-              ],
-              [
-                "Enterprise firewalls, VPNs & application delivery",
-                "Act now",
-                "New exploitation evidence for CVE-2026-41225 (F5 BIG-IP) (+1 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run F5 and prioritise the fix."
-              ],
-              [
-                "Linux distributions",
-                "Act now",
-                "New exploitation evidence for CVE-2011-2523 (Debian vsftpd) (+22 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Debian and prioritise the fix."
               ],
               [
                 "Storage, NAS & backup",
                 "Act now",
-                "New exploitation evidence for CVE-2026-58072 (Veeam Service Provider Console) (+4 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Veeam and prioritise the fix."
+                "CVE-2026-87887 (Acronis Acronis Backup) added to CISA Known Exploited Vulnerabilities (+2 more)",
+                "Attackers are actively using this flaw. If your organization runs Acronis, patch or mitigate it now."
               ],
               [
                 "Web servers, proxies, libraries & runtimes",
                 "Act now",
-                "New exploitation evidence for CVE-2023-45648 (Apache Software Foundation Apache Tomcat) (+37 more)",
+                "New exploitation evidence for CVE-2023-45648 (Apache Software Foundation Apache Tomcat) (+5 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Apache Software Foundation and prioritise the fix."
-              ],
-              [
-                "Business applications & SaaS",
-                "Act now",
-                "New exploitation evidence for CVE-2025-54249 (Adobe Experience Manager) (+6 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Adobe and prioritise the fix."
               ],
               [
                 "IT operations & observability",
                 "Act now",
-                "New exploitation evidence for CVE-2025-4123 (Grafana Grafana) (+4 more)",
+                "New exploitation evidence for CVE-2025-4123 (Grafana Grafana) (+2 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Grafana and prioritise the fix."
               ],
               [
                 "Other firewalls, routers & wireless",
                 "Act now",
-                "New exploitation evidence for CVE-2022-0342 (Zyxel USG/ZyWALL series firmware) (+6 more)",
+                "New exploitation evidence for CVE-2022-0342 (Zyxel USG/ZyWALL series firmware)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Zyxel and prioritise the fix."
-              ],
-              [
-                "Power, utilities & building systems",
-                "Act now",
-                "New exploitation evidence for CVE-2026-127057 (Danfoss AK-SC 355) (+3 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Danfoss and prioritise the fix."
-              ],
-              [
-                "Campaigns & urgent alerts",
-                "Review today",
-                "Urgent alert: WAGO OS Linux (+2 more)",
-                "A government or vendor security team issued an urgent warning. Read it and confirm whether it applies to you."
-              ],
-              [
-                "Cloud platforms",
-                "Review today",
-                "Public exploit code now available for CVE-2026-103956 (AWS loom) (+2 more)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Databases, middleware & analytics",
                 "Review today",
-                "Public exploit code now available for CVE-2025-6965 (SQLite SQLite) (+11 more)",
+                "Public exploit code now available for CVE-2025-6965 (SQLite SQLite) (+3 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
-                "Managed file transfer",
+                "Linux distributions",
                 "Review today",
-                "Public exploit code now available for CVE-2026-84295 (Progress Software WS_FTP Server) (+3 more)",
+                "Public exploit code now available for CVE-2026-107934 (Red Hat Enterprise Linux 10) (+3 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Mobile, desktop & browsers",
                 "Review today",
-                "Public exploit code now available for CVE-2026-12295 (Mozilla Firefox) (+5 more)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "Privileged access & secrets",
-                "Review today",
-                "Public exploit code now available for CVE-2026-110720 (HashiCorp Tooling)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "Remote monitoring & support",
-                "Review today",
-                "Exploitation likelihood jumped for CVE-2026-74849 (Zohocorp ManageEngine ADSelfService Plus)",
-                "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
-              ],
-              [
-                "Virtualization & private cloud",
-                "Review today",
-                "Public exploit code now available for CVE-2026-115375 (lxc incus) (+2 more)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "Windows & Microsoft enterprise software",
-                "Review today",
-                "Public exploit code now available for CVE-2025-55315 (Microsoft ASP.NET Core 2.3) (+3 more)",
+                "Public exploit code now available for CVE-2026-85259 (Google Gemini CLI) (+2 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Industrial automation & engineering",
                 "Review today",
-                "Public exploit code now available for CVE-2026-13249 (Honeywell PD45 Industrial Printer) (+15 more)",
+                "Public exploit code now available for CVE-2026-127148 (CODESYS Control RTE (SL))",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
-                "Processors, GPUs & chipsets",
+                "Self-hosted websites, email & collaboration",
                 "Review today",
-                "Public exploit code now available for CVE-2026-65094 (NVIDIA VIRTIO-Net GA)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "Servers, workstations & management firmware",
-                "Review today",
-                "Public exploit code now available for CVE-2026-116448 (Dell PowerStore 500T) (+4 more)",
+                "Public exploit code now available for CVE-2026-126725 (Drupal GraphQL Core Schema) (+3 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "International & coordinated disclosures",
                 "Routine vendor updates",
-                "New advisory: Docker Desktop: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen (+8 more)",
+                "New advisory: Synacor Zimbra Collaboration Suite: Mehrere Schwachstellen",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
-              ],
-              [
-                "Self-hosted websites, email & collaboration",
-                "Routine vendor updates",
-                "6 new critical CVEs in Self-hosted websites, email & collaboration",
-                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "UNIX & BSD",
@@ -447,9 +261,9 @@
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (10)",
+                "Other monitored areas (22)",
                 "No significant change",
-                "Identity & federation; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Telecom & service-provider equipment",
+                "Campaigns & urgent alerts; Cloud platforms; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Virtualization & private cloud; Windows & Microsoft enterprise software; Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -468,7 +282,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-87887 - Acronis Backup incorrect authorization (CVSS 7.5).** Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659. Affected releases (NVD): acronis backup < 1.8.12; acronis backup < 1.9.3; acronis backup = 1.9.3; +1 more. Fixed version (first unaffected release per NVD ranges): acronis backup 1.8.12, acronis backup 1.9.3. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-139934 - Microsoft Azure API Management (APIM) incorrect authorization (CVSS 9.8).** Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -483,11 +297,11 @@
               ],
               [
                 "CISA KEV",
-                "Listed 2026-12-03; federal due date 2026-12-17"
+                "Not listed in latest verified baseline"
               ],
               [
                 "Exploitation",
-                "Listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03; independently corroborated victim evidence not established"
+                "Reported exploited by Microsoft Security Response Center advisory since 2026-12-03; independently corroborated victim evidence not established"
               ],
               [
                 "Public exploit",
@@ -495,33 +309,33 @@
               ],
               [
                 "Mitigation",
-                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; investigate for signs of prior compromise"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-137330 - vBulletin unsafe deserialization (CVSS 9.3).** vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 contains a PHP object injection vulnerability in BBCode attachment settings parsed via the contententry_editor render endpoint. Unauthenticated attackers can send an [ATTACH=CONFIG] tag with a serialized object chain passed to unserialize() to call arbitrary PHP functions and execute operating system commands. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-141455 - xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar code injection (CVSS 9.8).** The WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.9.5 via the 'atts' parameter parameter. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.0% probability / 64th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.7% probability / 77th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-121835 - IBM AIX command injection (CVSS 9.8).** IBM AIX 7.2, and 7.3 and VIOS 4.1 could allow a remote attacker to execute arbitrary commands due to improper neutralization of special elements used in an OS command. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-13136 - Synology MailPlus Server incorrect authorization (CVSS 10).** An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.9% probability / 80th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.6% probability / 77th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-142243 - ncarlier webhookd path traversal (CVSS 9.2).** Ncarlier webhookd from 1.21.0 before 1.22.1 contains a path traversal vulnerability in ResolveScript() that allows remote attackers to execute programs outside the hook scripts directory by bypassing a strings.HasPrefix containment check. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-142691 - Dolibarr ERP CRM path traversal (CVSS 9.2).** Dolibarr ERP CRM 8.0.0 through 24.0.4 contains an authentication bypass and path traversal vulnerability in htdocs/dav/fileserver.php that allows unauthenticated attackers to write arbitrary files when DAV_ALLOW_PUBLIC_DIR is enabled. Attackers can upload a file to the public directory, then MOVE or COPY it using %2e%2e segments in the Destination header to plant PHP files for remote code execution. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.7% probability / 78th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.4% probability / 72nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -533,15 +347,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "CVE-2026-87887 (Acronis Backup): listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
+            "text": "CVE-2026-139934 (Microsoft Azure API Management (APIM)): reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "CISA added 1 vulnerability to the KEV catalog in the reporting window: Acronis Acronis Backup. The federal remediation deadline is **December 17, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 1 entry added December 3, 2026: Acronis Acronis Backup. The federal remediation deadline for those entries is **December 17, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for Acronis Backup (CVE-2026-87887), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for vBulletin (CVE-2026-137330), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for IBM AIX (CVE-2026-121835), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for ncarlier webhookd (CVE-2026-142243), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs."
+            "text": "**Defensive hunting:** for Microsoft Azure API Management (APIM) (CVE-2026-139934), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar (CVE-2026-141455), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Synology MailPlus Server (CVE-2026-13136), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for Dolibarr ERP CRM (CVE-2026-142691), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs."
           }
         ]
       },
@@ -560,31 +374,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Acronis Backup, IBM AIX, ncarlier webhookd and vBulletin dependency exposure"
+                "Potential Dolibarr ERP CRM, Microsoft Azure API Management (APIM), Synology MailPlus Server and xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; no new sector-specific targeting confirmed"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
+                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
               ]
             ]
           },
@@ -608,26 +422,26 @@
             ],
             "rows": [
               [
-                "Acronis Backup operators",
+                "Microsoft Azure API Management (APIM) operators",
                 "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
               ],
               [
-                "vBulletin operators",
+                "xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "IBM AIX operators",
+                "Synology MailPlus Server operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "ncarlier webhookd operators",
+                "Dolibarr ERP CRM operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Acronis Backup, vBulletin, IBM AIX and ncarlier webhookd services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Microsoft Azure API Management (APIM), xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar, Synology MailPlus Server and Dolibarr ERP CRM services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -647,27 +461,27 @@
             "rows": [
               [
                 "Emergency",
-                "Acronis Backup (CVE-2026-87887) reachable from untrusted networks",
+                "Microsoft Azure API Management (APIM) (CVE-2026-139934) reachable from untrusted networks",
                 "Isolate immediately; investigate and mitigate within 24 hours"
               ],
               [
                 "Emergency",
-                "Unremediated confirmed-exploited Danfoss AK-SM 800A Series, Drupal Core, Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router, Idunno AntiCsrf or Mitel MiCollab exposure",
+                "Unremediated confirmed-exploited Acronis Backup, Danfoss AK-SM 800A Series, Drupal Core, Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router or Idunno AntiCsrf exposure",
                 "Immediate containment and applicable forensic triage"
               ],
               [
                 "Urgent",
-                "Vulnerable vBulletin (CVE-2026-137330)",
+                "Vulnerable xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar (CVE-2026-141455)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable IBM AIX (CVE-2026-121835)",
+                "Vulnerable Synology MailPlus Server (CVE-2026-13136)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable ncarlier webhookd (CVE-2026-142243)",
+                "Vulnerable Dolibarr ERP CRM (CVE-2026-142691)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -702,6 +516,22 @@
             ],
             "rows": [
               [
+                "Acronis Backup CVE-2026-87887",
+                "No significant new development established since December 3"
+              ],
+              [
+                "vBulletin CVE-2026-137330",
+                "No significant new development established since December 3"
+              ],
+              [
+                "IBM AIX CVE-2026-121835",
+                "No significant new development established since December 3"
+              ],
+              [
+                "ncarlier webhookd CVE-2026-142243",
+                "No significant new development established since December 3"
+              ],
+              [
                 "Six Apart Ltd. Movable Type CVE-2026-125615",
                 "No significant new development established since December 2"
               ],
@@ -724,22 +554,6 @@
               [
                 "D-Link R95 CVE-2026-138355",
                 "No significant new development established since December 1"
-              ],
-              [
-                "Rejetto HTTP File Server (HFS) CVE-2026-61500",
-                "EPSS rose from 0.06 to 0.55"
-              ],
-              [
-                "TYPO3 CMS CVE-2026-125160",
-                "No significant new development established since November 30"
-              ],
-              [
-                "ComputerUseAgent AutoCua CVE-2026-138286",
-                "No significant new development established since November 30"
-              ],
-              [
-                "David-Crty Databasement CVE-2026-138223",
-                "No significant new development established since November 30"
               ]
             ]
           }
@@ -748,24 +562,20 @@
     ],
     "references": [
       {
-        "label": "Acronis Backup vendor advisory",
-        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+        "label": "CVE-2026-139934 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
       },
       {
-        "label": "CVE-2026-87887 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+        "label": "CVE-2026-141455 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141455"
       },
       {
-        "label": "CVE-2026-137330 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137330"
+        "label": "CVE-2026-13136 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136"
       },
       {
-        "label": "CVE-2026-121835 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121835"
-      },
-      {
-        "label": "CVE-2026-142243 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142243"
+        "label": "CVE-2026-142691 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142691"
       },
       {
         "label": "CISA KEV catalog",
@@ -776,14 +586,14 @@
         "url": "https://www.first.org/epss/"
       }
     ],
-    "footer": "Enterprise Cyber Threat Intelligence | 3 Dec 2026",
+    "footer": "Enterprise Cyber Threat Intelligence | 4 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-04T00:14:18Z",
+    "generatedAt": "2026-12-04T12:09:17Z",
     "prioritized": [
-      "CVE-2026-87887",
-      "CVE-2026-137330",
-      "CVE-2026-121835",
-      "CVE-2026-142243"
+      "CVE-2026-139934",
+      "CVE-2026-141455",
+      "CVE-2026-13136",
+      "CVE-2026-142691"
     ]
   }
 }
