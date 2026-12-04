@@ -4,43 +4,119 @@
   "publishedAt": "2026-12-03T11:58:06Z",
   "window": {
     "start": "2026-12-03T03:45:19Z",
-    "end": "2026-12-03T12:52:57Z",
+    "end": "2026-12-03T23:57:04Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
+    "summary": "CISA added 1 vulnerability to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Acronis. 1 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 0,
+      "kevAdded": 1,
       "kevRansomware": 0,
-      "emergency": 0,
+      "emergency": 1,
       "urgent": 0,
-      "criticalHigh": 0,
-      "materialChanges": 0,
-      "kevTotal": 1810
+      "criticalHigh": 1,
+      "materialChanges": 4,
+      "kevTotal": 1811
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-87887 — Acronis Acronis Backup: Acronis Acronis Backup Incorrect Authorization Vulnerability (emergency)",
+      "CVE-2026-76504: EPSS rose from 0.44 to 0.64 (score date 2026-12-03).",
+      "CVE-2026-61500: EPSS rose from 0.06 to 0.55 (score date 2026-12-03)."
+    ]
   },
   "kevLatest": {
-    "date": "2026-11-30",
-    "dueDate": "2026-12-03",
-    "catalogVersion": "2026.11.30",
-    "released": "2026-11-30T19:44:39.2733Z",
+    "date": "2026-12-03",
+    "dueDate": "2026-12-17",
+    "catalogVersion": "2026.12.03",
+    "released": "2026-12-03T17:50:29.3601Z",
     "items": [
       {
-        "cve": "CVE-2026-125160",
-        "vendor": "TYPO3",
-        "product": "TYPO3 CMS"
-      },
-      {
-        "cve": "CVE-2026-61500",
-        "vendor": "Rejetto",
-        "product": "HTTP File Server (HFS)"
+        "cve": "CVE-2026-87887",
+        "vendor": "Acronis",
+        "product": "Acronis Backup"
       }
     ]
   },
-  "actions": [],
-  "cves": [],
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2026-87887",
+      "priority": "emergency",
+      "title": "Patch or mitigate Acronis Acronis Backup (CVE-2026-87887)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.0 7.5; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Acronis Acronis Backup instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-17."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+        "https://security-advisory.acronis.com/advisories/SEC-12645"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2026-87887",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+      "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+      "kev": {
+        "dateAdded": "2026-12-03",
+        "dueDate": "2026-12-17",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.0",
+        "score": 7.5,
+        "severity": "HIGH",
+        "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "security@acronis.com"
+      },
+      "epss": null,
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-863"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.0 7.5; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+        }
+      ],
+      "unknown": [
+        "EPSS",
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -59,7 +135,9 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [],
+      "emergency": [
+        "CVE-2026-87887"
+      ],
       "urgent": [],
       "routine": [],
       "monitor": []
@@ -71,28 +149,54 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-87887",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-03."
+    },
+    {
+      "cve": "CVE-2026-76504",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.44 to 0.64 (score date 2026-12-03)."
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.06 to 0.55 (score date 2026-12-03)."
+    },
+    {
+      "cve": "CVE-2026-59822",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.01 to 0.14 (score date 2026-12-03)."
+    },
+    {
+      "cve": "CVE-2026-55255",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.31 to 0.69 (score date 2026-12-03)."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "version": "2026.11.30",
-      "released": "2026-11-30T19:44:39.2733Z",
-      "fetchedAt": "2026-12-03T12:52:57Z",
+      "version": "2026.12.03",
+      "released": "2026-12-03T17:50:29.3601Z",
+      "fetchedAt": "2026-12-03T23:57:04Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-03T12:52:57Z",
+      "fetchedAt": "2026-12-03T23:57:04Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-03T12:52:57Z",
-      "status": "no data",
+      "fetchedAt": "2026-12-03T23:57:04Z",
+      "status": "ok",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -107,15 +211,20 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [],
+    "unknownFields": [
+      "Affected versions",
+      "EPSS",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-03T12:52:57Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-03T23:57:04Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -135,7 +244,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-119231 (pikocode 3D Print Pricing Calculator FREE)**, a critical path traversal flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-136666 (Wireless Tsukamoto CO., LTD. WTW-NEKO)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-87887 (Acronis Backup)**, a high incorrect authorization flaw; it is listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03. A fixed release is identified (acronis backup 1.8.12). **CVE-2026-137330 (vBulletin)** is another important newly highlighted issue; malicious exploitation was not confirmed."
           },
           {
             "type": "table",
@@ -146,33 +255,37 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: pikocode 3D Print Pricing Calculator FREE, Wireless Tsukamoto CO., LTD. WTW-NEKO and Spring LDAP"
+                "4: Acronis Backup, vBulletin, IBM AIX and ncarlier webhookd"
               ],
               [
                 "Latest KEV baseline",
-                "1,810 (catalog version 2026.11.30, released 2026-11-30)"
+                "1,811 (catalog version 2026.12.03, released 2026-12-03)"
               ],
               [
                 "New KEV additions",
-                "None verified in reporting window"
+                "CVE-2026-87887 (Acronis Backup)"
+              ],
+              [
+                "New zero-day / in-the-wild reports",
+                "CVE-2026-87887 (Acronis Backup)"
               ],
               [
                 "Emergency candidates",
-                "None newly highlighted"
+                "1 newly highlighted: exposed Acronis Backup"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 441 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 559 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for pikocode 3D Print Pricing Calculator FREE (CVE-2026-119231); (2) apply the vendor fix for Wireless Tsukamoto CO., LTD. WTW-NEKO (CVE-2026-136666); (3) apply the vendor fix for Spring LDAP (CVE-2026-59367); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine pikocode 3D Print Pricing Calculator FREE hosts for unexpected file writes and persistence."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Acronis Backup (CVE-2026-87887); (2) apply the vendor fix for vBulletin (CVE-2026-137330); (3) apply the vendor fix for IBM AIX (CVE-2026-121835); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Acronis Backup hosts for unauthorized administrative access and configuration changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **10** need action now, **12** should be reviewed today, **2** had routine vendor security updates and **11** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **10** need action now, **12** should be reviewed today, **3** had routine vendor security updates and **10** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -216,7 +329,7 @@
               [
                 "Web servers, proxies, libraries & runtimes",
                 "Act now",
-                "New exploitation evidence for CVE-2023-45648 (Apache Software Foundation Apache Tomcat) (+36 more)",
+                "New exploitation evidence for CVE-2023-45648 (Apache Software Foundation Apache Tomcat) (+37 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Apache Software Foundation and prioritise the fix."
               ],
               [
@@ -322,15 +435,21 @@
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
+                "Self-hosted websites, email & collaboration",
+                "Routine vendor updates",
+                "6 new critical CVEs in Self-hosted websites, email & collaboration",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
+              ],
+              [
                 "UNIX & BSD",
                 "Routine vendor updates",
                 "2 new critical CVEs in UNIX & BSD",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (11)",
+                "Other monitored areas (10)",
                 "No significant change",
-                "Identity & federation; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Self-hosted websites, email & collaboration; Telecom & service-provider equipment",
+                "Identity & federation; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Telecom & service-provider equipment",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -349,7 +468,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-119231 - pikocode 3D Print Pricing Calculator FREE path traversal (CVSS 9.1).** The 3D Print Pricing Calculator plugin for WordPress is vulnerable to limited file deletion due to insufficient file path validation in the ppc3d_handle_file_upload function in all versions up to, and including, 1.4.8.9. This makes it possible for unauthenticated attackers to delete arbitrary files in the wp_upload_dir on the server. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-87887 - Acronis Backup incorrect authorization (CVSS 7.5).** Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659. Affected releases (NVD): acronis backup < 1.8.12; acronis backup < 1.9.3; acronis backup = 1.9.3; +1 more. Fixed version (first unaffected release per NVD ranges): acronis backup 1.8.12, acronis backup 1.9.3. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -360,15 +479,15 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "1.1% probability / 66th percentile (FIRST EPSS)"
+                "Not verified"
               ],
               [
                 "CISA KEV",
-                "Not listed in latest verified baseline"
+                "Listed 2026-12-03; federal due date 2026-12-17"
               ],
               [
                 "Exploitation",
-                "No malicious exploitation confirmed by tracked sources"
+                "Listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03; independently corroborated victim evidence not established"
               ],
               [
                 "Public exploit",
@@ -376,25 +495,33 @@
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-136666 - Wireless Tsukamoto CO., LTD. WTW-NEKO hard-coded credentials (CVSS 9.3).** WTW-NEKO provided by Wireless Tsukamoto CO., LTD. uses hard-coded credentials, which may allow an attacker to obtain administrative privileges on the affected product. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-137330 - vBulletin unsafe deserialization (CVSS 9.3).** vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 contains a PHP object injection vulnerability in BBCode attachment settings parsed via the contententry_editor render endpoint. Unauthenticated attackers can send an [ATTACH=CONFIG] tag with a serialized object chain passed to unserialize() to call arbitrary PHP functions and execute operating system commands. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 0.6% probability / 47th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.0% probability / 64th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-59367 - Spring LDAP vulnerability (CVSS 9.4).** The embedded LDAP server provided by the spring-ldap-test artifact listens on every network interface of the host and accepts a fixed, publicly known administrative credential. EmbeddedLdapServer is intended as a test fixture for the machine that runs it. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-121835 - IBM AIX command injection (CVSS 9.8).** IBM AIX 7.2, and 7.3 and VIOS 4.1 could allow a remote attacker to execute arbitrary commands due to improper neutralization of special elements used in an OS command. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 0.5% probability / 46th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.9% probability / 80th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-142243 - ncarlier webhookd path traversal (CVSS 9.2).** Ncarlier webhookd from 1.21.0 before 1.22.1 contains a path traversal vulnerability in ResolveScript() that allows remote attackers to execute programs outside the hook scripts directory by bypassing a strings.HasPrefix containment check. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 1.7% probability / 78th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -406,15 +533,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "No new zero-day or in-the-wild exploitation reports beyond CISA KEV were identified for newly prioritized CVEs in tracked sources (Google Project Zero, ENISA EUVD, VulnCheck KEV). No reliable campaign-specific IP addresses, hashes or domains were identified."
+            "text": "CVE-2026-87887 (Acronis Backup): listed in CISA KEV on 2026-12-03 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-03. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 2 entries added November 30, 2026: TYPO3 TYPO3 CMS and Rejetto HTTP File Server (HFS). The federal remediation deadline for those entries is **December 3, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "CISA added 1 vulnerability to the KEV catalog in the reporting window: Acronis Acronis Backup. The federal remediation deadline is **December 17, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for pikocode 3D Print Pricing Calculator FREE (CVE-2026-119231), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for Wireless Tsukamoto CO., LTD. WTW-NEKO (CVE-2026-136666), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for Spring LDAP (CVE-2026-59367), review the affected service's logs for unusual requests and changes around the disclosure date."
+            "text": "**Defensive hunting:** for Acronis Backup (CVE-2026-87887), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for vBulletin (CVE-2026-137330), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for IBM AIX (CVE-2026-121835), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for ncarlier webhookd (CVE-2026-142243), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs."
           }
         ]
       },
@@ -433,31 +560,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; targeting unknown"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; targeting unknown"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE dependency exposure"
+                "Potential Acronis Backup, IBM AIX, ncarlier webhookd and vBulletin dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; no new sector-specific targeting confirmed"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; targeting unknown"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; targeting unknown"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Spring LDAP, Wireless Tsukamoto CO., LTD. WTW-NEKO and pikocode 3D Print Pricing Calculator FREE exposure; targeting unknown"
+                "Possible Acronis Backup, IBM AIX and ncarlier webhookd exposure; targeting unknown"
               ]
             ]
           },
@@ -481,22 +608,26 @@
             ],
             "rows": [
               [
-                "pikocode 3D Print Pricing Calculator FREE operators",
+                "Acronis Backup operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "vBulletin operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "Wireless Tsukamoto CO., LTD. WTW-NEKO operators",
+                "IBM AIX operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "Spring LDAP operators",
+                "ncarlier webhookd operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed pikocode 3D Print Pricing Calculator FREE, Wireless Tsukamoto CO., LTD. WTW-NEKO and Spring LDAP services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Acronis Backup, vBulletin, IBM AIX and ncarlier webhookd services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -516,22 +647,27 @@
             "rows": [
               [
                 "Emergency",
+                "Acronis Backup (CVE-2026-87887) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
                 "Unremediated confirmed-exploited Danfoss AK-SM 800A Series, Drupal Core, Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router, Idunno AntiCsrf or Mitel MiCollab exposure",
                 "Immediate containment and applicable forensic triage"
               ],
               [
                 "Urgent",
-                "Vulnerable pikocode 3D Print Pricing Calculator FREE (CVE-2026-119231)",
+                "Vulnerable vBulletin (CVE-2026-137330)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable Wireless Tsukamoto CO., LTD. WTW-NEKO (CVE-2026-136666)",
+                "Vulnerable IBM AIX (CVE-2026-121835)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable Spring LDAP (CVE-2026-59367)",
+                "Vulnerable ncarlier webhookd (CVE-2026-142243)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -591,7 +727,7 @@
               ],
               [
                 "Rejetto HTTP File Server (HFS) CVE-2026-61500",
-                "No significant new development established since November 30"
+                "EPSS rose from 0.06 to 0.55"
               ],
               [
                 "TYPO3 CMS CVE-2026-125160",
@@ -612,16 +748,24 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-119231 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119231"
+        "label": "Acronis Backup vendor advisory",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
       },
       {
-        "label": "CVE-2026-136666 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136666"
+        "label": "CVE-2026-87887 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
       },
       {
-        "label": "CVE-2026-59367 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59367"
+        "label": "CVE-2026-137330 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137330"
+      },
+      {
+        "label": "CVE-2026-121835 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121835"
+      },
+      {
+        "label": "CVE-2026-142243 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142243"
       },
       {
         "label": "CISA KEV catalog",
@@ -634,11 +778,12 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 3 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-03T13:03:09Z",
+    "generatedAt": "2026-12-04T00:14:18Z",
     "prioritized": [
-      "CVE-2026-119231",
-      "CVE-2026-136666",
-      "CVE-2026-59367"
+      "CVE-2026-87887",
+      "CVE-2026-137330",
+      "CVE-2026-121835",
+      "CVE-2026-142243"
     ]
   }
 }
