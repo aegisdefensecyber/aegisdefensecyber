@@ -511,11 +511,12 @@
       head(el, "Prioritized intelligence feed", "Last " + days + " days of watchlist alerts, grouped by what you should do. What changed, why it matters, and what to do.");
       var groups = [["critical", "Act now", "Immediate action or investigation"], ["high", "Review today", "Important new developments"], ["medium", "Monitoring", "Relevant changes without immediate urgency"]];
       groups.forEach(function (g, gi) {
-        var items = evs.filter(function (e) { return e.level === g[0]; });
+        var seenT = {}, items = evs.filter(function (e) { if (e.level !== g[0] || seenT[e.title]) return false; seenT[e.title] = 1; return true; });
+        var cap = limit(el, gi === 0 ? 12 : 8);
         var det = h("details", { cls: "ax-fgroup lv-" + lv(g[0]).k, open: gi < 2 ? true : null });
         det.appendChild(h("summary", null, [h("span", { cls: "ax-fg-t", text: g[1] }), h("span", { cls: "ax-fg-n", text: String(items.length) }), h("span", { cls: "muted", text: g[2] })]));
         var ol = h("ol", { cls: "ax-feed" });
-        items.slice(0, gi === 0 ? 12 : 8).forEach(function (e) {
+        items.slice(0, cap).forEach(function (e) {
           ol.appendChild(h("li", null, [
             h("div", { cls: "ax-feed-m" }, [chip(e.watchName || e.watch), h("span", { cls: "muted", text: ago(e.ts) })]),
             h("p", { cls: "ax-feed-t", text: e.title }),
@@ -526,7 +527,7 @@
             }))
           ]));
         });
-        if (items.length > (gi === 0 ? 12 : 8)) ol.appendChild(h("li", { cls: "more" }, h("a", { href: "#al-events", text: "See all " + items.length + " in the full alert list ↓" })));
+        if (items.length > cap) ol.appendChild(h("li", { cls: "more" }, h("a", { href: ROOT + "threatwatch/alerts.html#al-events", text: "See all " + items.length + " in the full alert list ↓" })));
         det.appendChild(ol);
         el.appendChild(det);
       });
