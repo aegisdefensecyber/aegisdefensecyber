@@ -1,19 +1,14 @@
-# AEGIS redesign — Version 2: Global Intelligence Portal
+# AEGIS Version 2.1 — Variant A: Bright Enterprise
 
-Prototype branch `redesign/global-intelligence-portal`. Design direction: a premium intelligence
-publication combined with cybersecurity research capabilities, emphasising readability, credibility,
-executive communication and public accessibility.
+Branch `redesign/global-intelligence-portal`. Implements the *AEGIS Version 2.1 Design Specification* on top of Version 2:
+persistent header (AEGIS, universal search, update status, subscription), persistent left navigation, page title /
+purpose / freshness, perspective selector (Global · My Region · My Sector · My Interests · My Watchlist, or the
+vulnerability and alert sets), context filters, and the three-column workspace — **Understand** (assessment, 25%) ·
+**Explore** (workspace, 55%) · **Quantify** (statistics, 20%) — with every existing capability kept below it.
 
-| Component | Design |
-|---|---|
-| Navigation | Horizontal header with grouped menus (Intelligence / Vulnerabilities / Investigations / Monitoring / Resources) |
-| Background | Soft Gray `#F5F7FA`, white content surfaces |
-| Header | Deep Navy `#0B1726` |
-| Accent | Navy and Intelligence Blue |
-| Typography | Inter (interface and reading), IBM Plex Mono (identifiers) |
-| Content width | Consistent centred 1440px layout; 860px reading column for reports |
-| Information density | Low to moderate, editorial hierarchy (lead assessment → numbers → summary → map → developments) |
-| Primary audience | Executives, researchers and public visitors |
+The three panels share one context: selecting a country, CVE, advisory, alert or graph node updates the assessment and the
+statistics together. Unknown information is labelled *Unknown*, never zero. Only Overview and Global Intelligence use the
+geographic map; vulnerability and monitoring pages use tables; the Investigation Center uses the relationship graph.
 
-The Threat Map keeps a dark analytical canvas inside the light portal. All data is read live from
-`global-intelligence/data/` and `threatwatch/data/` — no sample data.
+Variant A visual treatment: Bright Enterprise. All three 2.1 variants share the same architecture and data; they differ in
+header/navigation colour, map style (choropleth) and panel/statistic styling. Light theme by default, dark mode in the header.
