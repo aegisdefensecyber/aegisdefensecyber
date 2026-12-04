@@ -1,18 +1,14 @@
-# AEGIS redesign — Version 1: Intelligence Command Center
+# AEGIS Version 2.1 — Variant B: Navy Frame
 
-Prototype branch `redesign/intelligence-command-center`. Design direction: a professional cybersecurity
-operations and intelligence workstation for analysts, vulnerability management teams, threat hunters and SOCs.
+Branch `redesign/intelligence-command-center`. Implements the *AEGIS Version 2.1 Design Specification* on top of Version 2:
+persistent header (AEGIS, universal search, update status, subscription), persistent left navigation, page title /
+purpose / freshness, perspective selector (Global · My Region · My Sector · My Interests · My Watchlist, or the
+vulnerability and alert sets), context filters, and the three-column workspace — **Understand** (assessment, 25%) ·
+**Explore** (workspace, 55%) · **Quantify** (statistics, 20%) — with every existing capability kept below it.
 
-| Component | Design |
-|---|---|
-| Navigation | Persistent left sidebar (collapsible), grouped Intelligence / Vulnerabilities / Investigations / Monitoring / Resources |
-| Header | Universal search (`/` to focus), live data status, edition, alerts badge |
-| Background | Deep Navy `#0B1726`, panels Navy Slate `#142437` |
-| Accent | Intelligence Blue `#2563EB`, Sky Blue `#38BDF8` |
-| Typography | Inter (interface), IBM Plex Mono (CVE IDs, hashes, identifiers) |
-| Density | Moderate to high, with a Comfortable / Compact switch |
-| Investigation | Intelligence-record drawer on every CVE and event (details → investigate → validate → advisory → evidence → monitor → share → export) |
+The three panels share one context: selecting a country, CVE, advisory, alert or graph node updates the assessment and the
+statistics together. Unknown information is labelled *Unknown*, never zero. Only Overview and Global Intelligence use the
+geographic map; vulnerability and monitoring pages use tables; the Investigation Center uses the relationship graph.
 
-Files: `ui-core.js` (shared widgets, data loaders, drawer, shell), `ui.css` (tokens + components + layout),
-`world.json` (Natural Earth country outlines, public domain, via world-atlas). All data is read live from
-`global-intelligence/data/` and `threatwatch/data/` — no sample data.
+Variant B visual treatment: Navy Frame. All three 2.1 variants share the same architecture and data; they differ in
+header/navigation colour, map style (choropleth) and panel/statistic styling. Light theme by default, dark mode in the header.
