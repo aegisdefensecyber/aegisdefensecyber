@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "Azure API Management CVE-2026-139934 - Threat Intelligence Update",
+  "headline": "Microsoft has flagged CVE-2026-139934, a CVSS 9.8 unauthenticated elevation-of-privilege flaw in Azure API Management, as exploited. Rotate secrets held in or referenced by APIM and review access logs; a service-side fix does not revoke credentials already taken.",
+  "summary": "On 2026-12-03 Microsoft published CVE-2026-139934 (Azure API Management, incorrect authorization, CVSS 9.8, no authentication) and its CSAF data marks it exploited (AEGIS data). AEGIS raised a critical alert on 2026-12-04. Secondary reporting ties it to the November credential-theft activity Microsoft tracked as MZK9-GH0, where Microsoft closed the access path on 2026-11-19 but said customer credentials taken earlier remain valid until rotated; that link is not confirmed on a Microsoft page. Microsoft also published CVE-2026-133300 (Azure Center for SAP Solutions RCE, 10.0) with no exploitation flag. The same release added Copilot CVE-2026-118743 (9.6).",
+  "changes": [
+    "2026-11-23: BleepingComputer reported an exploited Azure API Management flaw used to steal customer API credentials (Service Health MZK9-GH0); no CVE named (secondary).",
+    "2026-12-03: Microsoft released CVE-2026-139934 (APIM, 9.8, exploited flag), CVE-2026-133300 (Azure Center for SAP Solutions, 10.0) and CVE-2026-118743 (Copilot, 9.6) (AEGIS MSRC CSAF data).",
+    "2026-12-04 12:09 UTC: AEGIS raised a critical alert for new exploitation evidence for CVE-2026-139934 and a high alert for the new critical CVEs."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-139934 (Azure API Management elevation of privilege): CVSS 3.1 9.8 Critical, CWE-863, scored by Microsoft (CVE record published 2026-12-04 00:19 UTC; AEGIS record lastModified 2026-12-04 05:19 UTC). CVE-2026-133300 (Azure Center for SAP Solutions RCE): CVSS 3.1 10.0. CVE-2026-118743 (Microsoft Copilot SSRF elevation of privilege): CVSS 3.1 9.6."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-139934 and CVE-2026-133300: network, no privileges, no user interaction (Microsoft CVSS vectors). CVE-2026-118743: network, low privileges (authorized attacker)."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-139934: unauthorized privilege elevation in an API gateway that commonly stores backend credentials, subscription keys and named values (Microsoft description is one line; the precise scope is not stated in sources read)."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft's CSAF data for CVE-2026-139934, released 2026-12-03, carries the exploited flag (AEGIS vendor-advisory data). A secondary blog (SmartScope, 2026-12-04) quotes MSRC as 'Exploitation Detected' and 'Customer Action Required: Yes'. No exploitation flag for CVE-2026-133300 or CVE-2026-118743."
+    ],
+    [
+      "Successful compromise",
+      "Reported, not confirmed for this CVE: BleepingComputer (2026-11-23) reported an Azure API Management flaw exploited to steal customer API credentials (Azure Service Health MZK9-GH0), with Norway's NSM linking it to attacks on energy companies. That article names no CVE; the link to CVE-2026-139934 is a secondary-source inference."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS (2026-12-04). The CVE record's temporal score reportedly includes E:F (functional exploit) per OpenCVE; not verified on a Microsoft page."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-139934 is not in CISA KEV per AEGIS KEV data (2026-12-04) and OpenCVE. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet for any of the three CVEs (AEGIS EPSS data dated 2026-12-03 predates publication)."
+    ],
+    [
+      "Patch availability / priority",
+      "Cloud service; no customer-installed fixed version stated in sources read. Reported (BleepingComputer): Microsoft closed the access path on 2026-11-19, but that does not revoke customer credentials already taken. Copilot build 1.0.03567.57216 is in AEGIS MSRC data, unverified. Priority: emergency (rotate credentials, review logs)."
+    ]
+  ],
+  "affected": [
+    [
+      "Azure API Management instances (BleepingComputer reports Classic tiers were affected)",
+      "Theft of backend API credentials, subscription keys and secrets stored in or referenced by APIM, enabling access to downstream services"
+    ],
+    [
+      "Azure Center for SAP Solutions",
+      "Code execution affecting SAP workload management in Azure (no exploitation reported)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Treat APIM secrets as possibly exposed: rotate APIM subscription keys, named values, backend credentials and Key Vault secrets referenced by APIM, prioritising instances that existed before 2026-11-19.",
+      "Within 24 hours"
+    ],
+    [
+      "P1",
+      "Check Azure Service Health for tracking ID MZK9-GH0 and any MSRC customer-action guidance for CVE-2026-139934 on your subscriptions.",
+      "Today"
+    ],
+    [
+      "P1",
+      "Review APIM gateway and Azure Activity logs, and logs of backends that APIM credentials reach, for unusual access since early November 2026.",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Read the MSRC entries for CVE-2026-133300 and CVE-2026-118743 and confirm whether any customer action is required.",
+      "Within 72 hours"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC revisions to CVE-2026-139934 FAQ and customer-action guidance"
+    ],
+    [
+      "Release date",
+      "2026-12-03 (MSRC)"
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-133300 and CVE-2026-118743 in the same release"
+    ],
+    [
+      "Affected-version changes",
+      "Not applicable (cloud service)"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploited flag set by Microsoft; watch for CISA and incident-response reporting"
+    ],
+    [
+      "KEV additions",
+      "Not KEV-listed as of 2026-12-04; watch for addition"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Patch Tuesday, 2026-12-08"
+    ]
+  ],
+  "limitations": "The MSRC pages, MSRC API and CSAF files could not be opened from this run, so the exploited flag comes from AEGIS's copy of Microsoft CSAF data and the 'Customer Action Required' wording comes from a secondary blog. The link between CVE-2026-139934 and the November MZK9-GH0 credential-theft incident is a secondary-source inference. Details for CVE-2026-133300 and CVE-2026-118743 were not verified on Microsoft pages. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed (Microsoft structured data via AEGIS): CVE-2026-139934 is a 9.8 unauthenticated network elevation of privilege in Azure API Management that Microsoft marks as exploited. Reported but unverified here: that it is the flaw behind the November credential-theft activity and that customers must act. Because a service-side fix does not revoke credentials already stolen, rotating APIM-held secrets is the prudent response even before Microsoft's guidance is read in full.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-139934 Azure API Management Elevation of Privilege (not opened; flags taken from AEGIS CSAF data)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-133300 Azure Center for SAP Solutions RCE (not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-118743 Microsoft Copilot EoP (not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-139934",
+      "url": "https://app.opencve.io/cve/CVE-2026-139934"
+    },
+    {
+      "title": "SmartScope: Azure API Management CVE-2026-139934 - rotate credentials (secondary, 2026-12-04)",
+      "url": "https://smartscope.blog/en/blog/azure-api-management-cve-2026-139934-rotate-credentials-2026/"
+    },
+    {
+      "title": "BleepingComputer: Microsoft Azure flaw exploited to steal customers' API credentials (2026-11-23)",
+      "url": "https://bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-139934",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-139934"
+    }
+  ],
+  "alertIds": [
+    "3e4a270ef735",
+    "020910943fe9"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:49Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

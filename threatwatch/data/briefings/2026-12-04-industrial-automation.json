@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "industrial-automation",
+  "watchName": "Industrial automation & engineering",
+  "priority": "HIGH",
+  "title": "CODESYS Control CVE-2026-127148 - Threat Intelligence Update",
+  "headline": "Public PoC code is now listed for CVE-2026-127148, an unauthenticated remote code execution flaw (CVSS 4.0 9.3) in the CODESYS Control runtime used across many PLC and HMI products. No exploitation is reported. Update the v3.5 runtimes to 3.5.22.50 and keep CODESYS ports off untrusted networks.",
+  "summary": "CODESYS Advisory 2026-17 (CERT@VDE VDE-2026-169, 2026-11-30) covers an out-of-bounds write in CmpChannelMgr and CmpChannelMgrEmbedded that lets an unauthenticated remote attacker run code with a crafted online-service packet. On 2026-12-04 AEGIS listed a public GitHub PoC (dinosn/cve-2026-127148-poc, updated 2026-12-03). AEGIS's copy of the vendor advisory tells users to update the listed v3.5 products to 3.5.22.50 and to restrict network access to the CODESYS online services. The runtime is embedded in many vendors' controllers, so OEM firmware timing matters.",
+  "changes": [
+    "2026-11-30: CODESYS and CERT@VDE published VDE-2026-169 (AEGIS vendor-advisory data).",
+    "2026-12-04 00:14 UTC: AEGIS high alert for the first public PoC (GitHub dinosn/cve-2026-127148-poc, updated 2026-12-03)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127148: CVSS 4.0 9.3 Critical (CERT@VDE as CNA; AEGIS record lastModified 2026-12-02). Secondary reporting also cites CVSS 3.1 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, no user interaction (vendor vector)."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution on the controller runtime, with possible process disruption."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. SecurityOnline (2026-11-30) reports no confirmed exploitation."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: 1 GitHub repository listed by AEGIS (updated 2026-12-03); unvetted and not opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-04). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): 0.0097, 62.8th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "v3.5 products (Control RTE, Control Win and others listed): update to 3.5.22.50 (vendor advisory text in AEGIS). Fixed versions for the v4.x Linux and embedded runtimes: not stated in the vendor text available to AEGIS. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "CODESYS Control v3.5 runtimes (RTE, Win, Runtime Toolkit and others listed by the vendor)",
+      "Remote takeover of PLC or soft-PLC logic"
+    ],
+    [
+      "OEM controllers embedding the CODESYS runtime",
+      "Dependence on OEM firmware updates; exposure where port access is not restricted"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm no CODESYS online-service ports are reachable from the internet or IT networks; restrict to trusted engineering hosts (vendor mitigation).",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Update CODESYS v3.5 runtimes to 3.5.22.50 and request OEM firmware status for embedded and v4.x runtimes.",
+      "Within 14 days, per change windows"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "VDE-2026-169 revisions (v4.x fix status)"
+    ],
+    [
+      "Release date",
+      "2026-11-30"
+    ],
+    [
+      "New CVEs",
+      "Related CODESYS advisories VDE-2026-170 and VDE-2026-171 (secondary)"
+    ],
+    [
+      "Affected-version changes",
+      "Watch for OEM advisories"
+    ],
+    [
+      "CVSS changes",
+      "Vendor 4.0 9.3 vs reported 3.1 9.8"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoC published; watch for ICS-CERT or vendor exploitation reports"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not published"
+    ]
+  ],
+  "limitations": "The CERT@VDE advisory page could not be opened; the fixed version comes from AEGIS's structured copy of the vendor advisory and the v4.x status is unknown. The PoC repository was not opened. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: an unauthenticated RCE in the CODESYS runtime with a vendor fix for v3.5 products. Reported: a public PoC exists, its quality unverified; no exploitation is known. Network isolation is the fastest risk reduction while OEM updates arrive.",
+  "sources": [
+    {
+      "title": "CERT@VDE VDE-2026-169 / CODESYS Advisory 2026-17 (not opened; vendor text via AEGIS)",
+      "url": "https://www.certvde.com/en/advisories/VDE-2026-169/"
+    },
+    {
+      "title": "SecurityOnline: CODESYS Control vulnerabilities CVE-2026-127148 (secondary)",
+      "url": "https://securityonline.info/codesys-control-vulnerabilities-cve-2026-127148/"
+    },
+    {
+      "title": "GitHub PoC repository (unvetted, not opened)",
+      "url": "https://github.com/dinosn/cve-2026-127148-poc"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-127148",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127148"
+    }
+  ],
+  "alertIds": [
+    "067a90a1a0ef"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

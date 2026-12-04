@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "endpoint-email-security",
+  "watchName": "Endpoint & email security",
+  "priority": "ROUTINE",
+  "title": "Trend Micro Apex One and Microsoft Defender EPSS Rises - Threat Intelligence Update",
+  "headline": "EPSS rose on 2026-12-02 for four already KEV-listed endpoint flaws: Trend Micro Apex One CVE-2025-54948 and CVE-2023-41179, and Microsoft Defender CVE-2026-33825 and CVE-2026-41091. No new exploitation, advisory or fix was reported; confirm the existing patches are applied.",
+  "summary": "The four CVEs have been on CISA KEV since 2023-2026 and have vendor fixes. AEGIS EPSS data (2026-12-03) now puts CVE-2025-54948 at 0.329, CVE-2026-41091 at 0.082, CVE-2026-33825 at 0.069 and CVE-2023-41179 at 0.042. CVE-2026-33825 is marked known ransomware use in CISA KEV (AEGIS data). This is a likelihood signal, not new evidence of attacks.",
+  "changes": [
+    "2026-12-02 03:37 UTC: AEGIS high alerts for EPSS rises on CVE-2025-54948, CVE-2023-41179, CVE-2026-33825 and CVE-2026-41091."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-54948: 9.8 (NVD). CVE-2023-41179: 7.2 (NVD). CVE-2026-33825 and CVE-2026-41091: 7.8 (Microsoft). AEGIS records last modified June-July 2026."
+    ],
+    [
+      "Attack vector / authentication",
+      "Apex One CVE-2025-54948: network, pre-authentication console access. Others: local or admin-console access required."
+    ],
+    [
+      "Potential impact",
+      "Command execution on Apex One servers; local privilege escalation via Defender."
+    ],
+    [
+      "Exploitation attempts",
+      "All four on CISA KEV (AEGIS data)."
+    ],
+    [
+      "Successful compromise",
+      "Historic KEV listings; no new compromise reported this period."
+    ],
+    [
+      "Public PoC / exploit",
+      "Defender CVE-2026-33825: 7 and CVE-2026-41091: 4 GitHub repositories listed by AEGIS. None for the Trend Micro CVEs."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2025-54948 (2025-08-18), CVE-2023-41179 (2023-09-21), CVE-2026-33825 (2026-04-22, known ransomware use), CVE-2026-41091 (2026-05-20). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): CVE-2025-54948 0.329 (98.4th percentile); CVE-2026-41091 0.082 (95.0th); CVE-2026-33825 0.069 (94.2nd); CVE-2023-41179 0.042 (91.3rd)."
+    ],
+    [
+      "Patch availability / priority",
+      "Defender antimalware platform 4.18.26030.3011 or later and engine 1.1.26040.8 or later (AEGIS affected ranges). Trend Micro: per vendor solutions KA-0020652 and 000294994 (not opened). Priority: routine verification."
+    ]
+  ],
+  "affected": [
+    [
+      "Trend Micro Apex One on-premises",
+      "Management server takeover"
+    ],
+    [
+      "Microsoft Defender on Windows",
+      "Local privilege escalation used by ransomware operators"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Verify Apex One servers carry the fixes for CVE-2025-54948 and CVE-2023-41179 and that Defender platform and engine versions are current.",
+      "Within 14 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No new revisions"
+    ],
+    [
+      "Release date",
+      "Not applicable"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS only; no new reports"
+    ],
+    [
+      "KEV additions",
+      "Already listed"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft Defender platform monthly updates"
+    ]
+  ],
+  "limitations": "No vendor pages were opened for this briefing; it relies on AEGIS records. EPSS is a probability estimate, not evidence of exploitation. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: all four CVEs are long-known, KEV-listed and patched. The only change is higher EPSS scores. Organisations already patched need no further action.",
+  "sources": [
+    {
+      "title": "Trend Micro solution KA-0020652 (CVE-2025-54948, not opened)",
+      "url": "https://success.trendmicro.com/en-US/solution/KA-0020652"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-33825 (not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-41091 (not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-41091"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-54948",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-54948"
+    }
+  ],
+  "alertIds": [
+    "b2657f1e9566",
+    "bdf26b02c17b",
+    "ce50c1216a2b",
+    "0d810d3c3e69"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "Gemini CLI and Firefox PoCs - Threat Intelligence Update",
+  "headline": "Public PoC code is now listed for CVE-2026-85259 (CVSS 4.0 10.0), a command injection in Google Gemini CLI GitHub Actions triage workflows that unauthenticated users can trigger with crafted issues. PoCs also appeared for two Firefox sandbox escapes Mozilla fixed earlier this year. None is known to be exploited.",
+  "summary": "CVE-2026-85259 (published 2026-12-01) affects Gemini CLI and the run-gemini-cli GitHub Action before 2026-05-12 when used in automated issue-triage workflows; crafted issue text can run commands and exfiltrate repository secrets. The CVE record recommends updating to the latest hardened action, disabling legacy triage workflows and rotating GEMINI_API_KEY and APP_PRIVATE_KEY. AEGIS listed a PoC on 2026-12-03. PoCs were also listed for Firefox CVE-2026-12295 (fixed in Firefox 152 and ESR 140.12, 2026-06-16) and CVE-2026-4692 (fixed in Firefox 149, ESR 115.34 and 140.9, 2026-03-24). On 2026-12-02 AEGIS also logged EPSS rises for about 45 older, already-exploited Apple, Chrome and Android CVEs.",
+  "changes": [
+    "2026-12-01: CVE-2026-85259 published by Google (OpenCVE).",
+    "2026-12-02: EPSS rises recorded for about 45 older browser and mobile CVEs (AEGIS alerts).",
+    "2026-12-03: AEGIS high alerts for first PoCs for Firefox CVE-2026-12295 and CVE-2026-4692.",
+    "2026-12-04 00:14 UTC: AEGIS high alert for the first PoC for CVE-2026-85259."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-85259: CVSS 4.0 10.0 Critical (Google as CNA; AEGIS record lastModified 2026-12-02). Firefox CVE-2026-12295 and CVE-2026-4692: Mozilla impact High."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-85259: network, no authentication (opening an issue on a public repository). Firefox flaws: sandbox escapes that need a separate renderer compromise."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-85259: command execution in CI runners and theft of API keys and GitHub App keys."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. CISA ADP SSVC for CVE-2026-85259 shows exploitation none, automatable yes. Mozilla makes no exploitation statement for either Firefox CVE."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes for all three: one GitHub repository each listed by AEGIS; unvetted, not opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None of the three on CISA KEV (AEGIS, 2026-12-04). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): CVE-2026-85259 0.0087 (60.0th percentile); CVE-2026-12295 0.0039 (35.6th); CVE-2026-4692 0.0057 (48.5th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Gemini CLI: versions from 2026-05-12 onward per the CVE record; no single fixed release tag stated. Firefox 152 / ESR 140.12 and Firefox 149 / ESR 115.34 / ESR 140.9 (Mozilla). Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "GitHub repositories using Gemini CLI or run-gemini-cli triage workflows",
+      "Code execution in CI and leakage of API keys and app credentials"
+    ],
+    [
+      "Firefox and Firefox ESR older than the fixed versions",
+      "Sandbox escape when chained with another browser flaw"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Find workflows using run-gemini-cli or Gemini CLI on untrusted issue input; update to the current action, set persist-credentials false, avoid shell tools on untrusted input, and rotate GEMINI_API_KEY and APP_PRIVATE_KEY.",
+      "Within 72 hours"
+    ],
+    [
+      "P3",
+      "Confirm Firefox is at 152 or later and ESR at 140.12 or later.",
+      "Within 14 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GitHub advisory for CVE-2026-85259 (none found yet)"
+    ],
+    [
+      "Release date",
+      "Firefox fixes 2026-03-24 and 2026-06-16"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoCs published; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Chrome and Firefox regular release cycles"
+    ]
+  ],
+  "limitations": "The Gemini CLI pull requests could not be opened and no GitHub security advisory was found, so details come from the CVE record via OpenCVE. PoC repositories were not opened. The older-CVE EPSS rises were not researched individually. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CVE-2026-85259 is an unauthenticated command injection in Gemini CLI triage workflows, and Mozilla fixed both Firefox sandbox escapes months ago. Reported: public PoCs, unverified. No exploitation is known; the main exposure is CI secrets in repositories that ran the old triage workflow.",
+  "sources": [
+    {
+      "title": "OpenCVE: CVE-2026-85259 (Google CNA record)",
+      "url": "https://app.opencve.io/cve/CVE-2026-85259"
+    },
+    {
+      "title": "Mozilla MFSA 2026-57 (Firefox 152)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-57/"
+    },
+    {
+      "title": "Mozilla MFSA 2026-58 (Firefox ESR 140.12)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-58/"
+    },
+    {
+      "title": "Mozilla MFSA 2026-20 (Firefox 149)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-20/"
+    },
+    {
+      "title": "Mozilla MFSA 2026-22 (Firefox ESR 140.9)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-22/"
+    },
+    {
+      "title": "Gemini CLI fix PR 26897 (not opened)",
+      "url": "https://github.com/google-gemini/gemini-cli/pull/26897"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-85259",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-85259"
+    }
+  ],
+  "alertIds": [
+    "b5f628a111e5",
+    "62bbb6b16c7f",
+    "853249b4d413"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

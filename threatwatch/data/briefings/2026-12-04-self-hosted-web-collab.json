@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "self-hosted-web-collab",
+  "watchName": "Self-hosted websites, email & collaboration",
+  "priority": "ELEVATED",
+  "title": "Joomla and Drupal GraphQL PoCs - Threat Intelligence Update",
+  "headline": "Public PoC code is now listed for Joomla core CVE-2026-133347 (PHP object injection via file cache, CVSS 4.0 9.4, high privileges required) and Drupal GraphQL Core Schema CVE-2026-126725 (unauthenticated incorrect authorization, CVSS 9.1). Neither is reported exploited. EPSS for KEV-listed WordPress CVE-2026-119977 has reached 0.57.",
+  "summary": "Joomla's [20261201] advisory covers PHP object injection through file cache guard handling in Joomla 1.5.0-5.4.11 and 6.0.0-6.2.1; the CVSS 4.0 vector requires high privileges. Drupal SA-CONTRIB-2026-316 (2026-11-11) fixed incorrect authorization in the GraphQL Core Schema contributed module in 1.0.29 (AEGIS vendor data). AEGIS listed GitHub PoCs for both on 2026-12-04. Neither vendor page could be opened. WordPress core upgrade-window RCE CVE-2026-119977 (KEV since 2026-11-03, fixed in 7.1.4) now has EPSS 0.571.",
+  "changes": [
+    "2026-12-01: Joomla published [20261201] for CVE-2026-133347 (CVE record).",
+    "2026-12-02: EPSS rise for WordPress CVE-2026-119977 (AEGIS alert).",
+    "2026-12-04 00:14 UTC: AEGIS high alerts for first PoCs for CVE-2026-133347 and CVE-2026-126725 (GitHub, 2026-12-03 and 2026-11-26)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-133347: CVSS 4.0 9.4 (Joomla CNA; AEGIS lastModified 2026-12-02). CVE-2026-126725: CVSS 3.1 9.1 (Drupal CNA; AEGIS lastModified 2026-12-03). CVE-2026-119977: CVSS 3.1 8.1 (Wordfence)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Joomla: network, high privileges (PR:H). Drupal GraphQL: network, no authentication. WordPress: network, no authentication, high complexity (upgrade window)."
+    ],
+    [
+      "Potential impact",
+      "Joomla: PHP object injection with possible code execution. Drupal GraphQL: unauthorized read and write of data exposed through the schema."
+    ],
+    [
+      "Exploitation attempts",
+      "Joomla and Drupal GraphQL: none reported. WordPress CVE-2026-119977: CISA KEV since 2026-11-03."
+    ],
+    [
+      "Successful compromise",
+      "None reported for the Joomla or Drupal flaws."
+    ],
+    [
+      "Public PoC / exploit",
+      "Joomla: 1 GitHub repository (2026-12-03). Drupal GraphQL: 1 GitHub repository (2026-11-26). Both unvetted, not opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Joomla and Drupal GraphQL: not listed. WordPress CVE-2026-119977: KEV added 2026-11-03, due 2026-11-06 (AEGIS). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): CVE-2026-133347 0.0071 (54.8th percentile); CVE-2026-126725 0.0044 (39.7th); CVE-2026-119977 0.571 (99.1st)."
+    ],
+    [
+      "Patch availability / priority",
+      "Joomla: fixed versions not confirmed (vendor page not opened); install the release named in the [20261201] advisory. Drupal GraphQL Core Schema: 1.0.29 (vendor via AEGIS). WordPress: 7.1.4 and backported branches (vendor). Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Joomla 1.5.0-5.4.11 and 6.0.0-6.2.1 using the file cache",
+      "Code execution by a privileged or compromised account"
+    ],
+    [
+      "Drupal sites with graphql_core_schema before 1.0.29",
+      "Unauthenticated data access or changes"
+    ],
+    [
+      "WordPress 4.7-7.1.3",
+      "Unauthenticated RCE during core upgrades (KEV)"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Update Joomla to the fixed release in the [20261201] advisory and review admin accounts.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Update Drupal GraphQL Core Schema to 1.0.29 or later.",
+      "Within 7 days"
+    ],
+    [
+      "P1",
+      "Confirm all WordPress sites are on 7.1.4 or a fixed branch release (KEV).",
+      "Immediately if not done"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Joomla [20261201]; SA-CONTRIB-2026-316"
+    ],
+    [
+      "Release date",
+      "Joomla 2026-12-01; Drupal 2026-11-11"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoCs published; watch for scanning"
+    ],
+    [
+      "KEV additions",
+      "None this period"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Joomla and Drupal regular releases"
+    ]
+  ],
+  "limitations": "The Joomla and Drupal advisories could not be opened; details come from the CVE records and AEGIS vendor data. Joomla fixed versions are therefore not stated. PoCs were not opened. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: both flaws are fixed by their vendors and neither is reported exploited; the Joomla flaw needs high privileges. Reported: public PoCs, unverified. The KEV-listed WordPress flaw remains the most urgent item in this watch.",
+  "sources": [
+    {
+      "title": "Joomla [20261201] Core - PHP object injection through file cache guard handling (not opened)",
+      "url": "https://developer.joomla.org/security-centre/1158-20261201-core-php-object-injection-through-file-cache-guard-handling.html"
+    },
+    {
+      "title": "Drupal SA-CONTRIB-2026-316 (not opened)",
+      "url": "https://www.drupal.org/sa-contrib-2026-316"
+    },
+    {
+      "title": "CVE record mirror: CVE-2026-133347",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-133347"
+    },
+    {
+      "title": "CVE record mirror: CVE-2026-126725",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-126725"
+    },
+    {
+      "title": "WordPress 7.1.4 release (not opened; via AEGIS vendor data)",
+      "url": "https://wordpress.org/news/2026/10/wordpress-7-1-4/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-133347",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133347"
+    }
+  ],
+  "alertIds": [
+    "b6aeaded4dd9",
+    "b6d322e5b47b",
+    "69811a0c553e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

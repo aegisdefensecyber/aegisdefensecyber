@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ROUTINE",
+  "title": "OpenSSL CVE-2026-7383 PoC - Threat Intelligence Update",
+  "headline": "A public PoC repository is now listed for OpenSSL CVE-2026-7383, but OpenSSL rates the flaw Low and says no network protocol or certificate-handling path reaches it. The 9.8 score in AEGIS comes from a third party. Routine patching to OpenSSL 3.0.21, 3.4.6, 3.5.7, 3.6.3 or 4.0.1 is sufficient.",
+  "summary": "OpenSSL's 2026-06-09 advisory describes a possible heap overflow in ASN1_mbstring_copy() and ASN1_mbstring_ncopy() that needs roughly 2^30 characters of input passed directly by an application. OpenSSL rates it Low and states that no network protocol or certificate-handling path exercises it. AEGIS listed a GitHub PoC (joomo-enterprises/openssl-7383) on 2026-12-04; it is unvetted. AEGIS shows CVSS 9.8 from a third-party (Mettler Toledo) advisory, which conflicts with OpenSSL's rating.",
+  "changes": [
+    "2026-06-09: OpenSSL advisory, fixed in 4.0.1, 3.6.3, 3.5.7, 3.4.6 and 3.0.21 (OpenSSL).",
+    "2026-12-04 12:09 UTC: AEGIS high alert for a first public PoC (GitHub, 2026-12-03)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-7383: OpenSSL severity Low (2026-06-09). AEGIS record shows 9.8 from a third-party advisory (no vector)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Only reachable where an application passes very large attacker-controlled strings to the affected functions (vendor)."
+    ],
+    [
+      "Potential impact",
+      "Possible heap buffer overflow in such applications."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "1 GitHub repository listed by AEGIS (2026-12-03); unvetted, not opened; treat as untrusted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-04). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): 0.0080, 58.0th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "OpenSSL 4.0.1, 3.6.3, 3.5.7, 3.4.6, 3.0.21; 1.1.1zh and 1.0.2zq for premium support customers (vendor). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Applications calling ASN1_mbstring_copy/ncopy on untrusted, very large input",
+      "Memory corruption in that application only"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply distribution OpenSSL updates in normal patch cycles; do not run the PoC outside an isolated lab.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "OpenSSL advisory unchanged since 2026-06-09"
+    ],
+    [
+      "Release date",
+      "2026-06-09"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "Third-party 9.8 vs vendor Low"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoC listed; no exploitation"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not published"
+    ]
+  ],
+  "limitations": "The openssl-library.org vulnerabilities page was not opened; the advisory was read on the OpenSSL announce list. The PoC repository was not opened. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed by OpenSSL: a Low-severity issue not reachable through TLS or certificate parsing, fixed six months ago. The new PoC does not change that assessment. The alert is driven by a third-party score rather than new risk.",
+  "sources": [
+    {
+      "title": "OpenSSL Release Announcement and Security Advisory, 9 June 2026",
+      "url": "https://groups.google.com/a/openssl.org/g/openssl-announce/c/YscHCN2QSi0"
+    },
+    {
+      "title": "GitHub PoC repository (unvetted, not opened)",
+      "url": "https://github.com/joomo-enterprises/openssl-7383"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-7383",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-7383"
+    }
+  ],
+  "alertIds": [
+    "c12284e2b663"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

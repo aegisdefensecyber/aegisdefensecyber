@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "FreeIPA CVE-2026-107934 and Linux PoC Activity - Threat Intelligence Update",
+  "headline": "Public PoC code is now listed for CVE-2026-107934, a FreeIPA flaw that lets a host or service principal escalate to domain admin (CVSS 9.1, high privileges needed). AEGIS also logged dozens of first-PoC and EPSS alerts for already-patched Red Hat, SUSE and kernel CVEs since 2026-11-27; none is newly KEV-listed.",
+  "summary": "CVE-2026-107934 (published 2026-11-30) is an incomplete fix of CVE-2025-4404 and CVE-2025-7493: the krbPrincipalMatch rule ignores insignificant whitespace, so a controlled host or service principal can create a padded principal that resolves to admin. Red Hat rates it 9.1 (AV:N/PR:H). Rocky Linux shipped ipa updates on 2026-12-03 (AEGIS data); Red Hat errata RHSA-2026:105881 and 105882 could not be opened. A GitHub PoC was listed on 2026-12-03. Since the 2026-11-27 briefing AEGIS also raised about 90 high alerts in this watch, mostly first PoCs and EPSS rises for older CVEs, plus ENISA EUVD exploited flags on long-known flaws (vsftpd 2.3.4 backdoor CVE-2011-2523, Apache range DoS CVE-2011-3192, ADOdb CVE-2025-46337).",
+  "changes": [
+    "2026-11-30: CVE-2026-107934 published (Amazon ALAS, Debian tracker).",
+    "2026-12-02 and 2026-12-03: AEGIS critical alerts for EUVD exploited flags on CVE-2025-46337, CVE-2011-2523 and (2026-11-30) CVE-2011-3192.",
+    "2026-12-03: Rocky Linux RLSA-2026:105881 and 105882 ipa updates (AEGIS vendor data).",
+    "2026-12-04 00:14 UTC: AEGIS high alert for the first public PoC for CVE-2026-107934 (GitHub, updated 2026-12-03)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-107934: CVSS 3.1 9.1 Critical, AV:N/AC:L/PR:H/UI:N/S:C (Red Hat via AEGIS, record lastModified 2026-12-03; matches Amazon ALAS)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; attacker must already control a host or service principal (high privileges)."
+    ],
+    [
+      "Potential impact",
+      "Full FreeIPA realm (domain) administrator access."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-107934. The EUVD flags on CVE-2011-2523, CVE-2011-3192 and CVE-2025-46337 are exploitation listings for old, long-patched flaws."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-107934: 1 GitHub repository listed by AEGIS (2026-12-03), unvetted, not opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-107934 not on CISA KEV (AEGIS, 2026-12-04). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS (2026-12-03): CVE-2026-107934 0.0057, 48.6th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "Rocky Linux: ipa 4.13.4-1.el10_3.2 (EL10) and 4.13.4-1.el9_9.2 (EL9) per AEGIS RLSA data. Red Hat fixed packages: not confirmed (errata not opened). Amazon Linux 2: pending fix. Debian builds only client packages. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "FreeIPA / Red Hat Identity Management servers (RHEL 9 and 10 and rebuilds)",
+      "Escalation from an enrolled host to domain admin"
+    ],
+    [
+      "Debian vsftpd, apache2 and libphp-adodb (old CVEs flagged by EUVD)",
+      "Only legacy, unpatched systems"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply the RHEL or rebuild ipa errata for CVE-2026-107934 on all IdM servers and audit principals with leading or trailing whitespace.",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Confirm no vsftpd 2.3.4 or unpatched Apache 2.2 range-header systems remain.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "RHSA-2026:105881 and 105882"
+    ],
+    [
+      "Release date",
+      "2026-12-03 (Rocky Linux)"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "Amazon Linux 2 fix pending"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoC published; watch for exploitation"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable"
+    ]
+  ],
+  "limitations": "Red Hat's CVE page and errata could not be opened; package versions come from AEGIS's copy of Rocky Linux errata. FreeIPA 4.13.4 release notes do not mention this CVE. The PoC was not opened. The roughly 90 other alerts were not individually researched. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CVE-2026-107934 lets a principal holder become domain admin and fixes exist in EL9 and EL10 rebuilds. Reported: a public PoC, unverified. No exploitation is known, and the remaining alert volume reflects PoC and EPSS changes on already-patched CVEs rather than new attacks.",
+  "sources": [
+    {
+      "title": "Red Hat: CVE-2026-107934 (not opened)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-107934"
+    },
+    {
+      "title": "Rocky Linux RLSA-2026:105882",
+      "url": "https://errata.rockylinux.org/RLSA-2026:105882"
+    },
+    {
+      "title": "Amazon Linux ALAS: CVE-2026-107934",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-107934.html"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-107934",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-107934"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-107934",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-107934"
+    }
+  ],
+  "alertIds": [
+    "aa0e8947a410",
+    "6acedaea5035",
+    "942bae9422e7",
+    "8cba975df5cb"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

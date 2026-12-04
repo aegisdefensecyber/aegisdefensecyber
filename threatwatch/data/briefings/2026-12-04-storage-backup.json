@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "HIGH",
+  "title": "Acronis Backup Plugin CVE-2026-87887 - Threat Intelligence Update",
+  "headline": "CISA added CVE-2026-87887, an unauthenticated information disclosure in the Acronis Backup plugin for cPanel and WHM and extension for Plesk, to KEV on 2026-12-03 (due 2026-12-17). Synology also re-dated its MailPlus Server advisory for CVSS 10.0 CVE-2026-13136, which has no exploitation statement.",
+  "summary": "AEGIS KEV data shows CVE-2026-87887 (CVSS 3.0 7.5, network, no authentication) added to CISA KEV on 2026-12-03. The CVE text lists the cPanel and WHM plugin before build 1.9.3.1031 and version 1.9.4, and the Plesk extension before build 1.8.12.659, as affected; the Acronis advisory SEC-12645 could not be opened. The same AEGIS run listed 16 new critical storage CVEs, led by Synology MailPlus Server CVE-2026-13136 (CVSS 10.0, arbitrary file read and write) and several Synology Central Management System flaws. Synology's advisory, first published 2026-06-26 and updated 2026-12-03, makes no exploitation statement.",
+  "changes": [
+    "2026-12-03: CISA KEV added Acronis CVE-2026-87887, due 2026-12-17 (AEGIS KEV data).",
+    "2026-12-03: Synology Synology-SA-26:11 (MailPlus Server) last updated; revision history still shows only the 2026-06-26 release (Synology advisory).",
+    "2026-12-04 00:14 UTC: AEGIS critical alert for the KEV addition and high alert for 16 new critical CVEs in the watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-87887: CVSS 3.0 7.5 High (Acronis as CNA; AEGIS record lastModified 2026-12-04). CVE-2026-13136: CVSS 3.1 10.0 Critical (Synology, 2026-12-03)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network-reachable without authentication (CVSS vectors)."
+    ],
+    [
+      "Potential impact",
+      "Acronis: sensitive information disclosure on cPanel/Plesk hosting servers. Synology MailPlus: arbitrary file read or write and denial of service on DSM (vendor)."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-87887: CISA KEV and ENISA EUVD list it as exploited (AEGIS data 2026-12-03). No public details found. CVE-2026-13136: none reported; vendor makes no statement."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; no victims or campaigns identified in sources reviewed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS for either CVE (2026-12-04)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-87887: KEV added 2026-12-03, due 2026-12-17, ransomware use unknown (AEGIS KEV data). CVE-2026-13136: not listed. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-87887: no AEGIS score yet (EPSS dated 2026-12-03). CVE-2026-13136: 0.016, 77.1st percentile (AEGIS, 2026-12-03)."
+    ],
+    [
+      "Patch availability / priority",
+      "Acronis fixed builds: not confirmed from the vendor advisory (not opened). Synology MailPlus: 4.0.1-31663 or later on DSM 7.3, 4.0.1-21663 or later on DSM 7.2.2 and 7.2.1 (vendor). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Acronis Backup plugin for cPanel and WHM (Linux) and extension for Plesk (Linux)",
+      "Exposure of hosting-customer or backup data"
+    ],
+    [
+      "Synology MailPlus Server on DSM",
+      "Remote file read and write on the NAS"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify cPanel/WHM and Plesk servers with the Acronis Backup plugin and update per Acronis SEC-12645; do not run plugin version 1.9.4.",
+      "By the KEV due date, 2026-12-17"
+    ],
+    [
+      "P2",
+      "Update Synology MailPlus Server to 4.0.1-31663 (DSM 7.3) or 4.0.1-21663 (DSM 7.2.x) and review the Synology Central Management System advisories.",
+      "Within 7 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Acronis SEC-12645; Synology-SA-26:11 updated 2026-12-03 without a stated reason"
+    ],
+    [
+      "Release date",
+      "Not confirmed for Acronis"
+    ],
+    [
+      "New CVEs",
+      "15 further critical CVEs listed in this AEGIS run (mostly Synology CMS)"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "Any reporting on how CVE-2026-87887 is exploited"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-87887 (2026-12-03)"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not published"
+    ]
+  ],
+  "limitations": "The Acronis advisory, CISA alert and KEV feed could not be opened, so KEV dates come from AEGIS data and Acronis fixed builds are not stated. Public coverage of an exploited Acronis cPanel plugin flaw refers to the earlier CVE-2026-87886 and was not used. The Synology Central Management System advisory was not found. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed via AEGIS KEV data: CISA lists CVE-2026-87887 as exploited. No public detail on the attacks was found, and the vendor advisory was not read. Hosting providers running the plugin should patch before the KEV date; the Synology flaws are critical but have no exploitation reports.",
+  "sources": [
+    {
+      "title": "Acronis SEC-12645 (not opened)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+    },
+    {
+      "title": "Synology-SA-26:11 MailPlus Server",
+      "url": "https://www.synology.com/en-uk/support/security/Synology_SA_26_11"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA: Adds One Known Exploited Vulnerability to Catalog, 2026-12-03 (not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-87887",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-87887"
+    }
+  ],
+  "alertIds": [
+    "1a7f9627da76",
+    "0dadb982cde5"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-04T12:53:43Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}
