@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../" data-theme="light" data-density="comfortable">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,41 +9,33 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action https://zgnp-zngp.maillist-manage.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../threatwatch/assets/tw.css?v=20261128a">
 <link rel="stylesheet" href="css/gi.css?v=20261123b">
 <script src="../threatwatch/assets/tw-subscribe.js?v=20261128a" defer></script>
 <link rel="stylesheet" href="../threatwatch/assets/tw-investigate.css?v=1">
 <script src="../threatwatch/assets/tw-investigate.js?v=1" defer></script>
 <script src="js/gi-assessment.js?v=20261203a" defer></script>
+<link rel="stylesheet" href="../ui/ui.css?v=gp1">
+<script src="../ui/ui-core.js?v=gp1" defer></script>
 </head>
-<body>
+<body data-page="gi">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="tw-head">
-  <div class="tw-head-in">
-    <a class="brand" href="../" aria-label="AEGIS Global Intelligence — home">
-      <svg width="28" height="32" viewBox="0 0 42 48" fill="none" aria-hidden="true">
-        <path d="M21 2L4 9V22C4 33 12 43 21 46C30 43 38 33 38 22V9L21 2Z" fill="url(#gisg)" stroke="rgba(47,127,255,0.5)" stroke-width="0.5"/>
-        <text x="21" y="31" text-anchor="middle" font-family="Exo 2" font-weight="800" font-size="18" fill="white">A</text>
-        <defs><linearGradient id="gisg" x1="21" y1="2" x2="21" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2f7fff"/><stop offset="100%" stop-color="#0a2060"/></linearGradient></defs>
-      </svg>
-      <span class="brand-txt"><b>AEGIS</b><span>Cyber Solutions · <em>Global Intelligence</em></span></span>
-    </a>
-    <nav aria-label="Main">
-      <ul class="tw-nav">
-        <li><a href="../">Global Intelligence</a></li>
-        <li><a href="../threatwatch/">Daily Zero-Day Brief</a></li>
-        <li><a href="../threatwatch/monthly.html">Monthly Summary</a></li>
-        <li><a href="../threatwatch/map.html">Threat Map</a></li>
-        <li><a href="../threatwatch/validate.html">Vulnerability Validation</a></li>
-        <li><a href="../threatwatch/advisories.html">Advisory Explorer</a></li>
-        <li><a href="../threatwatch/alerts.html">Alerts</a></li>
-        <li><a href="#subscribe">Subscribe</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="ax-header">
+  <div class="ax-hbar"><div class="ax-hin">
+    <a class="ax-brand" href="../index.html" aria-label="AEGIS Global Intelligence Portal: home"><svg class="ax-logo" width="30" height="34" viewBox="0 0 42 48" fill="none" aria-hidden="true"><path d="M21 2L4 9V22C4 33 12 43 21 46C30 43 38 33 38 22V9L21 2Z" fill="url(#axsg)" stroke="rgba(56,189,248,0.55)" stroke-width="0.8"/><path d="M14 31l7-16 7 16M16.8 25.5h8.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="axsg" x1="21" y1="2" x2="21" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#0B1F4A"/></linearGradient></defs></svg><span class="ax-brand-t"><b>AEGIS</b><span>Global Intelligence Portal</span></span></a>
+    <form id="ax-search" class="ax-search" role="search" aria-label="Search AEGIS intelligence">
+      <svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21"/></svg><label class="sr-only" for="ax-q">Search CVE, threat actor, product, campaign or assessment ID</label>
+      <input id="ax-q" type="search" placeholder="Search CVE, actor, product, campaign…" autocomplete="off" spellcheck="false" maxlength="100"><kbd aria-hidden="true">/</kbd>
+    </form>
+    <span class="ax-status" data-w="status" role="status">Checking data…</span>
+    <a class="ax-btn sm" href="#subscribe">Subscribe free</a>
+    <button type="button" class="ax-mtoggle" data-ax-toggle="menu" aria-expanded="false" aria-controls="ax-navbar" aria-label="Menu"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div></div>
+  <div class="ax-navbar" id="ax-navbar"><div class="ax-hin"><nav class="ax-topnav" aria-label="Primary"><ul class="ax-menu"><li class="ax-mi on"><button type="button" class="ax-mb" aria-haspopup="true">Intelligence<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="ax-sub"><li><a href="../index.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Overview</span></a></li><li><a href="../global-intelligence/" aria-current="page"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 0c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg><span>Global Intelligence</span></a></li><li><a href="../threatwatch/"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Daily Brief</span></a></li><li><a href="../threatwatch/monthly.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Monthly Summary</span></a></li></ul></li><li class="ax-mi"><button type="button" class="ax-mb" aria-haspopup="true">Vulnerabilities<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="ax-sub"><li><a href="../threatwatch/validate.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2"/></svg><span>Significant Vulnerabilities</span></a></li><li><a href="../threatwatch/validate.html#plan"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Exposure Validation</span></a></li><li><a href="../threatwatch/advisories.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Advisory Explorer</span></a></li></ul></li><li class="ax-mi"><button type="button" class="ax-mb" aria-haspopup="true">Investigations<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="ax-sub"><li><a href="../threatwatch/map.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 18m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7.5 7.5l3.5 9M16.5 7.5l-3.5 9M8 6h8"/></svg><span>Threat Map</span></a></li><li><a href="../threatwatch/map.html#filters"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Threat Actors</span></a></li><li><a href="../threatwatch/map.html#hunt-search"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21"/></svg><span>Threat Hunting</span></a></li></ul></li><li class="ax-mi"><button type="button" class="ax-mb" aria-haspopup="true">Monitoring<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="ax-sub"><li><a href="../threatwatch/alerts.html"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span></a></li><li><a href="../threatwatch/alerts.html#my-title"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span>My Watchlist</span></a></li></ul></li><li class="ax-mi"><button type="button" class="ax-mb" aria-haspopup="true">Resources<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="ax-sub"><li><a href="../threatwatch/advisories.html#ax-src-title"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Intelligence Sources</span></a></li><li><a href="../global-intelligence/#method"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7h.01"/></svg><span>Methodology</span></a></li><li><a href="../about/"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6z"/></svg><span>About AEGIS</span></a></li><li><a href="#subscribe"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Subscribe</span></a></li></ul></li></ul></nav></div></div>
 </header>
+
 
 <main id="main" class="gi-main">
   <div class="eyebrow" id="last-updated" data-src="data/last-updated.json" data-field="collected_at">Last updated …</div>
@@ -74,22 +66,19 @@
   </div>
 </section>
 
-<footer class="tw-foot">
-  <div class="tw-foot-in">
-    <span>© 2026 Aegis Cyber Solutions LLC · Global Intelligence is free and public.</span>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="../">Global Intelligence</a></li>
-        <li><a href="../threatwatch/">ThreatWatch Daily Brief</a></li>
-        <li><a href="../threatwatch/monthly.html">Monthly Summary</a></li>
-        <li><a href="../threatwatch/map.html">Threat Map</a></li>
-        <li><a href="../#method">Methodology</a></li>
-        <li><a href="mailto:info@aegisdefensecyber.com">Contact</a></li>
-      <li><a href="../privacy/">Privacy</a></li>
-      </ul>
+<footer class="ax-foot">
+  <div class="ax-foot-in">
+    <div class="ax-foot-brand"><svg class="ax-logo" width="30" height="34" viewBox="0 0 42 48" fill="none" aria-hidden="true"><path d="M21 2L4 9V22C4 33 12 43 21 46C30 43 38 33 38 22V9L21 2Z" fill="url(#axsg)" stroke="rgba(56,189,248,0.55)" stroke-width="0.8"/><path d="M14 31l7-16 7 16M16.8 25.5h8.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="axsg" x1="21" y1="2" x2="21" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#0B1F4A"/></linearGradient></defs></svg><div><b>AEGIS</b><p>Free, public, evidence-based global threat and vulnerability intelligence from Aegis Cyber Solutions. Rebuilt twice a day, 7:00 AM and 7:00 PM Eastern. No account required.</p></div></div>
+    <nav class="ax-foot-cols" aria-label="Footer">
+      <div><h2>Intelligence</h2><a href="../index.html">Overview</a><a href="../global-intelligence/">Global Intelligence</a><a href="../threatwatch/">Daily Brief</a><a href="../threatwatch/monthly.html">Monthly Summary</a></div>
+      <div><h2>Vulnerabilities</h2><a href="../threatwatch/validate.html">Significant Vulnerabilities</a><a href="../threatwatch/validate.html#plan">Exposure Validation</a><a href="../threatwatch/advisories.html">Advisory Explorer</a></div>
+      <div><h2>Investigate &amp; monitor</h2><a href="../threatwatch/map.html">Threat Map</a><a href="../threatwatch/map.html#hunt-search">Threat Hunting</a><a href="../threatwatch/alerts.html">Alerts</a><a href="../threatwatch/alerts.html#my-title">My Watchlist</a></div>
+      <div><h2>About</h2><a href="../global-intelligence/#method">Methodology</a><a href="../threatwatch/advisories.html#ax-src-title">Intelligence Sources</a><a href="../about/">About AEGIS</a><a href="../privacy/">Privacy</a><a href="mailto:info@aegisdefensecyber.com">Contact</a></div>
     </nav>
   </div>
+  <div class="ax-foot-base"><div class="ax-hin">© 2026 Aegis Cyber Solutions LLC · Intelligence is guidance, not a substitute for your own risk assessment.</div></div>
 </footer>
+
 <script src="../threatwatch/assets/tw-updated.js?v=20261125a"></script>
 </body>
 </html>
