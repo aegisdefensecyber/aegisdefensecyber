@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-10-02",
-  "count": 45,
+  "count": 46,
   "items": [
     {
       "id": "openSUSE-SU-2025:15593-1",
@@ -764,6 +764,42 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2025:17241",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: netfilter: conntrack: clamp maximum hashtable size to INT_MAX",
+      "url": "https://access.redhat.com/errata/RHSA-2025:17241",
+      "released": "2025-10-02T10:07:46Z",
+      "updated": "2026-12-04T11:13:26Z",
+      "cves": [
+        "CVE-2025-21648",
+        "CVE-2025-37823",
+        "CVE-2025-38200",
+        "CVE-2025-38449",
+        "CVE-2025-38472",
+        "CVE-2025-38500",
+        "CVE-2025-38527",
+        "CVE-2025-39927"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect.",
+          "u": "https://access.redhat.com/errata/RHSA-2025:17241"
+        },
+        {
+          "t": "To mitigate this issue, prevent module drm from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to prevent it from loading automatically.",
+          "u": null
+        },
+        {
+          "t": "In order to trigger the issue, it requires the ability to create user/net namespaces. On non-containerized deployments of Red Hat Enterprise Linux 8, you can disable user namespaces by setting user.max_user_namespaces to 0: # echo \"user.ma…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "USN-7791-2",

@@ -1,8 +1,62 @@
 {
   "schemaVersion": 1,
   "date": "2017-07-18",
-  "count": 4,
+  "count": 14,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-11423",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The cabd_read_string function in mspack/cabd.c in libmspack 0.5alpha, as used in ClamAV 0.99.2 and other products, allows remote attackers to cause a denial of service (stack-based buffer over-read and application crash…",
+      "url": "https://ubuntu.com/security/notices/USN-3394-1",
+      "released": "2017-07-18T00:00:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11423"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmspack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libmspack 0.4-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libmspack 0.5-1ubuntu0.16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11403",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The ReadMNGImage function in coders/png.c in GraphicsMagick 1.3.26 has an out-of-order CloseBlob call, resulting in a use-after-free via a crafted file.",
+      "url": "https://ubuntu.com/security/notices/USN-4206-1",
+      "released": "2017-07-18T00:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11403"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: graphicsmagick"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in graphicsmagick 1.3.18-1ubuntu3.1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in graphicsmagick 1.3.23-1ubuntu0.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "RHSA-2017:1759",
       "src": "csaf_redhat",
@@ -98,6 +152,33 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2017-10708",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Apport through 2.20.x. In apport/report.py, Apport sets the ExecutablePath field and it then uses the path to run package specific hooks without protecting against path traversal. This allows …",
+      "url": "https://ubuntu.com/security/notices/USN-3354-1",
+      "released": "2017-07-18T18:00:00Z",
+      "updated": "2026-11-24T09:41:49Z",
+      "cves": [
+        "CVE-2017-10708"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: apport"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apport 2.14.1-0ubuntu3.25",
+          "u": null
+        },
+        {
+          "t": "Fixed in apport 2.20.1-0ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "USN-3354-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -122,6 +203,208 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11421",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "gnome-exe-thumbnailer before 0.9.5 is prone to a VBScript Injection when generating thumbnails for MSI files, aka the \"Bad Taste\" issue. There is a local attack if the victim uses the GNOME Files file manager, and navig…",
+      "released": "2017-07-18T19:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11421"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: gnome-exe-thumbnailer"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gnome-exe-thumbnailer 0.9.3-2ubuntu0.16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11406",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark 2.2.0 to 2.2.7 and 2.0.0 to 2.0.13, the DOCSIS dissector could go into an infinite loop. This was addressed in plugins/docsis/packet-docsis.c by rejecting invalid Frame Control parameter values.",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11406"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11407",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark 2.2.0 to 2.2.7 and 2.0.0 to 2.0.13, the MQ dissector could crash. This was addressed in epan/dissectors/packet-mq.c by validating the fragment length before a reassembly attempt.",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11407"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark 2.2.0 to 2.2.7 and 2.0.0 to 2.0.13, the AMQP dissector could crash. This was addressed in epan/dissectors/packet-amqp.c by checking for successful list dissection.",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark 2.0.0 to 2.0.13, the GPRS LLC dissector could go into a large loop. This was addressed in epan/dissectors/packet-gprs-llc.c by using a different integer data type.",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark through 2.0.13 and 2.2.x through 2.2.7, the WBXML dissector could go into an infinite loop, triggered by packet injection or a malformed capture file. This was addressed in epan/dissectors/packet-wbxml.c by…",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-11411",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Wireshark through 2.0.13 and 2.2.x through 2.2.7, the openSAFETY dissector could crash or exhaust system memory. This was addressed in epan/dissectors/packet-opensafety.c by adding length validation. NOTE: this vulne…",
+      "released": "2017-07-18T21:29:00Z",
+      "updated": "2026-11-24T09:41:50Z",
+      "cves": [
+        "CVE-2017-11411"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wireshark 2.6.3-1~ubuntu18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     }
   ]
 }

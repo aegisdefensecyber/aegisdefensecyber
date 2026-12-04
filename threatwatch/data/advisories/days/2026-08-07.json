@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-07",
-  "count": 163,
+  "count": 164,
   "items": [
     {
       "id": "msrc_CVE-2026-55971",
@@ -233,7 +233,7 @@
       "title": "Libsoup: libsoup: heap buffer over-read via integer underflow in soup_filter_input_stream_read_until()",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-66337.json",
       "released": "2026-08-07T00:24:46Z",
-      "updated": "2026-11-16T22:57:21Z",
+      "updated": "2026-12-01T01:29:51Z",
       "cves": [
         "CVE-2026-66337"
       ],
@@ -242,7 +242,7 @@
       "products": [
         "Azure Linux",
         "libsoup",
-        "azl4 libsoup 0:2.74.3-12.azl4",
+        "libsoup3",
         "azl4 libsoup3 0:3.6.6-11.azl4"
       ],
       "lang": "en",
@@ -333,14 +333,15 @@
       "title": "Arbitrary Output Location Change in GNU Bison",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-56390.json",
       "released": "2026-08-07T00:30:33Z",
-      "updated": "2026-10-22T01:08:11Z",
+      "updated": "2026-12-01T01:29:40Z",
       "cves": [
         "CVE-2026-56390"
       ],
+      "sev": "MEDIUM",
+      "cvss": 6.3,
       "products": [
         "Azure Linux",
-        "bison",
-        "azl4 bison 0:3.8.2-14.azl4.azl4"
+        "bison"
       ],
       "fix": [
         {
@@ -362,7 +363,7 @@
       "title": "time affected by a stack exhaustion denial of service attack",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-25727.json",
       "released": "2026-08-07T00:30:41Z",
-      "updated": "2026-11-16T22:51:20Z",
+      "updated": "2026-12-01T01:30:41Z",
       "cves": [
         "CVE-2026-25727"
       ],
@@ -370,11 +371,11 @@
       "cvss": 6.5,
       "products": [
         "Azure Linux",
+        "mozjs140",
         "nmstate",
         "rust",
         "aardvark-dns",
-        "fido-device-onboard",
-        "azl3 rust-afterburn 0:5.8.2-1.azl3"
+        "clevis-pin-tpm2"
       ],
       "fix": [
         {
@@ -1166,7 +1167,7 @@
       "title": "A flaw in Node.js HTTPS Agent connection reuse can cause PFX object-array key collisions, allowing mutual TLS (mTLS) client identities to be reused across requests configured with different client certificates. This vul…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-56850.json",
       "released": "2026-08-07T01:00:56Z",
-      "updated": "2026-11-16T22:58:20Z",
+      "updated": "2026-12-01T01:30:09Z",
       "cves": [
         "CVE-2026-56850"
       ],
@@ -1175,8 +1176,8 @@
       "products": [
         "Azure Linux",
         "nodejs",
-        "azl4 nodejs22 1:22.22.2-4.azl4",
-        "azl4 nodejs24 1:24.15.0-3.azl4"
+        "nodejs24",
+        "azl4 nodejs22 1:22.22.2-4.azl4"
       ],
       "fix": [
         {
@@ -1679,7 +1680,7 @@
       "title": "sigstore-go fails to check signature timestamps against a signing key's validity period",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-54787.json",
       "released": "2026-08-07T01:13:03Z",
-      "updated": "2026-11-16T22:56:44Z",
+      "updated": "2026-12-01T01:28:07Z",
       "cves": [
         "CVE-2026-54787"
       ],
@@ -1688,6 +1689,7 @@
       "products": [
         "Azure Linux",
         "gh",
+        "trivy",
         "azl4 trivy 0:0.69.3-2.azl4"
       ],
       "fix": [
@@ -1870,17 +1872,19 @@
       "title": "axios before 0.33.0 Prototype Pollution via nested option objects",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-67319.json",
       "released": "2026-08-07T01:17:00Z",
-      "updated": "2026-11-16T23:01:23Z",
+      "updated": "2026-12-01T01:30:53Z",
       "cves": [
         "CVE-2026-67319"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
         "python-jupytext",
+        "python-nbdime",
         "azl3 python-tensorboard 0:2.16.2-6.azl3",
         "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 grafana-pcp 0:5.3.0-6.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4"
+        "azl4 grafana-pcp 0:5.3.0-6.azl4"
       ],
       "fix": [
         {
@@ -2058,7 +2062,7 @@
       "title": "Apache Thrift: C++ heap out-of-bounds read in THeaderTransport::readHeaderFormat()",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-55970.json",
       "released": "2026-08-07T01:20:02Z",
-      "updated": "2026-11-16T23:05:22Z",
+      "updated": "2026-12-01T01:29:21Z",
       "cves": [
         "CVE-2026-55970"
       ],
@@ -2066,8 +2070,7 @@
       "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "thrift",
-        "azl4 thrift 0:0.20.0-11.azl4"
+        "thrift"
       ],
       "fix": [
         {
@@ -2995,6 +2998,30 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-ffj6-66c4-86gw",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "NLTK downloader allows cross-package resource and model poisoning",
+      "url": "https://github.com/advisories/GHSA-ffj6-66c4-86gw",
+      "released": "2026-08-07T09:31:52Z",
+      "updated": "2026-10-02T23:09:22Z",
+      "cves": [
+        "CVE-2026-12261"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: nltk"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nltk 3.10.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-04"
     },
     {
       "id": "SUSE-SU-2026:23170-1",

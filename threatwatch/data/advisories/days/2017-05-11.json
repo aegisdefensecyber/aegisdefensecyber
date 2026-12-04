@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2017-05-11",
-  "count": 7,
+  "count": 13,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-7472",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The KEYS subsystem in the Linux kernel before 4.10.13 allows local users to cause a denial of service (memory consumption) via a series of KEY_REQKEY_DEFL_THREAD_KEYRING keyctl_set_reqkey_keyring calls.",
+      "url": "https://ubuntu.com/security/notices/USN-3314-1",
+      "released": "2017-05-11T00:00:00Z",
+      "updated": "2026-11-24T09:41:41Z",
+      "cves": [
+        "CVE-2017-7472"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gke"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-132.181",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-79.100~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-79.100",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "SUSE-SU-2017:1241-1",
       "src": "csaf_suse",
@@ -43,6 +79,33 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-7479",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenVPN versions before 2.3.15 and before 2.4.2 are vulnerable to reachable assertion when packet-ID counter rolls over resulting into Denial of Service of server by authenticated attacker.",
+      "url": "https://ubuntu.com/security/notices/USN-3284-1",
+      "released": "2017-05-11T14:00:00Z",
+      "updated": "2026-11-24T09:41:41Z",
+      "cves": [
+        "CVE-2017-7479"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: openvpn"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openvpn 2.3.2-7ubuntu3.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openvpn 2.3.10-1ubuntu2.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "SUSE-SU-2017:1250-1",
@@ -263,6 +326,100 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-8903",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Xen through 4.8.x on 64-bit platforms mishandles page tables after an IRET hypercall, which might allow PV guest OS users to execute arbitrary code on the host OS, aka XSA-213.",
+      "released": "2017-05-11T19:29:00Z",
+      "updated": "2026-11-24T09:41:45Z",
+      "cves": [
+        "CVE-2017-8903"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.4.2-0ubuntu0.14.04.11",
+          "u": null
+        },
+        {
+          "t": "Fixed in xen 4.6.5-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-8904",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Xen through 4.8.x mishandles the \"contains segment descriptors\" property during GNTTABOP_transfer (aka guest transfer) operations, which might allow PV guest OS users to execute arbitrary code on the host OS, aka XSA-21…",
+      "released": "2017-05-11T19:29:00Z",
+      "updated": "2026-11-24T09:41:45Z",
+      "cves": [
+        "CVE-2017-8904"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.4.2-0ubuntu0.14.04.11",
+          "u": null
+        },
+        {
+          "t": "Fixed in xen 4.6.5-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-8905",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Xen through 4.6.x on 64-bit platforms mishandles a failsafe callback, which might allow PV guest OS users to execute arbitrary code on the host OS, aka XSA-215.",
+      "released": "2017-05-11T19:29:00Z",
+      "updated": "2026-11-24T09:41:45Z",
+      "cves": [
+        "CVE-2017-8905"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.4.2-0ubuntu0.14.04.11",
+          "u": null
+        },
+        {
+          "t": "Fixed in xen 4.6.5-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-8906",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An integer underflow vulnerability exists in pixel-a.asm, the x86 assembly code for planeClipAndMax() in MulticoreWare x265 through 2.4, as used by the x265_encoder_encode dependency in libbpg and other products. A smal…",
+      "released": "2017-05-11T20:29:00Z",
+      "updated": "2026-11-24T09:41:45Z",
+      "cves": [
+        "CVE-2017-8906"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: x265"
+      ],
+      "seen": "2026-12-04"
     }
   ]
 }

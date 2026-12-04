@@ -469,7 +469,7 @@
       "title": "In udev in systemd before 260, local root execution can occur via malicious hardware devices and unsanitized kernel output.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-40225.json",
       "released": "2026-04-29T01:06:51Z",
-      "updated": "2026-11-21T01:15:34Z",
+      "updated": "2026-12-01T01:28:46Z",
       "cves": [
         "CVE-2026-40225"
       ],
@@ -478,7 +478,6 @@
       "products": [
         "Azure Linux",
         "systemd",
-        "azl4 systemd 0:258.11-6.azl4",
         "azl4 systemd 0:258.11-3.azl4"
       ],
       "fix": [
@@ -488,6 +487,10 @@
         },
         {
           "t": "0:255-30.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:258.11-3.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -605,7 +608,7 @@
       "title": "Libsoup: libsoup: http request smuggling via duplicate content-length headers",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-2708.json",
       "released": "2026-04-29T01:09:44Z",
-      "updated": "2026-11-16T22:56:05Z",
+      "updated": "2026-12-01T01:31:11Z",
       "cves": [
         "CVE-2026-2708"
       ],
@@ -614,6 +617,7 @@
       "products": [
         "Azure Linux",
         "libsoup",
+        "libsoup3",
         "azl4 libsoup 0:2.74.3-12.azl4",
         "azl4 libsoup3 0:3.6.6-11.azl4"
       ],
@@ -633,18 +637,16 @@
       "title": "Libxml2: libxml2: denial of service via crafted xsd-validated document",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-6732.json",
       "released": "2026-04-29T01:09:52Z",
-      "updated": "2026-11-21T01:14:22Z",
+      "updated": "2026-12-01T01:30:56Z",
       "cves": [
         "CVE-2026-6732"
       ],
-      "sev": "MEDIUM",
-      "cvss": 6.5,
       "products": [
         "Azure Linux",
-        "rubygem-nokogiri",
         "cbl2 libxml2 0:2.10.4-11.cbl2",
         "azl3 libxml2 0:2.11.5-9.azl3",
-        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4"
+        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4",
+        "azl4 rubygem-nokogiri 0:1.19.7-1.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -656,17 +658,19 @@
       "title": "rust-openssl: Unchecked callback-returned length in PSK and cookie generate trampolines can cause OpenSSL to leak adjacent memory to the network peer",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-41898.json",
       "released": "2026-04-29T01:10:17Z",
-      "updated": "2026-11-16T22:56:33Z",
+      "updated": "2026-12-01T01:30:13Z",
       "cves": [
         "CVE-2026-41898"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
       "products": [
         "Azure Linux",
         "rust",
         "clamav",
         "rpm-ostree",
-        "fido-device-onboard",
-        "389-ds-base"
+        "clevis-pin-tpm2",
+        "fido-device-onboard"
       ],
       "lang": "en",
       "seen": "2026-11-26"
