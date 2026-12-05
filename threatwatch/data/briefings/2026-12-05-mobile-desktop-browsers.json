@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "Late PoC listings for March 2026 Chrome zero-days - Threat Intelligence Update",
+  "headline": "AEGIS newly listed GitHub repositories for Chrome zero-days CVE-2026-3909 (Skia) and CVE-2026-3910 (V8), both exploited, KEV-listed since 2026-03-13 and fixed in Chrome 146.0.7680.75. The repositories date from April-May 2026. An EPSS rise for CVE-2026-8510 rests on an AEGIS record with mismatched data.",
+  "summary": "These alerts are late indexing, not new activity. Google fixed CVE-2026-3909 (out-of-bounds write in Skia) and CVE-2026-3910 (V8 inappropriate implementation) in March 2026 after in-the-wild exploitation reported by Google Threat Analysis Group, and both have been on CISA KEV since 2026-03-13. Any browser updated since March is protected. CVE-2026-8510 shows EPSS 0.0995 (96th percentile), but its AEGIS record carries a Red Hat webkit2gtk3 advisory title as its description and no NVD data, so the product and severity cannot be confirmed.",
+  "changes": [
+    "2026-03-13: CISA added CVE-2026-3909 and CVE-2026-3910 to KEV (AEGIS).",
+    "2026-12-04: AEGIS EPSS for CVE-2026-8510 reached 0.0995 (96th percentile).",
+    "2026-12-05 12:08 UTC: AEGIS listed first public code for CVE-2026-3909 (jaf0rk, updated 2026-04-18) and CVE-2026-3910 (5o1z, updated 2026-05-15), both unvetted."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-3909 and CVE-2026-3910: CVSS 3.1 8.8 (NVD), Chromium severity High (AEGIS records lastModified 2026-06-17). CVE-2026-8510: no NVD data in AEGIS; Red Hat advisory score 9.6."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network via a crafted HTML page; user interaction (visiting a page) required."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-3910: code execution inside the renderer sandbox. CVE-2026-3909: out-of-bounds memory access."
+    ],
+    [
+      "Exploitation attempts",
+      "Both exploited as zero-days (Google Project Zero tracking and CISA KEV, per AEGIS). No new activity reported."
+    ],
+    [
+      "Successful compromise",
+      "No new reports."
+    ],
+    [
+      "Public PoC / exploit",
+      "One unvetted GitHub repository each, last updated April and May 2026."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-3909 and CVE-2026-3910: KEV since 2026-03-13 (due 2026-03-27). CVE-2026-8510: not listed. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS 2026-12-04: CVE-2026-3909 0.023 (84th pct); CVE-2026-3910 0.030 (88th); CVE-2026-8510 0.0995 (96th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 146.0.7680.75 or later (Google's CVE text: affected prior to 146.0.7680.75). Priority: routine for current browsers."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome and Chromium-based browsers not updated since March 2026",
+      "Drive-by code execution from a malicious web page"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed Chrome and Chromium-based browsers are on 146.0.7680.75 or later (current builds are well past this).",
+      "Within 7 days"
+    ],
+    [
+      "P3",
+      "Treat the CVE-2026-8510 EPSS alert as unconfirmed until its AEGIS record is corrected.",
+      "-"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None expected for March fixes"
+    ],
+    [
+      "Release date",
+      "2026-03-12/13 (Chrome stable updates)"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Chrome weekly stable updates"
+    ]
+  ],
+  "limitations": "The Chrome Releases blog and the GitHub repositories were not opened from this run; versions come from Google's CVE text in AEGIS. The CVE-2026-8510 record has a data-quality problem and was not resolved. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: both Chrome CVEs are old, exploited and fixed since March 2026; the new alerts reflect late indexing of public code. No action beyond confirming browser versions is needed. The CVE-2026-8510 signal cannot be assessed from current data.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, 2026-03-13 (CVE-2026-3909; not opened)",
+      "url": "https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_13.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, 2026-03-12 (CVE-2026-3910; not opened)",
+      "url": "https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_12.html"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (AEGIS copy, catalog version 2026.12.04; cisa.gov page not opened from this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-3909",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-3909"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-3910",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-3910"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8510",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8510"
+    }
+  ],
+  "alertIds": [
+    "0dd05dadc194",
+    "8432fade119c",
+    "9fbedab6b3c6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

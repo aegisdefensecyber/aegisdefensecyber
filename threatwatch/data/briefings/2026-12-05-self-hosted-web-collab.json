@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "self-hosted-web-collab",
+  "watchName": "Self-hosted websites, email & collaboration",
+  "priority": "ROUTINE",
+  "title": "Zimbra CVE-2026-73571 PoC listing and score discrepancy - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public Metasploit module for Zimbra CVE-2026-73571 and shows it as 9.8 Critical, but the CVE record scores it CVSS 3.1 3.1 Low: an authenticated user can send email as another user. It was published 2026-08-13 and is fixed in Zimbra 10.1.17. No exploitation is reported.",
+  "summary": "CVE-2026-73571 is an authorization bypass in Zimbra's SaveDraftRequest SOAP handler: an authenticated attacker can impersonate another user and send email without delegation or send-as rights. The CVE record (published 2026-08-13) rates it 3.1 Low; Rapid7, which found it, rates it CVSS 4.0 8.3. The 9.8 shown in AEGIS comes from a 2026-12-04 NCSC-NL Zimbra advisory covering several CVEs and should not be applied to this one. Rapid7 reports a PoC and the Metasploit module zimbra_email_impersonation. Internal phishing from a trusted mailbox is the realistic risk.",
+  "changes": [
+    "2026-08-13: CVE-2026-73571 published; fixed in Zimbra Collaboration 10.1.17 (CVE record).",
+    "2026-10-14: Rapid7 published research with a PoC and Metasploit module (third party).",
+    "2026-12-04: NCSC-NL advisory NCSC-2026-0531 on Zimbra Collaboration Suite (rated 9.8 across several CVEs) entered AEGIS data.",
+    "2026-12-05 12:08 UTC: AEGIS raised a first-PoC alert for CVE-2026-73571."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-73571: CVSS 3.1 3.1 Low (AV:N/AC:H/PR:L/I:L) per the CVE record; Rapid7 CVSS 4.0 8.3 (third party). AEGIS shows 9.8 from a multi-CVE NCSC-NL advisory; this is a record error. CWE-863."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires a valid Zimbra account."
+    ],
+    [
+      "Potential impact",
+      "Sending email as any other user on the server (impersonation), useful for internal phishing and business email compromise."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. CISA ADP SSVC: exploitation none."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Rapid7 reports a PoC script and Metasploit module auxiliary/admin/http/zimbra_email_impersonation (disclosed 2026-08-13 per AEGIS). Not opened or tested."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV (AEGIS 2026-12-05). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "0.0088 (60th percentile), AEGIS EPSS data dated 2026-12-04."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Zimbra Collaboration 10.1.17 (CVE record; Zimbra advisory not opened). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Zimbra Collaboration before 10.1.17",
+      "Authenticated users can send mail as colleagues or executives"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm Zimbra servers run 10.1.17 or later (later releases also address other Zimbra CVEs).",
+      "Within 30 days"
+    ],
+    [
+      "P3",
+      "Until upgraded, alert on SaveDraftRequest-sent mail whose From address differs from the authenticated account.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Zimbra Security Center"
+    ],
+    [
+      "Release date",
+      "2026-08-13"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "AEGIS record should be corrected from 9.8 to the CNA score"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "Zimbra's advisory and the Metasploit module were not opened; details come from the CVE record (MITRE API), Rapid7's blog and stack.watch. NVD's page did not render. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: a low-scored, authenticated email-impersonation flaw fixed in August, with a public Metasploit module and no reported exploitation. The critical 9.8 shown in AEGIS is a record error. Routine patching is enough.",
+  "sources": [
+    {
+      "title": "Zimbra Security Advisories (vendor; not opened)",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories"
+    },
+    {
+      "title": "CVE record CVE-2026-73571 (MITRE API)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-73571"
+    },
+    {
+      "title": "Rapid7: From One Account to Every Mailbox: Breaking Zimbra's Identity Boundaries (Part 1)",
+      "url": "https://www.rapid7.com/blog/post/ve-breaking-zimbra-identity-boundaries-part-1"
+    },
+    {
+      "title": "stack.watch: CVE-2026-73571",
+      "url": "https://stack.watch/vuln/CVE-2026-73571/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-73571",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-73571"
+    }
+  ],
+  "alertIds": [
+    "a422dbfba540"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "Azure API Management CVE-2026-139934 added to CISA KEV - Threat Intelligence Update",
+  "headline": "CISA added Azure API Management CVE-2026-139934 (CVSS 9.8, unauthenticated elevation of privilege) to KEV on 2026-12-04 with a federal due date of 2026-12-07, confirming the exploitation Microsoft flagged on 2026-12-03. Rotate APIM-held secrets and review logs now if not already done.",
+  "summary": "Yesterday's briefing reported Microsoft's exploited flag for CVE-2026-139934. CISA has since added it to the Known Exploited Vulnerabilities catalog (2026-12-04, due 2026-12-07) and ENISA's EUVD marks it exploited (AEGIS data). There is no customer patch: it is a cloud service, and the defensive steps remain rotating secrets held in or referenced by APIM and reviewing gateway and backend logs. AEGIS's first EPSS score is 0.015 (75th percentile, 2026-12-04). No public exploit code is listed. The companion Azure CVEs from the same release (CVE-2026-133300, 10.0; CVE-2026-118743, 9.6) re-alerted as new critical CVEs but carry no exploitation flag. AEGIS also newly indexed a GitHub exploit repository for SharePoint Server CVE-2026-32201 (spoofing, CVSS 6.5, KEV since 2026-04-14); the repository was last updated 2026-04-22, so this is late indexing of old code, not a new development.",
+  "changes": [
+    "2026-12-03: Microsoft marked CVE-2026-139934 exploited (AEGIS MSRC data; covered in the 2026-12-04 briefing).",
+    "2026-12-04: CISA added CVE-2026-139934 to KEV, due 2026-12-07 (AEGIS copy of the CISA KEV catalog, version 2026.12.04). ENISA EUVD flagged it exploited the same day (AEGIS data).",
+    "2026-12-04: First EPSS score, 0.015 (75th percentile) (AEGIS EPSS data).",
+    "2026-12-05 00:10 UTC: AEGIS raised a critical KEV-addition alert and repeated the high alert for new critical Azure CVEs.",
+    "2026-12-05 12:08 UTC: AEGIS listed a first public exploit reference for SharePoint CVE-2026-32201 (GitHub repository B1tBit/CVE-2026-32201-exploit, last updated 2026-04-22, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-139934 (Azure API Management incorrect authorization, elevation of privilege): CVSS 3.1 9.8 Critical, CWE-863, scored by Microsoft; NVD status Analyzed (AEGIS record lastModified 2026-12-05 05:19 UTC)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no privileges, no user interaction (Microsoft CVSS vector AV:N/AC:L/PR:N/UI:N)."
+    ],
+    [
+      "Potential impact",
+      "Unauthorized privilege elevation in an API gateway that commonly holds backend credentials, subscription keys and named values. Microsoft's description is one line; the precise scope is not stated in sources available to this run."
+    ],
+    [
+      "Exploitation attempts",
+      "Confirmed exploited: CISA KEV (added 2026-12-04), ENISA EUVD exploited flag (2026-12-04) and Microsoft's exploited flag (2026-12-03), all per AEGIS exploitation data."
+    ],
+    [
+      "Successful compromise",
+      "Reported, not confirmed for this CVE: BleepingComputer (2026-11-23) reported an Azure API Management flaw exploited to steal customer API credentials; that article names no CVE, so the link to CVE-2026-139934 remains a secondary-source inference."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS (2026-12-05). SharePoint CVE-2026-32201: one unvetted GitHub repository (updated 2026-04-22); the CVE was exploited as a zero-day and has been on KEV since 2026-04-14 (AEGIS)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-04, federal due date 2026-12-07; required action is to apply vendor mitigations and follow BOD 26-04 guidance for cloud services or discontinue use. Ransomware use: unknown. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "0.015 (75th percentile), AEGIS EPSS data dated 2026-12-04. First score since publication. SharePoint CVE-2026-32201: 0.81 (99.6th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Cloud service; no customer-installed fixed version is stated in sources available to this run. Customer action is credential rotation and log review. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Azure API Management instances",
+      "Theft or misuse of backend API credentials, subscription keys and secrets stored in or referenced by APIM, enabling access to downstream services"
+    ],
+    [
+      "Microsoft SharePoint Server 2016, 2019 and Subscription Edition (CVE-2026-32201, fixed by Microsoft's April 2026 updates per AEGIS NVD data)",
+      "Unauthenticated spoofing against internet-facing SharePoint; already exploited and KEV-listed since April"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Rotate APIM subscription keys, named values, backend credentials and Key Vault secrets referenced by APIM, prioritising instances that existed before mid-November 2026.",
+      "By 2026-12-07 (CISA KEV due date)"
+    ],
+    [
+      "P1",
+      "Review APIM gateway, Azure Activity and downstream backend logs for unusual access since early November 2026.",
+      "Within 48 hours"
+    ],
+    [
+      "P1",
+      "Check MSRC and Azure Service Health for customer-action guidance on CVE-2026-139934 for your subscriptions.",
+      "Today"
+    ],
+    [
+      "P2",
+      "Confirm SharePoint servers carry Microsoft's April 2026 or later security updates for CVE-2026-32201.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Confirm whether CVE-2026-133300 (Azure Center for SAP Solutions) and CVE-2026-118743 (Copilot) need any customer action.",
+      "Within 72 hours"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC revisions to CVE-2026-139934 FAQ and customer-action guidance"
+    ],
+    [
+      "Release date",
+      "2026-12-03 (Microsoft, per AEGIS data); CVE record published 2026-12-04"
+    ],
+    [
+      "New CVEs",
+      "None new since the 2026-12-04 briefing"
+    ],
+    [
+      "Affected-version changes",
+      "Not applicable (cloud service)"
+    ],
+    [
+      "CVSS changes",
+      "None (9.8)"
+    ],
+    [
+      "Exploitation intelligence",
+      "CISA and EUVD now confirm exploitation; watch for incident-response or Microsoft threat-intelligence reporting"
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-04, due 2026-12-07"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Patch Tuesday, 2026-12-08"
+    ]
+  ],
+  "limitations": "The MSRC page and the cisa.gov KEV pages could not be opened from this run. The KEV listing and dates come from AEGIS's copy of the CISA KEV catalog (version 2026.12.04) and the exploited flags from AEGIS vendor and EUVD data. The link to the November credential-theft reporting is a secondary-source inference. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CISA lists CVE-2026-139934 as known exploited (added 2026-12-04, due 2026-12-07), consistent with Microsoft's exploited flag. Not confirmed: which tenants were affected or that it is the flaw behind the November credential theft. Because a service-side fix does not revoke credentials already taken, rotating APIM-held secrets by the KEV due date is the prudent response.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-139934 Azure API Management Elevation of Privilege (not opened; flags from AEGIS data)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-32201 SharePoint Server spoofing (not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32201"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (AEGIS copy, catalog version 2026.12.04; cisa.gov page not opened from this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA alert: CISA Adds Three Known Exploited Vulnerabilities to Catalog, 2026-12-04 (not opened; listed in AEGIS advisory data)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "ENISA EUVD: EUVD-2026-143799 (CVE-2026-139934; not opened, exploited flag via AEGIS)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-143799"
+    },
+    {
+      "title": "BleepingComputer: Microsoft Azure flaw exploited to steal customers' API credentials (2026-11-23; cited in the 2026-12-04 briefing, not re-read today)",
+      "url": "https://bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-139934",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-139934"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-32201",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-32201"
+    }
+  ],
+  "alertIds": [
+    "2938e8b621d6",
+    "eeca23dd8db2",
+    "fdacf43e2a71"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

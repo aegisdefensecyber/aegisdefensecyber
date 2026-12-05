@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ELEVATED",
+  "title": "NGINX CVE-2026-42533 EPSS rise and Junos MX CVE-2026-102182 PoC listing - Threat Intelligence Update",
+  "headline": "EPSS for NGINX map-directive heap overflow CVE-2026-42533 (F5 CVSS 4.0 9.2, unauthenticated) has risen to 0.065 (94th percentile); a full-chain public PoC was reported in July. AEGIS also listed a GitHub repository for Junos OS MX IKE flaw CVE-2026-102182 (9.3); Juniper says it is not aware of malicious exploitation.",
+  "summary": "Neither CVE is KEV-listed or reported exploited. CVE-2026-42533 affects NGINX Open Source 0.9.6 through 1.31.2 and NGINX Plus; F5 fixed it on 2026-07-15 (Open Source 1.30.4 and 1.31.3, Plus 37.0.3.1 and R36 P7). The Hacker News reported on 2026-07-28 that DepthFirst published a full-chain PoC that bypasses ASLR; AEGIS only now indexed public code, and its EPSS is 0.065. Junos CVE-2026-102182 (published 2026-10-14) gives unauthenticated root code execution on MX Series with IKE and an RSA-signature policy enabled. The repository AEGIS listed describes itself as a disclosure series and mitigation bundle and was not verified as working exploit code.",
+  "changes": [
+    "2026-07-15: F5 published CVE-2026-42533 with fixed NGINX releases (CVE record, F5 CNA).",
+    "2026-07-28: The Hacker News reported a DepthFirst full-chain PoC for CVE-2026-42533 on GitHub (secondary).",
+    "2026-12-04: AEGIS EPSS for CVE-2026-42533 reached 0.065 (94th percentile).",
+    "2026-12-05 00:10 UTC: AEGIS raised high alerts for first PoC listings for CVE-2026-42533 and CVE-2026-102182 (repository joomo-enterprises/juniper-cve-2026-102182, updated 2026-12-04) and for the CVE-2026-42533 EPSS jump."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-42533 (NGINX map regex heap overflow, CWE-122): F5 CVSS 4.0 9.2, CVSS 3.1 8.1 (AC:H); Red Hat scores it 7.0 because code execution needs ASLR disabled or bypassed (AEGIS record lastModified 2026-12-04 15:25 UTC). CVE-2026-102182 (Junos OS MX kmd stack overflow, CWE-121): Juniper CVSS 4.0 9.3, CVSS 3.1 9.8 (AEGIS record lastModified 2026-10-20)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network, no authentication. CVE-2026-42533 needs a map directive using regex captures referenced in a specific order (high attack complexity). CVE-2026-102182 needs IKE with an RSA-signature IKE policy using a CA-signed local certificate."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-42533: worker crash (DoS) and possible code execution. CVE-2026-102182: code execution as root on MX routers."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. Juniper SIRT: not aware of any malicious exploitation of CVE-2026-102182. CISA ADP SSVC lists CVE-2026-42533 as exploitation 'poc'."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-42533: AEGIS lists imbas007/CVE-2026-42533 (crash PoC) and a config scanner; The Hacker News reports a DepthFirst full-chain RCE PoC (not opened). CVE-2026-102182: one repository described as a disclosure series and mitigation bundle; working exploit code not verified."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither CVE is in CISA KEV (AEGIS, 2026-12-05). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-42533: 0.065 (94th percentile). CVE-2026-102182: 0.0041 (37th percentile). AEGIS EPSS data dated 2026-12-04."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2026-42533: NGINX Open Source 1.30.4 or 1.31.3, NGINX Plus 37.0.3.1 or R36 P7; R33 has no fixed build listed; Ingress Controller and Gateway Fabric fixed builds not stated in sources read. CVE-2026-102182: Junos 23.2R2-S7.7, 23.4R2-S8.13, 24.2R2-S5.5, 24.4R2-S5, 25.2R2-S2, 25.4R1-S3, 25.4R2, 26.2R1-S2, 26.2R2, 26.4R1 and later; no workaround. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "NGINX Open Source 0.9.6-1.31.2 and NGINX Plus (reverse proxies, load balancers, Kubernetes ingress)",
+      "Crash of internet-facing proxies and possible remote code execution where map regex captures are used"
+    ],
+    [
+      "Juniper Junos OS on MX Series with IKE RSA-signature policies",
+      "Root compromise of edge routers terminating IPsec"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade NGINX to 1.30.4 or 1.31.3 (Plus 37.0.3.1 or R36 P7), prioritising internet-facing proxies; where not yet possible, use named captures only within the same block as the regex match (F5 mitigation as reported).",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Check NGINX Ingress Controller and Gateway Fabric versions against F5 advisory K000162097.",
+      "Within 7 days"
+    ],
+    [
+      "P2",
+      "Identify MX routers with IKE RSA-signature policies and upgrade to a fixed Junos release listed in JSA112196.",
+      "Within 14 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "F5 K000162097 (Ingress Controller and Gateway Fabric fixes); Juniper JSA112196"
+    ],
+    [
+      "Release date",
+      "CVE-2026-42533 2026-07-15; CVE-2026-102182 2026-10-14"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "Juniper CVE text lists 21.x and 22.x trains that its structured affected data omits; check JSA112196"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for exploitation of CVE-2026-42533 given public RCE PoC and rising EPSS"
+    ],
+    [
+      "KEV additions",
+      "Neither listed"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendors"
+    ]
+  ],
+  "limitations": "F5's K000162097 and Juniper's JSA112196 were not opened; versions come from the F5 and Juniper CNA records (read via MITRE and OpenCVE). The DepthFirst PoC and the GitHub repositories AEGIS lists were not opened or tested. Juniper's CVE text and structured data disagree about 21.x and 22.x trains. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: neither CVE is KEV-listed and Juniper reports no malicious exploitation. Reported: a full-chain public RCE PoC for NGINX CVE-2026-42533 since July, and its EPSS is now in the top 6 percent. Patch NGINX on internet-facing proxies promptly; the Junos item is a scheduled upgrade for MX routers with IKE certificate policies.",
+  "sources": [
+    {
+      "title": "F5 advisory K000162097: CVE-2026-42533 (not opened; versions from F5 CVE record)",
+      "url": "https://my.f5.com/manage/s/article/K000162097"
+    },
+    {
+      "title": "Juniper JSA112196: CVE-2026-102182 (not opened; details from Juniper CVE record)",
+      "url": "https://supportportal.juniper.net/JSA112196"
+    },
+    {
+      "title": "CVE record CVE-2026-42533 (F5 CNA, MITRE API)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-42533"
+    },
+    {
+      "title": "Red Hat: CVE-2026-42533",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-42533"
+    },
+    {
+      "title": "The Hacker News: Critical NGINX vulnerability can crash (2026-07-19, updated 2026-07-28; secondary)",
+      "url": "https://thehackernews.com/2026/07/critical-nginx-vulnerability-can-crash.html"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-102182 (Juniper CNA data)",
+      "url": "https://app.opencve.io/cve/CVE-2026-102182"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42533",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42533"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-102182",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-102182"
+    }
+  ],
+  "alertIds": [
+    "350a1c1599ea",
+    "1de716e85e70",
+    "22f21c5abf19"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

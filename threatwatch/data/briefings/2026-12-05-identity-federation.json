@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "EMERGENCY",
+  "title": "PingIDM CVE-2026-80325 and CVE-2026-80326 added to CISA KEV - Threat Intelligence Update",
+  "headline": "CISA added two PingIDM privilege flaws (CVE-2026-80325 script execution via policy object validation, CVE-2026-80326 field-level access-control bypass; both CVSS 4.0 9.3, authenticated low-privilege) to KEV on 2026-12-04 with a federal due date of 2026-12-07. Upgrade PingIDM and apply the configuration change Ping requires.",
+  "summary": "Ping Identity published CVE-2026-80325 and CVE-2026-80326 on 2026-12-02 (advisory PingIDM-SECADV202607). Two days later CISA added both to KEV with a three-day due date, and ENISA EUVD flagged them exploited (AEGIS data). Both need only a low-privileged authenticated account and give control of the identity management server. Per Ping's CVE text, new installations of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default for CVE-2026-80325, but upgrading an existing installation also requires a configuration update. No public exploit code is listed.",
+  "changes": [
+    "2026-12-02: Ping Identity published CVE-2026-80325 and CVE-2026-80326 (CVE records, per AEGIS NVD data).",
+    "2026-12-04: CISA added both to KEV, due 2026-12-07 (AEGIS copy of the CISA KEV catalog, version 2026.12.04). ENISA EUVD flagged both exploited the same day (AEGIS data).",
+    "2026-12-05 00:10 UTC: AEGIS raised critical KEV-addition alerts for both CVEs. This is the first AEGIS briefing for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-80325 (incorrect permission assignment, CWE-732) and CVE-2026-80326 (improper preservation of permissions, CWE-281): each CVSS 4.0 9.3 Critical, scored by Ping Identity (AEGIS records lastModified 2026-12-05 05:19 UTC)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, low privileges required, no user interaction (Ping CVSS 4.0 vectors AV:N/AC:L/PR:L/UI:N). Any authenticated PingIDM user may be enough."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-80325: authenticated user can use policy object validation to execute arbitrary scripts on the IDM server. CVE-2026-80326: lower-privileged user can bypass field-level access controls by copying managed objects. Ping's wording for both: unauthorized control over the application."
+    ],
+    [
+      "Exploitation attempts",
+      "Confirmed exploited: CISA KEV (added 2026-12-04) and ENISA EUVD exploited flag (2026-12-04), per AEGIS. Ping's own exploitation statement could not be read."
+    ],
+    [
+      "Successful compromise",
+      "Not publicly detailed. No victim or campaign reporting was found by this run."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS (2026-12-05)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: both added 2026-12-04, federal due date 2026-12-07; ransomware use unknown. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-80325: 0.0070 (54th percentile). CVE-2026-80326: 0.0061 (50th percentile). AEGIS EPSS data dated 2026-12-04."
+    ],
+    [
+      "Patch availability / priority",
+      "Affected per CVE data: 7.3.0-8.1.1 (CVE-2026-80325) and 7.0.0-8.1.1 (CVE-2026-80326). Ping CVE text names 8.1.2, 8.0.3 and 7.5.4 for CVE-2026-80325, with a required configuration update on upgrade. Fixed builds for 7.0-7.4 and for CVE-2026-80326: not stated in sources available to this run. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Ping Identity PingIDM (formerly ForgeRock Identity Management) 7.x and 8.x",
+      "Takeover of the identity management server, unauthorized account and entitlement changes, and provisioning into connected systems"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory PingIDM deployments and versions; read Ping advisory PingIDM-SECADV202607 for fixed builds and the required configuration update.",
+      "Today"
+    ],
+    [
+      "P1",
+      "Upgrade to a fixed PingIDM release (8.1.2, 8.0.3 or 7.5.4 per Ping's CVE text) and apply the configuration change Ping specifies; for 7.0-7.4 follow Ping's advisory.",
+      "By 2026-12-07 (CISA KEV due date)"
+    ],
+    [
+      "P1",
+      "Review PingIDM audit logs for script execution through policy validation, unexpected managed-object copies and privilege changes by low-privileged users.",
+      "Within 48 hours"
+    ],
+    [
+      "P2",
+      "Restrict PingIDM REST and admin endpoints to trusted networks and review which accounts can authenticate to IDM.",
+      "Within 72 hours"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "PingIDM-SECADV202607 revisions (fixed builds for 7.0-7.4, exploitation statement)"
+    ],
+    [
+      "Release date",
+      "2026-12-02 (CVE publication)"
+    ],
+    [
+      "New CVEs",
+      "None beyond the two KEV-listed CVEs"
+    ],
+    [
+      "Affected-version changes",
+      "Watch for changes to the affected 7.x trains"
+    ],
+    [
+      "CVSS changes",
+      "None (9.3 each)"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV and EUVD confirm exploitation; no public campaign detail yet"
+    ],
+    [
+      "KEV additions",
+      "Both added 2026-12-04, due 2026-12-07"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "Ping's advisory requires a support login and could not be read, and the cisa.gov and MITRE pages could not be opened from this run. Versions, CVSS and descriptions come from AEGIS's copy of the NVD/CVE records (Ping as CNA); KEV dates come from AEGIS's copy of the CISA catalog (version 2026.12.04). Fixed versions beyond those in Ping's CVE text are not stated here. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CISA lists both PingIDM CVEs as known exploited, with a 2026-12-07 due date, two days after disclosure. Not known: who is exploiting them or how widely. Because exploitation needs only a low-privileged login and the target is an identity system, treat this as an emergency upgrade with a log review.",
+  "sources": [
+    {
+      "title": "Ping Identity advisory PingIDM-SECADV202607 (support login required; not opened)",
+      "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (AEGIS copy, catalog version 2026.12.04; cisa.gov page not opened from this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA alert: CISA Adds Three Known Exploited Vulnerabilities to Catalog, 2026-12-04 (not opened; listed in AEGIS advisory data)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "ENISA EUVD: EUVD-2026-141864 (CVE-2026-80325; not opened, flag via AEGIS)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141864"
+    },
+    {
+      "title": "ENISA EUVD: EUVD-2026-141867 (CVE-2026-80326; not opened, flag via AEGIS)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141867"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80325",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80325"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80326",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80326"
+    }
+  ],
+  "alertIds": [
+    "c166c8bac078",
+    "7b2e3619a8a1"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:51:00Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

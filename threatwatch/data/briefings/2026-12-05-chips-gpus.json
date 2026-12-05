@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "chips-gpus",
+  "watchName": "Processors, GPUs & chipsets",
+  "priority": "ROUTINE",
+  "title": "Qualcomm CVE-2026-21385 scanner listed as PoC - Threat Intelligence Update",
+  "headline": "AEGIS flagged a first public exploit reference for Qualcomm GPU zero-day CVE-2026-21385 (KEV since 2026-03-03), but the listed GitHub repository is a device scanner from March 2026, not exploit code. No new activity; confirm Android fleets carry the March 2026 security patch level or later.",
+  "summary": "CVE-2026-21385 is a memory corruption in Qualcomm chipsets (integer overflow in memory allocation alignment) that Google Threat Analysis Group reported as exploited in the wild; Qualcomm fixed it in its March 2026 bulletin and Android referenced it in the 2026-03-01 bulletin. The repository behind today's alert describes itself as a tool to scan Android devices for the flaw.",
+  "changes": [
+    "2026-03-02/03: Qualcomm and Android bulletins addressed CVE-2026-21385; CISA added it to KEV on 2026-03-03 (AEGIS).",
+    "2026-12-05 12:08 UTC: AEGIS listed fancyzll/qualcomm-vulnerability-scanner (updated 2026-03-04) as a first public exploit reference."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-21385: CVSS 3.1 7.8 High (Qualcomm), CWE-190 (AEGIS record lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local, low privileges (code already running on the device)."
+    ],
+    [
+      "Potential impact",
+      "Memory corruption enabling privilege escalation on affected Android devices."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited as a zero-day (Google Project Zero tracking, CISA KEV, per AEGIS). No new reports."
+    ],
+    [
+      "Successful compromise",
+      "No new reports."
+    ],
+    [
+      "Public PoC / exploit",
+      "No exploit code: the listed repository is a scanner."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "KEV since 2026-03-03 (due 2026-03-24). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "0.018 (79th percentile), AEGIS EPSS data dated 2026-12-04."
+    ],
+    [
+      "Patch availability / priority",
+      "Qualcomm March 2026 security bulletin; Android 2026-03-01 bulletin. Device-specific builds depend on the handset vendor. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Android devices with affected Qualcomm chipsets not updated since March 2026",
+      "Local privilege escalation used in targeted mobile attacks"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Use MDM to confirm managed Android devices report an Android security patch level from March 2026 or later and retire devices that no longer receive updates.",
+      "Within 14 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None expected"
+    ],
+    [
+      "Release date",
+      "2026-03-02 (Qualcomm)"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "Already listed"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Qualcomm and Android monthly bulletins (early January 2027)"
+    ]
+  ],
+  "limitations": "The Qualcomm and Android bulletins and the GitHub repository were not opened from this run; details come from AEGIS records. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: an old, exploited and patched Qualcomm flaw. The alert is a false PoC signal (a scanner). Only a patch-level check is needed.",
+  "sources": [
+    {
+      "title": "Qualcomm March 2026 Security Bulletin (not opened)",
+      "url": "https://docs.qualcomm.com/product/publicresources/securitybulletin/march-2026-bulletin.html"
+    },
+    {
+      "title": "Android Security Bulletin, March 2026 (not opened)",
+      "url": "https://source.android.com/docs/security/bulletin/2026/2026-03-01"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (AEGIS copy, catalog version 2026.12.04; cisa.gov page not opened from this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-21385",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-21385"
+    }
+  ],
+  "alertIds": [
+    "e407d75faf6d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

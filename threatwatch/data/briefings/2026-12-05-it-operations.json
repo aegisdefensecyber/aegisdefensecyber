@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "watch": "it-operations",
+  "watchName": "IT operations & observability",
+  "priority": "ROUTINE",
+  "title": "SolarWinds Virtualization Manager CVE-2016-3643 EPSS rise - Threat Intelligence Update",
+  "headline": "EPSS for CVE-2016-3643, a 2016 local privilege escalation in SolarWinds Virtualization Manager 6.3.1 and earlier (on CISA KEV since 2021-11-03), rose to 0.037 (90th percentile). Nothing new has been disclosed; retire or upgrade any remaining instances.",
+  "summary": "CVE-2016-3643 lets a local user gain root through a sudo misconfiguration (demonstrated with 'sudo cat /etc/passwd'). It has had public exploit code on Exploit-DB since 2016-06-16 and has been on CISA KEV since 2021-11-03. The only change is a rise in its EPSS estimate, which is a probability, not evidence of new exploitation.",
+  "changes": [
+    "2026-12-04: AEGIS EPSS for CVE-2016-3643 reached 0.037 (90th percentile).",
+    "2026-12-05 00:10 UTC: AEGIS raised a high EPSS-jump alert."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2016-3643: CVSS 3.1 7.8 High (NVD), CWE-264 (AEGIS record lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local, low privileges, no user interaction."
+    ],
+    [
+      "Potential impact",
+      "Root on the Virtualization Manager appliance, which holds credentials for monitored virtualization hosts."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV listed since 2021-11-03 (AEGIS). No new exploitation reports."
+    ],
+    [
+      "Successful compromise",
+      "No new reports."
+    ],
+    [
+      "Public PoC / exploit",
+      "Exploit-DB 39967 (local, published 2016-06-16)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2021-11-03, due 2022-05-03. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "0.037 (90th percentile), AEGIS EPSS data dated 2026-12-04."
+    ],
+    [
+      "Patch availability / priority",
+      "Affected: 6.3.1 and earlier. Fixed version: not stated by the vendor in sources read. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "SolarWinds Virtualization Manager 6.3.1 and earlier",
+      "Local root on a management appliance holding virtualization credentials"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm no SolarWinds Virtualization Manager 6.3.1 or earlier remains in service; retire or upgrade it.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "Targets other than cited CISA KEV due dates are AEGIS recommendations, not mandatory CISA deadlines.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None expected"
+    ],
+    [
+      "Release date",
+      "2016-06-17 (CVE publication)"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "Already listed (2021)"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "No SolarWinds advisory was opened; facts come from the AEGIS record (NVD, CISA KEV and Exploit-DB data). EPSS is a model estimate. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: an old, KEV-listed local flaw in a legacy product. The only change is a higher EPSS estimate; there is no new exploitation report. This is a hygiene check, not an incident.",
+  "sources": [
+    {
+      "title": "Exploit-DB 39967: SolarWinds Virtualization Manager local privilege escalation",
+      "url": "https://www.exploit-db.com/exploits/39967"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (AEGIS copy, catalog version 2026.12.04; cisa.gov page not opened from this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2016-3643",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2016-3643"
+    }
+  ],
+  "alertIds": [
+    "648d753a1c98"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-05T12:50:53Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}
