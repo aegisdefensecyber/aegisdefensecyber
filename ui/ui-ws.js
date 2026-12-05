@@ -86,7 +86,7 @@
 
   /* ---------------- perspective selector + filters ---------------- */
   var PERSP = {
-    geo: [["all", "Global"], ["region", "My Region"], ["sector", "My Sector"], ["interests", "My Interests"], ["watchlist", "My Watchlist"]],
+    geo: [["all", "Global"], ["priority", "Priority Developments"], ["cyber", "Significant Cyber Events"]],
     vuln: [["all", "All"], ["sector", "My Sector"], ["techs", "My Technologies"], ["vendors", "My Vendors"], ["watchlist", "My Watchlist"]],
     alert: [["all", "All Alerts"], ["sector", "My Sector"], ["techs", "My Technologies"], ["watchlist", "My Watchlist"]]
   };
@@ -99,7 +99,7 @@
     PERSP[setFor].forEach(function (p) {
       PB.appendChild(h("button", { type: "button", role: "tab", cls: "ps", "aria-selected": String(ctx.persp === p[0]), text: p[1], on: { click: function () { AX.ctx.set({ persp: p[0], sel: null }); renderPersp(); } } }));
     });
-    PB.appendChild(h("button", { type: "button", cls: "ps ps-set", text: "Personalize", "aria-haspopup": "dialog", on: { click: openProfile } }));
+    if (setFor !== "geo") PB.appendChild(h("button", { type: "button", cls: "ps ps-set", text: "Personalize", "aria-haspopup": "dialog", on: { click: openProfile } }));
   }
   function chips(key, opts, label) {
     var wrap = h("div", { cls: "fc", role: "group", "aria-label": label });
@@ -180,6 +180,8 @@
   }
   function eventMatch(e, key) {
     var p = profile(), w = watchlist(), txt = (e.title + " " + e.summary + " " + (e.countries || []).join(" ")).toLowerCase();
+    if (key === "priority") return e.priority === "CRITICAL" || e.priority === "HIGH";
+    if (key === "cyber") return e.primary_category === "Cybersecurity" || (e.secondary_categories || []).indexOf("Cybersecurity") >= 0 || (e.threatwatch_cves || []).length > 0;
     if (key === "region") return (e.regions || []).some(function (r) { return r === "Global" || p.regions.indexOf(r) >= 0; });
     if (key === "sector") return p.sectors.some(function (s) { return SECTOR_WORDS[s] && SECTOR_WORDS[s].test(txt); });
     if (key === "interests") return p.interests.indexOf(e.primary_category) >= 0 || (e.secondary_categories || []).some(function (c) { return p.interests.indexOf(c) >= 0; });
@@ -221,7 +223,7 @@
   }
   function perspNote() {
     var lab = (PERSP[setFor].filter(function (p) { return p[0] === ctx.persp; })[0] || [0, "Global"])[1];
-    return ctx.persp === "all" ? null : h("p", { cls: "ws-persp-note" }, ["Perspective: ", h("strong", { text: lab }), " · ", h("a", { href: "#", role: "button", cls: "linkish", text: "change", on: { click: openProfile } })]);
+    return ctx.persp === "all" ? null : h("p", { cls: "ws-persp-note" }, ["Showing: ", h("strong", { text: lab })].concat(setFor === "geo" ? [] : [" · ", h("a", { href: "#", role: "button", cls: "linkish", text: "change", on: { click: openProfile } })]));
   }
   function needGate(panel) {
     var n = needs(ctx.persp);
@@ -322,7 +324,7 @@
       }
       function drawL() {
         var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev;
-        head(LP, "Understand", sel ? ctx.sel + " assessment" : (detailed ? "Global assessment" : "Situation overview"));
+        head(LP, "Understand", sel ? ctx.sel + " assessment" : ctx.persp === "priority" ? "Priority developments" : ctx.persp === "cyber" ? "Significant cyber events" : (detailed ? "Global assessment" : "Situation overview"));
         if (needs(ctx.persp)) { LP.appendChild(empty("Perspective not set.", personalizeBtn())); return; }
         if (!base.length) { LP.appendChild(empty("No active assessments match this view.")); return; }
         var top = base.slice().sort(function (a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); });
@@ -351,7 +353,7 @@
       }
       function drawR() {
         var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev;
-        head(RP, "Quantify", sel ? ctx.sel + " metrics" : (detailed ? "Global threat statistics" : "Global security metrics"));
+        head(RP, "Quantify", sel ? ctx.sel + " metrics" : ctx.persp === "priority" ? "Priority development metrics" : ctx.persp === "cyber" ? "Cyber event metrics" : (detailed ? "Global threat statistics" : "Global security metrics"));
         if (needs(ctx.persp)) { RP.appendChild(empty("Unknown until your perspective is set.")); return; }
         var countries = {}; base.forEach(function (e) { (e.countries || []).forEach(function (c) { countries[c] = 1; }); });
         var ref = new Date(gi.last.generated_at || Date.now()).getTime();
