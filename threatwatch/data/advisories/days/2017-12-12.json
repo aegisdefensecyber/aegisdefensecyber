@@ -1,8 +1,103 @@
 {
   "schemaVersion": 1,
   "date": "2017-12-12",
-  "count": 6,
+  "count": 14,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-1000385",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Erlang otp TLS server answers with different TLS alerts to different error types in the RSA PKCS #1 1.5 padding. This allows an attacker to decrypt content or sign messages with the server's private key (this is a v…",
+      "url": "https://ubuntu.com/security/notices/USN-3571-1",
+      "released": "2017-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000385"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: erlang"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in erlang 1:16.b.3-dfsg-1ubuntu2.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in erlang 1:18.3-dfsg-1ubuntu3.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17558",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The usb_destroy_configuration function in drivers/usb/core/config.c in the USB core subsystem in the Linux kernel through 4.14.5 does not consider the maximum number of configurations and interfaces before attempting to…",
+      "url": "https://ubuntu.com/security/notices/USN-3619-1",
+      "released": "2017-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17558"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-fips",
+        "Ubuntu: linux-gcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-157.207",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1016.16",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-119.143~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17554",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference (DoS) Vulnerability was found in the function aubio_source_avcodec_readframe in io/source_avcodec.c of aubio 0.4.6, which may lead to DoS when playing a crafted audio file.",
+      "released": "2017-12-12T01:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17554"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: aubio"
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17555",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The swri_audio_convert function in audioconvert.c in FFmpeg libswresample through 3.0.101, as used in FFmpeg 3.4.1, aubio 0.4.6, and other products, allows remote attackers to cause a denial of service (NULL pointer der…",
+      "released": "2017-12-12T01:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17555"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: aubio"
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "RHSA-2017:3427",
       "src": "csaf_redhat",
@@ -191,6 +286,94 @@
       "sev": "MEDIUM",
       "products": [
         "Ubuntu: tripleo-heat-templates"
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17563",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.9.x allowing guest OS users to cause a denial of service (host OS crash) or gain host OS privileges by leveraging an incorrect mask for reference-count overflow checking in shado…",
+      "released": "2017-12-12T23:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17563"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.9.2-0ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17564",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.9.x allowing guest OS users to cause a denial of service (host OS crash) or gain host OS privileges by leveraging incorrect error handling for reference counting in shadow mode.",
+      "released": "2017-12-12T23:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17564"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.9.2-0ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17565",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.9.x allowing PV guest OS users to cause a denial of service (host OS crash) if shadow mode and log-dirty mode are in place, because of an incorrect assertion related to M2P.",
+      "released": "2017-12-12T23:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17565"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.9.2-0ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-17566",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.9.x allowing PV guest OS users to cause a denial of service (host OS crash) or gain host OS privileges in shadow mode by mapping a certain auxiliary page.",
+      "released": "2017-12-12T23:29:00Z",
+      "updated": "2026-11-24T09:42:05Z",
+      "cves": [
+        "CVE-2017-17566"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xen 4.9.2-0ubuntu1",
+          "u": null
+        }
       ],
       "seen": "2026-12-04"
     }

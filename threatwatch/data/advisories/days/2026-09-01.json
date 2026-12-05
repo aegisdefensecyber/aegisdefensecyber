@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-01",
-  "count": 936,
+  "count": 940,
   "items": [
     {
       "id": "ELA-1816-1",
@@ -8111,7 +8111,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:61882",
       "released": "2026-09-01T05:43:53Z",
-      "updated": "2026-12-01T11:49:41Z",
+      "updated": "2026-12-05T00:04:30Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42504",
@@ -8903,6 +8903,46 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:60477",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "form-data: form-data: Form field override via CRLF injection",
+      "url": "https://access.redhat.com/errata/RHSA-2026:60477",
+      "released": "2026-09-01T08:08:02Z",
+      "updated": "2026-12-05T00:04:29Z",
+      "cves": [
+        "CVE-2026-12143",
+        "CVE-2026-33814",
+        "CVE-2026-39829",
+        "CVE-2026-42151",
+        "CVE-2026-46597",
+        "CVE-2026-48801",
+        "CVE-2026-54423",
+        "CVE-2026-59869",
+        "CVE-2026-59877",
+        "CVE-2026-66138",
+        "CVE-2026-69152",
+        "CVE-2026-73086"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.21 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:60477"
+        },
+        {
+          "t": "Applications using the `form-data` library should implement strict input validation and sanitization for all field names and filenames derived from untrusted sources. This prevents the injection of control characters (CR, LF, \") that could…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "ROOT-APP-NPM-CVE-2023-28154",
@@ -21259,6 +21299,45 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:60446",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "form-data: form-data: Form field override via CRLF injection",
+      "url": "https://access.redhat.com/errata/RHSA-2026:60446",
+      "released": "2026-09-01T13:37:21Z",
+      "updated": "2026-12-05T00:04:28Z",
+      "cves": [
+        "CVE-2026-12143",
+        "CVE-2026-33814",
+        "CVE-2026-39829",
+        "CVE-2026-43003",
+        "CVE-2026-46597",
+        "CVE-2026-48801",
+        "CVE-2026-54423",
+        "CVE-2026-59869",
+        "CVE-2026-66138",
+        "CVE-2026-73086",
+        "CVE-2026-73566"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.20 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:60446"
+        },
+        {
+          "t": "Applications using the `form-data` library should implement strict input validation and sanitization for all field names and filenames derived from untrusted sources. This prevents the injection of control characters (CR, LF, \") that could…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "SUSE-SU-2026:23595-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -22877,6 +22956,42 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:62144",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: wget security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:62144",
+      "released": "2026-09-01T17:12:25Z",
+      "updated": "2026-11-26T05:12:34Z",
+      "cves": [
+        "CVE-2026-58469",
+        "CVE-2026-58471",
+        "CVE-2026-58472"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:62144"
+        },
+        {
+          "t": "Avoid using Wget's Metalink options (--input-metalink and --metalink-over-http) when downloading from untrusted or unverified servers. Since Metalink processin…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, always use the -O (or --output-document) flag in your scripts to explicitly define the local filename. This forces wget to ignore the s…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "RHSA-2026:62222",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -22906,6 +23021,104 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:62260",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "netty: netty-codec-http2: Netty MadeYouReset HTTP/2 DDoS Vulnerability",
+      "url": "https://access.redhat.com/errata/RHSA-2026:62260",
+      "released": "2026-09-01T18:22:22Z",
+      "updated": "2026-12-05T00:04:31Z",
+      "cves": [
+        "CVE-2025-55163",
+        "CVE-2026-8286",
+        "CVE-2026-9277",
+        "CVE-2026-9547",
+        "CVE-2026-9563",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12143",
+        "CVE-2026-12151",
+        "CVE-2026-13149",
+        "CVE-2026-15075",
+        "CVE-2026-15076",
+        "CVE-2026-27136",
+        "CVE-2026-34986",
+        "CVE-2026-39820",
+        "CVE-2026-39831",
+        "CVE-2026-39835",
+        "CVE-2026-40898",
+        "CVE-2026-40983",
+        "CVE-2026-40984",
+        "CVE-2026-41242",
+        "CVE-2026-41695",
+        "CVE-2026-41716",
+        "CVE-2026-42264",
+        "CVE-2026-42499",
+        "CVE-2026-44705",
+        "CVE-2026-45149",
+        "CVE-2026-45416",
+        "CVE-2026-45623",
+        "CVE-2026-45674",
+        "CVE-2026-46597",
+        "CVE-2026-46681",
+        "CVE-2026-47691",
+        "CVE-2026-48020",
+        "CVE-2026-48068",
+        "CVE-2026-48491",
+        "CVE-2026-49978",
+        "CVE-2026-50010",
+        "CVE-2026-50193",
+        "CVE-2026-53488",
+        "CVE-2026-53492",
+        "CVE-2026-53622",
+        "CVE-2026-54399",
+        "CVE-2026-54428",
+        "CVE-2026-54512",
+        "CVE-2026-54513",
+        "CVE-2026-54763",
+        "CVE-2026-55831",
+        "CVE-2026-55833",
+        "CVE-2026-56745",
+        "CVE-2026-56746",
+        "CVE-2026-56819",
+        "CVE-2026-59296",
+        "CVE-2026-59869",
+        "CVE-2026-59873",
+        "CVE-2026-59874",
+        "CVE-2026-59877",
+        "CVE-2026-59888",
+        "CVE-2026-59899",
+        "CVE-2026-65600",
+        "CVE-2026-65601",
+        "CVE-2026-67213",
+        "CVE-2026-67214",
+        "CVE-2026-68494",
+        "CVE-2026-69152",
+        "CVE-2026-69153",
+        "CVE-2026-73086",
+        "CVE-2026-73566",
+        "CVE-2026-73646",
+        "CVE-2026-75838"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 10.0,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:62260"
+        },
+        {
+          "t": "No mitigation is currently available that meets Red Hat Product Security’s standards for usability, deployment, applicability, or stability.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "RHSA-2026:62217",

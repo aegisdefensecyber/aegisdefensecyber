@@ -1,8 +1,31 @@
 {
   "schemaVersion": 1,
   "date": "2017-06-19",
-  "count": 36,
+  "count": 44,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-1000376",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libffi requests an executable stack allowing attackers to more easily trigger arbitrary code execution by overwriting the stack. Please note that libffi is used by a number of other libraries. It was previously stated t…",
+      "url": "https://ubuntu.com/security/notices/USN-3454-1",
+      "released": "2017-06-19T00:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000376"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libffi"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libffi 3.1~rc1+r3.0.13-12ubuntu0.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "UBUNTU-CVE-2017-3167",
       "src": "osv_ubuntu",
@@ -696,6 +719,203 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2017-1000364",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in the size of the stack guard page on Linux, specifically a 4k stack guard page is not sufficiently large and can be \"jumped\" over (the stack guard page is bypassed), this affects Linux Kernel v…",
+      "url": "https://ubuntu.com/security/notices/USN-3324-1",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000364"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gke",
+        "Ubuntu: linux-hwe",
+        "Ubuntu: linux-intel-iot-realtime"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-121.170",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-81.104~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-81.104",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000365",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Linux Kernel imposes a size restriction on the arguments and environmental strings passed through RLIMIT_STACK/RLIM_INFINITY (1/4 of the size), but does not take the argument and environment pointers into account, w…",
+      "url": "https://ubuntu.com/security/notices/USN-3377-1",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000365"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gke",
+        "Ubuntu: linux-hwe",
+        "Ubuntu: linux-intel-iot-realtime"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-126.175",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-89.112~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-89.112",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000366",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "glibc contains a vulnerability that allows specially crafted LD_LIBRARY_PATH values to manipulate the heap/stack, causing them to alias, potentially resulting in arbitrary code execution. Please note that additional har…",
+      "url": "https://ubuntu.com/security/notices/USN-3323-1",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000366"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: eglibc",
+        "Ubuntu: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in eglibc 2.19-0ubuntu6.13",
+          "u": null
+        },
+        {
+          "t": "Fixed in glibc 2.23-0ubuntu9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000369",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Exim supports the use of multiple \"-p\" command line arguments which are malloc()'ed and never free()'ed, used in conjunction with other issues allows attackers to cause arbitrary code execution. This affects exim versio…",
+      "url": "https://ubuntu.com/security/notices/USN-3322-1",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000369"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: exim4"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in exim4 4.82-3ubuntu2.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in exim4 4.86.2-2ubuntu2.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000370",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The offset2lib patch as used in the Linux Kernel contains a vulnerability that allows a PIE binary to be execve()'ed with 1GB of arguments or environmental strings then the stack occupies the address 0x80000000 and the …",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000370"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gke"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-93.116~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-93.116",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1032.41",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000371",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The offset2lib patch as used by the Linux Kernel contains a vulnerability, if RLIMIT_STACK is set to RLIM_INFINITY and 1 Gigabyte of memory is allocated (the maximum under the 1/4 restriction) then the stack will be gro…",
+      "released": "2017-06-19T15:00:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000371"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gke"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-93.116~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-93.116",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1032.41",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "SUSE-SU-2017:1611-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -957,6 +1177,41 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-1000379",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Linux Kernel running on AMD64 systems will sometimes map the contents of PIE executable, the heap or ld.so to where the stack is mapped allowing attackers to more easily manipulate the stack. Linux Kernel version 4.…",
+      "released": "2017-06-19T16:29:00Z",
+      "updated": "2026-11-24T09:42:10Z",
+      "cves": [
+        "CVE-2017-1000379"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-gke",
+        "Ubuntu: linux-hwe",
+        "Ubuntu: linux-intel-iot-realtime"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-121.170",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-81.104~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.4.0-81.104",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "RHSA-2017:1508",

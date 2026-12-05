@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-03",
-  "count": 487,
+  "count": 497,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1109",
@@ -6604,6 +6604,78 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:63022",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63022",
+      "released": "2026-09-03T06:11:20Z",
+      "updated": "2026-12-05T00:04:42Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-39820",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63022"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict network access to services that process MIME headers from untrusted sources. Implement input validation and sanitization for all incoming data, especially MIME headers, to prevent maliciously crafted conten…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:60025",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "brace-expansion: Brace-expansion: Denial of Service due to exponential-time complexity",
+      "url": "https://access.redhat.com/errata/RHSA-2026:60025",
+      "released": "2026-09-03T06:25:38Z",
+      "updated": "2026-12-05T00:04:24Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-27145",
+        "CVE-2026-33811",
+        "CVE-2026-33814",
+        "CVE-2026-42504",
+        "CVE-2026-46597",
+        "CVE-2026-59869"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "See the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.redhat.com/en/documentation/openshift_…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:60025"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, making it difficult to isolate. Users should upgrade to a fixed version of brace-ex…",
+          "u": null
+        },
+        {
+          "t": "A flaw was found in the Go standard library crypto/x509 package. When verifying a TLS certificate hostname, VerifyHostname processed each DNS Subject Alternative Name (SAN) entry in a loop and repeatedly split the candidate hostname on \".\"…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "JVNDB-2026-031532",
       "src": "jvndb",
       "vendor": "KEYENCE CORPORATION.",
@@ -7196,6 +7268,47 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:60023",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "lodash: lodash: Arbitrary code execution via untrusted input in template imports",
+      "url": "https://access.redhat.com/errata/RHSA-2026:60023",
+      "released": "2026-09-03T07:53:39Z",
+      "updated": "2026-12-05T00:04:22Z",
+      "cves": [
+        "CVE-2026-4800",
+        "CVE-2026-9277",
+        "CVE-2026-25681",
+        "CVE-2026-33814",
+        "CVE-2026-34986",
+        "CVE-2026-35469",
+        "CVE-2026-39820",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-46597",
+        "CVE-2026-49332",
+        "CVE-2026-50236",
+        "CVE-2026-50237"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.17 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:60023"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this flaw, applications processing untrusted HTML input must implement strict input sanitization and ensure all output is properly encoded before rendering. Deploying a comprehensive Content Security Policy (CSP) can restrict s…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "SUSE-SU-2026:23450-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -7581,6 +7694,34 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2026:63130",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63130",
+      "released": "2026-09-03T10:05:40Z",
+      "updated": "2026-12-05T00:04:44Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63130"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "USN-8717-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -7682,6 +7823,34 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:63136",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63136",
+      "released": "2026-09-03T11:41:56Z",
+      "updated": "2026-12-05T00:04:44Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63136"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "RUSTSEC-2026-0487",
@@ -10246,6 +10415,36 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:63224",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63224",
+      "released": "2026-09-03T15:13:27Z",
+      "updated": "2026-11-26T05:20:57Z",
+      "cves": [
+        "CVE-2026-47783",
+        "CVE-2026-90698"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63224"
+        },
+        {
+          "t": "To reduce exposure, restrict network access to the memcached service. Configure memcached to listen only on trusted interfaces or localhost, preventing remote …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "CVE-2026-85237",
       "src": "gna-1",
       "vendor": "misp",
@@ -11761,6 +11960,24 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "GHSA-3qf3-8w2g-rqmx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "python-jose algorithm confusion guard bypassed by DER-encoded public keys",
+      "url": "https://github.com/advisories/GHSA-3qf3-8w2g-rqmx",
+      "released": "2026-09-03T21:31:15Z",
+      "updated": "2026-10-05T22:55:01Z",
+      "cves": [
+        "CVE-2026-85394"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "PyPI: python-jose"
+      ],
+      "reviewed": true,
+      "seen": "2026-12-04"
+    },
+    {
       "id": "GHSA-47m2-wp7j-p9vc",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -12313,6 +12530,35 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "RHSA-2026:63403",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63403",
+      "released": "2026-09-03T22:59:18Z",
+      "updated": "2026-11-26T05:22:54Z",
+      "cves": [
+        "CVE-2026-15534"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.7,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63403"
+        },
+        {
+          "t": "Applications can reduce exposure by limiting the size of untrusted input passed to regular-expression matching (the overflow requires a subject on the order of…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "GHSA-jv8v-xq2h-657v",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -12383,6 +12629,74 @@
       ],
       "reviewed": true,
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:63124",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63124",
+      "released": "2026-09-03T23:46:02Z",
+      "updated": "2026-12-05T00:04:43Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63124"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict network access to services that process MIME headers from untrusted sources. Implement input validation and sanitization for all incoming data, especially MIME headers, to prevent maliciously crafted conten…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:63119",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63119",
+      "released": "2026-09-03T23:56:57Z",
+      "updated": "2026-12-05T00:04:43Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63119"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict network access to services that process MIME headers from untrusted sources. Implement input validation and sanitization for all incoming data, especially MIME headers, to prevent maliciously crafted conten…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     }
   ]
 }

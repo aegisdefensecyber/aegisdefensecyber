@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2018-03-05",
-  "count": 12,
+  "count": 18,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-18216",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In fs/ocfs2/cluster/nodemanager.c in the Linux kernel before 4.15, local users can cause a denial of service (NULL pointer dereference and BUG) because a required mutex is not used.",
+      "url": "https://ubuntu.com/security/notices/USN-3776-1",
+      "released": "2018-03-05T00:00:00Z",
+      "updated": "2026-11-24T09:42:07Z",
+      "cves": [
+        "CVE-2017-18216"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-6.11",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-azure-fde-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-161.211",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1031.34",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-137.163~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "SUSE-SU-2018:0601-1",
       "src": "csaf_suse",
@@ -232,6 +268,50 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2018-0490",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Tor before 0.2.9.15, 0.3.1.x before 0.3.1.10, and 0.3.2.x before 0.3.2.10. The directory-authority protocol-list subprotocol implementation allows remote attackers to cause a denial of service…",
+      "released": "2018-03-05T15:29:00Z",
+      "updated": "2026-11-24T09:42:11Z",
+      "cves": [
+        "CVE-2018-0490"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tor"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tor 0.2.9.14-1ubuntu1~16.04.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-0491",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free issue was discovered in Tor 0.3.2.x before 0.3.2.10. It allows remote attackers to cause a denial of service (relay crash) because the KIST implementation allows a channel to be added more than once in …",
+      "released": "2018-03-05T15:29:00Z",
+      "updated": "2026-11-24T09:42:11Z",
+      "cves": [
+        "CVE-2018-0491"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tor"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tor 0.3.2.10-1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "USN-3585-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -360,6 +440,77 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-18218",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In drivers/net/ethernet/hisilicon/hns/hns_enet.c in the Linux kernel before 4.13, local users can cause a denial of service (use-after-free and BUG) or possibly have unspecified other impact by leveraging differences in…",
+      "released": "2018-03-05T20:29:00Z",
+      "updated": "2026-11-24T09:42:07Z",
+      "cves": [
+        "CVE-2017-18218"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-hwe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-hwe 4.10.0-33.37~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-18219",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in GraphicsMagick 1.3.26. An allocation failure vulnerability was found in the function ReadOnePNGImage in coders/png.c, which allows attackers to cause a denial of service via a crafted file tha…",
+      "url": "https://ubuntu.com/security/notices/USN-4266-1",
+      "released": "2018-03-05T22:29:00Z",
+      "updated": "2026-11-24T09:42:07Z",
+      "cves": [
+        "CVE-2017-18219"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: graphicsmagick"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in graphicsmagick 1.3.18-1ubuntu3.1+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in graphicsmagick 1.3.23-1ubuntu0.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-18220",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The ReadOneJNGImage and ReadJNGImage functions in coders/png.c in GraphicsMagick 1.3.26 allow remote attackers to cause a denial of service (magick/blob.c CloseBlob use-after-free) or possibly have unspecified other imp…",
+      "released": "2018-03-05T22:29:00Z",
+      "updated": "2026-11-24T09:42:07Z",
+      "cves": [
+        "CVE-2017-18220"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: graphicsmagick"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in graphicsmagick 1.3.18-1ubuntu3.1+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     }
   ]
 }

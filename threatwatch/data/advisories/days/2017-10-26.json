@@ -1,8 +1,31 @@
 {
   "schemaVersion": 1,
   "date": "2017-10-26",
-  "count": 8,
+  "count": 12,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2017-15908",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In systemd 223 through 235, a remote DNS server can respond with a custom crafted DNS NSEC resource record to trigger an infinite loop in the dns_packet_read_type_window() function of the 'systemd-resolved' service and …",
+      "url": "https://ubuntu.com/security/notices/USN-3466-1",
+      "released": "2017-10-26T00:00:00Z",
+      "updated": "2026-11-24T09:42:00Z",
+      "cves": [
+        "CVE-2017-15908"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: systemd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in systemd 229-4ubuntu21.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
     {
       "id": "RHSA-2017:3071",
       "src": "csaf_redhat",
@@ -227,6 +250,60 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2017-13089",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The http.c:skip_short_body() function is called in some circumstances, such as when processing redirects. When the response is sent chunked in wget before 1.19.2, the chunk parser uses strtol() to read each chunk's leng…",
+      "url": "https://ubuntu.com/security/notices/USN-3464-1",
+      "released": "2017-10-26T15:00:00Z",
+      "updated": "2026-11-24T09:41:54Z",
+      "cves": [
+        "CVE-2017-13089"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wget"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wget 1.15-1ubuntu1.14.04.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in wget 1.17.1-1ubuntu1.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-13090",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The retr.c:fd_read_body() function is called when processing OK responses. When the response is sent chunked in wget before 1.19.2, the chunk parser uses strtol() to read each chunk's length, but doesn't check that the …",
+      "url": "https://ubuntu.com/security/notices/USN-3464-1",
+      "released": "2017-10-26T15:00:00Z",
+      "updated": "2026-11-24T09:41:54Z",
+      "cves": [
+        "CVE-2017-13090"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wget"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wget 1.15-1ubuntu1.14.04.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in wget 1.17.1-1ubuntu1.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "RHSA-2017:3075",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -316,6 +393,29 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2017-15922",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In GNU Libextractor 1.4, there is an out-of-bounds read in the EXTRACTOR_dvi_extract_method function in plugins/dvi_extractor.c.",
+      "url": "https://ubuntu.com/security/notices/USN-4641-1",
+      "released": "2017-10-26T18:29:00Z",
+      "updated": "2026-11-24T09:42:00Z",
+      "cves": [
+        "CVE-2017-15922"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: libextractor"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libextractor 1:1.3-4+deb9u3build0.16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     }
   ]
 }

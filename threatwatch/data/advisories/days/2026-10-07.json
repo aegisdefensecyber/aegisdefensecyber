@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-07",
-  "count": 541,
+  "count": 545,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1267",
@@ -6434,17 +6434,17 @@
       "title": "Apache Thrift: TFramedTransport and THeaderTransport re-enter Read once per frame that carries no payload (Go)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-83663.json",
       "released": "2026-10-07T01:35:18Z",
-      "updated": "2026-11-16T23:20:55Z",
+      "updated": "2026-12-03T01:05:02Z",
       "cves": [
         "CVE-2026-83663"
       ],
       "products": [
         "Azure Linux",
         "telegraf",
+        "grafana",
         "azl3 kata-containers 0:4.1.0.kata0-1.azl3",
         "azl3 kata-containers-cc 0:3.15.0.aks0-21.azl3",
-        "azl3 thrift 0:0.24.0-1.azl3",
-        "azl3 vitess 0:19.0.4-14.azl3"
+        "azl3 thrift 0:0.24.0-1.azl3"
       ],
       "fix": [
         {
@@ -6691,7 +6691,7 @@
       "title": "Apache Thrift: Go `THeaderTransport` does not bound the inflated size of a ZLIB frame",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-94637.json",
       "released": "2026-10-07T01:38:12Z",
-      "updated": "2026-11-16T23:21:15Z",
+      "updated": "2026-12-03T01:07:05Z",
       "cves": [
         "CVE-2026-94637"
       ],
@@ -6700,8 +6700,8 @@
         "kata-containers-cc",
         "telegraf",
         "vitess",
-        "azl3 kata-containers 0:4.1.0.kata0-1.azl3",
-        "azl3 thrift 0:0.24.0-1.azl3"
+        "grafana",
+        "azl3 kata-containers 0:4.1.0.kata0-1.azl3"
       ],
       "fix": [
         {
@@ -9172,6 +9172,35 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:77484",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:77484",
+      "released": "2026-10-07T08:11:41Z",
+      "updated": "2026-11-26T05:22:42Z",
+      "cves": [
+        "CVE-2026-105712"
+      ],
+      "sev": "LOW",
+      "cvss": 3.6,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:77484"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "ROOT-OS-DEBIAN-12-CVE-2026-94286",
       "src": "osv_root",
       "vendor": "Root",
@@ -10916,6 +10945,35 @@
       ],
       "lang": "en",
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:77638",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:77638",
+      "released": "2026-10-07T13:43:18Z",
+      "updated": "2026-11-26T05:18:15Z",
+      "cves": [
+        "CVE-2026-105326"
+      ],
+      "sev": "LOW",
+      "cvss": 2.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:77638"
+        },
+        {
+          "t": "Restrict network access to the CUPS service (port 631/tcp) to trusted hosts only, and avoid exposing cupsd to untrusted networks. If email notifications are no…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
     },
     {
       "id": "ROOT-APP-MAVEN-CVE-2018-1000180",
@@ -14621,6 +14679,31 @@
     },
     {
       "id": "RHSA-2026:77775",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:77775",
+      "released": "2026-10-07T19:19:41Z",
+      "updated": "2026-11-26T05:21:53Z",
+      "cves": [
+        "CVE-2026-17591"
+      ],
+      "sev": "LOW",
+      "cvss": 3.6,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:77775"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:77775",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "libarchive: libarchive: use-after-free via aliased Mac metadata copy",
@@ -14771,6 +14854,35 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:77932",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:77932",
+      "released": "2026-10-07T21:59:42Z",
+      "updated": "2026-11-26T05:21:03Z",
+      "cves": [
+        "CVE-2026-18839"
+      ],
+      "sev": "LOW",
+      "cvss": 2.2,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:77932"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
     },
     {
       "id": "WID-SEC-W-2026-3796",

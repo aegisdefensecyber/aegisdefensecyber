@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-10",
-  "count": 494,
+  "count": 505,
   "items": [
     {
       "id": "ELA-1821-1",
@@ -1815,6 +1815,28 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "BREW-pygitup-CVE-2026-78679",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: TagReference.create positional reference bypasses kwargs-only --file guard, enabling arbitrary file read (incomplete fix of 3af0c251)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-3wxw-xv34-2frg",
+      "released": "2026-09-10T01:00:08Z",
+      "updated": "2026-10-17T08:56:23Z",
+      "cves": [
+        "CVE-2026-78679"
+      ],
+      "products": [
+        "Homebrew: pygitup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pygitup 2.5.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "CLEANSTART-2026-LA96365",
@@ -4513,6 +4535,45 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:66327",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: golang: Go crypto/x509: Certificate validation bypass due to incorrect DNS constraint application",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66327",
+      "released": "2026-09-10T06:06:23Z",
+      "updated": "2026-12-05T00:04:59Z",
+      "cves": [
+        "CVE-2026-33810",
+        "CVE-2026-33818",
+        "CVE-2026-39820",
+        "CVE-2026-41178",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66327"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict network access to services that process MIME headers from untrusted sources. Implement input validation and sanitization for all incoming data, especially MIME headers, to prevent maliciously crafted conten…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "GHSA-27j2-h3m2-8237",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -4900,6 +4961,48 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:66336",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: vim security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66336",
+      "released": "2026-09-10T07:38:59Z",
+      "updated": "2026-11-26T05:13:17Z",
+      "cves": [
+        "CVE-2026-28420",
+        "CVE-2026-52859",
+        "CVE-2026-55892",
+        "CVE-2026-59857",
+        "CVE-2026-73072",
+        "CVE-2026-73076",
+        "CVE-2026-73077",
+        "CVE-2026-73078"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66336"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Users should exercise caution when opening untrusted files or executing untrusted programs within vim's `:terminal` window. Avoiding interaction with untrusted…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "ROOT-APP-MAVEN-CVE-2024-29371",
       "src": "osv_root",
       "vendor": "Root",
@@ -5036,6 +5139,42 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:66363",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66363",
+      "released": "2026-09-10T08:49:18Z",
+      "updated": "2026-12-05T00:05:05Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-41178",
+        "CVE-2026-56852",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-71556"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "Before installing the operator, make sure all previously released errata relevant to your system have been applied. The steps to apply the upgraded images will differ depending on the installation plan approval policy that will be used whi…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66363"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To reduce the risk of exploitation, do not clone or run worktree operations (checkout, status, add) on Git repositories originating from untrusted or attacker-controllable sources using an affected version of go-git. The issue is resolved …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "CVE-2026-88265",
@@ -9875,6 +10014,35 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:66364",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66364",
+      "released": "2026-09-10T12:24:19Z",
+      "updated": "2026-12-05T00:05:06Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-42505",
+        "CVE-2026-42507",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66364"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "ESBA-2026:0178",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -10141,6 +10309,48 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:66366",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: vim security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66366",
+      "released": "2026-09-10T13:18:14Z",
+      "updated": "2026-11-26T05:13:18Z",
+      "cves": [
+        "CVE-2026-28420",
+        "CVE-2026-52859",
+        "CVE-2026-55892",
+        "CVE-2026-59857",
+        "CVE-2026-73072",
+        "CVE-2026-73076",
+        "CVE-2026-73077",
+        "CVE-2026-73078"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux BaseOS (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66366"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Users should exercise caution when opening untrusted files or executing untrusted programs within vim's `:terminal` window. Avoiding interaction with untrusted…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
     },
     {
       "id": "RHSA-2026:66421",
@@ -12457,6 +12667,57 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:66521",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/moby/buildkit: BuildKit: Denial of Service via malicious client request",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66521",
+      "released": "2026-09-10T16:42:04Z",
+      "updated": "2026-12-05T00:05:12Z",
+      "cves": [
+        "CVE-2026-15792",
+        "CVE-2026-17106",
+        "CVE-2026-18140",
+        "CVE-2026-29181",
+        "CVE-2026-33818",
+        "CVE-2026-35469",
+        "CVE-2026-39828",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39832",
+        "CVE-2026-39835",
+        "CVE-2026-41178",
+        "CVE-2026-42508",
+        "CVE-2026-46595",
+        "CVE-2026-46597",
+        "CVE-2026-46604",
+        "CVE-2026-56852",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-75593"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.22 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this errata update: https://docs.redhat.com/en…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66521"
+        },
+        {
+          "t": "Avoid building container images using BuildKit frontends from untrusted sources. A BuildKit frontend is typically specified using a \"# syntax\" directive at the top of a Dockerfile, or with the \"--frontend\" option to the \"buildctl build\" co…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid processing tar archives from untrusted sources. When handling archives from potentially untrusted origins, ensure that the extraction process is executed with the least privileges necessary to limit the impact…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "PYSEC-2026-3968",
       "src": "pysec",
       "vendor": "PyPI",
@@ -12629,6 +12890,57 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:66523",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/moby/buildkit: BuildKit: Denial of Service via malicious client request",
+      "url": "https://access.redhat.com/errata/RHSA-2026:66523",
+      "released": "2026-09-10T16:54:44Z",
+      "updated": "2026-12-05T00:05:12Z",
+      "cves": [
+        "CVE-2026-15792",
+        "CVE-2026-18255",
+        "CVE-2026-32283",
+        "CVE-2026-33818",
+        "CVE-2026-44705",
+        "CVE-2026-49477",
+        "CVE-2026-56852",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-67213",
+        "CVE-2026-67214",
+        "CVE-2026-67313",
+        "CVE-2026-67314",
+        "CVE-2026-67320",
+        "CVE-2026-67321",
+        "CVE-2026-69152",
+        "CVE-2026-69153",
+        "CVE-2026-73086",
+        "CVE-2026-73088",
+        "CVE-2026-73089"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:66523"
+        },
+        {
+          "t": "Avoid building container images using BuildKit frontends from untrusted sources. A BuildKit frontend is typically specified using a \"# syntax\" directive at the top of a Dockerfile, or with the \"--frontend\" option to the \"buildctl build\" co…",
+          "u": null
+        },
+        {
+          "t": "Remove users who can not be trusted with robot account credentials from GLOBAL_READONLY_SUPER_USERS.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "CVE-2026-88031",
       "src": "cvelistv5",
       "vendor": "MongoDB",
@@ -12677,6 +12989,36 @@
       ],
       "reviewed": true,
       "seen": "2026-12-03"
+    },
+    {
+      "id": "GHSA-x6mc-fgjf-77r7",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Duplicate Advisory: GridFS data disclosure and deletion via query-operator injection in file IDs",
+      "url": "https://github.com/advisories/GHSA-x6mc-fgjf-77r7",
+      "released": "2026-09-10T18:31:48Z",
+      "updated": "2026-10-05T23:26:48Z",
+      "sev": "MEDIUM",
+      "products": [
+        "Packagist: mongodb/mongodb"
+      ],
+      "reviewed": true,
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "GHSA-8h2c-ghff-mpg9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Duplicate Advisory: pymongo: PYTHON-5994 Use exact match for file ID in GridFS delete methods",
+      "url": "https://github.com/advisories/GHSA-8h2c-ghff-mpg9",
+      "released": "2026-09-10T18:31:49Z",
+      "updated": "2026-10-05T23:27:03Z",
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: pymongo"
+      ],
+      "reviewed": true,
+      "seen": "2026-12-04"
     },
     {
       "id": "GHSA-23rh-xw42-fq82",
@@ -13229,6 +13571,28 @@
       ],
       "reviewed": true,
       "seen": "2026-11-28"
+    },
+    {
+      "id": "BREW-tartufo-CVE-2026-78679",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: TagReference.create positional reference bypasses kwargs-only --file guard, enabling arbitrary file read (incomplete fix of 3af0c251)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-3wxw-xv34-2frg",
+      "released": "2026-09-10T21:09:42Z",
+      "updated": "2026-10-14T10:19:44Z",
+      "cves": [
+        "CVE-2026-78679"
+      ],
+      "products": [
+        "Homebrew: tartufo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tartufo 6.0.0_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "GHSA-cqr2-h44g-v75v",

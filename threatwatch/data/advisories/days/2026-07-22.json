@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-22",
-  "count": 192,
+  "count": 196,
   "items": [
     {
       "id": "CERTFR-2026-ALE-008",
@@ -4454,6 +4454,61 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:43588",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:43588",
+      "released": "2026-07-22T14:15:25Z",
+      "updated": "2026-11-26T05:22:53Z",
+      "cves": [
+        "CVE-2026-14586",
+        "CVE-2026-32665",
+        "CVE-2026-40691",
+        "CVE-2026-41637",
+        "CVE-2026-42955",
+        "CVE-2026-44687",
+        "CVE-2026-44690",
+        "CVE-2026-46582",
+        "CVE-2026-50045",
+        "CVE-2026-50046",
+        "CVE-2026-50243",
+        "CVE-2026-50248",
+        "CVE-2026-50251",
+        "CVE-2026-50252",
+        "CVE-2026-52863",
+        "CVE-2026-54478",
+        "CVE-2026-55708",
+        "CVE-2026-55717",
+        "CVE-2026-55973",
+        "CVE-2026-55990",
+        "CVE-2026-55991",
+        "CVE-2026-56416",
+        "CVE-2026-56444"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:43588"
+        },
+        {
+          "t": "Disable DNS-over-QUIC (DoQ) by removing or commenting out any quic-port directives in your unbound.conf file. Restart the unbound service for the changes to ta…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable DNS-over-QUIC (DoQ) in the Unbound configuration if it is not a required service. This can typically be achieved by commenting …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "AZL-93072",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -5198,6 +5253,31 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:43841",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:43841",
+      "released": "2026-07-22T19:22:02Z",
+      "updated": "2026-11-26T05:18:37Z",
+      "cves": [
+        "CVE-2026-47143"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:43841"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-04"
+    },
+    {
       "id": "SUSE-SU-2026:22935-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -5287,7 +5367,7 @@
       "title": "Default kuma-cp leaks admin token cross-origin via CORS wildcard + LocalhostIsAdmin in github.com/kumahq/kuma",
       "url": "https://github.com/kumahq/kuma/security/advisories/GHSA-3vcp-chfh-f6r2",
       "released": "2026-07-22T20:36:55Z",
-      "updated": "2026-11-23T20:04:20Z",
+      "updated": "2026-12-04T21:11:31Z",
       "cves": [
         "CVE-2026-45021"
       ],
@@ -5310,6 +5390,68 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GO-2026-6010",
+      "src": "osv_go",
+      "vendor": "Go",
+      "title": "kumactl connects to control plane without verifying TLS certificate when no CA is configured in github.com/kumahq/kuma",
+      "url": "https://github.com/kumahq/kuma/security/advisories/GHSA-v95x-xhq5-4929",
+      "released": "2026-07-22T20:36:55Z",
+      "updated": "2026-12-04T21:11:31Z",
+      "cves": [
+        "CVE-2026-50166"
+      ],
+      "products": [
+        "Go: github.com/kumahq/kuma",
+        "Go: github.com/kumahq/kuma/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.7.26",
+          "u": null
+        },
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.11.14",
+          "u": null
+        },
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.12.11",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "GO-2026-6013",
+      "src": "osv_go",
+      "vendor": "Go",
+      "title": "kuma-dp connects to control plane without verifying TLS certificate when no CA is configured in github.com/kumahq/kuma",
+      "url": "https://github.com/kumahq/kuma/security/advisories/GHSA-wvmp-6r4v-j6cv",
+      "released": "2026-07-22T20:36:55Z",
+      "updated": "2026-12-04T21:11:31Z",
+      "cves": [
+        "CVE-2026-52724"
+      ],
+      "products": [
+        "Go: github.com/kumahq/kuma",
+        "Go: github.com/kumahq/kuma/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.7.26",
+          "u": null
+        },
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.11.14",
+          "u": null
+        },
+        {
+          "t": "Fixed in github.com/kumahq/kuma/v2 2.12.11",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "USN-8591-1",

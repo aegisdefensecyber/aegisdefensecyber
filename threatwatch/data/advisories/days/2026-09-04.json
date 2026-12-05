@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-04",
-  "count": 290,
+  "count": 305,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1112",
@@ -1276,6 +1276,37 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:63332",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: golang: Go crypto/x509: Certificate validation bypass due to incorrect DNS constraint application",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63332",
+      "released": "2026-09-04T00:59:38Z",
+      "updated": "2026-12-05T00:04:45Z",
+      "cves": [
+        "CVE-2026-33810",
+        "CVE-2026-33818",
+        "CVE-2026-42499",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63332"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "CLEANSTART-2026-KY78316",
       "src": "cleanstart",
       "title": "dnsmasqs extract_name() function can be abused to cause a heap buffer overflow, allowing an attacker to inject false DNS cache entries, which could result in DNS lookups to redirect to an attacker-...",
@@ -1321,6 +1352,33 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:63127",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63127",
+      "released": "2026-09-04T00:59:54Z",
+      "updated": "2026-12-05T00:04:44Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63127"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "msrc_CVE-2026-46669",
@@ -1761,6 +1819,37 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:63163",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63163",
+      "released": "2026-09-04T01:31:58Z",
+      "updated": "2026-12-05T00:04:45Z",
+      "cves": [
+        "CVE-2026-33818",
+        "CVE-2026-42499",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63163"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "AZL-99101",
@@ -2960,6 +3049,94 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "BREW-dstack-CVE-2026-78675",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Arbitrary local file content disclosure via [include] directive in untrusted .gitmodules (SubmoduleConfigParser never disables merge_includes)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-7833-fr7j-v32q",
+      "released": "2026-09-04T08:56:11Z",
+      "updated": "2026-10-17T08:46:22Z",
+      "cves": [
+        "CVE-2026-78675"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.21.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-78676",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Dormant multi-line git-config values are corrupted into live injected directives (e.g. core.hooksPath) on any unrelated GitConfigParser write, enabling RCE",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-284h-m62q-gf8w",
+      "released": "2026-09-04T08:56:11Z",
+      "updated": "2026-10-17T08:46:22Z",
+      "cves": [
+        "CVE-2026-78676"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.21.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-78677",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: clone_from()/clone() omit --separate-git-dir from unsafe_git_clone_options, enabling arbitrary git-directory creation outside the destination",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-8mcc-hrx5-hvxc",
+      "released": "2026-09-04T08:56:11Z",
+      "updated": "2026-10-17T08:46:22Z",
+      "cves": [
+        "CVE-2026-78677"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.21.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-78678",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Incomplete unsafe_git_revision_options denylist omits --contents/-S, enabling arbitrary file read via Repo.blame()",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-5xxx-qhh7-9287",
+      "released": "2026-09-04T08:56:11Z",
+      "updated": "2026-10-17T08:46:22Z",
+      "cves": [
+        "CVE-2026-78678"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.21.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
       "id": "BREW-esptool-CVE-2018-1000518",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -3379,6 +3556,182 @@
         "Red Hat Red Hat OpenShift Container Platform 4"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "BREW-pygitup-CVE-2026-78675",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Arbitrary local file content disclosure via [include] directive in untrusted .gitmodules (SubmoduleConfigParser never disables merge_includes)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-7833-fr7j-v32q",
+      "released": "2026-09-04T09:50:12Z",
+      "updated": "2026-10-17T08:56:23Z",
+      "cves": [
+        "CVE-2026-78675"
+      ],
+      "products": [
+        "Homebrew: pygitup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pygitup 2.5.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-pygitup-CVE-2026-78676",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Dormant multi-line git-config values are corrupted into live injected directives (e.g. core.hooksPath) on any unrelated GitConfigParser write, enabling RCE",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-284h-m62q-gf8w",
+      "released": "2026-09-04T09:50:12Z",
+      "updated": "2026-10-17T08:56:23Z",
+      "cves": [
+        "CVE-2026-78676"
+      ],
+      "products": [
+        "Homebrew: pygitup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pygitup 2.5.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-pygitup-CVE-2026-78677",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: clone_from()/clone() omit --separate-git-dir from unsafe_git_clone_options, enabling arbitrary git-directory creation outside the destination",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-8mcc-hrx5-hvxc",
+      "released": "2026-09-04T09:50:12Z",
+      "updated": "2026-10-17T08:56:23Z",
+      "cves": [
+        "CVE-2026-78677"
+      ],
+      "products": [
+        "Homebrew: pygitup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pygitup 2.5.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-pygitup-CVE-2026-78678",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Incomplete unsafe_git_revision_options denylist omits --contents/-S, enabling arbitrary file read via Repo.blame()",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-5xxx-qhh7-9287",
+      "released": "2026-09-04T09:50:12Z",
+      "updated": "2026-10-17T08:56:23Z",
+      "cves": [
+        "CVE-2026-78678"
+      ],
+      "products": [
+        "Homebrew: pygitup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pygitup 2.5.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-tartufo-CVE-2026-78675",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Arbitrary local file content disclosure via [include] directive in untrusted .gitmodules (SubmoduleConfigParser never disables merge_includes)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-7833-fr7j-v32q",
+      "released": "2026-09-04T10:12:20Z",
+      "updated": "2026-10-14T10:19:44Z",
+      "cves": [
+        "CVE-2026-78675"
+      ],
+      "products": [
+        "Homebrew: tartufo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tartufo 6.0.0_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-tartufo-CVE-2026-78676",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Dormant multi-line git-config values are corrupted into live injected directives (e.g. core.hooksPath) on any unrelated GitConfigParser write, enabling RCE",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-284h-m62q-gf8w",
+      "released": "2026-09-04T10:12:20Z",
+      "updated": "2026-10-14T10:15:42Z",
+      "cves": [
+        "CVE-2026-78676"
+      ],
+      "products": [
+        "Homebrew: tartufo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tartufo 6.0.0_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-tartufo-CVE-2026-78677",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: clone_from()/clone() omit --separate-git-dir from unsafe_git_clone_options, enabling arbitrary git-directory creation outside the destination",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-8mcc-hrx5-hvxc",
+      "released": "2026-09-04T10:12:20Z",
+      "updated": "2026-10-14T10:19:44Z",
+      "cves": [
+        "CVE-2026-78677"
+      ],
+      "products": [
+        "Homebrew: tartufo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tartufo 6.0.0_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-tartufo-CVE-2026-78678",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Incomplete unsafe_git_revision_options denylist omits --contents/-S, enabling arbitrary file read via Repo.blame()",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-5xxx-qhh7-9287",
+      "released": "2026-09-04T10:12:20Z",
+      "updated": "2026-10-14T10:19:44Z",
+      "cves": [
+        "CVE-2026-78678"
+      ],
+      "products": [
+        "Homebrew: tartufo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tartufo 6.0.0_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-04"
     },
     {
       "id": "BREW-tern-CVE-2026-78675",

@@ -384,17 +384,19 @@
       "title": "An integer overflow can be triggered in SQLite’s `concat_ws()` function. The resulting, truncated integer is then used to allocate a buffer. When SQLite then writes the resulting string to the buffer, it uses the origin…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-3277.json",
       "released": "2025-09-04T00:14:10Z",
-      "updated": "2026-11-16T22:28:23Z",
+      "updated": "2026-12-03T01:05:01Z",
       "cves": [
         "CVE-2025-3277"
       ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
       "products": [
         "Azure Linux",
+        "389-ds-base",
         "cbl2 libdb 5.3.28-7",
         "azl3 sqlite 0:3.44.0-1.azl3",
         "cbl2 sqlite 0:3.39.2-3.cbl2",
-        "azl3 libdb 0:5.3.28-9.azl3",
-        "cbl2 libdb 0:5.3.28-7.cbl2"
+        "azl3 libdb 0:5.3.28-9.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -2838,7 +2840,7 @@
       "title": "The shlex crate before 1.2.1 for Rust allows unquoted and unescaped instances of the { and \\xa0 characters, which may facilitate command injection.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2024-58266.json",
       "released": "2025-09-04T03:03:00Z",
-      "updated": "2026-11-16T22:27:17Z",
+      "updated": "2026-12-03T01:04:54Z",
       "cves": [
         "CVE-2024-58266"
       ],
@@ -2849,8 +2851,8 @@
         "kata-containers",
         "kata-containers-cc",
         "rust",
-        "azl3 rust 0:1.75.0-30.azl3",
-        "azl4 clevis-pin-tpm2 0:0.5.3-13.azl4"
+        "clevis-pin-tpm2",
+        "azl3 rust 0:1.75.0-30.azl3"
       ],
       "fix": [
         {
