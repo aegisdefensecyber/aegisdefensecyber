@@ -18,10 +18,10 @@
 <script src="assets/tw-map.js?v=20261203a" defer></script>
 <link rel="stylesheet" href="assets/tw-hunt.css?v=1">
 <script src="assets/tw-hunt.js?v=1" defer></script>
-<link rel="stylesheet" href="../ui/ui.css?v=21b">
-<script src="../ui/ui-theme.js?v=21b"></script>
-<script src="../ui/ui-core.js?v=21b" defer></script>
-<script src="../ui/ui-ws.js?v=21b2" defer></script>
+<link rel="stylesheet" href="../ui/ui.css?v=21b3">
+<script src="../ui/ui-theme.js?v=21b3"></script>
+<script src="../ui/ui-core.js?v=21b3" defer></script>
+<script src="../ui/ui-ws.js?v=21b3" defer></script>
 </head>
 <body class="wide" data-page="map" data-drawer>
 <a class="skip" href="#main">Skip to the explorer</a>
@@ -36,20 +36,21 @@
     <span class="ax-status" data-w="status" role="status">Checking data…</span>
     <button type="button" class="ah-ib" data-ax-theme aria-label="Switch theme"><span class="ah-moon" aria-hidden="true"></span></button>
     <a class="ah-ib" href="../threatwatch/alerts.html" aria-label="Alerts"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="ax-bell-n" data-w="alertcount" hidden></span></a>
-    <a class="ax-btn" href="#subscribe"><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Subscribe free</span></a>
+    <a class="ax-btn" href="#subscribe" data-ax-sub><svg class="ax-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Subscribe free</span></a>
   </div>
 </header>
 <div class="ab">
 <aside class="as" id="ax-side" aria-label="AEGIS navigation">
-  <nav class="ax-nav" aria-label="Primary"><p class="ax-nav-g">Intelligence</p><ul><li><a href="../index.html" title="Overview"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="ax-nav-t">Overview</span></a></li><li><a href="../global-intelligence/index.html" title="Global Intelligence"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 0c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg><span class="ax-nav-t">Global Intelligence</span></a></li><li><a href="../threatwatch/index.html" title="Daily Brief"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span class="ax-nav-t">Daily Brief</span></a></li><li><a href="../threatwatch/monthly.html" title="Monthly Summary"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span class="ax-nav-t">Monthly Summary</span></a></li></ul><p class="ax-nav-g">Vulnerabilities</p><ul><li><a href="../threatwatch/validate.html" title="Significant Vulnerabilities"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2"/></svg><span class="ax-nav-t">Significant Vulnerabilities</span></a></li><li><a href="../threatwatch/validate.html#plan" title="Exposure Validation"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span class="ax-nav-t">Exposure Validation</span></a></li><li><a href="../threatwatch/advisories.html" title="Advisory Explorer"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="ax-nav-t">Advisory Explorer</span></a></li></ul><p class="ax-nav-g">Investigations</p><ul><li><a href="../threatwatch/map.html" aria-current="page" title="Threat Map"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 18m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7.5 7.5l3.5 9M16.5 7.5l-3.5 9M8 6h8"/></svg><span class="ax-nav-t">Threat Map</span></a></li><li><a href="../threatwatch/map.html#filters" title="Threat Actors"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="ax-nav-t">Threat Actors</span></a></li><li><a href="../threatwatch/map.html#hunt-search" title="Threat Hunting"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21"/></svg><span class="ax-nav-t">Threat Hunting</span></a></li></ul><p class="ax-nav-g">Monitoring</p><ul><li><a href="../threatwatch/alerts.html" title="Alerts"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="ax-nav-t">Alerts</span></a></li><li><a href="../threatwatch/alerts.html#my-title" title="My Watchlist"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="ax-nav-t">My Watchlist</span></a></li></ul><p class="ax-nav-g">Resources</p><ul><li><a href="../threatwatch/advisories.html#ax-src-title" title="Intelligence Sources"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="ax-nav-t">Intelligence Sources</span></a></li><li><a href="../global-intelligence/index.html#method" title="Methodology"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7h.01"/></svg><span class="ax-nav-t">Methodology</span></a></li><li><a href="../about/index.html" title="About AEGIS"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6z"/></svg><span class="ax-nav-t">About AEGIS</span></a></li><li><a href="#subscribe" title="Subscribe"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span class="ax-nav-t">Subscribe</span></a></li></ul></nav>
+  <nav class="ax-nav" aria-label="Primary"><p class="ax-nav-g">Intelligence</p><ul><li><a href="../index.html" title="Overview"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="ax-nav-t">Overview</span></a></li><li><a href="../global-intelligence/index.html" title="Global Intelligence"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 0c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg><span class="ax-nav-t">Global Intelligence</span></a></li><li><a href="../threatwatch/index.html" title="Daily Brief"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span class="ax-nav-t">Daily Brief</span></a></li><li><a href="../threatwatch/monthly.html" title="Monthly Summary"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span class="ax-nav-t">Monthly Summary</span></a></li></ul><p class="ax-nav-g">Vulnerabilities</p><ul><li><a href="../threatwatch/validate.html" title="Significant Vulnerabilities"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2"/></svg><span class="ax-nav-t">Significant Vulnerabilities</span></a></li><li><a href="../threatwatch/validate.html#plan" title="Exposure Validation"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span class="ax-nav-t">Exposure Validation</span></a></li><li><a href="../threatwatch/advisories.html" title="Advisory Explorer"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="ax-nav-t">Advisory Explorer</span></a></li></ul><p class="ax-nav-g">Investigations</p><ul><li><a href="../threatwatch/map.html" aria-current="page" title="Investigation Center"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 18m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7.5 7.5l3.5 9M16.5 7.5l-3.5 9M8 6h8"/></svg><span class="ax-nav-t">Investigation Center</span></a></li></ul><p class="ax-nav-g">Monitoring</p><ul><li><a href="../threatwatch/alerts.html" title="Alerts"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="ax-nav-t">Alerts</span></a></li><li><a href="../threatwatch/alerts.html#my-title" title="My Watchlist"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="ax-nav-t">My Watchlist</span></a></li></ul><p class="ax-nav-g">Resources</p><ul><li><a href="../threatwatch/advisories.html#ax-src-title" title="Intelligence Sources"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="ax-nav-t">Intelligence Sources</span></a></li><li><a href="../global-intelligence/index.html#method" title="Methodology"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7h.01"/></svg><span class="ax-nav-t">Methodology</span></a></li><li><a href="#subscribe" title="Subscribe"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span class="ax-nav-t">Subscribe</span></a></li></ul></nav>
+  <div class="as-foot"><a href="../privacy/index.html">Privacy</a><a href="mailto:info@aegisdefensecyber.com">Contact</a><span>© 2026 Aegis Cyber Solutions LLC</span></div>
   <button type="button" class="ax-collapse" data-ax-toggle="sidebar" aria-label="Collapse navigation"><svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="ax-nav-t">Collapse</span></button>
 </aside>
 <div class="ac">
 
 
 <main id="main" class="wide full">
-<section class="pg" data-ws="map" aria-labelledby="pg-t">
-  <div class="pg-head"><div><p class="ax-eyebrow">Investigations · Investigation Center</p><h1 id="pg-t">Investigation Center</h1><p class="pg-purpose">How a threat connects to other intelligence, how to investigate it, and what you can do about it.</p></div><div class="pg-fresh" id="ws-fresh" role="status"></div></div>
+<section class="pg" data-ws="map" data-autopane="investigate:ws-p-inv" aria-labelledby="pg-t">
+  <div class="pg-head"><div class="pg-ht"><p class="ax-eyebrow">Investigations · Investigation Center</p><h1 id="pg-t">Investigation Center</h1><p class="pg-purpose">How a threat connects to other intelligence, how to investigate it, and what you can do about it.</p></div><div class="pg-fresh" id="ws-fresh" role="status"></div></div>
   <div class="pg-bar"><div class="pg-filters" id="ax-filters"><form id="filters" class="filters" aria-label="Filter relationships">
     <label>Search actor, alias or CVE<input type="search" id="f-q" autocomplete="off" placeholder="e.g. APT28, Volt Typhoon or CVE-2021-44228"></label>
     <label>Industry / category<select id="f-ind"><option value="">All industries</option></select></label>
@@ -60,10 +61,10 @@
     <label class="chk"><input type="checkbox" id="f-exposure" checked> Include possible exposure</label>
     <button type="button" class="btn secondary" id="f-reset">Reset</button>
   </form></div></div>
-  <div class="ws"><aside class="ws-l" id="ws-l" aria-label="Assessment" aria-live="polite"><div class="ws-ph"><span class="ws-k">Understand</span><h2>What we know</h2></div><aside id="details" class="details" aria-live="polite" aria-labelledby="details-title">
+  <div class="ws no-r"><aside class="ws-l" id="ws-l" aria-label="Assessment" aria-live="polite"><div class="ws-ph"><span class="ws-k">Understand</span><h2>What we know</h2></div><aside id="details" class="details" aria-live="polite" aria-labelledby="details-title">
       <h2 id="details-title">Details</h2>
       <p class="muted">Select a node to see connected records, evidence, observation dates and why each relationship exists.</p>
-    </aside></aside><section class="ws-c" id="ws-c" aria-label="Workspace"><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat relationship map</h2><div id="ws-c-tools"></div></div><figure class="graph-wrap" aria-labelledby="graph-cap">
+    </aside></aside><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-tabs" role="tablist" aria-label="Workspace views"><button type="button" role="tab" class="ws-tab" data-pane="ws-c" aria-controls="ws-c" aria-selected="true" tabindex="0">Relationship graph</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-actors" aria-controls="ws-p-actors" aria-selected="false" tabindex="-1">Threat actors</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-hunt" aria-controls="ws-p-hunt" aria-selected="false" tabindex="-1">Threat hunting</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-inv" aria-controls="ws-p-inv" aria-selected="false" tabindex="-1">Investigation path</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-table" aria-controls="ws-p-table" aria-selected="false" tabindex="-1">Table view and sources</button></div><div class="ws-pane" id="ws-c" role="tabpanel" aria-label="Relationship graph"><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat relationship graph</h2><div id="ws-c-tools"></div></div><div id="dataset-banner" role="status"></div><figure class="graph-wrap" aria-labelledby="graph-cap">
       <figcaption id="graph-cap" class="sr-only">Relationship graph. Use Tab to move between nodes and Enter to pin details. A table listing the same relationships follows for screen readers.</figcaption>
       <p class="graph-hint">Columns run left to right: technique, threat actor, campaign, CVE, indicator of compromise, industry. Point at any box to light up its full chain; click to pin it and see details.</p>
       <svg id="graph" role="group" aria-label="Threat relationship graph"></svg>
@@ -73,18 +74,7 @@
         <span><i class="lg thick"></i> High confidence</span>
         <span>Links that skip a column appear when you point at a box</span>
       </div>
-    </figure></section><aside class="ws-r" id="ws-r" aria-label="Statistics" aria-live="polite"></aside></div>
-  <div class="ws-below" id="ws-below"></div>
-</section>
-<p class="pg-sep">Threat hunting, investigation lifecycle and relationship table</p>
-
-<p><button type="button" class="ax-btn ghost" data-ax-show="ax-reltable">Table view</button></p>
-  <div class="eyebrow" id="last-updated" data-src="data/relationships.json" data-field="dataset.updatedAt">Last updated …</div>
-  <h2 class="pg-was-h1">Techniques, threat actors, campaigns, CVEs, IOCs &amp; industries</h2>
-  <p class="meta">Built from <a href="https://attack.mitre.org/campaigns/">MITRE ATT&amp;CK</a>: exploitation techniques → threat groups → the campaigns ATT&amp;CK attributes to them → the CVEs they exploited → indicators of compromise from <a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA advisories</a> and <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a> → the industries ATT&amp;CK describes them targeting. Every link cites its source. Select a node to see the evidence; IOCs are shown defanged.</p>
-  <div id="dataset-banner" role="status"></div>
-
-  <details id="hunt-search" class="hunt-search">
+    </figure></div><div class="ws-pane" id="ws-p-actors" role="tabpanel" aria-label="Threat actors" hidden><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat actors</h2></div><p class="ws-src">Select an actor to narrow the relationship graph to it.</p><div data-w="actors" data-limit="60" data-head="none"></div></div><div class="ws-pane" id="ws-p-hunt" role="tabpanel" aria-label="Threat hunting" hidden><details id="hunt-search" class="hunt-search" open>
     <summary>Threat hunt search: CVE, actor or malware, ATT&amp;CK technique, process, command line, event ID, log source, OS or tactic</summary>
     <form id="hs-form" class="hs-form" role="search" aria-label="Threat hunt search">
       <label class="hs-q">Search<input type="search" id="hs-q" autocomplete="off" maxlength="80" placeholder="e.g. CVE-2021-44228, APT29, Emotet, T1059.001, powershell.exe, -enc, 4688, Sysmon, Okta, Persistence"></label>
@@ -93,16 +83,14 @@
       <label>Tactic<select id="hs-tac"><option value="">All tactics</option></select></label>
     </form>
     <div id="hs-results" class="hs-results"></div>
-  </details>
-
-  <section id="inv" class="inv" hidden aria-labelledby="inv-h">
+  </details></div><div class="ws-pane" id="ws-p-inv" role="tabpanel" aria-label="Investigation path" hidden><div id="ws-below"></div><section id="inv" class="inv" hidden aria-labelledby="inv-h">
     <div id="inv-head" class="inv-head"></div>
     <nav id="inv-stages" class="inv-stages" aria-label="Investigation stages"></nav>
     <section id="inv-panel" class="inv-panel" aria-live="polite" aria-labelledby="inv-stage-h"></section>
   </section>
 
-  <!-- Relationship list: hidden on screen, kept for screen readers as the text alternative to the graph -->
-  <section class="sr-only ax-reltable" id="ax-reltable" aria-labelledby="list-title">
+  </div><div class="ws-pane" id="ws-p-table" role="tabpanel" aria-label="Table view and sources" hidden><!-- Relationship list: hidden on screen, kept for screen readers as the text alternative to the graph -->
+  <section aria-labelledby="list-title">
     <h2 id="list-title">Relationship list</h2>
     <p class="muted" id="list-count"></p>
     <div class="tbl-wrap"><table id="rel-table">
@@ -111,9 +99,20 @@
       <tbody></tbody>
     </table></div>
   </section>
+<div class="ws-about">
+  <div class="eyebrow" id="last-updated" data-src="data/relationships.json" data-field="dataset.updatedAt">Last updated …</div>
+  <h2 class="pg-was-h1">Techniques, threat actors, campaigns, CVEs, IOCs &amp; industries</h2>
+  <p class="meta">Built from <a href="https://attack.mitre.org/campaigns/">MITRE ATT&amp;CK</a>: exploitation techniques → threat groups → the campaigns ATT&amp;CK attributes to them → the CVEs they exploited → indicators of compromise from <a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA advisories</a> and <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a> → the industries ATT&amp;CK describes them targeting. Every link cites its source. Select a node to see the evidence; IOCs are shown defanged.</p>
+  
+
+  </div></div></section></div>
+</section>
 </main>
 
-<section id="subscribe" class="sub-band" aria-labelledby="subscribe-title">
+
+
+
+<dialog id="ax-sub" class="sub-dlg" aria-labelledby="subscribe-title"><form method="dialog" class="sub-x"><button class="ah-ib" aria-label="Close">×</button></form><section id="subscribe" class="sub-band" aria-labelledby="subscribe-title">
   <div class="sub-in">
     <div class="sub-copy">
       <h2 id="subscribe-title">Get the daily brief by email</h2>
@@ -133,13 +132,7 @@
       <p class="sub-fine">Sent with Zoho Campaigns. We use your address only to send what you subscribed to. <a href="../privacy/index.html">Privacy notice</a></p>
     </form>
   </div>
-</section>
-
-
-<footer class="af"><div class="af-in">
-  <span>© 2026 Aegis Cyber Solutions LLC · Free, public, evidence-based intelligence, updated at 7:00 AM and 7:00 PM ET.</span>
-  <nav aria-label="Footer"><a href="../global-intelligence/index.html#method">Methodology</a><a href="../threatwatch/advisories.html#ax-src-title">Intelligence Sources</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="mailto:info@aegisdefensecyber.com">info@aegisdefensecyber.com</a></nav>
-</div></footer>
+</section></dialog>
 </div>
 </div>
 
