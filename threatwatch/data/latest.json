@@ -4,38 +4,308 @@
   "publishedAt": "2026-12-04T11:56:48Z",
   "window": {
     "start": "2026-12-03T23:57:04Z",
-    "end": "2026-12-04T11:56:48Z",
+    "end": "2026-12-04T23:56:13Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
+    "summary": "CISA added 3 vulnerabilities to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Ping Identity, Microsoft. 3 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 0,
+      "kevAdded": 3,
       "kevRansomware": 0,
-      "emergency": 0,
+      "emergency": 3,
       "urgent": 0,
-      "criticalHigh": 0,
+      "criticalHigh": 3,
       "materialChanges": 0,
-      "kevTotal": 1811
+      "kevTotal": 1814
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-139934 — Microsoft Azure API Management (APIM): Microsoft Azure API Management Incorrect Authorization Vulnerability (emergency)",
+      "CVE-2026-80325 — Ping Identity PingIDM: Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability (emergency)",
+      "CVE-2026-80326 — Ping Identity PingIDM: Ping Identity PingIDM Improper Preservation of Permissions Vulnerability (emergency)"
+    ]
   },
   "kevLatest": {
-    "date": "2026-12-03",
-    "dueDate": "2026-12-17",
-    "catalogVersion": "2026.12.03",
-    "released": "2026-12-03T17:50:29.3601Z",
+    "date": "2026-12-04",
+    "dueDate": "2026-12-07",
+    "catalogVersion": "2026.12.04",
+    "released": "2026-12-04T18:49:17.5459Z",
     "items": [
       {
-        "cve": "CVE-2026-87887",
-        "vendor": "Acronis",
-        "product": "Acronis Backup"
+        "cve": "CVE-2026-139934",
+        "vendor": "Microsoft",
+        "product": "Azure API Management (APIM)"
+      },
+      {
+        "cve": "CVE-2026-80325",
+        "vendor": "Ping Identity",
+        "product": "PingIDM"
+      },
+      {
+        "cve": "CVE-2026-80326",
+        "vendor": "Ping Identity",
+        "product": "PingIDM"
       }
     ]
   },
-  "actions": [],
-  "cves": [],
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2026-139934",
+      "priority": "emergency",
+      "title": "Patch or mitigate Microsoft Azure API Management (APIM) (CVE-2026-139934)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.8; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Microsoft Azure API Management (APIM) instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-07."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 2,
+      "cve": "CVE-2026-80325",
+      "priority": "emergency",
+      "title": "Patch or mitigate Ping Identity PingIDM (CVE-2026-80325)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Ping Identity PingIDM instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-07."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 3,
+      "cve": "CVE-2026-80326",
+      "priority": "emergency",
+      "title": "Patch or mitigate Ping Identity PingIDM (CVE-2026-80326)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Ping Identity PingIDM instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-07."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+        "https://www.first.org/epss/"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "description": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+      "kev": {
+        "dateAdded": "2026-12-04",
+        "dueDate": "2026-12-07",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.1",
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "secure@microsoft.com"
+      },
+      "epss": {
+        "score": 0.01499,
+        "percentile": 0.75151,
+        "date": "2026-12-04"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-863"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.8; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security#viewing-impacted-resources-for-security-advisories-on-the-service-health-portal"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "description": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
+      "kev": {
+        "dateAdded": "2026-12-04",
+        "dueDate": "2026-12-07",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 9.3,
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "LOW",
+        "userInteraction": "NONE",
+        "source": "responsible-disclosure@pingidentity.com"
+      },
+      "epss": {
+        "score": 0.00697,
+        "percentile": 0.54434,
+        "date": "2026-12-04"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-732"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "description": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+      "kev": {
+        "dateAdded": "2026-12-04",
+        "dueDate": "2026-12-07",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 9.3,
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "LOW",
+        "userInteraction": "NONE",
+        "source": "responsible-disclosure@pingidentity.com"
+      },
+      "epss": {
+        "score": 0.00605,
+        "percentile": 0.5041,
+        "date": "2026-12-04"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-281"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -54,7 +324,11 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [],
+      "emergency": [
+        "CVE-2026-139934",
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
       "urgent": [],
       "routine": [],
       "monitor": []
@@ -66,28 +340,44 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-139934",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-04."
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-04."
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-04."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "version": "2026.12.03",
-      "released": "2026-12-03T17:50:29.3601Z",
-      "fetchedAt": "2026-12-04T11:56:49Z",
+      "version": "2026.12.04",
+      "released": "2026-12-04T18:49:17.5459Z",
+      "fetchedAt": "2026-12-04T23:56:13Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-04T11:56:49Z",
+      "fetchedAt": "2026-12-04T23:56:13Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-04T11:56:49Z",
-      "status": "no data",
+      "fetchedAt": "2026-12-04T23:56:13Z",
+      "status": "ok",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -102,15 +392,19 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [],
+    "unknownFields": [
+      "Affected versions",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-04T11:56:48Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-04T23:56:13Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -130,7 +424,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-139934 (Microsoft Azure API Management (APIM))**, a critical incorrect authorization flaw; it is reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No fixed release is mapped in NVD data yet. **CVE-2026-141455 (xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-139934 (Microsoft Azure API Management (APIM))**, a critical incorrect authorization flaw; it is listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA), reported exploited by ENISA EUVD since 2026-12-04 and reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No fixed release is mapped in NVD data yet. **CVE-2026-80325 (Ping Identity PingIDM)** is another important newly highlighted issue; it is listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-04."
           },
           {
             "type": "table",
@@ -141,37 +435,37 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "4: Microsoft Azure API Management (APIM), xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar, Synology MailPlus Server and Dolibarr ERP CRM"
+                "6: Microsoft Azure API Management (APIM), Ping Identity PingIDM, Ping Identity PingIDM, Zimbra Collaboration Suite (ZCS), xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar and Synology MailPlus Server"
               ],
               [
                 "Latest KEV baseline",
-                "1,811 (catalog version 2026.12.03, released 2026-12-03)"
+                "1,814 (catalog version 2026.12.04, released 2026-12-04)"
               ],
               [
                 "New KEV additions",
-                "None verified in reporting window"
+                "CVE-2026-139934 (Microsoft Azure API Management (APIM)), CVE-2026-80325 (Ping Identity PingIDM) and CVE-2026-80326 (Ping Identity PingIDM)"
               ],
               [
                 "New zero-day / in-the-wild reports",
-                "CVE-2026-139934 (Microsoft Azure API Management (APIM))"
+                "CVE-2026-139934 (Microsoft Azure API Management (APIM)), CVE-2026-80325 (Ping Identity PingIDM) and CVE-2026-80326 (Ping Identity PingIDM)"
               ],
               [
                 "Emergency candidates",
-                "1 newly highlighted: exposed Microsoft Azure API Management (APIM)"
+                "3 newly highlighted: exposed Microsoft Azure API Management (APIM), exposed Ping Identity PingIDM and exposed Ping Identity PingIDM"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 431 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 620 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Isolate or patch exposed Microsoft Azure API Management (APIM) (CVE-2026-139934); (2) apply the vendor fix for xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar (CVE-2026-141455); (3) apply the vendor fix for Synology MailPlus Server (CVE-2026-13136); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Microsoft Azure API Management (APIM) hosts for unauthorized administrative access and configuration changes."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Microsoft Azure API Management (APIM) (CVE-2026-139934); (2) isolate or patch exposed Ping Identity PingIDM (CVE-2026-80325); (3) isolate or patch exposed Ping Identity PingIDM (CVE-2026-80326); (4) close previously reported Project MONAI MONAI Label, Vates Xen Orchestra, N-able MailAssure and Idunno AntiCsrf KEV exposure; (5) examine Microsoft Azure API Management (APIM) hosts for unauthorized administrative access and configuration changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **6** need action now, **5** should be reviewed today, **2** had routine vendor security updates and **22** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **4** need action now, **5** should be reviewed today, **3** had routine vendor security updates and **23** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -183,57 +477,45 @@
             ],
             "rows": [
               [
+                "Cloud platforms",
+                "Act now",
+                "New exploitation evidence for CVE-2026-139934 (Microsoft Azure API Management (APIM)) (+1 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Microsoft and prioritise the fix."
+              ],
+              [
                 "Confirmed exploitation (CISA KEV)",
                 "Act now",
                 "CVE-2026-87887 (Acronis Acronis Backup) added to CISA Known Exploited Vulnerabilities (+1 more)",
                 "Attackers are actively using this flaw. If your organization runs Acronis, patch or mitigate it now."
               ],
               [
-                "DevOps, containers & artifact repositories",
-                "Act now",
-                "New exploitation evidence for CVE-2024-37152 (argoproj argo-cd)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run argoproj and prioritise the fix."
-              ],
-              [
                 "Storage, NAS & backup",
                 "Act now",
-                "CVE-2026-87887 (Acronis Acronis Backup) added to CISA Known Exploited Vulnerabilities (+2 more)",
+                "CVE-2026-87887 (Acronis Acronis Backup) added to CISA Known Exploited Vulnerabilities (+1 more)",
                 "Attackers are actively using this flaw. If your organization runs Acronis, patch or mitigate it now."
               ],
               [
-                "Web servers, proxies, libraries & runtimes",
+                "Windows & Microsoft enterprise software",
                 "Act now",
-                "New exploitation evidence for CVE-2023-45648 (Apache Software Foundation Apache Tomcat) (+5 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Apache Software Foundation and prioritise the fix."
-              ],
-              [
-                "IT operations & observability",
-                "Act now",
-                "New exploitation evidence for CVE-2025-4123 (Grafana Grafana) (+2 more)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Grafana and prioritise the fix."
-              ],
-              [
-                "Other firewalls, routers & wireless",
-                "Act now",
-                "New exploitation evidence for CVE-2022-0342 (Zyxel USG/ZyWALL series firmware)",
-                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Zyxel and prioritise the fix."
-              ],
-              [
-                "Databases, middleware & analytics",
-                "Review today",
-                "Public exploit code now available for CVE-2025-6965 (SQLite SQLite) (+3 more)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+                "New exploitation evidence for CVE-2026-139934 (Microsoft Azure API Management (APIM)) (+1 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Microsoft and prioritise the fix."
               ],
               [
                 "Linux distributions",
                 "Review today",
-                "Public exploit code now available for CVE-2026-107934 (Red Hat Enterprise Linux 10) (+3 more)",
+                "Public exploit code now available for CVE-2026-107934 (Red Hat Enterprise Linux 10) (+2 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Mobile, desktop & browsers",
                 "Review today",
-                "Public exploit code now available for CVE-2026-85259 (Google Gemini CLI) (+2 more)",
+                "Public exploit code now available for CVE-2026-85259 (Google Gemini CLI) (+1 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Web servers, proxies, libraries & runtimes",
+                "Review today",
+                "Public exploit code now available for CVE-2026-7383 (OpenSSL OpenSSL) (+2 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
@@ -245,8 +527,14 @@
               [
                 "Self-hosted websites, email & collaboration",
                 "Review today",
-                "Public exploit code now available for CVE-2026-126725 (Drupal GraphQL Core Schema) (+3 more)",
+                "Public exploit code now available for CVE-2026-126725 (Drupal GraphQL Core Schema) (+2 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Databases, middleware & analytics",
+                "Routine vendor updates",
+                "12 new critical CVEs in Databases, middleware & analytics",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "International & coordinated disclosures",
@@ -261,9 +549,9 @@
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (22)",
+                "Other monitored areas (23)",
                 "No significant change",
-                "Campaigns & urgent alerts; Cloud platforms; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Virtualization & private cloud; Windows & Microsoft enterprise software; Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment",
+                "Campaigns & urgent alerts; DevOps, containers & artifact repositories; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Virtualization & private cloud; Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; Other firewalls, routers & wireless; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -282,7 +570,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-139934 - Microsoft Azure API Management (APIM) incorrect authorization (CVSS 9.8).** Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-139934 - Microsoft Azure API Management (APIM) incorrect authorization (CVSS 9.8).** Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. Affected releases (NVD): azure api management all versions. Fixed package release: not mapped in NVD ranges; 1 vendor patch or advisory reference available. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -293,15 +581,15 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "Not verified"
+                "1.5% probability / 75th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
-                "Not listed in latest verified baseline"
+                "Listed 2026-12-04; federal due date 2026-12-07"
               ],
               [
                 "Exploitation",
-                "Reported exploited by Microsoft Security Response Center advisory since 2026-12-03; independently corroborated victim evidence not established"
+                "Listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA), reported exploited by ENISA EUVD since 2026-12-04 and reported exploited by Microsoft Security Response Center advisory since 2026-12-03; independently corroborated victim evidence not established"
               ],
               [
                 "Public exploit",
@@ -309,9 +597,83 @@
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; investigate for signs of prior compromise"
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
               ]
             ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-80325 - Ping Identity PingIDM Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability (CVSS 9.3).** Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update. Affected releases (NVD): pingidm >= 7.3.0, <= 7.3.3; pingidm >= 7.4.0, <= 7.4.3; pingidm >= 7.5.0, <= 7.5.3; +2 more. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.7% probability / 54th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-04; federal due date 2026-12-07"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-04; independently corroborated victim evidence not established"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-80326 - Ping Identity PingIDM Ping Identity PingIDM Improper Preservation of Permissions Vulnerability (CVSS 9.3).** Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application. Affected releases (NVD): pingidm >= 7.0.0, <= 7.0.4; pingidm >= 7.1.0, <= 7.1.6; pingidm >= 7.2.0, <= 7.2.2; +5 more. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.6% probability / 50th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-04; federal due date 2026-12-07"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-04; independently corroborated victim evidence not established"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-93646 - Zimbra Collaboration Suite (ZCS) incorrect authorization (CVSS 9.8).** An authorization vulnerability in the OnlyOffice integration of Zimbra Collaboration Suite (ZCS) allows an editor-session JSON Web Token to authorize an arbitrary DocBuilder script. The service accepts the editor token under a shared signing key without checking that it grants access to DocBuilder. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 2.1% probability / 82nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
@@ -328,14 +690,6 @@
           {
             "type": "p",
             "text": "EPSS: 1.6% probability / 77th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
-          },
-          {
-            "type": "p",
-            "text": "**CVE-2026-142691 - Dolibarr ERP CRM path traversal (CVSS 9.2).** Dolibarr ERP CRM 8.0.0 through 24.0.4 contains an authentication bypass and path traversal vulnerability in htdocs/dav/fileserver.php that allows unauthenticated attackers to write arbitrary files when DAV_ALLOW_PUBLIC_DIR is enabled. Attackers can upload a file to the public directory, then MOVE or COPY it using %2e%2e segments in the Destination header to plant PHP files for remote code execution. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
-          },
-          {
-            "type": "p",
-            "text": "EPSS: 1.4% probability / 72nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. No public exploit or proof-of-concept identified in tracked sources. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -347,15 +701,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "CVE-2026-139934 (Microsoft Azure API Management (APIM)): reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
+            "text": "CVE-2026-139934 (Microsoft Azure API Management (APIM)): listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA), reported exploited by ENISA EUVD since 2026-12-04 and reported exploited by Microsoft Security Response Center advisory since 2026-12-03. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-80325 (Ping Identity PingIDM): listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-04. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-80326 (Ping Identity PingIDM): listed in CISA KEV on 2026-12-04 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-04. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 1 entry added December 3, 2026: Acronis Acronis Backup. The federal remediation deadline for those entries is **December 17, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "CISA added 3 vulnerabilities to the KEV catalog in the reporting window: Microsoft Azure API Management (APIM), Ping Identity PingIDM and Ping Identity PingIDM. The federal remediation deadline is **December 7, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for Microsoft Azure API Management (APIM) (CVE-2026-139934), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar (CVE-2026-141455), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Synology MailPlus Server (CVE-2026-13136), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for Dolibarr ERP CRM (CVE-2026-142691), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs."
+            "text": "**Defensive hunting:** for Microsoft Azure API Management (APIM) (CVE-2026-139934), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for Ping Identity PingIDM (CVE-2026-80325), review the affected service's logs for unusual requests and changes around the disclosure date; for Ping Identity PingIDM (CVE-2026-80326), review the affected service's logs for unusual requests and changes around the disclosure date; for Zimbra Collaboration Suite (ZCS) (CVE-2026-93646), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record."
           }
         ]
       },
@@ -374,31 +728,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Dolibarr ERP CRM, Microsoft Azure API Management (APIM), Synology MailPlus Server and xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar dependency exposure"
+                "Potential Microsoft Azure API Management (APIM), Ping Identity PingIDM, Synology MailPlus Server and Zimbra Collaboration Suite (ZCS) dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; no new sector-specific targeting confirmed"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Dolibarr ERP CRM, Microsoft Azure API Management (APIM) and Synology MailPlus Server exposure; targeting unknown"
+                "Possible Microsoft Azure API Management (APIM), Ping Identity PingIDM and Synology MailPlus Server exposure; targeting unknown"
               ]
             ]
           },
@@ -426,22 +780,30 @@
                 "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
               ],
               [
+                "Ping Identity PingIDM operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Ping Identity PingIDM operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Zimbra Collaboration Suite (ZCS) operators",
+                "No confirmed malicious exploitation or attribution."
+              ],
+              [
                 "xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
                 "Synology MailPlus Server operators",
                 "No confirmed malicious exploitation or attribution."
-              ],
-              [
-                "Dolibarr ERP CRM operators",
-                "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Microsoft Azure API Management (APIM), xylus WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar, Synology MailPlus Server and Dolibarr ERP CRM services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Microsoft Azure API Management (APIM), Ping Identity PingIDM, Ping Identity PingIDM and Zimbra Collaboration Suite (ZCS) services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -466,8 +828,23 @@
               ],
               [
                 "Emergency",
+                "Ping Identity PingIDM (CVE-2026-80325) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Ping Identity PingIDM (CVE-2026-80326) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
                 "Unremediated confirmed-exploited Acronis Backup, Danfoss AK-SM 800A Series, Drupal Core, Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router or Idunno AntiCsrf exposure",
                 "Immediate containment and applicable forensic triage"
+              ],
+              [
+                "Urgent",
+                "Vulnerable Zimbra Collaboration Suite (ZCS) (CVE-2026-93646)",
+                "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
@@ -477,11 +854,6 @@
               [
                 "Urgent",
                 "Vulnerable Synology MailPlus Server (CVE-2026-13136)",
-                "Apply applicable vendor fix in 24-72 hours"
-              ],
-              [
-                "Urgent",
-                "Vulnerable Dolibarr ERP CRM (CVE-2026-142691)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -562,8 +934,24 @@
     ],
     "references": [
       {
+        "label": "Microsoft Azure API Management (APIM) vendor advisory",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+      },
+      {
         "label": "CVE-2026-139934 NVD record",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+      },
+      {
+        "label": "CVE-2026-80325 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+      },
+      {
+        "label": "CVE-2026-80326 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326"
+      },
+      {
+        "label": "CVE-2026-93646 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93646"
       },
       {
         "label": "CVE-2026-141455 NVD record",
@@ -572,10 +960,6 @@
       {
         "label": "CVE-2026-13136 NVD record",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136"
-      },
-      {
-        "label": "CVE-2026-142691 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142691"
       },
       {
         "label": "CISA KEV catalog",
@@ -588,12 +972,14 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 4 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-04T12:09:17Z",
+    "generatedAt": "2026-12-05T00:10:38Z",
     "prioritized": [
       "CVE-2026-139934",
+      "CVE-2026-80325",
+      "CVE-2026-80326",
+      "CVE-2026-93646",
       "CVE-2026-141455",
-      "CVE-2026-13136",
-      "CVE-2026-142691"
+      "CVE-2026-13136"
     ]
   }
 }

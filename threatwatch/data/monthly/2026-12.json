@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "month": "2026-12",
   "complete": false,
-  "updatedAt": "2026-12-04T11:56:48Z",
+  "updatedAt": "2026-12-04T23:56:13Z",
   "metrics": [
     {
       "id": "kev_added",
       "label": "New KEV entries",
-      "value": 1,
+      "value": 4,
       "rule": "CVE entries whose CISA dateAdded falls in the month.",
       "source": "CISA KEV",
       "window": "2026-12-01 to 2026-12-04 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-04T11:56:48Z"
+      "updatedAt": "2026-12-04T23:56:13Z"
     },
     {
       "id": "vendors",
       "label": "Distinct vendors",
-      "value": 1,
+      "value": 3,
       "rule": "Unique vendorProject values among the month’s KEV entries.",
       "source": "CISA KEV",
       "window": "2026-12-01 to 2026-12-04 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-04T11:56:48Z"
+      "updatedAt": "2026-12-04T23:56:13Z"
     },
     {
       "id": "ransomware",
@@ -29,16 +29,16 @@
       "rule": "Month’s KEV entries where CISA sets knownRansomwareCampaignUse = Known.",
       "source": "CISA KEV",
       "window": "2026-12-01 to 2026-12-04 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-04T11:56:48Z"
+      "updatedAt": "2026-12-04T23:56:13Z"
     },
     {
       "id": "epss90",
       "label": "EPSS ≥ 90th percentile",
       "value": 0,
-      "rule": "Month’s KEV entries with EPSS percentile ≥ 0.90 (scores as of 2026-12-03).",
+      "rule": "Month’s KEV entries with EPSS percentile ≥ 0.90 (scores as of 2026-12-04).",
       "source": "FIRST EPSS",
       "window": "2026-12-01 to 2026-12-04 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-04T11:56:48Z"
+      "updatedAt": "2026-12-04T23:56:13Z"
     }
   ],
   "notice": "These are CISA KEV catalog counts, not a count of total cyber incidents.",
@@ -50,7 +50,40 @@
       "product": "Acronis Backup",
       "concern": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
       "ransomware": "unknown",
-      "epssPercentile": null,
+      "epssPercentile": 0.79733,
+      "confidence": "Exploitation confirmed (CISA KEV); attribution not assessed",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-04",
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "concern": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "ransomware": "unknown",
+      "epssPercentile": 0.75151,
+      "confidence": "Exploitation confirmed (CISA KEV); attribution not assessed",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-04",
+      "cve": "CVE-2026-80325",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "concern": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "ransomware": "unknown",
+      "epssPercentile": 0.54434,
+      "confidence": "Exploitation confirmed (CISA KEV); attribution not assessed",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-04",
+      "cve": "CVE-2026-80326",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "concern": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "ransomware": "unknown",
+      "epssPercentile": 0.5041,
       "confidence": "Exploitation confirmed (CISA KEV); attribution not assessed",
       "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
@@ -75,7 +108,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "CISA added **1 vulnerability** to the KEV catalog in December 2026 (month to date through December 4, 2026), spanning 1 vendor. The highest-likelihood additions by EPSS were **CVE-2026-87887 (Acronis Backup)**. Outside KEV, 1 further CVE was reported exploited or tracked as zero-days by Google Project Zero, ENISA EUVD or VulnCheck."
+            "text": "CISA added **4 vulnerabilities** to the KEV catalog in December 2026 (month to date through December 4, 2026), spanning 3 vendors. The highest-likelihood additions by EPSS were **CVE-2026-87887 (Acronis Backup)** and **CVE-2026-139934 (Microsoft Azure API Management (APIM))**."
           },
           {
             "type": "table",
@@ -86,11 +119,11 @@
             "rows": [
               [
                 "New KEV entries",
-                "1"
+                "4"
               ],
               [
                 "Distinct vendors",
-                "1"
+                "3"
               ],
               [
                 "Known ransomware use",
@@ -102,7 +135,7 @@
               ],
               [
                 "Exploited or zero-day outside KEV",
-                "1 (Project Zero, ENISA EUVD, VulnCheck)"
+                "0 (Project Zero, ENISA EUVD, VulnCheck)"
               ],
               [
                 "Public exploit code referenced",
@@ -110,7 +143,7 @@
               ],
               [
                 "CVEs published to NVD",
-                "3,268 (1,009 High/Critical)"
+                "3,701 (1,201 High/Critical)"
               ]
             ]
           },
@@ -120,7 +153,7 @@
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Isolate or patch exposed Acronis Backup (CVE-2026-87887); (2) examine Acronis Backup hosts for unauthorized administrative access and configuration changes."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Acronis Backup (CVE-2026-87887); (2) isolate or patch exposed Microsoft Azure API Management (APIM) (CVE-2026-139934); (3) isolate or patch exposed Ping Identity PingIDM (CVE-2026-80325); (4) isolate or patch exposed Ping Identity PingIDM (CVE-2026-80326); (5) examine Acronis Backup hosts for unauthorized administrative access and configuration changes."
           }
         ]
       },
@@ -143,13 +176,25 @@
                 "CVE-2026-87887",
                 "Acronis Backup",
                 "incorrect authorization",
-                "CISA KEV 2026-12-03; ENISA EUVD; EPSS not verified; no public exploit identified"
+                "CISA KEV 2026-12-03; ENISA EUVD; EPSS 79th pct; no public exploit identified"
               ],
               [
                 "CVE-2026-139934",
                 "Microsoft Azure API Management (APIM)",
                 "incorrect authorization",
-                "Microsoft Security Response Center advisory; EPSS not verified; no public exploit identified"
+                "CISA KEV 2026-12-04; ENISA EUVD; EPSS 75th pct; no public exploit identified"
+              ],
+              [
+                "CVE-2026-80325",
+                "Ping Identity PingIDM",
+                "vulnerability",
+                "CISA KEV 2026-12-04; ENISA EUVD; EPSS 54th pct; no public exploit identified"
+              ],
+              [
+                "CVE-2026-80326",
+                "Ping Identity PingIDM",
+                "vulnerability",
+                "CISA KEV 2026-12-04; ENISA EUVD; EPSS 50th pct; no public exploit identified"
               ]
             ]
           },
@@ -159,7 +204,11 @@
           },
           {
             "type": "p",
-            "text": "**CVE-2026-139934 - Microsoft Azure API Management (APIM) incorrect authorization (CVSS 9.8).** Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-139934 - Microsoft Azure API Management (APIM) incorrect authorization (CVSS 9.8).** Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. Fixed package release: not mapped in NVD ranges; 1 vendor patch or advisory reference available. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-80325 - Ping Identity PingIDM Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability (CVSS 9.3).** Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
           }
         ]
       },
@@ -171,22 +220,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "KEV additions by week: week of Nov 30: 1."
-          },
-          {
-            "type": "table",
-            "columns": [
-              "Date",
-              "CVE",
-              "Report"
-            ],
-            "rows": [
-              [
-                "2026-12-03",
-                "CVE-2026-139934 (Microsoft Azure API Management (APIM))",
-                "Microsoft Security Response Center advisory"
-              ]
-            ]
+            "text": "KEV additions by week: week of Nov 30: 4."
           },
           {
             "type": "p",
@@ -194,7 +228,7 @@
           },
           {
             "type": "p",
-            "text": "**Defensive hunting focus:** unauthorized administrative access and configuration changes (2 CVEs)."
+            "text": "**Defensive hunting focus:** unauthorized administrative access and configuration changes (2 CVEs); unusual requests and changes (2 CVEs)."
           }
         ]
       },
@@ -213,9 +247,19 @@
             ],
             "rows": [
               [
+                "Ping Identity",
+                "2",
+                "PingIDM"
+              ],
+              [
                 "Acronis",
                 "1",
                 "Acronis Backup"
+              ],
+              [
+                "Microsoft",
+                "1",
+                "Azure API Management (APIM)"
               ]
             ]
           },
@@ -228,31 +272,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; targeting unknown"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; targeting unknown"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Acronis Backup and Microsoft Azure API Management (APIM) dependency exposure"
+                "Potential Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; no new sector-specific targeting confirmed"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; targeting unknown"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; targeting unknown"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Acronis Backup and Microsoft Azure API Management (APIM) exposure; targeting unknown"
+                "Possible Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM exposure; targeting unknown"
               ]
             ]
           },
@@ -276,7 +320,7 @@
             ],
             "rows": [
               [
-                "Remaining 2 exploited CVEs",
+                "Remaining 4 exploited CVEs",
                 "Unknown; identity, motivation and geographic targeting not established in tracked sources."
               ]
             ]
@@ -303,13 +347,8 @@
             "rows": [
               [
                 "Emergency",
-                "Unremediated internet-facing Acronis Backup",
+                "Unremediated internet-facing Acronis Backup, Microsoft Azure API Management (APIM) and Ping Identity PingIDM",
                 "Immediate containment and applicable forensic triage"
-              ],
-              [
-                "Urgent",
-                "Products with exploitation reported outside KEV: Microsoft Azure API Management (APIM)",
-                "Apply vendor fixes in 24-72 hours"
               ],
               [
                 "Routine",
@@ -331,6 +370,21 @@
               "Product"
             ],
             "rows": [
+              [
+                "December 7, 2026",
+                "CVE-2026-139934",
+                "Microsoft Azure API Management (APIM)"
+              ],
+              [
+                "December 7, 2026",
+                "CVE-2026-80325",
+                "Ping Identity PingIDM"
+              ],
+              [
+                "December 7, 2026",
+                "CVE-2026-80326",
+                "Ping Identity PingIDM"
+              ],
               [
                 "December 17, 2026",
                 "CVE-2026-87887",
@@ -360,13 +414,23 @@
             "rows": [
               [
                 "2026-12-03",
-                "CVE-2026-139934",
-                "Microsoft Azure API Management (APIM): exploitation reported by Microsoft Security Response Center advisory"
-              ],
-              [
-                "2026-12-03",
                 "CVE-2026-87887",
                 "Acronis Acronis Backup Incorrect Authorization Vulnerability"
+              ],
+              [
+                "2026-12-04",
+                "CVE-2026-139934",
+                "Microsoft Azure API Management Incorrect Authorization Vulnerability"
+              ],
+              [
+                "2026-12-04",
+                "CVE-2026-80325",
+                "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
+              ],
+              [
+                "2026-12-04",
+                "CVE-2026-80326",
+                "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability"
               ]
             ]
           }
@@ -379,19 +443,19 @@
         "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
       },
       {
+        "label": "Microsoft Azure API Management (APIM) vendor advisory",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+      },
+      {
         "label": "CISA KEV catalog",
         "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       },
       {
         "label": "FIRST EPSS",
         "url": "https://www.first.org/epss/"
-      },
-      {
-        "label": "Google Project Zero 0day In the Wild tracker",
-        "url": "https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY"
       }
     ],
     "footer": "Enterprise Cyber Threat Intelligence | December 2026",
-    "generatedAt": "2026-12-04T12:09:17Z"
+    "generatedAt": "2026-12-05T00:10:40Z"
   }
 }
