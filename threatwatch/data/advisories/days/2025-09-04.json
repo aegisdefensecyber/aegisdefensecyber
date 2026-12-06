@@ -2265,7 +2265,7 @@
       "title": "Rust-openssl: rust-openssl use-after-free in `md::fetch` and `cipher::fetch`",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-3416.json",
       "released": "2025-09-04T02:13:49Z",
-      "updated": "2026-12-01T01:17:27Z",
+      "updated": "2026-12-05T01:18:35Z",
       "cves": [
         "CVE-2025-3416"
       ],
@@ -2577,7 +2577,7 @@
       "title": "An issue was discovered in Mbed TLS before 2.24.0 (and before 2.16.8 LTS and before 2.7.17 LTS). There is missing zeroization of plaintext buffers in mbedtls_ssl_read to erase unused application data from memory.",
       "url": "https://msrc.microsoft.com/csaf/vex/2021/msrc_cve-2020-36476.json",
       "released": "2025-09-04T02:31:03Z",
-      "updated": "2026-12-01T01:15:27Z",
+      "updated": "2026-12-05T01:13:40Z",
       "cves": [
         "CVE-2020-36476"
       ],
@@ -2840,7 +2840,7 @@
       "title": "The shlex crate before 1.2.1 for Rust allows unquoted and unescaped instances of the { and \\xa0 characters, which may facilitate command injection.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2024-58266.json",
       "released": "2025-09-04T03:03:00Z",
-      "updated": "2026-12-03T01:04:54Z",
+      "updated": "2026-12-05T01:17:02Z",
       "cves": [
         "CVE-2024-58266"
       ],
@@ -2851,8 +2851,8 @@
         "kata-containers",
         "kata-containers-cc",
         "rust",
-        "clevis-pin-tpm2",
-        "azl3 rust 0:1.75.0-30.azl3"
+        "azl3 rust 0:1.75.0-30.azl3",
+        "azl4 clevis-pin-tpm2 0:0.5.3-13.azl4"
       ],
       "fix": [
         {
@@ -2971,7 +2971,7 @@
       "title": "Libsoup: double free on soup_message_headers_get_content_disposition() through \"soup-message-headers.c\" via \"params\" ghashtable value",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-32911.json",
       "released": "2025-09-04T03:10:11Z",
-      "updated": "2026-11-16T22:29:09Z",
+      "updated": "2026-12-05T01:18:22Z",
       "cves": [
         "CVE-2025-32911"
       ],
@@ -2979,8 +2979,7 @@
       "cvss": 9.0,
       "products": [
         "Azure Linux",
-        "libsoup",
-        "azl4 libsoup 0:2.74.3-12.azl4"
+        "libsoup"
       ],
       "fix": [
         {
@@ -3665,16 +3664,18 @@
       "title": "Integer overflows in memory allocation in Das U-Boot before 2025.01-rc1 occur for a crafted squashfs filesystem via sbrk, via request2size, or because ptrdiff_t is mishandled on x86_64.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2024-57258.json",
       "released": "2025-09-04T04:25:09Z",
-      "updated": "2026-11-16T22:26:46Z",
+      "updated": "2026-12-05T01:17:01Z",
       "cves": [
         "CVE-2024-57258"
       ],
+      "sev": "HIGH",
+      "cvss": 7.1,
       "products": [
         "Azure Linux",
+        "qemu",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "cbl2 qemu 6.2.0-24",
-        "azl3 qemu 0:8.2.0-16.azl3",
-        "azl4 qemu 2:10.1.5-2.azl4"
+        "azl3 qemu 0:8.2.0-16.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -3903,17 +3904,19 @@
       "title": "An issue was discovered in Mbed TLS before 2.25.0 (and before 2.16.9 LTS and before 2.7.18 LTS). A NULL algorithm parameters entry looks identical to an array of REAL (size zero) and thus the certificate is considered v…",
       "url": "https://msrc.microsoft.com/csaf/vex/2021/msrc_cve-2020-36478.json",
       "released": "2025-09-04T05:05:02Z",
-      "updated": "2026-12-01T01:15:32Z",
+      "updated": "2026-12-05T01:13:44Z",
       "cves": [
         "CVE-2020-36478"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "qemu",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "azl3 qemu 0:8.2.0-16.azl3",
         "cbl2 qemu 6.2.0-24",
-        "azl4 fluent-bit 0:4.2.2-4.azl4",
-        "azl4 qemu 2:10.1.5-2.azl4"
+        "azl4 fluent-bit 0:4.2.2-4.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -4076,7 +4079,7 @@
       "title": "Das U-Boot 2022.01 has a Buffer Overflow, a different issue than CVE-2022-30552.",
       "url": "https://msrc.microsoft.com/csaf/vex/2022/msrc_cve-2022-30790.json",
       "released": "2025-09-04T05:27:36Z",
-      "updated": "2026-11-16T22:16:37Z",
+      "updated": "2026-12-05T01:14:15Z",
       "cves": [
         "CVE-2022-30790"
       ],
@@ -4118,16 +4121,18 @@
       "title": "Buffer Overflow vulnerability in the net/bootp.c in DENEX U-Boot from its initial commit in 2002 (3861aa5) up to today on any platform allows an attacker on the local network to leak memory from four up to 32 bytes of m…",
       "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-42040.json",
       "released": "2025-09-04T05:46:46Z",
-      "updated": "2026-11-16T22:29:44Z",
+      "updated": "2026-12-05T01:16:21Z",
       "cves": [
         "CVE-2024-42040"
       ],
+      "sev": "HIGH",
+      "cvss": 8.1,
       "products": [
         "Azure Linux",
+        "qemu",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "azl3 qemu 0:8.2.0-16.azl3",
-        "cbl2 qemu 6.2.0-24",
-        "azl4 qemu 2:10.1.5-2.azl4"
+        "cbl2 qemu 6.2.0-24"
       ],
       "lang": "en",
       "seen": "2026-11-26"

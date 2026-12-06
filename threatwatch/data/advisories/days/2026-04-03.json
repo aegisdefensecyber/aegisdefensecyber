@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-04-03",
-  "count": 19,
+  "count": 20,
   "items": [
     {
       "id": "openSUSE-SU-2026:10483-1",
@@ -386,6 +386,60 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:6568",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "encoding/gob: golang: Calling Decoder.Decode on a message which contains deeply nested structures can cause a panic due to stack exhaustion",
+      "url": "https://access.redhat.com/errata/RHSA-2026:6568",
+      "released": "2026-04-03T22:07:28Z",
+      "updated": "2026-12-06T11:54:49Z",
+      "cves": [
+        "CVE-2024-34156",
+        "CVE-2024-45337",
+        "CVE-2024-45338",
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-68121",
+        "CVE-2025-68158",
+        "CVE-2025-69873",
+        "CVE-2026-4598",
+        "CVE-2026-4599",
+        "CVE-2026-4600",
+        "CVE-2026-4601",
+        "CVE-2026-4602",
+        "CVE-2026-25639",
+        "CVE-2026-25990",
+        "CVE-2026-26007",
+        "CVE-2026-26996",
+        "CVE-2026-27628",
+        "CVE-2026-27904",
+        "CVE-2026-28498",
+        "CVE-2026-28802",
+        "CVE-2026-29063",
+        "CVE-2026-29074",
+        "CVE-2026-30922",
+        "CVE-2026-32597"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:6568"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, implement a timeout in your archive/zip processing logic to abort the operation if it exceeds a few seconds, preventing the application from consuming an excessive amount of resources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "AZL-81846",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-07",
-  "count": 545,
+  "count": 681,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1267",
@@ -6343,7 +6343,7 @@
       "title": "RDMA/erdma: Use IRQ-safe XArray helpers for QP and CQ tables",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-98353.json",
       "released": "2026-10-07T01:34:24Z",
-      "updated": "2026-12-02T01:01:43Z",
+      "updated": "2026-12-05T14:01:46Z",
       "cves": [
         "CVE-2026-98353"
       ],
@@ -6434,17 +6434,17 @@
       "title": "Apache Thrift: TFramedTransport and THeaderTransport re-enter Read once per frame that carries no payload (Go)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-83663.json",
       "released": "2026-10-07T01:35:18Z",
-      "updated": "2026-12-03T01:05:02Z",
+      "updated": "2026-12-05T01:23:40Z",
       "cves": [
         "CVE-2026-83663"
       ],
       "products": [
         "Azure Linux",
         "telegraf",
-        "grafana",
         "azl3 kata-containers 0:4.1.0.kata0-1.azl3",
         "azl3 kata-containers-cc 0:3.15.0.aks0-21.azl3",
-        "azl3 thrift 0:0.24.0-1.azl3"
+        "azl3 thrift 0:0.24.0-1.azl3",
+        "azl3 vitess 0:19.0.4-14.azl3"
       ],
       "fix": [
         {
@@ -6539,7 +6539,7 @@
       "title": "Apache Thrift: Unauthenticated single-packet crash of Go Thrift servers via the THeader transform count",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-63772.json",
       "released": "2026-10-07T01:36:45Z",
-      "updated": "2026-11-16T23:01:28Z",
+      "updated": "2026-12-05T01:19:52Z",
       "cves": [
         "CVE-2026-63772"
       ],
@@ -6691,7 +6691,7 @@
       "title": "Apache Thrift: Go `THeaderTransport` does not bound the inflated size of a ZLIB frame",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-94637.json",
       "released": "2026-10-07T01:38:12Z",
-      "updated": "2026-12-03T01:07:05Z",
+      "updated": "2026-12-05T01:17:32Z",
       "cves": [
         "CVE-2026-94637"
       ],
@@ -6700,8 +6700,8 @@
         "kata-containers-cc",
         "telegraf",
         "vitess",
-        "grafana",
-        "azl3 kata-containers 0:4.1.0.kata0-1.azl3"
+        "azl3 kata-containers 0:4.1.0.kata0-1.azl3",
+        "azl3 thrift 0:0.24.0-1.azl3"
       ],
       "fix": [
         {
@@ -10976,6 +10976,66 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "GHSA-xf64-4pmc-h8qf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "wger: trainer_login accepts GET - CSRF bypass enables forced session rebinding",
+      "url": "https://github.com/advisories/GHSA-xf64-4pmc-h8qf",
+      "released": "2026-10-07T13:45:33Z",
+      "updated": "2026-10-07T13:45:34Z",
+      "cves": [
+        "CVE-2026-45161"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: wger"
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-v3x9-6gg8-c2c9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "wger: API credentials remain valid after logout/password change",
+      "url": "https://github.com/advisories/GHSA-v3x9-6gg8-c2c9",
+      "released": "2026-10-07T13:59:10Z",
+      "updated": "2026-10-07T13:59:11Z",
+      "cves": [
+        "CVE-2026-46437"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: wger"
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-m62c-5q34-f3cf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Actual Sync Server: CORS Proxy GitHub API Allowlist Prefix Bypass Leaks Private Repositories Through the Server GitHub Token",
+      "url": "https://github.com/advisories/GHSA-m62c-5q34-f3cf",
+      "released": "2026-10-07T14:00:45Z",
+      "updated": "2026-10-07T14:00:45Z",
+      "cves": [
+        "CVE-2026-57449"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @actual-app/sync-server"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @actual-app/sync-server 26.7.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
       "id": "ROOT-APP-MAVEN-CVE-2018-1000180",
       "src": "osv_root",
       "vendor": "Root",
@@ -11028,6 +11088,54 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-qj9c-59p6-8cgx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: AgentMail webhook lacks signature verification, allowing unauthenticated message injection and sender spoofing",
+      "url": "https://github.com/advisories/GHSA-qj9c-59p6-8cgx",
+      "released": "2026-10-07T14:06:56Z",
+      "updated": "2026-10-07T14:06:56Z",
+      "cves": [
+        "CVE-2026-61428"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: praisonai"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in praisonai 4.6.78",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-7c92-x8vg-4258",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: AgentMail webhook mode accepts forged unsigned message.received events and invokes agents",
+      "url": "https://github.com/advisories/GHSA-7c92-x8vg-4258",
+      "released": "2026-10-07T14:07:10Z",
+      "updated": "2026-10-07T14:07:10Z",
+      "cves": [
+        "CVE-2026-61436"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: praisonai"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in praisonai 4.6.78",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "RHSA-2026:77576",
@@ -11663,6 +11771,30 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-mxmx-rh57-jx58",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: Platform members can delete owner issue dependencies through member-owned related issues",
+      "url": "https://github.com/advisories/GHSA-mxmx-rh57-jx58",
+      "released": "2026-10-07T14:28:56Z",
+      "updated": "2026-10-07T14:28:56Z",
+      "cves": [
+        "CVE-2026-62179"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: praisonai-platform"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in praisonai-platform 0.1.9",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "CVE-2026-106064",
@@ -13025,6 +13157,102 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "GHSA-g6j7-pffp-8whg",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: Code Injection via f-string Interpolation in Deploy API Server Generation",
+      "url": "https://github.com/advisories/GHSA-g6j7-pffp-8whg",
+      "released": "2026-10-07T16:05:53Z",
+      "updated": "2026-10-07T16:05:53Z",
+      "cves": [
+        "CVE-2026-62176"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "PyPI: PraisonAI"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in PraisonAI 4.6.78",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-rqcc-94gv-wjm9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Homer: Complete Authentication Bypass When coordinator.jwt.secret Is Empty (Default)",
+      "url": "https://github.com/advisories/GHSA-rqcc-94gv-wjm9",
+      "released": "2026-10-07T16:11:58Z",
+      "updated": "2026-10-07T16:11:58Z",
+      "cves": [
+        "CVE-2026-62253"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "Go: github.com/sipcapture/homer-app"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/sipcapture/homer-app 0.0.0-20260625093330-5e90809657c9",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-6xp5-7rcx-xfgx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Homer: Hardcoded Default Admin Password 'sipcapture' With No Forced Change on First Login",
+      "url": "https://github.com/advisories/GHSA-6xp5-7rcx-xfgx",
+      "released": "2026-10-07T16:12:02Z",
+      "updated": "2026-10-07T16:12:02Z",
+      "cves": [
+        "CVE-2026-62252"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "Go: github.com/sipcapture/homer-app"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/sipcapture/homer-app 0.0.0-20260625091610-b2e942031ff8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-f46q-3v67-fmm4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Homer: Authenticated SQL Injection via Unvalidated rawquery Field in /api/v4/statistics/query",
+      "url": "https://github.com/advisories/GHSA-f46q-3v67-fmm4",
+      "released": "2026-10-07T16:13:08Z",
+      "updated": "2026-10-07T16:13:08Z",
+      "cves": [
+        "CVE-2026-62251"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/sipcapture/homer-app"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/sipcapture/homer-app 0.0.0-20260625085520-a7d027dc684b",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
       "id": "USN-8897-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -13054,6 +13282,126 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "GHSA-wmpw-j6qv-mw88",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: Path Traversal / Arbitrary File Write via crafted Icon Genie profile",
+      "url": "https://github.com/advisories/GHSA-wmpw-j6qv-mw88",
+      "released": "2026-10-07T16:14:14Z",
+      "updated": "2026-10-07T16:14:14Z",
+      "cves": [
+        "CVE-2026-106103"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @quasar/icongenie"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/icongenie 6.1.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pq96-jpmf-w254",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: Stored/Reflected XSS via unescaped SSR meta tag rendering in getHead()",
+      "url": "https://github.com/advisories/GHSA-pq96-jpmf-w254",
+      "released": "2026-10-07T16:14:22Z",
+      "updated": "2026-10-07T16:14:22Z",
+      "cves": [
+        "CVE-2026-106102"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: quasar"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in quasar 2.22.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-68jq-fhch-4xq4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: Super-linear regex backtracking on User-Agent lets one request stall a Quasar SSR server",
+      "url": "https://github.com/advisories/GHSA-68jq-fhch-4xq4",
+      "released": "2026-10-07T16:14:31Z",
+      "updated": "2026-10-07T16:14:31Z",
+      "cves": [
+        "CVE-2026-106104"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: quasar"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in quasar 2.23.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-q9mq-245r-4g93",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: App Vite build cleanup can recursively remove unsafe configured output directories",
+      "url": "https://github.com/advisories/GHSA-q9mq-245r-4g93",
+      "released": "2026-10-07T16:14:35Z",
+      "updated": "2026-10-07T16:14:35Z",
+      "cves": [
+        "CVE-2026-106109"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @quasar/app-vite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/app-vite 3.3.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-vhhq-m2gm-rwc9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: App Vite SSG page output paths can escape the configured distribution directory",
+      "url": "https://github.com/advisories/GHSA-vhhq-m2gm-rwc9",
+      "released": "2026-10-07T16:14:41Z",
+      "updated": "2026-10-07T16:14:41Z",
+      "cves": [
+        "CVE-2026-106108"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @quasar/app-vite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/app-vite 3.3.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "DRUPAL-CONTRIB-2026-192",
@@ -13094,6 +13442,30 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "GHSA-5m6h-8g35-p3m7",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: App Vite SSR and SSG nonce attributes are not safely constrained",
+      "url": "https://github.com/advisories/GHSA-5m6h-8g35-p3m7",
+      "released": "2026-10-07T16:16:03Z",
+      "updated": "2026-10-07T16:16:03Z",
+      "cves": [
+        "CVE-2026-106107"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @quasar/app-vite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/app-vite 3.3.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
       "id": "DRUPAL-CONTRIB-2026-194",
       "src": "drupal",
       "vendor": "Drupal",
@@ -13114,6 +13486,69 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-r5mf-4r5x-q78f",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: SSR/SSG dev error page discloses the full shell environment and its escape is bypassable",
+      "url": "https://github.com/advisories/GHSA-r5mf-4r5x-q78f",
+      "released": "2026-10-07T16:16:12Z",
+      "updated": "2026-10-07T16:16:12Z",
+      "cves": [
+        "CVE-2026-106106"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @quasar/app-vite",
+        "npm: @quasar/render-ssr-error"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/render-ssr-error 2.2.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in @quasar/app-vite 3.3.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fh39-c73x-5pjv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: Development TLS private keys are cached with overly permissive filesystem permissions",
+      "url": "https://github.com/advisories/GHSA-fh39-c73x-5pjv",
+      "released": "2026-10-07T16:16:18Z",
+      "updated": "2026-10-07T16:16:18Z",
+      "cves": [
+        "CVE-2026-106105"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @quasar/app-vite",
+        "npm: @quasar/cli",
+        "npm: @quasar/ssl-certificate"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @quasar/ssl-certificate 2.1.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @quasar/cli 5.0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in @quasar/app-vite 3.3.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "DRUPAL-CONTRIB-2026-195",
@@ -13152,6 +13587,262 @@
         "Packagist: drupal/orphans_media"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-9gvv-qjj3-2p6g",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Flowise NodeVM sandbox escape via puppeteer allowlist - authenticated RCE and arbitrary file read via Chromium",
+      "url": "https://github.com/advisories/GHSA-9gvv-qjj3-2p6g",
+      "released": "2026-10-07T16:17:02Z",
+      "updated": "2026-10-07T16:17:02Z",
+      "cves": [
+        "CVE-2026-73483"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: flowise",
+        "npm: flowise-components"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in flowise 3.1.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in flowise-components 3.1.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-w7x8-q2gp-5cgg",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Flowise Prompt Injection to RCE and SSRF via CSV/Airtable Agent Python Validator Bypass",
+      "url": "https://github.com/advisories/GHSA-w7x8-q2gp-5cgg",
+      "released": "2026-10-07T16:17:21Z",
+      "updated": "2026-10-07T16:17:21Z",
+      "cves": [
+        "CVE-2026-73487"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: flowise",
+        "npm: flowise-components"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in flowise 3.1.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in flowise-components 3.1.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-6cx8-rjf8-pr8g",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "yawkat LZ4 Java: LZ4DecompressorWithLength allocates the unvalidated size from the 4-byte length header, so a 5-byte input triggers a 1 GiB allocation and OutOfMemoryError",
+      "url": "https://github.com/advisories/GHSA-6cx8-rjf8-pr8g",
+      "released": "2026-10-07T16:17:47Z",
+      "updated": "2026-10-07T16:17:48Z",
+      "cves": [
+        "CVE-2026-106453"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Maven: at.yawk.lz4:lz4-java",
+        "Maven: org.lz4:lz4-java"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in at.yawk.lz4:lz4-java 1.11.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4v53-57pg-c464",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "yawkat LZ4 Java: LZ4BlockInputStream allocates an unvalidated compressed length from the stream header",
+      "url": "https://github.com/advisories/GHSA-4v53-57pg-c464",
+      "released": "2026-10-07T16:17:50Z",
+      "updated": "2026-10-07T16:17:51Z",
+      "cves": [
+        "CVE-2026-106452"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Maven: at.yawk.lz4:lz4-java",
+        "Maven: org.lz4:lz4-java"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in at.yawk.lz4:lz4-java 1.11.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-83rp-q473-j88c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Path Traversal Vulnerability in Ghost ImageSize Service",
+      "url": "https://github.com/advisories/GHSA-83rp-q473-j88c",
+      "released": "2026-10-07T16:17:54Z",
+      "updated": "2026-10-07T16:17:54Z",
+      "cves": [
+        "CVE-2026-105683"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-354h-gmhv-mr9c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Server-Side Request Forgery in Webhook Trigger",
+      "url": "https://github.com/advisories/GHSA-354h-gmhv-mr9c",
+      "released": "2026-10-07T16:17:57Z",
+      "updated": "2026-10-07T16:17:57Z",
+      "cves": [
+        "CVE-2026-105682"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.27.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-6q6j-f24j-p477",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Authorization Bypass in Comments Feature",
+      "url": "https://github.com/advisories/GHSA-6q6j-f24j-p477",
+      "released": "2026-10-07T16:18:00Z",
+      "updated": "2026-10-07T16:18:00Z",
+      "cves": [
+        "CVE-2026-105681"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.44.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4f6c-2vvp-gw82",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Langflow: IP Spoofing Bypass via `X-Forwarded-For` Allowing Remote Configuration Write",
+      "url": "https://github.com/advisories/GHSA-4f6c-2vvp-gw82",
+      "released": "2026-10-07T16:18:23Z",
+      "updated": "2026-10-07T16:18:23Z",
+      "cves": [
+        "CVE-2026-105741"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: langflow"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in langflow 1.10.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fwxr-j5w2-587m",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "LiquidJS: ownPropertyOnly bypass for inherited array indices in first/last/join/reverse/slice/compact, `.first`/`.last`, negative index, and for-loop iteration",
+      "url": "https://github.com/advisories/GHSA-fwxr-j5w2-587m",
+      "released": "2026-10-07T16:19:09Z",
+      "updated": "2026-10-07T16:19:09Z",
+      "cves": [
+        "CVE-2026-106120"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: liquidjs"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in liquidjs 10.27.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4ww4-68q3-h7g5",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Field-level write access bypass in Payload on MongoDB",
+      "url": "https://github.com/advisories/GHSA-4ww4-68q3-h7g5",
+      "released": "2026-10-07T16:19:57Z",
+      "updated": "2026-10-07T16:19:57Z",
+      "cves": [
+        "CVE-2026-106100"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @payloadcms/db-mongodb"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/db-mongodb 3.87.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/db-mongodb 4.0.0-canary.20",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "DRUPAL-CONTRIB-2026-197",
@@ -13224,6 +13915,54 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "GHSA-f7v3-xhm6-w245",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has improper input validation in TechDocs Markdown extension configuration",
+      "url": "https://github.com/advisories/GHSA-f7v3-xhm6-w245",
+      "released": "2026-10-07T16:22:58Z",
+      "updated": "2026-10-07T16:22:58Z",
+      "cves": [
+        "CVE-2026-106557"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-8w7q-29mw-gf5c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper validation of MkDocs theme configuration in TechDocs",
+      "url": "https://github.com/advisories/GHSA-8w7q-29mw-gf5c",
+      "released": "2026-10-07T16:23:30Z",
+      "updated": "2026-10-07T16:23:30Z",
+      "cves": [
+        "CVE-2026-106509"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
       "id": "DRUPAL-CONTRIB-2026-200",
       "src": "drupal",
       "vendor": "Drupal",
@@ -13246,6 +13985,54 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "GHSA-cm77-ch27-6w6v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has potential file exposure through local TechDocs publisher",
+      "url": "https://github.com/advisories/GHSA-cm77-ch27-6w6v",
+      "released": "2026-10-07T16:23:46Z",
+      "updated": "2026-10-07T16:23:46Z",
+      "cves": [
+        "CVE-2026-106508"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p75x-jh7p-ppcx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Bypass of MkDocs configuration sanitizer in TechDocs backend",
+      "url": "https://github.com/advisories/GHSA-p75x-jh7p-ppcx",
+      "released": "2026-10-07T16:23:52Z",
+      "updated": "2026-10-07T16:23:52Z",
+      "cves": [
+        "CVE-2026-106505"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
       "id": "DRUPAL-CONTRIB-2026-201",
       "src": "drupal",
       "vendor": "Drupal",
@@ -13266,6 +14053,78 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GHSA-vwp5-f99x-x3rq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has improper input validation in scaffolder task list ordering",
+      "url": "https://github.com/advisories/GHSA-vwp5-f99x-x3rq",
+      "released": "2026-10-07T16:24:12Z",
+      "updated": "2026-10-07T16:24:12Z",
+      "cves": [
+        "CVE-2026-106506"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4xvq-3m68-h444",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has sensitive information exposure in scaffolder task logs",
+      "url": "https://github.com/advisories/GHSA-4xvq-3m68-h444",
+      "released": "2026-10-07T16:24:29Z",
+      "updated": "2026-10-07T16:24:29Z",
+      "cves": [
+        "CVE-2026-106504"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-95p4-vv4g-jxxm",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage may expose sensitive information in Scaffolder task failure events",
+      "url": "https://github.com/advisories/GHSA-95p4-vv4g-jxxm",
+      "released": "2026-10-07T16:24:51Z",
+      "updated": "2026-10-07T16:24:51Z",
+      "cves": [
+        "CVE-2026-106502"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "DRUPAL-CONTRIB-2026-202",
@@ -13895,6 +14754,841 @@
         "Red Hat Red Hat Enterprise Linux 9"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "GHSA-7hfw-grcm-cqm6",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Incorrect authorization in scaffolder task listing",
+      "url": "https://github.com/advisories/GHSA-7hfw-grcm-cqm6",
+      "released": "2026-10-07T17:58:55Z",
+      "updated": "2026-10-07T17:58:55Z",
+      "cves": [
+        "CVE-2026-106461"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-xvgh-hmx8-9xxf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper task state validation in Scaffolder backend",
+      "url": "https://github.com/advisories/GHSA-xvgh-hmx8-9xxf",
+      "released": "2026-10-07T17:59:02Z",
+      "updated": "2026-10-07T17:59:02Z",
+      "cves": [
+        "CVE-2026-106500"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-hmp2-4m7g-22cv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Scaffolder action input authorization bypass",
+      "url": "https://github.com/advisories/GHSA-hmp2-4m7g-22cv",
+      "released": "2026-10-07T17:59:08Z",
+      "updated": "2026-10-07T17:59:08Z",
+      "cves": [
+        "CVE-2026-106503"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 3.3.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 3.4.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.0.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-mfvq-x7vr-rgqg",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Secret-derived values may be exposed in scaffolder task logs",
+      "url": "https://github.com/advisories/GHSA-mfvq-x7vr-rgqg",
+      "released": "2026-10-07T17:59:14Z",
+      "updated": "2026-10-07T17:59:14Z",
+      "cves": [
+        "CVE-2026-106499"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-g2v8-7jhw-pp8p",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Sensitive information exposure in Scaffolder",
+      "url": "https://github.com/advisories/GHSA-g2v8-7jhw-pp8p",
+      "released": "2026-10-07T17:59:19Z",
+      "updated": "2026-10-07T17:59:19Z",
+      "cves": [
+        "CVE-2026-106501"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 3.3.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 3.4.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.0.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-qgvj-qcf8-xq73",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper URL validation in catalog entity placeholder resolution",
+      "url": "https://github.com/advisories/GHSA-qgvj-qcf8-xq73",
+      "released": "2026-10-07T17:59:24Z",
+      "updated": "2026-10-07T17:59:24Z",
+      "cves": [
+        "CVE-2026-106498"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-catalog-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend 3.9.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pcmq-25r3-5w9v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Inconsistent enforcement of allowed location types during catalog processing",
+      "url": "https://github.com/advisories/GHSA-pcmq-25r3-5w9v",
+      "released": "2026-10-07T17:59:32Z",
+      "updated": "2026-10-07T17:59:32Z",
+      "cves": [
+        "CVE-2026-106496"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: @backstage/plugin-catalog-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend 3.9.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-7649-wm97-w3j3",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper input validation in cloud storage URL readers",
+      "url": "https://github.com/advisories/GHSA-7649-wm97-w3j3",
+      "released": "2026-10-07T17:59:38Z",
+      "updated": "2026-10-07T17:59:38Z",
+      "cves": [
+        "CVE-2026-106494"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/backend-defaults"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/backend-defaults 0.17.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-cq7v-rfgc-5c7v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper preservation of access restrictions during service credential delegation",
+      "url": "https://github.com/advisories/GHSA-cq7v-rfgc-5c7v",
+      "released": "2026-10-07T17:59:43Z",
+      "updated": "2026-10-07T17:59:44Z",
+      "cves": [
+        "CVE-2026-106492"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/backend-defaults"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/backend-defaults 0.17.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-9ghw-48h5-v2w5",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper input validation in proxy-backend",
+      "url": "https://github.com/advisories/GHSA-9ghw-48h5-v2w5",
+      "released": "2026-10-07T17:59:49Z",
+      "updated": "2026-10-07T17:59:49Z",
+      "cves": [
+        "CVE-2026-106491"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-proxy-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-proxy-backend 0.6.17",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-xvh9-35w9-42m4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Cloud storage catalog locations may cross configured storage boundaries",
+      "url": "https://github.com/advisories/GHSA-xvh9-35w9-42m4",
+      "released": "2026-10-07T17:59:55Z",
+      "updated": "2026-10-07T17:59:55Z",
+      "cves": [
+        "CVE-2026-106493"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: @backstage/backend-defaults",
+        "npm: @backstage/plugin-catalog-backend-module-aws",
+        "npm: @backstage/plugin-catalog-backend-module-azure"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend-module-azure 0.3.21",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend-module-aws 0.4.27",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/backend-defaults 0.17.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-7mfx-xg57-53c9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper input validation in TechDocs static content requests",
+      "url": "https://github.com/advisories/GHSA-7mfx-xg57-53c9",
+      "released": "2026-10-07T18:00:00Z",
+      "updated": "2026-10-07T18:00:00Z",
+      "cves": [
+        "CVE-2026-106490"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-techdocs-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-backend 2.2.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-rg9r-hr7g-5gc2",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper authorization enforcement for TechDocs static content",
+      "url": "https://github.com/advisories/GHSA-rg9r-hr7g-5gc2",
+      "released": "2026-10-07T18:00:06Z",
+      "updated": "2026-10-07T18:00:06Z",
+      "cves": [
+        "CVE-2026-106489"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-techdocs-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-backend 2.2.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-826h-28h9-65hg",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper authentication in the OIDC provider",
+      "url": "https://github.com/advisories/GHSA-826h-28h9-65hg",
+      "released": "2026-10-07T18:01:02Z",
+      "updated": "2026-10-07T18:01:02Z",
+      "cves": [
+        "CVE-2026-106488"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-auth-backend-module-oidc-provider"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-auth-backend-module-oidc-provider 0.4.20",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-h53x-hjx6-25gr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Unsupported catalog cluster authentication mode in kubernetes backend",
+      "url": "https://github.com/advisories/GHSA-h53x-hjx6-25gr",
+      "released": "2026-10-07T18:01:08Z",
+      "updated": "2026-10-07T18:01:08Z",
+      "cves": [
+        "CVE-2026-106487"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: @backstage/plugin-kubernetes-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-kubernetes-backend 0.21.10",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-g8rx-f7m5-7794",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has iImproper filesystem validation in Bitbucket pull-request scaffolder actions",
+      "url": "https://github.com/advisories/GHSA-g8rx-f7m5-7794",
+      "released": "2026-10-07T18:01:26Z",
+      "updated": "2026-10-07T18:01:26Z",
+      "cves": [
+        "CVE-2026-106486"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend-module-bitbucket-cloud",
+        "npm: @backstage/plugin-scaffolder-backend-module-bitbucket-server"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-bitbucket-cloud 0.3.10",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-bitbucket-server 0.2.25",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-gp6m-x9vw-5c5x",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has improper authorization in GitLab organizational user ingestion",
+      "url": "https://github.com/advisories/GHSA-gp6m-x9vw-5c5x",
+      "released": "2026-10-07T18:01:39Z",
+      "updated": "2026-10-07T18:01:39Z",
+      "cves": [
+        "CVE-2026-106463"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-catalog-backend-module-gitlab"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend-module-gitlab 0.8.7",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "url": "https://github.com/advisories/GHSA-29gx-h2m3-xw44",
+      "released": "2026-10-07T18:01:53Z",
+      "updated": "2026-10-07T18:01:54Z",
+      "cves": [
+        "CVE-2026-106462"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend",
+        "npm: @backstage/plugin-scaffolder-backend-module-azure",
+        "npm: @backstage/plugin-scaffolder-backend-module-bitbucket-cloud",
+        "npm: @backstage/plugin-scaffolder-backend-module-bitbucket-server",
+        "npm: @backstage/plugin-scaffolder-backend-module-github",
+        "npm: @backstage/plugin-scaffolder-backend-module-gitlab"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend 4.1.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-github 0.9.13",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-gitlab 0.11.10",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p795-mqf2-36mf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has a sensitive information disclosure in Kubernetes resource queries",
+      "url": "https://github.com/advisories/GHSA-p795-mqf2-36mf",
+      "released": "2026-10-07T18:02:30Z",
+      "updated": "2026-10-07T18:02:30Z",
+      "cves": [
+        "CVE-2026-106561"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-kubernetes-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-kubernetes-backend 0.21.9",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-r9ph-3637-55px",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper entity validation in deprecated Kubernetes services endpoint",
+      "url": "https://github.com/advisories/GHSA-r9ph-3637-55px",
+      "released": "2026-10-07T18:02:37Z",
+      "updated": "2026-10-07T18:02:37Z",
+      "cves": [
+        "CVE-2026-106563"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-kubernetes-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-kubernetes-backend 0.21.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-9325-vq29-gp3v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage has incorrect authorization in search engine permission filtering",
+      "url": "https://github.com/advisories/GHSA-9325-vq29-gp3v",
+      "released": "2026-10-07T18:02:52Z",
+      "updated": "2026-10-07T18:02:52Z",
+      "cves": [
+        "CVE-2026-106562"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-search-backend",
+        "npm: @backstage/plugin-search-backend-module-elasticsearch"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-search-backend 2.1.6",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-search-backend-module-elasticsearch 1.8.7",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-2cmg-v53w-8xfp",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper repository path validation in a Scaffolder backend module",
+      "url": "https://github.com/advisories/GHSA-2cmg-v53w-8xfp",
+      "released": "2026-10-07T18:02:59Z",
+      "updated": "2026-10-07T18:02:59Z",
+      "cves": [
+        "CVE-2026-106560"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend-module-confluence-to-markdown"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-confluence-to-markdown 0.3.25",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-75qf-886x-5xf2",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper input validation in Confluence to Markdown scaffolder module",
+      "url": "https://github.com/advisories/GHSA-75qf-886x-5xf2",
+      "released": "2026-10-07T18:03:06Z",
+      "updated": "2026-10-07T18:03:06Z",
+      "cves": [
+        "CVE-2026-106559"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend-module-confluence-to-markdown"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-confluence-to-markdown 0.3.25",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-qmw3-745m-w99g",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper validation of TechDocs MkDocs configuration",
+      "url": "https://github.com/advisories/GHSA-qmw3-745m-w99g",
+      "released": "2026-10-07T18:03:12Z",
+      "updated": "2026-10-07T18:03:12Z",
+      "cves": [
+        "CVE-2026-106558"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4488-j8vj-vqqv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Remote code execution via crafted markdown_extensions in TechDocs mkdocs.yml",
+      "url": "https://github.com/advisories/GHSA-4488-j8vj-vqqv",
+      "released": "2026-10-07T18:03:22Z",
+      "updated": "2026-10-07T18:03:22Z",
+      "cves": [
+        "CVE-2026-106510"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-jg6q-3qfh-r9f8",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "mppx-condition-gate: Free-access path grants on a self-declared wallet without proving control",
+      "url": "https://github.com/advisories/GHSA-jg6q-3qfh-r9f8",
+      "released": "2026-10-07T18:03:42Z",
+      "updated": "2026-10-07T18:03:42Z",
+      "cves": [
+        "CVE-2026-104891"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @insumermodel/mppx-condition-gate",
+        "npm: @insumermodel/mppx-token-gate"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @insumermodel/mppx-condition-gate 3.0.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @insumermodel/mppx-token-gate 1.0.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-rqx7-p7vv-w7hr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Hydra instantiate target blacklist bypasses permit code execution",
+      "url": "https://github.com/advisories/GHSA-rqx7-p7vv-w7hr",
+      "released": "2026-10-07T18:03:49Z",
+      "updated": "2026-10-07T18:03:49Z",
+      "cves": [
+        "CVE-2026-106442"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: hydra-core"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hydra-core 1.3.6",
+          "u": null
+        },
+        {
+          "t": "Fixed in hydra-core 1.4.0.dev9",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-c3wx-c55w-pxjq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Hydra logging configuration permits unsafe callable resolution",
+      "url": "https://github.com/advisories/GHSA-c3wx-c55w-pxjq",
+      "released": "2026-10-07T18:03:55Z",
+      "updated": "2026-10-07T18:03:55Z",
+      "cves": [
+        "CVE-2026-106441"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: hydra-core"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hydra-core 1.3.6",
+          "u": null
+        },
+        {
+          "t": "Fixed in hydra-core 1.4.0.dev9",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pq68-rvw4-xp4r",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "vm2 contains a sandbox escape vulnerability",
+      "url": "https://github.com/advisories/GHSA-pq68-rvw4-xp4r",
+      "released": "2026-10-07T18:05:00Z",
+      "updated": "2026-10-07T18:05:00Z",
+      "cves": [
+        "CVE-2026-93605"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: vm2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vm2 3.12.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-x3mg-q38v-m562",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Authorization Issue Allowed Author Role to Delete any Post",
+      "url": "https://github.com/advisories/GHSA-x3mg-q38v-m562",
+      "released": "2026-10-07T18:05:32Z",
+      "updated": "2026-10-07T18:05:32Z",
+      "cves": [
+        "CVE-2026-105680"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.60.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p279-5wcv-45vq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Kunstmaan CMS: MediaBundle extension blacklist bypass allows authenticated administrators to upload executable PHP files leading to remote code execution",
+      "url": "https://github.com/advisories/GHSA-p279-5wcv-45vq",
+      "released": "2026-10-07T18:05:38Z",
+      "updated": "2026-10-07T18:05:38Z",
+      "cves": [
+        "CVE-2026-104890"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Packagist: kunstmaan/bundles-cms",
+        "Packagist: kunstmaan/media-bundle"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kunstmaan/media-bundle 7.3.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kunstmaan/bundles-cms 7.3.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-r543-q48m-4c9j",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "WeasyPrint: EPS images reach the Ghostscript interpreter resulting in RCE",
+      "url": "https://github.com/advisories/GHSA-r543-q48m-4c9j",
+      "released": "2026-10-07T18:05:49Z",
+      "updated": "2026-10-07T18:05:49Z",
+      "cves": [
+        "CVE-2026-106443"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: WeasyPrint"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in WeasyPrint 70.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "USN-8899-1",
@@ -14829,6 +16523,1784 @@
         "Azure Linux: js-jquery"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "GHSA-6g59-gm2v-qhvq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: Crawl4AI/Chromium backend is also affected by the `web_crawl` SSRF validation bypass",
+      "url": "https://github.com/advisories/GHSA-6g59-gm2v-qhvq",
+      "released": "2026-10-07T20:22:17Z",
+      "updated": "2026-10-07T20:22:17Z",
+      "cves": [
+        "CVE-2026-61429"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: praisonaiagents"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in praisonaiagents 1.6.78",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-5h23-36rv-pm65",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: GetStyle panics on a negative fillId, borderId or fontId in styles.xml",
+      "url": "https://github.com/advisories/GHSA-5h23-36rv-pm65",
+      "released": "2026-10-07T20:22:39Z",
+      "updated": "2026-10-07T20:22:39Z",
+      "cves": [
+        "CVE-2026-107225"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260731010303-ae2113b410e5",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fw94-4wwp-w8pw",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: A Zip64 uncompressed-size of 2^63 panics OpenFile/OpenReader",
+      "url": "https://github.com/advisories/GHSA-fw94-4wwp-w8pw",
+      "released": "2026-10-07T20:22:45Z",
+      "updated": "2026-10-07T20:22:45Z",
+      "cves": [
+        "CVE-2026-107224"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260805032953-db93f8d89de7",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-rxcj-4pj5-74gr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: GetConditionalFormats indexes conditional-formatting rule sub-elements with no length or nil check",
+      "url": "https://github.com/advisories/GHSA-rxcj-4pj5-74gr",
+      "released": "2026-10-07T20:22:54Z",
+      "updated": "2026-10-07T20:22:55Z",
+      "cves": [
+        "CVE-2026-107222"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260812075026-be7a16390fa6",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-8mcq-6wmr-jrjv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: a row whose earlier cell has a higher column reference than its last cell panics index out of range on almost every worksheet read API",
+      "url": "https://github.com/advisories/GHSA-8mcq-6wmr-jrjv",
+      "released": "2026-10-07T20:23:08Z",
+      "updated": "2026-10-07T20:23:08Z",
+      "cves": [
+        "CVE-2026-107221"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260816084418-46a5eb289448",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-g27h-8qhm-6pff",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: Panic in cellInRange on a worksheet with an empty mergeCell ref",
+      "url": "https://github.com/advisories/GHSA-g27h-8qhm-6pff",
+      "released": "2026-10-07T20:23:17Z",
+      "updated": "2026-10-07T20:23:17Z",
+      "cves": [
+        "CVE-2026-107220"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260820023833-99903a3240e5",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-jrfj-fhj2-jjvm",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: Unbounded spinCount in agile decryption burns CPU during OpenFile",
+      "url": "https://github.com/advisories/GHSA-jrfj-fhj2-jjvm",
+      "released": "2026-10-07T20:23:22Z",
+      "updated": "2026-10-07T20:23:22Z",
+      "cves": [
+        "CVE-2026-107219"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260906004932-2badfcd5841d",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-8jjq-8j9w-m2v6",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: RIGHT() on supplementary-plane text slices with a negative index and panics",
+      "url": "https://github.com/advisories/GHSA-8jjq-8j9w-m2v6",
+      "released": "2026-10-07T20:23:26Z",
+      "updated": "2026-10-07T20:23:27Z",
+      "cves": [
+        "CVE-2026-107218"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260908032718-ecd99d761fe0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-c85p-xxjj-2r75",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize ColumnNameToNumber: int64 overflow yields an out-of-domain coordinate with nil error, causing negative slice index panic on r=\"0\" rows",
+      "url": "https://github.com/advisories/GHSA-c85p-xxjj-2r75",
+      "released": "2026-10-07T20:23:31Z",
+      "updated": "2026-10-07T20:23:31Z",
+      "cves": [
+        "CVE-2026-107217"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/xuri/excelize",
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1-0.20260910071107-696050fbf14e",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-89vp-x45c-52cq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Quasar Framework: DOM Clobbering in Quasar openURL() SafariViewController Integration Causes Client-Side Denial of Service",
+      "url": "https://github.com/advisories/GHSA-89vp-x45c-52cq",
+      "released": "2026-10-07T20:23:47Z",
+      "updated": "2026-10-07T20:23:47Z",
+      "cves": [
+        "CVE-2026-106101"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: quasar"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in quasar 2.32.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-xm5q-p7w3-x6cp",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Explicit negative email verification can be ignored during shared OAuth profile normalization",
+      "url": "https://github.com/advisories/GHSA-xm5q-p7w3-x6cp",
+      "released": "2026-10-07T20:23:52Z",
+      "updated": "2026-10-07T20:23:52Z",
+      "cves": [
+        "CVE-2026-106460"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-auth-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-auth-node 0.6.15",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-auth-node 0.7.5",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-mwj6-rfh8-7qf4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Hydra: Mutable instantiate policy sets allow target blocklist bypass",
+      "url": "https://github.com/advisories/GHSA-mwj6-rfh8-7qf4",
+      "released": "2026-10-07T20:23:57Z",
+      "updated": "2026-10-07T20:23:58Z",
+      "cves": [
+        "CVE-2026-106439"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: hydra-core"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hydra-core 1.3.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in hydra-core 1.4.0.dev10",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-5jjj-9xc3-rm56",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Hydra: Optuna custom_search_space can resolve and execute untrusted callables via get_method",
+      "url": "https://github.com/advisories/GHSA-5jjj-9xc3-rm56",
+      "released": "2026-10-07T20:24:02Z",
+      "updated": "2026-10-07T20:24:02Z",
+      "cves": [
+        "CVE-2026-106440"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: hydra-optuna-sweeper"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hydra-optuna-sweeper 1.3.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in hydra-optuna-sweeper 1.4.0.dev10",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-ffp7-56pq-64mr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "ImageSharp: ICC LUT16 output channel count can write beyond Vector4",
+      "url": "https://github.com/advisories/GHSA-ffp7-56pq-64mr",
+      "released": "2026-10-07T20:24:37Z",
+      "updated": "2026-10-07T20:24:37Z",
+      "cves": [
+        "CVE-2026-106112"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "NuGet: SixLabors.ImageSharp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in SixLabors.ImageSharp 4.1.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4q3p-rj5x-xv7p",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "ImageSharp: EXR ZIP decoder can expose stale allocator data after a short inflate",
+      "url": "https://github.com/advisories/GHSA-4q3p-rj5x-xv7p",
+      "released": "2026-10-07T20:24:42Z",
+      "updated": "2026-10-07T20:24:42Z",
+      "cves": [
+        "CVE-2026-106111"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "NuGet: SixLabors.ImageSharp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in SixLabors.ImageSharp 4.1.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-g734-fhp4-7mfp",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper input validation in Sentry scaffolder actions",
+      "url": "https://github.com/advisories/GHSA-g734-fhp4-7mfp",
+      "released": "2026-10-07T20:25:01Z",
+      "updated": "2026-10-07T20:25:01Z",
+      "cves": [
+        "CVE-2026-106459"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-scaffolder-backend-module-sentry"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-scaffolder-backend-module-sentry 0.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-c36c-cf6r-ghgj",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Inconsistent repository filtering in Bitbucket Server catalog event updates",
+      "url": "https://github.com/advisories/GHSA-c36c-cf6r-ghgj",
+      "released": "2026-10-07T20:25:08Z",
+      "updated": "2026-10-07T20:25:08Z",
+      "cves": [
+        "CVE-2026-106458"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-catalog-backend-module-bitbucket-server"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-catalog-backend-module-bitbucket-server 0.5.15",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-472h-9c5j-prrr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Inconsistent credential enforcement for overlapping proxy routes",
+      "url": "https://github.com/advisories/GHSA-472h-9c5j-prrr",
+      "released": "2026-10-07T20:25:13Z",
+      "updated": "2026-10-07T20:25:13Z",
+      "cves": [
+        "CVE-2026-106456"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-proxy-backend"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-proxy-backend 0.6.18",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-q38j-6vcm-2f5m",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Improper validation of MkDocs plugin configuration in TechDocs",
+      "url": "https://github.com/advisories/GHSA-q38j-6vcm-2f5m",
+      "released": "2026-10-07T20:25:19Z",
+      "updated": "2026-10-07T20:25:19Z",
+      "cves": [
+        "CVE-2026-106455"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @backstage/plugin-techdocs-node"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.14.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in @backstage/plugin-techdocs-node 1.15.5",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-q333-f498-w2x7",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Backstage: Insufficient audience validation in the Cloudflare Access auth provider",
+      "url": "https://github.com/advisories/GHSA-q333-f498-w2x7",
+      "released": "2026-10-07T20:25:25Z",
+      "updated": "2026-10-07T20:25:25Z",
+      "cves": [
+        "CVE-2026-106457"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @backstage/plugin-auth-backend-module-cloudflare-access-provider"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @backstage/plugin-auth-backend-module-cloudflare-access-provider 0.5.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-7822-rcf6-97fx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "RabbitMQ: Malformed UTF-8 in shortstr properties permanently disables RPC consumers",
+      "url": "https://github.com/advisories/GHSA-7822-rcf6-97fx",
+      "released": "2026-10-07T20:25:29Z",
+      "updated": "2026-10-07T20:25:29Z",
+      "cves": [
+        "CVE-2026-106122"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Maven: com.rabbitmq:amqp-client"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in com.rabbitmq:amqp-client 5.36.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-gfjp-2p8f-94qv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Stored XSS via File Uploads on Local Storage",
+      "url": "https://github.com/advisories/GHSA-gfjp-2p8f-94qv",
+      "released": "2026-10-07T20:25:58Z",
+      "updated": "2026-10-07T20:25:58Z",
+      "cves": [
+        "CVE-2026-105679"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4pvx-fwjj-8gpc",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Editors Could Promote Staff Users to Their Own Role",
+      "url": "https://github.com/advisories/GHSA-4pvx-fwjj-8gpc",
+      "released": "2026-10-07T20:26:03Z",
+      "updated": "2026-10-07T20:26:03Z",
+      "cves": [
+        "CVE-2026-105678"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-jj74-hc2q-xrvm",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Remote Code Execution via Theme Translation Files",
+      "url": "https://github.com/advisories/GHSA-jj74-hc2q-xrvm",
+      "released": "2026-10-07T20:26:08Z",
+      "updated": "2026-10-07T20:26:09Z",
+      "cves": [
+        "CVE-2026-105677"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-m382-6jw4-fmp6",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Path Traversal via Locale Setting",
+      "url": "https://github.com/advisories/GHSA-m382-6jw4-fmp6",
+      "released": "2026-10-07T20:26:14Z",
+      "updated": "2026-10-07T20:26:14Z",
+      "cves": [
+        "CVE-2026-105676"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-v6q3-xqxm-6f5v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Invite Token Disclosure in Ghost Admin API",
+      "url": "https://github.com/advisories/GHSA-v6q3-xqxm-6f5v",
+      "released": "2026-10-07T20:26:19Z",
+      "updated": "2026-10-07T20:26:19Z",
+      "cves": [
+        "CVE-2026-105675"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-53vv-xm9f-mm82",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Password Hash Ordering Disclosure in Ghost Admin API",
+      "url": "https://github.com/advisories/GHSA-53vv-xm9f-mm82",
+      "released": "2026-10-07T20:27:22Z",
+      "updated": "2026-10-07T20:27:22Z",
+      "cves": [
+        "CVE-2026-105652"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-347q-26qq-h2p6",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Stored XSS via Bookmark Card Images",
+      "url": "https://github.com/advisories/GHSA-347q-26qq-h2p6",
+      "released": "2026-10-07T20:27:41Z",
+      "updated": "2026-10-07T20:27:41Z",
+      "cves": [
+        "CVE-2026-105651"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-v3xr-g6p2-fvgv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Stored XSS via oEmbed Photo Responses",
+      "url": "https://github.com/advisories/GHSA-v3xr-g6p2-fvgv",
+      "released": "2026-10-07T20:27:46Z",
+      "updated": "2026-10-07T20:27:47Z",
+      "cves": [
+        "CVE-2026-105650"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.64.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-66wr-7vmr-p5jq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload authentication token field handling issue",
+      "url": "https://github.com/advisories/GHSA-66wr-7vmr-p5jq",
+      "released": "2026-10-07T20:28:18Z",
+      "updated": "2026-10-07T20:28:18Z",
+      "cves": [
+        "CVE-2026-105863"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-f7hx-52q9-hcrf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Unauthorized update to collection documents",
+      "url": "https://github.com/advisories/GHSA-f7hx-52q9-hcrf",
+      "released": "2026-10-07T20:28:27Z",
+      "updated": "2026-10-07T20:28:27Z",
+      "cves": [
+        "CVE-2026-105859"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-r488-j9vj-wx3q",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload Form Builder has an RCE issue",
+      "url": "https://github.com/advisories/GHSA-r488-j9vj-wx3q",
+      "released": "2026-10-07T20:28:33Z",
+      "updated": "2026-10-07T20:28:48Z",
+      "cves": [
+        "CVE-2026-105857"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "npm: @payloadcms/plugin-form-builder"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/plugin-form-builder 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/plugin-form-builder 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-9qpg-3cf8-w33x",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Uploaded XML files could execute same-origin JavaScript",
+      "url": "https://github.com/advisories/GHSA-9qpg-3cf8-w33x",
+      "released": "2026-10-07T20:28:53Z",
+      "updated": "2026-10-07T20:28:53Z",
+      "cves": [
+        "CVE-2026-105868"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-7vg8-29qx-jgj8",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Client uploads could overwrite S3 objects",
+      "url": "https://github.com/advisories/GHSA-7vg8-29qx-jgj8",
+      "released": "2026-10-07T20:28:59Z",
+      "updated": "2026-10-07T20:28:59Z",
+      "cves": [
+        "CVE-2026-105867"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @payloadcms/storage-s3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/storage-s3 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/storage-s3 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-v5gf-vpjc-pc7w",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Unauthenticated account-lockout denial of service",
+      "url": "https://github.com/advisories/GHSA-v5gf-vpjc-pc7w",
+      "released": "2026-10-07T20:29:04Z",
+      "updated": "2026-10-07T20:29:04Z",
+      "cves": [
+        "CVE-2026-105866"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p223-2wr2-j562",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Incomplete validation during the upload file lifecycle",
+      "url": "https://github.com/advisories/GHSA-p223-2wr2-j562",
+      "released": "2026-10-07T20:29:09Z",
+      "updated": "2026-10-07T20:29:09Z",
+      "cves": [
+        "CVE-2026-105865"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-xhm9-gwgw-3q2q",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "@payloadcms/plugin-multi-tenant has a cross-tenant create issue",
+      "url": "https://github.com/advisories/GHSA-xhm9-gwgw-3q2q",
+      "released": "2026-10-07T20:29:27Z",
+      "updated": "2026-10-07T20:29:28Z",
+      "cves": [
+        "CVE-2026-105864"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: @payloadcms/plugin-multi-tenant"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/plugin-multi-tenant 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/plugin-multi-tenant 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-2pwp-2369-8fg3",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Bypassed sanitization of user uploaded SVGs",
+      "url": "https://github.com/advisories/GHSA-2pwp-2369-8fg3",
+      "released": "2026-10-07T20:29:36Z",
+      "updated": "2026-10-07T20:29:36Z",
+      "cves": [
+        "CVE-2026-105862"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pj5h-5q6c-3pfx",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload external upload trust validation issue",
+      "url": "https://github.com/advisories/GHSA-pj5h-5q6c-3pfx",
+      "released": "2026-10-07T20:29:41Z",
+      "updated": "2026-10-07T20:29:41Z",
+      "cves": [
+        "CVE-2026-105861"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p96c-xwx8-3cqj",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload has a tenant authorization bypass in Multi-Tenant Plugin",
+      "url": "https://github.com/advisories/GHSA-p96c-xwx8-3cqj",
+      "released": "2026-10-07T20:29:53Z",
+      "updated": "2026-10-07T20:29:53Z",
+      "cves": [
+        "CVE-2026-105860"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @payloadcms/plugin-multi-tenant"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/plugin-multi-tenant 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/plugin-multi-tenant 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-97rh-rhh2-7vjv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: Remote Code Execution through first-register",
+      "url": "https://github.com/advisories/GHSA-97rh-rhh2-7vjv",
+      "released": "2026-10-07T20:29:58Z",
+      "updated": "2026-10-07T20:29:58Z",
+      "cves": [
+        "CVE-2026-105858"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: payload"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in payload 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in payload 4.0.0-canary.34",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pj7x-6wpf-pgvp",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Payload: SQL injection in SQLite/Postgres",
+      "url": "https://github.com/advisories/GHSA-pj7x-6wpf-pgvp",
+      "released": "2026-10-07T20:30:04Z",
+      "updated": "2026-10-07T20:30:04Z",
+      "cves": [
+        "CVE-2026-105856"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: @payloadcms/db-d1-sqlite",
+        "npm: @payloadcms/db-postgres",
+        "npm: @payloadcms/db-sqlite",
+        "npm: @payloadcms/db-vercel-postgres"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @payloadcms/db-sqlite 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/db-d1-sqlite 3.90.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in @payloadcms/db-postgres 3.73.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-cjq9-62q9-8jv4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+      "url": "https://github.com/advisories/GHSA-cjq9-62q9-8jv4",
+      "released": "2026-10-07T20:30:55Z",
+      "updated": "2026-10-07T20:30:55Z",
+      "cves": [
+        "CVE-2026-94483"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-mcj8-r9mp-w47p",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+      "url": "https://github.com/advisories/GHSA-mcj8-r9mp-w47p",
+      "released": "2026-10-07T20:31:13Z",
+      "updated": "2026-10-07T20:31:14Z",
+      "cves": [
+        "CVE-2026-94484"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        },
+        {
+          "t": "Fixed in next 15.5.27",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-f87g-xv8r-7p7x",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+      "url": "https://github.com/advisories/GHSA-f87g-xv8r-7p7x",
+      "released": "2026-10-07T20:31:33Z",
+      "updated": "2026-10-07T20:31:33Z",
+      "cves": [
+        "CVE-2026-94485"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-39w2-rjm5-chcv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+      "url": "https://github.com/advisories/GHSA-39w2-rjm5-chcv",
+      "released": "2026-10-07T20:31:51Z",
+      "updated": "2026-10-07T20:31:51Z",
+      "cves": [
+        "CVE-2026-94486"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4jqv-mc3x-m676",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+      "url": "https://github.com/advisories/GHSA-4jqv-mc3x-m676",
+      "released": "2026-10-07T20:32:06Z",
+      "updated": "2026-10-07T20:32:07Z",
+      "cves": [
+        "CVE-2026-94543"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 15.5.27",
+          "u": null
+        },
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-3w37-wq28-93x7",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Next.js: Pending `use cache` fill can leak Draft Mode content into regular responses and persisted pages",
+      "url": "https://github.com/advisories/GHSA-3w37-wq28-93x7",
+      "released": "2026-10-07T20:32:13Z",
+      "updated": "2026-10-07T20:32:13Z",
+      "cves": [
+        "CVE-2026-94544"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: next"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in next 16.3.8",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-4hmc-cfm3-w43c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Langflow has Authenticated Cross-Project File Disclosure via Unscoped MCP Resource Handlers",
+      "url": "https://github.com/advisories/GHSA-4hmc-cfm3-w43c",
+      "released": "2026-10-07T20:35:12Z",
+      "updated": "2026-10-07T20:35:12Z",
+      "cves": [
+        "CVE-2026-105699"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: langflow"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in langflow 1.9.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-8575-cr6v-7jh4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Stored XSS via SVG Uploads Bypassing Sanitization",
+      "url": "https://github.com/advisories/GHSA-8575-cr6v-7jh4",
+      "released": "2026-10-07T20:35:22Z",
+      "updated": "2026-10-07T20:35:22Z",
+      "cves": [
+        "CVE-2026-105649"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.65.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-r7f2-6fj8-6fg2",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Private IP Filtering Bypass via IPv6 Transition Addresses",
+      "url": "https://github.com/advisories/GHSA-r7f2-6fj8-6fg2",
+      "released": "2026-10-07T20:35:27Z",
+      "updated": "2026-10-07T20:35:27Z",
+      "cves": [
+        "CVE-2026-105648"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.65.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-322m-ff4g-9vx9",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Server-Side Request Forgery in Bookmark Fetching",
+      "url": "https://github.com/advisories/GHSA-322m-ff4g-9vx9",
+      "released": "2026-10-07T20:35:32Z",
+      "updated": "2026-10-07T20:35:32Z",
+      "cves": [
+        "CVE-2026-105647"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.65.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-gm45-99xc-r7wv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "yawkat LZ4 Java: LZ4FrameInputStream reallocates block buffers for every frame, allowing CPU and GC amplification from small inputs",
+      "url": "https://github.com/advisories/GHSA-gm45-99xc-r7wv",
+      "released": "2026-10-07T20:35:40Z",
+      "updated": "2026-10-07T20:35:40Z",
+      "cves": [
+        "CVE-2026-106450"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Maven: at.yawk.lz4:lz4-java",
+        "Maven: org.lz4:lz4-java"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in at.yawk.lz4:lz4-java 1.11.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-343h-94h5-c4wr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "yawkat LZ4 Java: LZ4BlockInputStream with stopOnEmptyBlock=false recurses once per empty block, causing StackOverflowError",
+      "url": "https://github.com/advisories/GHSA-343h-94h5-c4wr",
+      "released": "2026-10-07T20:35:46Z",
+      "updated": "2026-10-07T20:35:46Z",
+      "cves": [
+        "CVE-2026-106449"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Maven: at.yawk.lz4:lz4-java",
+        "Maven: org.lz4:lz4-java"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in at.yawk.lz4:lz4-java 1.11.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-mcr4-qmvw-px4g",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "yawkat LZ4 Java: Native library extraction to a shared temporary directory is vulnerable to file replacement by another local user",
+      "url": "https://github.com/advisories/GHSA-mcr4-qmvw-px4g",
+      "released": "2026-10-07T20:35:51Z",
+      "updated": "2026-10-07T20:35:51Z",
+      "cves": [
+        "CVE-2026-106451"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Maven: at.yawk.lz4:lz4-java",
+        "Maven: org.lz4:lz4-java"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in at.yawk.lz4:lz4-java 1.11.4",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-gh98-4phw-6fmw",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Langflow : Cross-user flow access and vertex execution via deprecated /api/v1/build/{flow_id}/vertices endpoints",
+      "url": "https://github.com/advisories/GHSA-gh98-4phw-6fmw",
+      "released": "2026-10-07T20:36:25Z",
+      "updated": "2026-10-07T20:36:25Z",
+      "cves": [
+        "CVE-2026-105698"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: langflow",
+        "PyPI: langflow-base"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in langflow 1.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in langflow-base 0.10.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-9jxx-vjrv-h2rq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling imports plugin entry points before the allow_external_plugins check",
+      "url": "https://github.com/advisories/GHSA-9jxx-vjrv-h2rq",
+      "released": "2026-10-07T20:40:56Z",
+      "updated": "2026-10-07T20:40:56Z",
+      "cves": [
+        "CVE-2026-105745"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.131.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.131.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-cgc7-9qp3-86m3",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling: Unbounded table rowspan/colspan in HTML, JATS, ODS and BoxNote backends causes CPU/memory exhaustion",
+      "url": "https://github.com/advisories/GHSA-cgc7-9qp3-86m3",
+      "released": "2026-10-07T20:41:02Z",
+      "updated": "2026-10-07T20:41:02Z",
+      "cves": [
+        "CVE-2026-105749"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.131.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.131.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p944-4xh2-x776",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling: Crafted DoclingDocument JSON embeds local image files into converted output",
+      "url": "https://github.com/advisories/GHSA-p944-4xh2-x776",
+      "released": "2026-10-07T20:41:08Z",
+      "updated": "2026-10-07T20:41:08Z",
+      "cves": [
+        "CVE-2026-105748"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.131.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.131.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-x3q2-h9hx-4r4j",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling has arbitrary file read/write (and command execution when shell-escape is enabled) when rendering untrusted TikZ with the opt-in Tectonic engine",
+      "url": "https://github.com/advisories/GHSA-x3q2-h9hx-4r4j",
+      "released": "2026-10-07T20:42:05Z",
+      "updated": "2026-10-07T20:42:05Z",
+      "cves": [
+        "CVE-2026-105744"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.132.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.132.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-pc36-qwjq-x68c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling has SSRF guard bypass in remote resource fetching (DNS rebinding / multi-record resolution; no IP validation in HTML render mode)",
+      "url": "https://github.com/advisories/GHSA-pc36-qwjq-x68c",
+      "released": "2026-10-07T20:42:19Z",
+      "updated": "2026-10-07T20:42:19Z",
+      "cves": [
+        "CVE-2026-105743"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.132.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.132.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-p3fw-7699-7926",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Docling: Configured HTTP headers sent to every remote image host named by a document",
+      "url": "https://github.com/advisories/GHSA-p3fw-7699-7926",
+      "released": "2026-10-07T20:42:24Z",
+      "updated": "2026-10-07T20:42:24Z",
+      "cves": [
+        "CVE-2026-105742"
+      ],
+      "sev": "LOW",
+      "products": [
+        "PyPI: docling",
+        "PyPI: docling-slim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docling 2.132.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in docling-slim 2.132.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-cqgh-8p3p-mx4m",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "RabbitMQ: JSONReader in the default JSON-RPC mapper never terminates on truncated input, causing DoS",
+      "url": "https://github.com/advisories/GHSA-cqgh-8p3p-mx4m",
+      "released": "2026-10-07T20:42:33Z",
+      "updated": "2026-10-07T20:42:33Z",
+      "cves": [
+        "CVE-2026-106121"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Maven: com.rabbitmq:amqp-client"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in com.rabbitmq:amqp-client 5.36.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fwh9-qg68-vxp4",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Regular Expression Denial of Service in Content Import",
+      "url": "https://github.com/advisories/GHSA-fwh9-qg68-vxp4",
+      "released": "2026-10-07T20:42:53Z",
+      "updated": "2026-10-07T20:42:53Z",
+      "cves": [
+        "CVE-2026-105646"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.67.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-9m4w-fmjw-fvjq",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Regular Expression Denial of Service in External Media Inliner",
+      "url": "https://github.com/advisories/GHSA-9m4w-fmjw-fvjq",
+      "released": "2026-10-07T20:43:00Z",
+      "updated": "2026-10-07T20:43:00Z",
+      "cves": [
+        "CVE-2026-105645"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.67.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-hqq2-xqr2-fmx2",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost : Stored XSS via SVG Files in Content Imports",
+      "url": "https://github.com/advisories/GHSA-hqq2-xqr2-fmx2",
+      "released": "2026-10-07T20:43:03Z",
+      "updated": "2026-10-07T20:43:03Z",
+      "cves": [
+        "CVE-2026-105644"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.67.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-69qc-f5m6-889c",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Stored XSS via Embed Card Previews",
+      "url": "https://github.com/advisories/GHSA-69qc-f5m6-889c",
+      "released": "2026-10-07T20:43:05Z",
+      "updated": "2026-10-07T20:43:05Z",
+      "cves": [
+        "CVE-2026-105643"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.67.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-788w-68h3-cvxp",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Ghost: Remote Code Execution via Bookmark Card Images",
+      "url": "https://github.com/advisories/GHSA-788w-68h3-cvxp",
+      "released": "2026-10-07T20:43:08Z",
+      "updated": "2026-10-07T20:43:08Z",
+      "cves": [
+        "CVE-2026-105642"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "npm: ghost"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghost 6.67.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fj8f-m44g-c479",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "PraisonAI: Prompt Injection Defense Bypassed for HIGH-Level Threats",
+      "url": "https://github.com/advisories/GHSA-fj8f-m44g-c479",
+      "released": "2026-10-07T20:43:58Z",
+      "updated": "2026-10-07T20:43:58Z",
+      "cves": [
+        "CVE-2026-61439"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "PyPI: PraisonAI"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in PraisonAI 4.6.78",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-06"
     },
     {
       "id": "RHSA-2026:77895",

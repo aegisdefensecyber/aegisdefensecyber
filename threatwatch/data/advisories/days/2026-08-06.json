@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-06",
-  "count": 114,
+  "count": 116,
   "items": [
     {
       "id": "openSUSE-SU-2026:11461-1",
@@ -783,6 +783,66 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:51033",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/containerd/containerd: containerd local privilege escalation",
+      "url": "https://access.redhat.com/errata/RHSA-2026:51033",
+      "released": "2026-08-06T07:31:01Z",
+      "updated": "2026-12-06T11:54:40Z",
+      "cves": [
+        "CVE-2024-25621",
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-66506",
+        "CVE-2025-68121",
+        "CVE-2026-25681",
+        "CVE-2026-27136",
+        "CVE-2026-32280",
+        "CVE-2026-32281",
+        "CVE-2026-32282",
+        "CVE-2026-33186",
+        "CVE-2026-33747",
+        "CVE-2026-33748",
+        "CVE-2026-33810",
+        "CVE-2026-33811",
+        "CVE-2026-34986",
+        "CVE-2026-39820",
+        "CVE-2026-39821",
+        "CVE-2026-39828",
+        "CVE-2026-39829",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39835",
+        "CVE-2026-42306",
+        "CVE-2026-42499",
+        "CVE-2026-42508",
+        "CVE-2026-44740",
+        "CVE-2026-46595",
+        "CVE-2026-46597",
+        "CVE-2026-53488",
+        "CVE-2026-53492"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:51033"
+        },
+        {
+          "t": "The system administrator on the host can manually chmod the directories to not have group or world accessible permissions: ``` chmod 700 /var/lib/containerd chmod 700 /run/containerd/io.containerd.grpc.v1.cri chmod 700 /run/containerd/io.c…",
+          "u": null
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "openSUSE-SU-2026:21538-1",
@@ -2064,6 +2124,44 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:51288",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/url: Memory exhaustion in query parameter parsing in net/url",
+      "url": "https://access.redhat.com/errata/RHSA-2026:51288",
+      "released": "2026-08-06T20:33:18Z",
+      "updated": "2026-12-06T11:54:41Z",
+      "cves": [
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-68121",
+        "CVE-2026-25679",
+        "CVE-2026-32280",
+        "CVE-2026-32281",
+        "CVE-2026-32283",
+        "CVE-2026-33810",
+        "CVE-2026-42508"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:51288"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, implement a timeout in your archive/zip processing logic to abort the operation if it exceeds a few seconds, preventing the application from consuming an excessive amount of resources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "RHSA-2026:51358",

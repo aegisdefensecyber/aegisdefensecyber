@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-31",
-  "count": 442,
+  "count": 444,
   "items": [
     {
       "id": "ELA-1874-1",
@@ -5215,7 +5215,7 @@
       "title": "SQLite before 3.54.0 Use-After-Free in R-Tree nodeWrite()",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119378.json",
       "released": "2026-10-31T01:05:09Z",
-      "updated": "2026-11-21T14:04:29Z",
+      "updated": "2026-12-05T01:20:26Z",
       "cves": [
         "CVE-2026-119378"
       ],
@@ -5224,12 +5224,16 @@
       "products": [
         "Azure Linux",
         "sqlite",
+        "389-ds-base",
         "libdb",
         "azl3 libdb 0:5.3.28-9.azl3",
-        "azl4 389-ds-base 0:3.1.5-5.azl4",
         "azl4 sqlite2 0:2.8.17-50.azl4"
       ],
       "fix": [
+        {
+          "t": "0:3.1.5-7.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "0:3.44.0-5.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -6231,7 +6235,7 @@
       "title": "zip: Unbounded Symlink-Target Handling Can Abort Or Exhaust Memory During Extraction",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115909.json",
       "released": "2026-10-31T01:14:39Z",
-      "updated": "2026-11-16T22:36:45Z",
+      "updated": "2026-12-05T01:19:05Z",
       "cves": [
         "CVE-2026-115909"
       ],
@@ -6240,10 +6244,10 @@
       "products": [
         "Azure Linux",
         "rust",
-        "azl4 firefox 0:158.0.1-15.azl4",
-        "azl4 mozjs140 0:140.13.0-6.azl4",
-        "azl4 rust 0:1.99.0-2.azl4",
-        "azl4 rust-zip 0:8.6.0-8.azl4"
+        "azl4 firefox 0:161.0-17.azl4",
+        "azl4 mozjs140 0:140.17.0-4.azl4",
+        "azl3 rust 0:1.98.1-1.azl3",
+        "azl4 firefox 0:158.0.1-15.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -6255,20 +6259,56 @@
       "title": "zip: Critical Parser Differential & Security Control Bypass via Dual-Header Inconsistencies (Zip Cloaking) Leading to Arbitrary File Overwrite & RCE",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-115905.json",
       "released": "2026-10-31T01:14:49Z",
-      "updated": "2026-11-16T22:36:09Z",
+      "updated": "2026-12-05T01:18:55Z",
       "cves": [
         "CVE-2026-115905"
       ],
       "products": [
         "Azure Linux",
         "firefox",
+        "rust-zip",
+        "rust-zip2",
         "rust",
-        "azl4 mozjs140 0:140.13.0-6.azl4",
-        "azl4 rust 0:1.99.0-2.azl4",
-        "azl4 rust-zip 0:8.6.0-8.azl4"
+        "azl4 mozjs140 0:140.13.0-6.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "CVE-2026-119163",
+      "src": "cvelistv5",
+      "vendor": "teamfunnelkit",
+      "title": "FunnelKit Automations <= 3.8.5.2 - Unauthenticated SQL Injection via 'bwfan_cart_id' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-119163",
+      "released": "2026-10-31T06:44:15Z",
+      "updated": "2026-12-02T00:10:59Z",
+      "cves": [
+        "CVE-2026-119163"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "teamfunnelkit FunnelKit Automations – Email Marketing Automation and CRM for WordPress & WooCommerce"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "CVE-2026-119166",
+      "src": "cvelistv5",
+      "vendor": "uscnanbu",
+      "title": "Welcart e-Commerce <= 2.12.5 - Account Takeover via Insecure Direct Object Reference to Unauthenticated User Input via 'member[ID]' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-119166",
+      "released": "2026-10-31T06:44:23Z",
+      "updated": "2026-12-02T00:11:11Z",
+      "cves": [
+        "CVE-2026-119166"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "uscnanbu Welcart e-Commerce"
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "CLEANSTART-2026-PT94758",

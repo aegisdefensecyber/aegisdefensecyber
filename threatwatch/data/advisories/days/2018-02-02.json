@@ -1,8 +1,86 @@
 {
   "schemaVersion": 1,
   "date": "2018-02-02",
-  "count": 6,
+  "count": 14,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-6540",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In ZZIPlib 0.13.67, there is a bus error caused by loading of a misaligned address in the zzip_disk_findfirst function of zzip/mmapped.c. Remote attackers could leverage this vulnerability to cause a denial of service v…",
+      "url": "https://ubuntu.com/security/notices/USN-3699-1",
+      "released": "2018-02-02T00:00:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6540"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: zziplib"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in zziplib 0.13.62-2ubuntu0.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in zziplib 0.13.62-3ubuntu0.16.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in zziplib 0.13.62-3.1ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6541",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In ZZIPlib 0.13.67, there is a bus error caused by loading of a misaligned address (when handling disk64_trailer local entries) in __zzip_fetch_disk_trailer (zzip/zip.c). Remote attackers could leverage this vulnerabili…",
+      "url": "https://ubuntu.com/security/notices/USN-3699-1",
+      "released": "2018-02-02T00:00:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6541"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: zziplib"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in zziplib 0.13.62-2ubuntu0.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in zziplib 0.13.62-3ubuntu0.16.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in zziplib 0.13.62-3.1ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6520",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "SimpleSAMLphp before 1.15.2 allows remote attackers to bypass an open redirect protection mechanism via crafted authority data in a URL.",
+      "released": "2018-02-02T01:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6520"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: simplesamlphp"
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "UBUNTU-CVE-2017-18120",
       "src": "osv_ubuntu",
@@ -29,6 +107,81 @@
         }
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6536",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Icinga 2.x through 2.8.1. The daemon creates an icinga2.pid file after dropping privileges to a non-root account, which might allow local users to kill arbitrary processes by leveraging access…",
+      "released": "2018-02-02T09:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6536"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: icinga2"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6543",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In GNU Binutils 2.30, there's an integer overflow in the function load_specific_debug_section() in objdump.c, which results in `malloc()` with 0 size. A crafted ELF file allows remote attackers to cause a denial of serv…",
+      "url": "https://ubuntu.com/security/notices/USN-4336-2",
+      "released": "2018-02-02T09:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6543"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: binutils"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in binutils 2.24-5ubuntu14.2+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in binutils 2.26.1-1ubuntu1~16.04.8+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6544",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "pdf_load_obj_stm in pdf/pdf-xref.c in Artifex MuPDF 1.12.0 could reference the object stream recursively and therefore run out of error stack, which allows remote attackers to cause a denial of service via a crafted PDF…",
+      "released": "2018-02-02T09:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6544"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mupdf"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6548",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free issue was discovered in libwebm through 2018-02-02. If a Vp9HeaderParser was initialized once before, its property frame_ would not be changed because of code in vp9parser::Vp9HeaderParser::SetFrame. It…",
+      "released": "2018-02-02T09:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6548"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: oxide-qt"
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "SUSE-SU-2018:0349-1",
@@ -242,6 +395,22 @@
         }
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-6561",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "dijit.Editor in Dojo Toolkit 1.13 allows XSS via the onload attribute of an SVG element.",
+      "released": "2018-02-02T15:29:00Z",
+      "updated": "2026-11-24T09:42:20Z",
+      "cves": [
+        "CVE-2018-6561"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dojo"
+      ],
+      "seen": "2026-12-06"
     }
   ]
 }

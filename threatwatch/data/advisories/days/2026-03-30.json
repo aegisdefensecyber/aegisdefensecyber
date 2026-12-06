@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-30",
-  "count": 42,
+  "count": 45,
   "items": [
     {
       "id": "openSUSE-SU-2026:10462-1",
@@ -97,6 +97,29 @@
         "Azure Linux: libsoup"
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "CVE-2026-5121",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Libarchive: libarchive: arbitrary code execution via integer overflow in iso9660 image processing",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-5121",
+      "released": "2026-03-30T07:47:28Z",
+      "updated": "2026-12-01T19:43:55Z",
+      "cves": [
+        "CVE-2026-5121"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 7 Extended Lifecycle Support",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 8.2 Advanced Update Support",
+        "Red Hat Red Hat Enterprise Linux 8.4 Advanced Mission Critical Update Support",
+        "Red Hat Red Hat Enterprise Linux 8.4 Extended Update Support Long-Life Add-On",
+        "Red Hat Red Hat Enterprise Linux 8.6 Advanced Mission Critical Update Support"
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "openSUSE-SU-2026:20444-1",
@@ -555,6 +578,32 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:6184",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/url: Memory exhaustion in query parameter parsing in net/url",
+      "url": "https://access.redhat.com/errata/RHSA-2026:6184",
+      "released": "2026-03-30T13:41:49Z",
+      "updated": "2026-12-06T11:54:52Z",
+      "cves": [
+        "CVE-2025-61726",
+        "CVE-2025-61729"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:6184"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "SUSE-SU-2026:1149-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -987,6 +1036,53 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:6192",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "lodash: prototype pollution in _.unset and _.omit functions",
+      "url": "https://access.redhat.com/errata/RHSA-2026:6192",
+      "released": "2026-03-30T15:41:48Z",
+      "updated": "2026-12-06T11:54:50Z",
+      "cves": [
+        "CVE-2025-13465",
+        "CVE-2025-54386",
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-64756",
+        "CVE-2025-68121",
+        "CVE-2025-69873",
+        "CVE-2026-1002",
+        "CVE-2026-22045",
+        "CVE-2026-23745",
+        "CVE-2026-23950",
+        "CVE-2026-24049",
+        "CVE-2026-24842",
+        "CVE-2026-25223",
+        "CVE-2026-25639",
+        "CVE-2026-25949",
+        "CVE-2026-26960",
+        "CVE-2026-26996"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:6192"
+        },
+        {
+          "t": "To mitigate this issue, implement strict input validation before passing any property paths to the _.unset and _.omit functions to block attempts to access the prototype chain. Ensure that strings like __proto__, constructor and prototype …",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "AZL-81183",

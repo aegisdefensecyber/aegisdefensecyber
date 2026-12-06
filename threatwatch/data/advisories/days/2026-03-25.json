@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-25",
-  "count": 102,
+  "count": 104,
   "items": [
     {
       "id": "openSUSE-SU-2026:10420-1",
@@ -500,7 +500,7 @@
       "title": "Libsoup: libsoup: authentication bypass via digest authentication replay attack",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-3099.json",
       "released": "2026-03-25T01:02:43Z",
-      "updated": "2026-11-26T01:07:00Z",
+      "updated": "2026-12-05T01:20:54Z",
       "cves": [
         "CVE-2026-3099"
       ],
@@ -509,8 +509,7 @@
       "products": [
         "Azure Linux",
         "libsoup",
-        "libsoup3",
-        "azl4 libsoup 0:2.74.3-12.azl4"
+        "libsoup3"
       ],
       "fix": [
         {
@@ -2195,6 +2194,53 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "RHSA-2026:5807",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/containerd/containerd: containerd local privilege escalation",
+      "url": "https://access.redhat.com/errata/RHSA-2026:5807",
+      "released": "2026-03-25T12:32:51Z",
+      "updated": "2026-12-06T11:54:45Z",
+      "cves": [
+        "CVE-2024-25621",
+        "CVE-2025-6193",
+        "CVE-2025-12060",
+        "CVE-2025-12638",
+        "CVE-2025-12816",
+        "CVE-2025-61726",
+        "CVE-2025-61729",
+        "CVE-2025-66031",
+        "CVE-2025-66418",
+        "CVE-2025-66626",
+        "CVE-2025-68156",
+        "CVE-2025-69873",
+        "CVE-2026-1526",
+        "CVE-2026-1528",
+        "CVE-2026-2229",
+        "CVE-2026-25223",
+        "CVE-2026-25639",
+        "CVE-2026-29074",
+        "CVE-2026-32141"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "fix": [
+        {
+          "t": "For Red Hat OpenShift AI 2.16.4 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this errata update: https://docs.redhat.com/en/docum…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:5807"
+        },
+        {
+          "t": "The system administrator on the host can manually chmod the directories to not have group or world accessible permissions: ``` chmod 700 /var/lib/containerd chmod 700 /run/containerd/io.containerd.grpc.v1.cri chmod 700 /run/containerd/io.c…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "SUSE-SU-2026:1039-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -3308,6 +3354,38 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:5851",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/url: Memory exhaustion in query parameter parsing in net/url",
+      "url": "https://access.redhat.com/errata/RHSA-2026:5851",
+      "released": "2026-03-25T23:56:41Z",
+      "updated": "2026-12-06T11:54:45Z",
+      "cves": [
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-68121"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "To start using the DevWorkspace Operator, install the DevWorkspace Operator from OpenShift OperatorHub on OpenShift Container Platform 4.16 or higher.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:5851"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected package as soon as possible.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, implement a timeout in your archive/zip processing logic to abort the operation if it exceeds a few seconds, preventing the application from consuming an excessive amount of resources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     }
   ]
 }
