@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "OpenSSL January 2026 CVEs: late PoC listings and mismatched AEGIS records - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts for four OpenSSL CVEs from the 27 January 2026 advisory. Only CVE-2025-15467 (CMS AuthEnvelopedData stack overflow, OpenSSL severity High, EPSS 0.748) matters; the other three are Low-severity DoS bugs. None is KEV-listed or reported exploited. Fixed in OpenSSL 3.6.1, 3.5.5, 3.4.4, 3.3.6 and 3.0.19.",
+  "summary": "The OpenSSL advisory of 27 January 2026 rates CVE-2025-15467 High: parsing a crafted CMS AuthEnvelopedData message with AEAD parameters overflows a stack buffer before any authentication, which may cause a crash or potentially remote code execution in applications that parse untrusted CMS/PKCS#7 content (for example S/MIME). CVE-2025-69419, CVE-2025-69420 and CVE-2025-69421 are Low-severity PKCS#12 and TimeStamp parsing bugs limited mainly to denial of service. The GitHub repositories AEGIS lists date from January to July 2026, so these are late listings rather than new exploit releases. The AEGIS records for all four are mismatched: they carry a libxml2 description, a 9.8 Red Hat score and an October 2026 publication date, and should not be relied on.",
+  "changes": [
+    "2026-01-27: OpenSSL published the advisory and fixed releases 3.6.1, 3.5.5, 3.4.4, 3.3.6 and 3.0.19.",
+    "2026-12-05 23:46 UTC: Red Hat RHSA-2026:82354 (a libxml2 erratum that AEGIS links to these CVEs) was updated (AEGIS advisory data).",
+    "2026-12-06 00:13 UTC: AEGIS raised first-PoC alerts for CVE-2025-15467, CVE-2025-69419, CVE-2025-69420 and CVE-2025-69421."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "OpenSSL severity (advisory 2026-01-27): CVE-2025-15467 High; CVE-2025-69419, CVE-2025-69420, CVE-2025-69421 Low. AEGIS records show CVSS 9.8 from a Red Hat advisory for all four, with no vector and a libxml2 description: a record mismatch, not a reliable score."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2025-15467: remote where an application parses attacker-supplied CMS AuthEnvelopedData; no key material needed. The other three require an application to process a malicious PKCS#12 file or TimeStamp Response."
+    ],
+    [
+      "Potential impact",
+      "CVE-2025-15467: crash, potentially remote code execution depending on platform mitigations (OpenSSL). CVE-2025-69419: one-byte out-of-bounds write, DoS. CVE-2025-69420 and CVE-2025-69421: DoS only. FIPS modules are not affected (CMS and PKCS#12 are outside the module boundary)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in the OpenSSL advisory or AEGIS records."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2025-15467: GitHub repositories including a working DoS with test container (2026-01-28) and one describing command execution (2026-02-25); unvetted. CVE-2025-69419/69420/69421: one repository each (2026-07-22), no description, unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None listed (AEGIS 2026-12-06). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-04: CVE-2025-15467 0.748 (99.5th percentile); CVE-2025-69421 0.0091 (61st); CVE-2025-69420 0.0089 (61st); CVE-2025-69419 0.0063 (52nd)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in OpenSSL 3.6.1, 3.5.5, 3.4.4, 3.3.6 and 3.0.19. 1.1.1ze and 1.0.2zn (premium support only) fix the Low issues; 1.1.1 and 1.0.2 are not affected by CVE-2025-15467. Priority: elevated for CVE-2025-15467, routine for the rest."
+    ]
+  ],
+  "affected": [
+    [
+      "Applications and mail gateways that parse untrusted S/MIME or CMS/PKCS#7 content with OpenSSL 3.0-3.6",
+      "Remote crash, potentially code execution (CVE-2025-15467)"
+    ],
+    [
+      "Container images and appliances with bundled libcrypto older than the fixed releases",
+      "Unpatched OpenSSL persists outside OS package updates"
+    ],
+    [
+      "Applications importing PKCS#12 files or verifying RFC 3161 timestamps",
+      "Denial of service from malformed files"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm OpenSSL 3.x is at 3.6.1, 3.5.5, 3.4.4, 3.3.6 or 3.0.19 (or a distribution build carrying the fixes) on systems that process untrusted CMS/S/MIME; rebuild container images with stale base layers.",
+      "Within 14 days (AEGIS recommendation)"
+    ],
+    [
+      "P3",
+      "Cover the Low-severity PKCS#12 and TimeStamp fixes in normal patching.",
+      "Within 30 days"
+    ],
+    [
+      "P3",
+      "Do not use the AEGIS 9.8 scores or descriptions for these four CVEs until the records are corrected; use the OpenSSL advisory.",
+      "-"
+    ],
+    [
+      "Note",
+      "Targets are AEGIS recommendations, not mandatory CISA deadlines; none of these CVEs is KEV-listed.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "OpenSSL advisory 20260127 (online version may be updated)"
+    ],
+    [
+      "Release date",
+      "2026-01-27"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "AEGIS records need correction (libxml2 data attached)"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "The OpenSSL advisory was read from the oss-security mailing-list copy, not openssl-library.org. The GitHub repositories, Red Hat errata and NVD pages were not opened. The AEGIS records for these four CVEs carry libxml2 data and unreliable scores. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: these are January 2026 OpenSSL bugs with fixed releases; only CVE-2025-15467 is rated High, and none is KEV-listed or reported exploited. The new alerts reflect AEGIS listing PoC repositories that are months old, and the high EPSS for CVE-2025-15467 is a probability, not evidence of exploitation. Verify that systems parsing untrusted CMS run fixed OpenSSL.",
+  "sources": [
+    {
+      "title": "OpenSSL Security Advisory 27 January 2026 (oss-security copy)",
+      "url": "https://openwall.com/lists/oss-security/2026/01/27/5"
+    },
+    {
+      "title": "OpenSSL Security Advisory 20260127 (online version; not opened)",
+      "url": "https://openssl-library.org/news/secadv/20260127.txt"
+    },
+    {
+      "title": "Red Hat RHSA-2026:82354 (listed in AEGIS; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:82354"
+    },
+    {
+      "title": "GitHub guiimoraes/CVE-2025-15467 (listed in AEGIS; not opened)",
+      "url": "https://github.com/guiimoraes/CVE-2025-15467"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-15467",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-15467"
+    }
+  ],
+  "alertIds": [
+    "a6ceeb37eb86",
+    "e0db1d1c2f47",
+    "4485e02960e8",
+    "0b3d99190f3d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-06T12:43:54Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

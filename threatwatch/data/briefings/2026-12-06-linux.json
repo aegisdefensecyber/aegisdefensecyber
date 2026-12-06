@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "Dirty Frag kernel LPE CVE-2026-43500: EPSS 94% with public Metasploit module - Threat Intelligence Update",
+  "headline": "AEGIS flagged Linux kernel CVE-2026-43500 (Dirty Frag, RxRPC page-cache write, local privilege escalation, CVSS 7.8) in the top 1% of EPSS (0.941). A Metasploit module and Exploit-DB exploits are public; it is not on CISA KEV and in-the-wild use is not confirmed. Patch kernels or disable rxrpc.",
+  "summary": "CVE-2026-43500 is the RxRPC half of the Dirty Frag disclosure of May 2026: a local, low-privileged user can make the kernel decrypt in place over page-cache pages it does not own and gain root. NVD scores it CVSS 3.1 7.8 (AV:L/PR:L). AEGIS lists a Metasploit module (exploit/linux/local/cve_2026_43500_dirty_frag, rank good) and two Exploit-DB local privilege escalation entries, and EPSS (2026-12-04) rates it 0.941, 99.8th percentile. Microsoft reported limited in-the-wild privilege escalation in May 2026 that may be associated with Dirty Frag or Copy Fail, without attributing it to this CVE. CISA KEV does not list it (AEGIS KEV data, 2026-12-06). Distribution kernel updates exist (for example AlmaLinux ALSA-2026:97040).",
+  "changes": [
+    "2026-12-06 01:18 UTC: NVD modified the CVE-2026-43500 record (AEGIS record lastModified 2026-12-06T01:18:35).",
+    "2026-12-06 12:09 UTC: AEGIS raised an EPSS alert for CVE-2026-43500: EPSS 0.941, top 1% (AEGIS EPSS data dated 2026-12-04).",
+    "No new vendor advisory, KEV addition or exploitation report was found since the previous Linux briefing (2026-12-05)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-43500 (Linux kernel rxrpc: DATA/RESPONSE packets with shared paged fragments decrypted in place). CVSS 3.1 7.8 High, CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H, source nvd@nist.gov via AEGIS record (lastModified 2026-12-06). CWE-787. Companion Dirty Frag CVE-2026-43284 (xfrm/ESP) is tracked separately."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; requires a low-privileged account or code execution on the host (or a container sharing the kernel). No user interaction."
+    ],
+    [
+      "Potential impact",
+      "Root privilege escalation by writing to page-cache pages of files the attacker cannot modify (Tenable FAQ, Microsoft). Post-compromise escalation on shared, multi-user, container and hosting systems."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft Defender (2026-05-08, updated 2026-05-14) reported limited in-the-wild privilege escalation involving su that 'may be indicative' of Dirty Frag or Copy Fail. Attribution to CVE-2026-43500 is not confirmed. AEGIS records no exploitation source."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for this CVE. No vendor or government source read states confirmed compromise via CVE-2026-43500."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes. Metasploit exploit/linux/local/cve_2026_43500_dirty_frag (rank good, disclosed 2026-05-08); Exploit-DB 52585 and 52591 (unverified, May 2026); original Dirty Frag research repository. Listed in AEGIS; repositories are unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV per AEGIS KEV data (2026-12-06); Tenable's KEV table (May 2026) and the September 2026 KEV Linux additions reported by The Hacker News do not include it. Related Copy Fail CVE-2026-31431 (KEV 2026-05-01) and Fragnesia CVE-2026-46300 (KEV 2026-10-28) are listed. VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-04 (fetched 2026-12-06): 0.941, 99.8th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed upstream (CERT/CC VU#980487, Linux kernel statement 2026-05-15: 'Already fixed'); stable fix commits are in the CVE record. Upstream fixed version not stated by the vendor; NVD configuration in AEGIS marks kernels before 6.18.29 and 6.19 to before 7.0.6 affected. Example: AlmaLinux ALSA-2026:97040 fixed in kernel 6.12.0-264.9.1.el10_3 (AEGIS data). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Multi-user Linux servers, shared hosting, CI runners and container hosts with the rxrpc module available",
+      "A local user or compromised low-privilege process gains root"
+    ],
+    [
+      "Enterprise distributions tested by Tenable (Ubuntu 24.04, RHEL 10.1, CentOS Stream 10, AlmaLinux 10, Fedora 44, openSUSE Tumbleweed)",
+      "Root escalation after any initial foothold"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every Linux host runs a distribution kernel that includes the CVE-2026-43500 fix; prioritise multi-user, CI and container hosts.",
+      "Within 7 days (AEGIS recommendation)"
+    ],
+    [
+      "P1",
+      "Where patching must wait and AFS/RxRPC is not used, block the rxrpc module (modprobe.d install rule, unload it) per distribution guidance; block AF_RXRPC sockets in container seccomp profiles.",
+      "Within 72 hours (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Hunt for unexpected su or setuid activity from unprivileged accounts and for changed system binaries; enable detection content for Dirty Frag.",
+      "Within 7 days"
+    ],
+    [
+      "Note",
+      "Targets are AEGIS recommendations, not mandatory CISA deadlines; CVE-2026-43500 is not KEV-listed.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Distribution advisories (Red Hat, Ubuntu, Debian, SUSE) for CVE-2026-43500"
+    ],
+    [
+      "Release date",
+      "Disclosed 2026-05-08; NVD record modified 2026-12-06"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None (7.8 NVD)"
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for confirmed attribution of in-the-wild activity to CVE-2026-43500"
+    ],
+    [
+      "KEV additions",
+      "Not listed; watch CISA KEV"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable (continuous kernel stable releases)"
+    ]
+  ],
+  "limitations": "The NVD page could not be opened directly; CVSS, affected ranges and dates come from the AEGIS record built from NVD. No upstream kernel advisory states a fixed version. The Red Hat bulletin, AlmaLinux advisory, Metasploit module and Exploit-DB entries were not opened. KEV status relies on AEGIS KEV data and secondary reporting. VulnCheck KEV was not checked. The EPSS value is dated 2026-12-04 and was unchanged in the previous two AEGIS editions, so the alert reflects AEGIS first flagging it rather than a new jump.",
+  "judgment": "Confirmed: CVE-2026-43500 is a local root privilege escalation with a public Metasploit module and a top-1% EPSS score, and fixed distribution kernels exist. Reported but not confirmed: Microsoft's May 2026 limited in-the-wild activity may relate to Dirty Frag or Copy Fail. It is not on CISA KEV. Treat it as a high-priority patch for any host where untrusted users or workloads run code.",
+  "sources": [
+    {
+      "title": "CERT/CC VU#980487 Dirty Frag (vendor statement: Linux kernel 'Already fixed')",
+      "url": "https://kb.cert.org/vuls/id/980487"
+    },
+    {
+      "title": "Microsoft Security Blog: Active attack - Dirty Frag Linux vulnerability expands post-compromise risk (2026-05-08)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/08/active-attack-dirty-frag-linux-vulnerability-expands-post-compromise-risk/"
+    },
+    {
+      "title": "Tenable: Dirty Frag (CVE-2026-43284, CVE-2026-43500) FAQ",
+      "url": "https://tenable.com/blog/dirty-frag-cve-2026-43284-cve-2026-43500-frequently-asked-questions-linux-kernel-lpe"
+    },
+    {
+      "title": "The Hacker News: CISA flags three Linux kernel flaws (2026-09-19)",
+      "url": "https://thehackernews.com/2026/09/cisa-flags-three-linux-kernel.html"
+    },
+    {
+      "title": "NVD CVE-2026-43500 (via AEGIS record; page not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43500"
+    },
+    {
+      "title": "Rapid7 Metasploit module cve_2026_43500_dirty_frag (listed in AEGIS; not opened)",
+      "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/local/cve_2026_43500_dirty_frag.rb"
+    },
+    {
+      "title": "AlmaLinux ALSA-2026:97040 / RHSA-2026:97040 kernel update (listed in AEGIS; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:97040"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-43500",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-43500"
+    }
+  ],
+  "alertIds": [
+    "78ae226a1220"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-06T12:43:54Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}
