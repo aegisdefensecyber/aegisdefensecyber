@@ -31,6 +31,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from .cyber_events import build_cyber_events
 
 REGIONS = ["Africa", "Asia-Pacific", "Europe", "Middle East", "North America", "Latin America", "Global"]
 CATEGORIES = ["Geopolitical", "Military", "Cybersecurity", "AI", "Critical Infrastructure", "Humanitarian",
@@ -558,6 +559,7 @@ def build(root: Path, now: datetime | None = None, write: bool = True,
     if len(demo) > 1:
         errs.append("demonstration records cannot be published alongside live records; archive or delete the demo "
                     "records (publication_status) before publishing live intelligence")
+    cyber_log = build_cyber_events(root, now, quar)
     if quarantine is not None:
         quarantine.extend(quar)
     if strict:
@@ -576,6 +578,7 @@ def build(root: Path, now: datetime | None = None, write: bool = True,
         "historical-threats.json": {**stamp, "records": [r for r in events if r["status"] == "historical"] + old_signals},
         "signals.json": {**stamp, "records": signals},
         "executive-summary.json": {**stamp, **executive_summary(events, signals, now)},
+        "cyber-events.json": cyber_log,
         "last-updated.json": {
             **stamp,
             "collected_at": now.isoformat().replace("+00:00", "Z"),
