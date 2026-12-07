@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "watch": "endpoint-email-security",
+  "watchName": "Endpoint & email security",
+  "priority": "ROUTINE",
+  "title": "Trend Micro Apex One CVE-2022-40139 enters EPSS top 10% - Threat Intelligence Update",
+  "headline": "EPSS for Trend Micro Apex One CVE-2022-40139 (rollback-package validation flaw, CVSS 7.2, needs Apex One admin console access) rose slightly to 0.037 and crossed into the top 10%. It has been on CISA KEV since 2022-09-15; nothing new was reported. Confirm the September 2022 Apex One fixes are applied.",
+  "summary": "CVE-2022-40139 lets an attacker who already controls the Apex One server administration console push an unverified rollback package to Apex One agents, which can lead to code execution on those endpoints (AEGIS record from NVD, lastModified 2026-06-17). It was patched and reported exploited in September 2022: secondary reporting quotes Trend Micro as having observed at least one active attempt of potential exploitation in the wild, and CISA added it to KEV on 2022-09-15 (AEGIS KEV data, catalog 2026.12.04). Today's AEGIS alert is driven only by EPSS: the 2026-12-06 score is 0.03719 (90.2nd percentile), up from 0.03515 (89.6th percentile) on 2026-12-04. No new vendor advisory, exploitation report or public exploit was found. This is a reminder to verify an old fix, not a new threat.",
+  "changes": [
+    "2026-12-07 00:12 UTC: AEGIS raised an EPSS alert for CVE-2022-40139 (alert af4d0473b1cc): EPSS 0.03719, 90.2nd percentile (AEGIS EPSS data dated 2026-12-06), up from 0.03515, 89.6th percentile (dated 2026-12-04).",
+    "No new Trend Micro advisory, KEV change, public exploit or exploitation report was found for CVE-2022-40139 since the previous briefing for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2022-40139, Trend Micro Apex One and Apex One as a Service rollback-mechanism improper validation (CWE-353, CWE-641). CVSS 3.1 7.2 High, CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H, source nvd@nist.gov via AEGIS record (lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, but requires high privileges: the attacker must first obtain Apex One server administration console access (NVD description)."
+    ],
+    [
+      "Potential impact",
+      "Code execution on managed Apex One agents via an unverified rollback package; an attacker who holds the console could use the security agent itself to run code across the fleet."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported in 2022: Qualys and ITPro quote Trend Micro as having observed at least one active attempt of potential exploitation in the wild. The vendor advisory itself was not opened this run."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation is confirmed by the CISA KEV listing (2022-09-15) and ENISA EUVD exploited flag (AEGIS data). No details of victims or campaigns are public; Trend Micro told SecurityWeek it was not disclosing details."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS (no Metasploit, Exploit-DB, GitHub or VulnCheck XDB entries)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: listed, dateAdded 2022-09-15, due 2022-10-06, ransomware use unknown (AEGIS KEV data, catalog 2026.12.04). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-06 (fetched 2026-12-07): 0.03719, 90.2nd percentile; previously 0.03515, 89.6th percentile (dated 2026-12-04). A small rise that crossed the top-10% alert threshold."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in September 2022 per vendor advisory 000291528 (not opened this run). Secondary reporting (Tenable, ITPro) cites Apex One 2019 on-premises Service Pack 1 server build 11092 / agent build 11088 and the Apex One SaaS August 2022 monthly patch; confirm against the vendor advisory. Priority: routine verification; urgent only for any server still below those builds."
+    ]
+  ],
+  "affected": [
+    [
+      "Trend Micro Apex One (on-premises) server and agents",
+      "An attacker holding the admin console can run code on every managed endpoint through the security product"
+    ],
+    [
+      "Trend Micro Apex One as a Service",
+      "Same rollback abuse if the SaaS console is compromised; fixed by Trend Micro in the August 2022 service update per secondary reporting"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm every Apex One on-premises server and agent is on the fixed Service Pack 1 build or later (CISA KEV entry: apply updates per vendor instructions; the federal due date of 2022-10-06 has long passed).",
+      "Within 7 days (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Restrict and audit access to the Apex One administration console: MFA, admin-network-only exposure, and review of console accounts.",
+      "Within 7 days (AEGIS recommendation)"
+    ],
+    [
+      "P3",
+      "Review Apex One logs for unexpected agent rollback or package deployment actions.",
+      "Within 30 days (AEGIS recommendation)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed (advisory 000291528 not opened this run)"
+    ],
+    [
+      "Release date",
+      "Patched and disclosed September 2022"
+    ],
+    [
+      "New CVEs",
+      "None in this alert"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None (7.2 NVD)"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reports since 2022 found"
+    ],
+    [
+      "KEV additions",
+      "Already listed since 2022-09-15"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "The Trend Micro advisory, NVD, CISA KEV and ENISA pages could not be opened this run; CVSS, KEV dates and EUVD status come from AEGIS data, and the exploitation wording and fixed builds come from 2022 secondary reporting (Qualys, ITPro, Tenable, SecurityWeek) quoting Trend Micro. VulnCheck KEV was not checked. The EPSS change is small and is a probability estimate, not evidence of new exploitation.",
+  "judgment": "Confirmed: CVE-2022-40139 has been on CISA KEV since 2022-09-15 and was patched by Trend Micro in September 2022. New today is only a small EPSS rise into the top 10%; no new exploitation, exploit code or advisory was found. Any Apex One deployment still unpatched since 2022 should be fixed now, and console access should be tightly controlled because exploitation requires it.",
+  "sources": [
+    {
+      "title": "Trend Micro advisory 000291528, Apex One September 2022 security bulletin (vendor advisory; could not be opened this run, cited via AEGIS record and secondary reporting)",
+      "url": "https://success.trendmicro.com/solution/000291528"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog: CVE-2022-40139 (via AEGIS KEV data, catalog 2026.12.04; page not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-40139"
+    },
+    {
+      "title": "Qualys ThreatPROTECT: Trend Micro patches Apex One including zero-day CVE-2022-40139 (2022-09-15)",
+      "url": "https://threatprotect.qualys.com/2022/09/15/trend-micro-patches-multiple-vulnerabilities-in-apex-one-on-premise-including-one-zero-day-cve-2022-40139"
+    },
+    {
+      "title": "ITPro: Trend Micro cautions against actively exploited Apex One RCE vulnerability (2022-09-14)",
+      "url": "https://www.itpro.com/security/369066/trend-micro-cautions-against-actively-exploited-apex-one-rce-vulnerability"
+    },
+    {
+      "title": "Tenable: CVE-2022-40139 vulnerability in Trend Micro Apex One exploited in the wild (2022-09-14)",
+      "url": "https://www.tenable.com/blog/cve-2022-40139-vulnerability-in-trend-micro-apex-one-exploited-in-the-wild"
+    },
+    {
+      "title": "SecurityWeek: Trend Micro patches another Apex One vulnerability exploited in attacks (2022-09-13)",
+      "url": "https://www.securityweek.com/trend-micro-patches-another-apex-one-vulnerability-exploited-attacks/"
+    },
+    {
+      "title": "ENISA EUVD-2022-43457 (exploited; via AEGIS record, not opened)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-43457"
+    },
+    {
+      "title": "NVD CVE-2022-40139 (via AEGIS record; page not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-40139"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-40139",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-40139"
+    }
+  ],
+  "alertIds": [
+    "af4d0473b1cc"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-07T12:48:15Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ROUTINE",
+  "title": "End-of-life D-Link DIR-600L CVE-2026-133493 command injection enters EPSS top 10% - Threat Intelligence Update",
+  "headline": "D-Link DIR-600L CVE-2026-133493 (unauthenticated OS command injection in gena.cgi, CNA CVSS 4.0 9.3) now sits just inside the EPSS top 10% (0.037). A public GitHub PoC exists, but no exploitation is reported and it is not on CISA KEV. The router is reported end-of-life; no fix is stated by the vendor, so replace it.",
+  "summary": "CVE-2026-133493, published 2026-11-20 by VulDB as CNA, is an OS command injection in genacgi_main of gena.cgi (GENA handler) in D-Link DIR-600L firmware 2.17b02, exploitable remotely without authentication (AEGIS record, lastModified 2026-11-20; NVD status Deferred). AEGIS lists one unvetted GitHub PoC repository. EPSS is unchanged at 0.03669, but its percentile moved from 89.997 to 90.023 in the 2026-12-06 data, which crossed the AEGIS top-10% alert threshold. CISA KEV does not list it (AEGIS KEV data, 2026-12-07). No D-Link advisory was found; a third-party lifecycle site reports DIR-600L reached end of life in December 2016 and no longer receives security patches. AEGIS also holds five other DIR-600L CVEs published 2026-11-15 to 2026-11-23.",
+  "changes": [
+    "2026-11-20: CVE-2026-133493 published by VulDB (AEGIS record).",
+    "2026-12-07 00:12 UTC: AEGIS raised an EPSS alert (alert 2f37a943b452): EPSS 0.03669, 90.0th percentile (AEGIS EPSS data dated 2026-12-06); the score itself is unchanged from the 2026-12-04 data (percentile 89.997).",
+    "No D-Link advisory, KEV addition or exploitation report was found. This is the first AEGIS briefing for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-133493, D-Link DIR-600L 2.17b02 gena.cgi genacgi_main OS command injection (CWE-77, CWE-78). CVSS 4.0 9.3 Critical (AV:N/AC:L/AT:N/PR:N/UI:N, E:P), source cna@vuldb.com via AEGIS record (lastModified 2026-11-20). NVD has not scored it (status Deferred)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, no user interaction (CNA vector). Exposure depends on whether the GENA/UPnP service is reachable, which is not stated by any source read."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary command execution on the router: traffic interception, botnet enrolment, pivot into the internal network."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. The CVE description says the exploit is publicly available and might be used; that is not evidence of exploitation."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No source reports compromise via this CVE."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub repository cveForge/CVE-2026-133493 (listed in AEGIS, updated 2026-11-23; unvetted, not opened)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV per AEGIS KEV data (2026-12-07). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-06 (fetched 2026-12-07): 0.03669, 90.0th percentile (0.90023); unchanged score, percentile up from 0.89997."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version: not stated by the vendor. No D-Link advisory for DIR-600L was found among the recent D-Link support announcements read. Third-party lifecycle data (endoflife.ai) reports end of life on 2016-12-01 with no security patches. Priority: replace or isolate any DIR-600L in use."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link DIR-600L routers on firmware 2.17b02 (CNA description)",
+      "Unauthenticated remote takeover of the router and of traffic passing through it"
+    ],
+    [
+      "Small offices or remote workers using legacy consumer D-Link routers",
+      "An unpatchable edge device becomes a foothold or botnet node"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Inventory for D-Link DIR-600L devices (including home-office and branch equipment) and replace them; no fixed firmware is stated by the vendor.",
+      "Within 14 days (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Until replaced, block WAN-side access to management and UPnP/GENA services and disable UPnP on the device.",
+      "Within 72 hours (AEGIS recommendation)"
+    ],
+    [
+      "P3",
+      "Track the other DIR-600L CVEs published 2026-11-15 to 2026-11-23 (CVE-2026-129353, -129354, -133495, -133993, -135416) as part of the same replacement decision.",
+      "Within 30 days"
+    ],
+    [
+      "Note",
+      "Targets are AEGIS recommendations, not mandatory CISA deadlines; CVE-2026-133493 is not KEV-listed.",
+      "-"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No D-Link advisory for DIR-600L found; watch D-Link support announcements"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-11-20"
+    ],
+    [
+      "New CVEs",
+      "Five related DIR-600L CVEs published 2026-11-15 to 2026-11-23 already in AEGIS"
+    ],
+    [
+      "Affected-version changes",
+      "None observed (2.17b02 per CNA)"
+    ],
+    [
+      "CVSS changes",
+      "None; NVD has not scored it"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported; watch botnet reporting on D-Link gena.cgi"
+    ],
+    [
+      "KEV additions",
+      "Not listed; watch CISA KEV"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable (product reported end of life)"
+    ]
+  ],
+  "limitations": "VulDB, NVD, CISA KEV and the PoC repository could not be opened; CVE details, CVSS, KEV status and PoC listing come from AEGIS data. The D-Link support announcement listing was read only in part (20 of 521 entries), so a D-Link statement on DIR-600L may exist. End-of-life status comes from a third-party site, not D-Link. VulnCheck KEV was not checked. The alert reflects a percentile shift with an unchanged EPSS score.",
+  "judgment": "Confirmed (AEGIS data): CVE-2026-133493 is an unauthenticated command injection in DIR-600L firmware 2.17b02 with a public PoC, not on CISA KEV, and no exploitation is reported. Reported by a third party, not verified with D-Link: the device has been end of life since 2016 and will not be patched. The practical response is to replace any DIR-600L still in service.",
+  "sources": [
+    {
+      "title": "D-Link US security support announcements (read in part; no DIR-600L entry among recent announcements)",
+      "url": "https://supportannouncement.us.dlink.com/"
+    },
+    {
+      "title": "CVE.org record CVE-2026-133493 (via AEGIS advisory data; not opened)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-133493"
+    },
+    {
+      "title": "VulDB 440913 / CVE-2026-133493 (CNA; via AEGIS record, not opened)",
+      "url": "https://vuldb.com/vuln/440913"
+    },
+    {
+      "title": "endoflife.ai: D-Link DIR-600L lifecycle status (third party)",
+      "url": "https://endoflife.ai/dlink-routers/DIR-600L"
+    },
+    {
+      "title": "GitHub cveForge/CVE-2026-133493 PoC (listed in AEGIS; unvetted, not opened)",
+      "url": "https://github.com/cveForge/CVE-2026-133493"
+    },
+    {
+      "title": "NVD CVE-2026-133493 (via AEGIS record; page not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133493"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-133493",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133493"
+    }
+  ],
+  "alertIds": [
+    "2f37a943b452"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-07T12:48:15Z",
+    "note": "AI-generated; published after automated quality validation, not reviewed by a person."
+  },
+  "corrections": []
+}
