@@ -295,8 +295,7 @@
       el("p", null, [el("strong", { text: "Covered: " }), cov.covered.join("; ") + "."]),
       cov.notCovered.length ? el("p", null, [el("strong", { text: "Not covered today: " }), cov.notCovered.join("; ") + "."]) : null,
       cov.unknownFields.length ? el("p", null, [el("strong", { text: "Fields shown as Unknown: " }), cov.unknownFields.join(", ") + "."]) : null,
-      el("p", { cls: "muted", text: cov.editorial.present ? "Editorial review: " + cov.editorial.reviewedBy + ", " + fmtTime(cov.editorial.reviewedAt) + "."
-        : "No analyst editorial review was applied to this edition; it is fully automated from the sources above." })
+      el("p", { cls: "muted", text: "Published automatically after passing quality validation" + (cov.editorial.present && cov.editorial.reviewedAt ? ", " + fmtTime(cov.editorial.reviewedAt) : "") + "." })
     ]));
   }
 

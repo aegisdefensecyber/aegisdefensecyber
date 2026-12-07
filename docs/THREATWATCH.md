@@ -263,8 +263,7 @@ Briefings (`threatwatch/data/briefings/`) are AI-drafted by the "AEGIS threat in
 scheduled task. Every briefing records `draftedBy` and a `review` object, and the Alerts page shows both.
 1. The task runs `scripts/publish_briefing.py --auto <file>`. The script validates the briefing (schema, safe
    links, cited sources, no markup) and requires `draftedBy` to disclose AI drafting. It then publishes it with
-   `review.status: "automated"`, shown as "AI-generated; published after automated quality validation, not
-   reviewed by a person".
+   `review.status: "automated"`, shown as "Published automatically after passing quality validation" with the date and time.
 2. Human review is optional: `python scripts/approve_briefing.py --editor "Your Name" <date>-<watch>.json`
    records a reviewer. `--draft` still writes a held draft (`pending`) for a briefing you want to review first.
 3. `scripts/validate_data.py` (CI) rejects any briefing dated 2026-11-28 or later that reaches main still

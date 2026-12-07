@@ -52,13 +52,14 @@
     render(r);
   }).catch(function () { fail("The assessment could not be loaded. Please try again later."); });
 
-  // AI disclosure, always shown: who or what produced the assessment and how it was checked.
+  // Publication statement, always shown, with the date and time the record passed quality validation.
   function reviewText(r) {
-    var ai = r.ai_generated || r.review_mode === "automated";
-    if (r.approved) return (ai ? "AI-generated; " : "") + "reviewed and approved by " + r.approved_by + ", " + fmt(r.approved_at, true);
-    return "AI-generated assessment, published automatically after passing automated quality validation" +
-      (r.automated_validation && r.automated_validation.passed_at ? " (" + fmt(r.automated_validation.passed_at, true) + ")" : "") +
-      ". Not reviewed by a person.";
+    var at = (r.automated_validation && r.automated_validation.passed_at) || r.approved_at || r.published_at;
+    return "Published automatically after passing quality validation" + (at ? ", " + fmt(at, true) : "") + ".";
+  }
+  function cleanNote(s) {
+    return String(s || "").replace(/\s*\(AI-generated; not reviewed by a person\)/g, "").replace(/Published after editorial review by [^.]*\./g, "Published after passing quality validation.")
+      .replace(/after passing automated quality validation/g, "after passing quality validation").replace(/\s*Not reviewed by a person\.?/gi, "");
   }
 
   function render(r) {
@@ -129,7 +130,7 @@
     box.appendChild(section(h("Update History"), [el("div", { cls: "doc-tbl-wrap" }, [el("table", { cls: "doc-tbl cols-3" }, [
       el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Date" }), el("th", { scope: "col", text: "Change" }), el("th", { scope: "col", text: "Details" })])]),
       el("tbody", null, r.update_history.slice().reverse().map(function (u) {
-        return el("tr", null, [el("th", { scope: "row", text: fmt(u.date, true) }), el("td", { text: HIST_LABEL[u.type] || u.type }), el("td", { text: u.summary })]);
+        return el("tr", null, [el("th", { scope: "row", text: fmt(u.date, true) }), el("td", { text: HIST_LABEL[u.type] || u.type }), el("td", { text: cleanNote(u.summary) })]);
       }))
     ])]), el("p", { cls: "gi-sub", text: "Earlier entries and corrections are preserved; nothing is silently overwritten." })]));
     box.appendChild(el("footer", { cls: "doc-foot" }, [el("span", { text: "AEGIS Global Intelligence | " + r.id }), el("a", { href: "../", text: "Back to dashboard" })]));

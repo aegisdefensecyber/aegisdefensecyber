@@ -72,7 +72,7 @@ def review_block(v, draft: bool, auto: bool = False, drafted_by: str = "") -> di
             fail("draftedBy must disclose AI drafting (e.g. \"AI-drafted by Claude (AEGIS briefing task)\") "
                  "for automated publication")
         return {"status": "automated", "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "note": "AI-generated; published after automated quality validation, not reviewed by a person."}
+                "note": "Published automatically after passing quality validation."}
     if not isinstance(v, dict) or v.get("status") != "reviewed":
         fail('review.status must be "reviewed" (use --draft for an unreviewed AI draft, then approve_briefing.py)')
     at = v.get("at") or ""

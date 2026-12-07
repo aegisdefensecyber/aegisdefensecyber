@@ -262,7 +262,7 @@ class AutoPublish(unittest.TestCase):
         rec = self.load("GI-2026-0002")
         self.assertEqual(rec["publication_status"], "published")
         self.assertEqual(rec["published_at"], "2026-11-23T12:00:00Z")
-        self.assertIn("not reviewed by a person", rec["update_history"][0]["summary"])
+        self.assertIn("after passing quality validation", rec["update_history"][0]["summary"])
         self.assertNotIn("approved_by", rec)
         self.assertEqual(self.load("GI-2026-0003")["publication_status"], "verification_pending")  # untouched
         out, errs = G.build(self.root, NOW, write=False, strict=True)
@@ -280,7 +280,7 @@ class AutoPublish(unittest.TestCase):
         A.run(self.root, NOW)
         rec = self.load("GI-2026-0001")
         self.assertEqual(rec["approved_by"], "Editor")
-        self.assertIn("editorial review by Editor", rec["update_history"][0]["summary"])
+        self.assertIn("Published after passing quality validation", rec["update_history"][0]["summary"])
 
 
 if __name__ == "__main__":

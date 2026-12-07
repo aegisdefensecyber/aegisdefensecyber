@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record a human review of AI-drafted threat intelligence briefings.
 
-    python scripts/approve_briefing.py --editor "Marcel Dera" 2026-11-28-linux.json [more files]
+    python scripts/approve_briefing.py --editor "Editor Name" 2026-11-28-linux.json [more files]
     python scripts/approve_briefing.py --list            # briefings whose review is pending
 
 Run this on the briefing's pull-request branch after reading the draft against its sources, then

@@ -15,7 +15,7 @@
   var PAGE = host.getAttribute("data-ws");
   var MAPMODE = document.documentElement.getAttribute("data-map") || "choropleth";
   var $ = function (id) { return document.getElementById(id); };
-  var LP = $("ws-l"), CP = $("ws-c"), RP = $("ws-r"), FB = $("ax-filters"), PB = $("ax-persp");
+  var HAS_L = !!$("ws-l"), LP = $("ws-l") || document.createElement("div"), CP = $("ws-c"), RP = $("ws-r") || document.createElement("div"), FB = $("ax-filters"), PB = $("ax-persp");
 
   /* ---------------- profile (personalisation, stored in this browser only) ---------------- */
   var PKEY = "aegis-ui-profile-v1", WKEY = "aegis-my-watchlist-v1";
@@ -25,9 +25,10 @@
 
   /* ---------------- shared context ---------------- */
   var subs = [], ctx = { persp: "all", sel: null, f: {} };
+  try { var sp = localStorage.getItem("aegis-ui-persp"); if (sp) ctx.persp = sp; } catch (e) { }
   AX.ctx = {
     get: function () { return ctx; },
-    set: function (p) { for (var k in p) ctx[k] = p[k]; subs.forEach(function (f) { try { f(ctx, p); } catch (err) { console.error(err); } }); },
+    set: function (p) { for (var k in p) ctx[k] = p[k]; if ("persp" in p) { try { localStorage.setItem("aegis-ui-persp", p.persp); } catch (e) { } } subs.forEach(function (f) { try { f(ctx, p); } catch (err) { console.error(err); } }); },
     on: function (f) { subs.push(f); }
   };
 
@@ -36,18 +37,17 @@
   function head(el, kicker, title) {
     clear(el);
     var ph = h("div", { cls: "ws-ph" }, [h("span", { cls: "ws-k", text: kicker }), h("h2", { text: title })]);
-    if (el === CP && PAGE !== "home" && PAGE !== "gi") {
+    if (el === CP && HAS_L && PAGE !== "home" && PAGE !== "gi") {
       var on = host.classList.contains("ws-expanded");
-      ph.appendChild(h("button", { type: "button", cls: "ax-act sm ws-exp", "aria-pressed": String(on), text: on ? "Show side panels" : "Expand workspace", on: { click: function (e) {
-        var x = host.classList.toggle("ws-expanded"); e.currentTarget.setAttribute("aria-pressed", String(x)); e.currentTarget.textContent = x ? "Show side panels" : "Expand workspace";
+      ph.appendChild(h("button", { type: "button", cls: "ax-act sm ws-exp", "aria-pressed": String(on), text: on ? "Show assessment panel" : "Expand workspace", on: { click: function (e) {
+        var x = host.classList.toggle("ws-expanded"); e.currentTarget.setAttribute("aria-pressed", String(x)); e.currentTarget.textContent = x ? "Show assessment panel" : "Expand workspace";
       } } }));
     }
     el.appendChild(ph);
   }
-  function stat(label, value, sub, cls, frac, open) {
+  function stat(label, value, sub, cls, frac) {
     var unknown = value === null || value === undefined || value === "unknown";
-    var act = typeof open === "function" && !unknown;
-    return h(act ? "button" : "div", act ? { type: "button", cls: "st st-act" + (cls ? " lv-" + cls : ""), title: "Show the records behind this number", "aria-label": label + ": " + (typeof value === "number" ? num(value) : value) + ". Show the records", on: { click: function () { open(label, value); } } } : { cls: "st" + (cls ? " lv-" + cls : "") }, [
+    return h("div", { cls: "st" + (cls ? " lv-" + cls : "") }, [
       h("span", { cls: "st-l", text: label }),
       h("span", { cls: "st-v" + (unknown ? " unk" : ""), text: unknown ? "Unknown" : (typeof value === "number" ? num(value) : value) }),
       sub ? h("span", { cls: "st-s", text: sub }) : null,
@@ -55,47 +55,27 @@
     ]);
   }
   function stats(list) { return h("div", { cls: "sts" }, list); }
-  /* Reader panel: a Quantify number (or bar) opens the records behind it at the top of the workspace. */
-  function drill(title, body, note, kicker) {
-    var old = CP.querySelector(".ws-drill"); if (old) old.remove();
-    var box = h("section", { cls: "ws-drill", tabindex: "-1", "aria-label": title }, [
-      h("div", { cls: "ws-drill-h" }, [h("div", null, [h("span", { cls: "ws-k", text: kicker || "Behind the number" }), h("h3", { text: title })]),
-        h("button", { type: "button", cls: "ax-act sm", text: "Close", on: { click: function () { box.remove(); } } })]),
-      note ? h("p", { cls: "ws-drill-n", text: note }) : null,
-      body && (!Array.isArray(body) || body.length) ? body : empty("No records behind this number in the current view.")]);
-    var ph = CP.querySelector(".ws-ph");
-    if (ph && ph.nextSibling) CP.insertBefore(box, ph.nextSibling); else CP.appendChild(box);
-    if (AX.showPane) AX.showPane("ws-c");
-    try { box.focus({ preventScroll: true }); } catch (e) { box.focus(); }
-    box.scrollIntoView({ block: "start", behavior: "smooth" });
-  }
-  function drillList(items, max) {
-    max = max || 50;
-    if (!items.length) return null;
-    return h("div", null, [items.length > max ? h("p", { cls: "muted", text: "Showing the first " + max + " of " + num(items.length) + "." }) : null].concat(items.slice(0, max)));
-  }
   function bars(obj, opts) {
     opts = opts || {};
     var keys = (opts.order ? opts.order.filter(function (k) { return obj[k] != null; }) : Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; })).slice(0, opts.max || 8), max = Math.max.apply(null, keys.map(function (k) { return obj[k]; }).concat([1]));
     return h("ul", { cls: "hb" }, keys.map(function (k) {
-      var kids = [h("span", { cls: "hb-k", text: k }), h("span", { cls: "hb-b" }, h("i", { style: { width: (obj[k] / max * 100).toFixed(0) + "%" } })), h("b", { text: num(obj[k]) })];
-      var c = opts.cls ? "lv-" + opts.cls(k) : "";
-      if (!opts.pick) return h("li", { cls: c }, kids);
-      return h("li", { cls: c }, h("button", { type: "button", cls: "hb-act", title: "Show the records", "aria-label": k + ": " + num(obj[k]) + ". Show the records", on: { click: function () { opts.pick(k); } } }, kids));
+      return h("li", { cls: opts.cls ? "lv-" + opts.cls(k) : "" }, [h("span", { cls: "hb-k", text: k }), h("span", { cls: "hb-b" }, h("i", { style: { width: (obj[k] / max * 100).toFixed(0) + "%" } })), h("b", { text: num(obj[k]) })]);
     }));
   }
   function count(arr, fn) { var o = {}; arr.forEach(function (x) { [].concat(fn(x) || []).forEach(function (k) { if (k) o[k] = (o[k] || 0) + 1; }); }); return o; }
   function empty(text, action) { return h("div", { cls: "ws-empty" }, [h("p", { text: text }), action || null]); }
   function personalizeBtn(label) { return h("button", { type: "button", cls: "ax-act", text: label || "Personalize", on: { click: openProfile } }); }
-  function table(cols, rows, onRow, selKey) {
+  function table(cols, rows, onRow, selKey, detail) {
     var tb = h("tbody");
     rows.forEach(function (r) {
+      var isSel = selKey && r.key === selKey;
       var tr = h("tr", { tabindex: onRow ? "0" : null, cls: selKey && r.key === selKey ? "sel" : "", "aria-selected": onRow ? String(!!(selKey && r.key === selKey)) : null }, r.cells.map(function (c, i) { return h(i === 0 ? "th" : "td", i === 0 ? { scope: "row" } : null, c); }));
       if (onRow) {
         tr.addEventListener("click", function (e) { if (e.target.closest("a,button")) return; onRow(r); });
         tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRow(r); } });
       }
       tb.appendChild(tr);
+      if (isSel && detail) { var d = detail(r); if (d) tb.appendChild(h("tr", { cls: "ws-detail" }, h("td", { colspan: String(cols.length) }, d))); }
     });
     return h("div", { cls: "ws-tw" }, h("table", { cls: "ws-t" + (onRow ? " pick" : "") }, [h("thead", null, h("tr", null, cols.map(function (c) { return h("th", { scope: "col", text: c }); }))), tb]));
   }
@@ -106,36 +86,22 @@
   function pct(x) { return x == null ? "Unknown" : (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
   function within(ts, hours, ref) { var t = new Date(ts).getTime(); return t && ((ref || Date.now()) - t) <= hours * 3600e3; }
 
-  /* ---------------- category tabs + filters ----------------
-     The tab row above the workspace holds each page's categories (personal perspectives were retired on 6 Dec 2026). */
-  var PERSP = { geo: [["all", "Global"]], vuln: [["all", "All"]], alert: [["all", "All Alerts"]] };
-  var setFor = { home: "geo", gi: "geo", brief: "vuln", monthly: "geo", validate: "vuln", advisories: "vuln", map: "vuln", alerts: "alert" }[PAGE] || "geo";
-  var TABS = null;
+  /* ---------------- perspective selector + filters ---------------- */
+  var PERSP = {
+    geo: [["all", "Global"], ["priority", "Priority Developments"], ["cyber", "Significant Cyber Events"]],
+    vuln: [["all", "All"], ["sector", "My Sector"], ["techs", "My Technologies"], ["vendors", "My Vendors"], ["watchlist", "My Watchlist"]],
+    alert: [["all", "All Alerts"], ["sector", "My Sector"], ["techs", "My Technologies"], ["watchlist", "My Watchlist"]]
+  };
+  var setFor = { home: "geo", gi: "geo", brief: "vuln", monthly: "vuln", validate: "vuln", advisories: "vuln", map: "vuln", alerts: "alert" }[PAGE] || "geo";
+  if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   function renderPersp() {
     if (!PB) return;
     clear(PB);
-    if (!TABS) return;
-    var key = TABS[0];
-    PB.setAttribute("role", "tablist"); PB.setAttribute("aria-label", TABS[2]);
-    TABS[1].forEach(function (o, i) {
-      var b = h("button", { type: "button", role: "tab", cls: "ps", "aria-selected": String(ctx.f[key] === o[0]), tabindex: ctx.f[key] === o[0] ? "0" : "-1", text: o[1], on: { click: function () {
-        var f = {}; for (var k in ctx.f) f[k] = ctx.f[k]; f[key] = o[0];
-        try { history.replaceState(null, "", location.pathname + location.search + "#" + TABS[3] + "=" + encodeURIComponent(o[0])); } catch (e) { }
-        renderPersp(); AX.ctx.set({ f: f, sel: null });
-      } } });
-      b.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
-        e.preventDefault(); var bs = PB.querySelectorAll(".ps"), n = bs[(i + d + bs.length) % bs.length]; n.click(); PB.querySelectorAll(".ps")[(i + d + bs.length) % bs.length].focus();
-      });
-      PB.appendChild(b);
+    PB.setAttribute("role", "tablist"); PB.setAttribute("aria-label", "Perspective");
+    PERSP[setFor].forEach(function (p) {
+      PB.appendChild(h("button", { type: "button", role: "tab", cls: "ps", "aria-selected": String(ctx.persp === p[0]), text: p[1], on: { click: function () { AX.ctx.set({ persp: p[0], sel: null }); renderPersp(); } } }));
     });
-  }
-  /* catTabs(key, [[value, label]…], aria label, default): the page's category tabs; #tab=<value> deep-links one. */
-  function catTabs(key, opts, label, def) {
-    var m = location.hash.match(/^#tab=([^&]+)/), want = m ? decodeURIComponent(m[1]) : null;
-    TABS = [key, opts, label, "tab"];
-    ctx.f[key] = opts.some(function (o) { return o[0] === want; }) ? want : (def || opts[0][0]);
-    renderPersp();
+    if (setFor !== "geo") PB.appendChild(h("button", { type: "button", cls: "ps ps-set", text: "Personalize", "aria-haspopup": "dialog", on: { click: openProfile } }));
   }
   function chips(key, opts, label) {
     var wrap = h("div", { cls: "fc", role: "group", "aria-label": label });
@@ -328,22 +294,9 @@
   var P = {};
   var CATS = [["All", "All categories"], ["Military", "Military"], ["Geopolitical", "Geopolitical"], ["Cybersecurity", "Cybersecurity"], ["Critical Infrastructure", "Infrastructure"], ["Humanitarian", "Humanitarian"]];
 
-  function isCat(e, cat) {
-    if (cat === "All") return true;
-    if (e.primary_category === cat || (e.secondary_categories || []).indexOf(cat) >= 0) return true;
-    return cat === "Cybersecurity" && (e.threatwatch_cves || []).length > 0;
-  }
-  function byPri(a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); }
-  function evTable(list) {
-    if (!list.length) return null;
-    return table(["Event", "Priority", "Evidence", "Region", "Updated"], list.slice().sort(byPri).map(function (e) {
-      return { key: e.id, cells: [[h("a", { href: L.assessment(e.id), text: e.title }), e.summary ? h("span", { cls: "ax-sub clamp", text: e.summary }) : null], badge(e.priority), e.evidence_status || "Unknown", (e.regions || []).join(", ") || "Unknown", fmtDate(e.last_substantive_update)] };
-    }));
-  }
   function geoPage(detailed) {
     D.gi().then(function (gi) {
-      catTabs("cat", CATS, "Category", "All");
-      FB.appendChild(chips("view", [["all", "All developments"], ["priority", "Priority developments"]], "View"));
+      FB.appendChild(chips("cat", CATS, "Category"));
       if (detailed) FB.appendChild(chips("kind", [["all", "Events and signals"], ["events", "Active events"], ["signals", "Emerging signals"]], "Layer"));
       var all = gi.events.concat(gi.signals);
       function scope() {
@@ -351,35 +304,37 @@
         return all.filter(function (e) {
           if (kind === "events" && gi.signals.indexOf(e) >= 0) return false;
           if (kind === "signals" && gi.events.indexOf(e) >= 0) return false;
-          if (!isCat(e, cat)) return false;
-          return ctx.f.view !== "priority" || eventMatch(e, "priority");
+          if (cat !== "All" && e.primary_category !== cat && (e.secondary_categories || []).indexOf(cat) < 0) return false;
+          return ctx.persp === "all" || eventMatch(e, ctx.persp);
         });
       }
-      function catName() { var c = ctx.f.cat || "All"; return c === "All" ? "" : (CATS.filter(function (x) { return x[0] === c; })[0] || [c, c])[1]; }
       var mapHost = h("div", { cls: "wm-host" }), listHost = h("div", { cls: "ws-sub" });
       function drawC() {
         head(CP, "Explore", detailed ? "Global event map" : "Interactive world map");
+        if (needGate(CP)) return;
+        CP.appendChild(perspNote() || h("span"));
         CP.appendChild(mapHost); CP.appendChild(listHost);
         var ev = scope();
         worldMap(mapHost, ev, ctx.sel, function (k) { AX.ctx.set({ sel: ctx.sel === k ? null : k }); });
         clear(listHost);
         var pick = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : ev;
-        pick = pick.slice().sort(byPri);
+        pick = pick.slice().sort(function (a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); });
         listHost.appendChild(h("h3", { cls: "ws-sub-h", text: ctx.sel ? "Events in " + ctx.sel : "Highest-priority events in view" }));
-        listHost.appendChild(pick.length ? table(["Event", "Priority", "Evidence", "Region", "Updated"], pick.slice(0, detailed ? 12 : 6).map(function (e) {
+        listHost.appendChild(table(["Event", "Priority", "Evidence", "Region", "Updated"], pick.slice(0, detailed ? 12 : 6).map(function (e) {
           return { key: e.id, cells: [h("a", { href: L.assessment(e.id), text: e.title }), badge(e.priority), e.evidence_status || "Unknown", (e.regions || []).join(", ") || "Unknown", fmtDate(e.last_substantive_update)] };
-        })) : empty("No active assessments in this category."));
+        })));
       }
       function drawL() {
-        var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev, cn = catName();
-        head(LP, "Understand", sel ? ctx.sel + " assessment" : cn ? cn + " assessment" : ctx.f.view === "priority" ? "Priority developments" : (detailed ? "Global assessment" : "Situation overview"));
+        var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev;
+        head(LP, "Understand", sel ? ctx.sel + " assessment" : ctx.persp === "priority" ? "Priority developments" : ctx.persp === "cyber" ? "Significant cyber events" : (detailed ? "Global assessment" : "Situation overview"));
+        if (needs(ctx.persp)) { LP.appendChild(empty("Perspective not set.", personalizeBtn())); return; }
         if (!base.length) { LP.appendChild(empty("No active assessments match this view.")); return; }
-        var top = base.slice().sort(byPri);
+        var top = base.slice().sort(function (a, b) { return (lv(b.priority).r - lv(a.priority).r) || String(b.last_substantive_update).localeCompare(String(a.last_substantive_update)); });
         var crit = top.filter(function (e) { return e.priority === "CRITICAL"; }).length, high = top.filter(function (e) { return e.priority === "HIGH"; }).length;
         var countries = {}; base.forEach(function (e) { (e.countries || []).forEach(function (c) { countries[c] = 1; }); });
         LP.appendChild(h("p", { cls: "as-lede" }, sel ?
           [h("strong", { text: base.length + " active assessment" + (base.length === 1 ? "" : "s") }), " name " + ctx.sel + ". Highest priority: " + lv(top[0].priority).t + "."] :
-          ["AEGIS is tracking ", h("strong", { text: base.length + (cn ? " " + cn.toLowerCase() : "") + " events and signals" }), " across " + Object.keys(countries).length + " countries: " + crit + " critical, " + high + " high. " + base.filter(function (e) { return e.trend === "Escalating"; }).length + " are escalating."]));
+          ["AEGIS is tracking ", h("strong", { text: base.length + " events and signals" }), " across " + Object.keys(countries).length + " countries: " + crit + " critical, " + high + " high. " + base.filter(function (e) { return e.trend === "Escalating"; }).length + " are escalating."]));
         LP.appendChild(sec("Key developments", h("ul", { cls: "as-list" }, top.slice(0, detailed ? 5 : 3).map(function (e) { return h("li", null, [badge(e.priority), " ", h("a", { href: L.assessment(e.id), text: e.title })]); }))));
         var why = (top[0].priority_rationale || top[0].impact_assessment || "Not established.").replace(/^[A-Z]+:\s*/, "");
         LP.appendChild(sec("Why it matters", h("p", { text: why.charAt(0).toUpperCase() + why.slice(1) })));
@@ -389,7 +344,7 @@
             var t = byReg[r].slice().sort(function (a, b) { return lv(b.priority).r - lv(a.priority).r; })[0];
             return h("li", null, [h("strong", { text: r + " (" + byReg[r].length + "): " }), t.title]);
           }))));
-          if (!cn) [["Geopolitical and military", ["Military", "Geopolitical"]], ["Cybersecurity", ["Cybersecurity"]], ["Infrastructure", ["Critical Infrastructure"]]].forEach(function (g) {
+          [["Geopolitical and military", ["Military", "Geopolitical"]], ["Cybersecurity", ["Cybersecurity"]], ["Infrastructure", ["Critical Infrastructure"]]].forEach(function (g) {
             var x = top.filter(function (e) { return g[1].indexOf(e.primary_category) >= 0; });
             LP.appendChild(sec(g[0], x.length ? h("p", { text: x.length + " event(s). Leading: " + x[0].title + "." }) : h("p", { cls: "muted", text: "No active assessment in this view." })));
           });
@@ -399,37 +354,29 @@
         LP.appendChild(sec(detailed ? "Strategic outlook: what to watch" : "What to watch", h("ul", { cls: "as-list" }, (top[0].reassessment_triggers || []).slice(0, 3).map(function (t) { return h("li", { text: t }); }))));
       }
       function drawR() {
-        var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev, cn = catName();
-        head(RP, "Quantify", sel ? ctx.sel + " metrics" : cn ? cn + " metrics" : ctx.f.view === "priority" ? "Priority development metrics" : (detailed ? "Global threat statistics" : "Global security metrics"));
+        var ev = scope(), sel = ctx.sel ? (byCountry(ev)[ctx.sel] || { ev: [] }).ev : null, base = sel || ev;
+        head(RP, "Quantify", sel ? ctx.sel + " metrics" : ctx.persp === "priority" ? "Priority development metrics" : ctx.persp === "cyber" ? "Cyber event metrics" : (detailed ? "Global threat statistics" : "Global security metrics"));
+        if (needs(ctx.persp)) { RP.appendChild(empty("Unknown until your perspective is set.")); return; }
         var countries = {}; base.forEach(function (e) { (e.countries || []).forEach(function (c) { countries[c] = 1; }); });
         var ref = new Date(gi.last.generated_at || Date.now()).getTime();
         var tot = Math.max(1, base.length);
         var pr = count(base, function (e) { return lv(e.priority).t; });
-        var scopeNote = sel ? "naming " + ctx.sel : (cn || "all categories");
-        function show(fn, note) { return function (label) { drill(label + " · " + scopeNote, evTable(base.filter(fn)), note); }; }
-        var esc = function (e) { return e.trend === "Escalating"; }, fresh = function (e) { return within(e.last_substantive_update || e.published_at, 24, ref); };
         RP.appendChild(stats([
-          stat("Active events", base.length, scopeNote, null, null, show(function () { return true; })),
-          stat("Critical priority", pr.Critical || 0, null, "crit", (pr.Critical || 0) / tot, show(function (e) { return e.priority === "CRITICAL"; })),
-          stat("High priority", pr.High || 0, null, "high", (pr.High || 0) / tot, show(function (e) { return e.priority === "HIGH"; })),
-          stat("Countries affected", Object.keys(countries).length, null, null, null, function (label) {
-            var bc = {}; base.forEach(function (e) { (e.countries || []).forEach(function (c) { (bc[c] = bc[c] || []).push(e); }); });
-            drill(label + " · " + scopeNote, drillList(Object.keys(bc).sort(function (a, b) { return bc[b].length - bc[a].length || a.localeCompare(b); }).map(function (c) {
-              return h("details", { cls: "ws-dd" }, [h("summary", null, [h("strong", { text: c }), " · " + bc[c].length + " event" + (bc[c].length === 1 ? "" : "s")]), evTable(bc[c])]);
-            }), 80), "Select a country to see its events.");
-          }),
-          stat("Escalating", base.filter(esc).length, "trend reported in the assessment", "high", base.filter(esc).length / tot, show(esc)),
-          stat("New or updated, 24 h", base.filter(fresh).length, "against the reporting time", null, null, show(fresh))
+          stat("Active events", base.length, sel ? "naming " + ctx.sel : (ctx.f.cat && ctx.f.cat !== "All" ? ctx.f.cat : "all categories")),
+          stat("Critical priority", pr.Critical || 0, null, "crit", (pr.Critical || 0) / tot),
+          stat("High priority", pr.High || 0, null, "high", (pr.High || 0) / tot),
+          stat("Countries affected", Object.keys(countries).length),
+          stat("Escalating", base.filter(function (e) { return e.trend === "Escalating"; }).length, "trend reported in the assessment", "high", base.filter(function (e) { return e.trend === "Escalating"; }).length / tot),
+          stat("New or updated, 24 h", base.filter(function (e) { return within(e.last_substantive_update || e.published_at, 24, ref); }).length, "against the reporting time")
         ]));
-        RP.appendChild(sec("Priority distribution", bars(pr, { order: ["Critical", "High", "Moderate", "Low"], cls: function (k) { return { Critical: "crit", High: "high", Moderate: "mod", Low: "low" }[k] || "unk"; },
-          pick: function (k) { drill(k + " priority · " + scopeNote, evTable(base.filter(function (e) { return lv(e.priority).t === k; }))); } })));
-        RP.appendChild(sec("By region", bars(count(base, function (e) { return e.regions; }), { pick: function (k) { drill(k + " · " + scopeNote, evTable(base.filter(function (e) { return (e.regions || []).indexOf(k) >= 0; }))); } })));
+        RP.appendChild(sec("Priority distribution", bars(pr, { order: ["Critical", "High", "Moderate", "Low"], cls: function (k) { return { Critical: "crit", High: "high", Moderate: "mod", Low: "low" }[k] || "unk"; } })));
+        RP.appendChild(sec("By region", bars(count(base, function (e) { return e.regions; }))));
         if (detailed) {
-          RP.appendChild(sec("By category", bars(count(base, function (e) { return e.primary_category; }), { pick: function (k) { drill(k + " · " + scopeNote, evTable(base.filter(function (e) { return e.primary_category === k; }))); } })));
-          RP.appendChild(sec("Evidence confidence", bars(count(base, function (e) { return e.evidence_status || "Unknown"; }), { pick: function (k) { drill("Evidence: " + k + " · " + scopeNote, evTable(base.filter(function (e) { return (e.evidence_status || "Unknown") === k; }))); } })));
-          RP.appendChild(sec("Escalation trend", bars(count(base, function (e) { return e.trend || "Unknown"; }), { pick: function (k) { drill("Trend: " + k + " · " + scopeNote, evTable(base.filter(function (e) { return (e.trend || "Unknown") === k; }))); } })));
+          RP.appendChild(sec("By category", bars(count(base, function (e) { return e.primary_category; }))));
+          var ev2 = count(base, function (e) { return e.evidence_status || "Unknown"; });
+          RP.appendChild(sec("Evidence confidence", bars(ev2)));
+          RP.appendChild(sec("Escalation trend", bars(count(base, function (e) { return e.trend || "Unknown"; }))));
         }
-        RP.appendChild(h("p", { cls: "ws-src", text: "Select any number or bar to read the records behind it." }));
       }
       AX.ctx.on(function () { drawL(); drawC(); drawR(); });
       drawL(); drawC(); drawR();
@@ -443,8 +390,8 @@
     Promise.all([D.latest(), D.sigCves(7), prepVuln(), AX.opt("threatwatch/data/cves/epss.json", { scores: {} })]).then(function (r) {
       var lt = r[0], list = r[1], epss = r[3].scores || {}, today = lt.edition, byId = {};
       (lt.cves || []).forEach(function (c) { byId[c.cve] = c; });
-      catTabs("pri", [["all", "All priorities"], ["Emergency", "Act now"], ["Urgent", "High priority"], ["Routine", "Routine"]], "Priority");
       FB.appendChild(chips("win", [["7", "Last 7 editions"], ["1", "Today's edition"]], "Window"));
+      FB.appendChild(chips("pri", [["all", "All priorities"], ["Emergency", "Act now"], ["Urgent", "High priority"], ["Routine", "Routine"]], "Priority"));
       function rows() {
         var m = vulnMatcher(ctx.persp);
         return list.filter(function (c) {
@@ -461,11 +408,11 @@
         var rs = rows();
         if (!rs.length) { CP.appendChild(empty("No prioritized vulnerabilities match this view.")); return; }
         CP.appendChild(table(["CVE", "Product", "Priority", "CVSS", "EPSS", "Exploitation", "Fix", "Edition", "Actions"], rs.map(function (c) {
-          return { key: c.id, cells: [h("span", { cls: "mono", text: c.id }), c.label || "Unknown", badge(c.priority), c.cvss != null ? String(c.cvss) : "Unknown", pct(c.epss != null ? c.epss : (epss[c.id] || [])[0]),
+          return { key: c.id, cells: [h("a", { cls: "mono", href: L.validate(c.id), text: c.id, data: { rec: "cve", id: c.id } }), c.label || "Unknown", badge(c.priority), c.cvss != null ? String(c.cvss) : "Unknown", pct(c.epss != null ? c.epss : (epss[c.id] || [])[0]),
             c.kev ? "Confirmed (CISA KEV)" : c.itw.length ? "Reported in the wild" : c.poc ? "Public PoC" : "Not confirmed", c.fix === true || c.fix === "available" ? "Available" : c.fix ? String(c.fix) : "Unknown",
             c.edition === today ? "Today" : fmtDate(c.edition), h("a", { cls: "ax-act sm", href: L.investigate(c.id, "brief"), text: "Investigate" })] };
         }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel));
-        CP.appendChild(h("p", { cls: "ws-pg", text: "Select a row to update the assessment and metrics. The complete printable brief is in the Full daily brief tab." }));
+        CP.appendChild(h("p", { cls: "ws-pg", text: "Select a row to show that vulnerability's metrics on the right; select a CVE number to open its full record. The printable brief is in the Full daily brief tab." }));
       }
       function drawL() {
         head(LP, "Understand", ctx.sel ? ctx.sel : "Today's assessment");
@@ -480,32 +427,16 @@
         head(RP, "Quantify", ctx.sel ? "Vulnerability metrics" : "Daily metrics");
         if (ctx.sel) { cveMetrics(RP, ctx.sel); return; }
         var c = (lt.executive && lt.executive.counts) || {}, rs = rows();
-        var vend = {}; rs.forEach(function (x) { var v = (x.label || "").split(" ")[0]; if (v) (vend[v] = vend[v] || []).push(x); });
-        var todays = list.filter(function (x) { return x.edition === today; });
-        function cveRows(arr) {
-          if (!arr.length) return null;
-          return table(["CVE", "Product", "Priority", "Exploitation", "Edition"], arr.map(function (x) {
-            return { key: x.id, cells: [h("span", { cls: "mono", text: x.id }), [h("span", { text: x.label || "Unknown" }), x.why ? h("span", { cls: "ax-sub clamp", text: x.why }) : null], badge(x.priority),
-              x.kev ? "Confirmed (CISA KEV)" : x.itw.length ? "Reported in the wild" : x.poc ? "Public PoC" : "Not confirmed", x.edition === today ? "Today" : fmtDate(x.edition)] };
-          }), function (row) { AX.ctx.set({ sel: row.key }); LP.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
-        }
-        function show(arr, note) { return function (label) { drill(label, cveRows(arr), note || "Select a row for the full assessment."); }; }
-        var confirmed = rs.filter(function (x) { return x.kev || x.itw.length; }), emerging = rs.filter(function (x) { return !x.kev && !x.itw.length && x.poc; });
+        var vend = {}; rs.forEach(function (x) { vend[(x.label || "").split(" ")[0]] = 1; });
         RP.appendChild(stats([
-          stat("Newly prioritized CVEs", rs.length, ctx.f.win === "1" ? "today's edition" : "last 7 editions", null, null, show(rs)),
-          stat("New CISA KEV entries", c.kevAdded, "this edition", "crit", null, show(todays.filter(function (x) { return x.kev && x.kevDate === today; }), "CVEs CISA added to KEV for this edition.")),
-          stat("Act-now (emergency)", c.emergency, "confirmed exploitation + severe exposure", "crit", null, show(todays.filter(function (x) { return x.priority === "Emergency"; }))),
-          stat("High priority (urgent)", c.urgent, null, "high", null, show(todays.filter(function (x) { return x.priority === "Urgent"; }))),
-          stat("Confirmed exploitation", confirmed.length, "in the table", null, null, show(confirmed)),
-          stat("Emerging (public PoC, not exploited)", emerging.length, null, "mod", null, show(emerging)),
-          stat("Material changes", c.materialChanges, null, null, null, function (label) {
-            drill(label, (lt.changes || []).length ? h("ul", { cls: "as-list" }, lt.changes.map(function (x) { return h("li", null, [h("span", { cls: "mono", text: x.cve }), " " + x.detail]); })) : null);
-          }),
-          stat("Affected vendors", Object.keys(vend).length, null, null, null, function (label) {
-            drill(label, drillList(Object.keys(vend).sort(function (a, b) { return vend[b].length - vend[a].length || a.localeCompare(b); }).map(function (v) {
-              return h("details", { cls: "ws-dd" }, [h("summary", null, [h("strong", { text: v }), " · " + vend[v].length + " CVE" + (vend[v].length === 1 ? "" : "s")]), cveRows(vend[v])]);
-            }), 80));
-          })
+          stat("Newly prioritized CVEs", rs.length, ctx.f.win === "1" ? "today's edition" : "last 7 editions"),
+          stat("New CISA KEV entries", c.kevAdded, "this edition", "crit"),
+          stat("Act-now (emergency)", c.emergency, "confirmed exploitation + severe exposure", "crit"),
+          stat("High priority (urgent)", c.urgent, null, "high"),
+          stat("Confirmed exploitation", rs.filter(function (x) { return x.kev || x.itw.length; }).length, "in the table"),
+          stat("Emerging (public PoC, not exploited)", rs.filter(function (x) { return !x.kev && !x.itw.length && x.poc; }).length, null, "mod"),
+          stat("Material changes", c.materialChanges),
+          stat("Affected vendors", Object.keys(vend).filter(Boolean).length)
         ]));
         RP.appendChild(h("p", { cls: "ws-src", text: "Edition " + fmtDate(lt.edition) + " · " + (lt.updateSlot || "") + " ET update · sources: " + (lt.sources || []).map(function (s) { return s.name; }).join(", ") }));
       }
@@ -547,204 +478,64 @@
     });
   }
 
-  /* ---------------- Monthly Summary ----------------
-     Category tabs (Cybersecurity by default). The strategic assessment summarises the last 30 days in two sections,
-     United States and Global. The Cybersecurity tab is built on the curated cyber event log
-     (global-intelligence/data/cyber-events.json): every event is marked Confirmed or Unconfirmed and cites its
-     sources, so readers can weigh the evidence themselves. The CISA KEV month analysis follows below it. */
-  var MCATS = [["Cybersecurity", "Cybersecurity"], ["Military", "Military"], ["Geopolitical", "Geopolitical"], ["Critical Infrastructure", "Infrastructure"], ["Humanitarian", "Humanitarian"], ["All", "All categories"]];
-  function stPill(st, text) { return h("span", { cls: "ce-st ce-" + st, text: text || (st === "confirmed" ? "Confirmed" : "Unconfirmed") }); }
+  /* ---------------- Monthly Summary ---------------- */
   P.monthly = function () {
-    Promise.all([D.monthly(), D.gi(), AX.opt("global-intelligence/data/cyber-events.json", { events: [] })]).then(function (R) {
-      var idx = R[0], gi = R[1], CE = R[2] || { events: [] };
+    D.monthly().then(function (idx) {
       var months = idx.months || [];
       var def = (location.hash.match(/^#(\d{4}-\d{2})$/) || [])[1] || (months.filter(function (m) { return m.complete; })[0] || months[0] || {}).month;
-      catTabs("cat", MCATS, "Category", "Cybersecurity");
-      FB.appendChild(chips("month", months.slice(0, 6).map(function (m) { return [m.month, fmtDate(m.month + "-15").replace(/ \d+,/, "") + (m.complete ? "" : " (in progress)")]; }).sort(function (a, b) { return a[0] === def ? -1 : b[0] === def ? 1 : 0; }), "KEV month"));
+      FB.appendChild(chips("month", months.slice(0, 6).map(function (m) { return [m.month, fmtDate(m.month + "-15").replace(/ \d+,/, "") + (m.complete ? "" : " (in progress)")]; }).sort(function (a, b) { return a[0] === def ? -1 : b[0] === def ? 1 : 0; }), "Month"));
       ctx.f.month = ctx.f.month || def;
       var cache = {};
       function month(m) { if (!cache[m]) cache[m] = AX.opt("threatwatch/data/monthly/" + m + ".json"); return cache[m]; }
       function prevOf(m) { var i = months.map(function (x) { return x.month; }).indexOf(m); return months[i + 1] && months[i + 1].month; }
-
-      /* ---- the 30-day window and its items ---- */
-      var now = new Date(), end = now.toISOString().slice(0, 10), start = new Date(now.getTime() - 30 * 864e5).toISOString().slice(0, 10);
-      var winLabel = fmtDate(start) + " – " + fmtDate(end);
-      var cyber = (CE.events || []).filter(function (e) { return e.date >= start && e.date <= end; }).map(function (e) {
-        return { kind: "log", id: e.id, date: e.date, title: e.title, summary: e.summary, st: e.status, basis: e.status_basis, us: e.region === "US", sector: e.sector, type: e.type, actor: e.actor, countries: e.countries, sources: e.sources, cat: "Cybersecurity" };
-      });
-      var giAll = gi.events.concat(gi.signals).filter(function (e) {
-        var d = String(e.event_date || "").slice(0, 10), u = String(e.last_substantive_update || e.published_at || "").slice(0, 10);
-        return (d >= start && d <= end) || (u >= start && u <= end);
-      }).map(function (e) {
-        return { kind: "gi", id: e.id, date: String(e.last_substantive_update || e.event_date || "").slice(0, 10), title: e.title, summary: e.summary, st: e.evidence_status === "Confirmed" ? "confirmed" : "unconfirmed",
-          evidence: e.evidence_status, basis: "AEGIS assessment, evidence: " + (e.evidence_status || "Unknown"), us: (e.countries || [])[0] === "United States", priority: e.priority, rec: e,
-          countries: e.countries, cat: e.primary_category, cats: [e.primary_category].concat(e.secondary_categories || []), cves: (e.threatwatch_cves || []).length };
-      });
-      function items(cat) {
-        if (cat === "Cybersecurity") return cyber.slice();
-        var g = giAll.filter(function (x) { return cat === "All" || x.cats.indexOf(cat) >= 0; });
-        return cat === "All" ? cyber.concat(g.filter(function (x) { return x.cats.indexOf("Cybersecurity") < 0 && !x.cves; })) : g;
-      }
-      function giCyber() { return giAll.filter(function (x) { return x.cats.indexOf("Cybersecurity") >= 0 || x.cves; }); }
-      function byDate(a, b) { return String(b.date).localeCompare(String(a.date)) || String(a.title).localeCompare(String(b.title)); }
-      function catLabel(c) { return (MCATS.filter(function (x) { return x[0] === c; })[0] || [c, c])[1]; }
-
-      /* ---- one event, read in full ---- */
-      function readEvent(x) {
-        var kids = [
-          h("div", { cls: "ce-meta" }, [stPill(x.st, x.kind === "gi" ? (x.evidence || "Unknown") : null), x.priority ? badge(x.priority) : null, h("span", { cls: "muted", text: fmtDate(x.date) + " · " + (x.us ? "United States" : "Global") + (x.countries && x.countries.length && x.countries.join() !== "United States" ? " · " + x.countries.join(", ") : "") })]),
-          h("p", { cls: "ce-sum", text: x.summary || "No summary." }),
-          h("dl", { cls: "ce-dl" }, [
-            h("dt", { text: x.st === "confirmed" ? "Confirmed by" : "Status" }), h("dd", { text: x.basis || "Not stated" }),
-            x.sector ? h("dt", { text: "Sector · type" }) : null, x.sector ? h("dd", { text: x.sector + " · " + x.type }) : null,
-            x.actor ? h("dt", { text: "Actor" }) : null, x.actor ? h("dd", { text: x.actor }) : null
-          ])
-        ];
-        if (x.sources) kids.push(h("div", { cls: "ce-src" }, [h("strong", { text: "Sources: " })].concat(x.sources.map(function (s2, i) { return h("span", null, [i ? " · " : "", h("a", { href: s2.url, rel: "noopener noreferrer", target: "_blank", text: s2.publisher, title: s2.title })]); }))));
-        if (x.kind === "gi") kids.push(h("p", null, h("a", { cls: "ax-act sm", href: L.assessment(x.id), text: "Full AEGIS assessment" })));
-        drill(x.title, h("div", { cls: "ce-read" }, kids), null, x.kind === "gi" ? "AEGIS assessment" : "Cyber event");
-      }
-      function evLink(x) { return h("a", { href: x.kind === "gi" ? L.assessment(x.id) : "#", role: x.kind === "gi" ? null : "button", cls: "linkish", text: x.title, on: { click: function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); readEvent(x); } } }); }
-      function evList(arr, max) {
-        return h("ul", { cls: "as-list ce-list" }, arr.slice(0, max || arr.length).map(function (x) {
-          return h("li", null, [h("span", { cls: "ce-d", text: fmtDate(x.date).replace(/, \d{4}$/, "") }), " ", stPill(x.st, x.kind === "gi" ? x.evidence : null), " ", evLink(x)]);
-        }));
-      }
-      function evTableM(arr) {
-        if (!arr.length) return null;
-        return h("div", { cls: "ce-tbl" }, table(["Date", "Event", "Status", "Sector", "Sources"], arr.slice().sort(byDate).map(function (x) {
-          return { key: x.id, cells: [h("span", { cls: "nowrap", text: fmtDate(x.date).replace(/, \d{4}$/, "") }), [evLink(x), h("span", { cls: "ax-sub clamp", text: x.summary || "" })],
-            [stPill(x.st, x.kind === "gi" ? x.evidence : null), h("span", { cls: "ax-sub", text: x.us ? "United States" : "Global" })],
-            x.sector ? [h("span", { text: x.sector }), h("span", { cls: "ax-sub", text: x.type })] : (x.cat || "Unknown"),
-            x.sources ? h("span", { cls: "ce-srcs" }, x.sources.slice(0, 3).map(function (s2) { return h("a", { href: s2.url, rel: "noopener noreferrer", target: "_blank", text: s2.publisher, title: s2.title }); })) : h("a", { href: L.assessment(x.id), text: "Assessment" })] };
-        }), function (row) { var x = arr.filter(function (y) { return y.id === row.key; })[0]; if (x) readEvent(x); }));
-      }
-      function showList(title, arr, note) { drill(title, evTableM(arr), note || "Select an event to read it in full, with its sources."); }
-      function tally(arr, fn) { var o = count(arr, fn), k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); return k.slice(0, 3).map(function (x) { return x + " (" + o[x] + ")"; }).join(", "); }
-
       function draw() {
-        var cat = ctx.f.cat || "Cybersecurity", m = ctx.f.month, pm = prevOf(m), its = items(cat).sort(byDate), cl = catLabel(cat);
-        var us = its.filter(function (x) { return x.us; }), gl = its.filter(function (x) { return !x.us; });
-        var conf = its.filter(function (x) { return x.st === "confirmed"; }), unc = its.filter(function (x) { return x.st !== "confirmed"; });
-        var withKev = cat === "Cybersecurity" || cat === "All";
-        Promise.all([withKev ? month(m) : Promise.resolve(null), withKev && pm ? month(pm) : Promise.resolve(null)]).then(function (r) {
-          var cur = r[0], prev = r[1], pv = {};
-          ((prev && prev.metrics) || []).forEach(function (x) { pv[x.id] = x.value; });
-          var kevs = (cur && cur.events) || [];
-
-          /* ---- left: strategic assessment, last 30 days, United States and Global ---- */
-          head(LP, "Understand", "Strategic assessment · " + cl);
-          LP.appendChild(h("p", { cls: "as-kick", text: "Last 30 days · " + winLabel }));
-          if (!its.length) LP.appendChild(empty("No " + cl.toLowerCase() + " events recorded in the last 30 days."));
-          else if (cat === "Cybersecurity") LP.appendChild(h("p", { cls: "as-lede" }, [h("strong", { text: its.length + " cyber events" }), " logged: " + conf.length + " confirmed by the affected organisation or an authority, " + unc.length + " unconfirmed (claimed by attackers or reported from unnamed sources). " + us.length + " in the United States, " + gl.length + " elsewhere. Most-reported sectors: " + tally(its, function (x) { return x.sector; }) + ". Most common types: " + tally(its, function (x) { return x.type; }) + "."]));
-          else LP.appendChild(h("p", { cls: "as-lede" }, [h("strong", { text: its.length + (cat === "All" ? " events" : " " + cl.toLowerCase() + " events") }), " assessed or updated: " + conf.length + " with confirmed evidence, " + unc.length + " reported but not confirmed. " + us.length + " centred on the United States, " + gl.length + " elsewhere." + (cat === "All" ? " Includes " + cyber.length + " cyber events from the event log." : "")]));
-          function region(title, arr, key) {
-            var body = arr.length ? [evList(arr, 8), arr.length > 8 ? h("button", { type: "button", cls: "ax-act sm", text: "Show all " + arr.length, on: { click: function () { showList(title + " · " + cl + " · last 30 days", arr); } } }) : null] : [h("p", { cls: "muted", text: "No events recorded in this window." })];
-            LP.appendChild(sec(title + " (" + arr.length + ")", h("div", null, body), "ce-reg ce-" + key));
-          }
-          region("United States", us, "us");
-          region("Global", gl, "gl");
-          if (cat === "Cybersecurity") {
-            var gc = giCyber();
-            if (gc.length) LP.appendChild(sec("In-depth AEGIS assessments", h("ul", { cls: "as-list" }, gc.sort(byDate).slice(0, 6).map(function (x) { return h("li", null, [badge(x.priority), " ", h("a", { href: L.assessment(x.id), text: x.title })]); }))));
-            LP.appendChild(sec("How to read this", h("p", { cls: "muted", text: "Confirmed: acknowledged by the affected organisation, or by a government or regulatory authority. Unconfirmed: claimed by a threat actor, reported only from anonymous sources, or not yet acknowledged. Every event links its sources so you can judge for yourself." })));
-          }
-          if (withKev && cur) {
-            var deltas = (cur.metrics || []).filter(function (x) { return pv[x.id] != null && typeof x.value === "number"; }).map(function (x) {
-              var d = x.value - pv[x.id]; return h("li", null, [h("strong", { text: x.label + ": " }), x.value + " (" + (d > 0 ? "+" : "") + d + " vs " + pm + ")"]);
-            });
-            LP.appendChild(sec("Exploited vulnerabilities · " + fmtDate(m + "-15").replace(/ \d+,/, ""), deltas.length ? h("ul", { cls: "as-list" }, deltas) : h("p", { cls: "muted", text: "No previous month to compare." })));
-          }
-
-          /* ---- centre ---- */
-          head(CP, "Explore", cat === "Cybersecurity" ? "Cyber events and trends" : cl + " events and trends");
-          var local = { reg: "all", st: "all" };
-          var logHost = h("div");
-          function fbtn(key, val, text) { return h("button", { type: "button", cls: "fcb", "aria-pressed": String(local[key] === val), text: text, on: { click: function (e) { local[key] = val; e.currentTarget.parentNode.querySelectorAll(".fcb").forEach(function (b2) { b2.setAttribute("aria-pressed", String(b2 === e.currentTarget)); }); drawLog(); } } }); }
-          function drawLog() {
-            clear(logHost);
-            var arr = its.filter(function (x) { return (local.reg === "all" || (local.reg === "us") === x.us) && (local.st === "all" || (local.st === "confirmed") === (x.st === "confirmed")); });
-            logHost.appendChild(arr.length ? evTableM(arr) : empty("No events match these filters."));
-          }
-          CP.appendChild(h("h3", { cls: "ws-sub-h", text: (cat === "Cybersecurity" ? "Cyber event log" : cl + " events") + " · last 30 days (" + its.length + ")" }));
-          CP.appendChild(h("div", { cls: "ce-filters" }, [
-            h("div", { cls: "fc", role: "group", "aria-label": "Region" }, [h("span", { cls: "fc-l", text: "Region" }), fbtn("reg", "all", "All"), fbtn("reg", "us", "United States"), fbtn("reg", "gl", "Global")]),
-            h("div", { cls: "fc", role: "group", "aria-label": "Status" }, [h("span", { cls: "fc-l", text: "Status" }), fbtn("st", "all", "All"), fbtn("st", "confirmed", "Confirmed"), fbtn("st", "unconfirmed", "Unconfirmed")])
-          ]));
-          CP.appendChild(logHost); drawLog();
-          if (its.length) {
-            var wk = {}; its.forEach(function (x) { var t = (new Date(x.date + "T12:00:00Z") - new Date(start + "T00:00:00Z")) / 864e5; var k = "Wk " + Math.min(5, Math.max(1, Math.ceil((t + 0.01) / 7))); wk[k] = (wk[k] || 0) + 1; });
-            var wks = ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"];
-            CP.appendChild(h("div", { cls: "ch-grid" }, [
-              h("figure", { cls: "ch" }, [h("figcaption", { text: "Events per week, last 30 days" }), AX.bars(wks.map(function (k) { return wk[k] || 0; }), wks, { label: "Events per week" })]),
-              h("figure", { cls: "ch" }, [h("figcaption", { text: cat === "Cybersecurity" ? "Events by sector" : "Events by category" }), bars(count(its, function (x) { return cat === "Cybersecurity" ? x.sector : x.cat; }), { max: 8, pick: function (k) { showList(k + " · last 30 days", its.filter(function (x) { return (cat === "Cybersecurity" ? x.sector : x.cat) === k; })); } })])
-            ]));
-          }
-          if (withKev && cur) {
-            CP.appendChild(h("h3", { cls: "ws-sub-h ce-kevh", text: "Exploited vulnerabilities (CISA KEV) · " + fmtDate(m + "-15").replace(/ \d+,/, "") }));
-            var g = h("div", { cls: "ch-grid" });
-            var ms = months.slice().reverse();
-            g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV additions by month" }), AX.bars(ms.map(function (x) { return x.kevAdded; }), ms.map(function (x) { return x.month.slice(5) + (x.complete ? "" : "*"); }), { label: "KEV additions by month", hiLast: true })]));
-            var kw = {}; kevs.forEach(function (e) { var d = +e.date.slice(8); var k = "Wk " + Math.min(5, Math.ceil(d / 7)); kw[k] = (kw[k] || 0) + 1; });
-            var kws = ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"];
-            g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV additions per week of the month" }), AX.bars(kws.map(function (k) { return kw[k] || 0; }), kws, { label: "KEV additions per week" })]));
-            CP.appendChild(g);
-            var vend = count(kevs, function (e) { return e.vendor; });
-            CP.appendChild(h("div", { cls: "ch-grid" }, [h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV vendor distribution" }), bars(vend, { max: 8, pick: function (k) { drill(k + " · KEV " + m, kevTable(kevs.filter(function (e) { return e.vendor === k; }))); } })]),
-              h("figure", { cls: "ch" }, [h("figcaption", { text: "Known ransomware use" }), bars(count(kevs, rw), { pick: function (k) { drill("Ransomware use: " + k + " · KEV " + m, kevTable(kevs.filter(function (e) { return rw(e) === k; }))); } })])]));
-            CP.appendChild(h("h3", { cls: "ws-sub-h", text: "Exploited vulnerabilities added in the month" }));
-            CP.appendChild(kevTable(kevs.slice().reverse().slice(0, 25)) || empty("No KEV additions this month."));
-          }
-
-          /* ---- right: every number opens its records ---- */
-          head(RP, "Quantify", cat === "Cybersecurity" ? "Cyber metrics · 30 days" : cl + " metrics · 30 days");
-          function show(fn, t) { return function (label) { showList((t || label) + " · last 30 days", its.filter(fn)); }; }
-          var T = function (k) { return function (x) { return x.type === k; }; }, S = function (k) { return function (x) { return x.sector === k; }; };
-          var list = [
-            stat(cat === "Cybersecurity" ? "Cyber events" : "Events", its.length, winLabel, null, null, show(function () { return true; })),
-            stat("Confirmed", conf.length, "acknowledged by the victim or an authority", "ok", conf.length / Math.max(1, its.length), show(function (x) { return x.st === "confirmed"; })),
-            stat("Unconfirmed", unc.length, "claims and unnamed-source reports", "mod", unc.length / Math.max(1, its.length), show(function (x) { return x.st !== "confirmed"; })),
-            stat("United States", us.length, null, null, null, show(function (x) { return x.us; })),
-            stat("Global", gl.length, "outside the US or multinational", null, null, show(function (x) { return !x.us; }))
-          ];
-          if (cat === "Cybersecurity") list = list.concat([
-            stat("Ransomware", its.filter(T("Ransomware")).length, null, "crit", null, show(T("Ransomware"))),
-            stat("Data breaches", its.filter(T("Data breach")).length, null, "high", null, show(T("Data breach"))),
-            stat("Service outages", its.filter(T("Outage")).length, null, null, null, show(T("Outage"))),
-            stat("Government and defence targets", its.filter(function (x) { return x.sector === "Government" || x.sector === "Defense & intelligence"; }).length, null, null, null, show(function (x) { return x.sector === "Government" || x.sector === "Defense & intelligence"; })),
-            stat("Banking and finance targets", its.filter(S("Banking & finance")).length, null, null, null, show(S("Banking & finance"))),
-            stat("Healthcare targets", its.filter(S("Healthcare")).length, null, null, null, show(S("Healthcare")))
-          ]);
-          else list.push(stat("Critical or high priority", its.filter(function (x) { return x.priority === "CRITICAL" || x.priority === "HIGH"; }).length, null, "high", null, show(function (x) { return x.priority === "CRITICAL" || x.priority === "HIGH"; })));
-          RP.appendChild(stats(list));
-          if (cat === "Cybersecurity" && its.length) RP.appendChild(sec("By type", bars(count(its, function (x) { return x.type; }), { pick: function (k) { showList(k + " · last 30 days", its.filter(T(k))); } })));
-          if (withKev && cur) {
-            RP.appendChild(sec("CISA KEV · " + fmtDate(m + "-15").replace(/ \d+,/, ""), stats((cur.metrics || []).slice(0, 9).map(function (x) {
-              var d = pv[x.id] != null && typeof x.value === "number" ? x.value - pv[x.id] : null;
-              return stat(x.label, x.value === null ? null : x.value, d != null ? (d > 0 ? "▲ " : d < 0 ? "▼ " : "") + Math.abs(d) + " vs previous month" : x.source, null, null, function (label) { kevDrill(x, label, kevs, m); });
-            }))));
-            RP.appendChild(h("p", { cls: "ws-src", text: "KEV: " + (cur.complete ? "final" : "in progress") + " · updated " + fmtDate(cur.updatedAt) }));
-          }
-          RP.appendChild(h("p", { cls: "ws-src", text: "Cyber event log updated " + fmtDate(CE.updated || CE.generated_at) + " · select any number or bar to read the records behind it." }));
+        var m = ctx.f.month, pm = prevOf(m);
+        Promise.all([month(m), pm ? month(pm) : Promise.resolve(null)]).then(function (r) {
+          var cur = r[0], prev = r[1];
+          if (!cur) { head(CP, "Explore", "Monthly analysis"); CP.appendChild(empty("This month could not be loaded.")); return; }
+          var pv = {}; ((prev && prev.metrics) || []).forEach(function (x) { pv[x.id] = x.value; });
+          var evs = (cur.events || []).filter(function (e) { var mt = vulnMatcher(ctx.persp); return mt(e.cve, e.vendor || "", e.product || ""); });
+          /* left */
+          head(LP, "Understand", "Strategic assessment · " + fmtDate(m + "-15").replace(/ \d+,/, ""));
+          var s0 = (cur.report && cur.report.sections || [])[0];
+          var ps = s0 ? s0.blocks.filter(function (b) { return b.type === "p"; }).slice(0, 2) : [];
+          ps.forEach(function (b, i) { LP.appendChild(h("p", { cls: i ? "" : "as-lede" }, AX.rich(b.text))); });
+          var deltas = (cur.metrics || []).filter(function (x) { return pv[x.id] != null && typeof x.value === "number"; }).map(function (x) {
+            var d = x.value - pv[x.id]; return h("li", null, [h("strong", { text: x.label + ": " }), x.value + " (" + (d > 0 ? "+" : "") + d + " vs " + pm + ")"]);
+          });
+          LP.appendChild(sec("Changes from the previous month", deltas.length ? h("ul", { cls: "as-list" }, deltas) : h("p", { cls: "muted", text: "No previous month to compare." })));
+          var vend = count(evs, function (e) { return e.vendor; }), topV = Object.keys(vend).sort(function (a, b) { return vend[b] - vend[a]; }).slice(0, 3);
+          LP.appendChild(sec("Strategic implications", h("p", { text: topV.length ? "Exploitation concentrated on " + topV.map(function (v) { return v + " (" + vend[v] + ")"; }).join(", ") + ". Prioritise exposure reviews for these vendors' internet-facing products." : "Not established for this view." })));
+          LP.appendChild(sec("Recommended priorities", h("ol", { cls: "as-list" }, [
+            h("li", { text: "Close every " + fmtDate(m + "-15").replace(/ \d+,/, "") + " KEV entry still open in your estate." }),
+            h("li", { text: "Review CVEs with EPSS above the 95th percentile among the month's entries." }),
+            h("li", { text: "Track the vendors above in the Alerts page watchlist." })
+          ])));
+          LP.appendChild(h("p", { cls: "ws-src", text: cur.notice || "" }));
+          /* centre */
+          head(CP, "Explore", "Charts and trends");
+          if (needGate(CP)) return;
+          var g = h("div", { cls: "ch-grid" });
+          var ms = months.slice().reverse();
+          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV additions by month" }), AX.bars(ms.map(function (x) { return x.kevAdded; }), ms.map(function (x) { return x.month.slice(5) + (x.complete ? "" : "*"); }), { label: "KEV additions by month", hiLast: true })]));
+          var wk = {}; evs.forEach(function (e) { var d = +e.date.slice(8); var k = "Wk " + Math.min(5, Math.ceil(d / 7)); wk[k] = (wk[k] || 0) + 1; });
+          var wks = ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"];
+          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "Exploitation trend within the month (KEV additions per week)" }), AX.bars(wks.map(function (k) { return wk[k] || 0; }), wks, { label: "KEV additions per week" })]));
+          CP.appendChild(g);
+          CP.appendChild(h("div", { cls: "ch-grid" }, [h("figure", { cls: "ch" }, [h("figcaption", { text: "Vendor distribution" }), bars(vend, { max: 8 })]),
+            h("figure", { cls: "ch" }, [h("figcaption", { text: "Known ransomware use" }), bars(count(evs, function (e) { return /^known$/i.test(e.ransomware) ? "Known" : e.ransomware === "unknown" || !e.ransomware ? "Unknown" : e.ransomware; }))])]));
+          CP.appendChild(h("h3", { cls: "ws-sub-h", text: "Exploited vulnerabilities this month" }));
+          CP.appendChild(table(["CVE", "Vendor / product", "Added", "EPSS percentile", "Ransomware"], evs.slice().reverse().slice(0, 25).map(function (e) {
+            return { key: e.cve, cells: [h("a", { cls: "mono", href: L.validate(e.cve), text: e.cve }), e.vendor + " " + e.product, fmtDate(e.date), e.epssPercentile != null ? pct(e.epssPercentile) : "Unknown", e.ransomware === "unknown" ? "Unknown" : e.ransomware] };
+          })));
+          /* right */
+          head(RP, "Quantify", "Monthly metrics");
+          RP.appendChild(stats((cur.metrics || []).slice(0, 9).map(function (x) {
+            var d = pv[x.id] != null && typeof x.value === "number" ? x.value - pv[x.id] : null;
+            return stat(x.label, x.value === null ? null : x.value, d != null ? (d > 0 ? "▲ " : d < 0 ? "▼ " : "") + Math.abs(d) + " vs previous month" : x.source);
+          })));
+          RP.appendChild(h("p", { cls: "ws-src", text: (cur.complete ? "Final" : "In progress") + " · updated " + fmtDate(cur.updatedAt) }));
         });
-      }
-      function rw(e) { return /^known$/i.test(e.ransomware) ? "Known" : e.ransomware === "unknown" || !e.ransomware ? "Unknown" : e.ransomware; }
-      function kevTable(arr) {
-        if (!arr.length) return null;
-        return table(["CVE", "Vendor / product", "Added", "EPSS percentile", "Ransomware"], arr.map(function (e) {
-          return { key: e.cve, cells: [h("a", { cls: "mono", href: L.validate(e.cve), text: e.cve }), [h("span", { text: e.vendor + " " + e.product }), e.concern ? h("span", { cls: "ax-sub clamp", text: e.concern }) : null], fmtDate(e.date), e.epssPercentile != null ? pct(e.epssPercentile) : "Unknown", rw(e)] };
-        }));
-      }
-      function kevDrill(x, label, kevs, m) {
-        var t = label + " · " + m;
-        if (x.id === "vendors") {
-          var v = {}; kevs.forEach(function (e) { (v[e.vendor] = v[e.vendor] || []).push(e); });
-          drill(t, drillList(Object.keys(v).sort(function (a, b) { return v[b].length - v[a].length || a.localeCompare(b); }).map(function (k) {
-            return h("details", { cls: "ws-dd" }, [h("summary", null, [h("strong", { text: k }), " · " + v[k].length + " KEV entr" + (v[k].length === 1 ? "y" : "ies")]), kevTable(v[k])]);
-          }), 80), x.rule);
-        } else if (x.id === "ransomware") drill(t, kevTable(kevs.filter(function (e) { return rw(e) === "Known"; })), x.rule);
-        else if (x.id === "epss90") drill(t, kevTable(kevs.filter(function (e) { return e.epssPercentile != null && e.epssPercentile >= 0.9; })), x.rule);
-        else drill(t, kevTable(kevs), x.rule);
       }
       AX.ctx.on(draw); draw();
     });
@@ -752,7 +543,7 @@
 
   /* ---------------- Significant Vulnerabilities ---------------- */
   P.validate = function () {
-    catTabs("tier", [["sig", "All significant"], ["Critical", "Critical"], ["High", "High"], ["Emerging", "Emerging"], ["exploited", "Exploited"], ["kev", "CISA KEV"]], "Show");
+    FB.appendChild(chips("tier", [["sig", "All significant"], ["Critical", "Critical"], ["High", "High"], ["Emerging", "Emerging"], ["exploited", "Exploited"], ["kev", "CISA KEV"]], "Show"));
     FB.appendChild(searchBox("q", "Filter by CVE, vendor or product"));
     head(CP, "Explore", "Significant vulnerabilities"); CP.appendChild(h("p", { cls: "muted", text: "Loading the CVE catalog…" }));
     Promise.all([AX.json("threatwatch/data/cves/index.json"), AX.opt("threatwatch/data/cves/epss.json", { scores: {} }), prepVuln(), D.latest()]).then(function (r) {
@@ -779,12 +570,12 @@
         var rs = rows();
         CP.appendChild(table(["CVE", "Vendor / Product", "Significance", "CVSS", "EPSS", "Exploitation", "KEV", "Fix", "Published", "Updated", "Investigate"], rs.slice(0, shown).map(function (x) {
           var id = x[F.cve], e = epss[id] || [];
-          return { key: id, cells: [h("span", { cls: "mono", text: id }), [h("span", { text: x[F.vendor] || "Unknown vendor" }), h("span", { cls: "ax-sub", text: x[F.product] || "" })], badge(TIER[x[F.tier]], x[F.tier]),
+          return { key: id, cells: [h("a", { cls: "mono", href: L.validate(id), text: id, data: { rec: "cve", id: id } }), [h("span", { text: x[F.vendor] || "Unknown vendor" }), h("span", { cls: "ax-sub", text: x[F.product] || "" })], badge(TIER[x[F.tier]], x[F.tier]),
             x[F.cvss] != null ? String(x[F.cvss]) : "Unknown", e[0] != null ? pct(e[0]) : "Unknown",
             x[F.kev] ? "Confirmed" : x[F.itw] ? "In the wild" : x[F.poc] ? "Public PoC" : "Not confirmed", x[F.kev] ? "Yes" : "No",
             x[F.fixRef] ? "Available" : "Unknown", fmtDate(x[F.published]), h("span", { cls: "muted", text: "In record" }),
             h("a", { cls: "ax-act sm", href: L.investigate(id, "validate"), text: "Investigate" })] };
-        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); document.getElementById("ws-l").scrollIntoView({ block: "nearest", behavior: "smooth" }); }, ctx.sel));
+        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel));
         CP.appendChild(pager(rs.length, Math.min(shown, rs.length), function () { shown += 50; drawC(); }));
       }
       function drawL() {
@@ -796,43 +587,23 @@
         var em = rs.filter(function (x) { return x[F.tier] === "Emerging" && x[F.poc]; }).slice(0, 3);
         LP.appendChild(sec("Emerging threats", em.length ? h("ul", { cls: "as-list" }, em.map(function (x) { return h("li", null, [h("span", { cls: "mono", text: x[F.cve] }), " " + (x[F.vendor] + " " + x[F.product]).trim() + ": public PoC, exploitation not confirmed"]); })) : h("p", { cls: "muted", text: "None in this view." })));
         LP.appendChild(sec("Why they matter", h("p", { text: "AEGIS significance combines confirmed exploitation, exploit availability, exposure and EPSS. It is kept separate from CVSS (technical severity) and EPSS (probability), so a high CVSS alone does not make a vulnerability significant." })));
-        LP.appendChild(sec("Recommended actions", h("ol", { cls: "as-list" }, ((lt.actions || []).slice(0, 2).map(function (a) { return h("li", { text: a.title }); })).concat([h("li", { text: "Confirm exposure for every Critical entry using Exposure Validation (authorized systems only)." }), h("li", { text: "Use the tabs or the filter box to narrow this list to the vendors and products you run." })]))));
+        LP.appendChild(sec("Recommended actions", h("ol", { cls: "as-list" }, ((lt.actions || []).slice(0, 2).map(function (a) { return h("li", { text: a.title }); })).concat([h("li", { text: "Confirm exposure for every Critical entry using Exposure Validation (authorized systems only)." }), h("li", { text: "Add the vendors you run to My Vendors to narrow this list." })]))));
       }
       function drawR() {
         head(RP, "Quantify", ctx.sel ? "CVE metrics" : "Vulnerability statistics");
         if (ctx.sel) { cveMetrics(RP, ctx.sel); return; }
         var rs = rows(), t = Math.max(1, rs.length), c = function (fn) { return rs.filter(fn).length; };
-        var vend = {}; rs.forEach(function (x) { if (x[F.vendor]) (vend[x[F.vendor]] = vend[x[F.vendor]] || []).push(x); });
-        function cveRows(arr) {
-          if (!arr.length) return null;
-          return h("div", null, [arr.length > 100 ? h("p", { cls: "muted", text: "Showing the first 100 of " + num(arr.length) + ". Narrow the list with the tabs or the filter box." }) : null,
-            table(["CVE", "Vendor / product", "Significance", "CVSS", "EPSS", "Exploitation"], arr.slice(0, 100).map(function (x) {
-              var id = x[F.cve], e = epss[id] || [];
-              return { key: id, cells: [h("span", { cls: "mono", text: id }), (x[F.vendor] || "Unknown") + " " + (x[F.product] || ""), badge(TIER[x[F.tier]], x[F.tier]), x[F.cvss] != null ? String(x[F.cvss]) : "Unknown", e[0] != null ? pct(e[0]) : "Unknown",
-                x[F.kev] ? "Confirmed (KEV)" : x[F.itw] ? "In the wild" : x[F.poc] ? "Public PoC" : "Not confirmed"] };
-            }), function (row) { AX.ctx.set({ sel: row.key }); LP.scrollIntoView({ block: "nearest", behavior: "smooth" }); })]);
-        }
-        function show(fn, note) { return function (label) { drill(label, cveRows(rs.filter(fn)), note || "Select a row for the full assessment."); }; }
-        var T = function (n) { return function (x) { return x[F.tier] === n; }; };
-        var newKev = lt.executive && lt.executive.counts ? lt.executive.counts.kevAdded : null, ed = lt.edition;
+        var vend = {}; rs.forEach(function (x) { if (x[F.vendor]) vend[x[F.vendor]] = 1; });
         RP.appendChild(stats([
-          stat("Significant CVEs", rs.length, "of " + num(items.length) + " in the catalog", null, null, show(function () { return true; })),
-          stat("Critical", c(T("Critical")), null, "crit", c(T("Critical")) / t, show(T("Critical"))),
-          stat("High", c(T("High")), null, "high", c(T("High")) / t, show(T("High"))),
-          stat("Emerging", c(T("Emerging")), null, "mod", c(T("Emerging")) / t, show(T("Emerging"))),
-          stat("Exploited (KEV or in the wild)", c(function (x) { return x[F.kev] || x[F.itw]; }), null, "crit", null, show(function (x) { return x[F.kev] || x[F.itw]; })),
-          stat("New KEV, this edition", newKev, null, null, null, function (label) {
-            var kl = lt.kevLatest || {}, ids = {}; (kl.items || []).forEach(function (k) { ids[k.cve] = 1; });
-            drill(label, newKev ? cveRows(sig.filter(function (x) { return ids[x[F.cve]]; })) : null,
-              newKev ? "CVEs CISA added to KEV for the " + fmtDate(ed) + " edition." : "CISA added no CVEs to KEV since the previous edition. Its latest addition (" + fmtDate(kl.date) + "): " + (kl.items || []).map(function (k) { return k.cve + " " + k.vendor + " " + k.product; }).join("; ") + ".");
-          }),
-          stat("Public PoC", c(function (x) { return x[F.poc]; }), null, null, null, show(function (x) { return x[F.poc]; })),
-          stat("Affected vendors", Object.keys(vend).length, null, null, null, function (label) {
-            drill(label, drillList(Object.keys(vend).sort(function (a, b) { return vend[b].length - vend[a].length || a.localeCompare(b); }).map(function (v) {
-              return h("details", { cls: "ws-dd" }, [h("summary", null, [h("strong", { text: v }), " · " + num(vend[v].length) + " CVE" + (vend[v].length === 1 ? "" : "s")]), cveRows(vend[v])]);
-            }), 100), "Vendors ranked by significant CVEs. Open one to list them.");
-          }),
-          stat("Fix reference available", c(function (x) { return x[F.fixRef]; }), "vendor-confirmed fix linked", "ok", c(function (x) { return x[F.fixRef]; }) / t, show(function (x) { return x[F.fixRef]; }))
+          stat("Significant CVEs", rs.length, "of " + num(items.length) + " in the catalog"),
+          stat("Critical", c(function (x) { return x[F.tier] === "Critical"; }), null, "crit", c(function (x) { return x[F.tier] === "Critical"; }) / t),
+          stat("High", c(function (x) { return x[F.tier] === "High"; }), null, "high", c(function (x) { return x[F.tier] === "High"; }) / t),
+          stat("Emerging", c(function (x) { return x[F.tier] === "Emerging"; }), null, "mod", c(function (x) { return x[F.tier] === "Emerging"; }) / t),
+          stat("Exploited (KEV or in the wild)", c(function (x) { return x[F.kev] || x[F.itw]; }), null, "crit"),
+          stat("New KEV, this edition", lt.executive && lt.executive.counts ? lt.executive.counts.kevAdded : null),
+          stat("Public PoC", c(function (x) { return x[F.poc]; })),
+          stat("Affected vendors", Object.keys(vend).length),
+          stat("Fix reference available", c(function (x) { return x[F.fixRef]; }), "vendor-confirmed fix linked", "ok", c(function (x) { return x[F.fixRef]; }) / t)
         ]));
         RP.appendChild(h("p", { cls: "ws-src", text: "CVE catalog generated " + fmtDate(r[0].generatedAt) + " · EPSS " + (r[1].date || "unknown date") }));
       }
@@ -843,7 +614,7 @@
 
   /* ---------------- Advisory Explorer ---------------- */
   P.advisories = function () {
-    catTabs("sev", [["all", "All advisories"], ["cve", "With CVEs"], ["sig", "Linked to significant CVEs"]], "Show");
+    FB.appendChild(chips("sev", [["all", "All advisories"], ["cve", "With CVEs"], ["sig", "Linked to significant CVEs"]], "Show"));
     FB.appendChild(searchBox("q", "Filter by vendor, title or CVE"));
     head(CP, "Explore", "Advisory table"); CP.appendChild(h("p", { cls: "muted", text: "Loading recent advisories…" }));
     Promise.all([AX.json("threatwatch/data/advisories/updates.json"), AX.opt("threatwatch/data/advisories/sources.json", {}), AX.opt("threatwatch/data/cves/tracked.json", { cves: {} }), prepVuln()]).then(function (r) {
@@ -873,7 +644,15 @@
           return { key: a.id, cells: [[h("span", { cls: "mono", text: a.id }), h("span", { cls: "ax-sub clamp", text: a.title })], a.vendor || "Unknown", (srcs[a.src] && srcs[a.src].label) || a.src, a.sev ? a.sev.charAt(0) + a.sev.slice(1).toLowerCase() : "Unknown",
             (a.cves || []).length ? h("span", null, a.cves.slice(0, 2).map(function (c) { return h("span", { cls: "mono nowrap blk", text: c }); }).concat(a.cves.length > 2 ? [h("span", { cls: "muted", text: "+" + (a.cves.length - 2) + " more" })] : [])) : "None listed",
             t ? badge(TN[t][1], TN[t][0]) : h("span", { cls: "muted", text: "Not tracked" }), h("span", { cls: "nowrap", text: when(a) ? fmtDate(when(a).slice(0, 10)) : "Unknown" })] };
-        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel));
+        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel, function () {
+          var a = sel(); if (!a) return null;
+          return h("div", { cls: "ws-dgrid" }, [
+            h("div", null, [h("h4", { text: "Advisory" }), h("p", { text: a.title }), h("p", { cls: "muted", text: (a.vendor || "Unknown vendor") + " · " + ((srcs[a.src] && srcs[a.src].label) || a.src) })]),
+            h("div", null, [h("h4", { text: "Affected products" }), h("p", { text: (a.products || []).join(", ") || "Not listed" }), h("h4", { text: "Fix" }), h("p", { text: a.fix ? String(a.fix) : "Unknown: see the advisory." })]),
+            h("div", null, [h("h4", { text: "Linked vulnerabilities" }), (a.cves || []).length ? h("p", null, a.cves.slice(0, 10).map(function (c) { return h("a", { cls: "ax-act sm", href: L.validate(c), text: c + (tr[c] ? " · " + TN[tr[c]][0] : ""), data: { rec: "cve", id: c } }); })) : h("p", { cls: "muted", text: "No CVE listed." }),
+              h("div", { cls: "ax-dacts" }, [a.url ? h("a", { cls: "ax-act pri", href: a.url, rel: "noopener noreferrer", target: "_blank", text: "Open advisory" }) : null, (a.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(a.cves[0], "advisories"), text: "Investigate" }) : null])])
+          ]);
+        }));
         CP.appendChild(pager(rs.length, Math.min(shown, rs.length), function () { shown += 50; drawC(); }));
       }
       function drawL() {
@@ -899,30 +678,15 @@
         var rs = rows(), t = Math.max(1, rs.length);
         var ok = Object.keys(srcs).filter(function (k) { return srcs[k].ok; }).length, bad = Object.keys(srcs).filter(function (k) { return srcs[k].ok === false; }).length;
         var withCve = rs.filter(function (a) { return (a.cves || []).length; }).length, sigN = rs.filter(function (a) { return tierOf(a); }).length;
-        function advRows(arr) {
-          if (!arr.length) return null;
-          return h("div", null, [arr.length > 100 ? h("p", { cls: "muted", text: "Showing the first 100 of " + num(arr.length) + "." }) : null,
-            table(["Advisory", "Vendor", "CVEs", "Updated"], arr.slice(0, 100).map(function (a) {
-              return { key: a.id, cells: [[h("span", { cls: "mono", text: a.id }), h("span", { cls: "ax-sub clamp", text: a.title })], a.vendor || "Unknown", (a.cves || []).slice(0, 3).join(", ") || "None listed", when(a) ? fmtDate(when(a).slice(0, 10)) : "Unknown"] };
-            }), function (row) { AX.ctx.set({ sel: row.key }); LP.scrollIntoView({ block: "nearest", behavior: "smooth" }); })]);
-        }
-        function show(fn) { return function (label) { drill(label, advRows(rs.filter(fn)), "Select an advisory for its products, linked CVEs and fix."); }; }
-        var srcList = function (label, want) {
-          var ks = Object.keys(srcs).filter(function (k) { return want == null || srcs[k].ok === want; });
-          drill(label, ks.length ? table(["Source", "Status", "Detail"], ks.map(function (k) { var x = srcs[k]; return { key: k, cells: [x.label || k, x.ok ? "Healthy" : x.ok === false ? "Failing" : "Unknown", x.error || x.note || (x.recordsThisRun != null ? num(x.recordsThisRun) + " records this run" : "")] }; })) : null);
-        };
         RP.appendChild(stats([
-          stat("Advisories in view", rs.length, "updated since " + fmtDate(r[0].sinceDay), null, null, show(function () { return true; })),
-          stat("With CVE references", withCve, null, null, withCve / t, show(function (a) { return (a.cves || []).length; })),
-          stat("Linked to significant CVEs", sigN, null, "high", sigN / t, show(function (a) { return tierOf(a); })),
-          stat("Archive total", src.total, "all stored advisories", null, null, function (label) { drill(label, h("p", null, ["The full archive is searchable in the ", h("a", { href: "#", role: "button", cls: "linkish", text: "Archive search tab", on: { click: function () { var tb = document.querySelector('.ws-tab:not([data-pane="ws-c"])'); if (tb) tb.click(); } } }), "."])); }),
-          stat("Added in the last run", src.added, null, null, null, function (label) {
-            var day = String(src.generatedAt || "").slice(0, 10);
-            drill(label, advRows(rs.filter(function (a) { return a.seen === day; })), num(src.added) + " advisories were new to the archive in the last run (" + fmtDate(day) + "). Listed: advisories in this view first seen that day.");
-          }),
-          stat("Sources healthy", ok, bad ? bad + " failing" : "none failing", bad ? "high" : "ok", null, function (label) { srcList(label, null); })
+          stat("Advisories in view", rs.length, "updated since " + fmtDate(r[0].sinceDay)),
+          stat("With CVE references", withCve, null, null, withCve / t),
+          stat("Linked to significant CVEs", sigN, null, "high", sigN / t),
+          stat("Archive total", src.total, "all stored advisories"),
+          stat("Added in the last run", src.added),
+          stat("Sources healthy", ok, bad ? bad + " failing" : "none failing", bad ? "high" : "ok")
         ]));
-        RP.appendChild(sec("Top vendors in view", bars(count(rs, function (a) { return a.vendor; }), { max: 6, pick: function (k) { drill(k + " advisories", advRows(rs.filter(function (a) { return a.vendor === k; })), "Select an advisory for its products, linked CVEs and fix."); } })));
+        RP.appendChild(sec("Top vendors in view", bars(count(rs, function (a) { return a.vendor; }), { max: 6 })));
       }
       AX.ctx.on(function (c, p) { if ("f" in p || "persp" in p) shown = 50; drawL(); drawC(); drawR(); });
       drawL(); drawC(); drawR();
@@ -931,7 +695,7 @@
 
   /* ---------------- Monitoring Center (Alerts) ---------------- */
   P.alerts = function () {
-    catTabs("lvl", [["all", "All priorities"], ["critical", "Act now"], ["high", "Review today"], ["medium", "Monitoring"]], "Priority");
+    FB.appendChild(chips("lvl", [["all", "All priorities"], ["critical", "Act now"], ["high", "Review today"], ["medium", "Monitoring"]], "Priority"));
     FB.appendChild(chips("kind", [["all", "All changes"], ["exploitation", "New exploitation"], ["kev_added", "New KEV"], ["poc_first", "Public PoC"], ["advisory_new", "New advisories"], ["advisory_revised", "Revised advisories"], ["epss_jump", "EPSS changes"]], "Change"));
     Promise.all([D.alerts(), D.watch(), prepVuln()]).then(function (r) {
       var evs = (r[0].events || []).slice().sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); }), ws = r[1].summary || [], shown = 50;
@@ -955,8 +719,16 @@
         var rs = rows();
         CP.appendChild(table(["Date", "Alert", "Technology area", "Priority", "Actions"], rs.slice(0, shown).map(function (e) {
           return { key: e.id, cells: [h("span", { cls: "nowrap", text: fmtDate(e.ts) }), [h("span", { text: e.title }), h("span", { cls: "ax-sub", text: (e.kind || "").replace(/_/g, " ") })], e.watchName || e.watch, badge(e.level),
-            h("span", { cls: "nowrap" }, [h("button", { type: "button", cls: "ax-act sm", text: "Details", on: { click: function () { AX.ctx.set({ sel: e.id }); } } }), (e.cves || [])[0] ? h("a", { cls: "ax-act sm", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null])] };
-        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel));
+            h("span", { cls: "nowrap" }, [h("button", { type: "button", cls: "ax-act sm", text: ctx.sel === e.id ? "Hide" : "Details", "aria-expanded": String(ctx.sel === e.id), on: { click: function () { AX.ctx.set({ sel: ctx.sel === e.id ? null : e.id }); } } }), (e.cves || [])[0] ? h("a", { cls: "ax-act sm", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null])] };
+        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel, function () {
+          var e = cur(); if (!e) return null;
+          return h("div", { cls: "ws-dgrid" }, [
+            h("div", null, [h("h4", { text: "What changed" }), h("p", { text: e.detail || "Not established." })]),
+            h("div", null, [h("h4", { text: "What to do" }), h("p", { text: e.plain || "Review the linked records." })]),
+            h("div", null, [h("h4", { text: "Linked records" }), (e.cves || []).length ? h("p", null, e.cves.slice(0, 8).map(function (c) { return h("a", { cls: "ax-act sm", href: L.validate(c), text: c, data: { rec: "cve", id: c } }); })) : h("p", { cls: "muted", text: "None." }),
+              h("div", { cls: "ax-dacts" }, [(e.links || [])[0] ? h("a", { cls: "ax-act pri", href: (e.links[0].url || e.links[0]), rel: "noopener noreferrer", target: "_blank", text: "View source" }) : null, (e.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null])])
+          ]);
+        }));
         CP.appendChild(pager(rs.length, Math.min(shown, rs.length), function () { shown += 50; drawC(); }));
       }
       function drawL() {
@@ -985,31 +757,18 @@
         head(RP, "Quantify", "Alert statistics");
         var rs = rows(), k = function (x) { return rs.filter(function (e) { return e.kind === x; }).length; }, l = function (x) { return rs.filter(function (e) { return e.level === x; }).length; };
         var w = watchlist();
-        function alRows(arr) {
-          if (!arr.length) return null;
-          return h("div", null, [arr.length > 100 ? h("p", { cls: "muted", text: "Showing the newest 100 of " + num(arr.length) + "." }) : null,
-            table(["Date", "Alert", "Technology area", "Priority"], arr.slice(0, 100).map(function (e) {
-              return { key: e.id, cells: [h("span", { cls: "nowrap", text: fmtDate(e.ts) }), [h("span", { text: e.title }), e.plain ? h("span", { cls: "ax-sub clamp", text: e.plain }) : null], e.watchName || e.watch || "Unknown", badge(e.level)] };
-            }), function (row) { AX.ctx.set({ sel: row.key }); LP.scrollIntoView({ block: "nearest", behavior: "smooth" }); })]);
-        }
-        function show(fn) { return function (label) { drill(label, alRows(rs.filter(fn)), "Select an alert for what changed and what to do."); }; }
-        var K = function (x) { return function (e) { return e.kind === x; }; }, Lv = function (x) { return function (e) { return e.level === x; }; };
-        var wOn = w.areas.length || w.terms.length, wm = function (x) { return w.areas.indexOf(x.watch) >= 0; };
-        var red = ws.filter(function (x) { return x.status === "red"; });
         RP.appendChild(stats([
-          stat("Total alerts", rs.length, "since " + fmtDate((evs[evs.length - 1] || {}).ts), null, null, show(function () { return true; })),
-          stat("Act now", l("critical"), null, "crit", l("critical") / Math.max(1, rs.length), show(Lv("critical"))),
-          stat("Review today", l("high"), null, "high", l("high") / Math.max(1, rs.length), show(Lv("high"))),
-          stat("Monitoring / routine", l("medium") + l("info"), null, "mod", null, show(function (e) { return e.level === "medium" || e.level === "info"; })),
-          stat("New exploitation", k("exploitation"), null, "crit", null, show(K("exploitation"))),
-          stat("New KEV", k("kev_added"), null, "crit", null, show(K("kev_added"))),
-          stat("First public PoC", k("poc_first"), null, null, null, show(K("poc_first"))),
-          stat("New advisories", k("advisory_new"), k("advisory_revised") + " revised", null, null, show(function (e) { return e.kind === "advisory_new" || e.kind === "advisory_revised"; })),
-          stat("EPSS changes", k("epss_jump"), null, null, null, show(K("epss_jump"))),
-          stat("Watchlist matches", wOn ? evs.filter(wm).length : null, wOn ? null : "watchlist not set", null, null, function (label) { drill(label, alRows(evs.filter(wm))); }),
-          stat("Technology areas: act now", red.length, "of " + ws.length + " watched", "crit", null, function (label) {
-            drill(label, red.length ? h("ul", { cls: "as-list" }, red.map(function (x) { return h("li", null, [h("strong", { text: x.name + ": " }), x.headline || ""]); })) : null);
-          })
+          stat("Total alerts", rs.length, "since " + fmtDate((evs[evs.length - 1] || {}).ts)),
+          stat("Act now", l("critical"), null, "crit", l("critical") / Math.max(1, rs.length)),
+          stat("Review today", l("high"), null, "high", l("high") / Math.max(1, rs.length)),
+          stat("Monitoring / routine", l("medium") + l("info"), null, "mod"),
+          stat("New exploitation", k("exploitation"), null, "crit"),
+          stat("New KEV", k("kev_added"), null, "crit"),
+          stat("First public PoC", k("poc_first")),
+          stat("New advisories", k("advisory_new"), k("advisory_revised") + " revised"),
+          stat("EPSS changes", k("epss_jump")),
+          stat("Watchlist matches", (w.areas.length || w.terms.length) ? evs.filter(function (x) { return w.areas.indexOf(x.watch) >= 0; }).length : null, (w.areas.length || w.terms.length) ? null : "watchlist not set"),
+          stat("Technology areas: act now", ws.filter(function (x) { return x.status === "red"; }).length, "of " + ws.length + " watched", "crit")
         ]));
       }
       AX.ctx.on(function (c, p) { if ("f" in p || "persp" in p) shown = 50; drawL(); drawC(); drawR(); });
@@ -1023,8 +782,8 @@
     var fit = h("button", { type: "button", cls: "ax-act sm", "aria-pressed": "true", text: "Actual size" });
     host.classList.add("graph-fit");
     fit.addEventListener("click", function () { var on = host.classList.toggle("graph-fit"); fit.setAttribute("aria-pressed", String(on)); fit.textContent = on ? "Actual size" : "Fit to width"; });
-    var exp = h("button", { type: "button", cls: "ax-act sm", "aria-pressed": "false", text: "Hide details panel" });
-    exp.addEventListener("click", function () { var on = wrap.classList.toggle("ws-expanded"); exp.setAttribute("aria-pressed", String(on)); exp.textContent = on ? "Show details panel" : "Hide details panel"; window.dispatchEvent(new Event("resize")); });
+    var exp = h("button", { type: "button", cls: "ax-act sm", "aria-pressed": "false", text: "Hide What we know" });
+    exp.addEventListener("click", function () { var on = wrap.classList.toggle("ws-expanded"); exp.setAttribute("aria-pressed", String(on)); exp.textContent = on ? "Show What we know" : "Hide What we know"; window.dispatchEvent(new Event("resize")); });
     if (tools) { tools.appendChild(fit); tools.appendChild(exp); }
     /* actors tab drives the graph filter: select an actor, the graph narrows to it */
     document.addEventListener("click", function (e) {

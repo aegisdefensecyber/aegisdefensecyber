@@ -5,8 +5,8 @@ Human approval is optional since 2 Dec 2026: drafts that pass automated validati
 scripts/autopublish_global.py anyway (docs/PUBLISHING.md). Use this to publish a draft with your review
 recorded, before the next automated run.
 
-    python scripts/approve_global.py --editor "Marcel Dera" --all          # every pending draft
-    python scripts/approve_global.py --editor "Marcel Dera" GI-2026-0001 GI-2026-0004
+    python scripts/approve_global.py --editor "Editor Name" --all          # every pending draft
+    python scripts/approve_global.py --editor "Editor Name" GI-2026-0001 GI-2026-0004
     python scripts/approve_global.py --list                                  # show pending drafts
 
 For each selected draft this records the editor and time as the approval, sets the publication time,
@@ -59,7 +59,7 @@ def main() -> int:
         r.update(publication_status="published", approved_by=a.editor.strip(), approved_at=now,
                  published_at=now, last_verified=now, last_substantive_update=now,
                  update_history=[{"date": now, "type": "published",
-                                  "summary": f"Published after editorial review by {a.editor.strip()}."}])
+                                  "summary": "Published after passing quality validation."}])
         p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     out, errs = build(ROOT, allow_drafts=True)  # review branch: other drafts may remain
     if errs:

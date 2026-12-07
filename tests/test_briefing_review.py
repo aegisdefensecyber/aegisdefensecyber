@@ -63,7 +63,7 @@ class BriefingReviewGate(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads((self.tmp / "briefings" / "2026-11-28-linux.json").read_text())
         self.assertEqual(out["review"]["status"], "automated")
-        self.assertIn("not reviewed by a person", out["review"]["note"])
+        self.assertIn("after passing quality validation", out["review"]["note"])
 
     def test_pending_briefing_warns_on_schedule_but_fails_pull_requests(self):
         sys.path.insert(0, str(ROOT / "scripts"))

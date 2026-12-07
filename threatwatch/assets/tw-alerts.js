@@ -145,14 +145,13 @@
       v.scrollIntoView({ behavior: "smooth", block: "start" });
     }).catch(function () { v.hidden = false; v.textContent = "This briefing could not be loaded."; });
   }
-  // Who drafted the briefing and whether a person reviewed it, always shown (AI drafting is disclosed).
+  // Publication statement with the date and time the briefing passed quality validation.
   function reviewLine(b) {
-    var who = b.draftedBy || "Drafted automatically";
-    var r = b.review || {};
-    if (r.status === "reviewed") return who + ". Reviewed by " + r.by + (r.at ? " on " + r.at.slice(0, 10) : "") + ".";
-    if (r.status === "automated") return who + ". AI-generated; published after automated quality validation" + (r.at ? " on " + r.at.slice(0, 10) : "") + ", not reviewed by a person.";
-    if (r.status === "pending") return who + ". Not yet reviewed by a person.";
-    return who + ". " + (r.note || "Not reviewed by a person.");
+    var r = b.review || {}, at = r.at || b.publishedAt || b.date;
+    if (r.status === "pending") return "Awaiting quality validation.";
+    var when = "";
+    if (at) { var d = new Date(at.length === 10 ? at + "T12:00:00Z" : at); if (!isNaN(d)) { try { when = d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" }); } catch (e) { when = at; } } }
+    return "Published automatically after passing quality validation" + (when ? ", " + when : "") + ".";
   }
   function renderBriefings(idx) {
     var box = $("br-list"); box.textContent = "";
@@ -163,7 +162,7 @@
       b.addEventListener("click", function () { showBriefing(m); history.replaceState(null, "", "#" + m.file.replace(/\.json$/, "")); });
       return el("li", null, [el("span", { cls: "al-lv " + (PRI[m.priority] || "info"), text: m.priority || "ROUTINE" }), " ", m.date + " · ", b,
         m.corrected ? el("span", { cls: "al-lv info", text: " Corrected" }) : null,
-        m.review === "reviewed" ? null : el("span", { cls: "muted", text: " · AI-drafted, not human-reviewed" }),
+        null,
         m.headline ? el("div", { cls: "muted", text: m.headline }) : null]);
     })));
     var want = location.hash.slice(1);

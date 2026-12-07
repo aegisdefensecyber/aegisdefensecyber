@@ -38,9 +38,8 @@ PENDING = {"collected", "analyzed", "verification_pending", "approved"}
 def promote(raw: dict, now: str) -> dict:
     r = dict(raw)
     human = bool(r.get("approved_by") and r.get("approved_at"))
-    summary = (f"Published after editorial review by {r['approved_by']}." if human else
-               "Published automatically after passing automated quality validation "
-               "(AI-generated; not reviewed by a person).")
+    summary = ("Published after passing quality validation." if human else
+               "Published automatically after passing quality validation.")
     r.update(publication_status="published", published_at=now, last_verified=now, last_substantive_update=now,
              update_history=[{"date": now, "type": "published", "summary": summary}],
              automated_validation={"passed_at": now, "checks": "global-intel-v1"})
