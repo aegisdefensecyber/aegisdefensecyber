@@ -202,12 +202,19 @@
   function bars(values, labels, o) {
     o = o || {};
     var W = o.w || 320, H = o.h || 90, n = values.length, max = Math.max.apply(null, values.concat([1])), gap = 4, bw = (W - gap * (n - 1)) / n;
-    var s = sv("svg", { viewBox: "0 0 " + W + " " + (H + 18), cls: "ax-bars", role: "img", "aria-label": o.label || "Bar chart" });
+    var s = sv("svg", { viewBox: "0 0 " + W + " " + (H + 18), cls: "ax-bars", role: o.onClick ? "group" : "img", "aria-label": o.label || "Bar chart" });
     values.forEach(function (v, i) {
       var bh = Math.max(2, (v / max) * (H - 14)), x = i * (bw + gap);
-      var r = sv("rect", { x: x, y: H - bh, width: bw, height: bh, rx: 2, cls: i === n - 1 && o.hiLast ? "hi" : "" });
-      r.appendChild(sv("title", { text: (labels ? labels[i] + ": " : "") + v }));
-      s.appendChild(r);
+      var hi = o.active != null && o.active >= 0 ? i === o.active : (i === n - 1 && o.hiLast);
+      var r = sv("rect", { x: x, y: H - bh, width: bw, height: bh, rx: 2, cls: (hi ? "hi" : "") + (o.onClick ? " click" : "") });
+      r.appendChild(sv("title", { text: (labels ? labels[i] + ": " : "") + v + (o.onClick ? " · select to show" : "") }));
+      if (o.onClick) {
+        /* a full-height hit area so short bars are easy to click */
+        var hit = sv("rect", { x: x, y: 0, width: bw, height: H + 18, cls: "hit", tabindex: "0", role: "button", "aria-label": (labels ? labels[i] + ": " : "") + v, "aria-pressed": String(!!hi) });
+        hit.addEventListener("click", function () { o.onClick(i); });
+        hit.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); o.onClick(i); } });
+        s.appendChild(r); s.appendChild(hit);
+      } else s.appendChild(r);
       if (o.values !== false) s.appendChild(sv("text", { x: x + bw / 2, y: H - bh - 4, "text-anchor": "middle", cls: "v", text: String(v) }));
       if (labels && (n <= 14 || i % 2 === 0)) s.appendChild(sv("text", { x: x + bw / 2, y: H + 14, "text-anchor": "middle", cls: "l", text: labels[i] }));
     });
