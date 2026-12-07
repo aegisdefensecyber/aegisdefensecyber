@@ -114,6 +114,8 @@
     alert: [["all", "Global"], ["priority", "Priority Developments"], ["cyber", "Significant Cyber Events"]]
   };
   var setFor = { home: "geo", gi: "geo", brief: "vuln", monthly: "vuln", validate: "vuln", advisories: "vuln", map: "vuln", alerts: "alert" }[PAGE] || "geo";
+  /* a view saved by an earlier version (My Sector etc.) falls back to Global */
+  if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   function renderPersp() {
     if (!PB) return;
