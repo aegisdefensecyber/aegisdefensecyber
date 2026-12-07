@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2018-07-02",
-  "count": 8,
+  "count": 15,
   "items": [
     {
       "id": "UBUNTU-CVE-2018-0499",
@@ -46,6 +46,169 @@
           "t": "Fixed in ansible 2.5.1+dfsg-1ubuntu0.1",
           "u": null
         }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-12896",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in the Linux kernel through 4.17.3. An Integer Overflow in kernel/time/posix-timers.c in the POSIX timer code is caused by the way the overrun accounting works. Depending on interval and expiry t…",
+      "url": "https://ubuntu.com/security/notices/USN-3847-1",
+      "released": "2018-07-02T00:00:00Z",
+      "updated": "2026-11-24T09:42:31Z",
+      "cves": [
+        "CVE-2018-12896"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-6.11",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-azure-fde-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-164.214",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1037.40",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1036.38~14.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-13053",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The alarm_timer_nsleep function in kernel/time/alarmtimer.c in the Linux kernel through 4.17.3 has an integer overflow via a large relative timeout because ktime_add_safe is not used.",
+      "url": "https://ubuntu.com/security/notices/USN-3821-1",
+      "released": "2018-07-02T00:00:00Z",
+      "updated": "2026-11-24T09:42:32Z",
+      "cves": [
+        "CVE-2018-13053"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1034.37",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-139.165~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1059.64~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-13054",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Cinnamon 1.9.2 through 3.8.6. The cinnamon-settings-users.py GUI runs as root and allows configuration of (for example) other users' icon files in _on_face_browse_menuitem_activated and _on_fa…",
+      "url": "https://ubuntu.com/security/notices/USN-4844-1",
+      "released": "2018-07-02T14:29:00Z",
+      "updated": "2026-11-24T09:42:32Z",
+      "cves": [
+        "CVE-2018-13054"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: cinnamon"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in cinnamon 2.8.6-1ubuntu1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in cinnamon 3.6.7-8ubuntu1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-12891",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.10.x. Certain PV MMU operations may take a long time to process. For that reason Xen explicitly checks for the need to preempt the current vCPU at certain points. A few rarely ta…",
+      "released": "2018-07-02T17:29:00Z",
+      "updated": "2026-11-24T09:42:31Z",
+      "cves": [
+        "CVE-2018-12891"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-12892",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen 4.7 through 4.10.x. libxl fails to pass the readonly flag to qemu when setting up a SCSI disk, due to what was probably an erroneous merge conflict resolution. Malicious guest administrato…",
+      "released": "2018-07-02T17:29:00Z",
+      "updated": "2026-11-24T09:42:31Z",
+      "cves": [
+        "CVE-2018-12892"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-12893",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Xen through 4.10.x. One of the fixes in XSA-260 added some safety checks to help prevent Xen livelocking with debug exceptions. Unfortunately, due to an oversight, at least one of these safety…",
+      "released": "2018-07-02T17:29:00Z",
+      "updated": "2026-11-24T09:42:31Z",
+      "cves": [
+        "CVE-2018-12893"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xen"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-13066",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "There is a memory leak in util/parser.c in libming 0.4.8, which will lead to a denial of service via parseSWF_DEFINEBUTTON2, parseSWF_DEFINEFONT, parseSWF_DEFINEFONTINFO, parseSWF_DEFINELOSSLESS, parseSWF_DEFINESPRITE, …",
+      "released": "2018-07-02T17:29:00Z",
+      "updated": "2026-11-24T09:42:32Z",
+      "cves": [
+        "CVE-2018-13066"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ming"
       ],
       "seen": "2026-12-06"
     },

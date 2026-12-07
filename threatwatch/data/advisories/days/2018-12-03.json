@@ -1,8 +1,98 @@
 {
   "schemaVersion": 1,
   "date": "2018-12-03",
-  "count": 12,
+  "count": 23,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-19788",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in PolicyKit (aka polkit) 0.115 that allows a user with a uid greater than INT_MAX to successfully execute any systemctl command.",
+      "url": "https://ubuntu.com/security/notices/USN-3861-1",
+      "released": "2018-12-03T00:00:00Z",
+      "updated": "2026-11-24T09:42:43Z",
+      "cves": [
+        "CVE-2018-19788"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: policykit-1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in policykit-1 0.105-4ubuntu3.14.04.5",
+          "u": null
+        },
+        {
+          "t": "Fixed in policykit-1 0.105-14.1ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in policykit-1 0.105-20ubuntu0.18.04.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19824",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel through 4.19.6, a local user could exploit a use-after-free in the ALSA driver by supplying a malicious USB Sound device (with zero interfaces) that is mishandled in usb_audio_probe in sound/usb/card…",
+      "url": "https://ubuntu.com/security/notices/USN-3879-1",
+      "released": "2018-12-03T00:00:00Z",
+      "updated": "2026-11-24T09:42:43Z",
+      "cves": [
+        "CVE-2018-19824"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-168.218",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1038.41",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1041.45~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19797",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In LibSass 3.5.5, a NULL Pointer Dereference in the function Sass::Selector_List::populate_extends in SharedPtr.hpp (used by ast.cpp and ast_selectors.cpp) may cause a Denial of Service (application crash) via a crafted…",
+      "url": "https://ubuntu.com/security/notices/USN-4837-1",
+      "released": "2018-12-03T06:29:00Z",
+      "updated": "2026-11-24T09:42:43Z",
+      "cves": [
+        "CVE-2018-19797"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libsass"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libsass 3.4.8-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "RHSA-2018:3757",
       "src": "csaf_redhat",
@@ -32,6 +122,39 @@
       ],
       "lang": "en",
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16855",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue has been found in PowerDNS Recursor before version 4.1.8 where a remote attacker sending a DNS query can trigger an out-of-bounds memory read while computing the hash of the query for a packet cache lookup, pos…",
+      "released": "2018-12-03T14:29:00Z",
+      "updated": "2026-11-24T09:42:38Z",
+      "cves": [
+        "CVE-2018-16855"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16868",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A Bleichenbacher type side-channel based padding oracle attack was found in the way gnutls handles verification of RSA decrypted PKCS#1 v1.5 data. An attacker who is able to run process on the same physical core as the …",
+      "released": "2018-12-03T14:29:00Z",
+      "updated": "2026-11-24T09:42:39Z",
+      "cves": [
+        "CVE-2018-16868"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: gnutls26",
+        "Ubuntu: gnutls28"
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "UBUNTU-CVE-2018-6332",
@@ -254,6 +377,156 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2018:3742",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 3.2 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2018:3742",
+      "released": "2018-12-03T17:26:57Z",
+      "updated": "2026-11-26T15:37:20Z",
+      "cves": [
+        "CVE-2018-1002105"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.2"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2018:3742"
+        },
+        {
+          "t": "See the vulnerability article for mitigation procedures.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2018:3754",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 3.3 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2018:3754",
+      "released": "2018-12-03T17:29:26Z",
+      "updated": "2026-11-26T15:37:20Z",
+      "cves": [
+        "CVE-2018-1002105"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.3"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2018:3754"
+        },
+        {
+          "t": "See the vulnerability article for mitigation procedures.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2018:3752",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 3.4 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2018:3752",
+      "released": "2018-12-03T17:31:11Z",
+      "updated": "2026-11-26T15:37:20Z",
+      "cves": [
+        "CVE-2018-1002105"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.4"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2018:3752"
+        },
+        {
+          "t": "See the vulnerability article for mitigation procedures.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2018:3598",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 3.6 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2018:3598",
+      "released": "2018-12-03T17:32:35Z",
+      "updated": "2026-11-26T15:37:19Z",
+      "cves": [
+        "CVE-2018-1002105"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.6"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2018:3598"
+        },
+        {
+          "t": "See the vulnerability article for mitigation procedures.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2018:3624",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 3.5 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2018:3624",
+      "released": "2018-12-03T17:34:40Z",
+      "updated": "2026-11-26T15:37:19Z",
+      "cves": [
+        "CVE-2018-1002105"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2018:3624"
+        },
+        {
+          "t": "See the vulnerability article for mitigation procedures.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
       "id": "USN-3834-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -285,6 +558,29 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19827",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In LibSass 3.5.5, a use-after-free vulnerability exists in the SharedPtr class in SharedPtr.cpp (or SharedPtr.hpp) that may cause a denial of service (application crash) or possibly have unspecified other impact.",
+      "url": "https://ubuntu.com/security/notices/USN-4837-1",
+      "released": "2018-12-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:43Z",
+      "cves": [
+        "CVE-2018-19827"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libsass"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libsass 3.4.8-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "USN-3836-1",

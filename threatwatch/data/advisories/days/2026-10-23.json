@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-23",
-  "count": 654,
+  "count": 675,
   "items": [
     {
       "id": "ELA-1858-1",
@@ -8025,17 +8025,19 @@
       "title": "info leak uploading over WebSockets with GnuTLS",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-107928.json",
       "released": "2026-10-23T01:02:33Z",
-      "updated": "2026-11-16T22:44:34Z",
+      "updated": "2026-12-06T01:05:28Z",
       "cves": [
         "CVE-2026-107928"
       ],
+      "sev": "HIGH",
+      "cvss": 8.1,
       "products": [
         "Azure Linux",
+        "curl",
         "azl3 cmake 0:3.30.3-15.azl3",
         "azl3 curl 0:8.11.1-11.azl3",
         "azl3 mysql 0:8.0.46-2.azl3",
-        "azl3 rust 0:1.75.0-31.azl3",
-        "azl3 rust 0:1.96.1-2.azl3"
+        "azl3 rust 0:1.75.0-31.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -8356,16 +8358,18 @@
       "title": "local interface connection reuse mixup",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-107929.json",
       "released": "2026-10-23T01:06:55Z",
-      "updated": "2026-11-16T22:44:37Z",
+      "updated": "2026-12-06T01:05:33Z",
       "cves": [
         "CVE-2026-107929"
       ],
+      "sev": "HIGH",
+      "cvss": 8.1,
       "products": [
         "Azure Linux",
-        "rust",
         "curl",
         "azl3 curl 0:8.11.1-11.azl3",
         "azl3 mysql 0:8.0.46-2.azl3",
+        "azl3 rust 0:1.75.0-31.azl3",
         "azl3 rust 0:1.96.1-2.azl3"
       ],
       "fix": [
@@ -8581,7 +8585,7 @@
       "title": "Picomatch through 4.0.7 ReDoS via single-branch repeated extglob patterns",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-112366.json",
       "released": "2026-10-23T01:08:38Z",
-      "updated": "2026-12-01T01:07:28Z",
+      "updated": "2026-12-06T01:07:54Z",
       "cves": [
         "CVE-2026-112366"
       ],
@@ -8591,9 +8595,9 @@
         "Azure Linux",
         "nodejs",
         "firefox",
-        "azl3 python-tensorboard 0:2.16.2-6.azl3",
-        "azl4 firefox 0:161.0-17.azl4",
-        "azl4 cockpit 0:368-5.azl4"
+        "nodejs-nodemon",
+        "python-furo",
+        "python-pydata-sphinx-theme"
       ],
       "lang": "en",
       "seen": "2026-11-27"
@@ -8645,6 +8649,240 @@
         "firefox",
         "mozjs140",
         "azl3 python-filelock 0:3.20.3-4.azl3"
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113725",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv bash activate runs commands from an environment name with a backslash before $",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113725.json",
+      "released": "2026-10-23T01:09:05Z",
+      "updated": "2026-12-06T01:13:12Z",
+      "cves": [
+        "CVE-2026-113725"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv",
+        "python-pip",
+        "azl3 python-pip 0:24.2-10.azl3"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113726",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv activate runs commands from the environment name in zsh with PROMPT_SUBST",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113726.json",
+      "released": "2026-10-23T01:09:15Z",
+      "updated": "2026-12-06T01:13:24Z",
+      "cves": [
+        "CVE-2026-113726"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv",
+        "python-pip",
+        "azl3 python-pip 0:24.2-10.azl3"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113723",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv: Bash prompt values can change meaning under older compatibility modes",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113723.json",
+      "released": "2026-10-23T01:09:26Z",
+      "updated": "2026-12-06T01:12:55Z",
+      "cves": [
+        "CVE-2026-113723"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv",
+        "python-pip",
+        "azl3 python-pip 0:24.2-10.azl3"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-111756",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "follow-redirects array-form headers bypass cross-origin credential stripping",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-111756.json",
+      "released": "2026-10-23T01:09:33Z",
+      "updated": "2026-12-06T01:07:14Z",
+      "cves": [
+        "CVE-2026-111756"
+      ],
+      "products": [
+        "Azure Linux",
+        "python-jupytext",
+        "azl3 python-tensorboard 0:2.16.2-6.azl3",
+        "azl4 grafana 0:10.2.6-25.azl4",
+        "azl4 grafana-pcp 0:5.3.0-6.azl4",
+        "azl4 js-jquery 0:3.7.1-10.azl4"
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113732",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv activate.fish runs commands from a path or prompt with a backslash before a quote",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113732.json",
+      "released": "2026-10-23T01:09:40Z",
+      "updated": "2026-12-06T01:13:30Z",
+      "cves": [
+        "CVE-2026-113732"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113776",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv activation scripts run code from a path that contains a placeholder name",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113776.json",
+      "released": "2026-10-23T01:09:59Z",
+      "updated": "2026-12-06T01:14:36Z",
+      "cves": [
+        "CVE-2026-113776"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113715",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv: Venv configuration readback can reinterpret path boundaries",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113715.json",
+      "released": "2026-10-23T01:10:02Z",
+      "updated": "2026-12-06T01:11:17Z",
+      "cves": [
+        "CVE-2026-113715"
+      ],
+      "products": [
+        "Azure Linux",
+        "python-virtualenv"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113722",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv: Generated POSIX console launchers interpret destination paths as shell syntax",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113722.json",
+      "released": "2026-10-23T01:10:09Z",
+      "updated": "2026-12-06T01:12:05Z",
+      "cves": [
+        "CVE-2026-113722"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "msrc_CVE-2026-113720",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "virtualenv: Seeded files retain permissions from an older cache",
+      "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113720.json",
+      "released": "2026-10-23T01:10:15Z",
+      "updated": "2026-12-06T01:11:23Z",
+      "cves": [
+        "CVE-2026-113720"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Azure Linux",
+        "python-virtualenv"
+      ],
+      "fix": [
+        {
+          "t": "0:20.36.1-9.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-06"
@@ -8787,6 +9025,30 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2024-1394",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "Golang-fips/openssl: memory leaks in code encrypting and decrypting rsa payloads",
+      "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-1394.json",
+      "released": "2026-10-23T01:12:16Z",
+      "updated": "2026-12-06T01:08:54Z",
+      "cves": [
+        "CVE-2024-1394"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Azure Linux",
+        "buildah",
+        "conmon",
+        "skopeo",
+        "azl3 conmon 0:2.1.8-1.azl3",
+        "azl3 runc 0:1.4.3-1.azl3"
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
     },
     {
       "id": "msrc_CVE-2025-31177",
@@ -10239,6 +10501,72 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-opentimestamps-client-CVE-2026-114145",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython validates a submodule's \".git\" path only after cloning into it (RCE)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-83vg-56qc-22m7",
+      "released": "2026-10-23T08:58:24Z",
+      "updated": "2026-10-29T22:31:28Z",
+      "cves": [
+        "CVE-2026-114145"
+      ],
+      "products": [
+        "Homebrew: opentimestamps-client"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in opentimestamps-client 0.7.2_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-otterdog-CVE-2026-114145",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython validates a submodule's \".git\" path only after cloning into it (RCE)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-83vg-56qc-22m7",
+      "released": "2026-10-23T08:58:49Z",
+      "updated": "2026-10-29T22:37:10Z",
+      "cves": [
+        "CVE-2026-114145"
+      ],
+      "products": [
+        "Homebrew: otterdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in otterdog 1.6.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-oterm-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T08:59:58Z",
+      "updated": "2026-10-31T18:59:34Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.26.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "BREW-oterm-GHSA-pxh4-856f-4h89",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -10277,6 +10605,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-mcp-google-sheets-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T09:01:31Z",
+      "updated": "2026-10-31T19:04:07Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: mcp-google-sheets"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-google-sheets 0.6.3_6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "BREW-mcp-google-sheets-GHSA-pxh4-856f-4h89",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -10290,6 +10640,28 @@
       "fix": [
         {
           "t": "Fixed in mcp-google-sheets 0.6.3_5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-mk-CVE-2026-114145",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython validates a submodule's \".git\" path only after cloning into it (RCE)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-83vg-56qc-22m7",
+      "released": "2026-10-23T09:01:41Z",
+      "updated": "2026-10-29T21:43:12Z",
+      "cves": [
+        "CVE-2026-114145"
+      ],
+      "products": [
+        "Homebrew: mk"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mk 3.0.0_16",
           "u": null
         }
       ],
@@ -10587,6 +10959,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-fdroidserver-CVE-2026-114145",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython validates a submodule's \".git\" path only after cloning into it (RCE)",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-83vg-56qc-22m7",
+      "released": "2026-10-23T09:17:29Z",
+      "updated": "2026-10-29T22:02:27Z",
+      "cves": [
+        "CVE-2026-114145"
+      ],
+      "products": [
+        "Homebrew: fdroidserver"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fdroidserver 2.4.5_7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "BREW-bbot-GHSA-pxh4-856f-4h89",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -10720,6 +11114,50 @@
       "fix": [
         {
           "t": "Fixed in jupyterlab 4.0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-jupyterlab-CVE-2026-114140",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "nbconvert: Arbitrary file write through path traversal in cell output filenames when exporting to md, latex, rst and asciidoc",
+      "url": "https://github.com/jupyter/nbconvert/security/advisories/GHSA-pjvx-prjx-h659",
+      "released": "2026-10-23T09:28:40Z",
+      "updated": "2026-10-29T22:14:32Z",
+      "cves": [
+        "CVE-2026-114140"
+      ],
+      "products": [
+        "Homebrew: jupyterlab"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jupyterlab 4.6.4_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-gcalcli-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T09:29:42Z",
+      "updated": "2026-10-31T19:26:28Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: gcalcli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gcalcli 4.5.1_15",
           "u": null
         }
       ],
@@ -10862,6 +11300,28 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "BREW-parsedmarc-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T09:57:31Z",
+      "updated": "2026-10-31T20:08:44Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "BREW-parsedmarc-GHSA-pxh4-856f-4h89",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -10893,6 +11353,28 @@
       ],
       "products": [
         "Homebrew: tartufo"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-rapid-mlx-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T10:00:34Z",
+      "updated": "2026-10-31T20:06:07Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: rapid-mlx"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rapid-mlx 0.15.7",
+          "u": null
+        }
       ],
       "seen": "2026-12-06"
     },
@@ -10976,6 +11458,28 @@
       ],
       "products": [
         "Homebrew: pdfalyzer"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-scoutsuite-CVE-2026-114603",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OpenTelemetry Python: Unbounded tracestate parsing in opentelemetry-api",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-xcq7-p3pf-p88h",
+      "released": "2026-10-23T10:11:41Z",
+      "updated": "2026-10-31T20:42:20Z",
+      "cves": [
+        "CVE-2026-114603"
+      ],
+      "products": [
+        "Homebrew: scoutsuite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in scoutsuite 5.14.0_18",
+          "u": null
+        }
       ],
       "seen": "2026-12-06"
     },

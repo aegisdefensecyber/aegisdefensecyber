@@ -1,8 +1,141 @@
 {
   "schemaVersion": 1,
   "date": "2018-12-12",
-  "count": 7,
+  "count": 13,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-12404",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A cached side channel attack during handshakes using RSA encryption could allow for the decryption of encrypted content. This is a variant of the Adaptive Chosen Ciphertext attack (AKA Bleichenbacher attack) and affects…",
+      "url": "https://ubuntu.com/security/notices/USN-3850-1",
+      "released": "2018-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:30Z",
+      "cves": [
+        "CVE-2018-12404"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nss"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nss 2:3.28.4-0ubuntu0.14.04.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in nss 2:3.28.4-0ubuntu0.16.04.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in nss 2:3.35-2ubuntu2.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-18397",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The userfaultfd implementation in the Linux kernel before 4.19.7 mishandles access control for certain UFFDIO_ ioctl calls, as demonstrated by allowing local users to write data into holes in a tmpfs file (if the user h…",
+      "url": "https://ubuntu.com/security/notices/USN-3901-1",
+      "released": "2018-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18397"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gcp-edge"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1040.44~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1033.35~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1040.44",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-20102",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read in dns_validate_dns_response in dns.c was discovered in HAProxy through 1.8.14. Due to a missing check when validating DNS responses, remote attackers might be able read the 16 bytes corresponding …",
+      "url": "https://ubuntu.com/security/notices/USN-3858-1",
+      "released": "2018-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-20102"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 1.6.3-1ubuntu0.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in haproxy 1.8.8-1ubuntu0.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-20103",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in dns.c in HAProxy through 1.8.14. In the case of a compressed pointer, a crafted packet can trigger infinite recursion by making the pointer point to itself, or create a long chain of valid poi…",
+      "url": "https://ubuntu.com/security/notices/USN-3858-1",
+      "released": "2018-12-12T00:00:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-20103"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 1.8.8-1ubuntu0.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-20095",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in EnsureCapacity in Core/Ap4Array.h in Bento4 1.5.1-627. Crafted MP4 input triggers an attempt at excessive memory allocation, as demonstrated by mp42hls.",
+      "released": "2018-12-12T10:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-20095"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: kodi-inputstream-adaptive"
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "SUSE-SU-2018:3770-2",
       "src": "csaf_suse",
@@ -105,6 +238,39 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHBA-2018:3743",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Bug Fix Advisory: OpenShift Container Platform 3.11 bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHBA-2018:3743",
+      "released": "2018-12-12T14:16:43Z",
+      "updated": "2026-11-26T15:34:57Z",
+      "cves": [
+        "CVE-2018-17246",
+        "CVE-2018-1000406",
+        "CVE-2018-1000407",
+        "CVE-2018-1000408",
+        "CVE-2018-1000409",
+        "CVE-2018-1000410",
+        "CVE-2018-1000997",
+        "CVE-2018-1999043"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 3.11"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, ensure all previously released errata relevant to your system have been applied. See the following documentation, which will be up…",
+          "u": "https://access.redhat.com/errata/RHBA-2018:3743"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
     },
     {
       "id": "SUSE-SU-2018:4090-1",

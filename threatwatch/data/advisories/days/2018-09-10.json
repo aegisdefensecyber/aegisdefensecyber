@@ -1,8 +1,75 @@
 {
   "schemaVersion": 1,
   "date": "2018-09-10",
-  "count": 13,
+  "count": 20,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-14625",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the Linux Kernel where an attacker may be able to have an uncontrolled read to kernel-memory from within a vm guest. A race condition between connect() and close() function may allow an attacker usin…",
+      "url": "https://ubuntu.com/security/notices/USN-3871-1",
+      "released": "2018-09-10T00:00:00Z",
+      "updated": "2026-11-24T09:42:36Z",
+      "cves": [
+        "CVE-2018-14625"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gcp-edge"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1037.39~14.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1032.34~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1037.39~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16802",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Artifex Ghostscript before 9.25. Incorrect \"restoration of privilege\" checking when running out of stack during exception handling could be used by attackers able to supply crafted PostScript …",
+      "url": "https://ubuntu.com/security/notices/USN-3768-1",
+      "released": "2018-09-10T00:00:00Z",
+      "updated": "2026-11-24T09:42:38Z",
+      "cves": [
+        "CVE-2018-16802"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ghostscript"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ghostscript 9.10~dfsg-0ubuntu10.13",
+          "u": null
+        },
+        {
+          "t": "Fixed in ghostscript 9.18~dfsg~0-0ubuntu2.9",
+          "u": null
+        },
+        {
+          "t": "Fixed in ghostscript 9.22~dfsg+1-0ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "UBUNTU-CVE-2018-9518",
       "src": "osv_ubuntu",
@@ -34,6 +101,33 @@
         },
         {
           "t": "Fixed in linux-lts-xenial 4.4.0-130.156~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16790",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "_bson_iter_next_internal in bson-iter.c in libbson 1.12.0, as used in MongoDB mongo-c-driver and other products, has a heap-based buffer over-read via a crafted bson buffer.",
+      "url": "https://ubuntu.com/security/notices/USN-4812-1",
+      "released": "2018-09-10T05:29:00Z",
+      "updated": "2026-11-24T09:42:38Z",
+      "cves": [
+        "CVE-2018-16790"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libbson"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libbson 1.3.1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libbson 1.9.2-1ubuntu0.1~esm2",
           "u": null
         }
       ],
@@ -344,6 +438,99 @@
         "Ubuntu: pdns"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-12608",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Docker Moby before 17.06.0. The Docker engine validated a client TLS certificate using both the configured client CA root certificate and all system roots on non-Windows systems. This allowed …",
+      "released": "2018-09-10T17:29:00Z",
+      "updated": "2026-11-24T09:42:30Z",
+      "cves": [
+        "CVE-2018-12608"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: docker.io"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in docker.io 18.06.1-0ubuntu1~16.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in docker.io 18.06.1-0ubuntu1~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-14635",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When using the Linux bridge ml2 driver, non-privileged tenants are able to create and attach ports without specifying an IP address, bypassing IP address validation. A potential denial of service could occur if an IP ad…",
+      "released": "2018-09-10T19:29:00Z",
+      "updated": "2026-11-24T09:42:36Z",
+      "cves": [
+        "CVE-2018-14635"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: neutron"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in neutron 2:12.0.3-0ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-14636",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Live-migrated instances are briefly able to inspect traffic for other instances on the same hypervisor. This brief window could be extended indefinitely if the instance's port is set administratively down prior to live-…",
+      "released": "2018-09-10T19:29:00Z",
+      "updated": "2026-11-24T09:42:36Z",
+      "cves": [
+        "CVE-2018-14636"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: neutron"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in neutron 2:12.0.3-0ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-11775",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "TLS hostname verification when using the Apache ActiveMQ Client before 5.15.6 was missing which could make the client vulnerable to a MITM attack between a Java application using the ActiveMQ client and the ActiveMQ ser…",
+      "url": "https://ubuntu.com/security/notices/USN-6910-1",
+      "released": "2018-09-10T20:29:00Z",
+      "updated": "2026-11-24T09:42:29Z",
+      "cves": [
+        "CVE-2018-11775"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: activemq"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in activemq 5.13.2+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "RHSA-2018:2666",

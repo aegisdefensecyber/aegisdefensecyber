@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2021-12-16",
-  "count": 14,
+  "count": 15,
   "items": [
     {
       "id": "msrc_CVE-2010-2891",
@@ -342,6 +342,45 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2021:5192",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: samba security and bug fix update",
+      "url": "https://access.redhat.com/errata/RHSA-2021:5192",
+      "released": "2021-12-16T17:23:36Z",
+      "updated": "2026-11-26T15:30:10Z",
+      "cves": [
+        "CVE-2016-2124",
+        "CVE-2020-25717"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Client (v. 7)",
+        "Red Hat Enterprise Linux Client Optional (v. 7)",
+        "Red Hat Enterprise Linux ComputeNode Optional (v. 7)",
+        "Red Hat Enterprise Linux Server (v. 7)",
+        "Red Hat Enterprise Linux Server Resilient Storage (v. 7)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 After instal…",
+          "u": "https://access.redhat.com/errata/RHSA-2021:5192"
+        },
+        {
+          "t": "Ensure the following [global] smb.conf parameters are set to their default values as shown below: ~~~ client lanman auth = no client NTLMv2 auth = yes client p…",
+          "u": null
+        },
+        {
+          "t": "Setting \"gensec:require_pac=true\" in the smb.conf makes, due to a cache prime in winbind, the DOMAIN\\user lookup succeed, provided nss_winbind is in use, 'winb…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
     },
     {
       "id": "openSUSE-SU-2021:4107-1",

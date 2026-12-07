@@ -1,8 +1,111 @@
 {
   "schemaVersion": 1,
   "date": "2018-10-17",
-  "count": 25,
+  "count": 31,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-18386",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "drivers/tty/n_tty.c in the Linux kernel before 4.14.11 allows local attackers (who are able to access pseudo terminals) to hang/block further usage of any pseudo terminal devices due to an EXTPROC versus ICANON confusio…",
+      "url": "https://ubuntu.com/security/notices/USN-3849-1",
+      "released": "2018-10-17T00:00:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18386"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-fips",
+        "Ubuntu: linux-gcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-164.214",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1016.16",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-119.143~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-18409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A stack-based buffer over-read exists in setbit() at iptree.h of TCPFLOW 1.5.0, due to received incorrect values causing incorrect computation, leading to denial of service during an address_histogram call or a get_hist…",
+      "url": "https://ubuntu.com/security/notices/USN-3955-1",
+      "released": "2018-10-17T00:00:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tcpflow"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tcpflow 1.4.4+repack1-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tcpflow 1.4.5+repack1-1ubuntu0.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tcpflow 1.4.5+repack1-4ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-18445",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel 4.14.x, 4.15.x, 4.16.x, 4.17.x, and 4.18.x before 4.18.13, faulty computation of numeric bounds in the BPF verifier permits out-of-bounds memory accesses because adjust_scalar_min_max_vals in kernel/…",
+      "url": "https://ubuntu.com/security/notices/USN-3832-1",
+      "released": "2018-10-17T00:00:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18445"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-hwe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1036.38~14.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1031.33~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1036.38~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "RHSA-2018:2925",
       "src": "csaf_redhat",
@@ -303,6 +406,60 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "UBUNTU-CVE-2018-18407",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap-based buffer over-read was discovered in the tcpreplay-edit binary of Tcpreplay 4.3.0 beta1, during the incremental checksum operation. The issue gets triggered in the function csum_replace4() in incremental_chec…",
+      "url": "https://ubuntu.com/security/notices/USN-5205-1",
+      "released": "2018-10-17T04:29:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18407"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tcpreplay"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tcpreplay 3.4.4-2+deb8u1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tcpreplay 4.2.6-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-18408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free was discovered in the tcpbridge binary of Tcpreplay 4.3.0 beta1. The issue gets triggered in the function post_args() at tcpbridge.c, causing a denial of service or possibly unspecified other impact.",
+      "url": "https://ubuntu.com/security/notices/USN-5205-1",
+      "released": "2018-10-17T04:29:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tcpreplay"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tcpreplay 3.4.4-2+deb8u1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in tcpreplay 4.2.6-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
       "id": "SUSE-SU-2018:3191-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -583,6 +740,37 @@
         "Azure Linux: ilmbase"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-18444",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "makeMultiView.cpp in exrmultiview in OpenEXR 2.3.0 has an out-of-bounds write, leading to an assertion failure or possibly unspecified other impact.",
+      "url": "https://ubuntu.com/security/notices/USN-4148-1",
+      "released": "2018-10-17T19:29:00Z",
+      "updated": "2026-11-24T09:42:41Z",
+      "cves": [
+        "CVE-2018-18444"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 2.2.0-10ubuntu2.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 2.2.0-11.1ubuntu1.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 2.3.0-6ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "RHSA-2018:2943",

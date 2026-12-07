@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-09-04",
-  "count": 206,
+  "count": 208,
   "items": [
     {
       "id": "openSUSE-SU-2025:15520-1",
@@ -170,6 +170,37 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "msrc_CVE-2025-8714",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL pg_dump lets superuser of origin server execute arbitrary code in psql client",
+      "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-8714.json",
+      "released": "2025-09-04T00:03:47Z",
+      "updated": "2026-12-06T01:18:31Z",
+      "cves": [
+        "CVE-2025-8714"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libecpg"
+      ],
+      "fix": [
+        {
+          "t": "0:16.10-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:14.19-1.cbl2:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
       "id": "msrc_CVE-2025-22121",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -236,17 +267,25 @@
       "title": "In SQLite 3.44.0 through 3.49.0 before 3.49.1, the concat_ws() SQL function can cause memory to be written beyond the end of a malloc-allocated buffer. If the separator argument is attacker-controlled and has a large st…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-29087.json",
       "released": "2025-09-04T00:06:55Z",
-      "updated": "2026-11-16T22:36:18Z",
+      "updated": "2026-12-06T01:19:29Z",
       "cves": [
         "CVE-2025-29087"
       ],
+      "sev": "LOW",
+      "cvss": 3.2,
       "products": [
         "Azure Linux",
+        "389-ds-base",
+        "libdb",
         "cbl2 libdb 0:5.3.28-7.cbl2",
         "azl3 libdb 0:5.3.28-9.azl3",
-        "cbl2 sqlite 0:3.39.2-3.cbl2",
-        "azl3 sqlite 0:3.44.0-1.azl3",
-        "cbl2 sqlite 3.39.2-3"
+        "cbl2 sqlite 0:3.39.2-3.cbl2"
+      ],
+      "fix": [
+        {
+          "t": "0:3.1.5-7.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -284,6 +323,37 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2025-8715",
+      "src": "csaf_microsoft",
+      "vendor": "Microsoft",
+      "title": "PostgreSQL pg_dump newline in object name executes arbitrary code in psql client and in restore target server",
+      "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-8715.json",
+      "released": "2025-09-04T00:09:05Z",
+      "updated": "2026-12-06T01:18:35Z",
+      "cves": [
+        "CVE-2025-8715"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Azure Linux",
+        "postgresql",
+        "libecpg"
+      ],
+      "fix": [
+        {
+          "t": "0:14.19-1.cbl2:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:16.10-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
     },
     {
       "id": "msrc_CVE-2019-1547",
@@ -510,17 +580,19 @@
       "title": "A Denial of Service vulnerability exists in mbed TLS 3.0.0 and earlier in the mbedtls_pkcs12_derivation function when an input password's length is 0.",
       "url": "https://msrc.microsoft.com/csaf/vex/2022/msrc_cve-2021-43666.json",
       "released": "2025-09-04T00:22:28Z",
-      "updated": "2026-12-01T01:16:56Z",
+      "updated": "2026-12-06T01:18:48Z",
       "cves": [
         "CVE-2021-43666"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "librist",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "azl3 qemu 0:8.2.0-16.azl3",
         "cbl2 qemu 6.2.0-24",
-        "azl4 fluent-bit 0:4.2.2-4.azl4",
-        "azl4 librist 0:0.2.7-13.azl4"
+        "azl4 fluent-bit 0:4.2.2-4.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1368,7 +1440,7 @@
       "title": "HDF5 Metadata Attribute Decoder H5MM_strndup heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-2310.json",
       "released": "2025-09-04T01:09:05Z",
-      "updated": "2026-11-16T22:33:15Z",
+      "updated": "2026-12-06T01:19:12Z",
       "cves": [
         "CVE-2025-2310"
       ],
@@ -1376,8 +1448,7 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -1469,19 +1540,17 @@
       "title": "Dave Gamble cJSON version 1.7.6 and earlier contains a CWE-772 vulnerability in cJSON library that can result in Denial of Service",
       "url": "https://msrc.microsoft.com/csaf/vex/2018/msrc_cve-2018-1000215.json",
       "released": "2025-09-04T01:12:38Z",
-      "updated": "2026-11-16T22:18:26Z",
+      "updated": "2026-12-06T01:11:09Z",
       "cves": [
         "CVE-2018-1000215"
       ],
-      "sev": "HIGH",
-      "cvss": 7.5,
       "products": [
         "Azure Linux",
         "libglvnd",
+        "python-torch",
         "cbl2 pytorch 2.5.1-1",
         "azl3 ceph 0:18.2.2-8.azl3",
-        "cbl2 pytorch 0:2.5.1-1.cbl2",
-        "azl4 ceph 2:19.2.6-5.azl4"
+        "cbl2 pytorch 0:2.5.1-1.cbl2"
       ],
       "fix": [
         {
@@ -1557,7 +1626,7 @@
       "title": "HDF5 Scale-Offset Filter H5Z__scaleoffset_decompress_one_byte heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-2308.json",
       "released": "2025-09-04T01:14:31Z",
-      "updated": "2026-11-16T22:33:10Z",
+      "updated": "2026-12-06T01:19:01Z",
       "cves": [
         "CVE-2025-2308"
       ],
@@ -1565,8 +1634,7 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -1636,7 +1704,7 @@
       "title": "HDF5 Type Conversion Logic H5T__bit_copy heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-2309.json",
       "released": "2025-09-04T01:19:47Z",
-      "updated": "2026-11-16T22:33:13Z",
+      "updated": "2026-12-06T01:19:06Z",
       "cves": [
         "CVE-2025-2309"
       ],
@@ -1644,8 +1712,7 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4"
+        "hdf5"
       ],
       "fix": [
         {
@@ -2119,7 +2186,7 @@
       "title": "Libxslt: heap use-after-free in libxslt caused by atype corruption in xmlattrptr",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-7425.json",
       "released": "2025-09-04T02:04:37Z",
-      "updated": "2026-12-01T01:12:34Z",
+      "updated": "2026-12-06T01:17:43Z",
       "cves": [
         "CVE-2025-7425"
       ],
@@ -2129,9 +2196,9 @@
         "Azure Linux",
         "libxslt",
         "libxml2",
-        "azl4 libxml2 0:2.12.10-8.azl4",
         "azl4 libxslt 0:1.1.43-8.azl4",
-        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4"
+        "azl4 rubygem-nokogiri 0:1.19.4-1.azl4",
+        "azl4 rubygem-nokogiri 0:1.19.7-1.azl4"
       ],
       "fix": [
         {
@@ -2384,7 +2451,7 @@
       "title": "LibTIFF thumbnail.c setrow buffer overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-8177.json",
       "released": "2025-09-04T02:16:00Z",
-      "updated": "2026-11-16T22:32:01Z",
+      "updated": "2026-12-06T01:18:21Z",
       "cves": [
         "CVE-2025-8177"
       ],
@@ -2393,9 +2460,10 @@
       "products": [
         "Azure Linux",
         "libtiff",
+        "python-wxpython4",
+        "ghostscript",
         "azl4 wxGTK 0:3.2.8-6.azl4",
-        "azl4 ghostscript 0:10.05.1-9.azl4",
-        "azl4 python-wxpython4 0:4.2.4-4.azl4"
+        "azl4 ghostscript 0:10.05.1-9.azl4"
       ],
       "fix": [
         {
@@ -2466,7 +2534,7 @@
       "title": "LibTIFF tiffmedian.c get_histogram use after free",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-8176.json",
       "released": "2025-09-04T02:22:03Z",
-      "updated": "2026-11-16T22:31:57Z",
+      "updated": "2026-12-06T01:18:05Z",
       "cves": [
         "CVE-2025-8176"
       ],
@@ -2475,9 +2543,10 @@
       "products": [
         "Azure Linux",
         "libtiff",
+        "python-wxpython4",
+        "ghostscript",
         "azl4 wxGTK 0:3.2.8-6.azl4",
-        "azl4 ghostscript 0:10.05.1-9.azl4",
-        "azl4 python-wxpython4 0:4.2.4-4.azl4"
+        "azl4 ghostscript 0:10.05.1-9.azl4"
       ],
       "fix": [
         {
@@ -3205,17 +3274,19 @@
       "title": "Mbed TLS before 3.0.1 has a double free in certain out-of-memory conditions, as demonstrated by an mbedtls_ssl_set_session() failure.",
       "url": "https://msrc.microsoft.com/csaf/vex/2021/msrc_cve-2021-44732.json",
       "released": "2025-09-04T03:28:34Z",
-      "updated": "2026-12-01T01:17:07Z",
+      "updated": "2026-12-06T01:18:53Z",
       "cves": [
         "CVE-2021-44732"
       ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
       "products": [
         "Azure Linux",
+        "librist",
         "azl3 qemu 0:8.2.0-16.azl3",
         "cbl2 qemu 6.2.0-24",
         "cbl2 qemu 0:6.2.0-24.cbl2",
-        "azl4 fluent-bit 0:4.2.2-4.azl4",
-        "azl4 librist 0:0.2.7-13.azl4"
+        "azl4 fluent-bit 0:4.2.2-4.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -3499,17 +3570,17 @@
       "title": "Usage of unsafe random function in form-data for choosing boundary",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-7783.json",
       "released": "2025-09-04T04:02:28Z",
-      "updated": "2026-11-16T22:31:53Z",
+      "updated": "2026-12-06T01:17:50Z",
       "cves": [
         "CVE-2025-7783"
       ],
       "products": [
         "Azure Linux",
+        "yarnpkg",
         "cbl2 reaper 0:3.1.1-19.cbl2",
         "cbl2 python-tensorboard 0:2.11.0-3.cbl2",
         "azl3 python-tensorboard 0:2.16.2-6.azl3",
-        "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 grafana-pcp 0:5.3.0-6.azl4"
+        "azl4 grafana 0:10.2.6-25.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"

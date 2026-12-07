@@ -1,8 +1,71 @@
 {
   "schemaVersion": 1,
   "date": "2019-01-03",
-  "count": 3,
+  "count": 13,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2018-16882",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free issue was found in the way the Linux kernel's KVM hypervisor processed posted interrupts when nested(=1) virtualization is enabled. In nested_get_vmcs12_pages(), in case of an error while processing pos…",
+      "url": "https://ubuntu.com/security/notices/USN-3871-1",
+      "released": "2019-01-03T00:00:00Z",
+      "updated": "2026-11-24T09:42:39Z",
+      "cves": [
+        "CVE-2018-16882"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-gcp",
+        "Ubuntu: linux-gcp-edge"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1037.39~14.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1032.34~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1037.39~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-20662",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Poppler 0.72.0, PDFDoc::setup in PDFDoc.cc allows attackers to cause a denial-of-service (application crash caused by Object.h SIGABRT, because of a wrong return value from PDFDoc::setup) by crafting a PDF file in wh…",
+      "url": "https://ubuntu.com/security/notices/USN-4042-1",
+      "released": "2019-01-03T00:00:00Z",
+      "updated": "2026-11-24T09:42:45Z",
+      "cves": [
+        "CVE-2018-20662"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: poppler"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in poppler 0.41.0-0ubuntu1.14",
+          "u": null
+        },
+        {
+          "t": "Fixed in poppler 0.62.0-2ubuntu2.9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
     {
       "id": "SUSE-SU-2019:0015-1",
       "src": "csaf_suse",
@@ -32,6 +95,45 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16876",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "ansible before versions 2.5.14, 2.6.11, 2.7.5 is vulnerable to a information disclosure flaw in vvv+ mode with no_log on that can lead to leakage of sensible data.",
+      "url": "https://ubuntu.com/security/notices/USN-4072-1",
+      "released": "2019-01-03T15:29:00Z",
+      "updated": "2026-11-24T09:42:39Z",
+      "cves": [
+        "CVE-2018-16876"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ansible"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ansible 2.5.1+dfsg-1ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-16870",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "It was found that wolfssl before 3.15.7 is vulnerable to a new variant of the Bleichenbacher attack to perform downgrade attacks against TLS. This may lead to leakage of sensible data.",
+      "released": "2019-01-03T16:29:00Z",
+      "updated": "2026-11-24T09:42:39Z",
+      "cves": [
+        "CVE-2018-16870"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-06"
     },
     {
       "id": "SUSE-SU-2019:13923-1",
@@ -68,6 +170,117 @@
         }
       ],
       "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2019:0019",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security and bug fix update",
+      "url": "https://access.redhat.com/errata/RHSA-2019:0019",
+      "released": "2019-01-03T17:45:23Z",
+      "updated": "2026-11-26T15:35:50Z",
+      "cves": [
+        "CVE-2018-15727",
+        "CVE-2018-18623"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
+      "products": [
+        "Red Hat Ceph Storage",
+        "Red Hat Ceph Storage 3.2 Tools"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2019:0019"
+        },
+        {
+          "t": "As per upstream (https://grafana.com/blog/2018/08/29/grafana-5.2.3-and-4.6.4-released-with-important-security-fix) * Switch to authentication mechanism other t…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19992",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A stored cross-site scripting (XSS) vulnerability in Dolibarr 8.0.2 allows remote authenticated users to inject arbitrary web script or HTML via the \"address\" (POST) or \"town\" (POST) parameter to adherents/type.php.",
+      "released": "2019-01-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-19992"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: dolibarr"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19993",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A reflected cross-site scripting (XSS) vulnerability in Dolibarr 8.0.2 allows remote attackers to inject arbitrary web script or HTML via the transphrase parameter to public/notice.php.",
+      "released": "2019-01-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-19993"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: dolibarr"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19994",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An error-based SQL injection vulnerability in product/card.php in Dolibarr version 8.0.2 allows remote authenticated users to execute arbitrary SQL commands via the desiredstock parameter.",
+      "released": "2019-01-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-19994"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dolibarr"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19995",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A stored cross-site scripting (XSS) vulnerability in Dolibarr 8.0.2 allows remote authenticated users to inject arbitrary web script or HTML via the \"address\" (POST) or \"town\" (POST) parameter to user/card.php.",
+      "released": "2019-01-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-19995"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: dolibarr"
+      ],
+      "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2018-19998",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "SQL injection vulnerability in user/card.php in Dolibarr version 8.0.2 allows remote authenticated users to execute arbitrary SQL commands via the employee parameter.",
+      "released": "2019-01-03T19:29:00Z",
+      "updated": "2026-11-24T09:42:44Z",
+      "cves": [
+        "CVE-2018-19998"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dolibarr"
+      ],
       "seen": "2026-12-06"
     },
     {
