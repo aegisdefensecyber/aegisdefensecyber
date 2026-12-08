@@ -1,8 +1,38 @@
 {
   "schemaVersion": 1,
   "date": "2019-12-10",
-  "count": 29,
+  "count": 42,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2019-11157",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper conditions check in voltage settings for some Intel(R) Processors may allow a privileged user to potentially enable escalation of privilege and/or information disclosure via local access.",
+      "released": "2019-12-10T00:00:00Z",
+      "updated": "2026-11-24T09:43:04Z",
+      "cves": [
+        "CVE-2019-11157"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: intel-microcode"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in intel-microcode 3.20191115.1ubuntu0.14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in intel-microcode 3.20191115.1ubuntu0.16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in intel-microcode 3.20191115.1ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
     {
       "id": "openSUSE-SU-2019:2664-1",
       "src": "csaf_opensuse",
@@ -496,6 +526,42 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2019:4164",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security and bug fix update",
+      "url": "https://access.redhat.com/errata/RHSA-2019:4164",
+      "released": "2019-12-10T11:55:28Z",
+      "updated": "2026-11-26T15:46:28Z",
+      "cves": [
+        "CVE-2018-9568",
+        "CVE-2018-13405",
+        "CVE-2019-5489"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server AUS (v. 7.2)",
+        "Red Hat Enterprise Linux Server Optional AUS (v. 7.2)",
+        "Red Hat Enterprise Linux Server E4S (v. 7.2)",
+        "Red Hat Enterprise Linux Server Optional E4S (v. 7.2)",
+        "Red Hat Enterprise Linux Server TUS (v. 7.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2019:4164"
+        },
+        {
+          "t": "The currently known attack vector uses IPv6 for exploitation. If IPv6 is not needed on the host, disabling it mitigates this attack vector. Please see https://…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
+    },
+    {
       "id": "RHSA-2019:4148",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -566,6 +632,40 @@
       ],
       "lang": "en",
       "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2019:4154",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel-alt security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2019:4154",
+      "released": "2019-12-10T12:06:06Z",
+      "updated": "2026-11-26T15:41:37Z",
+      "cves": [
+        "CVE-2017-18203",
+        "CVE-2018-14625",
+        "CVE-2018-16658",
+        "CVE-2019-14821"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.0,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux for ARM and IBM Power LE (POWER9) Server (v. 7)",
+        "Red Hat Enterprise Linux for ARM and IBM Power LE (POWER9) Server Optional (v. 7)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2019:4154"
+        },
+        {
+          "t": "Restrict access to the '/dev/kvm' device to trusted users.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
     },
     {
       "id": "RHSA-2019:4152",
@@ -720,6 +820,222 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2019-1348",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was found in Git before v2.24.1, v2.23.1, v2.22.2, v2.21.1, v2.20.2, v2.19.3, v2.18.2, v2.17.3, v2.16.6, v2.15.4, and v2.14.6. The --export-marks option of git fast-import is exposed also via the in-stream comm…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1348"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1349",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A remote code execution vulnerability exists when Git for Visual Studio improperly sanitizes input, aka 'Git for Visual Studio Remote Code Execution Vulnerability'. This CVE ID is unique from CVE-2019-1350, CVE-2019-135…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1349"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1350",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A remote code execution vulnerability exists when Git for Visual Studio improperly sanitizes input, aka 'Git for Visual Studio Remote Code Execution Vulnerability'. This CVE ID is unique from CVE-2019-1349, CVE-2019-135…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1350"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1351",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A tampering vulnerability exists when Git for Visual Studio improperly handles virtual drive paths, aka 'Git for Visual Studio Tampering Vulnerability'.",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1351"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1352",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A remote code execution vulnerability exists when Git for Visual Studio improperly sanitizes input, aka 'Git for Visual Studio Remote Code Execution Vulnerability'. This CVE ID is unique from CVE-2019-1349, CVE-2019-135…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1352"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1353",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was found in Git before v2.24.1, v2.23.1, v2.22.2, v2.21.1, v2.20.2, v2.19.3, v2.18.2, v2.17.3, v2.16.6, v2.15.4, and v2.14.6. When running Git in the Windows Subsystem for Linux (also known as \"WSL\") while acc…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1353"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1354",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A remote code execution vulnerability exists when Git for Visual Studio improperly sanitizes input, aka 'Git for Visual Studio Remote Code Execution Vulnerability'. This CVE ID is unique from CVE-2019-1349, CVE-2019-135…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1354"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-1387",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was found in Git before v2.24.1, v2.23.1, v2.22.2, v2.21.1, v2.20.2, v2.19.3, v2.18.2, v2.17.3, v2.16.6, v2.15.4, and v2.14.6. Recursive clones are currently affected by a vulnerability that is caused by too-la…",
+      "url": "https://ubuntu.com/security/notices/USN-4220-1",
+      "released": "2019-12-10T18:00:00Z",
+      "updated": "2026-11-24T09:42:49Z",
+      "cves": [
+        "CVE-2019-1387"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in git 1:2.7.4-0ubuntu1.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in git 1:2.17.1-1ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "UBUNTU-CVE-2016-1000107",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -817,6 +1133,58 @@
       ],
       "lang": "en",
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-5841",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Out of bounds memory access in JavaScript in Google Chrome prior to 75.0.3770.80 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.",
+      "released": "2019-12-10T21:15:00Z",
+      "updated": "2026-11-24T09:42:55Z",
+      "cves": [
+        "CVE-2019-5841"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 76.0.3809.87-0ubuntu0.16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in chromium-browser 75.0.3770.142-0ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-5843",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Out of bounds memory access in JavaScript in Google Chrome prior to 74.0.3729.108 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.",
+      "released": "2019-12-10T21:15:00Z",
+      "updated": "2026-11-24T09:42:55Z",
+      "cves": [
+        "CVE-2019-5843"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chromium-browser"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in chromium-browser 74.0.3729.169-0ubuntu0.16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in chromium-browser 74.0.3729.169-0ubuntu0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "WID-SEC-W-2022-1613",

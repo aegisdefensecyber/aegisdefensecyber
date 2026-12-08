@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-14",
-  "count": 734,
+  "count": 738,
   "items": [
     {
       "id": "ICSA-26-202-02",
@@ -494,7 +494,7 @@
       "title": "SSA-104023: Multiple Vulnerabilities in Palo Alto Networks PAN-OS on RUGGEDCOM APE1808 Devices",
       "url": "https://cert-portal.siemens.com/productcert/html/ssa-104023.html",
       "released": "2026-07-14T00:00:00Z",
-      "updated": "2026-11-10T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
       "cves": [
         "CVE-2026-0266",
         "CVE-2026-0272",
@@ -518,7 +518,14 @@
         "CVE-2026-0319",
         "CVE-2026-0320",
         "CVE-2026-0321",
-        "CVE-2026-0322"
+        "CVE-2026-0322",
+        "CVE-2026-0325",
+        "CVE-2026-0326",
+        "CVE-2026-0327",
+        "CVE-2026-0328",
+        "CVE-2026-0329",
+        "CVE-2026-0331",
+        "CVE-2026-123633"
       ],
       "sev": "CRITICAL",
       "cvss": 10.0,
@@ -529,10 +536,57 @@
         {
           "t": "Contact customer support to receive patch and update information",
           "u": null
+        },
+        {
+          "t": "The following measure can be configured using a Web Application Firewall (WAF) or a reverse proxy: Disable HTTP/2 on affected listeners.",
+          "u": null
         }
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SSA-470355",
+      "src": "csaf_siemens",
+      "vendor": "Siemens",
+      "title": "SSA-470355: Zlib and Foxit Vulnerabilities in CADRA",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2005-2096",
+        "CVE-2016-9840",
+        "CVE-2016-9841",
+        "CVE-2016-9842",
+        "CVE-2017-14919",
+        "CVE-2018-25032",
+        "CVE-2022-37434",
+        "CVE-2023-45853",
+        "CVE-2025-10585",
+        "CVE-2025-13223",
+        "CVE-2026-22184"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "CADRA"
+      ],
+      "fix": [
+        {
+          "t": "Update to V2511 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        },
+        {
+          "t": "Block access to untrusted or external web content from sensitive systems",
+          "u": null
+        },
+        {
+          "t": "Update to V2611 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
     },
     {
       "id": "SSA-814963",
@@ -550,6 +604,39 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SSA-828211",
+      "src": "csaf_siemens",
+      "vendor": "Siemens",
+      "title": "SSA-828211: Denial of Service Vulnerability in SIMATIC S7-PLCSIM Advanced",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-828211.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2026-54429"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.4,
+      "products": [
+        "SIMATIC S7-PLCSIM Advanced"
+      ],
+      "fix": [
+        {
+          "t": "Disable the S7-PLCSIM Virtual Switch binding on the network adapter used by the affected instance. This prevents the adapter from entering an external communic…",
+          "u": null
+        },
+        {
+          "t": "Restrict multicast traffic on the network segment hosting the SIMATIC S7-PLCSIM Advanced host.",
+          "u": null
+        },
+        {
+          "t": "Use 'Softbus' / 'PLCSIM' network mode. This mode does not accept any packets from the network. This mode is a default network mode. (see SIMATIC S7-PLCSIM Adva…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
     },
     {
       "id": "ICSA-26-202-02",
@@ -1071,7 +1158,7 @@
       "title": "CVE-2026-0266",
       "url": "https://cert-portal.siemens.com/productcert/html/ssa-104023.html",
       "released": "2026-07-14T00:00:00Z",
-      "updated": "2026-11-10T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
       "cves": [
         "CVE-2026-0266",
         "CVE-2026-0272",
@@ -1095,20 +1182,79 @@
         "CVE-2026-0319",
         "CVE-2026-0320",
         "CVE-2026-0321",
-        "CVE-2026-0322"
+        "CVE-2026-0322",
+        "CVE-2026-0325",
+        "CVE-2026-0326",
+        "CVE-2026-0327",
+        "CVE-2026-0328",
+        "CVE-2026-0329",
+        "CVE-2026-0331",
+        "CVE-2026-123633"
       ],
       "sev": "CRITICAL",
       "cvss": 10.0,
       "products": [
-        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW"
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with GlobalProtect gateway enabled",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW and with SCTP enabled or DNS proxy object configured and enabled…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with GlobalProtect gateway configured with authentication profil…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with 3rd party VPN clients enabled with the Global Protect Gatew…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with an IKE gateway using certificate authentication with CRL/OC…"
       ],
       "fix": [
         {
           "t": "Contact customer support to receive patch and update information",
           "u": null
+        },
+        {
+          "t": "The following measure can be configured using a Web Application Firewall (WAF) or a reverse proxy: Disable HTTP/2 on affected listeners.",
+          "u": null
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SSA-470355",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2005-2096",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2005-2096",
+        "CVE-2016-9840",
+        "CVE-2016-9841",
+        "CVE-2016-9842",
+        "CVE-2017-14919",
+        "CVE-2018-25032",
+        "CVE-2022-37434",
+        "CVE-2023-45853",
+        "CVE-2025-10585",
+        "CVE-2025-13223",
+        "CVE-2026-22184"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "CADRA < V2511",
+        "CADRA < V2611"
+      ],
+      "fix": [
+        {
+          "t": "Update to V2511 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        },
+        {
+          "t": "Block access to untrusted or external web content from sensitive systems",
+          "u": null
+        },
+        {
+          "t": "Update to V2611 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "SSA-814963",
@@ -1122,6 +1268,38 @@
         "CVE-2026-7891"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SSA-828211",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2026-54429",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-828211.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2026-54429"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.4,
+      "products": [
+        "SIMATIC S7-PLCSIM Advanced < V9.0"
+      ],
+      "fix": [
+        {
+          "t": "Disable the S7-PLCSIM Virtual Switch binding on the network adapter used by the affected instance. This prevents the adapter from entering an external communication mode and removes the attack vector entirely. (see SIMATIC S7-PLCSIM Advanc…",
+          "u": null
+        },
+        {
+          "t": "Restrict multicast traffic on the network segment hosting the SIMATIC S7-PLCSIM Advanced host.",
+          "u": null
+        },
+        {
+          "t": "Use 'Softbus' / 'PLCSIM' network mode. This mode does not accept any packets from the network. This mode is a default network mode. (see SIMATIC S7-PLCSIM Advanced Function Manual V8.0, 11/2025 Section 5.0 and Section 5.1; and SIMATIC S7-P…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "GHSA-mr4r-hcgx-8p4h",
@@ -1154,14 +1332,15 @@
       "title": "Stack-based buffer overflow in gawk",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-40553.json",
       "released": "2026-07-14T01:01:22Z",
-      "updated": "2026-11-16T22:53:39Z",
+      "updated": "2026-12-06T01:28:09Z",
       "cves": [
         "CVE-2026-40553"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
-        "gawk",
-        "azl4 gawk 0:5.3.2-5.azl4"
+        "gawk"
       ],
       "fix": [
         {
@@ -1179,14 +1358,16 @@
       "title": "Heap buffer overflow in gawk",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-40469.json",
       "released": "2026-07-14T01:01:29Z",
-      "updated": "2026-11-16T22:53:30Z",
+      "updated": "2026-12-06T01:28:04Z",
       "cves": [
         "CVE-2026-40469"
       ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
       "products": [
         "Azure Linux",
-        "azl3 gawk 0:5.2.2-1.azl3",
-        "azl4 gawk 0:5.3.2-5.azl4"
+        "gawk",
+        "azl3 gawk 0:5.2.2-1.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1198,14 +1379,15 @@
       "title": "Heap buffer overflow in gawk",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-40468.json",
       "released": "2026-07-14T01:01:35Z",
-      "updated": "2026-11-16T22:53:26Z",
+      "updated": "2026-12-06T01:27:59Z",
       "cves": [
         "CVE-2026-40468"
       ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
       "products": [
         "Azure Linux",
-        "gawk",
-        "azl4 gawk 0:5.3.2-5.azl4"
+        "gawk"
       ],
       "fix": [
         {
@@ -1223,14 +1405,15 @@
       "title": "Use after free in gawk",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-40467.json",
       "released": "2026-07-14T01:01:41Z",
-      "updated": "2026-11-16T22:53:23Z",
+      "updated": "2026-12-06T01:27:55Z",
       "cves": [
         "CVE-2026-40467"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
-        "gawk",
-        "azl4 gawk 0:5.3.2-5.azl4"
+        "gawk"
       ],
       "fix": [
         {

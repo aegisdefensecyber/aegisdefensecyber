@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-30",
-  "count": 1755,
+  "count": 1793,
   "items": [
     {
       "id": "ELA-1836-1",
@@ -2522,7 +2522,7 @@
       "title": "Important: kernel security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:72468",
       "released": "2026-09-30T06:01:15Z",
-      "updated": "2026-10-14T00:12:18Z",
+      "updated": "2026-12-07T04:35:05Z",
       "cves": [
         "CVE-2025-40323",
         "CVE-2026-45942",
@@ -2539,9 +2539,22 @@
         "CVE-2026-74753"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: bpftool",
+        "Rocky Linux: bpftool-debuginfo",
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-abi-stablelists",
+        "Rocky Linux: kernel-core",
+        "Rocky Linux: kernel-debug"
       ],
       "fix": [
+        {
+          "t": "Fixed in bpftool 0:4.18.0-553.169.1.el8_10",
+          "u": null
+        },
+        {
+          "t": "Fixed in bpftool-debuginfo 0:4.18.0-553.169.1.el8_10",
+          "u": null
+        },
         {
           "t": "Fixed in kernel 0:4.18.0-553.169.1.el8_10",
           "u": null
@@ -5284,6 +5297,72 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-mycli-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-30T09:22:45Z",
+      "updated": "2026-11-09T09:05:13Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: mycli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mycli 2.3.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mycli-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-30T09:22:45Z",
+      "updated": "2026-11-09T09:05:13Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: mycli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mycli 2.3.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mycli-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-30T09:22:45Z",
+      "updated": "2026-11-09T09:05:13Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: mycli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mycli 2.3.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-oterm-CVE-2026-101917",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -7756,6 +7835,50 @@
         }
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "BREW-ford-CVE-2026-85999",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-j934-xhv5-fg8f",
+      "released": "2026-09-30T10:17:19Z",
+      "updated": "2026-11-14T10:23:13Z",
+      "cves": [
+        "CVE-2026-85999"
+      ],
+      "products": [
+        "Homebrew: ford"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ford 7.0.13_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ford-CVE-2026-86000",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-gjv8-xp57-g29c",
+      "released": "2026-09-30T10:17:19Z",
+      "updated": "2026-11-14T10:23:13Z",
+      "cves": [
+        "CVE-2026-86000"
+      ],
+      "products": [
+        "Homebrew: ford"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ford 7.0.13_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-dvc-CVE-2026-102265",
@@ -14708,6 +14831,28 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-duplicity-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T18:43:15Z",
+      "updated": "2026-11-09T08:50:05Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: duplicity"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in duplicity 3.2.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-duplicity-CVE-2026-102267",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -15154,6 +15299,50 @@
         }
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-ansible-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T18:44:09Z",
+      "updated": "2026-11-09T08:43:30Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: ansible"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ansible 14.4.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ansible-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T18:44:09Z",
+      "updated": "2026-11-09T08:43:30Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: ansible"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ansible 14.4.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-ansible-CVE-2026-97687",
@@ -16918,6 +17107,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-evernote-backup-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T18:49:41Z",
+      "updated": "2026-11-09T08:54:04Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: evernote-backup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in evernote-backup 1.14.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-evernote-backup-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T18:49:41Z",
+      "updated": "2026-11-09T08:54:04Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: evernote-backup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in evernote-backup 1.14.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-evernote-backup-CVE-2026-97687",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -17182,6 +17415,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-mcp-google-sheets-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T18:52:07Z",
+      "updated": "2026-11-09T09:15:29Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: mcp-google-sheets"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-google-sheets 0.6.3_5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcp-google-sheets-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T18:52:07Z",
+      "updated": "2026-11-09T09:15:29Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: mcp-google-sheets"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-google-sheets 0.6.3_5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-mcp-google-sheets-CVE-2026-97687",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -17388,6 +17665,50 @@
         "Homebrew: flintrock"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-s3ql-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-30T18:52:42Z",
+      "updated": "2026-11-09T09:27:44Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: s3ql"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in s3ql 6.2.2_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-s3ql-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-30T18:52:42Z",
+      "updated": "2026-11-09T09:27:44Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: s3ql"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in s3ql 6.2.2_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-s3ql-CVE-2026-97687",
@@ -17740,6 +18061,50 @@
         }
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-rockcraft-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T18:56:30Z",
+      "updated": "2026-11-09T09:44:07Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: rockcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rockcraft 1.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rockcraft-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T18:56:30Z",
+      "updated": "2026-11-09T09:44:07Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: rockcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rockcraft 1.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-rockcraft-CVE-2026-97687",
@@ -20029,6 +20394,50 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T19:10:36Z",
+      "updated": "2026-11-09T08:53:19Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.22.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T19:10:36Z",
+      "updated": "2026-11-09T08:53:19Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.22.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-dstack-CVE-2026-101917",
@@ -23064,6 +23473,50 @@
         }
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-sickchill-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T19:29:04Z",
+      "updated": "2026-11-09T09:17:49Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: sickchill"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sickchill 2024.3.1_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-sickchill-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T19:29:04Z",
+      "updated": "2026-11-09T09:17:49Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: sickchill"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sickchill 2024.3.1_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-sickchill-CVE-2026-97687",
@@ -28112,6 +28565,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-mcp-atlassian-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T20:03:26Z",
+      "updated": "2026-11-10T09:52:21Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: mcp-atlassian"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-atlassian 0.23.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcp-atlassian-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T20:03:26Z",
+      "updated": "2026-11-10T09:52:21Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: mcp-atlassian"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-atlassian 0.23.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-mcp-atlassian-CVE-2026-102265",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -28308,6 +28805,50 @@
         }
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "BREW-certbot-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-30T20:03:36Z",
+      "updated": "2026-11-13T09:57:24Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: certbot"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in certbot 5.7.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-certbot-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-30T20:03:36Z",
+      "updated": "2026-11-13T09:57:24Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: certbot"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in certbot 5.7.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-certbot-CVE-2026-97687",
@@ -28752,6 +29293,50 @@
         "Kiteworks Core"
       ],
       "seen": "2026-12-07"
+    },
+    {
+      "id": "BREW-gcalcli-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T20:05:34Z",
+      "updated": "2026-11-09T09:59:58Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: gcalcli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gcalcli 4.5.1_14",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-gcalcli-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T20:05:34Z",
+      "updated": "2026-11-09T09:59:58Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: gcalcli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gcalcli 4.5.1_14",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-gcalcli-CVE-2026-97687",
@@ -29848,6 +30433,50 @@
         "Kiteworks Email Protection Gateway"
       ],
       "seen": "2026-12-07"
+    },
+    {
+      "id": "BREW-prowler-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T20:14:52Z",
+      "updated": "2026-11-09T10:43:59Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: prowler"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in prowler 5.43.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-prowler-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T20:14:52Z",
+      "updated": "2026-11-09T10:43:59Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: prowler"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in prowler 5.43.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "CVE-2026-102127",
@@ -34371,6 +35000,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-scoutsuite-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T20:42:56Z",
+      "updated": "2026-11-09T11:09:14Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: scoutsuite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in scoutsuite 5.14.0_17",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-scoutsuite-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T20:42:56Z",
+      "updated": "2026-11-09T11:09:14Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: scoutsuite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in scoutsuite 5.14.0_17",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-scoutsuite-CVE-2026-102272",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -35681,6 +36354,50 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "BREW-charmcraft-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T20:47:24Z",
+      "updated": "2026-11-09T10:25:00Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: charmcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in charmcraft 4.4.2_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charmcraft-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T20:47:24Z",
+      "updated": "2026-11-09T10:25:00Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: charmcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in charmcraft 4.4.2_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-charmcraft-CVE-2026-97687",
@@ -38112,6 +38829,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-icloudpd-CVE-2026-97687",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+      "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-8988-9cw3-xx77",
+      "released": "2026-09-30T21:10:59Z",
+      "updated": "2026-11-09T10:38:28Z",
+      "cves": [
+        "CVE-2026-97687"
+      ],
+      "products": [
+        "Homebrew: icloudpd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in icloudpd 1.33.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-icloudpd-CVE-2026-97689",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+      "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw",
+      "released": "2026-09-30T21:10:59Z",
+      "updated": "2026-11-09T10:38:28Z",
+      "cves": [
+        "CVE-2026-97689"
+      ],
+      "products": [
+        "Homebrew: icloudpd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in icloudpd 1.33.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "GHSA-3cv6-jpf6-8222",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -38208,6 +38969,50 @@
         }
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-snapcraft-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T21:12:51Z",
+      "updated": "2026-11-09T10:59:12Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: snapcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snapcraft 9.1.3_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snapcraft-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T21:12:52Z",
+      "updated": "2026-11-09T10:59:12Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: snapcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snapcraft 9.1.3_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-snapcraft-CVE-2026-97687",
@@ -38944,6 +39749,50 @@
         }
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "BREW-vdirsyncer-CVE-2026-49264",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib : Unsafe JSONP callback injection in RevocationEndpoint allows arbitrary JavaScript response generation",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v",
+      "released": "2026-09-30T21:43:26Z",
+      "updated": "2026-11-10T11:50:08Z",
+      "cves": [
+        "CVE-2026-49264"
+      ],
+      "products": [
+        "Homebrew: vdirsyncer"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vdirsyncer 0.21.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-vdirsyncer-CVE-2026-49265",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv",
+      "released": "2026-09-30T21:43:26Z",
+      "updated": "2026-11-10T11:50:08Z",
+      "cves": [
+        "CVE-2026-49265"
+      ],
+      "products": [
+        "Homebrew: vdirsyncer"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vdirsyncer 0.21.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-vdirsyncer-CVE-2026-97687",

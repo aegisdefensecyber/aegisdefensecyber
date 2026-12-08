@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-31",
-  "count": 572,
+  "count": 610,
   "items": [
     {
       "id": "ELA-1874-1",
@@ -5705,14 +5705,13 @@
       "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-118669.json",
       "released": "2026-10-31T01:13:15Z",
-      "updated": "2026-11-16T22:41:43Z",
+      "updated": "2026-12-07T01:05:02Z",
       "cves": [
         "CVE-2026-118669"
       ],
       "products": [
         "Azure Linux",
-        "python-oauthlib",
-        "azl4 python-oauthlib 0:3.2.2-13.azl4"
+        "python-oauthlib"
       ],
       "fix": [
         {
@@ -5748,17 +5747,19 @@
       "title": "open 7.2.0 before 11.0.0 OS Command Injection via PowerShell on Windows",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119025.json",
       "released": "2026-10-31T01:13:22Z",
-      "updated": "2026-11-16T22:45:12Z",
+      "updated": "2026-12-06T01:26:31Z",
       "cves": [
         "CVE-2026-119025"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "grafana-pcp",
+        "python-jupytext",
         "azl4 grafana 0:10.2.6-25.azl4",
-        "azl4 grafana-pcp 0:5.3.0-6.azl4",
         "azl4 python-jupytext 0:1.19.6-2.azl4",
-        "azl4 python-nbdime 0:4.0.4-4.azl4",
-        "azl3 python-tensorboard 0:2.16.2-6.azl3"
+        "azl4 python-nbdime 0:4.0.4-4.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -6309,6 +6310,32 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-apprise-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T08:32:17Z",
+      "updated": "2026-11-09T08:41:40Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: apprise"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apprise 1.7.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in apprise 2.0.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-ansible@12-CVE-2026-118669",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -6557,6 +6584,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-ansible-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T08:34:52Z",
+      "updated": "2026-11-09T08:43:30Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: ansible"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ansible 14.4.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-ansible-CVE-2026-119194",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -6643,6 +6692,142 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-evernote-backup-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T08:36:18Z",
+      "updated": "2026-11-09T08:54:04Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: evernote-backup"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in evernote-backup 1.14.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ldeep-CVE-2026-119194",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU use in schemaless BER/CER/DER container decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-fm9c-5rcf-2q5p",
+      "released": "2026-10-31T08:40:46Z",
+      "updated": "2026-11-08T09:12:33Z",
+      "cves": [
+        "CVE-2026-119194"
+      ],
+      "products": [
+        "Homebrew: ldeep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ldeep 2.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ldeep-CVE-2026-119195",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-time denial of service in constructed string and indefinite-length ANY decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-9m75-vc3g-4x39",
+      "released": "2026-10-31T08:40:46Z",
+      "updated": "2026-11-08T09:12:33Z",
+      "cves": [
+        "CVE-2026-119195"
+      ],
+      "products": [
+        "Homebrew: ldeep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ldeep 2.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ldeep-CVE-2026-119196",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU consumption in constructed BIT STRING decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-2qm8-x737-gmw5",
+      "released": "2026-10-31T08:40:46Z",
+      "updated": "2026-11-08T09:12:33Z",
+      "cves": [
+        "CVE-2026-119196"
+      ],
+      "products": [
+        "Homebrew: ldeep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ldeep 2.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-ldeep-CVE-2026-119197",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-complexity denial of service in binary REAL decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-mm57-4v3p-rchx",
+      "released": "2026-10-31T08:40:46Z",
+      "updated": "2026-11-08T09:12:33Z",
+      "cves": [
+        "CVE-2026-119197"
+      ],
+      "products": [
+        "Homebrew: ldeep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ldeep 2.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-duplicity-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T08:43:02Z",
+      "updated": "2026-11-09T08:50:05Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: duplicity"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in duplicity 0.8.03",
+          "u": null
+        },
+        {
+          "t": "Fixed in duplicity 3.2.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-duplicity-CVE-2026-119194",
@@ -6747,6 +6932,28 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T08:45:30Z",
+      "updated": "2026-11-09T08:53:19Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.22.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-dstack-CVE-2026-119194",
@@ -7071,6 +7278,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-hermes-agent-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:08:57Z",
+      "updated": "2026-11-09T10:12:06Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: hermes-agent"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hermes-agent 2026.9.21_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-hermes-agent-CVE-2026-119194",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -7245,6 +7474,50 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-oterm-CVE-2026-119283",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Unbounded JWE General JSON `recipients` Array Leads to CPU Exhaustion (DoS) via Repeated RSA Private-Key Decryption",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-jpxq-7h8p-2q76",
+      "released": "2026-10-31T09:09:54Z",
+      "updated": "2026-11-14T09:06:06Z",
+      "cves": [
+        "CVE-2026-119283"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.24.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-oterm-CVE-2026-119284",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Compact JWS size guard allocates attacker-controlled segments before rejection",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-9pg5-8c7x-5hfx",
+      "released": "2026-10-31T09:09:54Z",
+      "updated": "2026-11-14T09:06:06Z",
+      "cves": [
+        "CVE-2026-119284"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.26.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "CLEANSTART-2026-PT94758",
       "src": "cleanstart",
       "title": "gRPC-Go is the Go language implementation of gRPC",
@@ -7369,6 +7642,28 @@
         }
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "BREW-mcp-google-sheets-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:14:24Z",
+      "updated": "2026-11-09T09:15:29Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: mcp-google-sheets"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-google-sheets 0.6.3_5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-mcp-google-sheets-CVE-2026-119194",
@@ -7864,6 +8159,72 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-mcp-atlassian-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:19:49Z",
+      "updated": "2026-11-10T09:52:21Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: mcp-atlassian"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-atlassian 0.23.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcp-atlassian-CVE-2026-119283",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Unbounded JWE General JSON `recipients` Array Leads to CPU Exhaustion (DoS) via Repeated RSA Private-Key Decryption",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-jpxq-7h8p-2q76",
+      "released": "2026-10-31T09:19:49Z",
+      "updated": "2026-11-10T09:52:21Z",
+      "cves": [
+        "CVE-2026-119283"
+      ],
+      "products": [
+        "Homebrew: mcp-atlassian"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-atlassian 0.23.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcp-atlassian-CVE-2026-119284",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Compact JWS size guard allocates attacker-controlled segments before rejection",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-9pg5-8c7x-5hfx",
+      "released": "2026-10-31T09:19:49Z",
+      "updated": "2026-11-10T09:52:21Z",
+      "cves": [
+        "CVE-2026-119284"
+      ],
+      "products": [
+        "Homebrew: mcp-atlassian"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcp-atlassian 0.23.1_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-molecule-CVE-2026-119194",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -7968,6 +8329,54 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-sickchill-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:27:59Z",
+      "updated": "2026-11-09T09:17:49Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: sickchill"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sickchill 2024.3.1_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-s3ql-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:33:17Z",
+      "updated": "2026-11-09T09:27:44Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: s3ql"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in s3ql 3.8.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in s3ql 6.3.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-s3ql-CVE-2026-119194",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -8070,6 +8479,28 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-prowler-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:40:41Z",
+      "updated": "2026-11-09T10:43:59Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: prowler"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in prowler 5.43.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-prowler-CVE-2026-119194",
@@ -8314,6 +8745,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-rockcraft-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T09:52:41Z",
+      "updated": "2026-11-09T09:44:07Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: rockcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rockcraft 1.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-weaviate-cli-CVE-2026-116672",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -8334,6 +8787,94 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-awscli@1-CVE-2026-119194",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU use in schemaless BER/CER/DER container decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-fm9c-5rcf-2q5p",
+      "released": "2026-10-31T09:58:06Z",
+      "updated": "2026-11-08T09:54:44Z",
+      "cves": [
+        "CVE-2026-119194"
+      ],
+      "products": [
+        "Homebrew: awscli@1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in awscli@1 1.46.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-awscli@1-CVE-2026-119195",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-time denial of service in constructed string and indefinite-length ANY decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-9m75-vc3g-4x39",
+      "released": "2026-10-31T09:58:06Z",
+      "updated": "2026-11-08T09:54:44Z",
+      "cves": [
+        "CVE-2026-119195"
+      ],
+      "products": [
+        "Homebrew: awscli@1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in awscli@1 1.46.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-awscli@1-CVE-2026-119196",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU consumption in constructed BIT STRING decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-2qm8-x737-gmw5",
+      "released": "2026-10-31T09:58:06Z",
+      "updated": "2026-11-08T09:54:44Z",
+      "cves": [
+        "CVE-2026-119196"
+      ],
+      "products": [
+        "Homebrew: awscli@1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in awscli@1 1.46.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-awscli@1-CVE-2026-119197",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-complexity denial of service in binary REAL decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-mm57-4v3p-rchx",
+      "released": "2026-10-31T09:58:06Z",
+      "updated": "2026-11-08T09:54:44Z",
+      "cves": [
+        "CVE-2026-119197"
+      ],
+      "products": [
+        "Homebrew: awscli@1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in awscli@1 1.46.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-znapzend-CVE-2024-58134",
@@ -8368,6 +8909,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-twarc-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T10:07:51Z",
+      "updated": "2026-11-09T11:10:08Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: twarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in twarc 2.14.1_5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "CVE-2026-120194",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -8389,6 +8952,28 @@
         "Red Hat Red Hat Enterprise Linux 9"
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "BREW-gcalcli-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T10:12:39Z",
+      "updated": "2026-11-09T09:59:58Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: gcalcli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gcalcli 4.5.1_14",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-gcalcli-CVE-2026-119194",
@@ -8477,6 +9062,32 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-dvc-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T10:16:07Z",
+      "updated": "2026-11-09T10:19:35Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: dvc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dvc 1.1.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in dvc 3.67.1_16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-dvc-CVE-2026-119194",
@@ -8603,6 +9214,50 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-fastmcp-CVE-2026-119283",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Unbounded JWE General JSON `recipients` Array Leads to CPU Exhaustion (DoS) via Repeated RSA Private-Key Decryption",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-jpxq-7h8p-2q76",
+      "released": "2026-10-31T10:19:08Z",
+      "updated": "2026-11-11T10:24:35Z",
+      "cves": [
+        "CVE-2026-119283"
+      ],
+      "products": [
+        "Homebrew: fastmcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fastmcp 4.0.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-fastmcp-CVE-2026-119284",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "joserfc: Compact JWS size guard allocates attacker-controlled segments before rejection",
+      "url": "https://github.com/authlib/joserfc/security/advisories/GHSA-9pg5-8c7x-5hfx",
+      "released": "2026-10-31T10:19:08Z",
+      "updated": "2026-11-11T10:24:35Z",
+      "cves": [
+        "CVE-2026-119284"
+      ],
+      "products": [
+        "Homebrew: fastmcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fastmcp 4.1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-gyb-CVE-2026-118669",
@@ -8755,6 +9410,28 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-charmcraft-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T10:24:35Z",
+      "updated": "2026-11-09T10:25:00Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: charmcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in charmcraft 4.4.2_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-glances-CVE-2026-119194",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -8873,6 +9550,94 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-mistral-vibe-CVE-2026-119194",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU use in schemaless BER/CER/DER container decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-fm9c-5rcf-2q5p",
+      "released": "2026-10-31T10:31:42Z",
+      "updated": "2026-11-08T10:18:50Z",
+      "cves": [
+        "CVE-2026-119194"
+      ],
+      "products": [
+        "Homebrew: mistral-vibe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mistral-vibe 3.1.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mistral-vibe-CVE-2026-119195",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-time denial of service in constructed string and indefinite-length ANY decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-9m75-vc3g-4x39",
+      "released": "2026-10-31T10:31:42Z",
+      "updated": "2026-11-08T10:18:50Z",
+      "cves": [
+        "CVE-2026-119195"
+      ],
+      "products": [
+        "Homebrew: mistral-vibe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mistral-vibe 3.1.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mistral-vibe-CVE-2026-119196",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic CPU consumption in constructed BIT STRING decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-2qm8-x737-gmw5",
+      "released": "2026-10-31T10:31:42Z",
+      "updated": "2026-11-08T10:18:50Z",
+      "cves": [
+        "CVE-2026-119196"
+      ],
+      "products": [
+        "Homebrew: mistral-vibe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mistral-vibe 3.1.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mistral-vibe-CVE-2026-119197",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pyasn1 has quadratic-complexity denial of service in binary REAL decoding",
+      "url": "https://github.com/pyasn1/pyasn1/security/advisories/GHSA-mm57-4v3p-rchx",
+      "released": "2026-10-31T10:31:42Z",
+      "updated": "2026-11-08T10:18:50Z",
+      "cves": [
+        "CVE-2026-119197"
+      ],
+      "products": [
+        "Homebrew: mistral-vibe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mistral-vibe 3.1.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-mcpm-CVE-2026-116672",
@@ -9063,6 +9828,28 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-snapcraft-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T10:57:54Z",
+      "updated": "2026-11-09T10:59:12Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: snapcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snapcraft 9.1.3_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-kimi-cli-CVE-2026-116672",
@@ -9359,6 +10146,50 @@
         "Homebrew: pdfalyzer"
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-schemathesis-CVE-2026-119286",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GraphQL-core has denial of service via memory leak in aborted validations",
+      "url": "https://github.com/graphql-python/graphql-core/security/advisories/GHSA-mpqx-q82w-9x46",
+      "released": "2026-10-31T11:32:43Z",
+      "updated": "2026-11-13T11:09:03Z",
+      "cves": [
+        "CVE-2026-119286"
+      ],
+      "products": [
+        "Homebrew: schemathesis"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in schemathesis 4.32.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-scoutsuite-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T11:37:05Z",
+      "updated": "2026-11-09T11:09:14Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: scoutsuite"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in scoutsuite 5.14.0_17",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-scoutsuite-CVE-2026-119194",
@@ -13248,6 +14079,28 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "BREW-vdirsyncer-CVE-2026-118669",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "OAuthLib: Token grants can use attacker-supplied client_id for authorization after authenticating a different client",
+      "url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-7984-qgvg-3j9c",
+      "released": "2026-10-31T12:25:22Z",
+      "updated": "2026-11-10T11:50:08Z",
+      "cves": [
+        "CVE-2026-118669"
+      ],
+      "products": [
+        "Homebrew: vdirsyncer"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vdirsyncer 0.21.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "SUSE-SU-2026:4960-1",

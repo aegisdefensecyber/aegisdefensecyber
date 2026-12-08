@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-06",
-  "count": 3824,
+  "count": 3825,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1469",
@@ -2827,7 +2827,7 @@
       "title": "grafana: Grafana: Session takeover via Auth Proxy cache key collision",
       "url": "https://access.redhat.com/errata/RHSA-2026:95730",
       "released": "2026-11-06T07:02:32Z",
-      "updated": "2026-12-06T22:22:39Z",
+      "updated": "2026-12-08T11:13:19Z",
       "cves": [
         "CVE-2026-14199",
         "CVE-2026-15815",
@@ -5239,7 +5239,7 @@
       "title": "Important: kernel security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:95367",
       "released": "2026-11-06T12:09:31Z",
-      "updated": "2026-11-13T03:26:22Z",
+      "updated": "2026-12-07T04:34:59Z",
       "cves": [
         "CVE-2026-64378",
         "CVE-2026-72080",
@@ -5251,11 +5251,24 @@
         "CVE-2026-98974"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-64k",
+        "Rocky Linux: kernel-64k-core",
+        "Rocky Linux: kernel-64k-debug",
+        "Rocky Linux: kernel-64k-debug-core",
+        "Rocky Linux: kernel-64k-debug-debuginfo"
       ],
       "fix": [
         {
           "t": "Fixed in kernel 0:6.12.0-211.74.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k 0:6.12.0-211.74.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k-core 0:6.12.0-211.74.1.el10_2",
           "u": null
         }
       ],
@@ -102815,6 +102828,42 @@
         "Linux Linux"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:95953",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "grafana: ELASTICSEARCH DATA SOURCE COULD EXHAUST GRAFANA'S MEMORY",
+      "url": "https://access.redhat.com/errata/RHSA-2026:95953",
+      "released": "2026-11-06T18:40:45Z",
+      "updated": "2026-12-08T11:13:24Z",
+      "cves": [
+        "CVE-2026-81843",
+        "CVE-2026-82014",
+        "CVE-2026-88858",
+        "CVE-2026-88967",
+        "CVE-2026-100105",
+        "CVE-2026-106475",
+        "CVE-2026-111000",
+        "CVE-2026-118772"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.7,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:95953"
+        },
+        {
+          "t": "Configure Elasticsearch data sources in Grafana to use static index names, aliases, or wildcard index patterns instead of time-based index patterns. To apply this change: 1. In the Grafana web console, navigate to Connections > Data source…",
+          "u": null
+        },
+        {
+          "t": "Block HTTP POST requests to the affected API endpoint at the reverse proxy, ingress controller, or load balancer fronting Grafana: Block incoming requests to: `POST /api/preferences/set-home-dash` For example, when using NGINX as a reverse…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "openSUSE-SU-2026:22325-1",

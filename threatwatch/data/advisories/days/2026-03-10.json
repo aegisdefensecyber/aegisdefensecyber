@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-10",
-  "count": 145,
+  "count": 147,
   "items": [
     {
       "id": "ICSA-26-078-05",
@@ -275,6 +275,44 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "SSA-452276",
+      "src": "csaf_siemens",
+      "vendor": "Siemens",
+      "title": "SSA-452276: Eval Injection Vulnerability in SIMATIC S7-1500",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-452276.html",
+      "released": "2026-03-10T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2025-40943"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.6,
+      "products": [
+        "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0)",
+        "SIMATIC Drive Controller CPU 1507D TF (6ES7615-7DF10-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SJ01-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SK03-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DJ01-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DK03-0AB0)"
+      ],
+      "fix": [
+        {
+          "t": "Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only",
+          "u": null
+        },
+        {
+          "t": "Only upload trusted trace files",
+          "u": null
+        },
+        {
+          "t": "Update to V2.9.9 or later version",
+          "u": "https://support.industry.siemens.com/cs/ww/en/view/109478459/"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
+    },
+    {
       "id": "ICSA-26-078-05",
       "src": "direct_csaf",
       "vendor": "Mitsubishi Electric",
@@ -310,6 +348,43 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SSA-452276",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2025-40943",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-452276.html",
+      "released": "2026-03-10T00:00:00Z",
+      "updated": "2026-12-08T00:00:00Z",
+      "cves": [
+        "CVE-2025-40943"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.6,
+      "products": [
+        "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0) < V3.1.6",
+        "SIMATIC ET 200SP CPU 1512SP-1 PN (6ES7512-1DM03-0AB0) < V4.1.2",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V2",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V3",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V4 < V40.1",
+        "SIMATIC S7-1500 Software Controller CPU 1508S T V3"
+      ],
+      "fix": [
+        {
+          "t": "Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only",
+          "u": null
+        },
+        {
+          "t": "Only upload trusted trace files",
+          "u": null
+        },
+        {
+          "t": "Currently no fix is planned",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "CLEANSTART-2026-IR62391",

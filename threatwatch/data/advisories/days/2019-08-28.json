@@ -1,8 +1,67 @@
 {
   "schemaVersion": 1,
   "date": "2019-08-28",
-  "count": 21,
+  "count": 31,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2019-6472",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A packet containing a malformed DUID can cause the Kea DHCPv6 server process (kea-dhcp6) to exit due to an assertion failure. Versions affected: 1.4.0 to 1.5.0, 1.6.0-beta1, and 1.6.0-beta2.",
+      "released": "2019-08-28T00:00:00Z",
+      "updated": "2026-11-24T09:42:56Z",
+      "cves": [
+        "CVE-2019-6472"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-6473",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An invalid hostname option can trigger an assertion failure in the Kea DHCPv4 server process (kea-dhcp4), causing the server process to exit. Versions affected: 1.4.0 to 1.5.0, 1.6.0-beta1, and 1.6.0-beta2.",
+      "url": "https://ubuntu.com/security/notices/USN-7759-1",
+      "released": "2019-08-28T00:00:00Z",
+      "updated": "2026-11-24T09:42:56Z",
+      "cves": [
+        "CVE-2019-6473"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in isc-kea 1.0.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in isc-kea 1.1.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-6474",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A missing check on incoming client requests can be exploited to cause a situation where the Kea server's lease storage contains leases which are rejected as invalid when the server tries to load leases from storage on r…",
+      "released": "2019-08-28T00:00:00Z",
+      "updated": "2026-11-24T09:42:56Z",
+      "cves": [
+        "CVE-2019-6474"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "seen": "2026-12-08"
+    },
     {
       "id": "SUSE-SU-2019:2227-1",
       "src": "csaf_suse",
@@ -342,6 +401,29 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2019-10222",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the Ceph RGW configuration with Beast as the front end handling client requests. An unauthenticated attacker could crash the Ceph RGW server by sending valid HTTP headers and terminating the connecti…",
+      "url": "https://ubuntu.com/security/notices/USN-4112-1",
+      "released": "2019-08-28T14:00:00Z",
+      "updated": "2026-11-24T09:43:02Z",
+      "cves": [
+        "CVE-2019-10222"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ceph"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ceph 12.2.12-0ubuntu0.18.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "USN-4110-2",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -570,6 +652,114 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2019:2548",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.1 jenkins security update",
+      "url": "https://access.redhat.com/errata/RHSA-2019:2548",
+      "released": "2019-08-28T19:28:06Z",
+      "updated": "2026-11-26T15:45:25Z",
+      "cves": [
+        "CVE-2019-10352",
+        "CVE-2019-10353",
+        "CVE-2019-10354"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.1"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.1 see the following documentation, which will be updated shortly for release 4.1.11, for important instructions on how to up…",
+          "u": "https://access.redhat.com/errata/RHSA-2019:2548"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-10051",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.3. If the function filetracker_newchunk encounters an unsafe \"Some(sfcm) => { ft.new_chunk }\" item, then the program enters an smb/files.rs error condition and crashes.",
+      "released": "2019-08-28T20:15:00Z",
+      "updated": "2026-11-24T09:43:01Z",
+      "cves": [
+        "CVE-2019-10051"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-10052",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.3. If the network packet does not have the right length, the parser tries to access a part of a DHCP packet. At this point, the Rust environment runs into a panic in parse_clienti…",
+      "released": "2019-08-28T20:15:00Z",
+      "updated": "2026-11-24T09:43:01Z",
+      "cves": [
+        "CVE-2019-10052"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-10054",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.3. The function process_reply_record_v3 lacks a check for the length of reply.data. It causes an invalid memory access and the program crashes within the nfs/nfs3.rs file.",
+      "released": "2019-08-28T21:15:00Z",
+      "updated": "2026-11-24T09:43:01Z",
+      "cves": [
+        "CVE-2019-10054"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-10055",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.3. The function ftp_pasv_response lacks a check for the length of part1 and part2, leading to a crash within the ftp/mod.rs file.",
+      "released": "2019-08-28T21:15:00Z",
+      "updated": "2026-11-24T09:43:01Z",
+      "cves": [
+        "CVE-2019-10055"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-10056",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.3. The code mishandles the case of sending a network packet with the right type, such that the function DecodeEthernet in decode-ethernet.c is executed a second time. At this poin…",
+      "released": "2019-08-28T21:15:00Z",
+      "updated": "2026-11-24T09:43:01Z",
+      "cves": [
+        "CVE-2019-10056"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "openSUSE-SU-2019:2019-1",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-20",
-  "count": 275,
+  "count": 320,
   "items": [
     {
       "id": "ELA-1827-1",
@@ -337,7 +337,7 @@
       "title": "c-ares: CPU-exhaustion denial of service via unbounded DNS name compression pointer chains",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-69184.json",
       "released": "2026-09-20T01:01:37Z",
-      "updated": "2026-11-18T14:01:43Z",
+      "updated": "2026-12-07T01:15:27Z",
       "cves": [
         "CVE-2026-69184"
       ],
@@ -347,9 +347,9 @@
         "Azure Linux",
         "c-ares",
         "fluent-bit",
-        "azl4 nodejs22 1:22.22.2-4.azl4",
-        "azl4 nodejs24 1:24.15.0-3.azl4",
-        "azl4 python-gevent 0:24.11.1-11.azl4"
+        "nodejs24",
+        "python-gevent",
+        "azl4 nodejs22 1:22.22.2-4.azl4"
       ],
       "fix": [
         {
@@ -648,6 +648,72 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-gamdl-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T10:31:34Z",
+      "updated": "2026-11-14T08:50:22Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: gamdl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gamdl 3.8.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-gamdl-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T10:31:34Z",
+      "updated": "2026-11-14T08:50:22Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: gamdl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gamdl 3.8.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-gamdl-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T10:31:34Z",
+      "updated": "2026-11-14T08:50:22Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: gamdl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gamdl 3.8.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-mk-CVE-2026-87817",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -812,6 +878,50 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-bandcamp-dl-CVE-2026-85999",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-j934-xhv5-fg8f",
+      "released": "2026-09-20T10:45:27Z",
+      "updated": "2026-11-14T08:39:49Z",
+      "cves": [
+        "CVE-2026-85999"
+      ],
+      "products": [
+        "Homebrew: bandcamp-dl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bandcamp-dl 0.0.17_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-bandcamp-dl-CVE-2026-86000",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-gjv8-xp57-g29c",
+      "released": "2026-09-20T10:45:27Z",
+      "updated": "2026-11-14T08:39:49Z",
+      "cves": [
+        "CVE-2026-86000"
+      ],
+      "products": [
+        "Homebrew: bandcamp-dl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bandcamp-dl 0.0.17_9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-cf2tf-CVE-2026-87817",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -930,6 +1040,72 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T10:48:17Z",
+      "updated": "2026-11-09T08:51:08Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.20.28",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T10:48:17Z",
+      "updated": "2026-11-09T08:51:08Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.20.28",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-dstack-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T10:48:17Z",
+      "updated": "2026-11-09T08:51:08Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: dstack"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dstack 0.20.28",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-dstack-CVE-2026-87817",
@@ -1084,6 +1260,94 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-gimme-aws-creds-CVE-2026-85999",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-j934-xhv5-fg8f",
+      "released": "2026-09-20T10:50:35Z",
+      "updated": "2026-11-14T08:49:00Z",
+      "cves": [
+        "CVE-2026-85999"
+      ],
+      "products": [
+        "Homebrew: gimme-aws-creds"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gimme-aws-creds 2.8.2_15",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-gimme-aws-creds-CVE-2026-86000",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-gjv8-xp57-g29c",
+      "released": "2026-09-20T10:50:35Z",
+      "updated": "2026-11-14T08:49:00Z",
+      "cves": [
+        "CVE-2026-86000"
+      ],
+      "products": [
+        "Homebrew: gimme-aws-creds"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gimme-aws-creds 2.8.2_15",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-cycode-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T10:52:03Z",
+      "updated": "2026-11-10T08:42:46Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: cycode"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in cycode 3.26.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-cycode-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T10:52:03Z",
+      "updated": "2026-11-10T08:42:46Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: cycode"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in cycode 3.26.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-httptap-CVE-2026-63374",
@@ -1490,6 +1754,138 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "BREW-oterm-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:08:14Z",
+      "updated": "2026-11-14T09:06:06Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-oterm-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:08:14Z",
+      "updated": "2026-11-14T09:06:06Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-oterm-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:08:14Z",
+      "updated": "2026-11-14T09:06:06Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: oterm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in oterm 0.20.0_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-otterdog-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:09:09Z",
+      "updated": "2026-11-13T09:21:38Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: otterdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in otterdog 1.3.4_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-otterdog-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:09:09Z",
+      "updated": "2026-11-13T09:21:38Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: otterdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in otterdog 1.3.4_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-otterdog-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:09:09Z",
+      "updated": "2026-11-13T09:21:38Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: otterdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in otterdog 1.3.4_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-otterdog-CVE-2026-87817",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -1550,6 +1946,138 @@
         "james-heinrich getid3"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "BREW-semgrep-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:10:12Z",
+      "updated": "2026-11-09T09:41:53Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: semgrep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in semgrep 1.170.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-semgrep-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:10:12Z",
+      "updated": "2026-11-09T09:41:53Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: semgrep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in semgrep 1.170.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-semgrep-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:10:12Z",
+      "updated": "2026-11-09T09:41:53Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: semgrep"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in semgrep 1.170.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snyk-agent-scan-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:22:16Z",
+      "updated": "2026-11-08T09:47:40Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: snyk-agent-scan"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snyk-agent-scan 0.5.13",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snyk-agent-scan-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:22:16Z",
+      "updated": "2026-11-08T09:47:40Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: snyk-agent-scan"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snyk-agent-scan 0.5.13",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snyk-agent-scan-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:22:16Z",
+      "updated": "2026-11-08T09:47:40Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: snyk-agent-scan"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snyk-agent-scan 0.5.13",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-hermes-agent-CVE-2026-54273",
@@ -1858,6 +2386,226 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "BREW-snowflake-cli-CVE-2026-87817",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Repository content can impersonate the git directory, leading to arbitrary code execution",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-239g-whfq-7xj9",
+      "released": "2026-09-20T11:29:59Z",
+      "updated": "2026-11-08T09:36:23Z",
+      "cves": [
+        "CVE-2026-87817"
+      ],
+      "products": [
+        "Homebrew: snowflake-cli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snowflake-cli 3.28.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snowflake-cli-CVE-2026-87819",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Denial of Service via catastrophic backtracking (ReDoS) in Actor.name_email_regex — commit author/committer field parsing",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-g5vv-9gxw-82hx",
+      "released": "2026-09-20T11:30:00Z",
+      "updated": "2026-11-08T09:36:23Z",
+      "cves": [
+        "CVE-2026-87819"
+      ],
+      "products": [
+        "Homebrew: snowflake-cli"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snowflake-cli 3.28.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-jiratui-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:31:41Z",
+      "updated": "2026-11-11T10:05:25Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: jiratui"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jiratui 1.10.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-jiratui-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:31:41Z",
+      "updated": "2026-11-11T10:05:25Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: jiratui"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jiratui 1.10.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-jiratui-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:31:41Z",
+      "updated": "2026-11-11T10:05:25Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: jiratui"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jiratui 1.10.1_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-jiratui-CVE-2026-87817",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Repository content can impersonate the git directory, leading to arbitrary code execution",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-239g-whfq-7xj9",
+      "released": "2026-09-20T11:31:41Z",
+      "updated": "2026-11-11T10:05:25Z",
+      "cves": [
+        "CVE-2026-87817"
+      ],
+      "products": [
+        "Homebrew: jiratui"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jiratui 1.13.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-jiratui-CVE-2026-87819",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "GitPython: Denial of Service via catastrophic backtracking (ReDoS) in Actor.name_email_regex — commit author/committer field parsing",
+      "url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-g5vv-9gxw-82hx",
+      "released": "2026-09-20T11:31:41Z",
+      "updated": "2026-11-11T10:08:51Z",
+      "cves": [
+        "CVE-2026-87819"
+      ],
+      "products": [
+        "Homebrew: jiratui"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in jiratui 1.13.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-strands-agents-sops-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T11:32:27Z",
+      "updated": "2026-11-15T10:00:32Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: strands-agents-sops"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in strands-agents-sops 1.1.2_6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-strands-agents-sops-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T11:32:27Z",
+      "updated": "2026-11-15T10:00:32Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: strands-agents-sops"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in strands-agents-sops 1.1.2_6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-strands-agents-sops-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T11:32:27Z",
+      "updated": "2026-11-15T10:00:32Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: strands-agents-sops"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in strands-agents-sops 1.1.2_6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-aider-CVE-2026-63374",
@@ -2308,6 +3056,50 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "BREW-dvc-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T12:08:52Z",
+      "updated": "2026-11-09T10:19:35Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: dvc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dvc 3.67.1_10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-dvc-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T12:08:52Z",
+      "updated": "2026-11-09T10:19:35Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: dvc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dvc 3.67.1_10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-dvc-CVE-2026-87817",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -2376,6 +3168,50 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "BREW-wik-CVE-2026-85999",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-j934-xhv5-fg8f",
+      "released": "2026-09-20T12:10:05Z",
+      "updated": "2026-11-14T11:00:30Z",
+      "cves": [
+        "CVE-2026-85999"
+      ],
+      "products": [
+        "Homebrew: wik"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wik 2.0.1_4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-wik-CVE-2026-86000",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-gjv8-xp57-g29c",
+      "released": "2026-09-20T12:10:05Z",
+      "updated": "2026-11-14T11:00:30Z",
+      "cves": [
+        "CVE-2026-86000"
+      ],
+      "products": [
+        "Homebrew: wik"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wik 2.0.1_4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-checkov-CVE-2026-87817",
@@ -2510,6 +3346,72 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-mcpm-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-20T12:14:15Z",
+      "updated": "2026-11-15T10:38:19Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: mcpm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcpm 2.15.0_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcpm-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T12:14:15Z",
+      "updated": "2026-11-15T10:38:19Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: mcpm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcpm 2.15.0_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-mcpm-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T12:14:15Z",
+      "updated": "2026-11-15T10:38:19Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: mcpm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mcpm 2.15.0_3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-kimi-cli-CVE-2026-63349",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -2590,6 +3492,94 @@
         "Homebrew: kimi-cli"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "BREW-redo-CVE-2026-85999",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the whitespace/comment trimming regex `RE_WS_END` (triggers on VALID selectors)",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-j934-xhv5-fg8f",
+      "released": "2026-09-20T12:18:23Z",
+      "updated": "2026-11-14T11:09:10Z",
+      "cves": [
+        "CVE-2026-85999"
+      ],
+      "products": [
+        "Homebrew: redo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in redo 0.42d_4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-redo-CVE-2026-86000",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Soup Sieve: Polynomial-time ReDoS (O(n²)) in the `IDENTIFIER` / `VALUE` selector sub-patterns",
+      "url": "https://github.com/facelessuser/soupsieve/security/advisories/GHSA-gjv8-xp57-g29c",
+      "released": "2026-09-20T12:18:23Z",
+      "updated": "2026-11-14T11:09:10Z",
+      "cves": [
+        "CVE-2026-86000"
+      ],
+      "products": [
+        "Homebrew: redo"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in redo 0.42d_4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snapcraft-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-20T12:19:17Z",
+      "updated": "2026-11-09T10:59:12Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: snapcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snapcraft 9.0.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-snapcraft-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-20T12:19:17Z",
+      "updated": "2026-11-09T10:59:12Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: snapcraft"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in snapcraft 9.0.0_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-tartufo-CVE-2026-87817",
@@ -6360,7 +7350,7 @@
       "title": "Exim: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3475",
       "released": "2026-09-20T22:00:00Z",
-      "updated": "2026-11-26T23:00:00Z",
+      "updated": "2026-12-07T23:00:00Z",
       "cves": [
         "CVE-2026-94054",
         "CVE-2026-94055",
@@ -6426,22 +7416,22 @@
     {
       "id": "WID-SEC-W-2026-3481",
       "src": "csaf_certbund",
-      "vendor": "IBM",
+      "vendor": "Fedora",
       "title": "Red Hat Enterprise Linux (golang.org/x/text): Schwachstelle ermöglicht Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3481",
       "released": "2026-09-20T22:00:00Z",
-      "updated": "2026-11-25T23:00:00Z",
+      "updated": "2026-12-07T23:00:00Z",
       "cves": [
         "CVE-2026-56852"
       ],
       "sev": "MEDIUM",
       "products": [
+        "Fedora Linux",
         "IBM Concert",
         "Oracle Linux",
         "Enterprise Linux",
         "Red Hat Enterprise Linux",
-        "SUSE Linux",
-        "SUSE openSUSE"
+        "SUSE Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"

@@ -1251,18 +1251,26 @@
       "id": "msrc_CVE-2026-87536",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
-      "title": "Use after free in V8 in Google Chrome prior to 153.0.8010.36 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "title": "Chromium CVE-2026-87536: Use after free in V8",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-87536.json",
       "released": "2026-09-11T01:01:36Z",
-      "updated": "2026-09-11T01:01:36Z",
+      "updated": "2026-12-06T01:27:43Z",
       "cves": [
         "CVE-2026-87536"
       ],
       "sev": "HIGH",
       "cvss": 8.8,
       "products": [
+        "Microsoft Edge (Chromium-based)",
         "Azure Linux",
-        "nodejs"
+        "nodejs",
+        "nodejs24"
+      ],
+      "fix": [
+        {
+          "t": "153.0.4234.32:Security Update:https://docs.microsoft.com/en-us/DeployEdge/microsoft-edge-relnotes-security",
+          "u": "https://docs.microsoft.com/en-us/DeployEdge/microsoft-edge-relnotes-security"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1294,12 +1302,15 @@
       "title": "UEFI BIOS embedded Shell can be used to bypass Secure Boot",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-6485.json",
       "released": "2026-09-11T01:02:06Z",
-      "updated": "2026-12-05T01:18:24Z",
+      "updated": "2026-12-07T01:14:12Z",
       "cves": [
         "CVE-2026-6485"
       ],
+      "sev": "HIGH",
+      "cvss": 8.2,
       "products": [
         "Azure Linux",
+        "edk2",
         "azl3 qemu 0:10.1.0-1.azl3",
         "azl3 edk2 0:20240524git3e722403cd16-20.azl3",
         "azl4 edk2 0:20260812-5.azl4",
@@ -3649,7 +3660,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:66325",
       "released": "2026-09-11T06:01:11Z",
-      "updated": "2026-09-25T06:14:03Z",
+      "updated": "2026-12-07T04:35:01Z",
       "cves": [
         "CVE-2025-68745",
         "CVE-2026-46149",
@@ -3668,9 +3679,22 @@
         "CVE-2026-68376"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: bpftool",
+        "Rocky Linux: bpftool-debuginfo",
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-abi-stablelists",
+        "Rocky Linux: kernel-core",
+        "Rocky Linux: kernel-debug"
       ],
       "fix": [
+        {
+          "t": "Fixed in bpftool 0:4.18.0-553.162.1.el8_10",
+          "u": null
+        },
+        {
+          "t": "Fixed in bpftool-debuginfo 0:4.18.0-553.162.1.el8_10",
+          "u": null
+        },
         {
           "t": "Fixed in kernel 0:4.18.0-553.162.1.el8_10",
           "u": null
