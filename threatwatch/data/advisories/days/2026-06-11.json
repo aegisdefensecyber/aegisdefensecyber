@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-11",
-  "count": 88,
+  "count": 89,
   "items": [
     {
       "id": "openSUSE-SU-2026:10991-1",
@@ -1545,6 +1545,32 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:23234",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "google.golang.org/grpc/grpc-go: google.golang.org/grpc/authz: gRPC-Go: Authorization bypass due to improper HTTP/2 path validation",
+      "url": "https://access.redhat.com/errata/RHSA-2026:23234",
+      "released": "2026-06-11T07:31:39Z",
+      "updated": "2026-12-07T23:13:20Z",
+      "cves": [
+        "CVE-2026-33186",
+        "CVE-2026-35172"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:23234"
+        },
+        {
+          "t": "To mitigate this issue, implement infrastructure-level normalization to ensure all incoming HTTP/2 `:path` headers are properly formatted with a leading slash before reaching the gRPC-Go server. This can be achieved by configuring a revers…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-07"
     },
     {
       "id": "openSUSE-SU-2026:20943-1",

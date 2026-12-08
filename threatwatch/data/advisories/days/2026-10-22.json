@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-22",
-  "count": 665,
+  "count": 668,
   "items": [
     {
       "id": "ELA-1856-1",
@@ -12405,7 +12405,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:88199",
       "released": "2026-10-22T12:16:36Z",
-      "updated": "2026-12-05T23:46:23Z",
+      "updated": "2026-12-07T23:24:30Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-32280",
@@ -12456,6 +12456,24 @@
       ],
       "lang": "nl",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "CVE-2026-111497",
+      "src": "cvelistv5",
+      "vendor": "Google",
+      "title": "Out-of-Bounds Write in Google Brotli Decoder",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-111497",
+      "released": "2026-10-22T13:35:41Z",
+      "updated": "2026-12-03T20:05:08Z",
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.2,
+      "products": [
+        "Google Brotli"
+      ],
+      "seen": "2026-12-07"
     },
     {
       "id": "RHSA-2026:88207",
@@ -15964,6 +15982,51 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:82813",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/sirupsen/logrus: github.com/sirupsen/logrus: Denial-of-Service due to large single-line payload",
+      "url": "https://access.redhat.com/errata/RHSA-2026:82813",
+      "released": "2026-10-22T15:45:44Z",
+      "updated": "2026-12-07T23:24:21Z",
+      "cves": [
+        "CVE-2025-65637",
+        "CVE-2026-33814",
+        "CVE-2026-39829",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39832",
+        "CVE-2026-44918",
+        "CVE-2026-44990",
+        "CVE-2026-46597",
+        "CVE-2026-49329",
+        "CVE-2026-59869",
+        "CVE-2026-66138",
+        "CVE-2026-75885",
+        "CVE-2026-75887",
+        "CVE-2026-75888",
+        "CVE-2026-83589",
+        "CVE-2026-93017"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.3,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:82813"
+        },
+        {
+          "t": "Mitigation is either unavailable or does not meet Red Hat Product Security standards for usability, deployment, applicability, or stability.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-07"
+    },
+    {
       "id": "SUSE-SU-2026:24362-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -16119,7 +16182,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:82810",
       "released": "2026-10-22T16:39:33Z",
-      "updated": "2026-12-05T11:42:53Z",
+      "updated": "2026-12-07T23:24:18Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-39820",
@@ -16147,6 +16210,46 @@
         }
       ],
       "seen": "2026-12-05"
+    },
+    {
+      "id": "RHSA-2026:82785",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http/internal/http2: golang: golang.org/x/net: Go HTTP/2: Denial of Service via malformed SETTINGS_MAX_FRAME_SIZE frame",
+      "url": "https://access.redhat.com/errata/RHSA-2026:82785",
+      "released": "2026-10-22T16:42:49Z",
+      "updated": "2026-12-07T23:24:21Z",
+      "cves": [
+        "CVE-2026-33814",
+        "CVE-2026-39828",
+        "CVE-2026-39829",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39832",
+        "CVE-2026-46597",
+        "CVE-2026-49329",
+        "CVE-2026-66138",
+        "CVE-2026-75888",
+        "CVE-2026-83589",
+        "CVE-2026-93017"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.14 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:82785"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this denial of service vulnerability, restrict network access to any service that utilizes the `golang.org/x/crypto/ssh` library and is exposed to untrusted networks. Implement firewall rules to allow connections only from trus…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-07"
     },
     {
       "id": "https://unit42.paloaltonetworks.com/current-landscape-oauth-attacks/",
@@ -16224,7 +16327,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88340",
       "released": "2026-10-22T17:14:30Z",
-      "updated": "2026-12-05T23:46:24Z",
+      "updated": "2026-12-07T23:24:19Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",

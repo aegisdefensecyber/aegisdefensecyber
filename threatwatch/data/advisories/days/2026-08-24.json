@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-24",
-  "count": 234,
+  "count": 235,
   "items": [
     {
       "id": "openSUSE-SU-2026:11582-1",
@@ -4029,21 +4029,12 @@
       "id": "JLSEC-2026-1376",
       "src": "osv_julia",
       "vendor": "Julia",
-      "title": "Mongoose is an embedded web server and network library. Prior to 7.23, a network attacker can impersonate a TLS server to a Mongoose client configured with a multi-certificate CA bundle. In `src/tls_builtin.c`, the `mg_…",
+      "title": "Withdrawn because no `Mongoose_jll` release shipped the vulnerable built-in TLS CA-bundle verification. It was introduced in upstream 7.22, which the JLL skipped, and fixed in upstream 7.23, which both 7.23.x JLL builds…",
       "url": "https://github.com/cesanta/mongoose/commit/2988bc9df3a5efc9539471cb7455975fa25df483",
       "released": "2026-08-24T13:43:17Z",
-      "updated": "2026-12-04T19:49:13Z",
+      "updated": "2026-12-07T14:50:26Z",
       "cves": [
         "CVE-2026-73251"
-      ],
-      "products": [
-        "Julia: Mongoose_jll"
-      ],
-      "fix": [
-        {
-          "t": "Fixed in Mongoose_jll 7.23.0+0",
-          "u": null
-        }
       ],
       "seen": "2026-12-04"
     },
@@ -4095,21 +4086,12 @@
       "id": "JLSEC-2026-1379",
       "src": "osv_julia",
       "vendor": "Julia",
-      "title": "Mongoose is an embedded web server and network library. Prior to 7.22, an attacker who can control an SSI-enabled file can place directory traversal sequences in an #include file or #include virtual directive. The `mg_s…",
+      "title": "Withdrawn because `Mongoose_jll` does not enable `MG_ENABLE_SSI`: it ships a disabled SSI stub, not the affected server-side include parser. Mongoose is an embedded web server and network library. Prior to 7.22, an atta…",
       "url": "https://github.com/cesanta/mongoose/commit/a9df523f76f43a38bd53b4232b9cfd4c16869e71",
       "released": "2026-08-24T13:43:17Z",
-      "updated": "2026-12-04T19:49:13Z",
+      "updated": "2026-12-07T14:50:26Z",
       "cves": [
         "CVE-2026-73255"
-      ],
-      "products": [
-        "Julia: Mongoose_jll"
-      ],
-      "fix": [
-        {
-          "t": "Fixed in Mongoose_jll 7.23.0+0",
-          "u": null
-        }
       ],
       "seen": "2026-12-04"
     },
@@ -4200,6 +4182,29 @@
         }
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-78367",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Rpm: rpmbuild gettarspec() crafted tar member name → macro injection",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-78367",
+      "released": "2026-08-24T13:48:52Z",
+      "updated": "2026-12-03T22:45:55Z",
+      "cves": [
+        "CVE-2026-78367"
+      ],
+      "sev": "HIGH",
+      "cvss": 7,
+      "products": [
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 10.0 Extended Update Support",
+        "Red Hat Red Hat Enterprise Linux 10.2 Extended Update Support",
+        "Red Hat Red Hat Enterprise Linux 7 Extended Lifecycle Support",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 8"
+      ],
+      "seen": "2026-12-07"
     },
     {
       "id": "SUSE-SU-2026:3754-1",
