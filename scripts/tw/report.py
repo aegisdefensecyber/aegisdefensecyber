@@ -591,6 +591,14 @@ class Catalog:
                                           for r, _ in sorted(batch, key=lambda x: x[0]["cve"])[:12]]} if last else {}
         return self._kev_latest
 
+    def history(self) -> tuple[dict, dict]:
+        """Public incident enrichment (data/incidents/cve-history.json, cwe-history.json); empty if absent."""
+        if not hasattr(self, "_hist"):
+            inc = self.dir.parent / "incidents"
+            self._hist = ((_read(inc / "cve-history.json") or {}).get("cves") or {},
+                          (_read(inc / "cwe-history.json") or {}).get("cwes") or {})
+        return self._hist
+
     def high_critical_published(self, start: date, end: date) -> int:
         return sum(1 for r in self._rows if (r.get("severity") in ("HIGH", "CRITICAL"))
                    and (d := _d(r.get("published"))) and start <= d <= end)
@@ -628,7 +636,7 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
 
     gen = {
         "summary": _summary(brief, items, top, tracked, catalog, w_start, w_end),
-        "critical": _critical(top, items),
+        "critical": _critical(top, items, catalog),
         "exploitation": _exploitation(brief, top, catalog),
         "industry": _industry(top),
         "actors": _actors(top),
@@ -808,7 +816,42 @@ def _top_actions(top: list[Item], tracked: dict) -> str:
     return "; ".join(f"({n}) {a}" for n, a in enumerate(acts, 1)) + "."
 
 
-def _critical(top: list[Item], items: list[Item]) -> list[dict]:
+def _precedent(it: "Item", catalog: "Catalog") -> str:
+    """Has this CVE, or its type of vulnerability, been used in recorded attacks? (AEGIS incident history)"""
+    cves, cwes = catalog.history()
+    if not cves and not cwes:
+        return "Incident history not available"
+    h = cves.get(it.cve) or {}
+    rec = catalog.record(it.cve) or {}
+    parts = []
+    if h.get("incidents"):
+        types = ", ".join(t.lower() for t, _ in (h.get("byType") or [])[:2])
+        parts.append(f"linked to {_n(h['incidents'], 'recorded cyber incident')} ({h.get('firstSeen')} to "
+                     f"{h.get('lastSeen')}){', mostly ' + types if types else ''}")
+    ws = sorted((cwes[c] for c in rec.get("cwes") or [] if c in cwes), key=lambda w: -(w.get("exploitedCves") or 0))
+    if ws and (ws[0].get("exploitedCves") or ws[0].get("incidents")):
+        w = ws[0]
+        ex = []
+        for c, _ in w.get("topCves") or []:
+            o = cves.get(c) or {}
+            if c != it.cve and o.get("incidents") and len(ex) < 2:
+                v, pr = o.get("vendor") or "", o.get("product") or ""
+                name = pr if v and pr.lower().startswith(v.lower()) else " ".join(x for x in (v, pr) if x)
+                ex.append(f"{c} ({name}, {_n(o['incidents'], 'incident')})")
+        s = (f"its weakness type, {w['cwe']}{' (' + w['name'] + ')' if w.get('name') else ''}, has "
+             f"{_n(w.get('exploitedCves') or 0, 'known-exploited CVE')}")
+        if w.get("ransomwareCves"):
+            s += f" ({w['ransomwareCves']} used by ransomware)"
+        if ex:
+            s += ", including " + _join(ex)
+        parts.append(s)
+    if not parts:
+        return "No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history"
+    out = "; ".join(parts)
+    return out[0].upper() + out[1:]
+
+
+def _critical(top: list[Item], items: list[Item], catalog: "Catalog | None" = None) -> list[dict]:
     if not top:
         return [_p("No newly prioritized critical vulnerabilities in this reporting window.")]
     out = []
@@ -822,12 +865,14 @@ def _critical(top: list[Item], items: list[Item]) -> list[dict]:
                 ["EPSS / percentile", it.epss_phrase()],
                 ["CISA KEV", it.kev_phrase()],
                 ["Exploitation", it.exploitation_status()],
+                ["Attack precedent", _precedent(it, catalog) if catalog else "Not assessed"],
                 ["Public exploit", it.poc_phrase()],
                 ["Mitigation", it.mitigation()],
             ]))
         else:
+            prec = f" Attack precedent: {_precedent(it, catalog)}." if catalog else ""
             out.append(_p(f"EPSS: {it.epss_phrase()}. CISA KEV: {it.kev_phrase()}. Exploitation: "
-                          f"{it.exploitation_status()}. {it.poc_phrase()}. Mitigation: {it.mitigation()}."))
+                          f"{it.exploitation_status()}.{prec} {it.poc_phrase()}. Mitigation: {it.mitigation()}."))
     if len(items) > len(top):
         rest = items[len(top):]
         out.append(_p("Also prioritized: " + "; ".join(f"{i.cve} ({i.label}, {i.priority.lower()})" for i in rest[:12])

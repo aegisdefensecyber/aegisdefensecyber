@@ -300,6 +300,9 @@ def make(dataset: str, key: str, *, date_: str | None, dp: str, title: str, summ
     if not date_ or not title:
         return None
     countries = [c for c in (countries or []) if c in geo.NAMES][:8]
+    if actor and re.fullmatch(r"\s*(?:not attributed|unattributed|unknown|undetermined|n/?a|none|nan|null|"
+                              r"not available|no attribution|-)\s*", str(actor), re.I):
+        actor = actor_id = None  # placeholders are not actor names
     text = f"{title}. {summary}"
     rec = {
         "id": _id(dataset, key),

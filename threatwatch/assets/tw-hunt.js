@@ -657,8 +657,15 @@
   }
 
   function stageRemediate(ctx) {
-    return shardsFor(ctx).then(function (shards) {
+    var prec = ctx.cve && window.TWPrecedent ? window.TWPrecedent.load() : Promise.resolve(null);
+    return Promise.all([shardsFor(ctx), prec]).then(function (res) {
+      var shards = res[0], pd = res[1];
       var r = ctx.rec, out = [];
+      if (pd && pd.ok) {  // why this matters: has the CVE, or its type of vulnerability, been used in recorded attacks?
+        var f = recFacts(ctx);
+        out.push(window.TWPrecedent.render(window.TWPrecedent.assess(ctx.cve,
+          { vendor: f.vendor, product: f.product, cwes: f.cwes || [], kev: (r && r.kev) || (ctx.live && ctx.live.kev) || null }, pd)));
+      }
       out.push(h3("Contain"));
       var cv = recFacts(ctx).cvss || {};
       out.push(ul([(String(cv.attackVector || "").toUpperCase() === "NETWORK" ? "Restrict network exposure of affected systems (remove from the internet or limit to trusted sources) until fixed." : "Limit who and what can reach the affected systems until fixed."),

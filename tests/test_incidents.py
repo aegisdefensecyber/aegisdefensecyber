@@ -156,6 +156,11 @@ class Collectors(unittest.TestCase):
         csv_text = ",".join(hdr) + "\n" + "\n".join(",".join(r.get(h, "") for h in hdr) for r in rows)
         self.assertEqual([r["id"] for r in I.collect_import("cedb", csv_text)], [r["id"] for r in js])
 
+    def test_actor_placeholders_dropped(self):
+        r = I.make("eurepoc", "k", date_="2099-01-01", dp="day", title="Incident", actor="Not attributed",
+                   sources=[{"publisher": "p", "url": "https://p.example"}])
+        self.assertNotIn("actor", r)
+
     def test_untrusted_text_is_plain(self):
         r = I.make("news", "k", date_="2099-01-01", dp="day", title="<script>x</script>Breach at Foo",
                    sources=[{"publisher": "p", "url": "javascript:alert(1)"}])
