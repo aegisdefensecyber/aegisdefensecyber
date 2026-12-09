@@ -1,0 +1,75 @@
+name: Incident History
+
+# Builds threatwatch/data/incidents/ once a day: past and present cyber incidents from open datasets
+# (VCDB, ransomwatch archive, Ransomware.live, EuRepoC, CSIS, MITRE ATT&CK), cyber news / government / vendor
+# feeds and analyst CSV imports, then correlates them with CVEs, weakness types (CWE) and products from the
+# ThreatWatch catalog. See docs/INCIDENT_HISTORY.md. A failing source keeps its last good records and shows as a
+# warning; it never blocks the others. Runs after the 07:00 ET ThreatWatch catalog build so the correlation uses
+# that morning's KEV and EPSS data. GitHub's cron drops fires on this repository, so there are three attempts;
+# the build is idempotent and only commits changed files.
+on:
+  schedule:
+    - cron: "37 13,15,17 * * *"
+  push:
+    branches: [main]
+    paths: ["threatwatch/data/incidents/imports/**", "threatwatch/data/incidents/feeds.json",
+             "scripts/tw/incidents.py", "scripts/build_incidents.py"]
+  repository_dispatch:
+    types: [threatwatch-update]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated subset of sources (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: incident-history
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      # TODO before production: pin these actions to full commit SHAs (same as the other workflows).
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skip if today's build already ran (scheduled runs only)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f threatwatch/data/incidents/state.json ]; then
+            last=$(python3 -c "import json;print(json.load(open('threatwatch/data/incidents/state.json')).get('lastRun','')[:10])")
+            if [ "$last" = "$(date -u +%F)" ]; then echo "Already built today ($last)."; echo "due=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo "due=true" >> "$GITHUB_OUTPUT"
+      - name: Tests (code only)
+        if: steps.gate.outputs.due == 'true'
+        env:
+          AEGIS_TEST_SCOPE: code
+        run: python -m unittest tests.test_incidents -v
+      - name: Build incident history and correlation
+        if: steps.gate.outputs.due == 'true'
+        run: |
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            python scripts/build_incidents.py --only "${{ github.event.inputs.only }}"
+          else
+            python scripts/build_incidents.py
+          fi
+      - name: Commit changed data
+        if: steps.gate.outputs.due == 'true'
+        run: |
+          git config user.name "aegis-incident-history-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threatwatch/data/incidents
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "Incident history: data build $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

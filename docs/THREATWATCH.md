@@ -331,3 +331,8 @@ The Threat Map (`threatwatch/map.html`) is the investigation workspace. There is
 | ThreatHunter-Playbook, Hayabusa, Velociraptor | various | Linked as methodology/tools |
 
 **Failure handling.** A failed or shrunken source (under half its previous count) keeps its last valid rules, read back from the shards, and is labelled stale with its last success date. A malformed rule file is quarantined and listed in `index.json` without affecting other records. If ATT&CK cannot be loaded, the whole previous dataset is kept and marked stale. Shards are rewritten only when their content changes. Run locally with `python scripts/build_hunt.py`, or offline with `--src <dir> --attack <file>`.
+
+## Incident history and CVE correlation (since 9 Dec 2026)
+Past and present cyber incidents (VCDB, ransomwatch, Ransomware.live, EuRepoC, CSIS, MITRE ATT&CK, 24 cyber news /
+government / vendor feeds, analyst CSV imports) are collected daily into `threatwatch/data/incidents/` and joined to
+CVEs, weakness types and products. CVE pages show a **Historical use** card. Runbook: docs/INCIDENT_HISTORY.md.
