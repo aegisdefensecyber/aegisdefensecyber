@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-18",
-  "count": 1204,
+  "count": 1220,
   "items": [
     {
       "id": "CVE-2026-122119",
@@ -591,6 +591,43 @@
       ],
       "lang": "fr",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "ICSA-26-342-07",
+      "src": "csaf_cisa",
+      "vendor": "Siemens",
+      "title": "Siemens Industrial Edge Management Pro/Virtual",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-272816.html",
+      "released": "2026-11-18T00:00:00Z",
+      "updated": "2026-12-08T07:00:00Z",
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Industrial Edge Device Kit",
+        "Industrial Edge Management Cloud",
+        "Industrial Edge Management Pro V1",
+        "Industrial Edge Management Pro V2",
+        "Industrial Edge Management Virtual"
+      ],
+      "fix": [
+        {
+          "t": "Block direct internet access to IEM Pro / IEM Virtual IEMs should not be directly accessible from the Internet without restrictions. Inbound access should be l…",
+          "u": null
+        },
+        {
+          "t": "Update to V1.15.21 or later version",
+          "u": "https://iehub.eu1.edge.siemens.cloud/"
+        },
+        {
+          "t": "Update to V2.3.3 or later version",
+          "u": "https://iehub.eu1.edge.siemens.cloud/"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-08"
     },
     {
       "id": "openSUSE-SU-2026:12590-1",
@@ -1225,6 +1262,40 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "ICSA-26-342-07",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2026-114938",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-272816.html",
+      "released": "2026-11-18T00:00:00Z",
+      "updated": "2026-12-08T07:00:00Z",
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Industrial Edge Management Pro V1 < V1.15.21",
+        "Industrial Edge Management Pro V2 < V2.3.3",
+        "Industrial Edge Management Virtual < V3.0.3"
+      ],
+      "fix": [
+        {
+          "t": "Block direct internet access to IEM Pro / IEM Virtual IEMs should not be directly accessible from the Internet without restrictions. Inbound access should be limited to authorized sources through appropriate firewall rules, while outbound …",
+          "u": null
+        },
+        {
+          "t": "Update to V1.15.21 or later version",
+          "u": "https://iehub.eu1.edge.siemens.cloud/"
+        },
+        {
+          "t": "Update to V2.3.3 or later version",
+          "u": "https://iehub.eu1.edge.siemens.cloud/"
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "SSA-272816",
       "src": "direct_csaf",
       "vendor": "Siemens",
@@ -1625,15 +1696,21 @@
       "id": "AZL-115862",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-129891 affecting package perl-IO-Socket-SSL 2.084-2",
+      "title": "CVE-2026-129891 affecting package perl-IO-Socket-SSL for versions less than 2.099-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129891",
       "released": "2026-11-18T00:18:40Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-129891"
       ],
       "products": [
         "Azure Linux: perl-IO-Socket-SSL"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl-IO-Socket-SSL 2.099-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -1641,15 +1718,21 @@
       "id": "AZL-115865",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-129892 affecting package perl-IO-Socket-SSL 2.084-2",
+      "title": "CVE-2026-129892 affecting package perl-IO-Socket-SSL for versions less than 2.099-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129892",
       "released": "2026-11-18T00:18:40Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-129892"
       ],
       "products": [
         "Azure Linux: perl-IO-Socket-SSL"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl-IO-Socket-SSL 2.099-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -1795,6 +1878,29 @@
         "GitHub Enterprise Server"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "CVE-2026-105929",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Ansible-core: ansible-galaxy role install path traversal via unvalidated role name allows file writes and directory deletion outside the roles directory",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-105929",
+      "released": "2026-11-18T01:58:27Z",
+      "updated": "2026-12-08T00:07:24Z",
+      "cves": [
+        "CVE-2026-105929"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Red Hat Ansible Automation Platform 2.7",
+        "Red Hat Migration Toolkit for Applications 8",
+        "Red Hat Migration Toolkit for Virtualization",
+        "Red Hat OpenShift Service Mesh 3",
+        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 2",
+        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 2"
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "CVE-2026-106096",
@@ -2627,10 +2733,10 @@
       "id": "AZL-115742",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-130644 affecting package ansible 2.17.11-1",
+      "title": "CVE-2026-130644 affecting package ansible 2.17.11-3",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130644",
       "released": "2026-11-18T04:17:14Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-130644"
       ],
@@ -4408,6 +4514,288 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-18374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "BREW-glibc-CVE-2026-18374",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-18374"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-19499",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Buffer overflow in strfmon and strfmon_l right-justification padding",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/19xxx/CVE-2026-19499.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-19499"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-19542",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Stack-based out-of-bounds write in tdelete during tree rebalancing",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/19xxx/CVE-2026-19542.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-19542"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-6368",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "wordexp with WRDE_APPEND can return or use invalid memory",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/6xxx/CVE-2026-6368.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-6368"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-6791",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Potential stack-based buffer clash during tilde expansion in wordexp",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/6xxx/CVE-2026-6791.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-6791"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-77117",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "SHIFT_JISX0213 decoding may hang on crafted input",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/77xxx/CVE-2026-77117.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-77117"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-80489",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "EUC_JISX0213 decoding may hang on crafted input",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/80xxx/CVE-2026-80489.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-80489"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-84243",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "BREW-glibc-CVE-2026-84243",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-84243"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-8674",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "Assertion failure in the DNS stub resolver with a long search domain",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/8xxx/CVE-2026-8674.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-8674"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-86805",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AT_SECURE programs may load attacker-controlled code via $ORIGIN",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/86xxx/CVE-2026-86805.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-86805"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-89092",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "BREW-glibc-CVE-2026-89092",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-89092"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-95818",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AT_SECURE program buffer overflow via $ORIGIN processing",
+      "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/95xxx/CVE-2026-95818.json",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-95818"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-glibc-CVE-2026-97399",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "BREW-glibc-CVE-2026-97399",
+      "released": "2026-11-18T06:39:18Z",
+      "updated": "2026-11-18T06:39:18Z",
+      "cves": [
+        "CVE-2026-97399"
+      ],
+      "products": [
+        "Homebrew: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.39_2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "CVE-2026-131920",
@@ -6405,15 +6793,21 @@
       "id": "AZL-114356",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-99312 affecting package kernel 6.6.161.1-1",
+      "title": "CVE-2026-99312 affecting package kernel for versions less than 6.6.162.1-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99312",
       "released": "2026-11-18T09:17:45Z",
-      "updated": "2026-11-19T05:26:20Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-99312"
       ],
       "products": [
         "Azure Linux: kernel"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kernel 6.6.162.1-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -6453,15 +6847,21 @@
       "id": "AZL-114365",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-99316 affecting package kernel 6.6.161.1-1",
+      "title": "CVE-2026-99316 affecting package kernel for versions less than 6.6.162.1-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99316",
       "released": "2026-11-18T09:17:45Z",
-      "updated": "2026-11-19T05:26:20Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-99316"
       ],
       "products": [
         "Azure Linux: kernel"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kernel 6.6.162.1-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -6469,15 +6869,21 @@
       "id": "AZL-114368",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-99317 affecting package kernel 6.6.161.1-1",
+      "title": "CVE-2026-99317 affecting package kernel for versions less than 6.6.162.1-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99317",
       "released": "2026-11-18T09:17:45Z",
-      "updated": "2026-11-19T05:26:20Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-99317"
       ],
       "products": [
         "Azure Linux: kernel"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in kernel 6.6.162.1-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -7740,15 +8146,21 @@
       "id": "AZL-115958",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-132049 affecting package lldpd 1.0.22-1",
+      "title": "CVE-2026-132049 affecting package lldpd for versions less than 1.0.23-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132049",
       "released": "2026-11-18T11:17:38Z",
-      "updated": "2026-11-23T05:30:29Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-132049"
       ],
       "products": [
         "Azure Linux: lldpd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in lldpd 1.0.23-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -10979,10 +11391,10 @@
       "id": "AZL-115838",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-84786 affecting package openssl 3.3.7-7",
+      "title": "CVE-2026-84786 affecting package openssl 3.3.7-9",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84786",
       "released": "2026-11-18T12:17:23Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-84786"
       ],
@@ -11091,10 +11503,10 @@
       "id": "AZL-115790",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-95690 affecting package edk2 20240524git3e722403cd16-22",
+      "title": "CVE-2026-95690 affecting package edk2 20240524git3e722403cd16-23",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
       "released": "2026-11-18T12:17:24Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-95690"
       ],
@@ -11123,10 +11535,10 @@
       "id": "AZL-115841",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-95690 affecting package openssl 3.3.7-7",
+      "title": "CVE-2026-95690 affecting package openssl 3.3.7-9",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
       "released": "2026-11-18T12:17:24Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-95690"
       ],
@@ -13373,15 +13785,21 @@
       "id": "AZL-114628",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-109908 affecting package libfontenc 1.1.7-1",
+      "title": "CVE-2026-109908 affecting package libfontenc for versions less than 1.1.10-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109908",
       "released": "2026-11-18T15:17:32Z",
-      "updated": "2026-11-19T05:26:20Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-109908"
       ],
       "products": [
         "Azure Linux: libfontenc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libfontenc 1.1.10-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -15728,15 +16146,21 @@
       "id": "AZL-115835",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-121810 affecting package nginx 1.30.6-1",
+      "title": "CVE-2026-121810 affecting package nginx for versions less than 1.30.8-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121810",
       "released": "2026-11-18T16:18:03Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-121810"
       ],
       "products": [
         "Azure Linux: nginx"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nginx 1.30.8-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -16913,15 +17337,21 @@
       "id": "AZL-114625",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-109909 affecting package libXfont2 2.0.9-1",
+      "title": "CVE-2026-109909 affecting package libXfont2 for versions less than 2.0.10-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109909",
       "released": "2026-11-18T17:17:27Z",
-      "updated": "2026-11-19T05:26:20Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-109909"
       ],
       "products": [
         "Azure Linux: libXfont2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libXfont2 2.0.10-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -16948,15 +17378,21 @@
       "id": "AZL-115780",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76414 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76414 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76414",
       "released": "2026-11-18T17:17:49Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76414"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -16964,15 +17400,21 @@
       "id": "AZL-115783",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76411 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76411 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76411",
       "released": "2026-11-18T17:17:49Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76411"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -16980,15 +17422,21 @@
       "id": "AZL-115786",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76415 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76415 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76415",
       "released": "2026-11-18T17:17:49Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76415"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17012,15 +17460,21 @@
       "id": "AZL-115759",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76421 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76421 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76421",
       "released": "2026-11-18T17:17:50Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76421"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17028,15 +17482,21 @@
       "id": "AZL-115762",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76417 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76417 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76417",
       "released": "2026-11-18T17:17:50Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76417"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17044,15 +17504,21 @@
       "id": "AZL-115765",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76430 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76430 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76430",
       "released": "2026-11-18T17:17:50Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76430"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17060,15 +17526,21 @@
       "id": "AZL-115768",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76416 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76416 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76416",
       "released": "2026-11-18T17:17:50Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76416"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17076,15 +17548,21 @@
       "id": "AZL-115777",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76422 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76422 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76422",
       "released": "2026-11-18T17:17:50Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76422"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17108,15 +17586,21 @@
       "id": "AZL-115771",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76515 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76515 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76515",
       "released": "2026-11-18T17:17:51Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76515"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -17124,15 +17608,21 @@
       "id": "AZL-115774",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-76516 affecting package clamav 1.5.4-3",
+      "title": "CVE-2026-76516 affecting package clamav for versions less than 1.5.5-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76516",
       "released": "2026-11-18T17:17:51Z",
-      "updated": "2026-11-21T05:31:45Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-76516"
       ],
       "products": [
         "Azure Linux: clamav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in clamav 1.5.5-1",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -19556,7 +20046,7 @@
       "title": "@microsoft/kiota-http-fetchlibrary provides TypeScript libraries for Kiota-generated API clients. In versions…",
       "url": "https://scout.docker.com/v/DHI-6btz-iois-mhzl-e44v",
       "released": "2026-11-18T19:45:51Z",
-      "updated": "2026-11-24T23:29:33Z",
+      "updated": "2026-12-08T16:22:52Z",
       "cves": [
         "CVE-2026-49336"
       ],
@@ -19572,7 +20062,7 @@
       "title": "FFmpeg before 8.1.3 and 9.x before 9.0.2 contains an improper certificate validation vulnerability in tls_open() of…",
       "url": "https://scout.docker.com/v/DHI-tse7-whvi-7ydf-5tac",
       "released": "2026-11-18T19:45:51Z",
-      "updated": "2026-11-23T14:53:16Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-107660"
       ],
@@ -19588,7 +20078,7 @@
       "title": "A heap buffer overflow in the av_bprint_finalize() function of FFmpeg v8.0.1 allows attackers to cause a Denial of…",
       "url": "https://scout.docker.com/v/DHI-xlgi-nu74-ibfb-r4t5",
       "released": "2026-11-18T19:45:51Z",
-      "updated": "2026-11-23T14:53:28Z",
+      "updated": "2026-12-08T16:22:52Z",
       "cves": [
         "CVE-2026-30999"
       ],
@@ -23911,7 +24401,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 16.2.0 until 16.4.5, Next.js applications…",
       "url": "https://scout.docker.com/v/DHI-l4ck-bvdv-hccc-eccs",
       "released": "2026-11-18T22:40:11Z",
-      "updated": "2026-12-04T20:13:42Z",
+      "updated": "2026-12-08T17:20:31Z",
       "cves": [
         "CVE-2026-119351"
       ],
@@ -23932,7 +24422,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 16.3.0 until 16.4.5, Next.js applications…",
       "url": "https://scout.docker.com/v/DHI-vi53-v27s-dkmr-yapo",
       "released": "2026-11-18T22:40:11Z",
-      "updated": "2026-12-04T20:13:42Z",
+      "updated": "2026-12-08T17:21:16Z",
       "cves": [
         "CVE-2026-119790"
       ],
@@ -25842,7 +26332,7 @@
       "title": "Previously, a revoked 'SignatureKey' belonging to a CA was not correctly checked for revocation. Now, both the 'key'…",
       "url": "https://scout.docker.com/v/DHI-mlzh-wbvv-2saq-7eaw",
       "released": "2026-11-18T23:13:35Z",
-      "updated": "2026-12-04T11:14:12Z",
+      "updated": "2026-12-08T23:42:15Z",
       "cves": [
         "CVE-2026-42508"
       ],
@@ -25856,15 +26346,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in scout-cli-dev 1.21.0-r0",
+          "t": "Fixed in csi-external-health-monitor-controller-dev 0.17.0-r0",
           "u": null
         },
         {
-          "t": "Fixed in scout-cli 1.21.0-r0",
+          "t": "Fixed in csi-external-health-monitor-controller-fips-dev 0.17.0-r0",
           "u": null
         },
         {
-          "t": "Fixed in scout-sbom-indexer-dev 1.20.4-r5",
+          "t": "Fixed in csi-external-health-monitor-controller-fips 0.17.0-r0",
           "u": null
         }
       ],
@@ -25947,7 +26437,7 @@
       "title": "SSH servers which use CertChecker as a public key callback without setting IsUserAuthority or IsHostAuthority could be…",
       "url": "https://scout.docker.com/v/DHI-tz47-myrk-ntnu-rkfv",
       "released": "2026-11-18T23:13:35Z",
-      "updated": "2026-12-04T10:32:43Z",
+      "updated": "2026-12-08T21:02:58Z",
       "cves": [
         "CVE-2026-39835"
       ],
@@ -25961,15 +26451,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in scout-cli-dev 1.21.0-r0",
+          "t": "Fixed in csi-external-health-monitor-controller-dev 0.17.0-r0",
           "u": null
         },
         {
-          "t": "Fixed in scout-cli 1.21.0-r0",
+          "t": "Fixed in csi-external-health-monitor-controller-fips-dev 0.17.0-r0",
           "u": null
         },
         {
-          "t": "Fixed in trivy-dev 0.70.0-r4",
+          "t": "Fixed in csi-external-health-monitor-controller-fips 0.17.0-r0",
           "u": null
         }
       ],
@@ -25982,7 +26472,7 @@
       "title": "An incorrectly placed cast from bytes to int allowed for server-side panic in the AES-GCM packet decoder for…",
       "url": "https://scout.docker.com/v/DHI-xbrk-j36f-uilp-d4ms",
       "released": "2026-11-18T23:13:35Z",
-      "updated": "2026-12-04T10:36:55Z",
+      "updated": "2026-12-08T21:35:40Z",
       "cves": [
         "CVE-2026-46597"
       ],
@@ -25996,15 +26486,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in build-dev 2.17.3-r0",
+          "t": "Fixed in alertmanager-dev 0.31.1-r0",
           "u": null
         },
         {
-          "t": "Fixed in build-fips-dev 2.17.3-r0",
+          "t": "Fixed in alertmanager-fips-dev 0.31.1-r0",
           "u": null
         },
         {
-          "t": "Fixed in build-fips 2.17.3-r0",
+          "t": "Fixed in alertmanager-fips 0.31.1-r0",
           "u": null
         }
       ],

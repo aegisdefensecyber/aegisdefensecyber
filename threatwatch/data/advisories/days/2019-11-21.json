@@ -1,8 +1,115 @@
 {
   "schemaVersion": 1,
   "date": "2019-11-21",
-  "count": 20,
+  "count": 30,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2019-19036",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "btrfs_root_node in fs/btrfs/ctree.c in the Linux kernel through 5.3.12 allows a NULL pointer dereference because rcu_dereference(root->node) can be zero.",
+      "url": "https://ubuntu.com/security/notices/USN-4414-1",
+      "released": "2019-11-21T02:15:00Z",
+      "updated": "2026-11-24T09:43:25Z",
+      "cves": [
+        "CVE-2019-19036"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1091.101~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1079.83~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1091.101~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19039",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "__btrfs_free_extent in fs/btrfs/extent-tree.c in the Linux kernel through 5.3.12 calls btrfs_print_leaf in a certain ENOENT case, which allows local users to obtain potentially sensitive information about register value…",
+      "url": "https://ubuntu.com/security/notices/USN-4414-1",
+      "released": "2019-11-21T02:15:00Z",
+      "updated": "2026-11-24T09:43:25Z",
+      "cves": [
+        "CVE-2019-19039"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1091.101~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1079.83~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1091.101~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19037",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "ext4_empty_dir in fs/ext4/namei.c in the Linux kernel through 5.3.12 allows a NULL pointer dereference because ext4_read_dirblock(inode,0,DIRENT_HTREE) can be zero.",
+      "released": "2019-11-21T03:15:00Z",
+      "updated": "2026-11-24T09:43:25Z",
+      "cves": [
+        "CVE-2019-19037"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1071.76~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1060.62~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1071.76",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
     {
       "id": "SUSE-SU-2019:3024-1",
       "src": "csaf_suse",
@@ -541,6 +648,29 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "UBUNTU-CVE-2019-18890",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A SQL injection vulnerability in Redmine through 3.2.9 and 3.3.x before 3.3.10 allows Redmine users to access protected information via a crafted object query.",
+      "url": "https://ubuntu.com/security/notices/USN-4200-1",
+      "released": "2019-11-21T18:15:00Z",
+      "updated": "2026-11-24T09:43:24Z",
+      "cves": [
+        "CVE-2019-18890"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: redmine"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in redmine 3.2.1-2ubuntu0.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "USN-4198-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -569,6 +699,147 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19203",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Oniguruma 6.x before 6.9.4_rc2. In the function gb18030_mbc_enc_len in file gb18030.c, a UChar pointer is dereferenced without checking if it passed the end of the matched string. This leads t…",
+      "url": "https://ubuntu.com/security/notices/USN-5662-1",
+      "released": "2019-11-21T21:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19203"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libonig"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libonig 5.9.1-1ubuntu1.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in libonig 5.9.6-1ubuntu0.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in libonig 6.7.0-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19204",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Oniguruma 6.x before 6.9.4_rc2. In the function fetch_interval_quantifier (formerly known as fetch_range_quantifier) in regparse.c, PFETCH is called without checking PEND. This leads to a heap…",
+      "url": "https://ubuntu.com/security/notices/USN-4460-1",
+      "released": "2019-11-21T21:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19204"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libonig"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libonig 5.9.1-1ubuntu1.1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libonig 5.9.6-1ubuntu0.1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libonig 6.7.0-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-18887",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Symfony 2.8.0 through 2.8.50, 3.4.0 through 3.4.34, 4.2.0 through 4.2.11, and 4.3.0 through 4.3.7. The UriSigner was subject to timing attacks. This is related to symfony/http-kernel.",
+      "released": "2019-11-21T23:15:00Z",
+      "updated": "2026-11-24T09:43:24Z",
+      "cves": [
+        "CVE-2019-18887"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: symfony"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-18888",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Symfony 2.8.0 through 2.8.50, 3.4.0 through 3.4.34, 4.2.0 through 4.2.11, and 4.3.0 through 4.3.7. If an application passes unvalidated user input as the file for which MIME type validation sh…",
+      "released": "2019-11-21T23:15:00Z",
+      "updated": "2026-11-24T09:43:24Z",
+      "cves": [
+        "CVE-2019-18888"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: symfony"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-18889",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Symfony 3.4.0 through 3.4.34, 4.2.0 through 4.2.11, and 4.3.0 through 4.3.7. Serializing certain cache adapter interfaces could result in remote code injection. This is related to symfony/cach…",
+      "released": "2019-11-21T23:15:00Z",
+      "updated": "2026-11-24T09:43:24Z",
+      "cves": [
+        "CVE-2019-18889"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: symfony"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19221",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Libarchive 3.4.0, archive_wstring_append_from_mbs in archive_string.c has an out-of-bounds read because of an incorrect mbrtowc or mbtowc call. For example, bsdtar crashes via a crafted archive.",
+      "url": "https://ubuntu.com/security/notices/USN-4293-1",
+      "released": "2019-11-21T23:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19221"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: libarchive"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libarchive 3.1.2-7ubuntu2.8+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in libarchive 3.1.2-11ubuntu0.16.04.8",
+          "u": null
+        },
+        {
+          "t": "Fixed in libarchive 3.2.2-3.1ubuntu0.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     }
   ]
 }

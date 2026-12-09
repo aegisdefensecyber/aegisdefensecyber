@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2019-11-27",
-  "count": 8,
+  "count": 12,
   "items": [
     {
       "id": "openSUSE-SU-2019:2575-1",
@@ -147,6 +147,29 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "UBUNTU-CVE-2019-19308",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In text_to_glyphs in sushi-font-widget.c in gnome-font-viewer 3.34.0, there is a NULL pointer dereference while parsing a TTF font file that lacks a name section (due to a g_strconcat call that returns NULL).",
+      "released": "2019-11-27T15:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19308"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: gnome-font-viewer",
+        "Ubuntu: gnome-sushi"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gnome-font-viewer 3.34.0-2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "UBUNTU-CVE-2019-10220",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -177,6 +200,29 @@
         },
         {
           "t": "Fixed in linux-lts-xenial 4.4.0-173.203~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19330",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The HTTP/2 implementation in HAProxy before 2.0.10 mishandles headers, as demonstrated by carriage return (CR, ASCII 0xd), line feed (LF, ASCII 0xa), and the zero character (NUL, ASCII 0x0), aka Intermediary Encapsulati…",
+      "url": "https://ubuntu.com/security/notices/USN-4212-1",
+      "released": "2019-11-27T16:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19330"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 1.8.8-1ubuntu0.9",
           "u": null
         }
       ],
@@ -256,6 +302,78 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-18660",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Linux kernel before 5.4.1 on powerpc allows Information Exposure because the Spectre-RSB mitigation is not in place for all applicable CPUs, aka CID-39e72bf96f58. This is related to arch/powerpc/kernel/entry_64.S an…",
+      "url": "https://ubuntu.com/security/notices/USN-4225-1",
+      "released": "2019-11-27T20:00:00Z",
+      "updated": "2026-11-24T09:43:23Z",
+      "cves": [
+        "CVE-2019-18660"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1060.64",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1066.71~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-171.200~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-19319",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel before 5.2, a setxattr operation, after a mount of a crafted ext4 image, can cause a slab-out-of-bounds write access because of an ext4_xattr_set_entry use-after-free in fs/ext4/xattr.c when a large …",
+      "url": "https://ubuntu.com/security/notices/USN-4391-1",
+      "released": "2019-11-27T23:15:00Z",
+      "updated": "2026-11-24T09:43:29Z",
+      "cves": [
+        "CVE-2019-19319"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1073.77",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1061.66~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-184.214~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     }
   ]
 }

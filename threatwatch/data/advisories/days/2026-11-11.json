@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-11",
-  "count": 3815,
+  "count": 3817,
   "items": [
     {
       "id": "ELA-1884-1",
@@ -5231,8 +5231,10 @@
       "title": "Moderate: python3.12 security, bug fix, and enhancement update",
       "url": "https://access.redhat.com/errata/RHSA-2026:98615",
       "released": "2026-11-11T00:00:00Z",
-      "updated": "2026-11-16T14:22:22Z",
+      "updated": "2026-12-07T16:49:39Z",
       "cves": [
+        "CVE-2026-114583",
+        "CVE-2026-115557",
         "CVE-2026-12345",
         "CVE-2026-19553"
       ],
@@ -16698,7 +16700,7 @@
       "title": "Regexp2: Unbounded memory amplification via large `{m}` quantifier on a zero-width subexpression",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-77299.json",
       "released": "2026-11-11T01:04:42Z",
-      "updated": "2026-11-21T14:09:17Z",
+      "updated": "2026-12-07T01:18:54Z",
       "cves": [
         "CVE-2026-77299"
       ],
@@ -16706,9 +16708,9 @@
       "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "gvisor-tap-vsock",
         "dasel",
         "gh",
-        "azl4 gvisor-tap-vsock 6:0.9.0-2.azl4",
         "azl4 regexp 1:1.5-64.azl4",
         "azl4 trivy 0:0.69.3-2.azl4"
       ],
@@ -17434,7 +17436,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:98108",
       "released": "2026-11-11T01:45:45Z",
-      "updated": "2026-12-07T22:54:43Z",
+      "updated": "2026-12-09T00:01:13Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-32281",
@@ -18073,7 +18075,7 @@
       "title": "golang.org/x/net/html: golang.org/x/net/html: Arbitrary code execution via Cross-Site Scripting",
       "url": "https://access.redhat.com/errata/RHSA-2026:95744",
       "released": "2026-11-11T02:58:31Z",
-      "updated": "2026-12-07T12:09:57Z",
+      "updated": "2026-12-09T00:01:03Z",
       "cves": [
         "CVE-2026-25681",
         "CVE-2026-33814",
@@ -18494,7 +18496,7 @@
       "title": "net/http/internal/http2: golang: golang.org/x/net: Go HTTP/2: Denial of Service via malformed SETTINGS_MAX_FRAME_SIZE frame",
       "url": "https://access.redhat.com/errata/RHSA-2026:96281",
       "released": "2026-11-11T03:24:31Z",
-      "updated": "2026-12-07T12:09:58Z",
+      "updated": "2026-12-09T00:01:04Z",
       "cves": [
         "CVE-2026-33814",
         "CVE-2026-92092",
@@ -21251,7 +21253,7 @@
       "title": "grafana: Grafana: Denial of Service via unbounded memory growth in OAuth login route",
       "url": "https://access.redhat.com/errata/RHSA-2026:98056",
       "released": "2026-11-11T08:51:37Z",
-      "updated": "2026-12-07T22:54:42Z",
+      "updated": "2026-12-09T00:01:12Z",
       "cves": [
         "CVE-2026-8609",
         "CVE-2026-15815",
@@ -21884,10 +21886,10 @@
       "id": "AZL-113945",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124737 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124737 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124737",
       "released": "2026-11-11T10:16:43Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124737"
       ],
@@ -22511,10 +22513,10 @@
       "id": "AZL-113951",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124739 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124739 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124739",
       "released": "2026-11-11T11:17:16Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124739"
       ],
@@ -22831,6 +22833,27 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2026:98860",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98860",
+      "released": "2026-11-11T11:33:35Z",
+      "updated": "2026-12-09T00:01:17Z",
+      "cves": [
+        "CVE-2026-56853"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98860"
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "RHSA-2026:98612",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -22920,7 +22943,7 @@
       "title": "github.com/moby/go-archive: moby/go-archive: Arbitrary file write via link following in tar extraction",
       "url": "https://access.redhat.com/errata/RHSA-2026:98554",
       "released": "2026-11-11T11:36:49Z",
-      "updated": "2026-12-07T22:54:47Z",
+      "updated": "2026-12-09T00:01:16Z",
       "cves": [
         "CVE-2026-17106",
         "CVE-2026-33818",
@@ -23132,7 +23155,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98556",
       "released": "2026-11-11T11:43:18Z",
-      "updated": "2026-12-07T22:54:49Z",
+      "updated": "2026-12-09T00:01:16Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -23452,7 +23475,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98448",
       "released": "2026-11-11T11:48:05Z",
-      "updated": "2026-12-07T22:54:45Z",
+      "updated": "2026-12-09T00:01:13Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -23474,6 +23497,27 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:98924",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98924",
+      "released": "2026-11-11T11:50:27Z",
+      "updated": "2026-12-09T00:01:17Z",
+      "cves": [
+        "CVE-2026-56853"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98924"
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "RHSA-2026:98474",
@@ -23507,7 +23551,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98450",
       "released": "2026-11-11T11:51:19Z",
-      "updated": "2026-12-07T22:54:45Z",
+      "updated": "2026-12-09T00:01:14Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -23796,7 +23840,7 @@
       "title": "crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates",
       "url": "https://access.redhat.com/errata/RHSA-2026:98539",
       "released": "2026-11-11T11:55:08Z",
-      "updated": "2026-12-06T22:22:50Z",
+      "updated": "2026-12-09T00:01:16Z",
       "cves": [
         "CVE-2026-111943"
       ],
@@ -25228,7 +25272,7 @@
       "title": "net/url: golang: golang net/url: Denial of Service from quadratic complexity in path resolution",
       "url": "https://access.redhat.com/errata/RHSA-2026:98451",
       "released": "2026-11-11T12:00:02Z",
-      "updated": "2026-12-06T22:22:48Z",
+      "updated": "2026-12-09T00:01:15Z",
       "cves": [
         "CVE-2026-56860"
       ],
@@ -25677,10 +25721,10 @@
       "id": "AZL-113930",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124740 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124740 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124740",
       "released": "2026-11-11T12:19:47Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124740"
       ],
@@ -25693,10 +25737,10 @@
       "id": "AZL-113936",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124738 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124738 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124738",
       "released": "2026-11-11T12:19:47Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124738"
       ],
@@ -25725,10 +25769,10 @@
       "id": "AZL-113948",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124743 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124743 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124743",
       "released": "2026-11-11T12:19:48Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124743"
       ],
@@ -29785,7 +29829,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98555",
       "released": "2026-11-11T12:46:01Z",
-      "updated": "2026-12-07T22:54:50Z",
+      "updated": "2026-12-09T00:01:16Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -30102,7 +30146,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98449",
       "released": "2026-11-11T12:56:31Z",
-      "updated": "2026-12-07T22:54:45Z",
+      "updated": "2026-12-09T00:01:13Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -30277,7 +30321,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98447",
       "released": "2026-11-11T13:03:29Z",
-      "updated": "2026-12-07T22:54:44Z",
+      "updated": "2026-12-09T00:01:13Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -30449,10 +30493,10 @@
       "id": "AZL-113957",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124744 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124744 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124744",
       "released": "2026-11-11T13:17:19Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124744"
       ],
@@ -30465,10 +30509,10 @@
       "id": "AZL-113954",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124745 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124745 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124745",
       "released": "2026-11-11T13:17:20Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124745"
       ],
@@ -31192,7 +31236,7 @@
       "title": "golang.org/x/net/html: golang.org/x/net/html: Arbitrary code execution via Cross-Site Scripting",
       "url": "https://access.redhat.com/errata/RHSA-2026:95754",
       "released": "2026-11-11T14:32:51Z",
-      "updated": "2026-12-07T12:09:57Z",
+      "updated": "2026-12-09T00:01:04Z",
       "cves": [
         "CVE-2026-25681",
         "CVE-2026-33814",
@@ -31225,7 +31269,7 @@
       "title": "net/textproto: mime/multipart: golang: golang: Denial of Service via memory limit bypass in multipart form parsing",
       "url": "https://access.redhat.com/errata/RHSA-2026:99004",
       "released": "2026-11-11T14:42:15Z",
-      "updated": "2026-12-01T11:43:32Z",
+      "updated": "2026-12-09T00:01:17Z",
       "cves": [
         "CVE-2026-94440",
         "CVE-2026-97030",
@@ -32512,10 +32556,10 @@
       "id": "AZL-113933",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-124746 affecting package busybox 1.36.1-28",
+      "title": "CVE-2026-124746 affecting package busybox 1.36.1-30",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124746",
       "released": "2026-11-11T15:17:19Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-124746"
       ],
@@ -32651,7 +32695,7 @@
       "title": "OAuth is a Ruby wrapper for the OAuth 1.0 and 1.0a protocols, providing clients and servers. From 0.5.5 to 1.1.5…",
       "url": "https://scout.docker.com/v/DHI-6gro-ecfm-twd6-z3ur",
       "released": "2026-11-11T15:31:45Z",
-      "updated": "2026-12-06T04:50:43Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-54605"
       ],
@@ -32668,7 +32712,7 @@
       "title": "Under the default configuration, Devise-Two-Factor versions >= 2.2.0 & < 6.0.0 generate TOTP shared secrets that are…",
       "url": "https://scout.docker.com/v/DHI-fcuf-tzy7-rjy4-d47k",
       "released": "2026-11-11T15:31:45Z",
-      "updated": "2026-12-06T04:39:56Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2024-8796"
       ],
@@ -32684,7 +32728,7 @@
       "title": "view_component is a framework for building reusable, testable, and encapsulated view components in Ruby on Rails. From…",
       "url": "https://scout.docker.com/v/DHI-se65-irhv-2tii-s3yc",
       "released": "2026-11-11T15:31:45Z",
-      "updated": "2026-12-06T04:50:43Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-44837"
       ],
@@ -32701,7 +32745,7 @@
       "title": "view_component is a framework for building reusable, testable, and encapsulated view components in Ruby on Rails. From…",
       "url": "https://scout.docker.com/v/DHI-t5pj-pbji-4elu-x6qd",
       "released": "2026-11-11T15:31:45Z",
-      "updated": "2026-12-06T04:50:43Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-44836"
       ],
@@ -34366,7 +34410,7 @@
       "title": "@hono/node-server allows running the Hono application on Node.js. From 1.19.10 until 2.1.3, serveStatic decodes a…",
       "url": "https://scout.docker.com/v/DHI-u3dj-fw4t-mngz-7nkm",
       "released": "2026-11-11T15:39:09Z",
-      "updated": "2026-12-06T10:27:39Z",
+      "updated": "2026-12-08T17:21:16Z",
       "cves": [
         "CVE-2026-118663"
       ],
@@ -34388,7 +34432,7 @@
           "u": null
         },
         {
-          "t": "Fixed in webflow-mcp 1.0.0-r8",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -34470,7 +34514,7 @@
       "title": "The OCI Distribution Spec project defines an API protocol to facilitate and standardize the distribution of content. In…",
       "url": "https://scout.docker.com/v/DHI-itru-xtba-nnyw-ktzd",
       "released": "2026-11-11T15:40:18Z",
-      "updated": "2026-12-07T10:28:35Z",
+      "updated": "2026-12-08T22:05:32Z",
       "cves": [
         "CVE-2021-41190"
       ],
@@ -35130,7 +35174,7 @@
       "title": "When `CURLOPT_PINNEDPUBLICKEY` is configured alongside options that disable",
       "url": "https://scout.docker.com/v/DHI-et4g-gloo-6dwi-xpen",
       "released": "2026-11-11T15:41:32Z",
-      "updated": "2026-12-07T22:05:48Z",
+      "updated": "2026-12-08T19:33:56Z",
       "cves": [
         "CVE-2026-80230"
       ],
@@ -35144,6 +35188,10 @@
         },
         {
           "t": "Fixed in curl 8.22.0-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 8.14.1-2+deb13u7+dhi1",
           "u": null
         }
       ],
@@ -35653,7 +35701,7 @@
       "title": "When libpsl support is enabled, libcurl fails to enforce the Public Suffix",
       "url": "https://scout.docker.com/v/DHI-s4wm-7j5i-nffp-lty5",
       "released": "2026-11-11T15:41:32Z",
-      "updated": "2026-12-07T22:05:48Z",
+      "updated": "2026-12-08T19:34:01Z",
       "cves": [
         "CVE-2026-82209"
       ],
@@ -35667,6 +35715,10 @@
         },
         {
           "t": "Fixed in curl 8.22.0-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 8.14.1-2+deb13u7+dhi1",
           "u": null
         }
       ],
@@ -35980,7 +36032,7 @@
       "title": "Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer…",
       "url": "https://scout.docker.com/v/DHI-4hh4-yyqw-bjbn-f2da",
       "released": "2026-11-11T15:41:44Z",
-      "updated": "2026-12-06T04:41:43Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-25541"
       ],
@@ -36352,7 +36404,7 @@
       "title": "github.com/moby/buildkit: BuildKit: Denial of Service via malicious client request",
       "url": "https://access.redhat.com/errata/RHSA-2026:99023",
       "released": "2026-11-11T15:42:14Z",
-      "updated": "2026-12-07T22:54:51Z",
+      "updated": "2026-12-09T00:01:18Z",
       "cves": [
         "CVE-2026-15792",
         "CVE-2026-32283",
@@ -39721,7 +39773,7 @@
       "title": "In NLnet Labs Unbound 1.18.0 up to and including 1.25.1, when Unbound listens on a 'proxy-protocol-port' interface with…",
       "url": "https://scout.docker.com/v/DHI-24s6-mnwq-ming-ntkt",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:05Z",
       "cves": [
         "CVE-2026-54478"
       ],
@@ -39737,7 +39789,7 @@
       "title": "In NLnet Labs Unbound 1.10.0 up to and including 1.25.1, when 'serve-expired: yes' is set together with a 'response-ip…",
       "url": "https://scout.docker.com/v/DHI-25k4-uexb-tpqu-fxxk",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:05Z",
       "cves": [
         "CVE-2026-55717"
       ],
@@ -39769,7 +39821,7 @@
       "title": "In NLnet Labs Unbound up to and including 1.26.0, a 255 length query name with a large TCP response can lead to a heap…",
       "url": "https://scout.docker.com/v/DHI-37ci-3ea7-ryzt-rsjr",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:05Z",
       "cves": [
         "CVE-2026-81634"
       ],
@@ -39785,7 +39837,7 @@
       "title": "In NLnetLabs Unbound 1.20.0 up to and including 1.26.0, a vulnerability on the 'serve-expired' code path can cause a…",
       "url": "https://scout.docker.com/v/DHI-3dnr-hpuc-v55p-fwey",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-77860"
       ],
@@ -39801,7 +39853,7 @@
       "title": "In NLnet Labs Unbound 1.20.0 up to and including 1.25.1, when Unbound is configured with 'serve-expired: yes' and…",
       "url": "https://scout.docker.com/v/DHI-4ism-tf6f-jyh5-haer",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-56444"
       ],
@@ -39817,7 +39869,7 @@
       "title": "In NLnet Labs Unbound up to and including version 1.25.1, when the validator builds the canonical RDATA form for an…",
       "url": "https://scout.docker.com/v/DHI-5kqr-zwzy-m42t-cd3i",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-56416"
       ],
@@ -39865,7 +39917,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.26.1 limits compression-pointer traversal for each individual…",
       "url": "https://scout.docker.com/v/DHI-6cua-xwpx-5bwz-gkk3",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T21:54:03Z",
       "cves": [
         "CVE-2026-96405"
       ],
@@ -39881,7 +39933,7 @@
       "title": "NLnet Labs Unbound 1.14.0 up to and including version 1.25.0 has a vulnerability that results in heap overflow when…",
       "url": "https://scout.docker.com/v/DHI-7ay6-xxk3-qlbz-cxdf",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-42944"
       ],
@@ -39897,7 +39949,7 @@
       "title": "In NLnet Labs Unbound 1.25.0 up to and including 1.25.1, a fix that makes the 'respip' and 'dns64' modules work…",
       "url": "https://scout.docker.com/v/DHI-aa6z-wp6j-ctje-eksx",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-52863"
       ],
@@ -39961,7 +40013,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 has a denial of service vulnerability in the DNSSEC validator…",
       "url": "https://scout.docker.com/v/DHI-etfk-j3mi-dmzr-ug3m",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:10Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-42959"
       ],
@@ -39977,7 +40029,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 has a vulnerability in the jostle logic that could defeat its…",
       "url": "https://scout.docker.com/v/DHI-hzhu-ery6-hkhs-2bot",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-42534"
       ],
@@ -39993,7 +40045,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 has a vulnerability in the DNSSEC validator where the code path…",
       "url": "https://scout.docker.com/v/DHI-i633-4oke-m4ct-udoe",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-42923"
       ],
@@ -40009,7 +40061,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 is vulnerable to poisoning via promiscuous records for the…",
       "url": "https://scout.docker.com/v/DHI-irx3-czkf-pcw4-wyn2",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-42960"
       ],
@@ -40112,12 +40164,26 @@
       "title": "In NLnet Labs Unbound up to and including 1.26.0, a vulnerability was found in that can progressively corrupt heap…",
       "url": "https://scout.docker.com/v/DHI-m4wf-yq6d-faqj-7sty",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T20:44:31Z",
       "cves": [
         "CVE-2026-82717"
       ],
       "products": [
         "Docker Hardened Images: unbound"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unbound 1.25.2-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.25.2-r2",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.26.1-0+deb13u1+dhi0",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -40128,7 +40194,7 @@
       "title": "In NLnet Labs Unbound 1.13.2 up to and including 1.26.1, a vulnerability in ZONEMD configured zones (zonemd-check: yes)…",
       "url": "https://scout.docker.com/v/DHI-mlsw-ze6u-zpgx-qpwa",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-77955"
       ],
@@ -40144,7 +40210,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 has a vulnerability when handling replies with very large RRsets…",
       "url": "https://scout.docker.com/v/DHI-mvsq-ppm4-s3ic-fl46",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-44390"
       ],
@@ -40173,7 +40239,7 @@
       "title": "In NLnet Labs Unbound 1.6.0 up to and including 1.25.1, the 'view_local_data' and 'view_local_datas' commands of…",
       "url": "https://scout.docker.com/v/DHI-o5gd-6juf-tehn-syge",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-55708"
       ],
@@ -40189,7 +40255,7 @@
       "title": "Novel vulnerabilities to launch algorithmic complexity attacks on DNSSEC have been researched under the term 'ReTrap'…",
       "url": "https://scout.docker.com/v/DHI-o67y-2ek5-jd7k-vz2x",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-85501"
       ],
@@ -40205,12 +40271,26 @@
       "title": "In NLnet Labs Unbound 1.23.0 up to and including 1.25.1, when 'dns-error-reporting: yes' is set, the EDNS…",
       "url": "https://scout.docker.com/v/DHI-oblv-rl3f-glry-7wgo",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T20:40:01Z",
       "cves": [
         "CVE-2026-55973"
       ],
       "products": [
         "Docker Hardened Images: unbound"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unbound 1.25.2-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.25.2-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.26.1-0+deb13u1+dhi0",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -40221,7 +40301,7 @@
       "title": "NLnet Labs Unbound 1.19.1 up to and including version 1.25.0 has a vulnerability in the DNSSEC validator that enables…",
       "url": "https://scout.docker.com/v/DHI-p7du-nvyu-u3tz-gmac",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T23:12:10Z",
       "cves": [
         "CVE-2026-33278"
       ],
@@ -40237,12 +40317,26 @@
       "title": "In NLnet Labs Unbound up to and including 1.26.0, a vulnerability was found in the DNSSEC validator that enables denial…",
       "url": "https://scout.docker.com/v/DHI-p7jb-7ub6-doha-vcmp",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:48:37Z",
+      "updated": "2026-12-08T20:39:57Z",
       "cves": [
         "CVE-2026-81642"
       ],
       "products": [
         "Docker Hardened Images: unbound"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unbound 1.25.2-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.25.2-r2",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.26.1-0+deb13u1+dhi0",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -40434,7 +40528,7 @@
       "title": "In NLnet Labs Unbound 1.7.0 up to and including 1.25.1, insufficient validation of the RRSIG.Labels field combined with…",
       "url": "https://scout.docker.com/v/DHI-va7a-vols-ivpu-r66v",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-12-04T08:15:53Z",
+      "updated": "2026-12-08T18:27:56Z",
       "cves": [
         "CVE-2026-44690"
       ],
@@ -40449,6 +40543,10 @@
         {
           "t": "Fixed in unbound 1.25.2-r0",
           "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.26.1-0+deb13u1+dhi0",
+          "u": null
         }
       ],
       "seen": "2026-11-26"
@@ -40460,12 +40558,9 @@
       "title": "NLnet Labs Unbound, 1.22.0 up to and including version 1.26.1, contains a DNS-over-QUIC (DoQ) lifetime bug reachable by…",
       "url": "https://scout.docker.com/v/DHI-vang-kp3l-eqvc-xvzn",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T21:39:57Z",
       "cves": [
         "CVE-2026-97206"
-      ],
-      "products": [
-        "Docker Hardened Images: unbound"
       ],
       "seen": "2026-11-26"
     },
@@ -40502,7 +40597,7 @@
       "title": "NLnet Labs Unbound 1.14.0 up to and including version 1.25.0 has a locking inconsistency vulnerability that when…",
       "url": "https://scout.docker.com/v/DHI-wgnc-ioxs-6ntt-wshb",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T23:12:10Z",
       "cves": [
         "CVE-2026-44608"
       ],
@@ -40531,7 +40626,7 @@
       "title": "NLnet Labs Unbound 1.12.0 up to and including 1.26.0 has a use-after-free vulnerability when compiled for…",
       "url": "https://scout.docker.com/v/DHI-xdq7-qkzw-4tzv-hctq",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-82720"
       ],
@@ -40547,7 +40642,7 @@
       "title": "Echo is a Go web framework. From 4.0.0 until 4.16.1, Echo v4's opt-in BodyDump middleware reads complete request bodies…",
       "url": "https://scout.docker.com/v/DHI-xgnc-dwic-czmk-mdz6",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-12-07T23:07:27Z",
+      "updated": "2026-12-08T17:53:21Z",
       "cves": [
         "CVE-2026-118260"
       ],
@@ -40568,7 +40663,7 @@
       "title": "In NLnetLabs Unbound up to and including 1.26.0, a degradation of service vulnerability is present in the TCP/DoT…",
       "url": "https://scout.docker.com/v/DHI-yizq-psp3-dy3p-atlz",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T23:07:12Z",
       "cves": [
         "CVE-2026-80225"
       ],
@@ -40606,7 +40701,7 @@
       "title": "NLnet Labs Unbound up to and including version 1.25.0 is vulnerable to a degradation of service attack related to…",
       "url": "https://scout.docker.com/v/DHI-yxxe-ggpp-3f4l-b5ue",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T23:12:10Z",
       "cves": [
         "CVE-2026-41292"
       ],
@@ -40622,7 +40717,7 @@
       "title": "NLnet Labs Unbound 1.22.0 up to and including 1.26.1, has a use-after-free vulnerability when compiled for…",
       "url": "https://scout.docker.com/v/DHI-yyvv-hxde-d7n5-to4d",
       "released": "2026-11-11T15:55:45Z",
-      "updated": "2026-11-23T15:49:01Z",
+      "updated": "2026-12-08T23:12:10Z",
       "cves": [
         "CVE-2026-78227"
       ],
@@ -40672,7 +40767,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-2xub-bety-vlk6-bss2",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T23:09:25Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-40179"
       ],
@@ -40693,7 +40788,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-67qo-5akl-az4t-fqvh",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T23:09:25Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-44903"
       ],
@@ -40743,7 +40838,7 @@
       "title": "Echo is a Go web framework. From 4.15.0 until 4.16.1 and 5.4.1, Echo's Proxy middleware can retain a handler, copy…",
       "url": "https://scout.docker.com/v/DHI-b7y5-fdru-gik3-iyy6",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T22:54:37Z",
+      "updated": "2026-12-08T17:48:10Z",
       "cves": [
         "CVE-2026-118262"
       ],
@@ -40793,7 +40888,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-fplo-e2et-d2e2-2ibt",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T23:09:25Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-42151"
       ],
@@ -40814,7 +40909,7 @@
       "title": "Echo is a Go web framework. From 4.0.0 until 4.16.1, Echo v4's opt-in Decompress middleware exposes a gzip-decoded…",
       "url": "https://scout.docker.com/v/DHI-gfaw-ic36-bwla-qvdk",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T23:02:57Z",
+      "updated": "2026-12-08T17:51:17Z",
       "cves": [
         "CVE-2026-118261"
       ],
@@ -40852,7 +40947,7 @@
       "title": "time provides date and time handling in Rust. From 0.3.6 to before 0.3.47, when user-provided input is provided to any…",
       "url": "https://scout.docker.com/v/DHI-ixtq-ktd4-bbrs-fwx7",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-06T04:41:43Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-25727"
       ],
@@ -40885,7 +40980,7 @@
       "title": "The maintainer seems [unreachable](https://github.com/chyh1990/yaml-rust/issues/197).",
       "url": "https://scout.docker.com/v/DHI-m4dh-tq5c-xber-jw7y",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-06T04:41:43Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: chromium-toolchain",
         "Docker Hardened Images: gitlab-rails-18",
@@ -40934,7 +41029,7 @@
       "title": "Echo is a Go web framework. From 4.0.0 until 4.16.1 and 5.4.1, Echo's Proxy middleware selects a raw tunnel from a…",
       "url": "https://scout.docker.com/v/DHI-rboc-3z4d-sgh5-n7sc",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-118264"
       ],
@@ -41024,7 +41119,7 @@
       "title": "JSON-java is a reference implementation of a JSON package in Java. From version 20150729 through 20260522…",
       "url": "https://scout.docker.com/v/DHI-zhjs-vzpn-moyk-ih43",
       "released": "2026-11-11T15:57:18Z",
-      "updated": "2026-12-04T17:08:42Z",
+      "updated": "2026-12-08T18:02:50Z",
       "cves": [
         "CVE-2026-59171"
       ],
@@ -41072,7 +41167,7 @@
       "title": "Moby is an open source container framework developed by Docker Inc. that is distributed as Docker Engine, Mirantis…",
       "url": "https://scout.docker.com/v/DHI-bhfd-xd52-rgrw-fz2b",
       "released": "2026-11-11T15:57:36Z",
-      "updated": "2026-12-05T19:14:36Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2025-54410"
       ],
@@ -41194,7 +41289,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-2kqs-eyaz-4gon-4zp4",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41288,7 +41383,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-7jm6-7jz5-6jkc-bz6f",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41325,7 +41420,7 @@
       "title": "Nokogiri versions before 1.19.1 fail to check the return value from xmlC14NExecute in the canonicalize method…",
       "url": "https://scout.docker.com/v/DHI-a4k7-4r3g-5jv5-xjeh",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-79772"
       ],
@@ -41377,7 +41472,7 @@
       "title": "Nokogiri versions before 1.19.3 contain regular expression denial of service vulnerabilities in the CSS selector…",
       "url": "https://scout.docker.com/v/DHI-e3po-iraw-lnht-izff",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-79770"
       ],
@@ -41394,7 +41489,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-f3kg-5lhu-pngp-m4c4",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41408,7 +41503,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-grzq-ojnw-a64g-lgnh",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41422,7 +41517,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-hg36-lh36-ywlr-ehal",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41504,7 +41599,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-okrw-gcrv-p5lk-tpdb",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41518,7 +41613,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-p4e6-k4xl-6ep5-4aof",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41532,7 +41627,7 @@
       "title": "Nokogiri versions before 1.19.3 contain a memory leak in the XSLT Stylesheet transform method when processing Ruby…",
       "url": "https://scout.docker.com/v/DHI-q35p-vnsb-6vrq-4lxz",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-79771"
       ],
@@ -41589,7 +41684,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-zfan-aqkt-bofa-e5sa",
       "released": "2026-11-11T15:57:48Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19"
@@ -41697,7 +41792,7 @@
       "title": "body-parser is body parsing middleware for Node.js and Express. In versions before 1.20.9 and in versions from 2.0.0…",
       "url": "https://scout.docker.com/v/DHI-nh3y-ods4-wwbx-hgkw",
       "released": "2026-11-11T15:59:03Z",
-      "updated": "2026-12-03T15:52:50Z",
+      "updated": "2026-12-08T22:29:18Z",
       "cves": [
         "CVE-2026-111181"
       ],
@@ -41719,7 +41814,7 @@
           "u": null
         },
         {
-          "t": "Fixed in apigee-microgateway 3.3.12-1",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -42457,12 +42552,18 @@
       "title": "A flaw was found in glib-networking. When establishing connections using Transport Layer Security (TLS) version 1.3…",
       "url": "https://scout.docker.com/v/DHI-xwub-vu55-eg7d-ejud",
       "released": "2026-11-11T16:00:28Z",
-      "updated": "2026-11-24T23:51:26Z",
+      "updated": "2026-12-08T20:16:11Z",
       "cves": [
         "CVE-2026-103963"
       ],
       "products": [
         "Docker Hardened Images: glib-networking"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glib-networking 2.80.1-1+deb13u0+dhi1",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -43126,7 +43227,7 @@
       "title": "A flaw was found in the OpenShift Console, an endpoint for plugins to serve resources in multiple languages…",
       "url": "https://scout.docker.com/v/DHI-dkie-hoqx-fm4x-ckqa",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-12-01T21:44:18Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2024-7631"
       ],
@@ -43147,7 +43248,7 @@
       "title": "Prototype pollution attack when using _.zipObjectDeep in lodash before 4.17.20.",
       "url": "https://scout.docker.com/v/DHI-hfu7-wlui-hov4-anoh",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-12-01T21:44:36Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2020-8203"
       ],
@@ -43196,7 +43297,7 @@
       "title": "A flaw was found in OpenShift Console. A Server Side Request Forgery (SSRF) attack can happen if an attacker supplies…",
       "url": "https://scout.docker.com/v/DHI-lyhu-lqxr-cv3g-2yki",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-12-01T21:44:18Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2024-6538"
       ],
@@ -43254,7 +43355,7 @@
       "title": "An insufficient entropy vulnerability was found in the Openshift Console. In the authorization code type and implicit…",
       "url": "https://scout.docker.com/v/DHI-ri6o-x2o4-hcct-sukr",
       "released": "2026-11-11T16:05:21Z",
-      "updated": "2026-12-01T21:44:18Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2024-6508"
       ],
@@ -44709,7 +44810,7 @@
       "title": "fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions from 2.4.2 through 2.4.7…",
       "url": "https://scout.docker.com/v/DHI-cvf3-pisk-66gc-i5q3",
       "released": "2026-11-11T16:09:28Z",
-      "updated": "2026-12-06T10:26:49Z",
+      "updated": "2026-12-08T22:20:28Z",
       "cves": [
         "CVE-2026-110180"
       ],
@@ -44731,7 +44832,7 @@
           "u": null
         },
         {
-          "t": "Fixed in firecrawl-mcp 3.24.1-15",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -44744,7 +44845,7 @@
       "title": "fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0…",
       "url": "https://scout.docker.com/v/DHI-e7zl-omjt-x5kz-6i5y",
       "released": "2026-11-11T16:09:28Z",
-      "updated": "2026-12-06T10:58:58Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-110306"
       ],
@@ -44766,7 +44867,7 @@
           "u": null
         },
         {
-          "t": "Fixed in grist 1.7.21-5",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -44779,7 +44880,7 @@
       "title": "fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0…",
       "url": "https://scout.docker.com/v/DHI-pke7-n3lj-bhhh-shem",
       "released": "2026-11-11T16:09:28Z",
-      "updated": "2026-12-06T11:01:25Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-110095"
       ],
@@ -44801,7 +44902,7 @@
           "u": null
         },
         {
-          "t": "Fixed in context7-mcp 3.2.5-4",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -44831,7 +44932,7 @@
       "title": "fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0…",
       "url": "https://scout.docker.com/v/DHI-xekd-dv56-loob-dk4r",
       "released": "2026-11-11T16:09:28Z",
-      "updated": "2026-12-06T11:01:25Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-110725"
       ],
@@ -44853,7 +44954,7 @@
           "u": null
         },
         {
-          "t": "Fixed in context7-mcp 3.2.5-4",
+          "t": "Fixed in postman-mcp 2.15.0-r1",
           "u": null
         }
       ],
@@ -44901,7 +45002,7 @@
       "title": "ApostropheCMS is an open-source Node.js content management system, and sanitize-html provides a simple HTML sanitizer…",
       "url": "https://scout.docker.com/v/DHI-hi62-g6qk-rnex-ocgq",
       "released": "2026-11-11T16:09:43Z",
-      "updated": "2026-12-03T16:59:03Z",
+      "updated": "2026-12-08T18:56:18Z",
       "cves": [
         "CVE-2026-113661"
       ],
@@ -44922,7 +45023,7 @@
       "title": "ApostropheCMS is an open-source Node.js content management system, and sanitize-html provides a simple HTML sanitizer…",
       "url": "https://scout.docker.com/v/DHI-ifsj-ue55-txog-2lv5",
       "released": "2026-11-11T16:09:43Z",
-      "updated": "2026-12-03T17:05:41Z",
+      "updated": "2026-12-08T18:56:18Z",
       "cves": [
         "CVE-2026-113654"
       ],
@@ -44943,7 +45044,7 @@
       "title": "ApostropheCMS is an open-source Node.js content management system, and sanitize-html provides a simple HTML sanitizer…",
       "url": "https://scout.docker.com/v/DHI-mfdv-dpbj-in5g-mbim",
       "released": "2026-11-11T16:09:43Z",
-      "updated": "2026-12-05T00:12:27Z",
+      "updated": "2026-12-08T19:04:01Z",
       "cves": [
         "CVE-2026-113657"
       ],
@@ -45038,7 +45139,7 @@
       "title": "BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner…",
       "url": "https://scout.docker.com/v/DHI-4t4y-vjud-aluy-k27q",
       "released": "2026-11-11T16:09:57Z",
-      "updated": "2026-12-08T01:06:14Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-61711"
       ],
@@ -45127,7 +45228,7 @@
       "title": "BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner…",
       "url": "https://scout.docker.com/v/DHI-n4cy-h42s-e66k-pqog",
       "released": "2026-11-11T16:09:57Z",
-      "updated": "2026-12-08T01:17:11Z",
+      "updated": "2026-12-08T23:00:57Z",
       "cves": [
         "CVE-2026-61712"
       ],
@@ -45162,7 +45263,7 @@
       "title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
       "url": "https://access.redhat.com/errata/RHSA-2026:99044",
       "released": "2026-11-11T16:11:16Z",
-      "updated": "2026-12-06T22:22:54Z",
+      "updated": "2026-12-09T00:01:21Z",
       "cves": [
         "CVE-2026-78669",
         "CVE-2026-87018",
@@ -45318,10 +45419,10 @@
       "id": "CVE-2026-119238",
       "src": "cvelistv5",
       "vendor": "Lenovo",
-      "title": "A potential improper permissions vulnerability was reported in Lenovo XiangBangbang that could allow a local application to perform unauthorized touch gestures.",
+      "title": "A potential improper permissions vulnerability was reported in Lenovo XiangBangbang, distributed exclusively in the Chinese market, that could allow a local application to perform unauthorized touch gestures.",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-119238",
       "released": "2026-11-11T16:15:59Z",
-      "updated": "2026-11-17T14:38:18Z",
+      "updated": "2026-12-07T22:47:18Z",
       "cves": [
         "CVE-2026-119238"
       ],
@@ -46662,7 +46763,7 @@
       "title": "## Summary",
       "url": "https://scout.docker.com/v/DHI-zu36-j764-pf7l-fo2k",
       "released": "2026-11-11T16:40:36Z",
-      "updated": "2026-12-08T02:01:06Z",
+      "updated": "2026-12-08T21:35:40Z",
       "cves": [
         "CVE-2026-33186"
       ],
@@ -48473,7 +48574,7 @@
       "title": "GNU gzip contains a global buffer overflow vulnerability in the LZH decompression logic caused by improper reuse of…",
       "url": "https://scout.docker.com/v/DHI-3qtw-2nps-4rjs-swcd",
       "released": "2026-11-11T16:58:23Z",
-      "updated": "2026-12-07T18:27:31Z",
+      "updated": "2026-12-08T18:26:29Z",
       "cves": [
         "CVE-2026-41992"
       ],
@@ -48487,6 +48588,10 @@
         },
         {
           "t": "Fixed in gzip 1.14-r4",
+          "u": null
+        },
+        {
+          "t": "Fixed in gzip 1.13-1+deb13u1+dhi2",
           "u": null
         }
       ],
@@ -52458,7 +52563,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-ny7t-6ay6-iylf-wn7a",
       "released": "2026-11-11T17:20:22Z",
-      "updated": "2026-12-07T23:09:25Z",
+      "updated": "2026-12-08T17:57:45Z",
       "cves": [
         "CVE-2026-42154"
       ],
@@ -52479,7 +52584,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. From 0.136.0 until 0.149.0, three openapi3filter decoder paths…",
       "url": "https://scout.docker.com/v/DHI-3guk-lx6f-rzfx-mzvp",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T22:54:37Z",
+      "updated": "2026-12-08T17:24:15Z",
       "cves": [
         "CVE-2026-100353"
       ],
@@ -52500,7 +52605,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.145.0, openapi3filter.ValidationHandler uses the…",
       "url": "https://scout.docker.com/v/DHI-ooxb-bojd-4r3w-bmte",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:00Z",
       "cves": [
         "CVE-2026-100347"
       ],
@@ -52521,7 +52626,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.146.0, openapi3filter.ValidateResponse passes a nil…",
       "url": "https://scout.docker.com/v/DHI-ow4j-vrxv-fz3x-kgcc",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:00Z",
       "cves": [
         "CVE-2026-100349"
       ],
@@ -52542,7 +52647,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. From 0.144.0 until 0.147.0, openapi3filter.ValidationHandler…",
       "url": "https://scout.docker.com/v/DHI-q66e-2eeu-6wgp-5rx2",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:00Z",
       "cves": [
         "CVE-2026-100351"
       ],
@@ -52563,7 +52668,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.148.0, the OpenAPI 3.1 validation path passes YAML…",
       "url": "https://scout.docker.com/v/DHI-rbb7-u6zz-4abu-ojcv",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-100352"
       ],
@@ -52584,7 +52689,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.145.0, openapi3.Loader can dereference a nil…",
       "url": "https://scout.docker.com/v/DHI-tora-vyp2-k3rr-ra2n",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-100348"
       ],
@@ -52605,7 +52710,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.149.0, runtime request, response, and direct schema…",
       "url": "https://scout.docker.com/v/DHI-w76a-vahn-a6g6-vgta",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-07T23:07:27Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-100354"
       ],
@@ -53814,7 +53919,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:99049",
       "released": "2026-11-11T17:44:12Z",
-      "updated": "2026-12-06T22:22:54Z",
+      "updated": "2026-12-09T00:01:18Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-111943"
@@ -54442,7 +54547,7 @@
       "title": "The author has archived the GitHub repository and mentions deprecation in",
       "url": "https://scout.docker.com/v/DHI-a3t7-wzur-pjay-7fs4",
       "released": "2026-11-11T17:53:18Z",
-      "updated": "2026-12-01T13:57:10Z",
+      "updated": "2026-12-08T21:25:56Z",
       "products": [
         "Docker Hardened Images: teleport-17",
         "Docker Hardened Images: teleport-17-dev",
@@ -55243,7 +55348,7 @@
       "title": "Action Pack is a framework for handling and responding to web requests. Prior to 8.1.4.1 and 8.0.5.2, Action Pack…",
       "url": "https://scout.docker.com/v/DHI-2563-vcmj-zjia-4m3s",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:54:25Z",
+      "updated": "2026-12-08T23:28:05Z",
       "cves": [
         "CVE-2026-126073"
       ],
@@ -55260,7 +55365,7 @@
       "title": "Nokogiri is an open source XML and HTML library for the Ruby programming language. Prior to 1.19.5, the CRuby native…",
       "url": "https://scout.docker.com/v/DHI-6quq-lgzi-tmz6-v4eq",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-126064"
       ],
@@ -55281,7 +55386,7 @@
       "title": "Active Storage makes it simple to upload and reference files in cloud services and attach those files to Active Record…",
       "url": "https://scout.docker.com/v/DHI-akg7-zbpe-xnqd-agdg",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:49:00Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-126085"
       ],
@@ -55298,7 +55403,7 @@
       "title": "Action Pack is a framework for handling and responding to web requests. Prior to 8.1.4.1 and 8.0.5.2…",
       "url": "https://scout.docker.com/v/DHI-crcb-2rmq-733s-wohi",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:54:25Z",
+      "updated": "2026-12-08T23:28:05Z",
       "cves": [
         "CVE-2026-126076"
       ],
@@ -55315,7 +55420,7 @@
       "title": "Nokogiri is an open source XML and HTML library for the Ruby programming language. Prior to 1.19.5, on JRuby…",
       "url": "https://scout.docker.com/v/DHI-eyd4-ll42-s6z3-glsw",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-126062"
       ],
@@ -55336,7 +55441,7 @@
       "title": "Action Mailbox routes incoming emails to controller-like mailboxes for processing in Rails. Prior to 8.1.4.1 and…",
       "url": "https://scout.docker.com/v/DHI-hxfg-wwiq-tnlz-yxzx",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:54:25Z",
+      "updated": "2026-12-08T23:28:05Z",
       "cves": [
         "CVE-2026-126068"
       ],
@@ -55353,7 +55458,7 @@
       "title": "Active Storage makes it simple to upload and reference files in cloud services and attach those files to Active Record…",
       "url": "https://scout.docker.com/v/DHI-kip2-owh7-lpgn-q44z",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:49:00Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-126074"
       ],
@@ -55370,7 +55475,7 @@
       "title": "Nokogiri is an open source XML and HTML library for the Ruby programming language. From 1.12.0 until 1.19.5, the C…",
       "url": "https://scout.docker.com/v/DHI-nmnr-ikvu-s5nw-ce2j",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:42:28Z",
+      "updated": "2026-12-08T23:29:23Z",
       "cves": [
         "CVE-2026-126063"
       ],
@@ -55391,7 +55496,7 @@
       "title": "Active Storage makes it simple to upload and reference files in cloud services and attach those files to Active Record…",
       "url": "https://scout.docker.com/v/DHI-nxz5-ttkj-6eje-a56c",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:49:00Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-126186"
       ],
@@ -55408,7 +55513,7 @@
       "title": "Action Pack is a framework for handling and responding to web requests. Prior to 8.1.4.1 and 8.0.5.2, Action Pack…",
       "url": "https://scout.docker.com/v/DHI-rw2z-nz2l-wwjy-zble",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:54:25Z",
+      "updated": "2026-12-08T23:28:05Z",
       "cves": [
         "CVE-2026-126067"
       ],
@@ -55425,7 +55530,7 @@
       "title": "Active Support is a collection of utility classes and standard library extensions used by Rails and other Ruby…",
       "url": "https://scout.docker.com/v/DHI-xno5-f4qf-vb7y-ay66",
       "released": "2026-11-11T18:14:17Z",
-      "updated": "2026-12-06T04:49:00Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-126080"
       ],
@@ -55938,7 +56043,7 @@
       "title": "fast-xml-parser allows users to process XML from JS object without C/C++ based libraries or callbacks. Prior to 5.12.0…",
       "url": "https://scout.docker.com/v/DHI-sgvi-7hly-wruy-cl6d",
       "released": "2026-11-11T18:19:51Z",
-      "updated": "2026-12-04T13:59:20Z",
+      "updated": "2026-12-08T20:28:39Z",
       "cves": [
         "CVE-2026-126066"
       ],
@@ -58528,7 +58633,7 @@
       "title": "joserfc is a Python library that provides an implementation of several JSON Object Signing and Encryption (JOSE)…",
       "url": "https://scout.docker.com/v/DHI-fn6p-r4xl-b22d-qvlu",
       "released": "2026-11-11T18:47:00Z",
-      "updated": "2026-12-07T19:43:21Z",
+      "updated": "2026-12-08T16:29:16Z",
       "cves": [
         "CVE-2026-119283"
       ],
@@ -58617,7 +58722,7 @@
       "title": "joserfc is a Python library that provides an implementation of several JSON Object Signing and Encryption (JOSE)…",
       "url": "https://scout.docker.com/v/DHI-t2ku-xecy-7s74-5r52",
       "released": "2026-11-11T18:47:00Z",
-      "updated": "2026-12-07T19:59:13Z",
+      "updated": "2026-12-08T16:36:57Z",
       "cves": [
         "CVE-2026-119284"
       ],
@@ -59419,7 +59524,7 @@
       "title": "Socket.IO enables bidirectional and low-latency communication for every platform. Prior to 4.2.7, 3.4.5, and 3.3.6, a…",
       "url": "https://scout.docker.com/v/DHI-w32v-mrqo-xyfx-gbtb",
       "released": "2026-11-11T18:49:47Z",
-      "updated": "2026-12-08T02:10:56Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-69185"
       ],
@@ -60335,7 +60440,7 @@
       "title": "Vitest is a Vite-native testing framework for JavaScript and TypeScript projects. From 2.1.0-beta.7 until 4.1.12 and…",
       "url": "https://scout.docker.com/v/DHI-hceh-5yum-5ojb-ax5r",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-01T23:54:45Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-112949"
       ],
@@ -60686,7 +60791,7 @@
       "title": "Vitest is a Vite-native testing framework for JavaScript and TypeScript projects. From 4.1.11 until 4.1.12 and 5.0.3…",
       "url": "https://scout.docker.com/v/DHI-qmrd-nkv5-ye6a-cmzk",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-01T23:55:27Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-112950"
       ],
@@ -61647,7 +61752,7 @@
       "title": "Untrusted data inclusion in PostgreSQL psql COPY may allow a server administrator to elicit execution of data lines as…",
       "url": "https://scout.docker.com/v/DHI-muan-f5jb-n67n-mjaa",
       "released": "2026-11-11T18:54:50Z",
-      "updated": "2026-11-30T04:28:50Z",
+      "updated": "2026-12-08T19:58:07Z",
       "cves": [
         "CVE-2026-6464"
       ],
@@ -62258,7 +62363,7 @@
       "title": "An Open Redirect vulnerability in the go-chi/chi >=5.2.2 RedirectSlashes function allows remote attackers to redirect…",
       "url": "https://scout.docker.com/v/DHI-dl2b-fq33-sowu-rjmx",
       "released": "2026-11-11T18:56:38Z",
-      "updated": "2026-12-08T02:11:36Z",
+      "updated": "2026-12-08T17:51:17Z",
       "cves": [
         "CVE-2025-69725"
       ],
@@ -62803,7 +62908,7 @@
       "title": "## Impact",
       "url": "https://scout.docker.com/v/DHI-jzyn-k6ui-zz6p-w34s",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-12-04T21:02:28Z",
+      "updated": "2026-12-08T17:20:31Z",
       "products": [
         "Docker Hardened Images: homepage",
         "Docker Hardened Images: langfuse-2",
@@ -62984,7 +63089,7 @@
       "title": "The fix for CVE-2021-23337 added validation for the variable option in _.template but did not apply the same validation…",
       "url": "https://scout.docker.com/v/DHI-qcen-6btb-6nm2-qcre",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-12-08T02:10:56Z",
+      "updated": "2026-12-08T20:26:30Z",
       "cves": [
         "CVE-2026-4800"
       ],
@@ -63034,7 +63139,7 @@
       "title": "Next.js is a React framework for building full-stack web applications. From 13.0.0 until 15.5.28 and 16.4.1, crafted…",
       "url": "https://scout.docker.com/v/DHI-s764-pl5i-oev2-2cgs",
       "released": "2026-11-11T18:58:10Z",
-      "updated": "2026-12-04T21:02:28Z",
+      "updated": "2026-12-08T17:21:16Z",
       "cves": [
         "CVE-2026-94482"
       ],
@@ -65051,7 +65156,7 @@
       "title": "In sshd in OpenSSH before 10.6, the value \"none\" for a configuration option is sometimes interpreted as a filename but…",
       "url": "https://scout.docker.com/v/DHI-hieh-c2jz-pape-h3kb",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-12-04T17:10:41Z",
+      "updated": "2026-12-08T22:33:44Z",
       "cves": [
         "CVE-2026-106587"
       ],
@@ -65067,7 +65172,7 @@
       "title": "In sshd and ssh in OpenSSH before 10.6, there is no check for whether the maximum packet length is exceeded during…",
       "url": "https://scout.docker.com/v/DHI-jlex-tkcu-nzfd-cll5",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-12-04T17:10:41Z",
+      "updated": "2026-12-08T22:33:44Z",
       "cves": [
         "CVE-2026-106585"
       ],
@@ -65083,7 +65188,7 @@
       "title": "In sshd in OpenSSH before 10.6, the restrict keyword (in authorized_keys) was supposed to be applicable to tunnel…",
       "url": "https://scout.docker.com/v/DHI-jvw3-rrkj-ndp6-kkeu",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-12-04T17:10:41Z",
+      "updated": "2026-12-08T22:33:44Z",
       "cves": [
         "CVE-2026-106586"
       ],
@@ -65370,7 +65475,7 @@
       "title": "In sshd and ssh in OpenSSH before 10.6, an LZ77 dictionary coder can be used even though this is contraindicated by the…",
       "url": "https://scout.docker.com/v/DHI-yjf5-lkbb-4xyn-opuy",
       "released": "2026-11-11T19:03:43Z",
-      "updated": "2026-12-04T17:10:41Z",
+      "updated": "2026-12-08T22:33:44Z",
       "cves": [
         "CVE-2026-106582"
       ],
@@ -67989,7 +68094,7 @@
       "title": "ApostropheCMS is an open-source Node.js content management system, and sanitize-html provides a simple HTML sanitizer…",
       "url": "https://scout.docker.com/v/DHI-ujtj-3kve-2hfs-ebes",
       "released": "2026-11-11T19:16:44Z",
-      "updated": "2026-12-08T02:10:56Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-53606"
       ],
@@ -68181,15 +68286,21 @@
       "id": "AZL-114094",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-108472 affecting package xfsprogs 6.6.0-1",
+      "title": "CVE-2026-108472 affecting package xfsprogs for versions less than 6.6.0-2",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108472",
       "released": "2026-11-11T19:17:29Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-108472"
       ],
       "products": [
         "Azure Linux: xfsprogs"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xfsprogs 6.6.0-2",
+          "u": null
+        }
       ],
       "seen": "2026-11-28"
     },
@@ -69887,7 +69998,7 @@
       "title": "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. From 17.0.0 until…",
       "url": "https://scout.docker.com/v/DHI-gldg-g7yy-ifsr-haw5",
       "released": "2026-11-11T19:27:42Z",
-      "updated": "2026-12-01T15:13:56Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-115895"
       ],
@@ -70125,7 +70236,7 @@
       "title": "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. Prior to 21.0.0, Happy…",
       "url": "https://scout.docker.com/v/DHI-tj5a-yei3-fwv5-3iun",
       "released": "2026-11-11T19:27:42Z",
-      "updated": "2026-12-01T15:31:08Z",
+      "updated": "2026-12-08T22:21:52Z",
       "cves": [
         "CVE-2026-118660"
       ],
@@ -70547,7 +70658,7 @@
       "title": "Vega is a visualization grammar, a declarative format for creating, saving, and sharing interactive visualization…",
       "url": "https://scout.docker.com/v/DHI-skrt-lzym-x7xo-2q4d",
       "released": "2026-11-11T19:29:18Z",
-      "updated": "2026-12-08T02:11:36Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2025-59840"
       ],
@@ -70760,7 +70871,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-g2qx-syoq-rb6m-uplm",
       "released": "2026-11-11T19:31:02Z",
-      "updated": "2026-12-05T21:46:04Z",
+      "updated": "2026-12-08T18:51:35Z",
       "products": [
         "Docker Hardened Images: argocd-3.3",
         "Docker Hardened Images: argocd-3.3-dev",
@@ -70795,7 +70906,7 @@
       "title": "### Summary",
       "url": "https://scout.docker.com/v/DHI-qp5d-ekcw-lm7d-bu73",
       "released": "2026-11-11T19:31:02Z",
-      "updated": "2026-12-05T21:46:04Z",
+      "updated": "2026-12-08T19:04:01Z",
       "products": [
         "Docker Hardened Images: argocd-3.3",
         "Docker Hardened Images: argocd-3.3-dev",
@@ -70861,7 +70972,7 @@
       "title": "## Summary",
       "url": "https://scout.docker.com/v/DHI-wsnt-fzhm-v3xp-t6k3",
       "released": "2026-11-11T19:31:02Z",
-      "updated": "2026-12-05T21:46:04Z",
+      "updated": "2026-12-08T23:28:49Z",
       "products": [
         "Docker Hardened Images: argocd-3.3",
         "Docker Hardened Images: argocd-3.3-dev",
@@ -73456,7 +73567,7 @@
       "title": "Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. In…",
       "url": "https://scout.docker.com/v/DHI-ith2-6lbt-dvkh-5eb2",
       "released": "2026-11-11T19:54:18Z",
-      "updated": "2026-11-30T23:18:09Z",
+      "updated": "2026-12-08T17:47:59Z",
       "cves": [
         "CVE-2026-24401"
       ],
@@ -73561,7 +73672,7 @@
       "title": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent…",
       "url": "https://scout.docker.com/v/DHI-5e5d-c3je-4tbc-zk2s",
       "released": "2026-11-11T19:56:08Z",
-      "updated": "2026-12-06T08:53:46Z",
+      "updated": "2026-12-08T18:23:47Z",
       "cves": [
         "CVE-2026-92542"
       ],
@@ -73886,7 +73997,7 @@
       "title": "i18next-http-backend 4.0.2 contains an incomplete fix in interpolateUrl() that allows attackers to redirect translation…",
       "url": "https://scout.docker.com/v/DHI-2wiy-pazw-5gih-7t3a",
       "released": "2026-11-11T19:56:45Z",
-      "updated": "2026-12-04T10:48:29Z",
+      "updated": "2026-12-08T18:51:35Z",
       "cves": [
         "CVE-2026-115730"
       ],
@@ -73926,7 +74037,7 @@
       "title": "i18next-http-backend is a backend layer for i18next that loads translation resources in Node.js, browsers, and Deno…",
       "url": "https://scout.docker.com/v/DHI-oq5m-jgqv-kuk2-giuf",
       "released": "2026-11-11T19:56:45Z",
-      "updated": "2026-12-04T10:55:27Z",
+      "updated": "2026-12-08T19:04:01Z",
       "cves": [
         "CVE-2026-105800"
       ],
@@ -73947,7 +74058,7 @@
       "title": "i18next-http-backend is a backend layer for i18next that loads translation resources in Node.js, browsers, and Deno…",
       "url": "https://scout.docker.com/v/DHI-t55i-d4ex-5gjm-3og5",
       "released": "2026-11-11T19:56:45Z",
-      "updated": "2026-12-04T10:55:27Z",
+      "updated": "2026-12-08T19:04:01Z",
       "cves": [
         "CVE-2026-118258"
       ],
@@ -74944,7 +75055,7 @@
       "title": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15.2, 4.3.2, and 5.4.1, maxTotalMergeKeys in…",
       "url": "https://scout.docker.com/v/DHI-ycrf-cxt2-cl7g-dpwy",
       "released": "2026-11-11T20:52:29Z",
-      "updated": "2026-12-04T11:00:03Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-84375"
       ],
@@ -74965,7 +75076,7 @@
       "title": "js-yaml is a JavaScript YAML parser and dumper. Prior to 4.2.0 and 3.15.0, a crafted YAML document can trigger…",
       "url": "https://scout.docker.com/v/DHI-zyod-bpe2-rnkk-lwwe",
       "released": "2026-11-11T20:52:29Z",
-      "updated": "2026-12-08T02:10:56Z",
+      "updated": "2026-12-08T23:28:49Z",
       "cves": [
         "CVE-2026-53550"
       ],
@@ -81208,7 +81319,7 @@
       "title": "Echo is a Go web framework. Prior to 4.15.3 and 5.2.0, middleware.Static can decode an already decoded Request.URL.Path…",
       "url": "https://scout.docker.com/v/DHI-77t3-xslf-ih5s-a45y",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T22:54:37Z",
+      "updated": "2026-12-08T17:38:49Z",
       "cves": [
         "CVE-2026-118655"
       ],
@@ -81225,7 +81336,7 @@
       "title": "Echo is a Go web framework. Prior to 4.15.2 and 5.1.1, Context.Scheme returns values from X-Forwarded-Proto…",
       "url": "https://scout.docker.com/v/DHI-a4pe-c6bt-bzv2-6wb5",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T22:54:37Z",
+      "updated": "2026-12-08T17:45:39Z",
       "cves": [
         "CVE-2026-118658"
       ],
@@ -81242,7 +81353,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, sanitizeURI checks only the first two bytes of a redirect target…",
       "url": "https://scout.docker.com/v/DHI-hwj6-vxjl-ldcb-26m5",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:02:57Z",
+      "updated": "2026-12-08T17:51:17Z",
       "cves": [
         "CVE-2026-118656"
       ],
@@ -81263,7 +81374,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, Context.JSONP and Context.JSONPBlob concatenate an unvalidated…",
       "url": "https://scout.docker.com/v/DHI-ofy2-fbod-263m-nflq",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:05:00Z",
+      "updated": "2026-12-08T17:52:00Z",
       "cves": [
         "CVE-2026-118652"
       ],
@@ -81284,7 +81395,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, Echo's MethodOverride middleware accepts a safe HTTP method as…",
       "url": "https://scout.docker.com/v/DHI-oitw-5ihv-ezhz-wmtu",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:05:00Z",
+      "updated": "2026-12-08T17:52:00Z",
       "cves": [
         "CVE-2026-118266"
       ],
@@ -81305,7 +81416,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, Echo's static file handlers can normalize dot segments after…",
       "url": "https://scout.docker.com/v/DHI-qzmt-yo3w-s5uo-wpiu",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-118654"
       ],
@@ -81326,7 +81437,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, a globally mounted middleware.Static instance can interpret an…",
       "url": "https://scout.docker.com/v/DHI-rtjo-yjyw-zw44-ndpb",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-118650"
       ],
@@ -81347,7 +81458,7 @@
       "title": "Echo is a Go web framework. Prior to 4.16.0 and 5.4.0, Context.Scheme unconditionally trusts forwarded scheme headers…",
       "url": "https://scout.docker.com/v/DHI-twdz-fwdu-alpa-r64e",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:06:51Z",
+      "updated": "2026-12-08T17:52:39Z",
       "cves": [
         "CVE-2026-118657"
       ],
@@ -81368,7 +81479,7 @@
       "title": "Echo is a Go web framework. Prior to 4.15.3 and 5.2.0, Echo's router and static file handler disagree on URL path…",
       "url": "https://scout.docker.com/v/DHI-yacx-rfeh-45rm-f6wb",
       "released": "2026-11-11T22:44:51Z",
-      "updated": "2026-12-07T23:07:27Z",
+      "updated": "2026-12-08T17:53:21Z",
       "cves": [
         "CVE-2026-55677"
       ],
@@ -81403,7 +81514,7 @@
       "title": "Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. From 2.11.0 until 3.3.15, 3.4.10, 3.5.4, and…",
       "url": "https://scout.docker.com/v/DHI-65of-ltfd-cour-nvqq",
       "released": "2026-11-11T22:48:53Z",
-      "updated": "2026-12-03T17:21:58Z",
+      "updated": "2026-12-08T20:22:53Z",
       "cves": [
         "CVE-2026-55797"
       ],
@@ -81424,7 +81535,7 @@
       "title": "Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. From 2.10.0 until 3.3.15, 3.4.10, 3.5.4, and…",
       "url": "https://scout.docker.com/v/DHI-wyrc-qjln-dl5x-4kd2",
       "released": "2026-11-11T22:48:53Z",
-      "updated": "2026-12-03T16:09:16Z",
+      "updated": "2026-12-08T20:28:39Z",
       "cves": [
         "CVE-2026-77459"
       ],
@@ -82340,7 +82451,7 @@
       "title": "It has been reported (by @lopopolo) that the `rand` library is…",
       "url": "https://scout.docker.com/v/DHI-blts-oxz3-txuo-v42s",
       "released": "2026-11-11T23:08:47Z",
-      "updated": "2026-12-06T04:41:43Z",
+      "updated": "2026-12-08T23:29:23Z",
       "products": [
         "Docker Hardened Images: chromium-toolchain",
         "Docker Hardened Images: gitlab-rails-18",
@@ -82424,7 +82535,7 @@
       "title": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 1.36.0 to 1.40.0, multi-value baggage: header…",
       "url": "https://scout.docker.com/v/DHI-rf3l-ckls-wzet-t2mc",
       "released": "2026-11-11T23:09:35Z",
-      "updated": "2026-12-04T10:26:23Z",
+      "updated": "2026-12-08T20:48:35Z",
       "cves": [
         "CVE-2026-29181"
       ],
@@ -82438,15 +82549,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in alertmanager-dev 0.31.1-r6",
+          "t": "Fixed in alertmanager-dev 0.31.1-r0",
           "u": null
         },
         {
-          "t": "Fixed in alertmanager-fips-dev 0.31.1-r6",
+          "t": "Fixed in alertmanager-fips-dev 0.31.1-r0",
           "u": null
         },
         {
-          "t": "Fixed in alertmanager-fips 0.31.1-r6",
+          "t": "Fixed in alertmanager-fips 0.31.1-r0",
           "u": null
         }
       ],
@@ -83028,7 +83139,7 @@
       "title": "VP8L decoding in golang.org/x/image/vp8l can allocate an excessive amount of memory when processing a crafted VP8L…",
       "url": "https://scout.docker.com/v/DHI-o6ou-y4bz-sbqn-7kys",
       "released": "2026-11-11T23:49:57Z",
-      "updated": "2026-12-04T11:41:33Z",
+      "updated": "2026-12-08T16:52:28Z",
       "cves": [
         "CVE-2026-46603"
       ],

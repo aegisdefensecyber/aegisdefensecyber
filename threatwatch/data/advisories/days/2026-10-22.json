@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-22",
-  "count": 670,
+  "count": 714,
   "items": [
     {
       "id": "ELA-1856-1",
@@ -1575,7 +1575,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:86033",
       "released": "2026-10-22T00:04:07Z",
-      "updated": "2026-11-05T00:12:40Z",
+      "updated": "2026-12-08T12:04:53Z",
       "cves": [
         "CVE-2026-31678",
         "CVE-2026-52935",
@@ -1583,6 +1583,7 @@
         "CVE-2026-63956",
         "CVE-2026-63962",
         "CVE-2026-63974",
+        "CVE-2026-64009",
         "CVE-2026-64024",
         "CVE-2026-64032",
         "CVE-2026-64114",
@@ -1595,11 +1596,24 @@
         "CVE-2026-99999"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-64k",
+        "Rocky Linux: kernel-64k-core",
+        "Rocky Linux: kernel-64k-debug",
+        "Rocky Linux: kernel-64k-debug-core",
+        "Rocky Linux: kernel-64k-debug-debuginfo"
       ],
       "fix": [
         {
           "t": "Fixed in kernel 0:5.14.0-687.59.1.el9_8",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k 0:5.14.0-687.59.1.el9_8",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k-core 0:5.14.0-687.59.1.el9_8",
           "u": null
         }
       ],
@@ -6626,7 +6640,7 @@
       "title": "HarfBuzz 8.0.0 through 14.6.0 Out-of-Bounds Write via WebAssembly font_glyph_to_string",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-113679.json",
       "released": "2026-10-22T01:01:24Z",
-      "updated": "2026-12-06T01:11:11Z",
+      "updated": "2026-12-07T01:19:06Z",
       "cves": [
         "CVE-2026-113679"
       ],
@@ -6635,10 +6649,10 @@
       "products": [
         "Azure Linux",
         "qtbase",
+        "harfbuzz",
         "qt5-qtbase",
-        "azl3 harfbuzz 0:8.3.0-4.azl3",
-        "azl4 firefox 0:161.0-17.azl4",
-        "azl4 mozjs140 0:140.17.0-4.azl4"
+        "qt6-qtbase",
+        "azl3 harfbuzz 0:8.3.0-4.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -11136,6 +11150,214 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "BREW-apm-CVE-2026-111063",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Secure attribute not enforced for shared cookie",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-494j-54xm-rwp3",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111063"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111064",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp server lacks an initial request/header timeout",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111064"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111065",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Connector pool exhaustion via Max-Age overflow",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-6cjc-53gc-5rqm",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111065"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111066",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: File descriptor exhaustion in multipart requests",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111066"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111748",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-f9xw-jh8m-3mwq",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111748"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111749",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111749"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-CVE-2026-111750",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Pure-Python parser request smuggling",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-18T08:39:09Z",
+      "cves": [
+        "CVE-2026-111750"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-apm-GHSA-2g87-pp6c-29x5",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5",
+      "released": "2026-10-22T08:48:52Z",
+      "updated": "2026-11-21T08:37:45Z",
+      "cves": [
+        "CVE-2026-123817"
+      ],
+      "products": [
+        "Homebrew: apm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apm 0.34.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113716",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv: Builtin creation follows linked environment directories",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-cw65-gx24-rc82",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113716"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113722",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv: Generated POSIX console launchers interpret destination paths as shell syntax",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-c978-59m8-c77v",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113722"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "BREW-charm-tools-CVE-2026-113724",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -11150,6 +11372,92 @@
         "Homebrew: charm-tools"
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113725",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv bash activate runs commands from an environment name with a backslash before $",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-vxj4-q4g9-crj7",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113725"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113726",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv activate runs commands from the environment name in zsh with PROMPT_SUBST",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-5vjq-rrrf-7h2q",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113726"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113732",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv activate.fish runs commands from a path or prompt with a backslash before a quote",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-c947-3pg5-gm8q",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113732"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-charm-tools-CVE-2026-113776",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv activation scripts run code from a path that contains a placeholder name",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-8rjx-v5ww-45pp",
+      "released": "2026-10-22T08:49:42Z",
+      "updated": "2026-11-19T08:49:57Z",
+      "cves": [
+        "CVE-2026-113776"
+      ],
+      "products": [
+        "Homebrew: charm-tools"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-sickchill-CVE-2026-113716",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv: Builtin creation follows linked environment directories",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-cw65-gx24-rc82",
+      "released": "2026-10-22T08:58:53Z",
+      "updated": "2026-11-24T09:54:33Z",
+      "cves": [
+        "CVE-2026-113716"
+      ],
+      "products": [
+        "Homebrew: sickchill"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sickchill 2026.10.8_1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "NCSC-2026-0446",
@@ -11222,6 +11530,134 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111063",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Secure attribute not enforced for shared cookie",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-494j-54xm-rwp3",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111063"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111064",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp server lacks an initial request/header timeout",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111064"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111065",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Connector pool exhaustion via Max-Age overflow",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-6cjc-53gc-5rqm",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111065"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111066",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: File descriptor exhaustion in multipart requests",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111066"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111748",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-f9xw-jh8m-3mwq",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111748"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111749",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111749"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-CVE-2026-111750",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Pure-Python parser request smuggling",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-18T08:54:55Z",
+      "cves": [
+        "CVE-2026-111750"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-isponsorblocktv-GHSA-2g87-pp6c-29x5",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5",
+      "released": "2026-10-22T09:05:35Z",
+      "updated": "2026-11-21T08:52:53Z",
+      "cves": [
+        "CVE-2026-123817"
+      ],
+      "products": [
+        "Homebrew: isponsorblocktv"
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "NCSC-2026-0447",
@@ -11809,6 +12245,292 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "BREW-rawdog-CVE-2026-111063",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Secure attribute not enforced for shared cookie",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-494j-54xm-rwp3",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:08Z",
+      "cves": [
+        "CVE-2026-111063"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111064",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp server lacks an initial request/header timeout",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111064"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111065",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Connector pool exhaustion via Max-Age overflow",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-6cjc-53gc-5rqm",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111065"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111066",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: File descriptor exhaustion in multipart requests",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111066"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111748",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-f9xw-jh8m-3mwq",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111748"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111749",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111749"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-CVE-2026-111750",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Pure-Python parser request smuggling",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-18T09:33:09Z",
+      "cves": [
+        "CVE-2026-111750"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-rawdog-GHSA-2g87-pp6c-29x5",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5",
+      "released": "2026-10-22T09:49:39Z",
+      "updated": "2026-11-21T09:27:36Z",
+      "cves": [
+        "CVE-2026-123817"
+      ],
+      "products": [
+        "Homebrew: rawdog"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in rawdog 0.1.6_29",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-pdfly-CVE-2026-113786",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pypdf: Unvalidated JPEG image data loading",
+      "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-5hx5-vpf9-5wcv",
+      "released": "2026-10-22T09:56:48Z",
+      "updated": "2026-11-16T11:03:23Z",
+      "cves": [
+        "CVE-2026-113786"
+      ],
+      "products": [
+        "Homebrew: pdfly"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pdfly 0.5.1_27",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-pdfly-CVE-2026-113792",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pypdf: Possible infinite loop in PdfWriter.find_outline_item",
+      "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-qfv9-64jg-mh7p",
+      "released": "2026-10-22T09:56:48Z",
+      "updated": "2026-11-16T11:03:23Z",
+      "cves": [
+        "CVE-2026-113792"
+      ],
+      "products": [
+        "Homebrew: pdfly"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pdfly 0.5.1_27",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-pdfly-CVE-2026-113793",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pypdf: Possible infinite loop when removing tree items",
+      "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-9mx8-4j7g-633p",
+      "released": "2026-10-22T09:56:48Z",
+      "updated": "2026-11-16T11:03:23Z",
+      "cves": [
+        "CVE-2026-113793"
+      ],
+      "products": [
+        "Homebrew: pdfly"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pdfly 0.5.1_27",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-pdfly-CVE-2026-113794",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pypdf: Possible infinite loop when hitting EOF in standard xref table",
+      "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-39mj-jf6j-2qj3",
+      "released": "2026-10-22T09:56:48Z",
+      "updated": "2026-11-16T11:03:23Z",
+      "cves": [
+        "CVE-2026-113794"
+      ],
+      "products": [
+        "Homebrew: pdfly"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pdfly 0.5.1_27",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-pdfly-CVE-2026-113795",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "pypdf: Possible large memory usage for streams with multiple filters",
+      "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-7mh2-4gg2-979f",
+      "released": "2026-10-22T09:56:48Z",
+      "updated": "2026-11-16T11:03:23Z",
+      "cves": [
+        "CVE-2026-113795"
+      ],
+      "products": [
+        "Homebrew: pdfly"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pdfly 0.5.1_27",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "CVE-2026-112820",
       "src": "cvelistv5",
       "vendor": "Elated-Themes",
@@ -11944,6 +12666,214 @@
         "Homebrew: pdfalyzer"
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111063",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Secure attribute not enforced for shared cookie",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-494j-54xm-rwp3",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111063"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111064",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp server lacks an initial request/header timeout",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5wr8-gcqf-gqf3",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111064"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111065",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Connector pool exhaustion via Max-Age overflow",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-6cjc-53gc-5rqm",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111065"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111066",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: File descriptor exhaustion in multipart requests",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-9xw5-w5jj-pvcg",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111066"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111748",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-f9xw-jh8m-3mwq",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111748"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111749",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111749"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-CVE-2026-111750",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AIOHTTP: Pure-Python parser request smuggling",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-pqxq-w44r-73xw",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-17T10:40:10Z",
+      "cves": [
+        "CVE-2026-111750"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-parsedmarc-GHSA-2g87-pp6c-29x5",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "url": "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5",
+      "released": "2026-10-22T10:48:00Z",
+      "updated": "2026-11-19T10:31:05Z",
+      "cves": [
+        "CVE-2026-123817"
+      ],
+      "products": [
+        "Homebrew: parsedmarc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in parsedmarc 9.9.0",
+          "u": null
+        },
+        {
+          "t": "Fixed in parsedmarc 11.0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "BREW-psutils-CVE-2026-113794",
@@ -12652,10 +13582,10 @@
       "id": "AZL-111473",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-92709 affecting package rsyslog 8.2308.0-7",
+      "title": "CVE-2026-92709 affecting package rsyslog 8.2308.0-9",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92709",
       "released": "2026-10-22T14:17:51Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-08T05:31:24Z",
       "cves": [
         "CVE-2026-92709"
       ],
@@ -16967,15 +17897,21 @@
       "id": "AZL-110546",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
-      "title": "CVE-2026-115506 affecting package expat 2.9.0-1",
+      "title": "CVE-2026-115506 affecting package expat for versions less than 2.10.0-1",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115506",
       "released": "2026-10-22T20:17:06Z",
-      "updated": "2026-11-18T05:33:41Z",
+      "updated": "2026-12-07T16:03:47Z",
       "cves": [
         "CVE-2026-115506"
       ],
       "products": [
         "Azure Linux: expat"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in expat 2.10.0-1",
+          "u": null
+        }
       ],
       "seen": "2026-11-28"
     },

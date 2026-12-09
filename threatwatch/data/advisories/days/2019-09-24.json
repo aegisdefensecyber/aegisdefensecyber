@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2019-09-24",
-  "count": 24,
+  "count": 29,
   "items": [
     {
       "id": "UBUNTU-CVE-2019-5094",
@@ -60,6 +60,69 @@
         }
       ],
       "lang": "en",
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-16729",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "pam-python before 1.0.7-1 has an issue in regard to the default environment variable handling of Python, which could allow for local root escalation in certain PAM setups.",
+      "url": "https://ubuntu.com/security/notices/USN-4552-1",
+      "released": "2019-09-24T05:15:00Z",
+      "updated": "2026-11-24T09:43:20Z",
+      "cves": [
+        "CVE-2019-16729"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pam-python"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pam-python 1.0.4-1.1+deb8u1build0.16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in pam-python 1.0.6-1.1+deb10u1build0.18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-16746",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in net/wireless/nl80211.c in the Linux kernel through 5.2.17. It does not check the length of variable elements in a beacon head, leading to a buffer overflow.",
+      "url": "https://ubuntu.com/security/notices/USN-4183-1",
+      "released": "2019-09-24T06:15:00Z",
+      "updated": "2026-11-24T09:43:20Z",
+      "cves": [
+        "CVE-2019-16746"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-aws-hwe",
+        "Ubuntu: linux-azure"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1058.62",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1064.69~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-168.197~14.04.1",
+          "u": null
+        }
+      ],
       "seen": "2026-12-08"
     },
     {
@@ -753,6 +816,54 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-15699",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in app-layer-ssl.c in Suricata 4.1.4. Upon receiving a corrupted SSLv3 (TLS 1.2) packet, the parser function TLSDecodeHSHelloExtensions tries to access a memory region that is not allocated, beca…",
+      "released": "2019-09-24T20:15:00Z",
+      "updated": "2026-11-24T09:43:16Z",
+      "cves": [
+        "CVE-2019-15699"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-16410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.4. By sending multiple fragmented IPv4 packets, the function Defrag4Reassemble in defrag.c tries to access a memory region that is not allocated, because of a lack of header_len c…",
+      "released": "2019-09-24T20:15:00Z",
+      "updated": "2026-11-24T09:43:19Z",
+      "cves": [
+        "CVE-2019-16410"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2019-16411",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in Suricata 4.1.4. By sending multiple IPv4 packets that have invalid IPv4Options, the function IPV4OptValidateTimestamp in decode-ipv4.c tries to access a memory region that is not allocated. Th…",
+      "released": "2019-09-24T20:15:00Z",
+      "updated": "2026-11-24T09:43:19Z",
+      "cves": [
+        "CVE-2019-16411"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: suricata"
+      ],
+      "seen": "2026-12-08"
     }
   ]
 }

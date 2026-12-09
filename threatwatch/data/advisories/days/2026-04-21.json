@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-04-21",
-  "count": 85,
+  "count": 87,
   "items": [
     {
       "id": "openSUSE-SU-2026:10585-1",
@@ -561,7 +561,7 @@
       "title": "Little CMS (lcms2) through 2.18 has an integer overflow in CubeSize in cmslut.c because the overflow check is performed after the multiplication.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-41254.json",
       "released": "2026-04-21T01:01:24Z",
-      "updated": "2026-11-16T22:54:27Z",
+      "updated": "2026-12-07T01:20:01Z",
       "cves": [
         "CVE-2026-41254"
       ],
@@ -570,10 +570,10 @@
       "products": [
         "Azure Linux",
         "lcms2",
-        "azl4 glycin 0:2.0.8-9.azl4",
-        "azl4 lcms2 0:2.16-9.azl4",
-        "azl4 openjpeg 0:2.5.4-5.azl4",
-        "azl4 rust-lcms2-sys 0:4.0.5-7.azl4"
+        "glycin",
+        "rust-lcms2-sys",
+        "openjpeg",
+        "azl4 openjpeg 0:2.5.4-5.azl4"
       ],
       "fix": [
         {
@@ -1945,6 +1945,64 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:9453",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/url: Incorrect parsing of IPv6 host literals in net/url",
+      "url": "https://access.redhat.com/errata/RHSA-2026:9453",
+      "released": "2026-04-21T17:29:36Z",
+      "updated": "2026-12-09T00:00:53Z",
+      "cves": [
+        "CVE-2026-25679",
+        "CVE-2026-33186",
+        "CVE-2026-33747",
+        "CVE-2026-33748",
+        "CVE-2026-34986"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "See Red Hat OpenShift Service Mesh 3.2.4 documentation at https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.2",
+          "u": "https://access.redhat.com/errata/RHSA-2026:9453"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, implement infrastructure-level normalization to ensure all incoming HTTP/2 `:path` headers are properly formatted with a leading slash before reaching the gRPC-Go server. This can be achieved by configuring a revers…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "RHSA-2026:9461",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/url: Incorrect parsing of IPv6 host literals in net/url",
+      "url": "https://access.redhat.com/errata/RHSA-2026:9461",
+      "released": "2026-04-21T17:38:07Z",
+      "updated": "2026-12-09T00:00:56Z",
+      "cves": [
+        "CVE-2026-25679"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "See Red Hat OpenShift Service Mesh 3.3.2 documentation at https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.3",
+          "u": "https://access.redhat.com/errata/RHSA-2026:9461"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
     },
     {
       "id": "SUSE-SU-2026:21270-1",

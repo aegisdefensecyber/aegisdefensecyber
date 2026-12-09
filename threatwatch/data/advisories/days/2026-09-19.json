@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-19",
-  "count": 965,
+  "count": 968,
   "items": [
     {
       "id": "openSUSE-SU-2026:11819-1",
@@ -3477,7 +3477,7 @@
       "title": "Podman: arbitrary file write when importing oci archive",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2025-11395.json",
       "released": "2026-09-19T01:08:50Z",
-      "updated": "2026-12-01T14:01:34Z",
+      "updated": "2026-12-08T01:32:29Z",
       "cves": [
         "CVE-2025-11395"
       ],
@@ -3487,9 +3487,9 @@
         "Azure Linux",
         "containerized-data-importer",
         "skopeo",
-        "azl3 libcontainers-common 0:20240213-3.azl3",
-        "azl3 conmon 0:2.1.8-1.azl3",
-        "azl3 runc 0:1.4.3-2.azl3"
+        "containers-common",
+        "cri-o",
+        "azl3 libcontainers-common 0:20240213-3.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -24306,6 +24306,72 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "BREW-poetry-CVE-2026-63349",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-3w57-8xmc-8v26",
+      "released": "2026-09-19T11:35:10Z",
+      "updated": "2026-11-24T09:20:23Z",
+      "cves": [
+        "CVE-2026-63349"
+      ],
+      "products": [
+        "Homebrew: poetry"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in poetry 2.4.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-poetry-CVE-2026-63374",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-82r6-8w77-94w6",
+      "released": "2026-09-19T11:35:11Z",
+      "updated": "2026-11-24T09:20:23Z",
+      "cves": [
+        "CVE-2026-63374"
+      ],
+      "products": [
+        "Homebrew: poetry"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in poetry 2.4.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
+      "id": "BREW-poetry-CVE-2026-64847",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "url": "https://github.com/agronholm/anyio/security/advisories/GHSA-5p39-cfhj-2xmp",
+      "released": "2026-09-19T11:35:11Z",
+      "updated": "2026-11-24T09:20:23Z",
+      "cves": [
+        "CVE-2026-64847"
+      ],
+      "products": [
+        "Homebrew: poetry"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in poetry 2.4.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-08"
+    },
+    {
       "id": "RUSTSEC-2026-0328",
       "src": "osv_rustsec",
       "vendor": "Rustsec",
@@ -24325,7 +24391,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:68570",
       "released": "2026-09-19T12:04:58Z",
-      "updated": "2026-10-03T12:12:03Z",
+      "updated": "2026-12-08T12:04:57Z",
       "cves": [
         "CVE-2026-23172",
         "CVE-2026-31663",
@@ -24360,11 +24426,24 @@
         "CVE-2026-72298"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-64k",
+        "Rocky Linux: kernel-64k-core",
+        "Rocky Linux: kernel-64k-debug",
+        "Rocky Linux: kernel-64k-debug-core",
+        "Rocky Linux: kernel-64k-debug-debuginfo"
       ],
       "fix": [
         {
           "t": "Fixed in kernel 0:5.14.0-687.49.1.el9_8",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k 0:5.14.0-687.49.1.el9_8",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k-core 0:5.14.0-687.49.1.el9_8",
           "u": null
         }
       ],
@@ -24436,7 +24515,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:68507",
       "released": "2026-09-19T12:09:22Z",
-      "updated": "2026-10-03T12:12:07Z",
+      "updated": "2026-12-08T12:04:57Z",
       "cves": [
         "CVE-2024-58007",
         "CVE-2026-23172",
@@ -24459,11 +24538,24 @@
         "CVE-2026-72102"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-64k",
+        "Rocky Linux: kernel-64k-core",
+        "Rocky Linux: kernel-64k-debug",
+        "Rocky Linux: kernel-64k-debug-core",
+        "Rocky Linux: kernel-64k-debug-debuginfo"
       ],
       "fix": [
         {
           "t": "Fixed in kernel 0:6.12.0-211.56.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k 0:6.12.0-211.56.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k-core 0:6.12.0-211.56.1.el10_2",
           "u": null
         }
       ],
