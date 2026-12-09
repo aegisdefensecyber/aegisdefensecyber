@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "edition": "2026-12-08",
-  "publishedAt": "2026-12-08T11:56:11Z",
+  "edition": "2026-12-09",
+  "publishedAt": "2026-12-09T11:56:43Z",
   "window": {
-    "start": "2026-12-07T23:55:49Z",
-    "end": "2026-12-08T23:56:13Z",
+    "start": "2026-12-08T23:56:13Z",
+    "end": "2026-12-09T11:56:43Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
@@ -16,13 +16,10 @@
       "emergency": 0,
       "urgent": 0,
       "criticalHigh": 0,
-      "materialChanges": 4,
+      "materialChanges": 0,
       "kevTotal": 1815
     },
-    "developments": [
-      "CVE-2026-72898: CISA now flags known ransomware use (Metabase Metabase).",
-      "CVE-2026-136716: EPSS rose from 0.06 to 0.55 (score date 2026-12-08)."
-    ]
+    "developments": []
   },
   "kevLatest": {
     "date": "2026-12-07",
@@ -69,48 +66,27 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [
-    {
-      "cve": "CVE-2026-72898",
-      "type": "ransomware_flag",
-      "detail": "CISA now flags known ransomware use (Metabase Metabase)."
-    },
-    {
-      "cve": "CVE-2026-136716",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.06 to 0.55 (score date 2026-12-08)."
-    },
-    {
-      "cve": "CVE-2026-80325",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.03 to 0.32 (score date 2026-12-08)."
-    },
-    {
-      "cve": "CVE-2026-72529",
-      "type": "epss_change",
-      "detail": "EPSS rose from 0.01 to 0.19 (score date 2026-12-08)."
-    }
-  ],
+  "changes": [],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "version": "2026.12.08",
       "released": "2026-12-08T17:37:16.9325Z",
-      "fetchedAt": "2026-12-08T23:56:14Z",
+      "fetchedAt": "2026-12-09T11:56:43Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-08T23:56:14Z",
+      "fetchedAt": "2026-12-09T11:56:43Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-08T23:56:14Z",
+      "fetchedAt": "2026-12-09T11:56:43Z",
       "status": "no data",
       "note": "Enrichment can lag publication by days."
     }
@@ -133,16 +109,16 @@
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-08T23:56:13Z",
-  "updateSlot": "19:00",
+  "updatedAt": "2026-12-09T11:56:43Z",
+  "updateSlot": "07:00",
   "report": {
     "version": 1,
     "title": [
       "DAILY ENTERPRISE CYBERSECURITY",
       "THREAT INTELLIGENCE BRIEF"
     ],
-    "dateLabel": "Tuesday, December 8, 2026",
-    "window": "Reporting window: December 7-8, 2026",
+    "dateLabel": "Wednesday, December 9, 2026",
+    "window": "Reporting window: December 8-9, 2026",
     "prepared": "Automated edition, issued 7:00 AM ET and updated at 7:00 PM ET",
     "sourceNote": "This brief is compiled automatically from public sources (CISA KEV, NVD, FIRST EPSS, Google Project Zero, ENISA EUVD, Metasploit, Exploit-DB, PoC-in-GitHub, MITRE ATT&CK). Exploitation statuses reflect what those sources report; anything they do not establish is stated as not established or not verified.",
     "sections": [
@@ -154,7 +130,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-125690 (TeamViewer Full Client)**, a critical remote code execution flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-142119 (OnlyOffice Workspace)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-48739 (Open Source Coolify)**, a critical authorization bypass flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-129245 (Open Source GeoServer)** is another important newly highlighted issue; malicious exploitation was not confirmed."
           },
           {
             "type": "table",
@@ -165,7 +141,7 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: TeamViewer Full Client, OnlyOffice Workspace and versitygw"
+                "3: Open Source Coolify, Open Source GeoServer and MISP"
               ],
               [
                 "Latest KEV baseline",
@@ -181,17 +157,17 @@
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 1,743 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 1,493 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for TeamViewer Full Client (CVE-2026-125690); (2) apply the vendor fix for OnlyOffice Workspace (CVE-2026-142119); (3) apply the vendor fix for versitygw (CVE-2026-64854); (4) close previously reported Idunno AntiCsrf, Drupal Core, Optimizely Web Experimentation and Project MONAI MONAI Label KEV exposure; (5) examine TeamViewer Full Client hosts for unexpected child processes and outbound connections."
+            "text": "**Top five actions:** (1) Apply the vendor fix for Open Source Coolify (CVE-2026-48739); (2) apply the vendor fix for Open Source GeoServer (CVE-2026-129245); (3) apply the vendor fix for MISP (CVE-2026-147017); (4) close previously reported Mitel MiCollab, Vates Xen Orchestra, Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router and Danfoss AK-SM 800A Series KEV exposure; (5) examine Open Source Coolify hosts for unauthorized administrative access and configuration changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **6** need action now, **5** should be reviewed today, **8** had routine vendor security updates and **16** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 35 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **6** need action now, **5** should be reviewed today, **12** had routine vendor security updates and **12** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -211,13 +187,13 @@
               [
                 "Databases, middleware & analytics",
                 "Act now",
-                "New exploitation evidence for CVE-2026-114938 (Oracle Jdk) (+2 more)",
+                "New exploitation evidence for CVE-2026-114938 (Oracle Jdk) (+1 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Oracle and prioritise the fix."
               ],
               [
                 "Enterprise firewalls, VPNs & application delivery",
                 "Act now",
-                "New exploitation evidence for CVE-2026-123007 (F5 Nginx Ingress Controller) (+1 more)",
+                "New exploitation evidence for CVE-2026-123007 (F5 Nginx Ingress Controller) (+2 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run F5 and prioritise the fix."
               ],
               [
@@ -229,7 +205,7 @@
               [
                 "Windows & Microsoft enterprise software",
                 "Act now",
-                "New exploitation evidence for CVE-2026-145693 (Microsoft Exchange Server) (+9 more)",
+                "New exploitation evidence for CVE-2026-145693 (Microsoft Exchange Server) (+6 more)",
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Microsoft and prioritise the fix."
               ],
               [
@@ -239,87 +215,111 @@
                 "Security researchers or authorities now report attacks using this flaw. Confirm whether you run OpenBSD and prioritise the fix."
               ],
               [
+                "Cloud platforms",
+                "Review today",
+                "Exploitation likelihood jumped for CVE-2026-139934 (Microsoft Azure API Management (APIM)) (+1 more)",
+                "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
+              ],
+              [
                 "Identity & federation",
                 "Review today",
-                "Public exploit code now available for CVE-2026-80325 (Ping Identity PingIDM)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+                "Exploitation likelihood jumped for CVE-2026-80325 (Ping Identity PingIDM) (+1 more)",
+                "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
               ],
               [
                 "Linux distributions",
                 "Review today",
-                "Public exploit code now available for CVE-2025-65637 (Red Hat) (+2 more)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "Managed file transfer",
-                "Review today",
-                "Public exploit code now available for CVE-2026-80462 (Progress Software Chef Automate) (+1 more)",
+                "Public exploit code now available for CVE-2026-43499 (Linux Linux) (+9 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Remote monitoring & support",
                 "Review today",
-                "Public exploit code now available for CVE-2026-125690 (TeamViewer Full Client) (+1 more)",
+                "Public exploit code now available for CVE-2026-125690 (TeamViewer Full Client)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Industrial automation & engineering",
                 "Review today",
-                "New advisory: Third-Party Google Brotli Decoder (Node2Shell / Brotli2Shell) vulnerability on Multiple Products (+25 more)",
-                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
-              ],
-              [
-                "Cloud platforms",
-                "Routine vendor updates",
-                "New advisory: Azure Center for SAP Solutions Remote Code Execution Vulnerability",
+                "New advisory: Third-Party Google Brotli Decoder (Node2Shell / Brotli2Shell) vulnerability on Multiple Products (+52 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
                 "DevOps, containers & artifact repositories",
                 "Routine vendor updates",
-                "1 new critical CVE in DevOps, containers & artifact repositories",
+                "2 new critical CVEs in DevOps, containers & artifact repositories (+1 more)",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
+              ],
+              [
+                "Managed file transfer",
+                "Routine vendor updates",
+                "1 new critical CVE in Managed file transfer",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "Mobile, desktop & browsers",
                 "Routine vendor updates",
-                "1 new critical CVE in Mobile, desktop & browsers",
+                "4 new critical CVEs in Mobile, desktop & browsers",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "Business applications & SaaS",
                 "Routine vendor updates",
-                "5 new critical CVEs in Business applications & SaaS",
+                "15 new critical CVEs in Business applications & SaaS (+1 more)",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "DNS, CDN & web security",
                 "Routine vendor updates",
-                "New advisory: Criu: criu: external mount key delimiter injection allows host path bind-mount on restore",
+                "New advisory: Criu: criu: external mount key delimiter injection allows host path bind-mount on restore (+1 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
+                "Endpoint & email security",
+                "Routine vendor updates",
+                "1 new critical CVE in Endpoint & email security",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "International & coordinated disclosures",
                 "Routine vendor updates",
-                "New advisory: Multiple vulnerabilities in JMA Standard Receipt Software WebORCA On-Premises Edition (+20 more)",
+                "New advisory: Multiple vulnerabilities in JMA Standard Receipt Software WebORCA On-Premises Edition (+37 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
                 "Other firewalls, routers & wireless",
                 "Routine vendor updates",
-                "1 new critical CVE in Other firewalls, routers & wireless (+1 more)",
+                "13 new critical CVEs in Other firewalls, routers & wireless (+1 more)",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
+              ],
+              [
+                "Printers, scanners & office devices",
+                "Routine vendor updates",
+                "8 new critical CVEs in Printers, scanners & office devices",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
+              ],
+              [
+                "Processors, GPUs & chipsets",
+                "Routine vendor updates",
+                "1 new critical CVE in Processors, GPUs & chipsets",
+                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
+              ],
+              [
+                "Servers, workstations & management firmware",
+                "Routine vendor updates",
+                "9 new critical CVEs in Servers, workstations & management firmware",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "Telecom & service-provider equipment",
                 "Routine vendor updates",
-                "1 new critical CVE in Telecom & service-provider equipment",
+                "1 new critical CVE in Telecom & service-provider equipment (+1 more)",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (16)",
+                "Other monitored areas (12)",
                 "No significant change",
-                "Campaigns & urgent alerts; Privileged access & secrets; Storage, NAS & backup; Virtualization & private cloud; Cameras, video & access control; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Processors, GPUs & chipsets; Self-hosted websites, email & collaboration; Servers, workstations & management firmware",
+                "Campaigns & urgent alerts; Privileged access & secrets; Storage, NAS & backup; Virtualization & private cloud; Cameras, video & access control; Embedded & real-time operating systems; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Self-hosted websites, email & collaboration",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -338,7 +338,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-125690 - TeamViewer Full Client remote code execution (CVSS 10).** A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE). Fixed versions are available for all affected products and platforms. Users are strongly advised to update immediately. Further technical details are withheld temporarily to reduce the risk of exploitation. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-48739 - Open Source Coolify authorization bypass (CVSS 9.9).** Coolify is an open-source and self-hostable tool for managing servers, applications, and databases. From 4.0.0 until 4.1.1, addServer() and promote() in app/Livewire/Project/Shared/Destination.php accept client-controlled network_id and server_id values and attach Docker networks or server records without current-team scoping or update authorization. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -349,7 +349,7 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "2.5% probability / 85th percentile (FIRST EPSS)"
+                "Not verified"
               ],
               [
                 "CISA KEV",
@@ -360,30 +360,34 @@
                 "No malicious exploitation confirmed by tracked sources"
               ],
               [
+                "Attack precedent",
+                "Its weakness type, CWE-862 (missing authorization), has 13 known-exploited CVEs (1 used by ransomware)"
+              ],
+              [
                 "Public exploit",
-                "Public exploit code referenced: 5 unvetted GitHub repositories; weaponized exploit not verified"
+                "Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified"
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-142119 - OnlyOffice Workspace unsafe deserialization (CVSS 9.8).** ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-129245 - Open Source GeoServer authentication bypass (CVSS 9.2).** GeoServer is an open source server that allows users to share and edit geospatial data. Prior to versions 2.27.7, 2.28.6, and 3.0.2, GeoServer's remember-me cookie signature used the key from the rememberMeService section of security/config.xml, and the release data directory supplied the predictable value geoserver. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.3% probability / 70th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-502 (unsafe deserialization), has 80 known-exploited CVEs (30 used by ransomware), including CVE-2023-0669 (Fortra GoAnywhere MFT, 28 incidents) and CVE-2021-44228 (Apache Log4j2, 13 incidents). Public exploit code referenced: 1 Metasploit module and 1 unvetted GitHub repository. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-64854 - versitygw vulnerability (CVSS 9.8).** Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, when LDAP IAM is configured through --iam-ldap-*, LdapIAMService.buildSearchFilter() in auth/iam_ldap.go interpolates an unescaped access-key ID into an LDAP filter before the request signature is verified. Presigned URL X-Amz-Credential and browser POST x-amz-credential values can inject filter syntax;. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-147017 - MISP incorrect authorization (CVSS 9.2).** MISP feed event fetching trusted the protection flag supplied by the incoming feed copy rather than the state of the locally stored event. When a feed delivered an event copy marked as unprotected, the signature check was skipped even if the corresponding local event was protected, allowing the local event to be rewritten and left unprotected without any cryptographic validation. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: 1.1% probability / 66th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-863 (incorrect authorization), has 26 known-exploited CVEs (7 used by ransomware), including CVE-2026-87887 (Acronis Backup, 1 incident) and CVE-2023-22518 (Atlassian Confluence Data Center and Server, 1 incident). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -403,11 +407,7 @@
           },
           {
             "type": "p",
-            "text": "CVE-2026-72898: CISA now flags known ransomware use (Metabase Metabase)."
-          },
-          {
-            "type": "p",
-            "text": "**Defensive hunting:** for TeamViewer Full Client (CVE-2026-125690), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for OnlyOffice Workspace (CVE-2026-142119), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for versitygw (CVE-2026-64854), review the affected service's logs for unusual requests and changes around the disclosure date."
+            "text": "**Defensive hunting:** for Open Source Coolify (CVE-2026-48739), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for Open Source GeoServer (CVE-2026-129245), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for MISP (CVE-2026-147017), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record."
           }
         ]
       },
@@ -426,31 +426,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; targeting unknown"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; targeting unknown"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential OnlyOffice Workspace, TeamViewer Full Client and versitygw dependency exposure"
+                "Potential MISP, Open Source Coolify and Open Source GeoServer dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; no new sector-specific targeting confirmed"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; targeting unknown"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; targeting unknown"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible OnlyOffice Workspace, TeamViewer Full Client and versitygw exposure; targeting unknown"
+                "Possible MISP, Open Source Coolify and Open Source GeoServer exposure; targeting unknown"
               ]
             ]
           },
@@ -474,22 +474,22 @@
             ],
             "rows": [
               [
-                "TeamViewer Full Client operators",
+                "Open Source Coolify operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "OnlyOffice Workspace operators",
+                "Open Source GeoServer operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "versitygw operators",
+                "MISP operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed TeamViewer Full Client, OnlyOffice Workspace and versitygw services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Open Source Coolify, Open Source GeoServer and MISP services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -514,17 +514,17 @@
               ],
               [
                 "Urgent",
-                "Vulnerable TeamViewer Full Client (CVE-2026-125690)",
+                "Vulnerable Open Source Coolify (CVE-2026-48739)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable OnlyOffice Workspace (CVE-2026-142119)",
+                "Vulnerable Open Source GeoServer (CVE-2026-129245)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable versitygw (CVE-2026-64854)",
+                "Vulnerable MISP (CVE-2026-147017)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -559,8 +559,20 @@
             ],
             "rows": [
               [
+                "TeamViewer Full Client CVE-2026-125690",
+                "No significant new development established since December 8"
+              ],
+              [
+                "OnlyOffice Workspace CVE-2026-142119",
+                "No significant new development established since December 8"
+              ],
+              [
+                "versitygw CVE-2026-64854",
+                "No significant new development established since December 8"
+              ],
+              [
                 "Microsoft Exchange Server CVE-2026-145693",
-                "Exploitation now reported by Microsoft advisory"
+                "No significant new development established since December 7"
               ],
               [
                 "pnpm CVE-2026-145650",
@@ -585,18 +597,6 @@
               [
                 "TOTOLINK CA1200-PoE CVE-2026-144990",
                 "No significant new development established since December 6"
-              ],
-              [
-                "Zohocorp Applications Manager CVE-2026-121827",
-                "No significant new development established since December 5"
-              ],
-              [
-                "Microsoft Azure Center for SAP Solutions CVE-2026-133300",
-                "No significant new development established since December 5"
-              ],
-              [
-                "Microsoft Copilot CVE-2026-118743",
-                "No significant new development established since December 5"
               ]
             ]
           }
@@ -605,16 +605,16 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-125690 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+        "label": "CVE-2026-48739 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48739"
       },
       {
-        "label": "CVE-2026-142119 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+        "label": "CVE-2026-129245 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
       },
       {
-        "label": "CVE-2026-64854 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854"
+        "label": "CVE-2026-147017 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147017"
       },
       {
         "label": "CISA KEV catalog",
@@ -625,13 +625,13 @@
         "url": "https://www.first.org/epss/"
       }
     ],
-    "footer": "Enterprise Cyber Threat Intelligence | 8 Dec 2026",
+    "footer": "Enterprise Cyber Threat Intelligence | 9 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-09T00:15:22Z",
+    "generatedAt": "2026-12-09T12:06:33Z",
     "prioritized": [
-      "CVE-2026-125690",
-      "CVE-2026-142119",
-      "CVE-2026-64854"
+      "CVE-2026-48739",
+      "CVE-2026-129245",
+      "CVE-2026-147017"
     ]
   }
 }
