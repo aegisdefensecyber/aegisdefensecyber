@@ -1,8 +1,62 @@
 {
   "schemaVersion": 1,
   "date": "2020-04-28",
-  "count": 68,
+  "count": 75,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2020-10700",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free flaw was found in the way samba AD DC LDAP servers, handled 'Paged Results' control is combined with the 'ASQ' control. A malicious user in a samba AD could use this flaw to cause denial of service. Thi…",
+      "url": "https://ubuntu.com/security/notices/USN-4341-1",
+      "released": "2020-04-28T00:00:00Z",
+      "updated": "2026-11-24T09:43:49Z",
+      "cves": [
+        "CVE-2020-10700"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: samba"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in samba 2:4.11.6+dfsg-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-10704",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found when using samba as an Active Directory Domain Controller. Due to the way samba handles certain requests as an Active Directory Domain Controller LDAP server, an unauthorized user can cause a stack over…",
+      "url": "https://ubuntu.com/security/notices/USN-4341-1",
+      "released": "2020-04-28T00:00:00Z",
+      "updated": "2026-11-24T09:43:49Z",
+      "cves": [
+        "CVE-2020-10704"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: samba"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in samba 2:4.3.11+dfsg-0ubuntu0.14.04.20+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in samba 2:4.3.11+dfsg-0ubuntu0.16.04.26",
+          "u": null
+        },
+        {
+          "t": "Fixed in samba 2:4.7.6+dfsg~ubuntu-0ubuntu2.16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
     {
       "id": "UBUNTU-CVE-2020-3899",
       "src": "osv_ubuntu",
@@ -178,6 +232,29 @@
       ],
       "lang": "en",
       "seen": "2026-12-06"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-12284",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "cbs_jpeg_split_fragment in libavcodec/cbs_jpeg.c in FFmpeg 4.1 and 4.2.2 has a heap-based buffer overflow during JPEG_MARKER_SOS handling because of a missing length check.",
+      "url": "https://ubuntu.com/security/notices/USN-4431-1",
+      "released": "2020-04-28T06:15:00Z",
+      "updated": "2026-11-24T09:43:54Z",
+      "cves": [
+        "CVE-2020-12284"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:4.2.4-1ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "ALSA-2020:1577",
@@ -453,6 +530,22 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-10944",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "HashiCorp Nomad and Nomad Enterprise up to 0.10.4 contained a cross-site scripting vulnerability such that files from a malicious workload could cause arbitrary JavaScript to execute in the web UI. Fixed in 0.10.5.",
+      "released": "2020-04-28T14:15:00Z",
+      "updated": "2026-11-24T09:43:52Z",
+      "cves": [
+        "CVE-2020-10944"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nomad"
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "UBUNTU-CVE-2020-1774",
@@ -1949,6 +2042,96 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-11884",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel 4.19 through 5.6.7 on the s390 platform, code execution may occur because of a race condition, as demonstrated by code in enable_sacf_uaccess in arch/s390/lib/uaccess.c that fails to protect against …",
+      "url": "https://ubuntu.com/security/notices/USN-4342-1",
+      "released": "2020-04-28T18:00:00Z",
+      "updated": "2026-11-24T09:43:53Z",
+      "cves": [
+        "CVE-2020-11884"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-fips",
+        "Ubuntu: linux-azure-4.15",
+        "Ubuntu: linux-azure-fde",
+        "Ubuntu: linux-azure-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-hwe 4.15.0-99.100~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux 4.15.0-99.100",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-5.3 5.3.0-1019.21~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-12243",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In filter.c in slapd in OpenLDAP before 2.4.50, LDAP search filters with nested boolean expressions can result in denial of service (daemon crash).",
+      "url": "https://ubuntu.com/security/notices/USN-4352-1",
+      "released": "2020-04-28T19:15:00Z",
+      "updated": "2026-11-24T09:43:54Z",
+      "cves": [
+        "CVE-2020-12243"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openldap"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openldap 2.4.31-1+nmu2ubuntu8.5+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openldap 2.4.42+dfsg-2ubuntu3.8",
+          "u": null
+        },
+        {
+          "t": "Fixed in openldap 2.4.45+dfsg-1ubuntu1.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-12430",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in qemuDomainGetStatsIOThread in qemu/qemu_driver.c in libvirt 4.10.0 though 6.x before 6.1.0. A memory leak was found in the virDomainListGetStats libvirt API that is responsible for retrieving …",
+      "url": "https://ubuntu.com/security/notices/USN-4371-1",
+      "released": "2020-04-28T20:15:00Z",
+      "updated": "2026-11-24T09:43:55Z",
+      "cves": [
+        "CVE-2020-12430"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libvirt"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libvirt 6.0.0-0ubuntu6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "RHSA-2020:1933",

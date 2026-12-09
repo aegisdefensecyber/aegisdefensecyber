@@ -1,8 +1,62 @@
 {
   "schemaVersion": 1,
   "date": "2020-06-19",
-  "count": 18,
+  "count": 26,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2020-12402",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "During RSA key generation, bignum implementations used a variation of the Binary Extended Euclidean Algorithm which entailed significantly input-dependent flow. This allowed an attacker able to perform electromagnetic-b…",
+      "url": "https://ubuntu.com/security/notices/USN-4417-1",
+      "released": "2020-06-19T00:00:00Z",
+      "updated": "2026-11-24T09:43:55Z",
+      "cves": [
+        "CVE-2020-12402"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nss"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nss 2:3.28.4-0ubuntu0.14.04.5+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in nss 2:3.28.4-0ubuntu0.16.04.12",
+          "u": null
+        },
+        {
+          "t": "Fixed in nss 2:3.35-2ubuntu2.9",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-14415",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "oss_write in audio/ossaudio.c in QEMU before 5.0.0 mishandles a buffer position.",
+      "url": "https://ubuntu.com/security/notices/USN-4467-1",
+      "released": "2020-06-19T00:00:00Z",
+      "updated": "2026-11-24T09:44:01Z",
+      "cves": [
+        "CVE-2020-14415"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:4.2-3ubuntu6.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
     {
       "id": "RHSA-2020:2618",
       "src": "csaf_redhat",
@@ -453,6 +507,22 @@
       "seen": "2026-12-08"
     },
     {
+      "id": "UBUNTU-CVE-2020-14019",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Open-iSCSI rtslib-fb through 2.1.72 has weak permissions for /etc/target/saveconfig.json because shutil.copyfile (instead of shutil.copy) is used, and thus permissions are not preserved.",
+      "released": "2020-06-19T11:15:00Z",
+      "updated": "2026-11-24T09:43:59Z",
+      "cves": [
+        "CVE-2020-14019"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-rtslib-fb"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
       "id": "AZL-44778",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -563,6 +633,116 @@
       ],
       "lang": "en",
       "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-14929",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Alpine before 2.23 silently proceeds to use an insecure connection after a /tls is sent in certain circumstances involving PREAUTH, which is a less secure behavior than the alternative of closing the connection and lett…",
+      "url": "https://ubuntu.com/security/notices/USN-7360-1",
+      "released": "2020-06-19T19:15:00Z",
+      "updated": "2026-11-24T09:44:03Z",
+      "cves": [
+        "CVE-2020-14929"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: alpine"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in alpine 2.20+dfsg1-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in alpine 2.21+dfsg1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in alpine 2.22+dfsg1-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13262",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Client-Side code injection through Mermaid markup in GitLab CE/EE 12.9 and later through 13.0.1 allows a specially crafted Mermaid payload to PUT requests on behalf of other users via clicking on a link",
+      "released": "2020-06-19T22:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13262"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13274",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A security issue allowed achieving Denial of Service attacks through memory exhaustion by uploading malicious artifacts in all previous GitLab versions through 13.0.1",
+      "released": "2020-06-19T22:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13274"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13276",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "User is allowed to set an email as a notification email even without verifying the new email in all previous GitLab CE/EE versions through 13.0.1",
+      "released": "2020-06-19T22:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13276"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-14931",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A stack-based buffer overflow in DMitry (Deepmagic Information Gathering Tool) 1.3a might allow remote WHOIS servers to execute arbitrary code via a long line in a response that is mishandled by nic_format_buff.",
+      "url": "https://ubuntu.com/security/notices/USN-8980-1",
+      "released": "2020-06-19T22:15:00Z",
+      "updated": "2026-11-24T09:44:03Z",
+      "cves": [
+        "CVE-2020-14931"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dmitry"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dmitry 1.3a-1ubuntu0.16.04.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in dmitry 1.3a-1ubuntu0.18.04.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in dmitry 1.3a-1ubuntu0.20.04.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     }
   ]
 }

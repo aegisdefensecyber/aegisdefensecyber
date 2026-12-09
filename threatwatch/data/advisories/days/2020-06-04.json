@@ -1,8 +1,31 @@
 {
   "schemaVersion": 1,
   "date": "2020-06-04",
-  "count": 13,
+  "count": 19,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2020-13777",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GnuTLS 3.6.x before 3.6.14 uses incorrect cryptography for encrypting a session ticket (a loss of confidentiality in TLS 1.2, and an authentication bypass in TLS 1.3). The earliest affected version is 3.6.4 (2018-09-24)…",
+      "url": "https://ubuntu.com/security/notices/USN-4384-1",
+      "released": "2020-06-04T07:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13777"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: gnutls28"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gnutls28 3.6.13-2ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
     {
       "id": "SUSE-SU-2020:1530-1",
       "src": "csaf_suse",
@@ -162,6 +185,42 @@
       "seen": "2026-12-08"
     },
     {
+      "id": "UBUNTU-CVE-2020-10757",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the Linux Kernel in versions after 4.5-rc1 in the way mremap handled DAX Huge Pages. This flaw allows a local attacker with access to a DAX enabled storage to escalate their privileges on the system.",
+      "url": "https://ubuntu.com/security/notices/USN-4426-1",
+      "released": "2020-06-04T09:00:00Z",
+      "updated": "2026-11-24T09:43:50Z",
+      "cves": [
+        "CVE-2020-10757"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.4",
+        "Ubuntu: linux-aws-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1092.102~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1079.83~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1092.102~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
       "id": "SUSE-SU-2020:14385-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -309,6 +368,103 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13822",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Elliptic package 6.5.2 for Node.js allows ECDSA signature malleability via variations in encoding, leading '\\0' bytes, or integer overflows. This could conceivably have a security-relevant impact if an application r…",
+      "released": "2020-06-04T15:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13822"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-elliptic"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13692",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "PostgreSQL JDBC Driver (aka PgJDBC) before 42.2.13 allows XXE.",
+      "url": "https://ubuntu.com/security/notices/USN-5238-1",
+      "released": "2020-06-04T16:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13692"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpgjava"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libpgjava 9.4.1212-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libpgjava 42.2.10-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13765",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "rom_copy() in hw/core/loader.c in QEMU 4.0 and 4.1.0 does not validate the relationship between two addresses, which allows attackers to trigger an invalid memory copy operation.",
+      "url": "https://ubuntu.com/security/notices/USN-4467-1",
+      "released": "2020-06-04T16:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13765"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 2.0.0+dfsg-2ubuntu1.47+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:2.5+dfsg-5ubuntu10.45",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:2.11+dfsg-1ubuntu7.31",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-13800",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "ati-vga in hw/display/ati.c in QEMU 4.2.0 allows guest OS users to trigger infinite recursion via a crafted mm_index value during an ati_mm_read or ati_mm_write call.",
+      "url": "https://ubuntu.com/security/notices/USN-4467-1",
+      "released": "2020-06-04T16:15:00Z",
+      "updated": "2026-11-24T09:43:58Z",
+      "cves": [
+        "CVE-2020-13800"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:4.2-3ubuntu6.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "RHSA-2020:2406",

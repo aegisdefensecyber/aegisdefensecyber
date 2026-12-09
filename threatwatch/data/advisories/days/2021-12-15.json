@@ -1,8 +1,43 @@
 {
   "schemaVersion": 1,
   "date": "2021-12-15",
-  "count": 8,
+  "count": 10,
   "items": [
+    {
+      "id": "RHSA-2021:5140",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat JBoss Enterprise Application Platform 7.4 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2021:5140",
+      "released": "2021-12-15T02:59:53Z",
+      "updated": "2026-11-26T16:33:10Z",
+      "cves": [
+        "CVE-2021-44228",
+        "CVE-2021-45046"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat JBoss Enterprise Application Platform",
+        "Red Hat JBoss Enterprise Application Platform"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, back up your existing Red Hat JBoss Enterprise Application Platform installation and deployed applications. The References section…",
+          "u": "https://access.redhat.com/errata/RHSA-2021:5140"
+        },
+        {
+          "t": "For Log4j versions >=2.10 set the system property log4j2.formatMsgNoLookups or the environment variable LOG4J_FORMAT_MSG_NO_LOOKUPS to true For Log4j versions …",
+          "u": null
+        },
+        {
+          "t": "For Log4j versions up to and including 2.15.0, this issue can be mitigated by removing the JndiLookup class from the classpath (example: zip -q -d log4j-core-*…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
+    },
     {
       "id": "RHSA-2021:5142",
       "src": "csaf_redhat",
@@ -204,6 +239,42 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2021:5148",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.8.24 extras security update",
+      "url": "https://access.redhat.com/errata/RHSA-2021:5148",
+      "released": "2021-12-15T20:09:32Z",
+      "updated": "2026-11-26T16:29:20Z",
+      "cves": [
+        "CVE-2021-4104",
+        "CVE-2021-44228",
+        "CVE-2021-45046"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.8"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.8 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgr…",
+          "u": "https://access.redhat.com/errata/RHSA-2021:5148"
+        },
+        {
+          "t": "These are the possible mitigations for this flaw for releases version 1.x: - Comment out or remove JMSAppender in the Log4j configuration if it is used - Remov…",
+          "u": null
+        },
+        {
+          "t": "For Log4j versions >=2.10 set the system property log4j2.formatMsgNoLookups or the environment variable LOG4J_FORMAT_MSG_NO_LOOKUPS to true For Log4j versions …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
     }
   ]
 }
