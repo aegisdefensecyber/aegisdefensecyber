@@ -270,6 +270,12 @@ def _parse_any_date(s: Any) -> tuple[str | None, str]:
     m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
     if m:
         return _date(m.group(3), m.group(1), m.group(2))
+    m = re.match(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    if m:
+        return _date(m.group(3), m.group(2), m.group(1))
+    m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})", s)
+    if m:
+        return _date(*m.groups())
     m = re.match(r"(\d{4})-(\d{2})$", s)
     if m:
         return _date(*m.groups())
@@ -513,7 +519,7 @@ def collect_eurepoc(csv_text: str) -> list[dict]:
     c_src = col("source_url", "sources_url", "source")
     if not (c_name and c_start):
         raise SourceError(f"EuRepoC CSV columns not recognised: {list(cols)[:20]}")
-    out = []
+    out, skipped = [], []
     for r in rows:
         d, dp = _parse_any_date(r.get(c_start))
         text = " ".join(str(v) for v in r.values() if v)
@@ -542,12 +548,19 @@ def collect_eurepoc(csv_text: str) -> list[dict]:
                    motive=None, cves=cves_in(text), status="confirmed",
                    sources=[{"publisher": "EuRepoC", "url": "https://eurepoc.eu/database/"}]
                    + [s for s in (_src("EuRepoC source", u) for u in urls) if s])
+        if not rec:
+            skipped.append(r)
+            continue
         if rec:
             if c_ic and r.get(c_ic):
                 rec["actorCountry"] = [c for c in _country_code(str(r[c_ic]).split(";")[0])][:1] or None
                 if not rec["actorCountry"]:
                     rec.pop("actorCountry")
             out.append(rec)
+    if not out:
+        sample = {k: str(v)[:40] for k, v in list((skipped or rows)[0].items())[:12]}
+        raise SourceError(f"EuRepoC: 0 of {len(rows)} rows parsed; name={c_name!r} start={c_start!r}; "
+                          f"columns={list(cols)[:30]}; first row={sample}")
     return out
 
 
@@ -619,7 +632,12 @@ def collect_attack(stix: dict, cve_intel: dict | None = None) -> list[dict]:
 def parse_feed(xml_text: str) -> list[dict]:
     """RSS 2.0 / Atom / RSS 1.0 -> [{title, link, date, summary}]."""
     xml_text = re.sub(r"^[^<]+", "", xml_text.strip())
-    root = ET.fromstring(xml_text.encode("utf-8"))
+    try:
+        root = ET.fromstring(xml_text.encode("utf-8"))
+    except ET.ParseError:
+        fixed = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text)
+        fixed = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", fixed)
+        root = ET.fromstring(fixed.encode("utf-8"))
     items = []
     for el in root.iter():
         tag = el.tag.rsplit("}", 1)[-1]

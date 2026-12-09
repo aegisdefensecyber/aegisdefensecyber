@@ -105,7 +105,7 @@ jobs:
           git add incidents
           if git diff --cached --quiet; then echo "Store unchanged."; exit 0; fi
           git commit -m "Incident store: build $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash origin HEAD
+          git pull --rebase --autostash -X theirs origin HEAD
           git push
       - name: Commit public enrichment (counts and CVE history only)
         if: steps.gate.outputs.due == 'true'
@@ -119,5 +119,6 @@ jobs:
           fi
           if git diff --cached --quiet; then echo "No public changes."; exit 0; fi
           git commit -m "Incident history: enrichment $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          # another run may have committed enrichment meanwhile: this run's fresh files win
+          git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}"
           git push
