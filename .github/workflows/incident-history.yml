@@ -1,0 +1,123 @@
+name: Incident History
+
+# Daily build of the AEGIS incident store and its public CVE enrichment (docs/INCIDENT_HISTORY.md).
+#
+# The incident store (every incident record, news leads, analyst imports such as the UMD Cyber Events Database,
+# feed-discovery state) lives in a PRIVATE repository and is never committed here. This workflow checks it out
+# with a token, updates it, pushes it back, and commits only the public enrichment
+# (threatwatch/data/incidents/{cve,cwe,product}-history.json and index.json counts) to this repository.
+#
+# Setup (once):
+#   1. Create a private repository, default name: aegisdefensecyber/aegis-intel-backend
+#      (another name: set the repository variable AEGIS_BACKEND_REPO).
+#   2. Create a fine-grained personal access token limited to that repository, permission Contents: read and write.
+#   3. In THIS repository: Settings → Secrets and variables → Actions → New secret AEGIS_BACKEND_TOKEN.
+# Without the secret the build is skipped with a notice; nothing else changes.
+on:
+  schedule:
+    - cron: "37 13,15,17 * * *"
+  push:
+    branches: [main]
+    paths: ["threatwatch/data/incidents/feeds.json", "threatwatch/data/incidents/outlets.json",
+             "scripts/tw/incidents.py", "scripts/build_incidents.py"]
+  repository_dispatch:
+    types: [threatwatch-update, incident-store-update]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated subset of sources (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: incident-history
+  cancel-in-progress: false
+
+env:
+  BACKEND_REPO: ${{ vars.AEGIS_BACKEND_REPO || 'aegisdefensecyber/aegis-intel-backend' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - name: Backend configured?
+        id: cfg
+        env:
+          TOKEN: ${{ secrets.AEGIS_BACKEND_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice title=Incident history skipped::Secret AEGIS_BACKEND_TOKEN is not set; see the header of this workflow."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      # TODO before production: pin these actions to full commit SHAs (same as the other workflows).
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+      - name: Check out the private incident store
+        if: steps.cfg.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.BACKEND_REPO }}
+          token: ${{ secrets.AEGIS_BACKEND_TOKEN }}
+          path: .incident-store-repo
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - name: Skip if today's build already ran (scheduled runs only)
+        id: gate
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          st=.incident-store-repo/incidents/state.json
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$st" ]; then
+            last=$(python3 -c "import json;print(json.load(open('$st')).get('lastRun','')[:10])")
+            if [ "$last" = "$(date -u +%F)" ]; then echo "Already built today ($last)."; echo "due=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo "due=true" >> "$GITHUB_OUTPUT"
+      - name: Tests (code only)
+        if: steps.gate.outputs.due == 'true'
+        env:
+          AEGIS_TEST_SCOPE: code
+        run: python -m unittest tests.test_incidents -v
+      - name: Build incident store and public enrichment
+        if: steps.gate.outputs.due == 'true'
+        env:
+          TW_INCIDENTS_STORE: .incident-store-repo/incidents
+        run: |
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            python scripts/build_incidents.py --only "${{ github.event.inputs.only }}"
+          else
+            python scripts/build_incidents.py
+          fi
+      - name: Push the private store
+        if: steps.gate.outputs.due == 'true'
+        working-directory: .incident-store-repo
+        run: |
+          git config user.name "aegis-incident-history-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add incidents
+          if git diff --cached --quiet; then echo "Store unchanged."; exit 0; fi
+          git commit -m "Incident store: build $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin HEAD
+          git push
+      - name: Commit public enrichment (counts and CVE history only)
+        if: steps.gate.outputs.due == 'true'
+        run: |
+          git config user.name "aegis-incident-history-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threatwatch/data/incidents
+          # guard: no incident record or store file may reach this public repository
+          if git diff --cached --name-only --diff-filter=AM | grep -E "incidents/(events|imports)/|news-latest|feeds-discovered|state\.json"; then
+            echo "::error::Private incident-store files staged for the public repository; refusing to commit."; exit 1
+          fi
+          if git diff --cached --quiet; then echo "No public changes."; exit 0; fi
+          git commit -m "Incident history: enrichment $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

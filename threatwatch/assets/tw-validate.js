@@ -314,6 +314,57 @@
     });
   }
 
+  var histP = null;
+  function loadHistory() {
+    histP = histP || Promise.all(["cve", "cwe", "product"].map(function (k) {
+      return getJSON("data/incidents/" + k + "-history.json").catch(function () { return null; });
+    }));
+    return histP;
+  }
+  function tops(list, n) { return (list || []).slice(0, n || 3).map(function (x) { return x[0] + " (" + x[1] + ")"; }).join(", "); }
+  function historyCard(r) {
+    var sec = el("section", { cls: "card", "aria-labelledby": "hist-h" }, [
+      el("h3", { id: "hist-h", text: "Historical use: incidents and weakness type" }),
+      el("p", { cls: "muted", text: "Loading incident history…" })]);
+    loadHistory().then(function (res) {
+      sec.removeChild(sec.lastChild);
+      var ch = res[0], wh = res[1], ph = res[2];
+      if (!ch && !wh) { sec.appendChild(el("p", { cls: "muted", text: "Incident history is not available yet." })); return; }
+      var h = ch && ch.cves[r.cve];
+      sec.appendChild(el("h4", { text: "This CVE" }));
+      if (h && h.incidents) {
+        sec.appendChild(el("p", { text: h.impact }));
+        if (h.actors && h.actors.length) sec.appendChild(el("p", { text: "Actors named: " + tops(h.actors, 5) }));
+        sec.appendChild(el("ul", { cls: "plain" }, (h.samples || []).slice(0, 5).map(function (s) {
+          return el("li", null, [s.date + " · ", link(s.url, s.title), " · " + [s.type, s.status].filter(Boolean).join(" · ")]);
+        })));
+      } else {
+        sec.appendChild(el("p", { cls: "muted", text: "No incident in the collected datasets names this CVE." +
+          (h && h.kev && h.kev.ransomware === "known" ? " CISA lists known use in ransomware campaigns." : "") }));
+      }
+      (r.cwes || []).forEach(function (c) {
+        var w = wh && wh.cwes[c];
+        if (!w) return;
+        sec.appendChild(el("h4", { text: c + (w.name ? " · " + w.name : "") }));
+        sec.appendChild(el("p", { text: w.impact }));
+        if (w.topExploitedVendors && w.topExploitedVendors.length) sec.appendChild(el("p", { cls: "muted", text: "Most exploited vendors for this weakness: " + tops(w.topExploitedVendors, 4) + "." }));
+        var cur = (w.currentCves || []).filter(function (x) { return x[0] !== r.cve; }).slice(0, 5);
+        if (cur.length) sec.appendChild(el("p", null, ["Other recent CVEs of this type: "].concat(cur.map(function (x, i) {
+          var a = el("a", { href: "?cve=" + encodeURIComponent(x[0]), text: x[0] + (x[3] ? " (KEV)" : "") });
+          a.addEventListener("click", function (ev) { ev.preventDefault(); go(x[0], true); window.scrollTo(0, 0); });
+          return el("span", null, [i ? ", " : "", a]);
+        }))));
+      });
+      var p = ph && r.vendor && r.product && ph.products[r.vendor + "|" + r.product];
+      if (p && p.incidents) {
+        sec.appendChild(el("h4", { text: r.vendor + " " + r.product }));
+        sec.appendChild(el("p", { text: p.impact }));
+      }
+      sec.appendChild(el("p", { cls: "muted", text: "From the AEGIS incident history: VERIS Community Database, EuRepoC, CSIS, MITRE ATT&CK, ransomware leak-site monitors, cyber news and outlet feeds, and restricted research data (counted, not listed). A link shows the source associated the CVE or product with the incident; it does not prove the CVE caused it. Leak-site posts are threat-actor claims." }));
+    });
+    return sec;
+  }
+
   function renderRecord(d, r) {
     var e = ep(r.cve), cv = r.cvss;
     d.appendChild(el("div", { cls: "vv-head" }, [el("h2", { text: r.cve }),
@@ -457,6 +508,9 @@
       intel.exploitationReports.slice(0, 6).map(function (x, i) { return el("span", null, [i ? ", " : "", link(x.url, x.added || "report " + (i + 1))]); }))));
     zcard.push(el("p", { cls: "muted", text: "Compromise of a specific system can’t be determined from public data. " + (exploit.note || "") }));
     right.appendChild(el("section", { cls: "card" }, zcard));
+
+    // historical use: incidents that name this CVE, its weakness type(s) and its product (data/incidents/)
+    right.appendChild(historyCard(r));
 
     // public exploits & PoCs
     var pc = [el("h3", { text: "Public exploits & proof-of-concept code" })];

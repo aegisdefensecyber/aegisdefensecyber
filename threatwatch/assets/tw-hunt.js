@@ -91,6 +91,8 @@
         .then(function (r) { return (r[0].records || []).concat(r[1].records || []).filter(function (x) { return !x.demo; }); });
     },
     alerts: function () { return soft(J("data/watch/alerts.json"), { events: [] }); },
+    incidents: function () { return soft(J("data/incidents/cve-history.json"), { cves: {} }); },
+    weakness: function () { return soft(J("data/incidents/cwe-history.json"), { cwes: {} }); },
     epss: function () { return soft(J("data/cves/epss.json"), { scores: {} }); }
   };
 
@@ -219,8 +221,8 @@
   }
 
   function stageEvents(ctx) {
-    return Promise.all([D.gi(), D.alerts()]).then(function (r) {
-      var gi = r[0], alerts = r[1].events || [], out = [], names = [];
+    return Promise.all([D.gi(), D.alerts(), D.incidents(), D.weakness()]).then(function (r) {
+      var gi = r[0], alerts = r[1].events || [], out = [], names = [], incH = r[2].cves || {}, cweH = r[3].cwes || {};
       ctx.actors.forEach(function (a) { [a.name].concat(a.aliases || []).forEach(function (n) { if (n && n.length >= 4) names.push(n); }); });
       var rx = names.length ? new RegExp("\\b(" + names.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")\\b", "i") : null;
       var docs = [], mentions = [];
@@ -243,6 +245,27 @@
         out.push(note("No verified Global Intelligence event documents " + subject(ctx) + (names.length ? " or the actors linked to it" : "") + ". No event or map marker is created without one: continue with the vulnerability intelligence in the other stages.", "warn"));
       }
       if (ctx.cve) {
+        // AEGIS incident history: incidents that name this CVE, and how its weakness type has been used
+        var ih = incH[ctx.cve], f = recFacts(ctx);
+        out.push(h3("Recorded cyber incidents (AEGIS incident history)"));
+        if (ih && ih.incidents) {
+          out.push(el("p", { text: ih.impact }));
+          if ((ih.actors || []).length) out.push(muted("Actors named in these incidents: " + ih.actors.slice(0, 6).map(function (a) { return a[0] + " (" + a[1] + ")"; }).join(", ") + "."));
+          var smp = (ih.samples || []).slice(0, 6);
+          if (smp.length) out.push(ul(smp.map(function (s) {
+            return li([s.date + " · ", ext(s.url, s.title), el("div", { cls: "muted", text: [s.type, s.sector, s.status, s.actor].filter(Boolean).join(" · ") })]);
+          })));
+        } else {
+          out.push(muted("No recorded incident names " + ctx.cve + ". Few incident reports name a CVE, so this is an absence of reports, not evidence the CVE is unexploited."));
+        }
+        var wl = (f.cwes || []).map(function (c) { return cweH[c]; }).filter(Boolean);
+        if (wl.length) {
+          out.push(h3("How this type of vulnerability has been used"));
+          out.push(ul(wl.map(function (w) {
+            return li([el("strong", { text: w.cwe + (w.name ? " · " + w.name : "") }), el("div", { text: w.impact }),
+              (w.topExploitedVendors || []).length ? el("div", { cls: "muted", text: "Most exploited vendors: " + w.topExploitedVendors.slice(0, 4).map(function (v) { return v[0] + " (" + v[1] + ")"; }).join(", ") }) : null]);
+          })));
+        }
         var al = alerts.filter(function (a) { return (a.cves || []).indexOf(ctx.cve) >= 0; }).slice(0, 10);
         out.push(h3("AEGIS watchlist alerts"));
         out.push(al.length ? ul(al.map(function (a) {
