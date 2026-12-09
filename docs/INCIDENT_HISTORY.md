@@ -57,6 +57,18 @@ News and directory items stay `reported` leads (`news-latest.json` in the store)
 curated cyber-event log automatically. Feed text is untrusted input: plain text only, https links only, nothing
 executed.
 
+## Where users see it: "Why remediate: attack precedent"
+
+Built by `threatwatch/assets/tw-precedent.js` from the public enrichment and CISA KEV, so every surface says the same:
+* **CVE page** (`validate.html?cve=…`): a "Used in past attacks" risk badge and, under the badges, the panel
+  **Why remediate: attack precedent** with a verdict (Used in recorded attacks / Its type of vulnerability has been
+  used in attacks / No recorded attack precedent), the CVE's incidents (count, dates, types, sectors, actors, records
+  exposed, examples from listable datasets), its weakness type's exploitation record with precedent CVEs, and
+  **Copy remediation justification**: a plain-text paragraph for a ticket, change request or risk register.
+* **Investigation Center** stage 8 *Remediate* opens with the same panel; stage 1 *Events* lists the incidents.
+* **Daily Brief** section 2: an *Attack precedent* row (table) or sentence for each prioritized CVE, so the
+  morning brief and email carry the justification too.
+
 ## Correlation
 
 | File | Keyed by | What it answers |
