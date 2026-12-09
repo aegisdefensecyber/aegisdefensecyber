@@ -1,0 +1,161 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "threatwatch_cves": [],
+  "published_at": "2026-12-09T23:38:19Z",
+  "last_verified": "2026-12-09T23:38:19Z",
+  "last_substantive_update": "2026-12-09T23:38:19Z",
+  "update_history": [
+    {
+      "date": "2026-12-09T23:38:19Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "id": "GI-2026-0089",
+  "title": "Dragos says new TURNTAG malware altered industrial controller settings in a second wave of July attacks on US water utilities",
+  "location": "United States",
+  "regions": [
+    "North America",
+    "Global"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Critical Infrastructure",
+  "secondary_categories": [
+    "Cybersecurity",
+    "AI"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-09",
+  "trend": "Escalating",
+  "summary": "Industrial cybersecurity firm Dragos published research on 9 December finding that the July attacks on US water facilities came in two waves and were more widespread than previously known. In the first wave attackers locked operators out of internet-exposed controllers; in the second, a group Dragos tracks as STRUVITE used new malware Dragos named TURNTAG to quietly change controller settings. Dragos calls TURNTAG the tenth known malware built for industrial control systems. Dragos does not attribute STRUVITE to any nation state, while noting that overlapping activity has been associated with Iranian-affiliated actors. NPR reported that some towns, including Braham, Minnesota, switched to backup supplies or issued boil-water advisories during outages, but there is no evidence of dangerous effects on the water supply.",
+  "impact_assessment": "Observed: the first public identification of purpose-built malware in the 2026 water-sector campaign, showing attackers moved from lock-outs to silent manipulation of process settings across water, wastewater, oil and gas and manufacturing sites. Potential: repeat or copycat attacks on internet-exposed PLCs, including by low-skill actors using AI-assisted tooling; physical process disruption if altered settings go unnoticed. Operators should verify controller values against known-good records and remove PLCs from direct internet exposure.",
+  "priority_rationale": "HIGH: new ICS-specific malware used against hundreds of US water facilities and other critical infrastructure, with service disruptions, amid an active conflict involving Iran.",
+  "confirmed_facts": [
+    {
+      "text": "Dragos identified new malware it named TURNTAG, which it describes as the tenth known malware type targeting industrial control systems.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Dragos found two waves of attacks in July: the first locked operators out of controllers, and the second used TURNTAG to alter controller settings.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Dragos attributes the TURNTAG activity to a threat group it tracks as STRUVITE and does not link the group to any nation state.",
+      "sources": [
+        0,
+        1
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The first wave on 26-27 July locked operators out of nearly 2,000 Rockwell Automation MicroLogix controllers at more than 100 US water utilities, and the second wave on 28-31 July ran TURNTAG against about 300 CompactLogix controllers, about 97% of which showed altered values.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Dragos (as reported by BreachNews)"
+    },
+    {
+      "text": "Braham, Minnesota, and other towns switched to backup supplies or issued boil-water advisories during outages, with no evidence of dangerous effects on the water supply.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "NPR"
+    },
+    {
+      "text": "Attackers hit thousands of industrial devices in more than two dozen countries and compromised hundreds of US water treatment facilities over the summer.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "NPR"
+    },
+    {
+      "text": "TURNTAG is simple, written in Python on the open-source Pylogic library, and was likely written with help from a large language model.",
+      "sources": [
+        1,
+        2
+      ],
+      "attributed_to": "Dragos researchers (as reported by WIRED, cited by BreachNews and Startup Fortune)"
+    },
+    {
+      "text": "A Georgia water utility lost pressure during the attacks, leading to a boil-water notice.",
+      "sources": [
+        1,
+        2
+      ],
+      "attributed_to": "Dragos and WIRED (as reported by BreachNews and Startup Fortune)"
+    },
+    {
+      "text": "Most experts agree Iran is the most likely culprit, although the federal government has not accused any group or nation.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "NPR"
+    },
+    {
+      "text": "Disrupting industrial equipment at scale now depends on exposure, not skill.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Dragos spokesperson Ryan Pearson (to NPR)"
+    }
+  ],
+  "international_perspectives": [],
+  "unknowns": [
+    "Who is behind STRUVITE and whether it is state-directed",
+    "Whether the July US campaign is linked to the UK industrial-device attack attributed to Iran on 9 December",
+    "How many facilities still run internet-exposed controllers",
+    "Whether CISA, FBI or EPA will issue new guidance on TURNTAG"
+  ],
+  "reassessment_triggers": [
+    "US government attribution of the July campaign",
+    "New TURNTAG or STRUVITE activity",
+    "Joint CISA, FBI and EPA advisory with indicators",
+    "Reports of physical damage or water-quality incidents"
+  ],
+  "monitoring_actions": [
+    "Water and wastewater operators should compare PLC setpoints with known-good records and remove controllers from direct internet exposure",
+    "Watch for Dragos, CISA and Rockwell Automation indicators and recovery guidance"
+  ],
+  "sources": [
+    {
+      "publisher": "OPB (NPR)",
+      "title": "Hacks on water facilities more widespread than previously thought, new research finds",
+      "published": "2026-12-09",
+      "url": "https://www.opb.org/article/2026/12/09/hacks-on-water-facilities-more-widespread-than-previously-thought-new-research-finds/",
+      "type": "news",
+      "accessed": "2026-12-09",
+      "region": "North America",
+      "syndicated_from": "NPR"
+    },
+    {
+      "publisher": "BreachNews",
+      "title": "Dragos Uncovers TURNTAG Malware Behind Second, Stealthier Wave of US Water Utility Attacks",
+      "published": "2026-12-09",
+      "url": "https://breachnews.com/cyber-attacks/dragos-turntag-malware-struvite-water-utility-attacks/",
+      "type": "news",
+      "accessed": "2026-12-09",
+      "region": "North America"
+    },
+    {
+      "publisher": "Startup Fortune",
+      "title": "Dragos says Iran's water utility malware was simple and likely AI-written",
+      "published": "2026-12-09",
+      "url": "https://startupfortune.com/dragos-says-irans-water-utility-malware-was-simple-and-likely-ai-written/",
+      "type": "news",
+      "accessed": "2026-12-09",
+      "region": "Asia-Pacific"
+    }
+  ]
+}
