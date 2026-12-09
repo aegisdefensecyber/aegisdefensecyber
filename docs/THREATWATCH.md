@@ -332,7 +332,9 @@ The Threat Map (`threatwatch/map.html`) is the investigation workspace. There is
 
 **Failure handling.** A failed or shrunken source (under half its previous count) keeps its last valid rules, read back from the shards, and is labelled stale with its last success date. A malformed rule file is quarantined and listed in `index.json` without affecting other records. If ATT&CK cannot be loaded, the whole previous dataset is kept and marked stale. Shards are rewritten only when their content changes. Run locally with `python scripts/build_hunt.py`, or offline with `--src <dir> --attack <file>`.
 
-## Incident history and CVE correlation (since 9 Dec 2026)
-Past and present cyber incidents (VCDB, ransomwatch, Ransomware.live, EuRepoC, CSIS, MITRE ATT&CK, 24 cyber news /
-government / vendor feeds, analyst CSV imports) are collected daily into `threatwatch/data/incidents/` and joined to
-CVEs, weakness types and products. CVE pages show a **Historical use** card. Runbook: docs/INCIDENT_HISTORY.md.
+## Incident history and CVE enrichment (since 9 Dec 2026)
+A private incident store (separate private repository) collects past and present cyber incidents daily: VCDB,
+ransomwatch, Ransomware.live, EuRepoC, CSIS, MITRE ATT&CK, 24 cyber news / government / vendor feeds, feeds of the
+9,497-outlet news directory, and restricted analyst imports such as the UMD Cyber Events Database. Only the
+enrichment is published here (`threatwatch/data/incidents/`): CVE pages show a **Historical use** card and the
+Investigation Center's Events stage shows matched incidents. Runbook: docs/INCIDENT_HISTORY.md.

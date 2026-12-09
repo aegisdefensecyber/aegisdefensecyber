@@ -1,77 +1,78 @@
-# Cyber incident history and CVE correlation
+# Cyber incident history and CVE enrichment
 
-Past and present cyber incidents, normalised to the AEGIS cyber-event types and joined to CVEs, weakness types
-(CWE) and products, so analysts can see where a CVE, or a kind of vulnerability, has been used before and with
-what result. Built by `scripts/build_incidents.py` (module `scripts/tw/incidents.py`), daily, by
-`.github/workflows/incident-history.yml`.
+AEGIS keeps a **private incident store** of past and present cyber incidents and publishes only the **enrichment**
+it produces: for each CVE, weakness type (CWE) and product, where it has been used in recorded incidents and with
+what result. CVE pages (`validate.html?cve=…`, "Historical use") and the Investigation Center
+(`map.html?investigate=CVE-…`, stage 1 "Events") show it. Built daily by `scripts/build_incidents.py`
+(module `scripts/tw/incidents.py`) in `.github/workflows/incident-history.yml`.
+
+## Where data lives
+
+| | Location | Visibility | Contents |
+|---|---|---|---|
+| Incident store | private repository (default `aegisdefensecyber/aegis-intel-backend`), folder `incidents/` | private | `events/<year>.json` every incident record · `imports/` analyst and licensed datasets · `news-latest.json` leads · `feeds-discovered.json` · `datasets.json` publication levels · `state.json` · `index.json` with per-source and per-feed health |
+| Public enrichment | this repository, `threatwatch/data/incidents/` | public | `cve-history.json`, `cwe-history.json`, `product-history.json`, `index.json` (counts only), configuration (`feeds.json`, `outlets.json`) |
+
+The workflow checks the private repository out with the `AEGIS_BACKEND_TOKEN` secret (setup steps are in the
+workflow header). Without the secret it skips with a notice. Before committing here it refuses to stage any store
+file. Locally the store defaults to `.incident-store/` (git-ignored); set `TW_INCIDENTS_STORE` to change it.
+
+## Publication levels
+
+Each dataset is `full` or `aggregate` (`incidents/datasets.json` in the store; imports default to `aggregate`).
+* `full`: matching incidents can be listed on CVE pages (date, victim, title, type, sector, evidence level, source).
+* `aggregate`: incidents count toward the enrichment (totals, dates, types, sectors, countries, actors, records
+  exposed) but are never listed, and none of their titles, victims, descriptions, impact text or links are
+  written to this repository. The public text says "N from restricted research data (counted, not listed)".
+
+Restricted records are never merged with public ones. A restricted record that duplicates a public event is counted
+once, through the public record, unless it adds a CVE link the public record lacks. `tests/test_incidents.py`
+checks that no restricted text or link reaches a public file.
 
 ## Sources
 
-| id | Source | Coverage | Access | Evidence level |
-|---|---|---|---|---|
-| `vcdb` | VERIS Community Database (Verizon) | ~11k publicly disclosed incidents, mostly 2010 onward, CVE fields | GitHub zip | reported |
-| `ransomwatch` | ransomwatch leak-site archive | ~16k victim posts, 2020 – mid 2025 (archived) | GitHub raw | claimed |
-| `ransomware_live` | Ransomware.live API v2 (free, no key) | victims month by month (backfills from `TW_RL_BACKFILL_FROM`, 6 months per run) + press-reported attacks | api.ransomware.live | claimed / reported |
-| `eurepoc` | European Repository of Cyber Incidents | politically significant incidents 2000 onward, expert-coded | Zenodo latest version (CSV) | confirmed |
-| `csis` | CSIS Significant Cyber Incidents | major incidents since 2006 | page parsed ("Month YYYY:" entries) | reported |
-| `attack` | MITRE ATT&CK campaigns | dated, attributed campaigns | GitHub STIX | attributed |
-| `news` | 24 feeds in `threatwatch/data/incidents/feeds.json` (trade press, CISA, UK NCSC, vendor research) | rolling; items accumulate | RSS / Atom | reported |
-| `imports` | analyst CSVs in `threatwatch/data/incidents/imports/` | anything without an API | CSV | reported |
+| id | Source | Access | Level |
+|---|---|---|---|
+| `vcdb` | VERIS Community Database | GitHub zip | full |
+| `ransomwatch` | ransomwatch leak-site archive 2020–2025 | GitHub raw | full |
+| `ransomware_live` | Ransomware.live API v2 (victims month by month, backfilled from `TW_RL_BACKFILL_FROM`, plus press-reported attacks) | api.ransomware.live | full |
+| `eurepoc` | European Repository of Cyber Incidents (latest Zenodo version) | CSV | full |
+| `csis` | CSIS Significant Cyber Incidents | page parsed | full |
+| `attack` | MITRE ATT&CK campaigns | GitHub STIX | full |
+| `news` | 24 curated cyber, government and vendor feeds (`feeds.json`) | RSS / Atom | full |
+| `directory` | Feeds of the 9,497 outlets in `outlets.json` (Worldwide News Outlet Directory) | see below | full |
+| `import:<file>` | Files in the store's `imports/`, e.g. `import:cedb`, the UMD Cyber Events Database export (docs/INCIDENT_IMPORTS.md) | CSV / JSON | aggregate |
 
-**Needs you:** the University of Maryland Cyber Events Database (≈18k events, 2014 on) needs a sign-in at
-https://cybereventsdatabase.org/dashboard (Dataset Download → JSON). The site states no licence and this repository
-is public, so check reuse terms with UMD before committing an export to `imports/` (see the README there).
-The same works for a CFR Cyber Operations Tracker export or Hackmageddon sheets.
+**Outlet directory feeds.** Each run (1) resolves up to `TW_RESOLVE_PER_RUN` (200) outlet websites from their
+directory listing pages, (2) looks for a feed on up to `TW_DISCOVER_PER_RUN` (300) websites (`<link rel=alternate>`,
+then common paths), and (3) reads the `TW_POLL_PER_RUN` (700) least recently read feeds. These are general news
+outlets, so an item must name a cyber event outright (multilingual filter `CYBER_STRICT`: cyberattack, ransomware,
+data breach, DDoS, CVE … in English, Spanish, French, German, Italian, Portuguese, Turkish, Indonesian, Russian,
+Ukrainian, Chinese, Japanese, Korean and Arabic) before the usual event classification. A feed that fails five
+times is rediscovered after 60 days. Progress (outlets with a website, feeds found, polled) is in `index.json →
+directory`. All 9,497 outlets are covered after roughly six weeks of daily runs; polling then cycles through every
+known feed about every two weeks.
 
-Only items that describe an event are kept from feeds (attack, breach, ransomware, outage, DDoS, exploitation,
-espionage, theft, supply chain, advisory). Feed text is untrusted input: it is stored as plain text, links must be
-https, and nothing is executed or followed.
-
-## Event types and evidence
-
-Types are the AEGIS cyber-event types (`scripts/tw/cyber_events.py`) plus one history-only type, *Error / physical
-loss* (lost devices, misdelivery: VCDB). Status: `confirmed` (EuRepoC), `reported` (news, VCDB, CSIS, imports),
-`claimed` (leak-site posts), `attributed` (ATT&CK). News-derived items are **never** promoted into the curated
-cyber-event log automatically. `news-latest.json` (last 30 days) is a lead list for the Global Intelligence source
-scan; the editorial rules in docs/GLOBAL_INTELLIGENCE.md still apply. The 24 cyber outlets were also added to
-`global-intelligence/editorial/sources.json` (`cyber-*`, role `reporting`, `feed_verified: false`).
-
-Records describing the same event (same month, same normalised victim, same type) are merged across datasets;
-their sources and dataset list are combined and the strongest evidence level is kept.
+News and directory items stay `reported` leads (`news-latest.json` in the store). Nothing is promoted into the
+curated cyber-event log automatically. Feed text is untrusted input: plain text only, https links only, nothing
+executed.
 
 ## Correlation
 
 | File | Keyed by | What it answers |
 |---|---|---|
-| `cve-history.json` | CVE | Incidents naming the CVE (VCDB, EuRepoC, CSIS text, ATT&CK, news), first/last seen, types, sectors, countries, actors, records exposed, sample incidents, KEV ransomware flag, ATT&CK groups/campaigns, one-line impact |
-| `cwe-history.json` | CWE | How many catalog CVEs of this weakness are known exploited (KEV) and used by ransomware, the incidents behind them, most exploited vendors, and **current** CVEs of the same type (published in the last 90 days, KEV first, then EPSS, CVSS) |
-| `product-history.json` | `vendor|product` (KEV names) | Incidents linked by CVE, or by naming both the vendor and a distinctive product name |
+| `cve-history.json` | CVE | Incidents naming the CVE (ID or well-known nickname such as Log4Shell, Citrix Bleed), first/last seen, types, sectors, countries, actors, records exposed, listed examples (full datasets only), `unlisted` count, KEV ransomware flag, ATT&CK groups/campaigns, impact line |
+| `cwe-history.json` | CWE | Known-exploited (KEV) and ransomware-used CVEs of the weakness, the incidents behind them, most exploited vendors, current CVEs of the same type |
+| `product-history.json` | `vendor|product` | Incidents linked by CVE, or by naming both the vendor and a distinctive product |
 
-The CVE page (`validate.html?cve=…`) shows this as **Historical use: incidents and weakness type**. A link
-means the source associated the CVE or product with the incident; it does not prove the CVE caused it.
-
-## Output files (`threatwatch/data/incidents/`)
-
-`events/<year>.json` (incidents, newest first) · `index.json` (counts, per-source health, feed health) ·
-`news-latest.json` · the three correlation files · `state.json` (Ransomware.live backfill progress, last run) ·
-`feeds.json` (configuration) · `imports/` (configuration). Generated files are rewritten only when content changes.
-
-## Failure handling
-
-Every source is isolated. A failing source keeps its last good records (status `stale` in `index.json → sources`,
-a warning annotation on the run, a row in the step summary) and the rest still publish. `news` and
-`ransomware_live` accumulate: items that drop out of a feed are kept. The run fails only if no source at all can be
-loaded, and then nothing is written.
+A link means a source associated the CVE or product with the incident, not proof the CVE caused it.
 
 ## Running locally
 
 ```
-python scripts/build_incidents.py                       # everything (needs internet)
-python scripts/build_incidents.py --only vcdb,attack    # a subset
-python scripts/build_incidents.py --src DIR             # offline: vcdb.json.zip|vcdb.json, ransomwatch.json,
-                                                        #   rl-*.json, eurepoc.csv, csis.html,
-                                                        #   enterprise-attack.json, feed-<id>.xml
+TW_INCIDENTS_STORE=/path/to/store python scripts/build_incidents.py            # everything (needs internet)
+python scripts/build_incidents.py --only vcdb,attack,imports                     # a subset
+python scripts/build_incidents.py --src DIR    # offline: vcdb.json.zip|vcdb.json, ransomwatch.json, rl-*.json,
+                                               #   eurepoc.csv, csis.html, enterprise-attack.json, feed-<id>.xml
 python -m unittest tests.test_incidents -v
 ```
-
-Actions → **Incident History** → *Run workflow* rebuilds on demand (optionally only some sources).

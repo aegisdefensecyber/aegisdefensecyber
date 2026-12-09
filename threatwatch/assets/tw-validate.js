@@ -360,7 +360,7 @@
         sec.appendChild(el("h4", { text: r.vendor + " " + r.product }));
         sec.appendChild(el("p", { text: p.impact }));
       }
-      sec.appendChild(el("p", { cls: "muted", text: "Sources: VERIS Community Database, EuRepoC, CSIS, MITRE ATT&CK, ransomware leak-site monitors and cyber news feeds. A link shows the source associated the CVE or product with the incident; it does not prove the CVE caused it. Leak-site posts are threat-actor claims." }));
+      sec.appendChild(el("p", { cls: "muted", text: "From the AEGIS incident history: VERIS Community Database, EuRepoC, CSIS, MITRE ATT&CK, ransomware leak-site monitors, cyber news and outlet feeds, and restricted research data (counted, not listed). A link shows the source associated the CVE or product with the incident; it does not prove the CVE caused it. Leak-site posts are threat-actor claims." }));
     });
     return sec;
   }

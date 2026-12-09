@@ -5,9 +5,14 @@
     python scripts/build_incidents.py --src DIR       # read source files from DIR instead of fetching
     python scripts/build_incidents.py --only vcdb,news
 
-Writes threatwatch/data/incidents/ (see docs/INCIDENT_HISTORY.md). A failing source keeps its last good records
-and is reported in index.json → sources; it never blocks the others. Files are rewritten only when their content
-changes. Exit code 1 only on a repository-wide fault (nothing could be loaded at all).
+Two outputs (see docs/INCIDENT_HISTORY.md):
+  * the PRIVATE incident store, TW_INCIDENTS_STORE (in Actions: a checkout of the private backend repository):
+    every incident record, news leads, analyst imports, feed-discovery state. Never published.
+  * the PUBLIC enrichment, threatwatch/data/incidents/: CVE / weakness-type / product history and counts only.
+    Incidents from restricted datasets (analyst imports such as a licensed research export) are counted there but
+    never listed.
+A failing source keeps its last good records and is reported; it never blocks the others. Files are rewritten only
+when their content changes. Exit code 1 only on a repository-wide fault (nothing could be loaded at all).
 """
 from __future__ import annotations
 
@@ -26,9 +31,14 @@ from tw.common import REPO_ROOT, SourceError, fetch_json, fetch_text, iso, now_u
 from tw.report import CWE_KIND  # noqa: E402
 
 OUT = Path(os.environ.get("TW_INCIDENTS_DIR") or REPO_ROOT / "threatwatch" / "data" / "incidents")
+STORE = Path(os.environ.get("TW_INCIDENTS_STORE") or REPO_ROOT / ".incident-store")
 DATA = REPO_ROOT / "threatwatch" / "data"
-ACCUMULATE = {"news", "ransomware_live"}          # keep earlier records; feeds only show recent items
-ALL_SOURCES = ["vcdb", "ransomwatch", "ransomware_live", "eurepoc", "csis", "attack", "news", "imports"]
+ACCUMULATE = {"news", "directory", "ransomware_live"}   # keep earlier records; feeds only show recent items
+ALL_SOURCES = ["vcdb", "ransomwatch", "ransomware_live", "eurepoc", "csis", "attack", "news", "directory", "imports"]
+RESOLVE_PER_RUN = int(os.environ.get("TW_RESOLVE_PER_RUN", "200"))     # directory listings -> outlet website
+DISCOVER_PER_RUN = int(os.environ.get("TW_DISCOVER_PER_RUN", "300"))   # websites -> feed address
+POLL_PER_RUN = int(os.environ.get("TW_POLL_PER_RUN", "700"))           # discovered feeds read per run
+WORKERS = int(os.environ.get("TW_FEED_WORKERS", "24"))
 RL_BACKFILL_FROM = os.environ.get("TW_RL_BACKFILL_FROM", "2025-01")
 RL_MONTHS_PER_RUN = int(os.environ.get("TW_RL_MONTHS_PER_RUN", "6"))
 NEWS_DAYS = 30
@@ -57,6 +67,10 @@ CWE_EXTRA = {
 }
 
 
+class Skip(Exception):
+    """A source deliberately not run this time (its previous records are kept)."""
+
+
 def _read_src(src: Path | None, name: str, binary: bool = False):
     if not src:
         return None
@@ -76,11 +90,11 @@ def _fetch_bytes(url: str) -> bytes:
 
 def load_previous() -> dict[str, list[dict]]:
     prev: dict[str, list[dict]] = {}
-    for f in sorted((OUT / "events").glob("*.json")):
+    for f in sorted((STORE / "events").glob("*.json")):
         doc = read_json(f, {}) or {}
         for r in doc.get("incidents", []):
             for d in r.get("_raw_datasets") or r.get("datasets", []):
-                prev.setdefault(d, []).append(r)
+                prev.setdefault("imports" if d.startswith("import:") else d, []).append(r)
     return prev
 
 
@@ -94,8 +108,10 @@ def main() -> int:
     now = now_utc()
     today = now.date()
     OUT.mkdir(parents=True, exist_ok=True)
-    state = read_json(OUT / "state.json", {}) or {}
-    old_index = read_json(OUT / "index.json", {}) or {}
+    STORE.mkdir(parents=True, exist_ok=True)
+    state = read_json(STORE / "state.json", {}) or {}
+    old_index = read_json(STORE / "index.json", {}) or {}
+    publish_cfg = read_json(STORE / "datasets.json", {}) or {}
     old_health = {s["id"]: s for s in old_index.get("sources", [])}
     prev = load_previous()
     health: list[dict] = []
@@ -113,6 +129,9 @@ def main() -> int:
             recs = fn()
             fresh[key] = recs
             health.append({"id": key, "name": label, "status": "ok", "count": len(recs), "lastSuccess": iso(now)})
+        except Skip as exc:
+            health.append({**old_health.get(key, {"id": key, "name": label}), "status": "skipped",
+                           "note": str(exc)})
         except Exception as exc:  # noqa: BLE001 - every source is isolated
             kept = len(prev.get(key, []))
             last = old_health.get(key, {}).get("lastSuccess")
@@ -252,41 +271,164 @@ def main() -> int:
         return out
     run("news", "Cyber news, government and vendor feeds", news)
 
+    directory_stats: dict = {}
+
+    def directory():
+        """Outlet directory (threatwatch/data/incidents/outlets.json): resolve websites from directory listings,
+        discover each outlet's feed, then poll a rotating batch of feeds. General news, so an item must name a
+        cyber event outright (multilingual CYBER_STRICT) before the usual event filter applies."""
+        if offline or os.environ.get("TW_DIRECTORY") == "0":
+            raise Skip("needs the network (offline run or TW_DIRECTORY=0)")
+        from concurrent.futures import ThreadPoolExecutor
+        outlets = (read_json(OUT / "outlets.json", {}) or {}).get("outlets", [])
+        if not outlets:
+            raise SourceError("outlets.json is missing or empty")
+        disc = read_json(STORE / "feeds-discovered.json", {}) or {}
+        sites = disc.setdefault("sites", {})
+        stamp = iso(now)
+        retry_before = (today - timedelta(days=60)).isoformat()
+
+        def get(url: str, n: int = 2) -> str:
+            return fetch_text(url, retries=1, timeout=15, limit_mb=n)
+
+        # 1. directory listing -> website
+        todo = [o for o in outlets if not o[3] and o[4] and o[0] not in sites][:RESOLVE_PER_RUN]
+
+        def resolve(o):
+            try:
+                return o[0], I.listing_website(get(o[4]))
+            except Exception:  # noqa: BLE001
+                return o[0], None
+        with ThreadPoolExecutor(max_workers=min(WORKERS, 8)) as ex:  # be gentle with the directory host
+            for oid, web in ex.map(resolve, todo):
+                sites[oid] = {"website": web, "resolvedAt": stamp}
+        # 2. website -> feed
+        def website(o):
+            return o[3] or (sites.get(o[0]) or {}).get("website")
+        todo = [o for o in outlets if website(o) and (sites.get(o[0], {}).get("feed") is None) and
+                (sites.get(o[0], {}).get("checkedAt") or "") < retry_before][:DISCOVER_PER_RUN]
+
+        def discover(o):
+            base = website(o).rstrip("/") + "/"
+            try:
+                found = I.feed_links(get(base), base)
+            except Exception:  # noqa: BLE001
+                found = []
+            for u in found + [base.rstrip("/") + pth for pth in I.FEED_PATHS[:4]]:
+                try:
+                    if I.looks_like_feed(get(u)):
+                        return o[0], u
+                except Exception:  # noqa: BLE001
+                    continue
+            return o[0], None
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            for oid, feed in ex.map(discover, todo):
+                e = sites.setdefault(oid, {})
+                e["checkedAt"] = today.isoformat()
+                e["feed"] = feed or ""
+        # 3. poll the least recently read feeds
+        by_id = {o[0]: o for o in outlets}
+        known = sorted(((oid, e) for oid, e in sites.items() if e.get("feed")),
+                       key=lambda x: x[1].get("polledAt") or "")[:POLL_PER_RUN]
+
+        def poll(item):
+            oid, e = item
+            o = by_id.get(oid)
+            try:
+                items = I.parse_feed(get(e["feed"], 5))
+            except Exception as exc:  # noqa: BLE001
+                return oid, None, str(exc)[:80]
+            meta = {"id": f"dir-{oid}", "name": o[1] if o else oid, "kind": "directory"}
+            recs = []
+            for it in items:
+                if I.CYBER_STRICT.search(f"{it['title']} {it['summary']}"):
+                    r = I.news_item(meta, it, actors)
+                    if r:
+                        r["datasets"] = ["directory"]
+                        if o and o[2] and not r.get("countries"):
+                            r["outletCountry"] = o[2]
+                        recs.append(r)
+            return oid, recs, None
+        out = []
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            for oid, recs, err in ex.map(poll, known):
+                e = sites[oid]
+                e["polledAt"] = stamp
+                if recs is None:
+                    e["fails"] = e.get("fails", 0) + 1
+                    if e["fails"] >= 5:
+                        e["feed"] = ""            # rediscover after the retry window
+                        e["checkedAt"] = today.isoformat()
+                else:
+                    e["fails"] = 0
+                    e["events"] = e.get("events", 0) + len(recs)
+                    out += recs
+        disc["updated"] = stamp
+        _write_if_changed(STORE / "feeds-discovered.json", disc, ignore=())
+        directory_stats.update({
+            "outlets": len(outlets), "withWebsite": sum(1 for o in outlets if website(o)),
+            "checked": sum(1 for e in sites.values() if "feed" in e),
+            "feedsFound": sum(1 for e in sites.values() if e.get("feed")),
+            "polledThisRun": len(known), "eventsThisRun": len(out)})
+        return out
+    run("directory", "Outlet directory feeds (news outlets worldwide)", directory)
+
     def imports():
         out = []
-        d = OUT / "imports"
+        d = STORE / "imports"
         for f in sorted([*d.glob("*.csv"), *d.glob("*.json")]) if d.exists() else []:
             out += I.collect_import(f.stem, f.read_text(encoding="utf-8-sig", errors="replace"),
                                     "json" if f.suffix == ".json" else "csv")
         return out
-    run("imports", "Analyst imports (CSV / JSON)", imports)
+    run("imports", "Analyst imports (private store)", imports)
 
     # --- merge: fresh replaces previous per dataset; accumulating datasets union by id
     merged: list[dict] = []
     for key in ALL_SOURCES:
-        ds = "import" if key == "imports" else key
-        old = prev.get(ds, [])
+        old = prev.get(key, [])
         if key in fresh:
             if key in ACCUMULATE:
-                by_id = {r["id"]: r for r in old if ds in (r.get("_raw_datasets") or r.get("datasets", []))}
+                by_id = {r["id"]: r for r in old}
                 by_id.update({r["id"]: r for r in fresh[key]})
                 merged += list(by_id.values())
             else:
                 merged += fresh[key]
         else:
             merged += old
+    seen_ids: set = set()
+    uniq = []
     for r in merged:
-        r.pop("_raw_datasets", None)
+        if r["id"] not in seen_ids:
+            seen_ids.add(r["id"])
+            uniq.append(r)
+    merged = uniq
     raw_count = len(merged)
     # keep each record's own dataset so a later partial failure can be restored exactly
     for r in merged:
-        r["_raw_datasets"] = list(r.get("datasets", []))
-    incidents = I.dedupe(merged)
+        r["_raw_datasets"] = list(r.get("_raw_datasets") or r.get("datasets", []))
+    def level(ds: str) -> str:
+        return publish_cfg.get(ds) or ("aggregate" if ds.startswith("import:") else "full")
+
+    def restricted(r: dict) -> bool:
+        return any(level(d) != "full" for d in r.get("_raw_datasets") or r.get("datasets", []))
+    # Restricted records never merge with public ones, so no restricted detail can reach a public record and no
+    # public record is hidden by one. A restricted record that duplicates a public event is counted once, through
+    # the public record.
+    open_recs = I.dedupe([r for r in merged if not restricted(r)])
+    closed = I.dedupe([r for r in merged if restricted(r)])
+    open_cves: dict[str, set] = {}
+    for r in open_recs:
+        open_cves.setdefault(I.event_key(r), set()).update(r.get("cves", []))
+    for r in closed:
+        k = I.event_key(r)
+        # counted only if it adds a CVE link the public twin lacks (the restricted record stays unlisted either way)
+        r["_dupOfPublic"] = k in open_cves and set(r.get("cves", [])) <= open_cves[k]
+    incidents = open_recs + closed
     if not incidents:
         print("::error::No incidents could be loaded from any source; nothing written.")
         return 1
 
-    # --- write year shards
+    # --- PRIVATE store: every record
     by_year: dict[str, list[dict]] = {}
     for r in incidents:
         by_year.setdefault(r["date"][:4], []).append(r)
@@ -294,54 +436,56 @@ def main() -> int:
     written = set()
     for y, rows in by_year.items():
         rows.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
-        changed += _write_if_changed(OUT / "events" / f"{y}.json", {"schemaVersion": I.SCHEMA_VERSION, "year": y,
-                                                                   "count": len(rows), "incidents": rows})
+        changed += _write_if_changed(STORE / "events" / f"{y}.json", {"schemaVersion": I.SCHEMA_VERSION, "year": y,
+                                                                     "count": len(rows), "incidents": rows})
         written.add(f"{y}.json")
-    for f in (OUT / "events").glob("*.json"):
+    for f in (STORE / "events").glob("*.json"):
         if f.name not in written:
             f.unlink()
             changed += 1
-    public = [{k: v for k, v in r.items() if not k.startswith("_")} for r in incidents]
+    records = [{k: v for k, v in r.items() if not k.startswith("_")} for r in incidents]
+    counted = [{k: v for k, v in r.items() if not k.startswith("_")} for r in incidents if not r.get("_dupOfPublic")]
 
-    # --- recent news-derived items (for the Global Intelligence source scan)
     cut = (today - timedelta(days=NEWS_DAYS)).isoformat()
-    recent = sorted((r for r in public if "news" in r.get("datasets", []) and r["date"] >= cut),
+    recent = sorted((r for r in records if {"news", "directory"} & set(r.get("datasets", [])) and r["date"] >= cut),
                     key=lambda r: r["date"], reverse=True)
-    changed += _write_if_changed(OUT / "news-latest.json", {
+    _write_if_changed(STORE / "news-latest.json", {
         "schemaVersion": I.SCHEMA_VERSION, "days": NEWS_DAYS,
-        "note": "Automatically collected from news, government and vendor feeds. Status 'reported': not verified. "
-                "Use as leads for the curated AEGIS cyber-event log; never publish as confirmed without the "
-                "editorial checks in docs/GLOBAL_INTELLIGENCE.md.",
-        "feeds": feed_health or (old_index.get("feeds") or []), "count": len(recent), "incidents": recent})
+        "note": "Automatically collected from news, government, vendor and outlet-directory feeds. Status "
+                "'reported': not verified. Leads for the curated AEGIS cyber-event log only.",
+        "count": len(recent), "incidents": recent})
 
-    # --- correlation
+    # --- PUBLIC enrichment: aggregates; individual incidents only from datasets cleared for listing
+    def listable(r: dict) -> bool:
+        return all(level(d) == "full" for d in r.get("datasets", []))
     catalog = I.catalog_from_repo(DATA / "cves", DATA / "cves" / "epss.json")
     cwe_names = {**CWE_EXTRA, **CWE_KIND}
-    corr = I.Correlator(catalog, cwe_names).build(public, attack_intel, today)
+    corr = I.Correlator(catalog, cwe_names, listable=listable).build(counted, attack_intel, today)
     meta = {"schemaVersion": I.SCHEMA_VERSION, "catalogCves": len(catalog),
-            "note": "Correlation joins incidents to CVEs named in incident records (VCDB, EuRepoC, ATT&CK, CSIS "
-                    "text, news), CISA KEV listings and MITRE ATT&CK citations. Weakness-type and product views "
-                    "aggregate through the ThreatWatch CVE catalog. A link is evidence of association reported by "
-                    "the source, not proof that the CVE caused the incident."}
-    changed += _write_if_changed(OUT / "cve-history.json", {**meta, "count": len(corr["cves"]),
-                                                            "cves": corr["cves"]})
-    changed += _write_if_changed(OUT / "cwe-history.json", {**meta, "count": len(corr["cwes"]),
-                                                            "cwes": corr["cwes"]})
-    changed += _write_if_changed(OUT / "product-history.json", {**meta, "count": len(corr["products"]),
-                                                                "products": corr["products"]})
+            "note": "Enrichment from the AEGIS incident store. Incidents are joined to CVEs they name (ID or "
+                    "well-known nickname), CISA KEV listings and MITRE ATT&CK citations; weakness-type and product "
+                    "views aggregate through the ThreatWatch CVE catalog. Restricted research datasets are counted "
+                    "but not listed. A link is an association reported by the source, not proof that the CVE caused "
+                    "the incident."}
+    pub_changed = 0
+    pub_changed += _write_if_changed(OUT / "cve-history.json", {**meta, "count": len(corr["cves"]),
+                                                                "cves": corr["cves"]})
+    pub_changed += _write_if_changed(OUT / "cwe-history.json", {**meta, "count": len(corr["cwes"]),
+                                                                "cwes": corr["cwes"]})
+    pub_changed += _write_if_changed(OUT / "product-history.json", {**meta, "count": len(corr["products"]),
+                                                                    "products": corr["products"]})
 
     def cnt(key):
         c = Counter()
-        for r in public:
+        for r in records:
             v = r.get(key)
             for x in (v if isinstance(v, list) else [v]):
                 c[x or "Unknown"] += 1
         return dict(sorted(c.items()))
-    index = {
+    summary = {
         "schemaVersion": I.SCHEMA_VERSION,
         "generatedAt": iso(now),
-        "total": len(public), "rawRecords": raw_count,
-        "withCves": sum(1 for r in public if r.get("cves")),
+        "total": len(records), "withCves": sum(1 for r in records if r.get("cves")),
         "years": sorted(by_year), "byYear": {y: len(v) for y, v in sorted(by_year.items())},
         "byType": cnt("type"), "bySector": cnt("sector"), "byStatus": cnt("status"), "byDataset": cnt("datasets"),
         "byRegion": cnt("region"),
@@ -353,22 +497,31 @@ def main() -> int:
             "reported": "Publicly reported (news, VCDB, CSIS); not independently confirmed by AEGIS.",
             "claimed": "Claimed by a threat actor, for example a ransomware leak-site post.",
             "attributed": "MITRE ATT&CK campaign with published attribution."},
-        "sources": health, "feeds": feed_health or old_index.get("feeds") or [],
+        "sources": [{k: v for k, v in h.items() if k != "error"} for h in health],
+        "directory": directory_stats or old_index.get("directory") or {},
     }
+    private_index = {**summary, "rawRecords": raw_count, "sources": health,
+                     "feeds": feed_health or old_index.get("feeds") or []}
     state["lastRun"] = iso(now)
-    _write_if_changed(OUT / "state.json", state, ignore=())
-    _write_if_changed(OUT / "index.json", index, ignore=("generatedAt",)) if not changed else \
-        _write_if_changed(OUT / "index.json", index, ignore=())
-    print(f"Incidents: {len(public)} (raw {raw_count}); CVEs correlated {len(corr['cves'])}, "
-          f"CWEs {len(corr['cwes'])}, products {len(corr['products'])}; files changed {changed}")
+    _write_if_changed(STORE / "state.json", state, ignore=())
+    _write_if_changed(STORE / "index.json", private_index, ignore=("generatedAt",))
+    # public summary: counts only, never records; timestamp moves only when enrichment changed
+    _write_if_changed(OUT / "index.json", summary, ignore=() if pub_changed else ("generatedAt",))
+    print(f"Incidents: {len(records)} (raw {raw_count}); CVEs correlated {len(corr['cves'])}, "
+          f"CWEs {len(corr['cwes'])}, products {len(corr['products'])}; store files changed {changed}, "
+          f"public files changed {pub_changed}")
     for h in health:
         print(f"  {h['id']:16} {h['status']:8} {h.get('count', '')} {h.get('error', '')}")
+    if directory_stats:
+        print("  directory:", directory_stats)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
-            fh.write(f"### Incident history\n{len(public)} incidents · {len(corr['cves'])} CVEs correlated\n\n"
+            fh.write(f"### Incident history\n{len(records)} incidents · {len(corr['cves'])} CVEs correlated\n\n"
                      "| Source | Status | Records | Error |\n|---|---|---|---|\n")
             for h in health:
                 fh.write(f"| {h['name']} | {h['status']} | {h.get('count', '')} | {h.get('error', '')} |\n")
+            if directory_stats:
+                fh.write(f"\nOutlet directory: {directory_stats}\n")
     return 0
 
 

@@ -761,7 +761,7 @@ def collect_import(name: str, text: str, fmt: str = "csv") -> list[dict]:
                    motive=motive or None, cves=cves_in(text_all), status="reported",
                    sources=[s for s in [_src(name, g("url"))] if s])
         if rec:
-            rec["datasets"] = ["import"]
+            rec["datasets"] = [f"import:{name}"]
             rec["importFile"] = name
             ac = _country_code(g("actorCountry"))
             if ac:
@@ -776,14 +776,19 @@ def collect_import(name: str, text: str, fmt: str = "csv") -> list[dict]:
 
 
 # ------------------------------------------------------------------ merge / dedupe
+def event_key(r: dict) -> str:
+    """Records with the same key describe the same event: same month, same normalised victim, same type."""
+    v = _norm_victim(r.get("victim", ""))
+    return f"{r['date'][:7]}|{v}|{r.get('type')}" if v and len(v) >= 4 else r["id"]
+
+
 def dedupe(records: list[dict]) -> list[dict]:
     """Merge records that describe the same event: same month, same normalised victim and same type, across
     datasets. Leak-site posts of one victim by one group collapse to one record. Sources and datasets union."""
     out: dict[str, dict] = {}
     rank = {"confirmed": 3, "attributed": 2, "reported": 1, "claimed": 0}
     for r in records:
-        v = _norm_victim(r.get("victim", ""))
-        key = f"{r['date'][:7]}|{v}|{r.get('type')}" if v and len(v) >= 4 else r["id"]
+        key = event_key(r)
         if key not in out:
             out[key] = r
             continue
@@ -811,9 +816,13 @@ def _top(c: Counter, n: int = 8) -> list[list]:
 class Correlator:
     """Join incidents to CVEs, and through the CVE catalog to weakness types (CWE) and vendor/product."""
 
-    def __init__(self, catalog: dict[str, dict], cwe_names: dict[str, str]):
+    def __init__(self, catalog: dict[str, dict], cwe_names: dict[str, str],
+                 listable: Callable[[dict], bool] = lambda r: True):
         self.catalog = catalog          # cve -> {vendor, product, cwes, kev{dateAdded, ransomware}, cvss, epss, ...}
         self.cwe_names = cwe_names
+        # Incidents from restricted datasets (e.g. a licensed research export) are counted in the aggregates but
+        # never listed individually: no title, victim, text or link of theirs leaves the private store.
+        self.listable = listable
 
     def product_index(self) -> tuple[re.Pattern | None, dict[str, str]]:
         """Distinctive KEV product names for text matching (e.g. 'MOVEit Transfer', 'NetScaler')."""
@@ -875,12 +884,14 @@ class Correlator:
                 for d in i.get("datasets", []):
                     ds[d] += 1
                 records += i.get("records") or 0
-            samples = sorted(items, key=lambda i: (i.get("status") == "confirmed", len(i.get("sources", [])),
+            shown = [i for i in items if self.listable(i)]
+            samples = sorted(shown, key=lambda i: (i.get("status") == "confirmed", len(i.get("sources", [])),
                                                    i["date"]), reverse=True)[:8]
             return {"incidents": len(items), "firstSeen": dates[0] if dates else None,
                     "lastSeen": dates[-1] if dates else None, "byType": _top(types), "bySector": _top(sectors),
                     "byCountry": _top(countries), "actors": _top(actors, 10), "byStatus": _top(statuses),
                     "datasets": _top(ds), "recordsExposed": records or None,
+                    "unlisted": (len(items) - len(shown)) or None,
                     "samples": [{k: s.get(k) for k in ("id", "date", "title", "victim", "type", "sector", "status",
                                                        "actor", "effect") if s.get(k)}
                                 | {"url": (s.get("sources") or [{}])[0].get("url")} for s in samples]}
@@ -896,6 +907,8 @@ class Correlator:
                 parts.append("sectors: " + ", ".join(f"{t} ({n})" for t, n in s["bySector"][:3]))
             if s["recordsExposed"]:
                 parts.append(f"{s['recordsExposed']:,} records reported exposed")
+            if s.get("unlisted"):
+                parts.append(f"{s['unlisted']} from restricted research data (counted, not listed)")
             return "; ".join(parts) + "."
 
         cve_out: dict[str, dict] = {}
@@ -985,3 +998,58 @@ def catalog_from_repo(cves_dir: Path, epss_path: Path | None = None) -> dict[str
                          "kev": r.get("kev"), "cvss": cvss, "published": (r.get("published") or "")[:10],
                          "epss": epss.get(r["cve"])}
     return out
+
+
+# ------------------------------------------------------------------ outlet directory feeds
+FEED_PATHS = ("/feed", "/rss", "/rss.xml", "/feed.xml", "/atom.xml", "/index.xml", "/feeds/posts/default",
+              "/rss/news", "/feed/rss", "/en/rss", "/rss/all")
+_ALT_RX = re.compile(r"<link\b[^>]*>", re.I)
+_SOCIAL = re.compile(r"facebook\.|twitter\.|x\.com|instagram\.|youtube\.|youtu\.be|linkedin\.|tiktok\.|"
+                     r"wikipedia\.|google\.|apple\.com|t\.me|whatsapp|pinterest\.|worldnm\.com|"
+                     r"mundifact\.com|cloudflare|gravatar|wp\.com|wordpress\.org|schema\.org|w3\.org", re.I)
+# Directory feeds are general news: an item must name a cyber event outright, in any of the main languages.
+CYBER_STRICT = re.compile(
+    r"cyber[- ]?attack|cyberattaque|ciberataque|ciber-ataque|cyberangriff|attacco informatico|attacco hacker|"
+    r"ataque (?:hacker|cibern[eé]tico|inform[aá]tico)|siber sald[ıi]r[ıi]|serangan siber|kibertámad|"
+    r"кибератак|хакерск\w* атак|кібератак|網絡攻擊|网络攻击|黑客攻击|サイバー攻撃|사이버 ?공격|هجوم سيبراني|"
+    r"اختراق|ransomware|rançongiciel|ransomvirus|data breach|datalek|fuite de données|filtración de datos|"
+    r"vazamento de dados|datenleck|violazione dei dati|\bddos\b|\bhacked\b|\bhackers? (?:attack|stole|breach)|"
+    r"\bmalware\b|\bphishing campaign|zero[- ]day|CVE-\d{4}-\d+|data leak|leaked (?:data|database)|"
+    r"wiper|spyware|espionage campaign", re.I)
+
+
+def feed_links(page_html: str, base: str) -> list[str]:
+    """<link rel=alternate type=rss/atom href=...> on a home page, made absolute and https-only."""
+    from urllib.parse import urljoin
+    out = []
+    for tag in _ALT_RX.findall(page_html or ""):
+        if re.search(r"rel=[\"']?alternate", tag, re.I) and re.search(r"type=[\"']?application/(?:rss|atom)\+xml",
+                                                                       tag, re.I):
+            m = re.search(r"href=[\"']([^\"']+)", tag, re.I)
+            if m:
+                u = urljoin(base, html.unescape(m.group(1)).strip())
+                u = "https://" + u[len("http://"):] if u.startswith("http://") else u
+                if safe_url(u) and "comments" not in u.lower():
+                    out.append(u)
+    return list(dict.fromkeys(out))[:3]
+
+
+def listing_website(page_html: str) -> str | None:
+    """Best guess of an outlet's own website on a directory listing page: the first external link that is not a
+    social network, search engine or the directory itself. Returns an https origin or None."""
+    from urllib.parse import urlparse
+    for m in re.finditer(r"<a\b[^>]*href=[\"'](https?://[^\"'#?]+)[^\"']*[\"'][^>]*>(.*?)</a>", page_html or "",
+                         re.I | re.S):
+        u = m.group(1)
+        if _SOCIAL.search(u):
+            continue
+        host = urlparse(u).netloc.lower()
+        if not host or "." not in host:
+            continue
+        return f"https://{host}"
+    return None
+
+
+def looks_like_feed(text: str) -> bool:
+    head = (text or "")[:2000].lower()
+    return "<rss" in head or "<feed" in head or "<rdf:rdf" in head

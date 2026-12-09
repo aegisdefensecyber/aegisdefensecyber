@@ -129,7 +129,7 @@ class Collectors(unittest.TestCase):
                                         "source_url\n2099-01-02,City Hall,United States,Public administration,"
                                         "Disruptive,Unknown,Ransomware shut down city services,https://e.com/1\n")
         self.assertEqual(rows[0]["type"], "Ransomware")
-        self.assertEqual(rows[0]["datasets"], ["import"])
+        self.assertEqual(rows[0]["datasets"], ["import:cedb"])
 
     def test_cedb_export(self):
         """UMD Cyber Events Database fields (cybereventsdatabase.org methodology page), CSV and JSON."""
@@ -196,34 +196,64 @@ class Correlate(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    """End-to-end: build from a source directory into a temp output, then a failing source keeps last good."""
+    """End-to-end: private store + public enrichment, restricted imports, last-good retention."""
 
-    def test_build_and_last_good(self):
+    def test_build_store_public_split(self):
         with tempfile.TemporaryDirectory() as td:
-            src, out = Path(td, "src"), Path(td, "out")
-            src.mkdir()
-            out.mkdir()
+            src, out, store = Path(td, "src"), Path(td, "out"), Path(td, "store")
+            for d in (src, out, store / "imports"):
+                d.mkdir(parents=True)
             (src / "vcdb.json").write_text(json.dumps(VCDB))
             (src / "csis.html").write_text(CSIS)
             (src / "feed-x.xml").write_text(RSS)
             (out / "feeds.json").write_text(json.dumps({"feeds": [{"id": "x", "name": "X", "url": "https://x",
                                                                     "kind": "news"}]}))
-            env = {**os.environ, "TW_INCIDENTS_DIR": str(out)}
+            secret = {"slug": "s1", "event_date": "2099-06-03", "organization": "Restricted Victim Org",
+                      "description": "SECRET-TEXT exploited CVE-2099-0001 at the victim",
+                      "source_url": "https://restricted.example/article", "event_type": "Exploitive",
+                      "event_subtype": "Exploitation of Application Server", "motive": "Financial",
+                      "industry_code": "52", "country": "United States", "magnitude": "SECRET-EFFECT"}
+            (store / "imports" / "cedb.json").write_text(json.dumps([secret]))
+            env = {**os.environ, "TW_INCIDENTS_DIR": str(out), "TW_INCIDENTS_STORE": str(store)}
             cmd = [sys.executable, str(ROOT / "scripts" / "build_incidents.py"), "--src", str(src),
-                   "--only", "vcdb,csis,news"]
+                   "--only", "vcdb,csis,news,imports,directory"]
             r = subprocess.run(cmd, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+            # records live only in the private store
+            self.assertTrue(list((store / "events").glob("*.json")))
+            self.assertFalse((out / "events").exists())
+            self.assertFalse((out / "news-latest.json").exists())
+            public = "".join(p.read_text() for p in out.glob("*.json"))
+            for needle in ("SECRET-TEXT", "SECRET-EFFECT", "restricted.example", "Restricted Victim Org"):
+                self.assertNotIn(needle, public)
+            cve = json.loads((out / "cve-history.json").read_text())["cves"]["CVE-2099-0001"]
+            self.assertEqual(cve["unlisted"], 1)                     # restricted incident counted, not listed
+            self.assertTrue(all("Restricted" not in (x.get("victim") or "") for x in cve.get("samples", [])))
             idx = json.loads((out / "index.json").read_text())
-            self.assertEqual({s["id"]: s["status"] for s in idx["sources"]}["vcdb"], "ok")
+            st = {s["id"]: s["status"] for s in idx["sources"]}
+            self.assertEqual((st["vcdb"], st["directory"]), ("ok", "skipped"))
+            self.assertNotIn("incidents", idx)
             total = idx["total"]
-            self.assertGreater(total, 30)
             (src / "vcdb.json").unlink()  # source now fails -> last good VCDB records are kept
             r = subprocess.run(cmd, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
             idx = json.loads((out / "index.json").read_text())
             self.assertEqual({s["id"]: s["status"] for s in idx["sources"]}["vcdb"], "stale")
             self.assertEqual(idx["total"], total)
-            self.assertTrue((out / "cve-history.json").exists())
+
+
+class Directory(unittest.TestCase):
+    def test_feed_discovery_helpers(self):
+        page = ('<html><head><link rel="alternate" type="application/rss+xml" href="/rss/news.xml">'
+                '<link rel="alternate" type="application/rss+xml" href="/comments/feed"></head></html>')
+        self.assertEqual(I.feed_links(page, "https://paper.example/"), ["https://paper.example/rss/news.xml"])
+        listing = ('<a href="https://www.facebook.com/x">fb</a><a href="https://worldnm.com/x">dir</a>'
+                   '<a href="http://www.paper.example/home">Website</a>')
+        self.assertEqual(I.listing_website(listing), "https://www.paper.example")
+        self.assertTrue(I.looks_like_feed('<?xml version="1.0"?><rss version="2.0">'))
+        self.assertTrue(I.CYBER_STRICT.search("Ciberataque paraliza el ayuntamiento"))
+        self.assertTrue(I.CYBER_STRICT.search("Hackers stole data after a ransomware attack"))
+        self.assertFalse(I.CYBER_STRICT.search("Local team wins the derby"))
 
 
 if __name__ == "__main__":
