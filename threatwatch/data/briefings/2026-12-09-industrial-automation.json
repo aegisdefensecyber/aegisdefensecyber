@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "industrial-automation",
+  "watchName": "Industrial automation & engineering",
+  "priority": "HIGH",
+  "title": "Schneider Electric advisory for KEV-listed Brotli flaw CVE-2026-111497 (Node2Shell) - Threat Intelligence Update",
+  "headline": "Schneider Electric published SEVD-2026-342-01 on 2026-12-08: about 20 product lines embed Google Brotli versions vulnerable to CVE-2026-111497 (Node2Shell, CVSS 4.0 9.2, on CISA KEV since 2026-10-27). Only EcoSUI WebHMI 5.1.0.0 has a fix; most products get mitigations, with fixes planned. Schneider reports no exploitation of its products.",
+  "summary": "CVE-2026-111497 is an out-of-bounds write in the Brotli decoder (versions 1.0.3 to 1.2.0) that lets a remote unauthenticated attacker with a crafted compressed stream cause denial of service, leak memory or possibly execute code. CISA added it to KEV on 2026-10-27 after exploitation, mainly via Node.js and .NET. Schneider's advisory, released 2026-12-08, lists affected engineering tools, HMIs and platforms. EcoSUI WebHMI before 5.1.0.0 has a fix via customer support; Pro-face PSA6000/Harmony PSA6 and PS6000/Harmony P6 (Windows 11) are fixed by updating .NET; the rest, including EcoStruxure Automation Expert, Modicon Device Manager, PowerLogic Engineering Suite and several Pro-face HMIs, have mitigations only with fixes planned. The advisory makes no exploitation statement for Schneider products.",
+  "changes": [
+    "2026-12-08 23:56 UTC and 2026-12-09 00:15 UTC: AEGIS logged Schneider Electric advisory SEVD-2026-342-01 (CVE-2026-111497, severity Critical) as new (alerts 264e70bcf0bd, 0fcbcfb6440f, d4f11f5ccb8f, d19bee5e8929). Advisory version 1.0.0, original release 2026-12-08."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-111497, Google Brotli decoder out-of-bounds write (CWE-787). CVSS 4.0 9.2 (AV:N/AC:L/AT:P/PR:N/UI:N) per Schneider and Google CNA (AEGIS record, lastModified 2026-12-03); Schneider also gives CVSS 3.1 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via a crafted Brotli-compressed stream reaching a component that decodes it."
+    ],
+    [
+      "Potential impact",
+      "Denial of service, memory disclosure or possible code execution on HMIs, engineering workstations and platforms (Schneider)."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA confirmed exploitation of the Brotli flaw in October 2026 (BleepingComputer, 2026-10-28), in non-Schneider software. Schneider's advisory makes no exploitation statement."
+    ],
+    [
+      "Successful compromise",
+      "Not reported for Schneider products."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes for Brotli and Node.js (AEGIS lists GitHub PoCs and scanners from 2026-10-25); none specific to Schneider products."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-10-27, due 2026-11-10 (AEGIS). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: 0.99998, 99.99th percentile (reflects the generic library flaw)."
+    ],
+    [
+      "Patch availability / priority",
+      "EcoSUI WebHMI 5.1.0.0 (via customer support); .NET update for Pro-face PSA6000/Harmony PSA6 and PS6000/Harmony P6 on Windows 11. Other listed products: mitigations only, fix planned, date not stated by the vendor. Priority: high for exposed systems."
+    ]
+  ],
+  "affected": [
+    [
+      "EcoSUI WebHMI before 5.1.0.0",
+      "Substation HMI crash or compromise; fix available"
+    ],
+    [
+      "EcoStruxure Automation Expert, Modicon Device Manager, Easy Modicon M310, PowerLogic Engineering Suite, CIPOptimize, Plant iT family, Cybersecurity Application Platform",
+      "Engineering workstation or platform compromise; no fix yet, mitigations only (Schneider)"
+    ],
+    [
+      "Pro-face/Harmony HMIs (GP6000 Advanced, GP-Pro EX, GTW6, STW6, PSA6, P6) and EcoStruxure Charging Configuration Tool",
+      "HMI disruption or compromise; some fixed via .NET update, others mitigation only"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify Schneider products listed in SEVD-2026-342-01 and confirm none are reachable from untrusted networks or the internet.",
+      "Within 72 hours (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P2",
+      "Update EcoSUI WebHMI to 5.1.0.0 and apply the latest .NET updates to Pro-face PSA6000/PS6000 HMIs.",
+      "Within 30 days, per OT change windows (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P2",
+      "Apply Schneider's segmentation and access-control mitigations to engineering workstations and HMIs without a fix.",
+      "Within 14 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "v1.0.0, 2026-12-08"
+    ],
+    [
+      "Release date",
+      "2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "Watch for fixed versions of products marked fix planned"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None for Schneider products"
+    ],
+    [
+      "KEV additions",
+      "Brotli CVE already listed 2026-10-27"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "The Schneider advisory PDF was read in full. CISA's KEV entry was not opened; KEV dates come from AEGIS. The exploitation evidence relates to the Brotli library generally, not to Schneider products. VulnCheck KEV not checked.",
+  "judgment": "Confirmed: Schneider products embed a Brotli version with a flaw CISA lists as exploited, and most have no fix yet. Not reported: any exploitation of Schneider products. Network isolation of the listed HMIs and engineering tools is the main control until fixes ship.",
+  "sources": [
+    {
+      "title": "Schneider Electric SEVD-2026-342-01: Google Brotli decoder vulnerability on multiple products (2026-12-08)",
+      "url": "https://download.schneider-electric.com/files?p_Doc_Ref=SEVD-2026-342-01&p_enDocType=Security+and+Safety+Notice&p_File_Name=SEVD-2026-342-01.pdf"
+    },
+    {
+      "title": "BleepingComputer: CISA warns of hackers now exploiting critical Node2Shell flaw (2026-10-28)",
+      "url": "https://bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-111497",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-111497"
+    }
+  ],
+  "alertIds": [
+    "d4f11f5ccb8f",
+    "d19bee5e8929",
+    "264e70bcf0bd",
+    "0fcbcfb6440f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

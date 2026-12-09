@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "ROUTINE",
+  "title": "Azure API Management CVE-2026-139934 EPSS crosses top 10% - Threat Intelligence Update",
+  "headline": "EPSS for KEV-listed Azure API Management CVE-2026-139934 (CVSS 9.8, unauthenticated elevation of privilege) rose to 0.040 (90.9th percentile). Nothing else changed since the 2026-12-05 briefing; confirm secret rotation and log review are complete.",
+  "summary": "CVE-2026-139934 is an incorrect-authorization flaw in Azure API Management that Microsoft flagged as exploited on 2026-12-03 and CISA added to KEV on 2026-12-04 (due 2026-12-07). The only new signal is an AEGIS EPSS alert: 0.04036, 90.9th percentile, for 2026-12-08. No new Microsoft guidance, public exploit or exploitation report was found. Because the fix is service-side, the customer actions from the earlier briefings (rotate secrets held in or referenced by APIM, review access logs) remain the point to check.",
+  "changes": [
+    "2026-12-09 00:15 UTC: AEGIS EPSS alert for CVE-2026-139934 (a99602b131c3): 0.04036, 90.9th percentile (AEGIS EPSS dated 2026-12-08).",
+    "No MSRC revision, new exploitation report or public PoC was found since the 2026-12-05 briefing."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-139934, Azure API Management incorrect authorization. CVSS 3.1 9.8, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, source secure@microsoft.com (AEGIS record, lastModified 2026-12-05)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated (Microsoft CVSS via AEGIS)."
+    ],
+    [
+      "Potential impact",
+      "Elevation of privilege over the APIM service, exposing APIs, keys and backend credentials it holds."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft flagged exploitation on 2026-12-03 (AEGIS record)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed by CISA KEV (2026-12-04); no victim details public."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-04, due 2026-12-07 (AEGIS). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: 0.04036, 90.9th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "Cloud service; Microsoft's fix details were not read this run (MSRC rate-limited). Priority: routine verification of the earlier customer actions."
+    ]
+  ],
+  "affected": [
+    [
+      "Azure API Management instances",
+      "Exposure of API keys, backend credentials and API traffic if the service was abused before Microsoft's fix"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm secrets held in or referenced by APIM were rotated and access logs reviewed after 2026-12-03.",
+      "Within 7 days (Recommended targets set by AEGIS, not CISA deadlines; KEV due date 2026-12-07 has passed)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC not readable this run"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-04"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "Not applicable (service)"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reports"
+    ],
+    [
+      "KEV additions",
+      "Already listed 2026-12-04"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable"
+    ]
+  ],
+  "limitations": "The MSRC page was rate-limited and not read; figures come from the AEGIS record. EPSS is a probability estimate, and the change is small.",
+  "judgment": "Confirmed: CVE-2026-139934 is exploited and KEV-listed. New today is only a modest EPSS rise; no new threat information. Verify that the credential rotation recommended earlier was carried out.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-139934 Azure API Management (vendor advisory; rate-limited this run, not read)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2026-139934 (via AEGIS KEV data; not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-139934",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-139934"
+    }
+  ],
+  "alertIds": [
+    "a99602b131c3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

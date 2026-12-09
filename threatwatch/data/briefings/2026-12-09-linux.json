@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ROUTINE",
+  "title": "Linux kernel PoC alerts for older LPE flaws and mismatched AEGIS records - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts for seven Linux kernel CVEs and one Red Hat logrus CVE. Most PoCs date from June to October 2026, none of the CVEs is on CISA KEV or reported exploited, and six of the AEGIS records carry mismatched descriptions and a 10.0 score from a Siemens advisory. Routine kernel patching covers them.",
+  "summary": "The alerts follow AEGIS rescoring these CVEs as critical, apparently from a Siemens advisory feed: six kernel records now show CVSS 10.0 with descriptions that name unrelated CVEs (CVE-2021-4189, CVE-2023-52927), so the 'critical' label is not reliable. The underlying flaws are mostly local privilege escalations with older public exploits: GhostLock CVE-2026-43499 (futex/rtmutex use-after-free, exploit code published in July; new Android rooting tools appeared on GitHub on 2026-12-05 and 2026-12-07) and the act_pedit page-cache flaw CVE-2026-46331 (Red Hat rates it Important; PoCs since June). DirtyAH6 CVE-2026-80844 gained a tracking repository on 2026-12-06. CVE-2025-65637 is a logrus denial of service. EPSS for all is below 0.02.",
+  "changes": [
+    "2026-12-08 12:10 UTC: PoC listing for CVE-2025-65637 (logrus DoS, Red Hat) (alert cd49680b845e); the listed repository dates from 2025-12-02.",
+    "2026-12-09 00:15 UTC: PoC listings for kernel CVE-2026-43499 (23a3a37e293e), CVE-2026-46331 (ce5d744432d3), CVE-2026-52910 (59ce7278c6d6), CVE-2026-52923 (48c999c5ddb1), CVE-2026-52943 (6717bc776fb2), CVE-2026-64560 (37ca8f4bb45f) and CVE-2026-80844 (b259cb2c68b8). Repositories mostly date June-October 2026; newest are GhostLock rooting tools (2026-12-05, 2026-12-07) and a DirtyAH6 tracker (2026-12-06)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "AEGIS shows CVSS 10.0 'Siemens advisory' for the seven kernel CVEs, with descriptions referencing other CVEs: a record-quality error. Red Hat rates CVE-2026-43499 and CVE-2026-46331 Important (RHSB-2026-010, RHSB-2026-008). CVE-2025-65637 shows 9.3 from a Red Hat advisory for a DoS, also doubtful."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local, authenticated user for GhostLock and act_pedit (Red Hat); CVE-2026-80844 concerns IPv6 AH routing-header handling (kernel description in AEGIS); CVE-2025-65637 is a DoS via a large log line."
+    ],
+    [
+      "Potential impact",
+      "Local privilege escalation to root and possible container escape (GhostLock was demonstrated in Google kernelCTF per SecurityWeek)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any of these CVEs."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes, mostly published months ago: GhostLock exploit code (Nebula Security, July 2026, per SecurityWeek) and Android rooting tools; act_pedit PoCs since June 2026. All unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS KEV catalog 2026.12.08). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: CVE-2026-43499 0.01688 (77.9th pct), CVE-2026-80844 0.0071, CVE-2026-64560 0.0066, CVE-2026-46331 0.00639, CVE-2025-65637 0.00675, others below 0.004."
+    ],
+    [
+      "Patch availability / priority",
+      "Red Hat states the updated kernel is the only complete remediation for GhostLock and that all fixes are released for act_pedit on RHEL 8-10, with an act_pedit module blacklist as a mitigation. Fixed kernel version numbers not stated by the vendor pages read. Priority: routine patch cycle; sooner for multi-tenant and container hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux servers and container hosts with untrusted local users or workloads",
+      "Root access or container escape via kernel LPE (GhostLock, act_pedit)"
+    ],
+    [
+      "Android devices on unpatched kernels",
+      "Public rooting tools based on GhostLock and CVE-2026-64560"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm kernels include the GhostLock and act_pedit fixes (RHEL: dnf update kernel and reboot); prioritise shared and container hosts.",
+      "Within 30 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P3",
+      "Where kernels cannot be updated yet and tc pedit is unused, blacklist the act_pedit module as Red Hat describes.",
+      "Within 30 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P3",
+      "Treat the 10.0 scores on these AEGIS records as unreliable until corrected.",
+      "Ongoing (Recommended targets set by AEGIS, not CISA deadlines)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed (RHSB-2026-010 last updated 2026-09-08; RHSB-2026-008 2026-07-03)"
+    ],
+    [
+      "Release date",
+      "Disclosed June-October 2026"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "AEGIS shows 10.0 from a mismatched Siemens advisory"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "Only the Red Hat bulletins for CVE-2026-43499 and CVE-2026-46331 and SecurityWeek's GhostLock report were read; NVD did not load. The other kernel CVEs were assessed from AEGIS data only, whose descriptions are mismatched. PoC repositories were not reviewed. VulnCheck KEV not checked.",
+  "judgment": "Confirmed: public exploit code exists for several of these local kernel flaws, but none is reported exploited or KEV-listed, and the PoCs are mostly months old. The alerts were triggered by a data error that inflated scores to 10.0. Normal kernel patching is sufficient, with priority for multi-tenant hosts.",
+  "sources": [
+    {
+      "title": "Red Hat RHSB-2026-010: GhostLock locking subsystem privilege escalation (CVE-2026-43499)",
+      "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-010"
+    },
+    {
+      "title": "Red Hat RHSB-2026-008: Traffic Control privilege escalation (CVE-2026-46331)",
+      "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-008"
+    },
+    {
+      "title": "SecurityWeek: 15-year-old Linux vulnerability GhostLock earns researchers $92k from Google (2026-07-09)",
+      "url": "https://www.securityweek.com/15-year-old-linux-vulnerability-ghostlock-earns-researchers-92k-from-google/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-43499",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-43499"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-46331",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-46331"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80844",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80844"
+    }
+  ],
+  "alertIds": [
+    "23a3a37e293e",
+    "ce5d744432d3",
+    "59ce7278c6d6",
+    "48c999c5ddb1",
+    "6717bc776fb2",
+    "37ca8f4bb45f",
+    "b259cb2c68b8",
+    "cd49680b845e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

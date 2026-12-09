@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "Exchange Server OWA zero-day CVE-2026-145693 added to CISA KEV, no patch yet - Threat Intelligence Update",
+  "headline": "CISA added Exchange Server CVE-2026-145693 (OWA cross-site scripting via crafted email, CVSS 9.3) to KEV on 2026-12-07 with a federal due date of 2026-12-10, after Microsoft said exploitation has been detected. No security update exists yet; apply the emergency mitigation and confirm it is active.",
+  "summary": "CVE-2026-145693 lets an unauthenticated attacker send a crafted email that runs JavaScript in the recipient's Outlook Web Access session when it is opened and certain interaction conditions are met, which reporting says can be used to read or send mail as that user. Microsoft says exploitation has been detected and that a security update for Exchange Server Subscription Edition will come later; as of 2026-12-08 none was released. The mitigation is the same as for May's CVE-2026-42897 and is pushed by the Exchange Emergency Mitigation Service; it does not protect OWA in Internet Explorer or Edge IE mode. Exchange 2016 and 2019 are out of support and will not be fixed. Also in this window: a new unvetted GitHub PoC listing for KEV-listed SharePoint CVE-2026-58644, and a small EPSS rise for Azure API Management CVE-2026-139934 (covered on 2026-12-05).",
+  "changes": [
+    "2026-12-07 23:55 and 2026-12-08 00:11 UTC: AEGIS logged the Microsoft advisory for CVE-2026-145693 as new, severity Critical, exploitation reported (alerts 8c540c77619c, 548221404b8d), and a new critical CVE (5949e9abe047).",
+    "2026-12-08 00:11 UTC: CISA KEV addition of CVE-2026-145693, dateAdded 2026-12-07, due 2026-12-10 (alert ce83a042a54c; AEGIS KEV data).",
+    "2026-12-08 00:11 UTC: first public PoC listing for CVE-2026-145693 (bc07900016b1) and for SharePoint CVE-2026-58644 (6170714806be), both GitHub repositories, unvetted.",
+    "2026-12-08 12:10 UTC: AEGIS recorded Microsoft's exploitation flag for CVE-2026-145693 (5b5a958a8daf).",
+    "2026-12-08: Help Net Security update quotes Microsoft as still working on the patch.",
+    "2026-12-09 00:15 UTC: EPSS for Azure API Management CVE-2026-139934 reached 0.040 (90.9th percentile) (3a12dc059356); no other change since the 2026-12-05 briefing."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-145693, Exchange Server OWA cross-site scripting (CWE-79) enabling spoofing. CVSS 3.1 9.3 Critical, AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N, source secure@microsoft.com via AEGIS record (NVD Analyzed, lastModified 2026-12-08)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication; requires user interaction. Microsoft (quoted by BleepingComputer): an attacker sends a specially crafted email, and if the user opens it in Outlook Web Access and certain interaction conditions are met, arbitrary JavaScript runs in the browser context."
+    ],
+    [
+      "Potential impact",
+      "Script execution in the victim's OWA session; Help Net Security reports this may let the attacker read or send mail as that user. Not a server-side code execution flaw."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft: \"Exploitation has been detected\" (quoted by BleepingComputer, 2026-12-07). Attackers, victims and scale are not publicly stated."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per Microsoft and CISA KEV; no public detail on confirmed victims or campaigns. Discovery credited to Proofpoint (Help Net Security, SecurityWeek)."
+    ],
+    [
+      "Public PoC / exploit",
+      "AEGIS lists two GitHub repositories dated 2026-12-07: one described as a 'reconstructed PoC', one an IIS/PowerShell 'virtual patch' script. Both unvetted and not reviewed this run; the second is not exploit code."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-07, federal due date 2026-12-10, ransomware use unknown (AEGIS KEV data, catalog 2026.12.08). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: 0.03058, 88.1st percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "No security update as of 2026-12-08: Microsoft says it will release one for Exchange Server SE in the future (SecurityWeek, Help Net Security). Mitigation is the same as for CVE-2026-42897: Exchange Emergency Mitigation Service (automatic on SE with June 2026 update or later) or EOMT run with the CVE-2026-42897 parameter. Exchange 2016/2019 will not be fixed. Priority: emergency."
+    ],
+    [
+      "Other alerts: SharePoint CVE-2026-58644",
+      "Deserialization RCE, CVSS 9.8, on CISA KEV since 2026-07-16 (AEGIS). New: GitHub repository Jonathan1010/CVE-2026-58644 (updated 2026-12-08), described as 'scanner + exploit'; not read and unvetted. EPSS 0.60944, 99.2nd percentile (2026-12-08). Existing July 2026 fixes apply; nothing new from Microsoft."
+    ],
+    [
+      "Other alerts: Azure APIM CVE-2026-139934",
+      "EPSS 0.04036, 90.9th percentile (2026-12-08). Already KEV (2026-12-04) and briefed 2026-12-05; no new vendor information read."
+    ]
+  ],
+  "affected": [
+    [
+      "Exchange Server Subscription Edition (on-premises) with OWA",
+      "Mailbox takeover-style abuse of user sessions via crafted email: reading and sending mail as the victim (Help Net Security)"
+    ],
+    [
+      "Exchange Server 2016 and 2019",
+      "Out of support; Microsoft says other versions should be considered permanently vulnerable (SecurityWeek)"
+    ],
+    [
+      "OWA used in Internet Explorer or Edge IE mode",
+      "The emergency mitigation relies on CSP and does not protect these sessions (BleepingComputer, Help Net Security)"
+    ],
+    [
+      "SharePoint Server (on-premises) without July 2026 updates",
+      "Unauthenticated remote code execution on the farm (CVE-2026-58644, KEV-listed)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm the Exchange Emergency Mitigation Service is enabled and has applied the CVE-2026-42897/CVE-2026-145693 mitigation on every Exchange SE Mailbox server (check with the Exchange Health Checker); on servers that cannot use EEMS, run the latest EOMT with -CVE \"CVE-2026-42897\".",
+      "Today; CISA KEV federal due date is 2026-12-10"
+    ],
+    [
+      "P1",
+      "Move Exchange 2016/2019 servers off the internet or migrate them; they will not receive a fix.",
+      "Within 72 hours (AEGIS recommendation)"
+    ],
+    [
+      "P1",
+      "Block OWA access from Internet Explorer and Edge IE mode, which the mitigation does not protect.",
+      "Within 24 hours (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Hunt for suspicious OWA activity since early December: unusual inbox rules, mail sent from OWA sessions users do not recognise, and crafted inbound HTML mail.",
+      "Within 7 days (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Install the Exchange SE security update as soon as Microsoft releases it.",
+      "Within 72 hours of release (AEGIS recommendation)"
+    ],
+    [
+      "P2",
+      "Confirm SharePoint Server farms carry the July 2026 security updates for CVE-2026-58644.",
+      "Within 7 days (AEGIS recommendation; the KEV due date of 2026-07-19 has passed)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC page not readable this run; watch for the security update announcement"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-07; Microsoft warning reported on 2026-12-06/07"
+    ],
+    [
+      "New CVEs",
+      "None beyond CVE-2026-145693 in these alerts"
+    ],
+    [
+      "Affected-version changes",
+      "Exchange SE all update levels; 2016/2019 permanently vulnerable"
+    ],
+    [
+      "CVSS changes",
+      "None (9.3 Microsoft)"
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploitation detected by Microsoft; no attribution public"
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-07, due 2026-12-10"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor; SecurityWeek reports the December 2026 Patch Tuesday did not include the fix"
+    ]
+  ],
+  "limitations": "The Microsoft MSRC pages were rate-limited or JavaScript-only, and the CISA and CERT-FR pages could not be opened this run. CVSS, KEV dates and affected products come from the AEGIS record (NVD and CISA KEV data); Microsoft's exploitation and mitigation wording is as quoted by BleepingComputer, Help Net Security and SecurityWeek. The GitHub PoC repositories were not reviewed. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: Microsoft reports exploitation of CVE-2026-145693 and CISA has listed it in KEV with a 2026-12-10 due date. No patch exists, so the Exchange emergency mitigation is the only control; organisations running on-premises OWA should verify it is applied today and treat Exchange 2016/2019 as unfixable. Attacker identity and scale are not public.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC Security Update Guide: CVE-2026-145693 (vendor advisory; rate-limited this run, not read - figures via AEGIS record and reporting)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    },
+    {
+      "title": "BleepingComputer: Microsoft warns of Exchange Server zero-day exploited in attacks (2026-12-07)",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/amp/"
+    },
+    {
+      "title": "Help Net Security: Exchange Server OWA zero-day exploited via crafted emails, no patch yet (2026-12-07, updated 2026-12-08)",
+      "url": "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+    },
+    {
+      "title": "SecurityWeek: Microsoft warns of exploited Exchange zero-day (2026-12-07)",
+      "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2026-145693 (via AEGIS KEV data, catalog 2026.12.08; CISA page not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-019 (cited by AEGIS record; blocked this run, not read)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-019/"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-58644 SharePoint (vendor advisory; JavaScript-only page, not read this run)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58644"
+    },
+    {
+      "title": "GitHub Jonathan1010/CVE-2026-58644 (unvetted PoC listing; rate-limited, not read)",
+      "url": "https://github.com/Jonathan1010/CVE-2026-58644"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-139934 Azure API Management (vendor advisory; rate-limited this run, not read)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145693",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145693"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-58644",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-58644"
+    }
+  ],
+  "alertIds": [
+    "3a12dc059356",
+    "5b5a958a8daf",
+    "ce83a042a54c",
+    "bc07900016b1",
+    "6170714806be",
+    "5949e9abe047",
+    "548221404b8d",
+    "8c540c77619c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:50Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

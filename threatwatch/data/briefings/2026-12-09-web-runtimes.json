@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "PHP2Shell, SSHole and PHP CVE-2026-115560 re-flagged as exploited from CERT-FR alerts - Threat Intelligence Update",
+  "headline": "AEGIS raised exploitation alerts after ingesting CERT-FR alerts. PHP2Shell (CVE-2026-109618/109619) and OpenSSH SSHole (CVE-2026-123158) have been on CISA KEV since October-November; nothing new. The one new claim, exploitation of PHP CVE-2026-115560, rests on a CERT-FR update that could not be read and is unverified.",
+  "summary": "On 2026-12-08 AEGIS started reading CERT-FR alerts and flagged four CVEs as having new exploitation evidence. Three are already KEV-listed: PHP2Shell CVE-2026-109618 and CVE-2026-109619 (unauthenticated RCE in PHP, KEV 2026-10-26, fixed in PHP 8.2.35, 8.3.36, 8.4.27 and 8.5.12) and OpenSSH CVE-2026-123158 (password-authentication bypass on musl-libc Linux without PAM, KEV 2026-11-09, worked around in OpenSSH 10.6p2). CERT-FR closed its OpenSSH alert on 2026-12-07. The fourth, PHP CVE-2026-115560 (session serializer mismatch that can lead to object injection), is not on KEV; AEGIS attributes an exploitation flag to CERT-FR alert CERTFR-2026-ALE-014, updated 2026-12-07, which could not be read. October reporting found no exploitation of it and its exploit needs an unusual session configuration. Keep session.upload_progress.enabled=0 in place and patch PHP.",
+  "changes": [
+    "2026-12-08 12:10 UTC: AEGIS exploitation alerts for PHP CVE-2026-109618 (476cf366b8f9), CVE-2026-109619 (fc2d58c6c4d9), CVE-2026-115560 (2d709bb47fb3) and OpenSSH CVE-2026-123158 (c28a7a9ee238), all sourced from CERT-FR alerts (AEGIS records).",
+    "2026-12-07: CERT-FR closed alert CERTFR-2026-ALE-015 (OpenSSH), first issued 2026-11-05, noting closure does not mean the threat is over.",
+    "2026-12-07: CERT-FR alert CERTFR-2026-ALE-014 (PHP) shows an update on this date in AEGIS data; its content could not be read.",
+    "No PHP or OpenSSH advisory revision was found since the 2026-12-06 briefing for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-109618 and CVE-2026-109619 (PHP2Shell): CVSS 4.0 9.2, security@php.net (AEGIS records lastModified 2026-12-08). CVE-2026-115560: CVSS 4.0 9.2, security@php.net (lastModified 2026-11-22). CVE-2026-123158: CVSS 3.1 8.1, cve@mitre.org (lastModified 2026-11-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "All network, unauthenticated. PHP2Shell: validated over HTTP against mod_php (PHP advisory). CVE-2026-115560 needs session.serialize_handler set to php_binary or php_serialize and switched at runtime, with upload progress enabled. CVE-2026-123158 only affects Linux with musl libc and no PAM (e.g. Alpine)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution as the web worker (PHP2Shell); PHP object injection that can lead to code execution where a gadget exists (CVE-2026-115560); SSH login with any 256-1024 character password for some accounts (CVE-2026-123158)."
+    ],
+    [
+      "Exploitation attempts",
+      "PHP2Shell: broad attempts reported in October (BleepingComputer, quoting AWS), with Dataminr seeing mostly scanning and non-working exploits. CVE-2026-115560: AEGIS flag from CERT-FR, unverified; October reporting found none."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per CISA KEV for CVE-2026-109618, CVE-2026-109619 and CVE-2026-123158 (AEGIS KEV data). Not confirmed for CVE-2026-115560."
+    ],
+    [
+      "Public PoC / exploit",
+      "PHP2Shell: Exploit-DB 52704 and several GitHub tools. CVE-2026-115560: GitHub labs and PoCs from October-November. CVE-2026-123158: Metasploit module and GitHub exploits (AEGIS). All unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-109618/109619: KEV 2026-10-26, due 2026-10-29. CVE-2026-123158: KEV 2026-11-09, due 2026-11-12. CVE-2026-115560: not on KEV (AEGIS KEV catalog 2026.12.08). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: CVE-2026-109618 and 109619 0.99999; CVE-2026-115560 0.86584 (99.7th pct); CVE-2026-123158 0.89631 (99.8th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP2Shell fixed in PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 (PHP advisory). CVE-2026-115560: fixed version not stated by the vendor in the pages read; distribution errata in AEGIS list php 8.2.36, 8.3.37 and 8.4.28 packages (Rocky Linux); mitigation session.upload_progress.enabled=0. OpenSSH: 10.6p2 workaround, or PasswordAuthentication=no. Priority: verify; KEV due dates have passed."
+    ]
+  ],
+  "affected": [
+    [
+      "PHP applications under mod_php on unpatched PHP 7.3 to 8.5",
+      "Unauthenticated remote code execution on web servers (PHP2Shell)"
+    ],
+    [
+      "PHP applications that switch session serializers or share session stores",
+      "Object injection and possible code execution (CVE-2026-115560) if upload progress remains enabled"
+    ],
+    [
+      "Alpine and other musl-based Linux hosts or containers running sshd with password authentication",
+      "Unauthorised SSH access (CVE-2026-123158)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every PHP runtime is at 8.2.35, 8.3.36, 8.4.27, 8.5.12 or later (or a distribution build with the fixes).",
+      "Within 72 hours (Recommended targets set by AEGIS, not CISA deadlines; KEV due date 2026-10-29 has passed)"
+    ],
+    [
+      "P1",
+      "Keep session.upload_progress.enabled=0 set in php.ini or the FPM pool (not via ini_set) until a PHP release fixing CVE-2026-115560 is applied.",
+      "Within 24 hours (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P1",
+      "On musl-based Linux hosts, upgrade OpenSSH to 10.6p2 or set PasswordAuthentication=no and restart sshd.",
+      "Within 72 hours (Recommended targets set by AEGIS, not CISA deadlines; KEV due date 2026-11-12 has passed)"
+    ],
+    [
+      "P3",
+      "Review web server logs for multipart upload-progress abuse and unexpected PHP worker crashes since October.",
+      "Within 30 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed for PHP or OpenSSH"
+    ],
+    [
+      "Release date",
+      "PHP2Shell fixes 2026-10-21; CVE-2026-115560 disclosed 2026-10-23; OpenSSH 10.6p2 2026-11-05"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "CERT-FR PHP alert updated 2026-12-07 (unread); OpenSSH alert closed 2026-12-07"
+    ],
+    [
+      "KEV additions",
+      "None new; CVE-2026-115560 not listed"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "CERT-FR alert CERTFR-2026-ALE-014 (PHP) could not be read, so the claimed exploitation of CVE-2026-115560 and the content of its 2026-12-07 update are unverified. The PHP advisory for CVE-2026-115560 itself was not opened; its details come from BleepingComputer and IT-Connect (October 2026). The OpenSSH 10.6p2 release notes were not opened; the mailing-list announcement was. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: PHP2Shell and SSHole have been exploited and KEV-listed for weeks; today's alerts add no new incident and stem from a new AEGIS feed. Reported but unverified: exploitation of PHP CVE-2026-115560, which would matter only for applications with the unusual serializer setup it needs. The mitigation and patches are the same as before, so this is a verification task.",
+  "sources": [
+    {
+      "title": "PHP advisory GHSA-w8hw-w9fx-j79w: RCE via OOM corruption (CVE-2026-109618, 2026-10-21)",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w"
+    },
+    {
+      "title": "OpenSSH: urgent security release 10.6p2 (Damien Miller, 2026-11-05)",
+      "url": "https://marc.info/?l=openssh-unix-dev&m=179388064263131&w=2"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-015: Vulnerabilite dans OpenSSH (closed 2026-12-07)",
+      "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-014: Multiples vulnerabilites dans PHP (cited by AEGIS; blocked, not read)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-014/"
+    },
+    {
+      "title": "BleepingComputer: PHP shares mitigation for new and unpatched RCE vulnerability (2026-10-23)",
+      "url": "https://bleepingcomputer.com/news/security/php-shares-mitigation-for-new-and-unpatched-rce-vulnerability"
+    },
+    {
+      "title": "IT-Connect: PHP CVE-2026-115560 session upload progress (2026-10-23)",
+      "url": "https://www.it-connect.fr/php-cve-2026-115560-session-upload-progress/"
+    },
+    {
+      "title": "Rocky Linux RLSA-2026:102300 php 8.3.37 (via AEGIS record; not opened)",
+      "url": "https://errata.rockylinux.org/RLSA-2026:102300"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-109618",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-109618"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-109619",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-109619"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115560",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115560"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123158",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123158"
+    }
+  ],
+  "alertIds": [
+    "476cf366b8f9",
+    "fc2d58c6c4d9",
+    "2d709bb47fb3",
+    "c28a7a9ee238"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

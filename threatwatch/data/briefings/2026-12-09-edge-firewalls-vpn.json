@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "NGINX nginx2root CVE-2026-123007 reported exploited; AEGIS also flags CVE-2026-123633 - Threat Intelligence Update",
+  "headline": "AEGIS now flags F5 NGINX HTTP/2 flaws CVE-2026-123007 and CVE-2026-123633 (nginx2root, CVSS 4.0 9.2, unauthenticated) as exploited, from CERT-FR data. Singapore's CSA has reported CVE-2026-123007 as reportedly exploited since 26 November; no source read confirms exploitation of CVE-2026-123633. Neither is on CISA KEV. Patch NGINX, NGINX Plus and Ingress Controller.",
+  "summary": "CVE-2026-123007 is a heap overflow in NGINX HTTP/2 flow-control handling and CVE-2026-123633 a use-after-free when proxying HTTP/2 requests under worker_connections pressure. Both reliably crash workers and can lead to code execution where ASLR is disabled or bypassed. Public PoCs and lab exploits have been on GitHub since 18 November. On 2026-12-08 AEGIS ingested CERT-FR alert CERTFR-2026-ALE-017 and marked both as exploited (labelled 'F5 advisory (exploited)' in AEGIS, but the source is CERT-FR). Singapore CSA alert AL-2026-168 (26 November, updated 9 December) states CVE-2026-123007 is reportedly being actively exploited; it makes no such claim for CVE-2026-123633. The F5 advisories could not be read this run, so fixed versions below come from CSA and AEGIS product data and must be confirmed against F5 K000163926 and K000163928.",
+  "changes": [
+    "2026-12-08 12:10 UTC: AEGIS exploitation alerts for CVE-2026-123007 (67d31e6a0318) and CVE-2026-123633 (deae74646350), source CERT-FR alert CERTFR-2026-ALE-017 dated 2026-11-18 in AEGIS data.",
+    "2026-11-26 (updated 2026-12-09): Singapore CSA alert AL-2026-168 'Active Exploitation of Vulnerability in F5 NGINX' says CVE-2026-123007 is reportedly being actively exploited and a PoC is public.",
+    "2026-12-07: Google Cloud bulletins GCP-2026-087/089 and Siemens ICSA-26-342-06 (SSA-935812) added to the AEGIS records as further affected-product advisories."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-123007 and CVE-2026-123633: CVSS 4.0 9.2 Critical, AV:N/AC:H/AT:N/PR:N/UI:N, source f5sirt@f5.com (AEGIS records, lastModified 2026-11-20 and 2026-12-08). CSA Singapore quotes CVSS 3.1 8.1 for both."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, against NGINX with HTTP/2 enabled; CVE-2026-123633 also requires proxying to a backend and low free worker_connections (F5 description in AEGIS)."
+    ],
+    [
+      "Potential impact",
+      "Worker crash (denial of service) and memory corruption; remote code execution where ASLR is disabled or can be bypassed. F5 states there is no control-plane exposure (AEGIS record)."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-123007: reportedly exploited (CSA Singapore, 2026-11-26; CERT-FR via AEGIS). CVE-2026-123633: AEGIS flag from CERT-FR only, not corroborated by a page read this run."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No victims, actors or whether attacks achieved code execution rather than crashes are reported in the sources read."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: multiple GitHub PoCs and RCE labs from 2026-11-18 onward (e.g. sfewer-r7/CVE-2026-123007), plus scanners (AEGIS). Unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.08). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: CVE-2026-123007 0.45977 (98.8th pct); CVE-2026-123633 0.22445 (97.8th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "F5 advisories K000163926/K000163928 not read. CSA lists affected NGINX Open Source 1.9.5 to before 1.30.7 and 1.31.0 to before 1.31.9, and NGINX Plus 37.0.0 to before 37.0.8.1, 37.1.0 to before 37.3.0.1, and R34-R36. AEGIS product data lists NGINX Ingress Controller 5.x before 5.8.0 and 2026-lts before r11, and NGINX Gateway Fabric 2.x before 2.9.0. Confirm fixed builds with F5. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Internet-facing NGINX Open Source and NGINX Plus with HTTP/2",
+      "Outage of web front ends and reverse proxies; possible server compromise where ASLR is weak"
+    ],
+    [
+      "NGINX Ingress Controller and Gateway Fabric in Kubernetes",
+      "Crash or compromise of the cluster ingress path"
+    ],
+    [
+      "Vendor products embedding NGINX (Cisco, Siemens, Google Cloud bulletins in AEGIS)",
+      "Same flaws inside appliances; fixes depend on each vendor"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory NGINX, NGINX Plus, Ingress Controller and Gateway Fabric instances and update to the fixed releases listed in F5 K000163926 and K000163928.",
+      "Within 72 hours (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P1",
+      "Where patching must wait, consider disabling HTTP/2 on exposed listeners and confirm ASLR is enabled on NGINX hosts.",
+      "Within 24 hours (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P2",
+      "Check for repeated NGINX worker crashes (signal 11) since mid-November as a sign of exploitation attempts.",
+      "Within 7 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P2",
+      "Track Cisco, Siemens and other vendor advisories for appliances that embed NGINX.",
+      "Within 7 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "F5 K000163926/K000163928 not readable this run"
+    ],
+    [
+      "Release date",
+      "Disclosed 2026-11-18"
+    ],
+    [
+      "New CVEs",
+      "None in these alerts (nginx2root set includes further CVEs)"
+    ],
+    [
+      "Affected-version changes",
+      "New downstream advisories from Google Cloud and Siemens on 2026-12-07"
+    ],
+    [
+      "CVSS changes",
+      "None (9.2 F5)"
+    ],
+    [
+      "Exploitation intelligence",
+      "CVE-2026-123007 reportedly exploited (CSA); CVE-2026-123633 unverified"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "The F5 advisories rendered only a page shell and the CERT-FR alert was blocked, so F5's own exploitation statement and fixed versions were not read; AEGIS labels the evidence as an F5 advisory but its source URL is CERT-FR. Exploitation rests on CSA Singapore's 'reportedly' wording. SecurityWeek, SC Media and heise exploitation reports found in search concern the earlier CVE-2026-42945 and were not used. VulnCheck KEV not checked.",
+  "judgment": "Confirmed: both flaws are unauthenticated, have public PoCs and affect widely deployed NGINX builds. Reported: exploitation of CVE-2026-123007 (CSA Singapore, CERT-FR via AEGIS), not yet in CISA KEV and with no detail on impact. Unverified: exploitation of CVE-2026-123633. Patch on a high-priority timeline regardless.",
+  "sources": [
+    {
+      "title": "F5 K000163926: NGINX CVE-2026-123007 (vendor advisory; page did not render, not read)",
+      "url": "https://my.f5.com/manage/s/article/K000163926"
+    },
+    {
+      "title": "F5 K000163928: NGINX CVE-2026-123633 (vendor advisory; page did not render, not read)",
+      "url": "https://my.f5.com/manage/s/article/K000163928"
+    },
+    {
+      "title": "CSA Singapore AL-2026-168: Active Exploitation of Vulnerability in F5 NGINX (2026-11-26, updated 2026-12-09)",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-168/"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-017 (cited by AEGIS; blocked, not read)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-017/"
+    },
+    {
+      "title": "GitHub sfewer-r7/CVE-2026-123007 PoC (via AEGIS record; not reviewed)",
+      "url": "https://github.com/sfewer-r7/CVE-2026-123007"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123007",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123007"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123633",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123633"
+    }
+  ],
+  "alertIds": [
+    "67d31e6a0318",
+    "deae74646350"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

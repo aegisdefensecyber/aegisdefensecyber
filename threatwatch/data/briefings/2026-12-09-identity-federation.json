@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "ELEVATED",
+  "title": "PingIDM CVE-2026-80325: unvetted PoC listing and EPSS 32% - Threat Intelligence Update",
+  "headline": "A GitHub repository claiming a scanner and exploit for KEV-listed PingIDM CVE-2026-80325 (authenticated script execution, CVSS 4.0 9.3) appeared on 2026-12-08, and EPSS rose to 0.324 (98.4th percentile). The repository is unvetted. Exploitation was already confirmed by the 2026-12-04 KEV listing; upgrade and apply Ping's configuration change if not done.",
+  "summary": "CVE-2026-80325 lets an authenticated low-privileged PingIDM user abuse policy object validation to run arbitrary scripts on the IDM server. CISA added it and companion CVE-2026-80326 to KEV on 2026-12-04 (due 2026-12-07), as covered in the 2026-12-05 briefing. New since then: AEGIS listed a GitHub repository, Jonathan1010/CVE-2026-80325 (updated 2026-12-08), described as 'RCE POC: scanner + exploit'; the same account published identically described repositories for two other CVEs the same day, and none could be read, so treat it as unverified. EPSS for 2026-12-08 is 0.32436. Ping's CVE record says new installs of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default but upgrading requires a configuration update.",
+  "changes": [
+    "2026-12-08 12:10 UTC: first public PoC listing for CVE-2026-80325 (alert 0f0c4eb48e08): GitHub Jonathan1010/CVE-2026-80325, updated 2026-12-08, unvetted.",
+    "2026-12-09 00:15 UTC: EPSS jump for CVE-2026-80325 to 0.32436, 98.4th percentile (alert 1df8473000e6; AEGIS EPSS dated 2026-12-08).",
+    "No new Ping Identity advisory revision or new exploitation report was found since the 2026-12-05 briefing."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-80325, PingIDM incorrect permission assignment (policy object validation script execution). CVSS 4.0 9.3, AV:N/AC:L/AT:N/PR:L/UI:N, source responsible-disclosure@pingidentity.com (AEGIS record, lastModified 2026-12-05). Rescana reports NVD CVSS 3.1 9.9."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires an authenticated low-privileged PingIDM account."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary script execution on the IDM server and control of the identity management application, with downstream impact on connected directories and provisioning."
+    ],
+    [
+      "Exploitation attempts",
+      "Not publicly described; no actor named (Rescana, securityonline)."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV listing on 2026-12-04 (AEGIS KEV data); no victim details public."
+    ],
+    [
+      "Public PoC / exploit",
+      "New GitHub listing Jonathan1010/CVE-2026-80325 (2026-12-08), not reviewed, authenticity unknown. securityonline lists a Nuclei template search but no specific PoC."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-04, due 2026-12-07, ransomware use unknown (AEGIS). VulnCheck KEV: not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-08: 0.32436, 98.4th percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "Ping's CVE record (in AEGIS) names 8.1.2, 8.0.3 and 7.5.4 as unaffected for new installs, with a configuration update required when upgrading; the advisory PingIDM-SECADV202607 could not be read. Affected: 7.3.0-7.3.3, 7.4.0-7.4.3, 7.5.0-7.5.3, 8.0-8.0.2, 8.1-8.1.1. Priority: high; KEV due date has passed."
+    ]
+  ],
+  "affected": [
+    [
+      "PingIDM 7.3 to 8.1.1 (self-managed)",
+      "Takeover of the identity management server by any authenticated user, affecting accounts and provisioning across connected systems"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm PingIDM is on 8.1.2, 8.0.3 or 7.5.4 or later and that the configuration update required by PingIDM-SECADV202607 has been applied.",
+      "Within 24 hours (KEV federal due date 2026-12-07 has passed)"
+    ],
+    [
+      "P2",
+      "Review PingIDM audit logs for policy validation calls and script execution by low-privileged accounts since November.",
+      "Within 7 days (Recommended targets set by AEGIS, not CISA deadlines)"
+    ],
+    [
+      "P3",
+      "Do not run the unvetted GitHub PoC outside an isolated lab.",
+      "Ongoing (Recommended targets set by AEGIS, not CISA deadlines)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Not observed (advisory login-gated)"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-02"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reports"
+    ],
+    [
+      "KEV additions",
+      "Already listed 2026-12-04"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor"
+    ]
+  ],
+  "limitations": "The Ping Identity advisory requires login and was not read; versions come from Ping's CVE record text in AEGIS and secondary reporting (Rescana, securityonline, TechJack), which disagree on whether a patched version is published. The GitHub repository was rate-limited and not reviewed. EPSS is a probability estimate.",
+  "judgment": "Confirmed: CVE-2026-80325 is exploited (CISA KEV, 2026-12-04). New is only an unvetted PoC listing and a higher EPSS score, which raise the chance of wider attempts. Any PingIDM instance not yet upgraded with the configuration change should be treated as urgent.",
+  "sources": [
+    {
+      "title": "Ping Identity advisory PingIDM-SECADV202607 (vendor advisory; login-gated, not read - cited via securityonline and Rescana)",
+      "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+      "title": "securityonline CVE watchtower: CVE-2026-80325 (checked 2026-12-09)",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-80325/"
+    },
+    {
+      "title": "Rescana: PingIDM CVE-2026-80325 and CVE-2026-80326 exploited (2026-12-04)",
+      "url": "https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now"
+    },
+    {
+      "title": "TechJack Solutions: CISA adds CVE-2026-80325 PingIDM to KEV (2026-12-05, updated 2026-12-08)",
+      "url": "https://techjacksolutions.com/scc-intel/cisa-adds-cve-2026-80325-pingidm-to-kev-catalog-cve-2026-80326-also-affects-pingidm/"
+    },
+    {
+      "title": "GitHub Jonathan1010/CVE-2026-80325 (unvetted PoC listing; not read)",
+      "url": "https://github.com/Jonathan1010/CVE-2026-80325"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80325",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80325"
+    }
+  ],
+  "alertIds": [
+    "1df8473000e6",
+    "0f0c4eb48e08"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-09T12:50:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
