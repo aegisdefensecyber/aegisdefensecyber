@@ -15,3 +15,8 @@ Use it for datasets that need registration or have no public API:
 - CFR Cyber Operations Tracker export
 - Hackmageddon timeline sheets
 Imported rows are labelled `reported` with the file name as their dataset.
+
+## Private data (never published)
+Put licensed or restricted exports in `imports/private/`. That folder is in `.gitignore`, so git will not commit it,
+and the build reads only files directly in `imports/`, so nothing in it reaches the public data or the website.
+The UMD Cyber Events Database export is used this way: correlated privately, not published.

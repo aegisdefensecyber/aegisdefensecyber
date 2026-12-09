@@ -153,10 +153,28 @@ def naics_sector(code: Any) -> str | None:
     return "Other"
 
 
+# Widely used names for vulnerabilities that incident write-ups often cite instead of the CVE ID.
+NICKNAMES = [
+    (r"log4shell", ["CVE-2021-44228"]), (r"proxylogon", ["CVE-2021-26855"]),
+    (r"proxynotshell", ["CVE-2022-41040", "CVE-2022-41082"]),
+    (r"proxyshell", ["CVE-2021-34473", "CVE-2021-34523", "CVE-2021-31207"]), (r"eternalblue", ["CVE-2017-0144"]),
+    (r"zerologon", ["CVE-2020-1472"]), (r"printnightmare", ["CVE-2021-34527"]), (r"follina", ["CVE-2022-30190"]),
+    (r"heartbleed", ["CVE-2014-0160"]), (r"shellshock", ["CVE-2014-6271"]), (r"citrix ?bleed", ["CVE-2023-4966"]),
+    (r"toolshell", ["CVE-2025-53770"]), (r"regresshion", ["CVE-2024-6387"]), (r"spring4shell", ["CVE-2022-22965"]),
+    (r"bluekeep", ["CVE-2019-0708"]), (r"text4shell", ["CVE-2022-42889"]), (r"dirty ?cow", ["CVE-2016-5195"]),
+]
+NICK_RX = [(re.compile(r"(?<![\w-])" + p + r"(?![\w-])", re.I), c) for p, c in NICKNAMES]
+
+
 def cves_in(text: str) -> list[str]:
     seen: dict[str, None] = {}
     for m in CVE_FIND.finditer(text or ""):
         seen[f"CVE-{m.group(1)}-{m.group(2)}"] = None
+    if text and not seen:  # a nickname counts only when the text names no CVE ID itself
+        for rx, ids in NICK_RX:
+            if rx.search(text):
+                for c in ids:
+                    seen[c] = None
     return list(seen)
 
 

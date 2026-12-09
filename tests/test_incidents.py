@@ -65,6 +65,9 @@ class Classify(unittest.TestCase):
 
     def test_cves_and_countries(self):
         self.assertEqual(I.cves_in("see cve-2099-12345 and CVE-2099-12345"), ["CVE-2099-12345"])
+        self.assertEqual(I.cves_in("attackers used Log4Shell"), ["CVE-2021-44228"])
+        self.assertEqual(I.cves_in("Log4Shell (CVE-2099-1)x CVE-2099-0001"), ["CVE-2099-0001"])
+        self.assertEqual(I.cves_in("a dirty coward"), [])
         self.assertIn("JP", I.countries_in("a bank in Japan"))
         self.assertNotIn("GE", I.countries_in("a utility in Georgia"))  # ambiguous: US state
 
