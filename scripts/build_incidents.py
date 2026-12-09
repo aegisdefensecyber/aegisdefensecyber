@@ -255,10 +255,11 @@ def main() -> int:
     def imports():
         out = []
         d = OUT / "imports"
-        for f in sorted(d.glob("*.csv")) if d.exists() else []:
-            out += I.collect_import(f.stem, f.read_text(encoding="utf-8-sig", errors="replace"))
+        for f in sorted([*d.glob("*.csv"), *d.glob("*.json")]) if d.exists() else []:
+            out += I.collect_import(f.stem, f.read_text(encoding="utf-8-sig", errors="replace"),
+                                    "json" if f.suffix == ".json" else "csv")
         return out
-    run("imports", "Analyst imports (CSV)", imports)
+    run("imports", "Analyst imports (CSV / JSON)", imports)
 
     # --- merge: fresh replaces previous per dataset; accumulating datasets union by id
     merged: list[dict] = []

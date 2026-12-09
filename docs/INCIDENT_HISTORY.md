@@ -18,8 +18,9 @@ what result. Built by `scripts/build_incidents.py` (module `scripts/tw/incidents
 | `news` | 24 feeds in `threatwatch/data/incidents/feeds.json` (trade press, CISA, UK NCSC, vendor research) | rolling; items accumulate | RSS / Atom | reported |
 | `imports` | analyst CSVs in `threatwatch/data/incidents/imports/` | anything without an API | CSV | reported |
 
-**Needs you:** the University of Maryland Cyber Events Database (≈16k events, 2014 on) requires registration at
-https://cissm.umd.edu/cyber-events-database. Download the export and commit it to `imports/` (see the README there).
+**Needs you:** the University of Maryland Cyber Events Database (≈18k events, 2014 on) needs a sign-in at
+https://cybereventsdatabase.org/dashboard (Dataset Download → JSON). The site states no licence and this repository
+is public, so check reuse terms with UMD before committing an export to `imports/` (see the README there).
 The same works for a CFR Cyber Operations Tracker export or Hackmageddon sheets.
 
 Only items that describe an event are kept from feeds (attack, breach, ransomware, outage, DDoS, exploitation,

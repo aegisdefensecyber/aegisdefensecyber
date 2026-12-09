@@ -401,12 +401,35 @@ def _first(d: dict, *keys: str) -> Any:
     return None
 
 
+_EXACT_COUNTRY: dict[str, str] | None = None
+_ISO_NAMES = {"korea (the republic of)": "KR", "republic of korea": "KR", "korea, republic of": "KR",
+              "korea (the democratic people's republic of)": "KP", "korea (the democratic people’s republic of)": "KP",
+              "democratic people's republic of korea": "KP", "viet nam": "VN", "lao people's democratic republic": "LA",
+              "united states of america": "US", "russian federation": "RU", "iran (islamic republic of)": "IR",
+              "syrian arab republic": "SY", "türkiye": "TR", "turkey": "TR", "moldova (the republic of)": "MD",
+              "tanzania, the united republic of": "TZ", "bolivia (plurinational state of)": "BO",
+              "venezuela (bolivarian republic of)": "VE", "taiwan (province of china)": "TW",
+              "united kingdom of great britain and northern ireland": "GB", "czech republic": "CZ",
+              "netherlands (the)": "NL", "philippines (the)": "PH", "united arab emirates (the)": "AE"}
+
+
 def _country_code(v: Any) -> list[str]:
+    """Structured country field (one or more names / ISO2 codes) -> ISO2 list. Exact names first, including names
+    that are ambiguous in free text (Georgia, Jordan, Niger, Turkey)."""
+    global _EXACT_COUNTRY
+    if _EXACT_COUNTRY is None:
+        _EXACT_COUNTRY = {n.lower(): iso2 for iso2, names in geo.ALIASES.items() for n in names}
+        _EXACT_COUNTRY.update(_ISO_NAMES)
     s = str(v or "").strip()
     if len(s) == 2 and s.upper() in geo.NAMES:
         return [s.upper()]
     if s.upper() == "UK":
         return ["GB"]
+    if s.lower() in _EXACT_COUNTRY:
+        return [_EXACT_COUNTRY[s.lower()]]
+    parts = [p.strip().lower() for p in re.split(r"[;|]", s) if p.strip()]
+    if len(parts) > 1 and all(p in _EXACT_COUNTRY for p in parts):
+        return list(dict.fromkeys(_EXACT_COUNTRY[p] for p in parts))
     return countries_in(s)
 
 
@@ -627,45 +650,109 @@ def news_item(feed: dict, it: dict, actors: ActorIndex | None) -> dict | None:
 
 
 IMPORT_COLS = {
-    "date": ("event_date", "date", "start_date", "incident_date", "date_of_attack"),
-    "title": ("title", "event_title", "name", "incident", "target"),
+    "date": ("event_date", "date", "start_date", "incident_date", "date_of_attack", "reported_date"),
+    "title": ("title", "event_title", "name", "incident"),
     "summary": ("description", "summary", "event_description", "notes"),
     "victim": ("organization", "victim", "target", "receiver_name", "affected_organization"),
     "country": ("country", "victim_country", "target_country", "receiver_country"),
     "sector": ("industry", "sector", "target_sector", "receiver_category"),
+    "naics": ("industry_code", "naics", "naics_code"),
     "type": ("event_type", "type", "attack_type", "incident_type", "attack"),
+    "subtype": ("event_subtype", "subtype"),
     "actor": ("actor", "threat_actor", "author", "initiator_name", "sponsor"),
     "actorType": ("actor_type", "actor_category"),
+    "actorCountry": ("actor_country", "initiator_country"),
     "motive": ("motive", "motivation"),
     "url": ("source_url", "url", "link", "source", "reference"),
+    "key": ("slug", "id", "event_id", "incident_id"),
 }
+# University of Maryland Cyber Events Database (cybereventsdatabase.org) codes event_type as
+# Disruptive / Exploitive / Mixed and names the effect in event_subtype.
+CEDB_SUBTYPE = [
+    (re.compile(r"external denial of service", re.I), "DDoS"),
+    (re.compile(r"internal denial of service", re.I), "Outage"),
+    (re.compile(r"data attack", re.I), None),               # destruction / encryption: decided by the text
+    (re.compile(r"message manipulation", re.I), "Intrusion / espionage"),
+    (re.compile(r"exploitation of", re.I), None),           # theft vs espionage: decided by motive and text
+    (re.compile(r"physical attack", re.I), "Outage"),
+]
+IMPACT_COLS = (("magnitude", "Impact"), ("duration", "Duration"), ("scope", "Scope"), ("org_data", "Organisation data"),
+               ("cust_data", "Customer data"), ("ip", "Intellectual property"))
+_UNKNOWN = {"", "undetermined", "unknown", "n/a", "na", "none", "nan", "null", "not available"}
 
 
-def collect_import(name: str, csv_text: str) -> list[dict]:
-    rows = list(csv.DictReader(io.StringIO(csv_text)))
+def _rows_from(text: str, fmt: str) -> list[dict]:
+    if fmt == "json":
+        data = json.loads(text)
+        if isinstance(data, dict):
+            data = next((v for k in ("data", "events", "records", "items", "results") if isinstance(
+                v := data.get(k), list)), [])
+        return [{str(k): ("" if v is None else str(v) if not isinstance(v, (list, dict)) else
+                          "; ".join(map(str, v)) if isinstance(v, list) else json.dumps(v))
+                 for k, v in r.items()} for r in data if isinstance(r, dict)]
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def collect_import(name: str, text: str, fmt: str = "csv") -> list[dict]:
+    rows = _rows_from(text, fmt)
     if not rows:
         return []
-    lower = {c.lower().strip(): c for c in rows[0] if c}
+    keys = {k for r in rows[:50] for k in r if k}
+    lower = {c.lower().strip(): c for c in keys}
     pick = {k: next((lower[c] for c in cands if c in lower), None) for k, cands in IMPORT_COLS.items()}
     if not pick["date"] or not (pick["title"] or pick["summary"] or pick["victim"]):
-        raise SourceError(f"{name}: needs a date column and a title/description/victim column")
+        raise SourceError(f"{name}: needs a date column and a title/description/victim column "
+                          f"(found: {sorted(lower)[:25]})")
     out = []
     for i, r in enumerate(rows):
-        g = lambda k: (r.get(pick[k]) or "").strip() if pick[k] else ""  # noqa: E731
+        def g(k: str) -> str:
+            v = (r.get(pick[k]) or "").strip() if pick[k] else ""
+            return "" if v.lower() in _UNKNOWN else v
         d, dp = _parse_any_date(g("date"))
-        text = " ".join(v for v in r.values() if isinstance(v, str))
-        title = g("title") or g("victim") or g("summary")[:150]
+        text_all = " ".join(v for v in r.values() if isinstance(v, str))
+        victim, sub, motive = g("victim"), g("subtype"), g("motive")
+        title = g("title") or (f"{victim}: {sub}" if victim and sub else victim) or g("summary")[:150]
         typ = g("type")
-        typ = typ if typ in TYPES else classify_type(f"{typ} {text}", "Intrusion / espionage")
-        rec = make(f"import:{name}", f"{i}|{title}|{d}", date_=d, dp=dp, title=title, summary=g("summary"),
-                   victim=g("victim") or None, countries=_country_code(g("country")) or countries_in(text),
-                   sector=classify_sector(g("sector")) or (classify_sector(text)), type_=typ,
-                   actor=g("actor") or None, actor_type=g("actorType") or None, motive=g("motive") or None,
-                   cves=cves_in(text), status="reported",
+        if typ not in TYPES:
+            mapped = None
+            for rx, t in CEDB_SUBTYPE:
+                if sub and rx.search(sub):
+                    mapped = t
+                    break
+            if mapped is None:
+                if re.search(r"espionage", motive, re.I):
+                    mapped = classify_type(f"{g('summary')} {g('title')}") if re.search(
+                        r"ransom", text_all, re.I) else "Intrusion / espionage"
+                else:
+                    mapped = classify_type(f"{typ} {sub} {g('summary')} {g('title')}",
+                                           "Outage" if re.search(r"data attack|disruptive", f"{sub} {typ}", re.I)
+                                           else "Data breach")
+            typ = mapped or "Intrusion / espionage"
+            if typ == "Policy / advisory":  # incident datasets record attacks; "arrest" / "warns" in the text
+                typ = "Outage" if re.search(r"data attack|disruptive", f"{sub} {g('type')}", re.I) else "Data breach"
+        naics = g("naics")
+        sector = None if naics == "51" else (naics_sector(naics) if naics else None)
+        if naics == "51":  # NAICS 51 "Information" spans software, telecom and media: decide from the text
+            sector = classify_sector(f"{victim}. {g('summary')}") or "Technology & cloud"
+        if not sector or sector == "Other":
+            sector = classify_sector(g("sector")) or sector or classify_sector(f"{victim}. {g('summary')}")
+        key = g("key") or f"{i}|{title}|{d}"
+        rec = make(f"import:{name}", key, date_=d, dp=dp, title=title, summary=g("summary"),
+                   victim=victim or None, countries=_country_code(g("country")) or countries_in(g("summary")),
+                   sector=sector, type_=typ, actor=g("actor") or None, actor_type=g("actorType") or None,
+                   motive=motive or None, cves=cves_in(text_all), status="reported",
                    sources=[s for s in [_src(name, g("url"))] if s])
         if rec:
             rec["datasets"] = ["import"]
             rec["importFile"] = name
+            ac = _country_code(g("actorCountry"))
+            if ac:
+                rec["actorCountry"] = ac[:1]
+            low = {k.lower(): k for k in r}
+            effect = [f"{label}: {_clean(r[low[c]], 200)}" for c, label in IMPACT_COLS
+                      if c in low and str(r[low[c]]).strip().lower() not in _UNKNOWN]
+            if effect:
+                rec["effect"] = "; ".join(effect)[:600]
             out.append(rec)
     return out
 
@@ -777,7 +864,7 @@ class Correlator:
                     "byCountry": _top(countries), "actors": _top(actors, 10), "byStatus": _top(statuses),
                     "datasets": _top(ds), "recordsExposed": records or None,
                     "samples": [{k: s.get(k) for k in ("id", "date", "title", "victim", "type", "sector", "status",
-                                                       "actor") if s.get(k)}
+                                                       "actor", "effect") if s.get(k)}
                                 | {"url": (s.get("sources") or [{}])[0].get("url")} for s in samples]}
 
         def impact_line(s: dict) -> str:

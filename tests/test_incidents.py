@@ -128,6 +128,28 @@ class Collectors(unittest.TestCase):
         self.assertEqual(rows[0]["type"], "Ransomware")
         self.assertEqual(rows[0]["datasets"], ["import"])
 
+    def test_cedb_export(self):
+        """UMD Cyber Events Database fields (cybereventsdatabase.org methodology page), CSV and JSON."""
+        rows = [{"slug": "e1", "event_date": "2099-03-04", "reported_date": "2099-03-06", "actor": "Undetermined",
+                 "actor_type": "Criminal", "organization": "Example County", "industry_code": "921110",
+                 "industry": "Executive offices", "motive": "Financial", "event_type": "Disruptive",
+                 "event_subtype": "External Denial of Service", "country": "United States of America",
+                 "actor_country": "Undetermined"},
+                {"slug": "e2", "event_date": "2099-04-01", "actor": "APT28", "actor_type": "Nation-State",
+                 "organization": "Example Ministry", "industry_code": "928120", "motive": "Espionage",
+                 "event_type": "Exploitive", "event_subtype": "Exploitation of Application Server",
+                 "country": "Germany", "actor_country": "Russia"}]
+        js = I.collect_import("cedb", json.dumps({"data": rows}), "json")
+        a, b = js
+        self.assertEqual((a["type"], a["sector"], a["title"]), ("DDoS", "Government",
+                                                                "Example County: External Denial of Service"))
+        self.assertNotIn("actor", a)  # "Undetermined" is not an actor
+        self.assertEqual((b["type"], b["sector"], b["actor"], b.get("actorCountry")),
+                         ("Intrusion / espionage", "Defense & intelligence", "APT28", ["RU"]))
+        hdr = list(rows[0])
+        csv_text = ",".join(hdr) + "\n" + "\n".join(",".join(r.get(h, "") for h in hdr) for r in rows)
+        self.assertEqual([r["id"] for r in I.collect_import("cedb", csv_text)], [r["id"] for r in js])
+
     def test_untrusted_text_is_plain(self):
         r = I.make("news", "k", date_="2099-01-01", dp="day", title="<script>x</script>Breach at Foo",
                    sources=[{"publisher": "p", "url": "javascript:alert(1)"}])
