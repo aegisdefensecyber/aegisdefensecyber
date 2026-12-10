@@ -134,5 +134,84 @@
       }))
     ])]), el("p", { cls: "gi-sub", text: "Earlier entries and corrections are preserved; nothing is silently overwritten." })]));
     box.appendChild(el("footer", { cls: "doc-foot" }, [el("span", { text: "AEGIS Global Intelligence | " + r.id }), el("a", { href: "../", text: "Back to dashboard" })]));
+    oneSheet(r);
+  }
+
+  /* ---------- One-sheet report: a condensed, single-page print/PDF layout of this assessment ----------
+     Printing the page (button, ?print=1 or the browser's own Print) produces one US Letter sheet.
+     Long text is shortened at a word boundary and marked "…"; the footer points to the full assessment. */
+  var PAGE_H = 960; // 10in of printable height (Letter, 0.5in margins) in CSS px
+  function cut(s, n) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if (s.length <= n) return s;
+    var t = s.slice(0, n), dot = t.lastIndexOf(". ");
+    return dot > n * 0.6 ? t.slice(0, dot + 1) + " …" : t.replace(/\s+\S*$/, "") + " …";
+  }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  function oneSheet(r) {
+    var old = document.getElementById("gi-onesheet"); if (old) old.remove();
+    var url = location.origin + location.pathname + "?id=" + encodeURIComponent(r.id);
+    var printed = new Date().toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" });
+    function col(title, items, empty) {
+      return el("div", { cls: "os-col" }, [el("h3", { text: title }), items.length ? el("ul", null, items) : el("p", { cls: "os-muted", text: empty })]);
+    }
+    function claimLi(c, n) { return el("li", null, [cut(c.text, 230) + (c.attributed_to ? " (" + c.attributed_to + ")" : ""), el("span", { cls: "os-ref", text: " " + c.sources.map(function (i) { return "[" + (i + 1) + "]"; }).join("") })]); }
+    var facts = r.confirmed_facts.slice(0, 4).map(function (c) { return claimLi(c); });
+    var claims = r.reported_claims.slice(0, 3).map(function (c) { return claimLi(c); });
+    var more = function (all, shown) { return all > shown ? el("li", { cls: "os-muted", text: (all - shown) + " more in the full assessment" }) : null; };
+    if (r.confirmed_facts.length > 4) facts.push(more(r.confirmed_facts.length, 4));
+    if (r.reported_claims.length > 3) claims.push(more(r.reported_claims.length, 3));
+    var watch = r.reassessment_triggers.slice(0, 3).map(function (t) { return el("li", { text: cut(t, 160) }); });
+    var unknown = r.unknowns.slice(0, 3).map(function (t) { return el("li", { text: cut(t, 160) }); });
+    var meta = [["Priority", PRI_LABEL[r.priority] || r.priority], ["Evidence", r.evidence_status], ["Trend", r.trend || "Unknown"],
+      ["Location", r.location || r.countries.join(", ")], ["Event date", fmt(r.event_date)], ["Last verified", fmt(r.last_verified)]];
+    var sheet = el("article", { id: "gi-onesheet", cls: "os", "aria-hidden": "true" }, [
+      el("header", { cls: "os-band" }, [el("span", { cls: "os-brand", text: "AEGIS Global Intelligence · One-Sheet Report" }), el("span", { text: r.id + " · Printed " + printed })]),
+      r.demo ? el("p", { cls: "os-demo", text: "DEMONSTRATION DATA: fictional record, not real intelligence." }) : null,
+      el("p", { cls: "os-kick", text: (r.record_type === "signal" ? "Emerging security signal" : "Global intelligence assessment") + " · " + r.primary_category + " · " + r.regions.join(", ") }),
+      el("h1", { cls: "os-title", text: r.title }),
+      el("dl", { cls: "os-meta" }, meta.map(function (m) {
+        return el("div", { cls: m[0] === "Priority" ? "os-pri " + r.priority : null }, [el("dt", { text: m[0] }), el("dd", { text: m[1] })]);
+      })),
+      el("section", { cls: "os-bl" }, [el("h2", { text: "Bottom line (AEGIS assessment)" }), el("p", { text: cut(String(r.priority_rationale || "Not established.").replace(/^[A-Z]+:\s*/, ""), 320) })]),
+      el("section", null, [el("h2", { text: "Executive summary" }), el("p", { text: cut(r.summary, 720) })]),
+      r.record_type === "signal" ? el("section", null, [el("h2", { text: "Observed action" }), el("p", { text: cut(r.observed_action, 300) })]) : null,
+      el("div", { cls: "os-2" }, [col("Confirmed facts", facts, "None confirmed to AEGIS's standard yet."), col("Reported allegations (unverified)", claims, "None recorded.")]),
+      el("section", null, [el("h2", { text: "Impact" }), el("p", { text: cut(r.impact_assessment, 480) })]),
+      el("div", { cls: "os-2" }, [col("What to watch", watch, "No triggers recorded."), col("Uncertainties", unknown, "None recorded.")]),
+      r.threatwatch_cves.length ? el("p", { cls: "os-cves" }, [el("strong", { text: "Related CVEs (ThreatWatch): " }), r.threatwatch_cves.slice(0, 8).join(", ")]) : null,
+      el("section", { cls: "os-src" }, [el("h2", { text: "Sources" }), el("ol", null, r.sources.slice(0, 8).map(function (s) {
+        return el("li", { text: s.publisher + ": " + cut(s.title, 90) + " (" + (host(s.url) || s.type) + ", " + fmt(s.published) + ")" });
+      }).concat(r.sources.length > 8 ? [el("li", { cls: "os-muted", text: (r.sources.length - 8) + " more sources in the full assessment" })] : []))]),
+      el("footer", { cls: "os-foot" }, [el("span", { text: reviewText(r) + " Condensed for one page; full assessment, sources and update history: " + url }), el("span", { text: "Aegis Cyber Solutions LLC" })])
+    ]);
+    document.body.appendChild(sheet);
+    document.body.classList.add("gi-has-sheet");
+    fit();
+    toolbar(r);
+    if (new URLSearchParams(location.search).get("print") === "1") {
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { fit(); window.print(); }, 150); });
+    }
+  }
+  // Scale the sheet down (never below 70%) if it is taller than one page; measured off-screen at print width.
+  function fit() {
+    var s = document.getElementById("gi-onesheet"); if (!s) return;
+    s.style.zoom = ""; s.classList.add("os-measure");
+    var hgt = s.offsetHeight; s.classList.remove("os-measure");
+    if (hgt > PAGE_H) s.style.zoom = String(Math.max(0.7, Math.floor(PAGE_H / hgt * 100) / 100));
+  }
+  window.addEventListener("beforeprint", fit);
+  function toolbar(r) {
+    if (document.getElementById("gi-print-bar")) return;
+    var full = function (on) { document.body.classList.toggle("gi-print-full", on); };
+    var bar = el("div", { id: "gi-print-bar", cls: "gi-print-bar" }, [
+      el("button", { type: "button", cls: "ax-btn", text: "Print one-page report / Save as PDF" }),
+      el("button", { type: "button", cls: "ax-btn ghost", text: "Print full assessment" })
+    ]);
+    var b = bar.querySelectorAll("button");
+    b[0].addEventListener("click", function () { full(false); fit(); window.print(); });
+    b[1].addEventListener("click", function () { full(true); window.print(); });
+    window.addEventListener("afterprint", function () { full(false); });
+    box.parentNode.insertBefore(bar, box);
   }
 })();

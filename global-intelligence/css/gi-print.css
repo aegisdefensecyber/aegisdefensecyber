@@ -1,0 +1,47 @@
+/* AEGIS Global Intelligence: one-sheet print/PDF report for an assessment (built by js/gi-assessment.js).
+   On screen only the print buttons show; when printing, the one-sheet replaces the page unless
+   "Print full assessment" was chosen (body.gi-print-full). Fixed light colours so dark mode prints cleanly. */
+.gi-print-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+#gi-onesheet { display: none; }
+#gi-onesheet.os-measure { display: block; position: absolute; left: -10000px; top: 0; visibility: hidden; }
+
+.os { width: 7.5in; box-sizing: border-box; background: #fff; color: #0f172a; font: 9.5pt/1.35 Inter, "Segoe UI", Arial, sans-serif; }
+.os * { box-sizing: border-box; }
+.os-band { display: flex; justify-content: space-between; gap: 12px; padding: 5px 9px; background: #0b1f4a; color: #fff; font-size: 7.5pt; letter-spacing: .02em;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.os-brand { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.os-demo { margin: 6px 0 0; padding: 4px 8px; border: 1px solid #b91c1c; color: #b91c1c; font-weight: 700; font-size: 8pt; }
+.os-kick { margin: 9px 0 2px; color: #475569; font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.os-title { margin: 0 0 7px; font-size: 15pt; line-height: 1.2; font-weight: 800; color: #0b1f4a; }
+.os-meta { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 0 8px; border: 1px solid #cbd5e1; }
+.os-meta > div { padding: 3px 6px; border-left: 1px solid #cbd5e1; min-width: 0; }
+.os-meta > div:first-child { border-left: 0; }
+.os-meta dt { font-size: 6.5pt; color: #64748b; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.os-meta dd { margin: 0; font-size: 8.5pt; font-weight: 600; overflow-wrap: anywhere; }
+.os-pri { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.os-pri.CRITICAL { background: #fee2e2; } .os-pri.CRITICAL dd { color: #991b1b; }
+.os-pri.HIGH { background: #ffedd5; } .os-pri.HIGH dd { color: #9a3412; }
+.os-pri.MODERATE { background: #fef9c3; } .os-pri.MODERATE dd { color: #854d0e; }
+.os-pri.LOW { background: #dcfce7; } .os-pri.LOW dd { color: #166534; }
+.os section { margin: 0 0 7px; break-inside: avoid; }
+.os h2, .os h3 { margin: 0 0 2px; font-size: 8pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #1f4e79; }
+.os p { margin: 0; }
+.os-bl { border-left: 3px solid #1f4e79; background: #f0f5fb; padding: 5px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.os-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 7px; }
+.os-col { min-width: 0; }
+.os ul, .os ol { margin: 0; padding-left: 15px; }
+.os li { margin: 0 0 2px; }
+.os-ref { color: #1f4e79; font-size: 7.5pt; white-space: nowrap; }
+.os-muted { color: #64748b; }
+.os-cves { margin: 0 0 7px; font-size: 8.5pt; }
+.os-src li { font-size: 7.5pt; line-height: 1.3; }
+.os-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 5px; border-top: 1px solid #cbd5e1; font-size: 6.5pt; color: #64748b; overflow-wrap: anywhere; }
+
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  .gi-print-bar { display: none !important; }
+  body.gi-has-sheet:not(.gi-print-full) { background: #fff !important; margin: 0; padding: 0; }
+  body.gi-has-sheet:not(.gi-print-full) > *:not(#gi-onesheet) { display: none !important; }
+  body.gi-has-sheet:not(.gi-print-full) #gi-onesheet { display: block; break-inside: avoid; }
+  body.gi-print-full #gi-onesheet { display: none !important; }
+}

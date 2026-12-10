@@ -368,7 +368,7 @@
         LP.appendChild(h("p", { cls: "as-lede" }, sel ?
           [h("strong", { text: base.length + " active assessment" + (base.length === 1 ? "" : "s") }), " name " + ctx.sel + ". Highest priority: " + lv(top[0].priority).t + "."] :
           ["AEGIS is tracking ", h("strong", { text: base.length + " events and signals" }), " across " + Object.keys(countries).length + " countries: " + crit + " critical, " + high + " high. " + base.filter(function (e) { return e.trend === "Escalating"; }).length + " are escalating."]));
-        LP.appendChild(sec("Key developments", h("ul", { cls: "as-list" }, top.slice(0, detailed ? 5 : 3).map(function (e) { return h("li", null, [badge(e.priority), " ", h("a", { href: L.assessment(e.id), text: e.title })]); }))));
+        LP.appendChild(sec("Key developments", h("ul", { cls: "as-list" }, top.slice(0, detailed ? 5 : 3).map(function (e) { return h("li", null, [badge(e.priority), " ", h("a", { href: L.assessment(e.id), text: e.title }), " ", h("a", { cls: "as-print", href: L.assessment(e.id) + "&print=1", title: "Print a one-page report or save it as PDF", "aria-label": "Print one-page report: " + e.title, text: "Print" })]); }))));
         var why = (top[0].priority_rationale || top[0].impact_assessment || "Not established.").replace(/^[A-Z]+:\s*/, "");
         LP.appendChild(sec("Why it matters", h("p", { text: why.charAt(0).toUpperCase() + why.slice(1) })));
         if (detailed) {
