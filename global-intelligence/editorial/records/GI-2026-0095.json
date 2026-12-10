@@ -1,0 +1,142 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-10T23:37:49Z",
+  "last_verified": "2026-12-10T23:37:49Z",
+  "last_substantive_update": "2026-12-10T23:37:49Z",
+  "update_history": [
+    {
+      "date": "2026-12-10T23:37:49Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "id": "GI-2026-0095",
+  "title": "HashiCorp suspends HCP Terraform after unauthorized access, days after malicious activity in its CI systems exposed release credentials",
+  "location": "Global (HashiCorp, United States)",
+  "regions": [
+    "Global",
+    "North America"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-09",
+  "trend": "Escalating",
+  "summary": "HashiCorp suspended its hosted HCP Terraform service on 9 December after finding unauthorized access, and has given no restoration date or said how the attacker got in. The suspension came four days after malicious activity in HashiCorp's continuous integration systems on 5 December, which security firm Aikido says exfiltrated credentials including release-signing and artifact-publishing secrets. HashiCorp says it found no evidence its Signore signing key was stolen and no unauthorized release signing between 4 and 8 December. It has not said whether the two incidents are linked or whether customer secrets or state were accessed.",
+  "impact_assessment": "Observed: a full outage of a widely used infrastructure-as-code service and possible exposure of software supply-chain credentials for Terraform providers, Vault and Packer. Potential: theft of cloud credentials stored in HCP Terraform workspaces, and malicious provider or binary releases if stolen publishing credentials are used before rotation. Organisations that run cloud infrastructure through Terraform face both availability and credential-compromise risk.",
+  "priority_rationale": "HIGH: a breach of a core software supply-chain provider whose hosted service holds cloud credentials for many organisations, with release credentials reportedly exposed.",
+  "confirmed_facts": [
+    {
+      "text": "HashiCorp suspended HCP Terraform on 9 December after identifying unauthorized access, and gave no restoration date.",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "HashiCorp has not disclosed how the attacker accessed HCP Terraform.",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "The suspension followed malicious activity detected in HashiCorp's CI systems on 5 December.",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "HashiCorp said it found no evidence that the Signore signing key was exfiltrated and no unauthorized release signing between 4 and 8 December.",
+      "sources": [
+        1,
+        2
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "Two HashiCorp bot accounts pushed branches to 12 HashiCorp repositories on 5 December, and credentials left the CI/CD environment of at least six repositories, apparently including production release keys, Signore client credentials, an Artifactory token, a Terraform Registry sync token and GitHub tokens.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Aikido Security"
+    },
+    {
+      "text": "None of the exposed credentials had been used to publish anything that Aikido could see, and no malicious code was found in a release.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Aikido Security"
+    },
+    {
+      "text": "Self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad are not affected by the unauthorized access, and releases on releases.hashicorp.com have been verified as authentic.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "HashiCorp (security bulletin HCSEC-2026-64, as reported by Aikido)"
+    },
+    {
+      "text": "Users should temporarily pause automated upgrades, obtain providers through official channels and pin dependencies with .terraform.lock.hcl.",
+      "sources": [
+        2
+      ],
+      "attributed_to": "HashiCorp (as reported by GBHackers)"
+    }
+  ],
+  "international_perspectives": [],
+  "unknowns": [
+    "How the attacker got into HCP Terraform and the CI systems",
+    "Whether customer secrets, variables or state files were accessed",
+    "Whether the two incidents are connected",
+    "Who is responsible"
+  ],
+  "reassessment_triggers": [
+    "Confirmation that customer secrets or state were accessed",
+    "A malicious or unexpected HashiCorp release",
+    "HCP Terraform restoration or a full incident report"
+  ],
+  "monitoring_actions": [
+    "HCP Terraform customers should inventory credentials held in workspaces and be ready to rotate them, and review cloud audit logs for unexpected Terraform credential use",
+    "Pin provider versions, hold automatic upgrades and follow HashiCorp bulletin HCSEC-2026-64"
+  ],
+  "sources": [
+    {
+      "publisher": "Aikido Security",
+      "title": "HashiCorp suspends HCP Terraform after finding unauthorized access",
+      "published": "2026-12-09",
+      "url": "https://www.aikido.dev/blog/hcp-terraform-unauthorized-access",
+      "type": "research",
+      "accessed": "2026-12-10",
+      "region": "Europe"
+    },
+    {
+      "publisher": "Aikido Security",
+      "title": "Stolen HashiCorp release keys put Terraform and Vault users at risk",
+      "published": "2026-12-07",
+      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+      "type": "research",
+      "accessed": "2026-12-10",
+      "region": "Europe"
+    },
+    {
+      "publisher": "GBHackers",
+      "title": "HashiCorp Suspends Terraform Cloud Services Following CI/CD Security Breach and Credential Theft",
+      "published": "2026-12-10",
+      "url": "https://gbhackers.com/hashicorp-suspends-terraform-cloud-services",
+      "type": "news",
+      "accessed": "2026-12-10",
+      "region": "Global"
+    }
+  ]
+}
