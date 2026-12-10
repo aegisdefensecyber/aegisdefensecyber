@@ -54,7 +54,7 @@ KNOWN_PROVIDERS = [
 # Major vendors probed for CSAF via security.txt / well-known locations (cached for a week)
 DISCOVER_DOMAINS = [
     "oracle.com", "sap.com", "broadcom.com", "vmware.com", "paloaltonetworks.com", "fortinet.com",
-    "juniper.net", "ivanti.com", "citrix.com", "cloud.com", "f5.com", "hpe.com", "dell.com", "ibm.com",
+    "juniper.net", "ivanti.com", "citrix.com", "cloud.com", "netscaler.com", "zscaler.com", "f5.com", "hpe.com", "dell.com", "ibm.com",
     "intel.com", "nvidia.com", "adobe.com", "sonicwall.com", "zyxel.com", "atlassian.com", "checkpoint.com",
     "sophos.com", "trendmicro.com", "solarwinds.com", "progress.com", "veeam.com", "netapp.com", "hitachi.com",
     "rockwellautomation.com", "honeywell.com", "phoenixcontact.com", "bosch.com", "mitsubishielectric.com",
@@ -67,10 +67,14 @@ FEEDS = [
     ("cisa_ics", "CISA ICS advisories", "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml", "CISA"),
     ("certcc", "CERT/CC Vulnerability Notes", "https://www.kb.cert.org/vuls/atomfeed/", "CERT/CC"),
     ("canada_cyber", "Canadian Centre for Cyber Security", "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en", "Canadian Centre for Cyber Security"),
+    # CERT-EU covers Citrix / NetScaler bulletins (Citrix has no live RSS or CSAF feed of its own).
+    ("cert_eu", "CERT-EU security advisories", "https://cert.europa.eu/publications/security-advisories-rss", "CERT-EU"),
     ("talos", "Cisco Talos", "https://blog.talosintelligence.com/rss/", "Cisco Talos"),
     ("unit42", "Palo Alto Networks Unit 42", "https://unit42.paloaltonetworks.com/feed/", "Unit 42"),
     ("msft_security_blog", "Microsoft Security Blog", "https://www.microsoft.com/en-us/security/blog/feed/", "Microsoft"),
+    ("zscaler_threatlabz", "Zscaler ThreatLabz research", "https://www.zscaler.com/blogs/feeds/security-research", "Zscaler ThreatLabz"),
     ("zdi", "Zero Day Initiative advisories", "https://www.zerodayinitiative.com/rss/published/", "Trend Micro ZDI"),
+    ("zscaler_trust", "Zscaler Trust security advisories", "https://trust.zscaler.com/rss-feed/advisories", "Zscaler"),
     ("aws_bulletins", "AWS Security Bulletins", "https://aws.amazon.com/security/security-bulletins/rss/feed/", "Amazon Web Services"),
     ("gcp_bulletins", "Google Cloud security bulletins", "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml", "Google Cloud"),
     ("chrome_releases", "Chrome Releases", "https://chromereleases.googleblog.com/feeds/posts/default", "Google"),
