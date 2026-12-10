@@ -1,8 +1,70 @@
 {
   "schemaVersion": 1,
   "date": "2021-02-23",
-  "count": 9,
+  "count": 17,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2021-20257",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An infinite loop flaw was found in the e1000 NIC emulator of the QEMU. This issue occurs while processing transmits (tx) descriptors in process_tx_desc if various descriptor fields are initialized with invalid values. T…",
+      "url": "https://ubuntu.com/security/notices/USN-5010-1",
+      "released": "2021-02-23T00:00:00Z",
+      "updated": "2026-11-24T09:44:52Z",
+      "cves": [
+        "CVE-2021-20257"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 2.0.0+dfsg-2ubuntu1.47+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:2.5+dfsg-5ubuntu10.51+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:2.11+dfsg-1ubuntu7.37",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-27768",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In ImageMagick, there is an outside the range of representable values of type 'unsigned int' at MagickCore/quantum-private.h. This flaw affects ImageMagick versions prior to 7.0.9-0.",
+      "url": "https://ubuntu.com/security/notices/USN-4988-1",
+      "released": "2021-02-23T04:15:00Z",
+      "updated": "2026-11-24T09:44:20Z",
+      "cves": [
+        "CVE-2020-27768"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: imagemagick"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in imagemagick 8:6.8.9.9-7ubuntu5.16+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in imagemagick 8:6.9.7.4+dfsg-16ubuntu6.11",
+          "u": null
+        },
+        {
+          "t": "Fixed in imagemagick 8:6.9.10.23+dfsg-2.1ubuntu11.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
     {
       "id": "SUSE-SU-2021:0549-1",
       "src": "csaf_suse",
@@ -157,6 +219,60 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2021-20226",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free flaw was found in the io_uring in Linux kernel, where a local attacker with a user privilege could cause a denial of service problem on the system The issue results from the lack of validating the exist…",
+      "released": "2021-02-23T17:15:00Z",
+      "updated": "2026-11-24T09:44:52Z",
+      "cves": [
+        "CVE-2021-20226"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-5.3",
+        "Ubuntu: linux-azure-edge",
+        "Ubuntu: linux-gcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-hwe-5.8 5.8.0-34.37~20.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-20230",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in stunnel before 5.57, where it improperly validates client certificates when it is configured to use both redirect and verifyChain options. This flaw allows an attacker with a certificate signed by a …",
+      "url": "https://ubuntu.com/security/notices/USN-6901-1",
+      "released": "2021-02-23T17:15:00Z",
+      "updated": "2026-11-24T09:44:52Z",
+      "cves": [
+        "CVE-2021-20230"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: stunnel4"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in stunnel4 3:5.44-1ubuntu3+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in stunnel4 3:5.56-1ubuntu0.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
       "id": "RHSA-2021:0648",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -206,6 +322,120 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-3405",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in libebml before 1.4.2. A heap overflow bug exists in the implementation of EbmlString::ReadData and EbmlUnicodeString::ReadData in libebml.",
+      "released": "2021-02-23T20:15:00Z",
+      "updated": "2026-11-24T09:44:38Z",
+      "cves": [
+        "CVE-2021-3405"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libebml"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-20194",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "There is a vulnerability in the linux kernel versions higher than 5.2 (if kernel compiled with config params CONFIG_BPF_SYSCALL=y , CONFIG_BPF=y , CONFIG_CGROUPS=y , CONFIG_CGROUP_BPF=y , CONFIG_HARDENED_USERCOPY not se…",
+      "url": "https://ubuntu.com/security/notices/USN-4879-1",
+      "released": "2021-02-23T23:15:00Z",
+      "updated": "2026-11-24T09:44:52Z",
+      "cves": [
+        "CVE-2021-20194"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.4",
+        "Ubuntu: linux-aws-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1043.45~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1044.46~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1041.44~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-3407",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in mupdf 1.18.0. Double free of object during linearization may lead to memory corruption and other potential consequences.",
+      "url": "https://ubuntu.com/security/notices/USN-7825-1",
+      "released": "2021-02-23T23:15:00Z",
+      "updated": "2026-11-24T09:44:38Z",
+      "cves": [
+        "CVE-2021-3407"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mupdf"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mupdf 1.7a-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mupdf 1.12.0+ds1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mupdf 1.16.1+ds1-1ubuntu1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-3410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in libcaca v0.99.beta19. A buffer overflow issue in caca_resize function in libcaca/caca/canvas.c may lead to local execution of arbitrary code in the user context.",
+      "url": "https://ubuntu.com/security/notices/USN-4921-1",
+      "released": "2021-02-23T23:15:00Z",
+      "updated": "2026-11-24T09:44:38Z",
+      "cves": [
+        "CVE-2021-3410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libcaca"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libcaca 0.99.beta18-1ubuntu5.1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libcaca 0.99.beta19-2ubuntu0.16.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libcaca 0.99.beta19-2ubuntu0.18.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "AZL-34857",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2021-12-15",
-  "count": 10,
+  "count": 16,
   "items": [
     {
       "id": "RHSA-2021:5140",
@@ -174,6 +174,90 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "SUSE-SU-2021:4096-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for storm",
+      "url": "https://www.suse.com/support/update/announcement/2021/suse-su-20214096-1/",
+      "released": "2021-12-15T10:31:48Z",
+      "updated": "2026-11-15T14:11:13Z",
+      "cves": [
+        "CVE-2021-4104",
+        "CVE-2021-44228"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "HPE Helion OpenStack 8",
+        "SUSE OpenStack Cloud 8",
+        "SUSE OpenStack Cloud Crowbar 8"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "SUSE-SU-2021:4097-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for storm-kit",
+      "url": "https://www.suse.com/support/update/announcement/2021/suse-su-20214097-1/",
+      "released": "2021-12-15T10:32:17Z",
+      "updated": "2026-11-15T14:11:14Z",
+      "cves": [
+        "CVE-2021-4104",
+        "CVE-2021-44228"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE OpenStack Cloud 9",
+        "SUSE OpenStack Cloud Crowbar 9"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "SUSE-SU-2021:4099-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 0 for SLE 15 SP3)",
+      "url": "https://www.suse.com/support/update/announcement/2021/suse-su-20214099-1/",
+      "released": "2021-12-15T11:30:42Z",
+      "updated": "2026-11-15T14:11:15Z",
+      "cves": [
+        "CVE-2021-0941",
+        "CVE-2021-20322"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP3"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
+    },
+    {
       "id": "USN-5194-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -239,6 +323,98 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-0920",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In unix_scm_to_skb of af_unix.c, there is a possible use after free bug due to a race condition. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed f…",
+      "url": "https://ubuntu.com/security/notices/USN-5361-1",
+      "released": "2021-12-15T19:15:00Z",
+      "updated": "2026-11-24T09:44:34Z",
+      "cves": [
+        "CVE-2021-0920"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.4"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1103.108",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1124.137~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-223.256~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-0929",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In ion_dma_buf_end_cpu_access and related functions of ion.c, there is a possible way to corrupt memory due to a use after free. This could lead to local escalation of privilege with no additional execution privileges n…",
+      "released": "2021-12-15T19:15:00Z",
+      "updated": "2026-11-24T09:44:34Z",
+      "cves": [
+        "CVE-2021-0929"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-azure",
+        "Ubuntu: linux-azure-5.3",
+        "Ubuntu: linux-azure-edge",
+        "Ubuntu: linux-gcp"
+      ],
+      "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-1048",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In ep_loop_check_proc of eventpoll.c, there is a possible way to corrupt memory due to a use after free. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction …",
+      "released": "2021-12-15T19:15:00Z",
+      "updated": "2026-11-24T09:44:35Z",
+      "cves": [
+        "CVE-2021-1048"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.8",
+        "Ubuntu: linux-aws-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1100.111~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1088.93~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1100.111~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     },
     {
       "id": "RHSA-2021:5148",

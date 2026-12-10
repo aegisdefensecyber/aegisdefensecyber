@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-02-27",
-  "count": 8,
+  "count": 11,
   "items": [
     {
       "id": "RHSA-2024:0979",
@@ -32,6 +32,37 @@
       ],
       "lang": "en",
       "seen": "2026-12-01"
+    },
+    {
+      "id": "RHSA-2024:0982",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: unbound security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:0982",
+      "released": "2024-02-27T00:30:59Z",
+      "updated": "2026-11-26T17:14:16Z",
+      "cves": [
+        "CVE-2023-50387",
+        "CVE-2023-50868"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2024:0982"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
     },
     {
       "id": "USN-6661-1",
@@ -194,6 +225,44 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2024:0999",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:0999",
+      "released": "2024-02-27T14:38:47Z",
+      "updated": "2026-11-26T17:14:16Z",
+      "cves": [
+        "CVE-2023-3609",
+        "CVE-2023-4921",
+        "CVE-2023-42753",
+        "CVE-2023-45871"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server AUS (v. 7.7)",
+        "Red Hat Enterprise Linux Server Optional AUS (v. 7.7)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:0999"
+        },
+        {
+          "t": "To mitigate this issue, prevent module cls_u32 from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to …",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is to skip loading the affected module sch_qfq onto the system until we have a fix available. This can be done by a blacklist mechani…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-09"
+    },
+    {
       "id": "USN-6664-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -246,6 +315,41 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2020-36777",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: media: dvbdev: Fix memory leak in dvb_media_device_free() dvb_media_device_free() is leaking memory. Free `dvbdev->adapter->conn` before setting it to …",
+      "released": "2024-02-27T19:04:00Z",
+      "updated": "2026-11-24T09:44:30Z",
+      "cves": [
+        "CVE-2020-36777"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1121.134~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1109.116~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1121.134~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-09"
     }
   ]
 }
