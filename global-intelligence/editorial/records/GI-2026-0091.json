@@ -1,0 +1,180 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-10T11:36:09Z",
+  "last_verified": "2026-12-10T11:36:09Z",
+  "last_substantive_update": "2026-12-10T11:36:09Z",
+  "update_history": [
+    {
+      "date": "2026-12-10T11:36:09Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [
+    "CVE-2026-142748"
+  ],
+  "id": "GI-2026-0091",
+  "title": "Critical 'NemesIIS' Microsoft .NET Framework flaw exploited within hours of patch; Australia's ASD and UK NCSC confirm active attacks",
+  "location": "Global (Australia, United Kingdom, United States)",
+  "regions": [
+    "Global",
+    "Asia-Pacific",
+    "Europe",
+    "North America"
+  ],
+  "countries": [
+    "Australia",
+    "United Kingdom",
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure",
+    "AI"
+  ],
+  "priority": "CRITICAL",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-09",
+  "trend": "Escalating",
+  "summary": "A critical remote code execution flaw in Microsoft's .NET Framework, CVE-2026-142748 and nicknamed NemesIIS, is being mass-exploited after Microsoft patched it in its December updates on 8 December (US time). The flaw lets an unauthenticated attacker run code on ASP.NET applications hosted on IIS with a crafted web request, putting Exchange, SharePoint and many custom web applications at risk. It was found by Searchlight Cyber researcher Adam Kues with help from OpenAI models. Australia's ASD's ACSC says it is aware of active exploitation of Australian organisations, the UK NCSC has confirmed active exploitation, and CISA has added it to its Known Exploited Vulnerabilities catalogue. Huntress saw more than 1,500 servers hit within about a day of the patch. No victim has been publicly linked to the flaw, and nothing yet ties it to the wave of breaches at Australian companies this week.",
+  "impact_assessment": "Observed: rapid, large-scale exploitation of a pre-authentication web-server flaw, with webshells, cryptominers, credential theft and Cobalt Strike reported on compromised servers, and government agencies in Australia, the UK and the US issuing urgent warnings. Potential: follow-on ransomware and data theft at organisations that patched late or not at all; persistent access on servers compromised before patching, since patching does not remove an intruder; continued exposure on Windows Server 2012 and 2012 R2, which reportedly have no fix. Organisations should patch and restart affected servers, rotate ASP.NET machine keys and hunt for signs of compromise.",
+  "priority_rationale": "CRITICAL: an unauthenticated remote code execution flaw rated 9.8 in widely deployed Microsoft web infrastructure, confirmed exploited by three national cyber agencies, with millions of exposed servers.",
+  "confirmed_facts": [
+    {
+      "text": "CVE-2026-142748, nicknamed NemesIIS, is a critical flaw rated 9.8 under CVSS 3.1 that lets an unauthenticated attacker execute code on ASP.NET applications running on .NET Framework under IIS through a crafted web request.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Microsoft fixed the flaw in its December security updates, released on 8 December US time (9 December in Australia).",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Adam Kues of Searchlight Cyber discovered the flaw with help from OpenAI models and reported it to Microsoft on 2 December.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Australia's ASD's ACSC said it is aware of active exploitation of Australian organisations through the vulnerability.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "CISA added the flaw to its Known Exploited Vulnerabilities catalogue, and the UK NCSC has confirmed active exploitation.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Security firm Huntress observed exploitation attempts against more than 1,579 servers across about 1,437 organisations it monitors by 21:00 UTC on 9 December.",
+      "sources": [
+        0,
+        1
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "Windows Server 2012 and 2012 R2 are vulnerable but have not received a fix from Microsoft.",
+      "sources": [
+        0,
+        1
+      ],
+      "attributed_to": "Searchlight Cyber (as reported by iTnews and iTWire)"
+    },
+    {
+      "text": "Attackers have deployed XMRig cryptominers, GodPotato privilege escalation, webshells, Cobalt Strike and NukeRAT and harvested AWS keys and ASP.NET machine keys on compromised servers.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Security vendors including ThreatLocker and Huntress (as reported by iTWire)"
+    },
+    {
+      "text": "About 2.2 million internet-facing hosts run IIS, ASP.NET, Exchange or SharePoint.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "VulnCheck (as reported by iTnews)"
+    },
+    {
+      "text": "CISA set a 12 December deadline for US federal agencies to remediate the flaw.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "iTWire"
+    },
+    {
+      "text": "Organisations should rotate ASP.NET machine keys after patching.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Mandiant's Charles Carmakal (as reported by iTWire)"
+    },
+    {
+      "text": "In the current threat environment, Australian organisations should prioritise system security over system availability.",
+      "sources": [
+        2
+      ],
+      "attributed_to": "ASD spokesperson (to The Nightly)"
+    }
+  ],
+  "international_perspectives": [],
+  "unknowns": [
+    "Which organisations have been compromised through the flaw",
+    "Whether any of this week's Australian corporate breaches involved NemesIIS",
+    "Whether Microsoft will issue a fix for Windows Server 2012 and 2012 R2",
+    "Which threat actors, criminal or state, are exploiting it"
+  ],
+  "reassessment_triggers": [
+    "A named organisation confirms compromise through CVE-2026-142748",
+    "Ransomware groups observed using the flaw",
+    "Microsoft releases guidance or fixes for unsupported Windows Server versions",
+    "Joint government advisory with indicators of compromise"
+  ],
+  "monitoring_actions": [
+    "Patch and restart all IIS servers running ASP.NET on .NET Framework, including Exchange and SharePoint, and update third-party ASP.NET products",
+    "Review web and process logs for exploitation since 8 December, rotate ASP.NET machine keys, and isolate unpatchable Windows Server 2012 systems"
+  ],
+  "sources": [
+    {
+      "publisher": "iTnews",
+      "title": "\"NemesIIS\" Microsoft web server flaw found by Melbourne researcher under rapid attack",
+      "published": "2026-12-10",
+      "url": "https://www.itnews.com.au/news/nemesiis-microsoft-web-server-flaw-found-by-melbourne-researcher-under-rapid-attack-631027",
+      "type": "news",
+      "accessed": "2026-12-10",
+      "region": "Asia-Pacific"
+    },
+    {
+      "publisher": "iTWire",
+      "title": "ASD's ACSC, the patch-now people, has issued a new statement as hackers hit Australian .NET servers",
+      "published": "2026-12-10",
+      "url": "https://itwire.com/business-it-news/security/asds-acsc-the-patch-now-people-has-issued-a-new-statement-as-hackers-hit-australian-net-servers",
+      "type": "news",
+      "accessed": "2026-12-10",
+      "region": "Asia-Pacific"
+    },
+    {
+      "publisher": "The Nightly",
+      "title": "Australia's major companies urged to put security first amid cyber attack crisis",
+      "published": "2026-12-10",
+      "url": "https://thenightly.com.au/australia/australias-major-companies-urged-to-put-security-first-amid-cyber-attack-crisis--c-23280832",
+      "type": "news",
+      "accessed": "2026-12-10",
+      "region": "Asia-Pacific"
+    }
+  ]
+}
