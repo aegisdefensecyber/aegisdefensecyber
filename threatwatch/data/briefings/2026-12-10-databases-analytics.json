@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ELEVATED",
+  "title": "Public PoC listed for MongoDB authorization bypass CVE-2026-82067 - Threat Intelligence Update",
+  "headline": "A GitHub PoC repository appeared on 2026-12-08 for MongoDB Server CVE-2026-82067, where a case-sensitivity flaw in config validation can leave authorization disabled at startup, letting unauthenticated network users run admin operations. Fixed in 7.0.41, 8.0.30 and 8.3.9; no exploitation reported.",
+  "summary": "The flaw was disclosed in September 2026. CSA Singapore (AL-2026-122) lists affected 7.0 before 7.0.41, 8.0 before 8.0.30 and 8.3 before 8.3.9 and reports no exploitation. The new repository is unvetted. Exposure depends on the specific configuration condition and network reachability of the database.",
+  "changes": [
+    "2026-12-10 00:10 UTC: first PoC listing for CVE-2026-82067 (eed2b46f5672; GitHub marcosRMH, 2026-12-08, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-82067, CVSS 4.0 9.2 (MongoDB CNA; AEGIS record lastModified 2026-09-16); CSA Singapore gives CVSS 3.1 8.1."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, when the configuration condition leaves authorization disabled."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary administrative operations on the database."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One unvetted GitHub repository (2026-12-08)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS 2026.12.09). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0031, 25.7th percentile (AEGIS EPSS 2026-12-09)."
+    ],
+    [
+      "Patch availability / priority",
+      "7.0.41, 8.0.30, 8.3.9 (CSA Singapore; MongoDB SERVER-131229 not opened). Priority: within 30 days, sooner if reachable from untrusted networks."
+    ]
+  ],
+  "affected": [
+    [
+      "Self-managed MongoDB Server 7.0, 8.0, 8.3",
+      "Unauthenticated admin access if authorization silently stays off"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade MongoDB to 7.0.41, 8.0.30 or 8.3.9 or later, and verify authorization is enabled at runtime (db.adminCommand getCmdLineOpts).",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Ensure MongoDB ports are not reachable from untrusted networks.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "September 2026"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "MongoDB's own issue page was not opened; versions are from CSA Singapore. The PoC repository was not reviewed.",
+  "judgment": "Confirmed: fixed versions exist (per CSA Singapore). Not confirmed: whether the PoC works; no exploitation is reported.",
+  "sources": [
+    {
+      "title": "MongoDB SERVER-131229 (vendor issue; not opened)",
+      "url": "https://jira.mongodb.org/browse/SERVER-131229"
+    },
+    {
+      "title": "CSA Singapore AL-2026-122: High-severity vulnerability in MongoDB Server (2026-09-15, updated 2026-12-09)",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-122/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-82067",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-82067"
+    }
+  ],
+  "alertIds": [
+    "eed2b46f5672"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

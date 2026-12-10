@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "EMERGENCY",
+  "title": "Linux kernel BPF reuseport CVE-2026-52910 added to CISA KEV; two new unvetted kernel PoC listings - Threat Intelligence Update",
+  "headline": "CISA added Linux kernel CVE-2026-52910 (BPF reuseport use-after-free, local, CVSS 7.8) to KEV on 2026-12-09 with a 2026-12-12 due date. No exploitation details are public in sources read and Red Hat rates it Moderate. AEGIS also listed unvetted PoCs for CVE-2026-143152 and CVE-2026-23274.",
+  "summary": "CVE-2026-52910 is a race in which a detached reuseport cBPF program is freed without waiting for RCU readers, causing use-after-free when UDP traffic hits the group. It needs local access; Red Hat rates it Moderate (6.4) because eBPF is root-only on RHEL. Fixed in kernel stable updates (AEGIS lists fixed ranges such as 6.6.143, 6.12.94, 6.18.36, 7.0.13). Crash PoCs date from July and September 2026. The KEV listing is the only exploitation evidence; reporting summarised by ZeroHour calls exploitation unconfirmed. The other two alerts are weak: the CVE-2026-23274 AEGIS record carries a mismatched description and a 10.0 score from a Siemens advisory, and the CVE-2026-143152 repository's 'LPE' name does not match the TCP FIN coalescing flaw in the record.",
+  "changes": [
+    "2026-12-09: CISA KEV addition of CVE-2026-52910, due 2026-12-12 (AEGIS KEV data, catalog 2026.12.09; alert a2bc4ef05f50 logged 2026-12-10 00:10 UTC).",
+    "2026-12-10 00:10 UTC: first PoC listings for CVE-2026-143152 (95ab277858e9; GitHub CaptainAI-Labs, 2026-12-09) and CVE-2026-23274 (6524d66b8189; an analysis repository, 2026-12-09), both unvetted."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-52910: 7.8 (kernel CNA, AEGIS record lastModified 2026-12-10); Red Hat 6.4 Moderate. CVE-2026-143152: 9.8 (AEGIS, 2026-12-06). CVE-2026-23274: AEGIS shows 10.0 'Siemens advisory' with description 'CVE-2021-4189', a record error."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-52910: local, low privileges where unprivileged BPF is allowed; root-only eBPF on RHEL (Red Hat)."
+    ],
+    [
+      "Potential impact",
+      "Kernel memory corruption; possible local privilege escalation or crash."
+    ],
+    [
+      "Exploitation attempts",
+      "None described in sources read beyond the KEV listing."
+    ],
+    [
+      "Successful compromise",
+      "Not publicly confirmed; KEV listing only."
+    ],
+    [
+      "Public PoC / exploit",
+      "Crash PoCs for CVE-2026-52910 (July and September 2026, AEGIS). New unvetted listings for CVE-2026-143152 and CVE-2026-23274."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-52910 on CISA KEV since 2026-12-09, due 2026-12-12. Others not on KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-09: CVE-2026-52910 0.0016 (5th pct); CVE-2026-143152 0.012 (70.2nd); CVE-2026-23274 0.002."
+    ],
+    [
+      "Patch availability / priority",
+      "Kernel stable fixes exist per AEGIS affected ranges; distribution fix status not confirmed (Red Hat product table not read). Priority: patch within days on multi-user and container hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux hosts allowing unprivileged BPF, multi-tenant and container hosts",
+      "Local privilege escalation or crash via BPF reuseport"
+    ],
+    [
+      "Embedded and appliance products on older kernels (Siemens advisories cite CVE-2026-52910)",
+      "Delayed vendor fixes"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Update kernels to a build containing the CVE-2026-52910 fix and reboot; prioritise shared and container hosts.",
+      "By 2026-12-12 (KEV federal due date)"
+    ],
+    [
+      "P2",
+      "Where reboot is delayed, set kernel.unprivileged_bpf_disabled=1.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Treat the CVE-2026-23274 and CVE-2026-143152 PoC alerts as unverified until records are corrected.",
+      "Ongoing (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Watch Red Hat and Debian fix status for CVE-2026-52910"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-06-19; KEV 2026-12-09"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None public beyond KEV"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-52910 on 2026-12-09"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable (rolling stable releases)"
+    ]
+  ],
+  "limitations": "The CISA alert was blocked by this run's fetch controls; KEV fields are from AEGIS KEV data. The Red Hat page's per-product fix table did not load. PoC repositories were not reviewed. The CVE-2026-23274 record is known to be mismatched.",
+  "judgment": "Confirmed: CVE-2026-52910 is on CISA KEV with a 2026-12-12 due date and fixes exist upstream. Not confirmed: how or where it was exploited. The two new PoC listings rest on unvetted repositories and, for CVE-2026-23274, a faulty record.",
+  "sources": [
+    {
+      "title": "Red Hat: CVE-2026-52910 (rated Moderate)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-52910"
+    },
+    {
+      "title": "CISA: Adds six known exploited vulnerabilities to catalog (2026-12-09; fetch blocked, not read - KEV fields via AEGIS KEV data, catalog 2026.12.09)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "ZeroHour (AI summary of Security Affairs): CISA adds WhatsApp, Linux, .NET, Cisco and F5 flaws to KEV (2026-12-10)",
+      "url": "https://zerohour.day/item/2ceb9cfa19e5e2b3101808e8ee5e7a7c2f6f3dbb"
+    },
+    {
+      "title": "NVD: CVE-2026-52910",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-52910",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-52910"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-143152",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-143152"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-23274",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-23274"
+    }
+  ],
+  "alertIds": [
+    "a2bc4ef05f50",
+    "95ab277858e9",
+    "6524d66b8189"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

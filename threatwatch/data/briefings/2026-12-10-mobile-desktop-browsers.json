@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "AEGIS PoC alerts for three Chrome GPU flaws; none reported exploited - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts for Chrome ANGLE flaws CVE-2026-141736 (fixed 158.0.8127.107) and CVE-2026-148093 (Windows, fixed 159.0.8154.58) and Dawn flaw CVE-2026-76036 (Android, fixed 151.0.7922.169). None is on CISA KEV or reported exploited. Current Chrome builds cover all three.",
+  "summary": "All three are sandbox-escaping code-execution bugs reached via a crafted HTML page (Google descriptions in AEGIS records). The AEGIS records for CVE-2026-141736 and CVE-2026-148093 list no PoC repository, so the alerts could not be traced to a specific exploit; the only listed repository is for CVE-2026-76036 and dates from August 2026. Keeping Chrome auto-update working is sufficient.",
+  "changes": [
+    "2026-12-10 00:10 UTC: PoC alerts for CVE-2026-141736 (f47033b5e621), CVE-2026-148093 (94b3e78d9904) and CVE-2026-76036 (2ab7a939a6f3)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "All 9.6 (Chrome CNA; AEGIS records lastModified 2026-12-09 and 2026-10-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, user must visit a crafted page."
+    ],
+    [
+      "Potential impact",
+      "Code execution outside the browser sandbox."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Only CVE-2026-76036 has a listed repository (2026-08-21, unvetted); the other two alerts have no repository in AEGIS records."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-09: CVE-2026-76036 0.0081; CVE-2026-141736 0.0048; CVE-2026-148093 0.0027."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Chrome 151.0.7922.169 (Android), 158.0.8127.107 and 159.0.8154.58 (Windows) per Google CVE descriptions. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Chrome and Chromium-based browsers on desktop and Android",
+      "Drive-by code execution if unpatched"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed Chrome is at 159.0.8154.58 or later and Chromium-based browsers are current.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Chrome release posts not read this run"
+    ],
+    [
+      "Release date",
+      "Fixes 2026-08 to 2026-12"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Weekly Chrome stable updates"
+    ]
+  ],
+  "limitations": "The Chrome Releases blog was blocked by this run's fetch controls; fixed versions come from the Google-authored CVE descriptions in AEGIS records. The source of the PoC alerts for two CVEs could not be identified.",
+  "judgment": "Confirmed: fixes exist. Not confirmed: any working public exploit or exploitation. Routine browser patching covers these.",
+  "sources": [
+    {
+      "title": "Chrome Releases blog (vendor; blocked this run, not read)",
+      "url": "https://chromereleases.googleblog.com/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141736",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141736"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-148093",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-148093"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-76036",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-76036"
+    }
+  ],
+  "alertIds": [
+    "f47033b5e621",
+    "94b3e78d9904",
+    "2ab7a939a6f3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "PoC listed for Apache Camel netty-http authentication bypass CVE-2026-115689 - Threat Intelligence Update",
+  "headline": "A GitHub PoC repository dated 2026-12-08 was listed for Apache Camel CVE-2026-115689 (camel-netty-http endpoints sharing one security configuration, CVSS 9.1). Fixed in 4.24.0, 4.22.3 and 4.18.6; no exploitation reported.",
+  "summary": "When NettyHttpSecurityConfiguration is set on the camel-netty-http component and endpoints override security settings in their URI, the endpoints share one configuration, which can bypass authentication. Red Hat rates it Important and suggests separate component instances as a mitigation. The PoC is unvetted. Only applications using camel-netty-http with this setup are exposed.",
+  "changes": [
+    "2026-12-10 00:10 UTC: first PoC listing for CVE-2026-115689 (a343e53d5630; GitHub oscerd/CVE-2026-115689, 2026-12-08, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-115689, CVSS 3.1 9.1 (Apache; Red Hat same; AEGIS record lastModified 2026-12-08)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, only with the described component configuration."
+    ],
+    [
+      "Potential impact",
+      "Access to protected Camel HTTP endpoints."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One unvetted GitHub repository."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0065, 52.7th percentile (AEGIS EPSS 2026-12-09)."
+    ],
+    [
+      "Patch availability / priority",
+      "4.24.0, 4.22.3 (LTS), 4.18.6 (LTS) per stack.watch; Apache advisory not opened. Priority: routine-plus."
+    ]
+  ],
+  "affected": [
+    [
+      "Java integration services using Apache Camel camel-netty-http 4.x",
+      "Authentication bypass on HTTP routes"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Camel to 4.24.0, 4.22.3 or 4.18.6, or define separate camel-netty-http component instances per security configuration.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-03"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Apache Camel advisory was not opened; versions come from stack.watch and the CVE description in AEGIS. The PoC repository was not reviewed.",
+  "judgment": "Confirmed: fixes exist. No exploitation is reported; the PoC is unvetted and exposure is configuration-dependent.",
+  "sources": [
+    {
+      "title": "Apache Camel advisory CVE-2026-115689 (vendor advisory; not opened)",
+      "url": "https://camel.apache.org/security/CVE-2026-115689.html"
+    },
+    {
+      "title": "Red Hat: CVE-2026-115689 (Important, CVSS 9.1)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-115689"
+    },
+    {
+      "title": "stack.watch: CVE-2026-115689 affected and fixed Camel versions",
+      "url": "https://stack.watch/vuln/CVE-2026-115689/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115689",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115689"
+    }
+  ],
+  "alertIds": [
+    "a343e53d5630"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

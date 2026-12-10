@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "ELEVATED",
+  "title": "EPSS rises for KEV-listed Acronis Backup plugin flaw CVE-2026-87887 - Threat Intelligence Update",
+  "headline": "EPSS for Acronis Backup plugin CVE-2026-87887 (unauthenticated information disclosure, CVSS 7.5) rose to 0.048. It has been exploited in limited targeted attacks and on CISA KEV since 2026-12-03 (due 2026-12-17). The cPanel plugin 1.9.4 line had no fix when last reported.",
+  "summary": "Nothing new was reported beyond the EPSS rise since the 2026-12-04 briefing. Per Help Net Security quoting Acronis: update the cPanel and WHM plugin 1.9.3 to build 1.9.3.1031; 1.9.4 had no fixed build and Acronis advised downgrading to 1.9.3; Plesk should move to 1.8.12-659.",
+  "changes": [
+    "2026-12-10 00:10 UTC: EPSS jump for CVE-2026-87887 (alert cfe42571dbcd); AEGIS EPSS 2026-12-09 is 0.048 (92.3rd percentile)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-87887, CVSS 3.0 7.5 (Acronis; AEGIS record lastModified 2026-12-04)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction."
+    ],
+    [
+      "Potential impact",
+      "Disclosure of sensitive information from hosting servers."
+    ],
+    [
+      "Exploitation attempts",
+      "Limited, targeted attacks against cPanel and WHM deployments (Acronis, quoted by Help Net Security)."
+    ],
+    [
+      "Successful compromise",
+      "Reported by Acronis; scale not disclosed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2026-12-03, due 2026-12-17 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.048, 92.3rd percentile (AEGIS EPSS 2026-12-09)."
+    ],
+    [
+      "Patch availability / priority",
+      "cPanel plugin 1.9.3.1031; 1.9.4 fix pending (downgrade advised); Plesk 1.8.12-659, as reported from Acronis. Priority: high for hosting providers."
+    ]
+  ],
+  "affected": [
+    [
+      "Acronis Backup plugin for cPanel & WHM and extension for Plesk",
+      "Unauthenticated data exposure on web hosting servers"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm cPanel plugin build 1.9.3.1031 (or downgrade from 1.9.4) and Plesk 1.8.12-659; check Acronis SEC-12645 for a 1.9.4 fix.",
+      "By 2026-12-17 (KEV federal due date)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Watch SEC-12645 for the 1.9.4 fixed build"
+    ],
+    [
+      "Release date",
+      "2026-12-03"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "Limited targeted attacks"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Acronis SEC-12645 was not opened; builds come from Help Net Security quoting Acronis (2026-12-04) and may have changed.",
+  "judgment": "Confirmed: KEV-listed since 2026-12-03 with vendor-reported exploitation. The EPSS rise is a probability signal and adds no new exploitation evidence.",
+  "sources": [
+    {
+      "title": "Acronis SEC-12645 (vendor advisory; not opened)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+    },
+    {
+      "title": "Help Net Security: Attackers exploit new Acronis backup plugin vulnerability CVE-2026-87887 (2026-12-04)",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-87887",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-87887"
+    }
+  ],
+  "alertIds": [
+    "cfe42571dbcd"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

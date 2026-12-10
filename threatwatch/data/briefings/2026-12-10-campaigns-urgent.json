@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "campaigns-urgent",
+  "watchName": "Campaigns & urgent alerts",
+  "priority": "EMERGENCY",
+  "title": "CERT-FR urgent alert on exploited .NET Framework flaw NemesIIS CVE-2026-142748 - Threat Intelligence Update",
+  "headline": "AEGIS ingested CERT-FR alert CERTFR-2026-ALE-020 on Microsoft .NET vulnerability CVE-2026-142748 (NemesIIS), with exploitation reported. It is an unauthenticated code-execution flaw on IIS servers running ASP.NET, fixed on 2026-12-08, added to CISA KEV on 2026-12-09 and under mass exploitation.",
+  "summary": "Both alerts are the same CERT-FR alert (CERTFR-2026-ALE-020) logged twice. The flaw lets one crafted HTTP request run code on IIS servers with ASP.NET on .NET Framework 3.5 to 4.8.1. Huntress counted 1,579 compromised servers in about 1,437 organisations by 2026-12-09 21:00 UTC. Patch with the December 2026 .NET Framework update and restart. Full details are in today's windows-microsoft and confirmed-exploitation briefings.",
+  "changes": [
+    "2026-12-09 23:56 and 2026-12-10 00:10 UTC: CERT-FR urgent alert CERTFR-2026-ALE-020 'Vulnérabilité dans Microsoft .NET', exploitation reported (alerts b285f7270994, 977983e3a65c).",
+    "2026-12-09: CISA KEV addition of CVE-2026-142748, due 2026-12-12 (AEGIS KEV data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-142748, CVSS 3.1 9.8 (Microsoft via NVD; AEGIS record lastModified 2026-12-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, single crafted HTTP request (Arctic Wolf)."
+    ],
+    [
+      "Potential impact",
+      "Code execution on IIS servers; webshells, miners and credential theft observed (Huntress)."
+    ],
+    [
+      "Exploitation attempts",
+      "Mass exploitation since 2026-12-09 (Arctic Wolf, Huntress)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed by Huntress telemetry; no attribution."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes (VulnCheck, Searchlight; GitHub listings in AEGIS, unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2026-12-09, due 2026-12-12. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.092, 95.5th percentile (AEGIS EPSS 2026-12-09)."
+    ],
+    [
+      "Patch availability / priority",
+      "December 2026 .NET Framework update, restart required. Immediate."
+    ]
+  ],
+  "affected": [
+    [
+      "Internet-facing IIS servers running ASP.NET on .NET Framework",
+      "Unauthenticated server takeover"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Patch and restart IIS servers; hunt for compromise as in today's windows-microsoft briefing.",
+      "Today; KEV federal due date 2026-12-12"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CERT-FR and MSRC pages not read this run"
+    ],
+    [
+      "Release date",
+      "Fix 2026-12-08; CERT-FR alert 2026-12-09"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "Ongoing"
+    ],
+    [
+      "KEV additions",
+      "2026-12-09"
+    ],
+    [
+      "Next scheduled vendor release",
+      "January 2027 Patch Tuesday"
+    ]
+  ],
+  "limitations": "The CERT-FR alert, Microsoft advisory and CISA alert were not read (fetch blocked); details come from AEGIS data and Arctic Wolf, Huntress and The Register reporting.",
+  "judgment": "Confirmed: KEV listing and Microsoft fix. Reported by security vendors: mass exploitation with confirmed compromises. The CERT-FR alert itself was not read, so its exact wording is unverified.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-142748 (vendor advisory; fetch blocked this run, not read - details via reporting below)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "title": "Arctic Wolf: NemesIIS CVE-2026-142748 exploited within hours of disclosure (2026-12-09)",
+      "url": "https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/"
+    },
+    {
+      "title": "Huntress: Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET (updated 2026-12-09)",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "title": "The Register: Critical Microsoft NemesIIS bug under widespread attack (2026-12-09)",
+      "url": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-020 (not read this run)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-020/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142748",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142748"
+    }
+  ],
+  "alertIds": [
+    "977983e3a65c",
+    "b285f7270994"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": ".NET Framework NemesIIS CVE-2026-142748 mass-exploited on IIS, added to CISA KEV - Threat Intelligence Update",
+  "headline": "NemesIIS (CVE-2026-142748, CVSS 9.8), an unauthenticated code-execution flaw in ASP.NET on .NET Framework fixed on 2026-12-08, was exploited within hours: Huntress counted 1,579 compromised IIS servers in about 1,437 organisations by 2026-12-09. CISA added it to KEV on 2026-12-09, due 2026-12-12. Patch and restart IIS servers now.",
+  "summary": "A single crafted HTTP request to an IIS server running ASP.NET on .NET Framework 3.5 to 4.8.1 can run code without authentication; Searchlight demonstrated it on a default IIS install (Arctic Wolf). ASP.NET Core and .NET 5+ are not affected. Microsoft released the fix in the 2026-12-08 .NET Framework update; a restart is required. A basic PoC (VulnCheck, 2026-12-08) and full write-up (Searchlight, 2026-12-09) are public. Huntress reports webshells, XMRig miners, NukeRAT, GodPotato escalation to SYSTEM and cloud-credential sweeps on a minority of compromised servers; Mandiant reports machineKey theft (The Register). Also new: a GitHub PoC listing for KEV-listed SharePoint CVE-2026-20963 and EPSS rises above 0.05 for December Patch Tuesday Exchange, SharePoint and Windows OLE CVEs, none reported exploited in AEGIS data.",
+  "changes": [
+    "2026-12-08: Microsoft December 2026 .NET Framework security update fixes CVE-2026-142748 (Arctic Wolf, Huntress).",
+    "2026-12-09: exploitation from about 07:00 UTC after a public exploit request (Arctic Wolf); Huntress counts 1,579 compromised servers by 21:00 UTC.",
+    "2026-12-09: CISA KEV addition of CVE-2026-142748, due 2026-12-12 (AEGIS KEV data, catalog 2026.12.09; alert 8a4da1055867 logged 2026-12-10 00:10 UTC).",
+    "2026-12-10 00:10 UTC: PoC listings for CVE-2026-142748 (aface3a27358) and SharePoint CVE-2026-20963 (b8d50c69dc41, unvetted); EPSS jumps for CVE-2026-142748 (5a51c9f07950), Exchange CVE-2026-118158 (e50ddcf30598) and CVE-2026-132575 (dce142f15f6a), Exchange Online CVE-2026-128173 (a0db8c036f09), SharePoint CVE-2026-130196 (978c496c8b3e) and CVE-2026-136562 (dbe1c55729a4), Windows OLE CVE-2026-135353 (14822bc99a10)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-142748: CVSS 3.1 9.8, CWE-94 (Microsoft via NVD; AEGIS record lastModified 2026-12-10). December Exchange, SharePoint and OLE CVEs listed in alerts: 9.8 each (Microsoft, AEGIS records 2026-12-08 to 2026-12-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction; one crafted URL path to any ASP.NET site on a vulnerable IIS server (Arctic Wolf, Huntress)."
+    ],
+    [
+      "Potential impact",
+      "Code execution as the IIS application pool identity; escalation to SYSTEM, webshells, credential and machineKey theft observed (Huntress, The Register)."
+    ],
+    [
+      "Exploitation attempts",
+      "Widespread since 2026-12-09: 34,794 HTTP events across 124 payload families (Arctic Wolf)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed by Huntress and Arctic Wolf telemetry; most hits only probing (whoami), a minority with follow-on malware. No attribution."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: VulnCheck PoC (2026-12-08), Searchlight write-up (2026-12-09), several GitHub repositories (AEGIS, unvetted). New unvetted listing for SharePoint CVE-2026-20963."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-142748 on CISA KEV since 2026-12-09, due 2026-12-12; CVE-2026-20963 since 2026-03-18 (AEGIS KEV data). Not checked on VulnCheck KEV."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-09: CVE-2026-142748 0.092 (95.5th pct); SharePoint CVE-2026-20963 0.784 (99.6th); CVE-2026-130196 0.108 (96.0th); Exchange CVE-2026-118158 and CVE-2026-132575 0.055; OLE CVE-2026-135353 0.056; CVE-2026-136562 0.054; Exchange Online CVE-2026-128173 0.047."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in the 2026-12-08 .NET Framework update; Arctic Wolf (citing Microsoft) lists fixed builds 4.8.9366.0 (4.8.1), 4.8.4813.0 (4.8), 4.7.4152.0 (4.6.2-4.7.2). Restart required. No update listed for Server 2012/2012 R2 (Arctic Wolf). Priority: immediate."
+    ]
+  ],
+  "affected": [
+    [
+      "Internet-facing IIS web servers and portals using ASP.NET on .NET Framework",
+      "Unauthenticated server takeover, webshells, credential theft"
+    ],
+    [
+      "Exchange, SharePoint and other on-premises Microsoft web apps hosted on IIS",
+      "Same platform flaw applies to any ASP.NET site on a vulnerable server (Huntress)"
+    ],
+    [
+      "Windows Server 2012/2012 R2 IIS hosts",
+      "Reported vulnerable by Searchlight with no Microsoft update listed (Arctic Wolf)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install the December 2026 .NET Framework update on all IIS servers, internet-facing first, and restart.",
+      "Today; KEV federal due date 2026-12-12"
+    ],
+    [
+      "P1",
+      "Hunt for compromise: IIS logs with very long or unusual paths, w3wp.exe spawning cmd.exe, whoami.exe or vbc.exe, new .aspx files; isolate and rebuild hits and rotate machine keys and connection strings.",
+      "Today (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Where patching is delayed: WAF rules, restrict IIS egress, stop unused W3SVC; isolate or retire Server 2012 IIS hosts.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Apply the December Exchange and SharePoint updates and confirm CVE-2026-20963 is patched.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC page not readable this run; watch for an exploited flag change and Server 2012 guidance"
+    ],
+    [
+      "Release date",
+      "2026-12-08 (December Patch Tuesday)"
+    ],
+    [
+      "New CVEs",
+      "Related http.sys CVE-2026-145705 (iis2bleed), not seen exploited (Huntress)"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None (9.8)"
+    ],
+    [
+      "Exploitation intelligence",
+      "Ongoing mass exploitation; no named actor"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-142748 on 2026-12-09"
+    ],
+    [
+      "Next scheduled vendor release",
+      "January 2027 Patch Tuesday"
+    ]
+  ],
+  "limitations": "Microsoft's MSRC page and the CISA alert were blocked by this run's fetch controls and were not read; Microsoft's wording, fixed builds and exploitation details come from Arctic Wolf, Huntress and The Register. No KB number was found in sources read. Huntress compromise counts are its own telemetry and its page is internally inconsistent. MSRC entries for the Exchange, SharePoint and OLE CVEs with EPSS rises were not read; their figures are from AEGIS records.",
+  "judgment": "Confirmed: CVE-2026-142748 is on CISA KEV and fixed in the 2026-12-08 update. Reported by Huntress and Arctic Wolf: mass exploitation with over a thousand compromised IIS servers, mostly probing. The EPSS rises on other December CVEs are probability signals only. Treat any unpatched internet-facing IIS server as possibly compromised.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-142748 (vendor advisory; fetch blocked this run, not read - details via reporting below)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "title": "Arctic Wolf: NemesIIS CVE-2026-142748 exploited within hours of disclosure (2026-12-09)",
+      "url": "https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/"
+    },
+    {
+      "title": "Huntress: Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET (updated 2026-12-09)",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "title": "The Register: Critical Microsoft NemesIIS bug under widespread attack (2026-12-09)",
+      "url": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704"
+    },
+    {
+      "title": "CISA: Adds six known exploited vulnerabilities to catalog (2026-12-09; fetch blocked, not read - KEV fields via AEGIS KEV data, catalog 2026.12.09)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142748",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142748"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-20963",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-20963"
+    }
+  ],
+  "alertIds": [
+    "8a4da1055867",
+    "aface3a27358",
+    "b8d50c69dc41",
+    "e50ddcf30598",
+    "a0db8c036f09",
+    "978c496c8b3e",
+    "dce142f15f6a",
+    "14822bc99a10",
+    "dbe1c55729a4",
+    "5a51c9f07950"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "watch": "remote-management",
+  "watchName": "Remote monitoring & support",
+  "priority": "HIGH",
+  "title": "TeamViewer CVSS 10.0 RCE chain CVE-2026-125690 reproduced by researchers, EPSS 7% - Threat Intelligence Update",
+  "headline": "EPSS for TeamViewer CVE-2026-125690, an unauthenticated remote code execution chain (CVSS 10.0) in TeamViewer Remote, Tensor and ONE fixed on 2026-12-07, rose to 0.074. watchTowr reports reproducing it; TeamViewer said there was no indication of exploitation. Update clients now.",
+  "summary": "TeamViewer disclosed the chain on 2026-12-07 after a bug bounty report on 2026-12-04, withholding technical details. It added a server-side measure so affected clients accept only previously connected partners, which it says does not replace the update (The Hacker News, BleepingComputer). watchTowr reproduced the flaw and noted preconditions for targeted exploitation. GitHub repositories listed by AEGIS are scanners and self-assessment tools, not confirmed exploits. Not on CISA KEV.",
+  "changes": [
+    "2026-12-07: TeamViewer bulletin TV-2026-1017 and fixed versions released (The Hacker News, BleepingComputer).",
+    "2026-12-10 00:10 UTC: EPSS jump for CVE-2026-125690 (af7f44e0bc0a); AEGIS EPSS 2026-12-09 is 0.074 (94.7th percentile)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-125690, CVSS 3.1 10.0 (TeamViewer; AEGIS record lastModified 2026-12-08)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction (BleepingComputer)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on endpoints running TeamViewer clients."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; TeamViewer: no indication of exploitation (as quoted by The Hacker News)."
+    ],
+    [
+      "Public PoC / exploit",
+      "No public exploit reported; watchTowr reproduced it privately. AEGIS-listed GitHub repositories are scanners/self-assessment, unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data 2026.12.09). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.074, 94.7th percentile (AEGIS EPSS 2026-12-09)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed versions available for all products (TeamViewer, as described in the CVE); exact version numbers not confirmed from the vendor bulletin. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "TeamViewer Remote, Tensor and ONE clients (DEX, Frontline, Engage not affected per reporting)",
+      "Unauthenticated takeover of managed endpoints"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Update all TeamViewer Remote, Tensor and ONE clients to the fixed versions in TV-2026-1017.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Where an update is not possible, stop TeamViewer services, or block port 5938 on systems that do not need TeamViewer (watchTowr via The Hacker News).",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Watch TV-2026-1017 for technical details release"
+    ],
+    [
+      "Release date",
+      "2026-12-07"
+    ],
+    [
+      "New CVEs",
+      "None"
+    ],
+    [
+      "Affected-version changes",
+      "Not confirmed from vendor"
+    ],
+    [
+      "CVSS changes",
+      "None"
+    ],
+    [
+      "Exploitation intelligence",
+      "None; watch for a public exploit after details are released"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read"
+    ]
+  ],
+  "limitations": "The TeamViewer bulletin was blocked by this run's fetch controls and was not read; fixed version numbers are not given here. Details come from The Hacker News and BleepingComputer. GitHub repositories were not reviewed.",
+  "judgment": "Confirmed: a fix exists and the flaw is critical and unauthenticated. Reported: independent reproduction by watchTowr. No exploitation is reported, but full details will be released once customers update, so patch ahead of that.",
+  "sources": [
+    {
+      "title": "TeamViewer TV-2026-1017 (vendor bulletin; fetch blocked this run, not read - details via reporting below)",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    },
+    {
+      "title": "The Hacker News: TeamViewer warns of critical CVSS 10.0 flaw (2026-12-07)",
+      "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+      "title": "BleepingComputer: TeamViewer urges customers to patch max severity RCE chain (2026-12-07)",
+      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-125690",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-125690"
+    }
+  ],
+  "alertIds": [
+    "af7f44e0bc0a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-10T12:52:43Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
