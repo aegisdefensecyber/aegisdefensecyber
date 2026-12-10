@@ -1,8 +1,66 @@
 {
   "schemaVersion": 1,
   "date": "2021-07-21",
-  "count": 81,
+  "count": 88,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2021-22924",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libcurl keeps previously used connections in a connection pool for subsequenttransfers to reuse, if one of them matches the setup.Due to errors in the logic, the config matching function did not take 'issuercert' into a…",
+      "url": "https://ubuntu.com/security/notices/USN-5021-1",
+      "released": "2021-07-21T00:00:00Z",
+      "updated": "2026-11-24T09:44:57Z",
+      "cves": [
+        "CVE-2021-22924"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: curl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in curl 7.58.0-2ubuntu3.14",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.68.0-1ubuntu2.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-22925",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "curl supports the `-t` command line option, known as `CURLOPT_TELNETOPTIONS`in libcurl. This rarely used option is used to send variable=content pairs toTELNET servers.Due to flaw in the option parser for sending `NEW_E…",
+      "url": "https://ubuntu.com/security/notices/USN-5021-1",
+      "released": "2021-07-21T00:00:00Z",
+      "updated": "2026-11-24T09:44:57Z",
+      "cves": [
+        "CVE-2021-22925"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: curl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in curl 7.35.0-1ubuntu2.20+esm14",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.47.0-1ubuntu2.19+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.58.0-2ubuntu3.14",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
     {
       "id": "RHSA-2021:2731",
       "src": "csaf_redhat",
@@ -268,6 +326,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-23409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The package github.com/pires/go-proxyproto before 0.6.0 are vulnerable to Denial of Service (DoS) via creating connections without the proxy protocol header.",
+      "released": "2021-07-21T07:15:00Z",
+      "updated": "2026-11-24T09:44:57Z",
+      "cves": [
+        "CVE-2021-23409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-pires-go-proxyproto"
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "SUSE-SU-2021:2421-1",
@@ -1130,6 +1204,22 @@
         "Ubuntu: mupdf"
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-22145",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A memory disclosure vulnerability was identified in Elasticsearch 7.10.0 to 7.13.3 error reporting. A user with the ability to submit arbitrary queries to Elasticsearch could submit a malformed query that would result i…",
+      "released": "2021-07-21T15:15:00Z",
+      "updated": "2026-11-24T09:44:56Z",
+      "cves": [
+        "CVE-2021-22145"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: elasticsearch"
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "UBUNTU-CVE-2021-2339",
@@ -2289,6 +2379,42 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "UBUNTU-CVE-2021-37159",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "hso_free_net_device in drivers/net/usb/hso.c in the Linux kernel through 5.13.4 calls unregister_netdev without checking for the NETREG_REGISTERED state, leading to a use-after-free and a double free.",
+      "url": "https://ubuntu.com/security/notices/USN-5092-1",
+      "released": "2021-07-21T15:16:00Z",
+      "updated": "2026-11-24T09:45:15Z",
+      "cves": [
+        "CVE-2021-37159"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.4"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-199.250",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1103.108",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1127.140~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "openSUSE-SU-2021:1073-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -2501,6 +2627,37 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2021-32761",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Redis is an in-memory database that persists on disk. A vulnerability involving out-of-bounds read and integer overflow to buffer overflow exists starting with version 2.2 and prior to versions 5.0.13, 6.0.15, and 6.2.5…",
+      "url": "https://ubuntu.com/security/notices/USN-5221-1",
+      "released": "2021-07-21T21:15:00Z",
+      "updated": "2026-11-24T09:45:09Z",
+      "cves": [
+        "CVE-2021-32761"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: redis"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in redis 2:2.8.4-2ubuntu0.2+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in redis 2:3.0.6-1ubuntu0.4+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in redis 5:4.0.9-1ubuntu0.2+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "WID-SEC-W-2022-1357",
       "src": "csaf_certbund",
       "vendor": "Debian",
@@ -2520,6 +2677,33 @@
       ],
       "lang": "de",
       "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-37220",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MuPDF through 1.18.1 has an out-of-bounds write because the cached color converter does not properly consider the maximum key size of a hash table. This can, for example, be seen with crafted \"mutool draw\" input.",
+      "url": "https://ubuntu.com/security/notices/USN-7825-1",
+      "released": "2021-07-21T22:15:00Z",
+      "updated": "2026-11-24T09:45:15Z",
+      "cves": [
+        "CVE-2021-37220"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mupdf"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mupdf 1.12.0+ds1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mupdf 1.16.1+ds1-1ubuntu1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     }
   ]
 }
