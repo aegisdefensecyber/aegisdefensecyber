@@ -1,7 +1,203 @@
 {
  "demo": false,
- "generated_at": "2026-12-09T23:55:23.757596Z",
+ "generated_at": "2026-12-10T11:37:47.890406Z",
  "records": [
+  {
+   "id": "GI-2026-0091",
+   "demo": false,
+   "record_type": "event",
+   "title": "Critical 'NemesIIS' Microsoft .NET Framework flaw exploited within hours of patch; Australia's ASD and UK NCSC confirm active attacks",
+   "location": "Global (Australia, United Kingdom, United States)",
+   "regions": [
+    "Global",
+    "Asia-Pacific",
+    "Europe",
+    "North America"
+   ],
+   "countries": [
+    "Australia",
+    "United Kingdom",
+    "United States"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure",
+    "AI"
+   ],
+   "priority": "CRITICAL",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-09",
+   "published_at": "2026-12-10T11:37:47Z",
+   "last_verified": "2026-12-10T11:37:47Z",
+   "last_substantive_update": "2026-12-10T11:37:47Z",
+   "trend": "Escalating",
+   "summary": "A critical remote code execution flaw in Microsoft's .NET Framework, CVE-2026-142748 and nicknamed NemesIIS, is being mass-exploited after Microsoft patched it in its December updates on 8 December (US time). The flaw lets an unauthenticated attacker run code on ASP.NET applications hosted on IIS with a crafted web request, putting Exchange, SharePoint and many custom web applications at risk. It was found by Searchlight Cyber researcher Adam Kues with help from OpenAI models. Australia's ASD's ACSC says it is aware of active exploitation of Australian organisations, the UK NCSC has confirmed active exploitation, and CISA has added it to its Known Exploited Vulnerabilities catalogue. Huntress saw more than 1,500 servers hit within about a day of the patch. No victim has been publicly linked to the flaw, and nothing yet ties it to the wave of breaches at Australian companies this week.",
+   "confirmed_facts": [
+    {
+     "text": "CVE-2026-142748, nicknamed NemesIIS, is a critical flaw rated 9.8 under CVSS 3.1 that lets an unauthenticated attacker execute code on ASP.NET applications running on .NET Framework under IIS through a crafted web request.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Microsoft fixed the flaw in its December security updates, released on 8 December US time (9 December in Australia).",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Adam Kues of Searchlight Cyber discovered the flaw with help from OpenAI models and reported it to Microsoft on 2 December.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Australia's ASD's ACSC said it is aware of active exploitation of Australian organisations through the vulnerability.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "CISA added the flaw to its Known Exploited Vulnerabilities catalogue, and the UK NCSC has confirmed active exploitation.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Security firm Huntress observed exploitation attempts against more than 1,579 servers across about 1,437 organisations it monitors by 21:00 UTC on 9 December.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Windows Server 2012 and 2012 R2 are vulnerable but have not received a fix from Microsoft.",
+     "sources": [
+      0,
+      1
+     ],
+     "attributed_to": "Searchlight Cyber (as reported by iTnews and iTWire)"
+    },
+    {
+     "text": "Attackers have deployed XMRig cryptominers, GodPotato privilege escalation, webshells, Cobalt Strike and NukeRAT and harvested AWS keys and ASP.NET machine keys on compromised servers.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Security vendors including ThreatLocker and Huntress (as reported by iTWire)"
+    },
+    {
+     "text": "About 2.2 million internet-facing hosts run IIS, ASP.NET, Exchange or SharePoint.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "VulnCheck (as reported by iTnews)"
+    },
+    {
+     "text": "CISA set a 12 December deadline for US federal agencies to remediate the flaw.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "iTWire"
+    },
+    {
+     "text": "Organisations should rotate ASP.NET machine keys after patching.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Mandiant's Charles Carmakal (as reported by iTWire)"
+    },
+    {
+     "text": "In the current threat environment, Australian organisations should prioritise system security over system availability.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "ASD spokesperson (to The Nightly)"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Observed: rapid, large-scale exploitation of a pre-authentication web-server flaw, with webshells, cryptominers, credential theft and Cobalt Strike reported on compromised servers, and government agencies in Australia, the UK and the US issuing urgent warnings. Potential: follow-on ransomware and data theft at organisations that patched late or not at all; persistent access on servers compromised before patching, since patching does not remove an intruder; continued exposure on Windows Server 2012 and 2012 R2, which reportedly have no fix. Organisations should patch and restart affected servers, rotate ASP.NET machine keys and hunt for signs of compromise.",
+   "priority_rationale": "CRITICAL: an unauthenticated remote code execution flaw rated 9.8 in widely deployed Microsoft web infrastructure, confirmed exploited by three national cyber agencies, with millions of exposed servers.",
+   "unknowns": [
+    "Which organisations have been compromised through the flaw",
+    "Whether any of this week's Australian corporate breaches involved NemesIIS",
+    "Whether Microsoft will issue a fix for Windows Server 2012 and 2012 R2",
+    "Which threat actors, criminal or state, are exploiting it"
+   ],
+   "reassessment_triggers": [
+    "A named organisation confirms compromise through CVE-2026-142748",
+    "Ransomware groups observed using the flaw",
+    "Microsoft releases guidance or fixes for unsupported Windows Server versions",
+    "Joint government advisory with indicators of compromise"
+   ],
+   "monitoring_actions": [
+    "Patch and restart all IIS servers running ASP.NET on .NET Framework, including Exchange and SharePoint, and update third-party ASP.NET products",
+    "Review web and process logs for exploitation since 8 December, rotate ASP.NET machine keys, and isolate unpatchable Windows Server 2012 systems"
+   ],
+   "sources": [
+    {
+     "publisher": "iTnews",
+     "title": "\"NemesIIS\" Microsoft web server flaw found by Melbourne researcher under rapid attack",
+     "published": "2026-12-10",
+     "url": "https://www.itnews.com.au/news/nemesiis-microsoft-web-server-flaw-found-by-melbourne-researcher-under-rapid-attack-631027",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "iTWire",
+     "title": "ASD's ACSC, the patch-now people, has issued a new statement as hackers hit Australian .NET servers",
+     "published": "2026-12-10",
+     "url": "https://itwire.com/business-it-news/security/asds-acsc-the-patch-now-people-has-issued-a-new-statement-as-hackers-hit-australian-net-servers",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "The Nightly",
+     "title": "Australia's major companies urged to put security first amid cyber attack crisis",
+     "published": "2026-12-10",
+     "url": "https://thenightly.com.au/australia/australias-major-companies-urged-to-put-security-first-amid-cyber-attack-crisis--c-23280832",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-10T11:37:47Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-10T11:37:47Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [
+    "CVE-2026-142748"
+   ],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
   {
    "id": "GI-2026-0001",
    "demo": false,
@@ -184,6 +380,172 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 6
+  },
+  {
+   "id": "GI-2026-0092",
+   "demo": false,
+   "record_type": "event",
+   "title": "Cyberattacks force state unemployment benefit websites offline across the US; Labor Department confirms a criminal investigation",
+   "location": "United States",
+   "regions": [
+    "North America"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-09",
+   "published_at": "2026-12-10T11:37:47Z",
+   "last_verified": "2026-12-10T11:37:47Z",
+   "last_substantive_update": "2026-12-10T11:37:47Z",
+   "trend": "Escalating",
+   "summary": "Unemployment insurance websites in several US states, including New Jersey, Texas, Maryland, Wisconsin, Kansas, South Carolina and South Dakota, were taken offline on 9 December amid what the Washington Post reported as cyberattacks on systems in at least 17 states since 4 December. Maryland's Department of Labor said its BEACON system was offline in response to a cybersecurity incident. A US Department of Labor spokesperson told USA Today there is an open criminal investigation. Reporting describes a spike in claims carrying deceased-claimant indicators and unusual changes to claimants' banking and email details. No attacker has been named and the method has not been disclosed.",
+   "confirmed_facts": [
+    {
+     "text": "Unemployment benefit websites in New Jersey, Texas, Maryland, Wisconsin, Kansas, South Carolina and South Dakota were offline or suspended on 9 December.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Maryland's Department of Labor said its BEACON unemployment system was temporarily offline in response to a cybersecurity incident.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The Washington Post reported that systems in at least 17 states had been hit since 4 December and that seven states took systems offline as a precaution during a call with the federal Labor Department.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "There is an open criminal investigation into the incidents.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "US Department of Labor spokesperson (to USA Today)"
+    },
+    {
+     "text": "Since the previous Friday there have been spikes in unemployment claims from deceased people and an unusual number of changes to claimants' email and banking information, varying by state.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Anonymous government official (to AP, as reported by Newser)"
+    },
+    {
+     "text": "The affected states use different vendors for their unemployment systems.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "The Washington Post (as reported by USA Today)"
+    },
+    {
+     "text": "Pennsylvania's system was also affected.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Reuters"
+    },
+    {
+     "text": "Missouri's portal was also offline.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "USA Today"
+    },
+    {
+     "text": "Protecting people's personal data is vital, especially during the holiday season.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Maryland Governor Wes Moore"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Observed: interruption of benefit filing in multiple states during the holiday season and signs of large-scale fraudulent claims and account takeovers. Potential: diverted benefit payments, exposure of claimants' personal data, and further outages as other states take precautionary action. The incident follows a CISA alert on AI-driven 'agentic offensive frameworks' used against state and local governments, but no source links the outages to AI tools.",
+   "priority_rationale": "HIGH: coordinated disruption of a public benefits system across many US states, with fraud indicators and a federal criminal investigation, amid a wider wave of attacks on US government systems.",
+   "unknowns": [
+    "Who is behind the attacks and how they gained access",
+    "Whether the outages share a single cause or vendor",
+    "How many fraudulent claims were paid and whose data was exposed",
+    "Whether the incidents are linked to other recent attacks on US agencies"
+   ],
+   "reassessment_triggers": [
+    "Attribution by the FBI, CISA or the Labor Department",
+    "Confirmation of data theft or diverted payments",
+    "More states taking systems offline",
+    "A joint federal advisory"
+   ],
+   "monitoring_actions": [
+    "Watch for Labor Department, CISA and FBI statements and state restoration notices",
+    "State agencies should review recent claimant bank and email changes and claims flagged with deceased-claimant indicators"
+   ],
+   "sources": [
+    {
+     "publisher": "NorthJersey.com (Reuters)",
+     "title": "Unemployment sites down in NJ, other states after possible cyberattack",
+     "published": "2026-12-09",
+     "url": "https://www.northjersey.com/story/news/new-jersey/2026/12/10/unemployment-insurance-sites-down-in-new-jersey-other-states/93170732007/",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": "Reuters"
+    },
+    {
+     "publisher": "USA Today",
+     "title": "Unemployment portals offline in at least 8 states; feds launch criminal probe",
+     "published": "2026-12-09",
+     "url": "https://www.usatoday.com/story/money/2026/12/09/unemployment-portals-offline-in-at-least-8-states-feds-launch-criminal-probe/93169248007/",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Newser",
+     "title": "Cyberattacks Take Down State Unemployment Sites",
+     "published": "2026-12-09",
+     "url": "https://www.newser.com/story/401402/unemployment-benefit-sites-are-down-in-multiple-states.html",
+     "type": "news",
+     "accessed": "2026-12-10",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-10T11:37:47Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-10T11:37:47Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0088",
