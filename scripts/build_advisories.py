@@ -82,8 +82,9 @@ def main() -> int:
     from tw.advisories import FEEDS
     labels = {"direct_csaf": "Direct CSAF provider feeds", "fortinet": "Fortinet PSIRT", "paloalto": "Palo Alto Networks",
               **{fid: label for fid, label, _u, _v in FEEDS}}
-    groups = {"cisa_advisories": "National CERT", "cisa_ics": "National CERT", "certcc": "National CERT", "canada_cyber": "National CERT",
-              "talos": "Threat intelligence", "unit42": "Threat intelligence", "msft_security_blog": "Threat intelligence", "zdi": "Threat intelligence"}
+    groups = {"cisa_advisories": "National CERT", "cisa_ics": "National CERT", "certcc": "National CERT", "canada_cyber": "National CERT", "cert_eu": "National CERT",
+              "talos": "Threat intelligence", "unit42": "Threat intelligence", "msft_security_blog": "Threat intelligence", "zdi": "Threat intelligence",
+              "zscaler_threatlabz": "Threat intelligence"}
     for k, v in _direct(state, {}, repo, now).items():
         health[k] = dict(v, label=labels.get(k, k), group=groups.get(k, "Vendor"), complete=v.get("ok"))
 
