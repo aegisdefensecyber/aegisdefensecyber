@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2022-05-02",
-  "count": 12,
+  "count": 14,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2022-1419",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The root cause of this vulnerability is that the ioctl$DRM_IOCTL_MODE_DESTROY_DUMB can decrease refcount of *drm_vgem_gem_object *(created in *vgem_gem_dumb_create*) concurrently, and *vgem_gem_dumb_create *will access …",
+      "url": "https://ubuntu.com/security/notices/USN-5466-1",
+      "released": "2022-05-02T00:00:00Z",
+      "updated": "2026-11-24T09:47:24Z",
+      "cves": [
+        "CVE-2022-1419"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.8"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1109.115",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1142.156~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-229.263~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
     {
       "id": "USN-5382-2",
       "src": "osv_ubuntu",
@@ -358,6 +394,29 @@
         }
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-1475",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An integer overflow vulnerability was found in FFmpeg versions before 4.4.2 and before 5.0.1 in g729_parse() in llibavcodec/g729_parser.c when processing a specially crafted file.",
+      "url": "https://ubuntu.com/security/notices/USN-5472-1",
+      "released": "2022-05-02T19:15:00Z",
+      "updated": "2026-11-24T09:47:24Z",
+      "cves": [
+        "CVE-2022-1475"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     }
   ]
 }
