@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "Crash reproducer and scanner template for Apache httpd mod_http2 CVE-2026-137827 - Threat Intelligence Update",
+  "headline": "Public crash reproducer and Nuclei template appeared for Apache HTTP Server CVE-2026-137827 (mod_http2 heap corruption, possible RCE, rated critical), fixed in 2.4.72 on 2026-12-09. Only servers with HTTP/2 and reverse DNS lookups of clients are affected; no exploitation reported.",
+  "summary": "Apache lists CVE-2026-137827 'mod_http2 RCE via host name lookups' as critical, affecting 2.4.17 through 2.4.71: concurrent HTTP/2 requests to a resource needing a reverse DNS lookup of the client (for example 'Require host' or 'HostnameLookups On') can corrupt heap memory and crash a child process, possibly leading to code execution. 2.4.72, released 2026-12-09, fixes it along with 13 other CVEs. GitHub repositories from 2026-12-10 provide a crash reproducer and a Nuclei detection template; neither claims code execution.",
+  "changes": [
+    "2026-12-11 00:21 UTC: first PoC listings for CVE-2026-137827 (4e31e6341d7a; striga-ai crash reproducer and GabinFqt Nuclei template, 2026-12-10, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-137827, Apache severity critical; CVSS 3.1 9.8 (AEGIS record lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, only with HTTP/2 enabled and client host name lookups configured."
+    ],
+    [
+      "Potential impact",
+      "Child process crash (denial of service); possible remote code execution per Apache."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Crash reproducer and Nuclei template (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (EPSS file 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "Upgrade to 2.4.72 (Apache, 2026-12-09); distribution packages per vendor. Workaround not stated by the vendor; removing host-based access rules avoids the condition per the description. Priority: patch exposed HTTP/2 servers within 7 days."
+    ]
+  ],
+  "affected": [
+    [
+      "Apache httpd 2.4.17-2.4.71 with mod_http2 and host name lookups",
+      "Web server outage; possible code execution"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Apache httpd to 2.4.72 or the distribution fix; check configs for 'Require host' or 'HostnameLookups On' with HTTP/2 enabled to prioritise.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-09 (2.4.72)"
+    ],
+    [
+      "New CVEs",
+      "14 CVEs fixed in 2.4.72"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Distribution package status was not checked. The PoC repositories were not reviewed.",
+  "judgment": "Confirmed: Apache fixed the flaw in 2.4.72 and it applies only to a specific configuration. Public code demonstrates a crash; code execution is not shown and no exploitation is reported.",
+  "sources": [
+    {
+      "title": "Apache HTTP Server 2.4 vulnerabilities (CVE-2026-137827)",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "title": "GitHub striga-ai/CVE-2026-137827 crash reproducer (listed in AEGIS; not opened)",
+      "url": "https://github.com/striga-ai/CVE-2026-137827"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-137827",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-137827"
+    }
+  ],
+  "alertIds": [
+    "4e31e6341d7a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

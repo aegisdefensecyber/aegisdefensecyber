@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ROUTINE",
+  "title": "AEGIS PoC alert for 2010 Ubiquiti AirOS flaw CVE-2010-5330 reflects an old exploit - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for Ubiquiti AirOS CVE-2010-5330 (stainfo.cgi command injection, on CISA KEV since 2022). The listed exploit is Exploit-DB 14146 from 2010, so nothing new is public. Replace or update any legacy AirOS devices.",
+  "summary": "CVE-2010-5330 affects AirOS before 4.0.1 (802.11 ISP), before 5.3.5 (AirMax ISP) and before 5.4.5 (AirSync), per the AEGIS record whose CVE description states those fixed versions. CISA added it to KEV on 2022-04-15. The PoC reference is a verified Exploit-DB entry published 2010-06-30, so the alert reflects AEGIS newly recording an old exploit rather than new attack code. EPSS is high (0.38), consistent with long-running botnet scanning of legacy devices.",
+  "changes": [
+    "2026-12-11 12:07 UTC: first PoC reference recorded for CVE-2010-5330 (c3dd49ee5093; Exploit-DB 14146, 2010)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2010-5330, CVSS 3.1 9.8 (NVD; AEGIS record lastModified 2026-06-16)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated GET request to stainfo.cgi."
+    ],
+    [
+      "Potential impact",
+      "Command execution on the radio/router."
+    ],
+    [
+      "Exploitation attempts",
+      "Not newly reported; historic per KEV."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed historically by KEV listing (2022); no new reports."
+    ],
+    [
+      "Public PoC / exploit",
+      "Exploit-DB 14146 (2010, verified)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "On CISA KEV since 2022-04-15. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.382, 98.6th percentile (AEGIS EPSS 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "AirOS 4.0.1, 5.3.5, 5.4.5 per the CVE description; Ubiquiti's 2010 forum post not opened. Routine unless legacy devices remain."
+    ]
+  ],
+  "affected": [
+    [
+      "Legacy Ubiquiti AirOS radios (e.g. NanoStation5)",
+      "Device takeover and botnet use"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Inventory any legacy AirOS devices and update or retire them; block management access from the internet.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "None observed"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Ubiquiti forum advisory and Exploit-DB entry were not opened; details come from the AEGIS record.",
+  "judgment": "Confirmed: an old KEV-listed flaw with a 2010 exploit. The alert does not indicate new attack code or new exploitation.",
+  "sources": [
+    {
+      "title": "Ubiquiti community: AirOS security exploit updated firmware (vendor; not opened)",
+      "url": "https://community.ubnt.com/t5/airMAX-General-Discussion/AirOS-Security-Exploit-Updated-Firmware/td-p/212974"
+    },
+    {
+      "title": "Exploit-DB 14146 (not opened)",
+      "url": "https://www.exploit-db.com/exploits/14146"
+    },
+    {
+      "title": "AEGIS validate: CVE-2010-5330",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2010-5330"
+    }
+  ],
+  "alertIds": [
+    "c3dd49ee5093"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

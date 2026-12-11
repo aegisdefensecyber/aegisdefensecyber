@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "IIS CVE-2026-105519 patched out of band, exploited and added to CISA KEV - Threat Intelligence Update",
+  "headline": "Microsoft released an out-of-band IIS update on 2026-12-10 for CVE-2026-105519 (path equivalence, CVSS 8.1), which lets an unauthenticated attacker bypass ASP.NET Forms-authentication access rules. CISA added it to KEV on 2026-12-10, due 2026-12-13. Install the out-of-band update on IIS servers now.",
+  "summary": "CVE-2026-105519 is an improper resolution of path equivalence in IIS. CERT-EU, citing Microsoft, says it lets an unauthenticated attacker bypass application access restrictions and needs ASP.NET Forms authentication with configuration-based restrictions on a protected endpoint; Microsoft reports active exploitation (CERT-EU paraphrase; Tenable says Microsoft lists it as exploited and publicly disclosed). A GitHub repository claims protected-source disclosure and conditional machineKey-to-ViewState code execution; it is unverified. Tenable lists the out-of-band KBs, e.g. KB5143584 (Server 2022), KB5143580 (Server 2025), KB5143582 (Server 2019 / Win10 1809), KB5143581 (Server 2016 / Win10 1607). Microsoft's Azure blog advises installing the latest Windows and .NET Framework updates and offers WAF rules as a stopgap only. Separately, EPSS for HTTP.sys IIS2Bleed CVE-2026-145705 (December Patch Tuesday, CVSS 7.5) rose to 0.109; researchers chain it to machineKey theft and RCE, and multiple GitHub PoCs exist, but no exploitation is reported. NemesIIS CVE-2026-142748 (briefed 2026-12-10) remains under mass exploitation.",
+  "changes": [
+    "2026-12-11 00:21 UTC: CVE-2026-105519 added to CISA KEV on 2026-12-10, due 2026-12-13 (AEGIS KEV data; 7ab1a606a67a).",
+    "2026-12-11 00:21 UTC: AEGIS listed CVE-2026-105519 and Teams SDK CVE-2026-139933 (CVSS 9.1) as new critical CVEs (f5c3ae2f02db).",
+    "2026-12-11 12:07 UTC: first unvetted GitHub PoC listing for CVE-2026-105519 (dinosn/CVE-2026-105519, 2026-12-11) (9010ff9efc41).",
+    "2026-12-11 00:21 UTC: EPSS rose for IIS2Bleed CVE-2026-145705 (0.109) and Azure Center for SAP Solutions CVE-2026-133300 (0.045) (75bd2c740fdc, 01ea39cb9e62)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-105519: CVSS 3.1 8.1 (Microsoft via NVD; AEGIS record lastModified 2026-12-11). CVE-2026-145705: 7.5 Important (Microsoft; researchers rate the chain 9.8, Orca). CVE-2026-133300: 9.8 (NVD, AEGIS 2026-12-09)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-105519: network, unauthenticated, high complexity; only sites using ASP.NET Forms authentication with configuration-based access restrictions (CERT-EU). CVE-2026-145705: unauthenticated over HTTP/2 or HTTP/3 to HTTP.sys."
+    ],
+    [
+      "Potential impact",
+      "Access to protected IIS content; a PoC claims source disclosure and, where machine keys are exposed, ViewState code execution (unverified). IIS2Bleed: memory disclosure leading to machineKey theft and RCE in lab tests; one request can crash the host (BleepingComputer)."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-105519: Microsoft reports active exploitation (via CERT-EU and Tenable); scale not disclosed. watchTowr's FAQ copy from 2026-12-10 said none reported, predating the KEV listing. CVE-2026-145705: none reported (BleepingComputer, Orca, 2026-12-09)."
+    ],
+    [
+      "Successful compromise",
+      "Not publicly detailed for CVE-2026-105519 beyond Microsoft's exploited flag and the KEV listing. Not confirmed for CVE-2026-145705."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-105519: one GitHub repository, not verified (Tenable). CVE-2026-145705: several GitHub repositories (AEGIS: caveeroo/IIS2BLEED and others), unvetted; researchers' own exploit not released (Orca)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-105519 added 2026-12-10, due 2026-12-13 (AEGIS KEV data; Tenable). CVE-2026-145705 and CVE-2026-133300 not on KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-10: CVE-2026-145705 0.109 (96.0th pct); CVE-2026-133300 0.045 (91.8th); no score yet for CVE-2026-105519."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2026-105519: out-of-band updates 2026-12-10 (KB5143579/KB5143578 Windows 11, KB5143580 Server 2025, KB5143584 Server 2022, KB5143582 Server 2019, KB5143581 Server 2016, KB5143583 Win10 21H2/22H2, per Tenable); restart needed except hotpatch. CVE-2026-145705: December 2026 cumulative updates (e.g. KB5133464 Server 2022, per Orca). Priority: immediate."
+    ]
+  ],
+  "affected": [
+    [
+      "Internet-facing IIS sites using ASP.NET Forms authentication on Windows Server 2016-2025",
+      "Unauthenticated access to protected pages and possible machineKey exposure leading to code execution"
+    ],
+    [
+      "IIS servers with HTTP/2 or HTTP/3 enabled (IIS2Bleed)",
+      "Memory disclosure of keys and secrets; denial of service"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install the 2026-12-10 out-of-band IIS update and restart on all IIS servers, starting with internet-facing ASP.NET Forms-auth sites; keep the 2026-12-08 .NET Framework and Windows updates applied.",
+      "Within 48 hours (CISA KEV due 2026-12-13)"
+    ],
+    [
+      "P1",
+      "Where patching must wait, apply Microsoft's Azure WAF rules (managed 930100/930110 plus custom rule) or equivalent; rotate ASP.NET machine keys on any server suspected exposed.",
+      "Today (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Confirm the December Patch Tuesday update is installed for IIS2Bleed or disable HTTP/2 and HTTP/3 in HTTP.sys (reboot; breaks gRPC).",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Microsoft Azure blog v2.0 2026-12-10 added WAF managed rules"
+    ],
+    [
+      "Release date",
+      "Out-of-band 2026-12-10; Patch Tuesday 2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-139933 (Teams SDK, 9.1) listed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Microsoft flags CVE-2026-105519 exploited; no counts"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-105519 added 2026-12-10"
+    ],
+    [
+      "Next scheduled vendor release",
+      "January 2027 Patch Tuesday (2027-01-12)"
+    ]
+  ],
+  "limitations": "The MSRC update guide and the MSRC customer-guidance blog could not be opened (rate limit and client error). Microsoft's exploitation wording comes from CERT-EU and Tenable; watchTowr's earlier copy disagrees. KB numbers come from Tenable and Orca. PoC repositories were not reviewed. The Teams SDK and Azure CVEs were not researched beyond AEGIS records.",
+  "judgment": "Confirmed: CVE-2026-105519 is on CISA KEV with a 2026-12-13 due date and fixed by an out-of-band update. Microsoft's exploitation flag is reported by CERT-EU and Tenable but was not read on MSRC directly, and no attack scale is public. IIS2Bleed is a probability rise with public PoCs, not confirmed exploitation.",
+  "sources": [
+    {
+      "title": "Microsoft Azure Network Security blog: Addressing CVE-2026-105519 upgrade guidance and WAF mitigations (2026-12-10)",
+      "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166"
+    },
+    {
+      "title": "MSRC: CVE-2026-105519 (vendor advisory; not opened, rate limited)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+      "title": "CERT-EU 2026-024: Critical vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys (v1.1, 2026-12-10)",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
+    },
+    {
+      "title": "Tenable: CVE-2026-105519 FAQ, IIS zero-day patched out of band (2026-12-10)",
+      "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched"
+    },
+    {
+      "title": "watchTowr: Microsoft IIS CVE-2026-105519 FAQ (2026-12-10)",
+      "url": "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq/"
+    },
+    {
+      "title": "Orca Security: IIS2Bleed HTTP.sys flaw (2026-12-09)",
+      "url": "https://orca.security/resources/blog/iis2bleed-windows-http-sys-flaw-chains-memory-leak-into-unauthenticated-rce-on-iis-servers/"
+    },
+    {
+      "title": "BleepingComputer: Windows IIS2Bleed flaw lets hackers steal ASP.NET keys (2026-12-09)",
+      "url": "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-105519",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-105519"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145705",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145705"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-133300",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133300"
+    }
+  ],
+  "alertIds": [
+    "7ab1a606a67a",
+    "01ea39cb9e62",
+    "75bd2c740fdc",
+    "f5c3ae2f02db",
+    "9010ff9efc41"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:38Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

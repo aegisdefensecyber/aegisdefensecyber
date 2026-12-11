@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ROUTINE",
+  "title": "PoC alert for pgproto3 CVE-2026-32286 points to dependency-upgrade forks, not exploits - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for Go library github.com/jackc/pgproto3/v2 CVE-2026-32286, but the listed repositories are forks that upgrade to pgx/v5 to remove the vulnerable dependency, not exploit code. The record's description and 9.3 score come from an unrelated Red Hat advisory. No exploitation reported.",
+  "summary": "The listed repositories (moisei-dev/go-dbmigrate, slashid/baton-retool) describe pgx/v5 ports to remediate CVE-2026-32286. The AEGIS record carries the description 'golang: net/url memory exhaustion' and a 9.3 score from Red Hat advisory RHSA-2026:73987, a correlation error. pgproto3/v2 is the protocol layer of the pgx v4 PostgreSQL driver; moving to pgx/v5 is the remediation those projects took.",
+  "changes": [
+    "2026-12-11 12:07 UTC: first PoC listing for CVE-2026-32286 (b353e43ab247; repositories are remediation forks)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-32286; AEGIS 9.3 from an aggregate Red Hat advisory (record error)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Not established from sources read."
+    ],
+    [
+      "Potential impact",
+      "Not established from sources read."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None; listed repositories are dependency-upgrade forks."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0074, 56.2nd percentile (AEGIS EPSS 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not stated by the vendor in sources read; projects migrate to pgx/v5. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Go services using github.com/jackc/pgproto3/v2 (pgx v4)",
+      "Not established from sources read"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Identify Go services depending on pgproto3/v2 and plan migration to pgx/v5.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "None observed"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "No upstream advisory was read; the AEGIS record is mis-correlated; repositories were not opened.",
+  "judgment": "Not confirmed: the alert is a false PoC signal. No exploitation is reported.",
+  "sources": [
+    {
+      "title": "Red Hat RHSA-2026:73987 (source of the AEGIS record text; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:73987"
+    },
+    {
+      "title": "GitHub moisei-dev/go-dbmigrate (pgx/v5 upgrade fork; listed in AEGIS)",
+      "url": "https://github.com/moisei-dev/go-dbmigrate"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-32286",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-32286"
+    }
+  ],
+  "alertIds": [
+    "b353e43ab247"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

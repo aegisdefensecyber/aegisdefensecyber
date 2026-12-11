@@ -2,6 +2,136 @@
   "schemaVersion": 1,
   "briefings": [
     {
+      "file": "2026-12-11-windows-microsoft.json",
+      "date": "2026-12-11",
+      "watch": "windows-microsoft",
+      "title": "IIS CVE-2026-105519 patched out of band, exploited and added to CISA KEV - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Microsoft released an out-of-band IIS update on 2026-12-10 for CVE-2026-105519 (path equivalence, CVSS 8.1), which lets an unauthenticated attacker bypass ASP.NET Forms-authentication access rules. CISA added it to KEV on 2026-12-10, due 2026-12-13. Install the out-of-band update on IIS servers now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-web-runtimes.json",
+      "date": "2026-12-11",
+      "watch": "web-runtimes",
+      "title": "Crash reproducer and scanner template for Apache httpd mod_http2 CVE-2026-137827 - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "Public crash reproducer and Nuclei template appeared for Apache HTTP Server CVE-2026-137827 (mod_http2 heap corruption, possible RCE, rated critical), fixed in 2.4.72 on 2026-12-09. Only servers with HTTP/2 and reverse DNS lookups of clients are affected; no exploitation reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-power-building.json",
+      "date": "2026-12-11",
+      "watch": "power-building",
+      "title": "EPSS jumps for KEV-listed Danfoss AK-SM 800A flaws CVE-2023-25914 and CVE-2023-25915 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "EPSS for Danfoss AK-SM 800A refrigeration/building controller flaws CVE-2023-25914 (path traversal) and CVE-2023-25915 (command execution) rose to 0.22 and 0.28 (top 2%). Both have been on CISA KEV since 2026-11-25. Both need an authenticated attacker; update firmware and remove internet exposure.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-other-network-wireless.json",
+      "date": "2026-12-11",
+      "watch": "other-network-wireless",
+      "title": "AEGIS PoC alert for 2010 Ubiquiti AirOS flaw CVE-2010-5330 reflects an old exploit - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised a first-PoC alert for Ubiquiti AirOS CVE-2010-5330 (stainfo.cgi command injection, on CISA KEV since 2022). The listed exploit is Exploit-DB 14146 from 2010, so nothing new is public. Replace or update any legacy AirOS devices.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-mobile-desktop-browsers.json",
+      "date": "2026-12-11",
+      "watch": "mobile-desktop-browsers",
+      "title": "Chromium issue-tracker exploit tags for three Chrome 159 fixes - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised first-PoC alerts for Chrome CVE-2026-147987 and CVE-2026-148077 (ANGLE) and CVE-2026-148083 (Core use-after-free), all fixed in Chrome 159.0.8154.58/.59 on 2026-12-08. The signal is an 'Exploit' tag on the Chromium bug entries, not a public exploit; none is reported exploited.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-linux.json",
+      "date": "2026-12-11",
+      "watch": "linux",
+      "title": "Unreliable PoC alert for CVE-2026-37004 in a Red Hat OpenShift AI advisory - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised a first-PoC alert for CVE-2026-37004, but its record is mis-correlated: it carries the title and 10.0 score of Red Hat OpenShift AI advisory RHSA-2026:111323, which lists dozens of CVEs. The PoC is one unvetted GitHub repository. No exploitation or KEV listing is reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-edge-firewalls-vpn.json",
+      "date": "2026-12-11",
+      "watch": "edge-firewalls-vpn",
+      "title": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 exploited, added to CISA KEV - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Fortinet says FortiManager/FortiAnalyzer authentication bypass CVE-2026-147577 (CVSS 9.6, unauthenticated code execution) is exploited in the wild; Palo Alto Networks reports exploit attempts on PAN-OS SAML flaw CVE-2026-0342. CISA added both to KEV on 2026-12-10 (due 2026-12-13 and 2026-12-24). Patch FortiManager/FortiAnalyzer now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-devops-containers.json",
+      "date": "2026-12-11",
+      "watch": "devops-containers",
+      "title": "PoC alert for pgproto3 CVE-2026-32286 points to dependency-upgrade forks, not exploits - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised a first-PoC alert for Go library github.com/jackc/pgproto3/v2 CVE-2026-32286, but the listed repositories are forks that upgrade to pgx/v5 to remove the vulnerable dependency, not exploit code. The record's description and 9.3 score come from an unrelated Red Hat advisory. No exploitation reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-databases-analytics.json",
+      "date": "2026-12-11",
+      "watch": "databases-analytics",
+      "title": "Repro repositories listed for three MySQL Connectors CVEs with mis-correlated AEGIS records - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised first-PoC alerts for Oracle MySQL Connectors CVE-2026-60586, CVE-2026-60623 and CVE-2026-61082. The listed repositories are reproduction projects from 2026-11-06, and the AEGIS records carry the title and 10.0 score of an aggregate Red Hat OpenShift AI advisory, not Oracle data. No exploitation is reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-confirmed-exploitation.json",
+      "date": "2026-12-11",
+      "watch": "confirmed-exploitation",
+      "title": "CISA KEV adds FortiManager, IIS, TeamCity and PAN-OS flaws on 2026-12-10 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added four CVEs to KEV on 2026-12-10: Fortinet FortiManager/FortiAnalyzer CVE-2026-147577, Microsoft IIS CVE-2026-105519 and JetBrains TeamCity CVE-2026-136858 (all due 2026-12-13), and PAN-OS CVE-2026-0342 (due 2026-12-24). Fortinet and Microsoft flag exploitation; TeamCity attempts were seen a day after disclosure.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-cloud-platforms.json",
+      "date": "2026-12-11",
+      "watch": "cloud-platforms",
+      "title": "EPSS rises for Azure Center for SAP Solutions CVE-2026-133300 - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "EPSS for Azure Center for SAP Solutions CVE-2026-133300 (incorrect authorization allowing remote code execution, CVSS 9.8) rose to 0.045 (91.8th percentile). No exploitation, PoC or KEV listing is reported. As a Microsoft-managed service, customer action is not stated in sources read.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-citrix-netscaler.json",
+      "date": "2026-12-11",
+      "watch": "citrix-netscaler",
+      "title": "Unvetted PoC listing for NetScaler SAML memory overflow CVE-2026-107406 - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "AEGIS listed GitHub repositories claiming a PoC for NetScaler ADC/Gateway CVE-2026-107406 (memory overflow, RCE or DoS when configured as a SAML SP or IdP, CVSS 4.0 9.5). It is not on CISA KEV and Citrix was not aware of exploits at publication. Confirm fixed builds are installed.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-11-chips-gpus.json",
+      "date": "2026-12-11",
+      "watch": "chips-gpus",
+      "title": "Console-hacking repositories cite Arm CPU erratum CVE-2025-10263 - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised a first-PoC alert for Arm CPU flaw CVE-2025-10263 (writes to resources owned by a higher exception level, many Cortex and Neoverse cores). The listed repositories are homebrew projects for the Nintendo Switch 2, not enterprise attack tools. No exploitation is reported; OS kernel updates carry mitigations.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
       "file": "2026-12-10-windows-microsoft.json",
       "date": "2026-12-10",
       "watch": "windows-microsoft",

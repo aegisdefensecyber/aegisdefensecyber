@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "chips-gpus",
+  "watchName": "Processors, GPUs & chipsets",
+  "priority": "ROUTINE",
+  "title": "Console-hacking repositories cite Arm CPU erratum CVE-2025-10263 - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for Arm CPU flaw CVE-2025-10263 (writes to resources owned by a higher exception level, many Cortex and Neoverse cores). The listed repositories are homebrew projects for the Nintendo Switch 2, not enterprise attack tools. No exploitation is reported; OS kernel updates carry mitigations.",
+  "summary": "CVE-2025-10263 affects Arm C1-Ultra, C1-Premium, Neoverse V1/V2/V3/N1/N2, Cortex-X1 to X925, A76 to A78 and A710 (AEGIS record, Arm description). Red Hat has shipped several kernel errata referencing it and Debian-based fixes exist (AEGIS references). GitHub repositories from 2026-12-01 and 2026-12-06 claim to check or use the erratum for kernel escalation on the Switch 2; they are unvetted. Exploitation requires code already running on the device.",
+  "changes": [
+    "2026-12-11 12:07 UTC: first PoC listing for CVE-2025-10263 (75faf8cb017a; Switch 2 homebrew repositories, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-10263, CVSS 3.1 9.1 (AEGIS record lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Requires local code execution on an affected Arm core (CVSS vector overstates remote reach)."
+    ],
+    [
+      "Potential impact",
+      "Privilege escalation to a higher exception level (kernel or hypervisor)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported against enterprise systems."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Homebrew repositories for Nintendo Switch 2 (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0072, 55.6th percentile (AEGIS EPSS 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "Mitigation via OS kernel updates (Red Hat errata such as RHSA-2026:34911 listed in AEGIS); Arm guidance page did not load. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Arm-based servers and cloud instances (Neoverse) running multi-tenant workloads",
+      "Local privilege escalation"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Keep kernels on Arm servers current with distribution errata that reference CVE-2025-10263.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "None observed"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Arm's documentation page 112137 did not render; details come from the AEGIS record. Repositories were not reviewed.",
+  "judgment": "Confirmed: kernel mitigations exist. The PoC alert reflects console-hacking projects and does not indicate attacks on enterprise systems.",
+  "sources": [
+    {
+      "title": "Arm documentation 112137 (vendor; did not render)",
+      "url": "https://developer.arm.com/documentation/112137"
+    },
+    {
+      "title": "Red Hat RHSA-2026:34911 (listed in AEGIS; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:34911"
+    },
+    {
+      "title": "GitHub OkBruh/erratum4193794-ounce (listed in AEGIS; not opened)",
+      "url": "https://github.com/OkBruh/erratum4193794-ounce"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-10263",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-10263"
+    }
+  ],
+  "alertIds": [
+    "75faf8cb017a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

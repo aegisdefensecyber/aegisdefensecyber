@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ROUTINE",
+  "title": "Unreliable PoC alert for CVE-2026-37004 in a Red Hat OpenShift AI advisory - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for CVE-2026-37004, but its record is mis-correlated: it carries the title and 10.0 score of Red Hat OpenShift AI advisory RHSA-2026:111323, which lists dozens of CVEs. The PoC is one unvetted GitHub repository. No exploitation or KEV listing is reported.",
+  "summary": "RHSA-2026:111323 (RHOAI 3.5.5, Critical, 2026-12-09) lists CVE-2026-37004 among many CVEs without per-CVE descriptions. The AEGIS record's description ('python-markdown denial of service') and CVSS 10.0 come from that aggregate advisory and should not be read as this CVE's own rating. The GitHub repository Jonathan1010/CVE-2026-37004 (2026-12-08) claims 'scanner + exploit'; the same account lists repositories for other CVEs and was not reviewed. Apply the RHOAI update if you run OpenShift AI.",
+  "changes": [
+    "2026-12-11 12:07 UTC: first PoC listing for CVE-2026-37004 (da7ad4e96de1; GitHub Jonathan1010/CVE-2026-37004, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-37004; AEGIS shows 10.0 from the aggregate Red Hat advisory, not a per-CVE score (record error)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Not established from sources read."
+    ],
+    [
+      "Potential impact",
+      "Not established; the record description belongs to another issue."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One unvetted GitHub repository."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.022, 83.3rd percentile (AEGIS EPSS 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "Red Hat OpenShift AI 3.5.5 per RHSA-2026:111323. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Red Hat OpenShift AI before 3.5.5",
+      "Not established from sources read"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply RHSA-2026:111323 on OpenShift AI clusters in the normal cycle.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "None observed"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The affected component of CVE-2026-37004 could not be identified; the Red Hat advisory gives no per-CVE detail and the CVE page was not opened. The AEGIS record is mis-correlated and the PoC repository was not reviewed.",
+  "judgment": "Not confirmed: the CVE's own nature and severity are unknown from sources read. The alert rests on an unvetted repository and a mis-correlated record and does not justify urgent action.",
+  "sources": [
+    {
+      "title": "Red Hat RHSA-2026:111323 RHOAI 3.5.5 (Critical, 2026-12-09)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:111323"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-37004",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-37004"
+    }
+  ],
+  "alertIds": [
+    "da7ad4e96de1"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

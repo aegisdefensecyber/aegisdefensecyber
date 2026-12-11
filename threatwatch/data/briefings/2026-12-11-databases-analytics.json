@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ROUTINE",
+  "title": "Repro repositories listed for three MySQL Connectors CVEs with mis-correlated AEGIS records - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts for Oracle MySQL Connectors CVE-2026-60586, CVE-2026-60623 and CVE-2026-61082. The listed repositories are reproduction projects from 2026-11-06, and the AEGIS records carry the title and 10.0 score of an aggregate Red Hat OpenShift AI advisory, not Oracle data. No exploitation is reported.",
+  "summary": "The three CVEs appear in Red Hat RHSA-2026:111323 (OpenShift AI 3.5.5, 2026-12-09), which lists many CVEs without descriptions; the AEGIS records copied that advisory's 'python-markdown' description and 10.0 score, a correlation error. The repositories (ryanmurf/mysql-connector-j-cve-...-repro) suggest MySQL Connector/J issues; Oracle's own advisory was not identified or read, so affected and fixed versions are not stated by the vendor in sources read.",
+  "changes": [
+    "2026-12-11 12:07 UTC: first PoC listings for CVE-2026-60586, CVE-2026-60623 and CVE-2026-61082 (657e696ef19b, 687ddbd9591f, 76c86c865256; repro repositories dated 2026-11-06, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Per-CVE scores not established; AEGIS 10.0 comes from the aggregate Red Hat advisory (record error)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Not established from sources read."
+    ],
+    [
+      "Potential impact",
+      "Not established."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Three reproduction repositories (2026-11-06), unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-10: CVE-2026-60586 0.0041 (37.0th pct); CVE-2026-60623 0.0031 (25.2nd); CVE-2026-61082 0.0019 (8.6th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not stated by the vendor in sources read; Red Hat OpenShift AI 3.5.5 includes fixes. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Applications using Oracle MySQL Connectors (likely Connector/J)",
+      "Not established from sources read"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Update MySQL Connector/J to Oracle's current release in the normal dependency cycle and apply RHSA-2026:111323 on OpenShift AI.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "None observed"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "No Oracle advisory was read; the repositories were not reviewed; AEGIS records for these CVEs are mis-correlated.",
+  "judgment": "Not confirmed: details of the three CVEs are not established from vendor sources. Low EPSS and no exploitation reports make this routine.",
+  "sources": [
+    {
+      "title": "Red Hat RHSA-2026:111323 RHOAI 3.5.5 (lists the three CVEs)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:111323"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-60586",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-60586"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-60623",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-60623"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-61082",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-61082"
+    }
+  ],
+  "alertIds": [
+    "657e696ef19b",
+    "687ddbd9591f",
+    "76c86c865256"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

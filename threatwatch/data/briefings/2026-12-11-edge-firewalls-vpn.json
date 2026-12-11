@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "EMERGENCY",
+  "title": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 exploited, added to CISA KEV - Threat Intelligence Update",
+  "headline": "Fortinet says FortiManager/FortiAnalyzer authentication bypass CVE-2026-147577 (CVSS 9.6, unauthenticated code execution) is exploited in the wild; Palo Alto Networks reports exploit attempts on PAN-OS SAML flaw CVE-2026-0342. CISA added both to KEV on 2026-12-10 (due 2026-12-13 and 2026-12-24). Patch FortiManager/FortiAnalyzer now.",
+  "summary": "Fortinet FG-IR-26-290 (2026-12-09) covers FortiAnalyzer, FortiManager and their Cloud editions 8.0.1-8.0.2 and 7.6.8; an unauthenticated attacker can run code or commands via crafted HTTP/HTTPS requests to the admin GUI. Fortinet marks it Known Exploited and publishes indicators (four source IPs and the file /tmp/a_auth_keys.bak). Fixed in 8.0.3 and 7.6.9; 7.4 and 7.2 are not affected. Palo Alto Networks' CVE-2026-0342 advisory (2026-12-09, updated 2026-12-10) describes a SAML signature validation flaw letting an unauthenticated attacker crash the firewall into maintenance mode or make requests from the firewall to internal services; it applies only where SAML authentication is configured, and Palo Alto is 'aware of exploit attempts on unpatched PAN-OS devices without mitigations applied'. Cisco Secure Email Gateway CVE-2026-131530 (briefed 2026-12-10) now also has a CERT-FR alert repeating Cisco's exploitation statement and an unvetted GitHub listing. Also new: an unvetted PoC listing for FortiAnalyzer/FortiManager OFTP authentication bypass CVE-2026-149136 (FG-IR-26-294, not reported exploited) and EPSS rises for Ivanti ITSM CVE-2026-126124 and F5 BIG-IP APM CVE-2026-145717.",
+  "changes": [
+    "2026-12-11 00:21 UTC: CVE-2026-147577 and CVE-2026-0342 added to CISA KEV on 2026-12-10 (AEGIS KEV data; alerts 9dfb83e13562, 444a93e887b1).",
+    "2026-12-11 00:21 UTC: Palo Alto Networks advisory CVE-2026-0342 published 2026-12-09, updated 2026-12-10 to note 11.1.6-h43 is released (92625ef14968).",
+    "2026-12-11 00:21 UTC: first unvetted GitHub listings for CVE-2026-0342 (a defensive playbook repository), CVE-2026-147577 and CVE-2026-131530 (1370a37cd946, 9178b50b96a1, 4e60adad9173).",
+    "2026-12-11 12:07 UTC: new exploitation evidence for CVE-2026-147577 (Fortinet advisory flagged exploited) and CVE-2026-131530 (CERT-FR CERTFR-2026-ALE-022, 2026-12-10) (388467674722, 4ba5b8a1098a).",
+    "2026-12-11 12:07 UTC: unvetted GitHub listing for FortiAnalyzer/FortiManager OFTP CVE-2026-149136 (645a0f7fa9a6).",
+    "2026-12-11 00:21 UTC: EPSS rises for Ivanti ITSM CVE-2026-126124 (0.039) and F5 BIG-IP APM CVE-2026-145717 (0.044) (6da8849220e2, 0949e3dbd2d2).",
+    "2026-12-10/11: Cisco Talos write-up on NemesIIS and IIS2Bleed matched this watch by vendor name; it concerns Microsoft IIS (see the Windows briefing) (ea3b081d690a, 073d5d6d3159)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-147577: CVSS 3.1 9.6 per Fortinet FG-IR-26-290 (AEGIS record shows 9.8 from the Fortinet CNA, lastModified 2026-12-11). CVE-2026-0342: CVSS 4.0 8.3 High, Palo Alto urgency HIGHEST (vendor advisory; AEGIS record lastModified 2026-12-11). CVE-2026-131530: 6.5, Cisco SIR Critical. CVE-2026-149136: 9.1 (AEGIS, 2026-12-11); Fortinet listing rates it High."
+    ],
+    [
+      "Attack vector / authentication",
+      "All network, unauthenticated. FortiManager/FortiAnalyzer via the HTTP/HTTPS admin interface; PAN-OS only where a SAML authentication profile is used (GlobalProtect, management, Captive Portal, Authentication policy); Cisco SEG via crafted email headers."
+    ],
+    [
+      "Potential impact",
+      "Code or command execution on the central Fortinet management plane (which manages fleets of FortiGates); PAN-OS firewall reboot into maintenance mode or SSRF to internal services; root on Cisco email gateways."
+    ],
+    [
+      "Exploitation attempts",
+      "Palo Alto: 'aware of exploit attempts on unpatched PAN-OS devices without mitigations applied'. Fortinet lists four attacking IP addresses. Scale not disclosed for either."
+    ],
+    [
+      "Successful compromise",
+      "CVE-2026-147577: Fortinet states it 'was found being exploited in the wild on FortiManager'. CVE-2026-131530: Cisco states active exploitation. CVE-2026-0342: attempts only per the vendor; no confirmed compromise stated. No exploitation reported for CVE-2026-149136, CVE-2026-126124 or CVE-2026-145717 beyond earlier F5 statements."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub listings only (unvetted, not reviewed): a defensive playbook for CVE-2026-0342, a research advisory and a guide for CVE-2026-147577, an unnamed repository for CVE-2026-131530, a guide for CVE-2026-149136. No working exploit confirmed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-147577 added 2026-12-10, due 2026-12-13; CVE-2026-0342 added 2026-12-10, due 2026-12-24; CVE-2026-131530 and CVE-2026-145717 added 2026-12-09, due 2026-12-12 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS dated 2026-12-10: CVE-2026-147577 0.0099 (64th pct); CVE-2026-0342 0.0043 (38.8th); CVE-2026-131530 0.024 (84.6th); CVE-2026-149136 0.0072 (55.6th); CVE-2026-126124 0.039 (90.6th); CVE-2026-145717 0.044 (91.6th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fortinet: upgrade 8.0 to 8.0.3 or above and 7.6 to 7.6.9 or above (vendor). PAN-OS: hotfixes per branch, e.g. 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16; Prisma Access 12.1.10-h7, 11.2.7-h26, 10.2.10-h46; Cloud NGFW not affected (vendor). Cisco SEG: Anti-Spam engine 3.13.3-118 or later (vendor). Priority: immediate for Fortinet and Cisco SEG."
+    ]
+  ],
+  "affected": [
+    [
+      "Fortinet FortiManager / FortiAnalyzer (incl. Cloud) 8.0.1-8.0.2 and 7.6.8",
+      "Takeover of the central firewall management and logging plane; attacker can push configuration to managed FortiGates"
+    ],
+    [
+      "Palo Alto PAN-OS PA-/VM-Series and Panorama with SAML authentication; Prisma Access",
+      "Firewall outage (reboot into maintenance mode) and requests to internal services"
+    ],
+    [
+      "Cisco Secure Email Gateway with Anti-Spam engine before 3.13.3-118",
+      "Root compromise of the mail gateway"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade FortiManager/FortiAnalyzer to 8.0.3 or 7.6.9; until then restrict the admin GUI to admin IPs (local-in policy or trusted hosts) or disable HTTP/HTTPS admin access; check for /tmp/a_auth_keys.bak and the four Fortinet IOC IPs.",
+      "Within 24 hours (CISA KEV due 2026-12-13)"
+    ],
+    [
+      "P1",
+      "Confirm Cisco SEG Anti-Spam engine is 3.13.3-118 or later (antispamupdate ironport force) and grep system_logs for 'System Security'.",
+      "Today (CISA KEV due 2026-12-12)"
+    ],
+    [
+      "P1",
+      "Apply the PAN-OS hotfix for your branch where SAML is configured; meanwhile move SAML profiles to non-SAML authentication or restrict management and Captive Portal to trusted IPs; enable Threat IDs 510056, 510059, 510060 where decryption allows.",
+      "Within 72 hours (CISA KEV due 2026-12-24)"
+    ],
+    [
+      "P2",
+      "Plan FortiAnalyzer/FortiManager updates for OFTP CVE-2026-149136 per FG-IR-26-294 and review Ivanti ITSM against Ivanti's December advisory.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Palo Alto CVE-2026-0342 updated 2026-12-10 (11.1.6-h43 released); Fortinet FG-IR-26-290 unchanged since 2026-12-09"
+    ],
+    [
+      "Release date",
+      "Fortinet 2026-12-09; Palo Alto 2026-12-09; Cisco 2026-12-09"
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-149136 (FG-IR-26-294) PoC listing"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "Fortinet advisory 9.6 vs CNA 9.8 in NVD record"
+    ],
+    [
+      "Exploitation intelligence",
+      "Fortinet: exploited in the wild with IOCs; Palo Alto: exploit attempts; Cisco: active exploitation (CERT-FR 2026-12-10)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-147577 and CVE-2026-0342 added 2026-12-10"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Palo Alto, Fortinet FG-IR-26-290 and Cisco advisories were read. FG-IR-26-294 (CVE-2026-149136) was seen only as a truncated listing; fixed versions not read. The Ivanti ITSM advisory and CERT-FR CERTFR-2026-ALE-021 could not be opened, and F5 K000163963 was not re-read. PoC repositories were not reviewed. VulnCheck KEV not checked. Scale of exploitation is not disclosed by any vendor.",
+  "judgment": "Confirmed: Fortinet states CVE-2026-147577 is exploited in the wild on FortiManager, Cisco states CVE-2026-131530 is actively exploited, and both are on CISA KEV with due dates this weekend. Palo Alto reports only exploit attempts against CVE-2026-0342, which is limited to SAML deployments and mainly a denial-of-service risk. PoC listings are unvetted and do not change the priority.",
+  "sources": [
+    {
+      "title": "Fortinet FG-IR-26-290: Authentication bypass in administrative interface (CVE-2026-147577)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+      "title": "Palo Alto Networks: CVE-2026-0342 PAN-OS Improper Signature Validation Vulnerability",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
+      "title": "Cisco cisco-sa-esa-code-inj-8zUTerfW: Secure Email Gateway Code Injection Vulnerability",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+      "title": "FortiGuard PSIRT listing (FG-IR-26-294, CVE-2026-149136; listing only)",
+      "url": "https://fortiguard.fortinet.com/psirt/#7577"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-022: Vulnerabilite dans Cisco Secure Email Gateway (2026-12-10)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-022/"
+    },
+    {
+      "title": "The Hacker News: Critical Fortinet flaw under active exploitation (2026-12-10; KEV due 2026-12-13)",
+      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+    },
+    {
+      "title": "SecurityWeek: Fortinet warns of exploited FortiManager vulnerability (2026-12-10)",
+      "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+    },
+    {
+      "title": "The Hacker News: Palo Alto Networks warns of exploited PAN-OS SAML flaw (2026-12-10; KEV due 2026-12-24)",
+      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    },
+    {
+      "title": "Ivanti ITSM security advisory (CVE-2026-126124; not opened)",
+      "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147577",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147577"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-0342",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-0342"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-131530",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-131530"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-149136",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-149136"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-126124",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-126124"
+    }
+  ],
+  "alertIds": [
+    "ea3b081d690a",
+    "444a93e887b1",
+    "9dfb83e13562",
+    "1370a37cd946",
+    "4e60adad9173",
+    "9178b50b96a1",
+    "6da8849220e2",
+    "0949e3dbd2d2",
+    "073d5d6d3159",
+    "92625ef14968",
+    "4ba5b8a1098a",
+    "388467674722",
+    "645a0f7fa9a6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:44Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

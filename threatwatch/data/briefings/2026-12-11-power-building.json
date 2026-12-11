@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "power-building",
+  "watchName": "Power, utilities & building systems",
+  "priority": "HIGH",
+  "title": "EPSS jumps for KEV-listed Danfoss AK-SM 800A flaws CVE-2023-25914 and CVE-2023-25915 - Threat Intelligence Update",
+  "headline": "EPSS for Danfoss AK-SM 800A refrigeration/building controller flaws CVE-2023-25914 (path traversal) and CVE-2023-25915 (command execution) rose to 0.22 and 0.28 (top 2%). Both have been on CISA KEV since 2026-11-25. Both need an authenticated attacker; update firmware and remove internet exposure.",
+  "summary": "Both CVEs affect AK-SM 800A firmware up to 3.3 (AEGIS records, from DIVD). CVE-2023-25914 lets an authenticated attacker read system files through the XML interface, which can lead to full compromise; CVE-2023-25915 lets an authenticated attacker run arbitrary commands. CISA added both to KEV on 2026-11-25 with a 2026-11-28 due date. DIVD, which coordinated disclosure in 2023, lists affected versions as up to 3.3 and advises upgrading to the latest patch; its fixed-version wording is ambiguous. No public PoC is listed in AEGIS.",
+  "changes": [
+    "2026-12-11 00:21 UTC: EPSS jumps for CVE-2023-25914 (0.221) and CVE-2023-25915 (0.283) (30f109b3dc39, 4f8452ef246c). First AEGIS briefing for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2023-25914 8.8 (NVD; DIVD 9.9); CVE-2023-25915 8.8 (NVD). AEGIS records lastModified 2026-12-03."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, low-privileged authentication required."
+    ],
+    [
+      "Potential impact",
+      "File disclosure and command execution on the controller; possible tampering with refrigeration or HVAC control."
+    ],
+    [
+      "Exploitation attempts",
+      "Not described publicly in sources read beyond the KEV listing."
+    ],
+    [
+      "Successful compromise",
+      "Not publicly detailed; KEV listing indicates exploitation evidence held by CISA."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Both added 2026-11-25, due 2026-11-28 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-10: CVE-2023-25915 0.283 (98.2nd pct); CVE-2023-25914 0.221 (97.8th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not stated clearly: DIVD says affected up to 3.3 and 'upgrade to the latest patch, which is version 3.3'; Danfoss advisory not read. Priority: high (KEV due date passed)."
+    ]
+  ],
+  "affected": [
+    [
+      "Danfoss AK-SM 800A system managers (firmware 3.3 and earlier)",
+      "Disruption or manipulation of refrigeration and building control in retail and food storage"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Remove AK-SM 800A web/XML interfaces from the internet, change default and shared credentials, and confirm the latest Danfoss firmware is installed.",
+      "Within 72 hours (KEV due date 2026-11-28 has passed for federal agencies)"
+    ],
+    [
+      "P2",
+      "Review controller logs and accounts for unexpected access.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2023 (DIVD-2023-00025)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV only"
+    ],
+    [
+      "KEV additions",
+      "Both added 2026-11-25"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Danfoss advisory was not found or read; fixed-version guidance comes from DIVD and is ambiguous. CISA's alert of 2026-11-25 was not opened; KEV fields are from AEGIS. No exploitation details are public in sources read.",
+  "judgment": "Confirmed: both flaws are on CISA KEV and need authentication. The new signal is a model probability rise; the exact fixed firmware is not confirmed from Danfoss.",
+  "sources": [
+    {
+      "title": "DIVD CSIRT: CVE-2023-25914 Path Traversal in Danfoss AK-SM800A",
+      "url": "https://csirt.divd.nl/CVE-2023-25914"
+    },
+    {
+      "title": "DIVD CSIRT: CVE-2023-25915 (not opened)",
+      "url": "https://csirt.divd.nl/CVE-2023-25915"
+    },
+    {
+      "title": "CISA: Adds 10 known exploited vulnerabilities to catalog (2026-11-25; not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2023-25914",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2023-25914"
+    },
+    {
+      "title": "AEGIS validate: CVE-2023-25915",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2023-25915"
+    }
+  ],
+  "alertIds": [
+    "30f109b3dc39",
+    "4f8452ef246c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

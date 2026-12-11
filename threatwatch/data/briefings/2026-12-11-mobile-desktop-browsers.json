@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "Chromium issue-tracker exploit tags for three Chrome 159 fixes - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts for Chrome CVE-2026-147987 and CVE-2026-148077 (ANGLE) and CVE-2026-148083 (Core use-after-free), all fixed in Chrome 159.0.8154.58/.59 on 2026-12-08. The signal is an 'Exploit' tag on the Chromium bug entries, not a public exploit; none is reported exploited.",
+  "summary": "Google's 2026-12-08 Stable Channel update lists all three as High-severity fixes among 273 security fixes. AEGIS lists no GitHub repository; the PoC signal is NVD tagging the Chromium issue-tracker links as 'Exploit', which usually means a reproducer attached to the bug. No 'exists in the wild' wording was found in the release notes read. Keeping Chrome auto-update working covers all three.",
+  "changes": [
+    "2026-12-11 00:21 UTC: first PoC references for CVE-2026-147987, CVE-2026-148077 and CVE-2026-148083 (64d17ec82223, d8ba862af791, 129dd13774af; NVD Exploit-tagged Chromium issues)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "All three CVSS 3.1 9.6 (Chrome CNA; AEGIS records lastModified 2026-12-10); Chromium severity High."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, user must open a crafted page."
+    ],
+    [
+      "Potential impact",
+      "Code execution outside the browser sandbox (Google descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "No public exploit repository; Chromium issue entries tagged Exploit by NVD."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-10: CVE-2026-148083 0.0077 (57.2nd pct); CVE-2026-147987 0.0044 (39.7th); CVE-2026-148077 0.0040 (36.3rd)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Chrome 159.0.8154.58 (Linux) and 159.0.8154.58/.59 (Windows, Mac) per Google, 2026-12-08. Routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome desktop before 159.0.8154.58",
+      "Code execution from a malicious web page"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed Chrome fleets are on 159.0.8154.58 or later; update Chromium-based browsers when their vendors ship the fixes.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Only part of the Chrome release notes was read verbatim; the remainder was summarised. The Chromium issues are restricted and were not opened.",
+  "judgment": "Confirmed: fixes shipped 2026-12-08. The PoC alerts reflect issue-tracker tags, not public exploits, and no exploitation is reported.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop (2026-12-08)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147987",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147987"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-148077",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-148077"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-148083",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-148083"
+    }
+  ],
+  "alertIds": [
+    "64d17ec82223",
+    "d8ba862af791",
+    "129dd13774af"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

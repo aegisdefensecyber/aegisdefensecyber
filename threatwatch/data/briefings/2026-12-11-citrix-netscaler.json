@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "ELEVATED",
+  "title": "Unvetted PoC listing for NetScaler SAML memory overflow CVE-2026-107406 - Threat Intelligence Update",
+  "headline": "AEGIS listed GitHub repositories claiming a PoC for NetScaler ADC/Gateway CVE-2026-107406 (memory overflow, RCE or DoS when configured as a SAML SP or IdP, CVSS 4.0 9.5). It is not on CISA KEV and Citrix was not aware of exploits at publication. Confirm fixed builds are installed.",
+  "summary": "CVE-2026-107406 affects NetScaler ADC and Gateway configured as a SAML service provider or identity provider, under version-specific conditions (AEGIS record, Citrix CNA). SecurityWeek, quoting Citrix's bulletin, lists fixed builds 14.1-73.46, 13.1-64.29, 14.1-73.46 FIPS and 13.1.37.283 (13.1-FIPS and NDcPP) and Citrix's statement that it was 'not aware of any unmitigated exploits'. The two GitHub repositories AEGIS lists (2026-10-09 and 2026-11-28) are unvetted; one appears unrelated by its description. NetScaler SAML flaws have been exploited before, so the PoC listing raises priority for any unpatched SAML-enabled appliance.",
+  "changes": [
+    "2026-12-10 23:57 UTC: first PoC listing for CVE-2026-107406 (afaf7f4a2168; GitHub maxprog-svg/CVE-2026-107406 updated 2026-11-28, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-107406, CVSS 4.0 9.5 (Citrix CNA; AEGIS record lastModified 2026-10-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, high attack complexity; only when configured as SAML SP or IdP."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution or denial of service on the appliance."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. Citrix: 'not aware of any unmitigated exploits' at bulletin publication (via SecurityWeek)."
+    ],
+    [
+      "Public PoC / exploit",
+      "Two GitHub listings, unvetted and not reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data 2026-12-11). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.019, 80.7th percentile (AEGIS EPSS 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "14.1-73.46, 13.1-64.29, 14.1-73.46 FIPS, 13.1.37.283 per SecurityWeek citing Citrix (bulletin not read). Priority: patch within 7 days if SAML is configured."
+    ]
+  ],
+  "affected": [
+    [
+      "NetScaler ADC / Gateway configured as SAML SP or IdP",
+      "Remote takeover or outage of the remote access gateway"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Verify SAML-enabled NetScaler appliances run the fixed builds (NetScaler Console CVE Detection can identify impacted instances).",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "October 2026 (bulletin date not read)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Citrix bulletin CTX697191 and the Citrix community post could not be loaded; fixed builds and the exploitation statement come from SecurityWeek. The PoC repositories were not reviewed.",
+  "judgment": "Confirmed: fixes exist and the flaw needs a SAML configuration. No exploitation is reported; the PoC listings are unvetted.",
+  "sources": [
+    {
+      "title": "Citrix CTX697191 (vendor bulletin; did not load)",
+      "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697191"
+    },
+    {
+      "title": "SecurityWeek: Citrix urges immediate patching of critical NetScaler vulnerability",
+      "url": "https://securityweek.com/citrix-urges-immediate-patching-of-critical-netscaler-vulnerability"
+    },
+    {
+      "title": "NetScaler docs: Identify and remediate vulnerabilities for CVE-2026-107406",
+      "url": "https://docs.netscaler.com/us/en/netscaler-console-service/security-advisory-dashboard/remediate-vulnerabilities-cve-2026-107406.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-107406",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-107406"
+    }
+  ],
+  "alertIds": [
+    "afaf7f4a2168"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-11T12:49:37Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
