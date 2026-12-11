@@ -810,7 +810,7 @@
             h("div", null, [h("h4", { text: "What changed" }), h("p", { text: e.detail || "Not established." })]),
             h("div", null, [h("h4", { text: "What to do" }), h("p", { text: e.plain || "Review the linked records." })]),
             h("div", null, [h("h4", { text: "Linked records" }), (e.cves || []).length ? h("p", null, e.cves.slice(0, 8).map(function (c) { return h("a", { cls: "ax-act sm", href: L.validate(c), text: c, data: { rec: "cve", id: c } }); })) : h("p", { cls: "muted", text: "None." }),
-              h("div", { cls: "ax-dacts" }, [(e.links || [])[0] ? h("a", { cls: "ax-act pri", href: (e.links[0].url || e.links[0]), rel: "noopener noreferrer", target: "_blank", text: "View source" }) : null, (e.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null])])
+              h("div", { cls: "ax-dacts" }, [(e.links || [])[0] ? h("a", { cls: "ax-act pri", href: (typeof e.links[0] === "string" ? e.links[0] : (e.links[0].u || e.links[0].url)), rel: "noopener noreferrer", target: "_blank", text: "View source" }) : null, (e.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null])])
           ]);
         }));
         CP.appendChild(pager(rs.length, Math.min(shown, rs.length), function () { shown += 50; drawC(); }));
@@ -824,7 +824,7 @@
           LP.appendChild(sec("What changed", h("p", { text: e.detail || "Not established." })));
           LP.appendChild(sec("What to do", h("p", { text: e.plain || "Review the linked records." })));
           if ((e.cves || []).length) LP.appendChild(sec("Linked vulnerabilities", h("p", null, e.cves.map(function (c) { return h("a", { cls: "ax-act sm", href: L.validate(c), text: c }); }))));
-          LP.appendChild(h("div", { cls: "ax-dacts" }, [(e.links || [])[0] ? h("a", { cls: "ax-act pri", href: (e.links[0].url || e.links[0]), rel: "noopener noreferrer", target: "_blank", text: "View source" }) : null, (e.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null,
+          LP.appendChild(h("div", { cls: "ax-dacts" }, [(e.links || [])[0] ? h("a", { cls: "ax-act pri", href: (typeof e.links[0] === "string" ? e.links[0] : (e.links[0].u || e.links[0].url)), rel: "noopener noreferrer", target: "_blank", text: "View source" }) : null, (e.cves || [])[0] ? h("a", { cls: "ax-act", href: L.investigate(e.cves[0], "alerts"), text: "Investigate" }) : null,
             h("button", { type: "button", cls: "ax-act", text: "Clear selection", on: { click: function () { AX.ctx.set({ sel: null }); } } })]));
           return;
         }
