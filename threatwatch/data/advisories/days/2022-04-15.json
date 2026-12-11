@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2022-04-15",
-  "count": 4,
+  "count": 24,
   "items": [
     {
       "id": "msrc_CVE-2022-28805",
@@ -10,7 +10,7 @@
       "title": "singlevar in lparser.c in Lua from (including) 5.4.0 up to (excluding) 5.4.4 lacks a certain luaK_exp2anyregup call leading to a heap-based buffer over-read that might affect a system that compiles untrusted Lua code.",
       "url": "https://msrc.microsoft.com/csaf/vex/2022/msrc_cve-2022-28805.json",
       "released": "2022-04-15T00:00:00Z",
-      "updated": "2026-11-16T22:15:36Z",
+      "updated": "2026-12-06T01:19:56Z",
       "cves": [
         "CVE-2022-28805"
       ],
@@ -20,9 +20,9 @@
         "Azure Linux",
         "ntopng",
         "lua",
+        "memcached",
         "azl3 memcached 0:1.6.27-3.azl3",
-        "azl3 ceph 0:18.2.2-8.azl3",
-        "azl3 lua 0:5.4.6-1.azl3"
+        "azl3 ceph 0:18.2.2-8.azl3"
       ],
       "fix": [
         {
@@ -121,6 +121,446 @@
         }
       ],
       "lang": "en",
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44482",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in YottaDB through r1.32 and V7.0-000. A lack of input validation in calls to do_verify in sr_unix/do_verify.c allows attackers to attempt to jump to a NULL pointer by corrupting a function point…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44482"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: yotta"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44492",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in YottaDB through r1.32 and V7.0-000 and FIS GT.M through V7.0-000. Using crafted input, attackers can cause a type to be incorrectly initialized in the function f_incr in sr_port/f_incr.c and c…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44492"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44493",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in YottaDB through r1.32 and V7.0-000 and FIS GT.M through V7.0-000. Using crafted input, an attacker can cause a call to $Extract to force an signed integer holding the size of a buffer to take …",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44493"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44494",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in YottaDB through r1.32 and V7.0-000 and FIS GT.M through V7.0-000. Using crafted input, an attacker can cause calls to ZRead to crash due to a NULL pointer dereference.",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44494"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44495",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in YottaDB through r1.32 and V7.0-000 and FIS GT.M through V7.0-000. Using crafted input, an attacker can cause a NULL pointer dereference after calls to ZPrint.",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44495"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44496",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can control the size variable and buffer that is passed to a call to memcpy. An attacker can use …",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44496"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44497",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, can cause the bounds of a for loop to be miscalculated, which leads to a use after free condition a pointer i…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44497"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44498",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, attackers can cause a type to be incorrectly initialized in the function f_incr in sr_port/f_incr.c and cause…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44498"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44499",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can cause a call to $Extract to force an signed integer holding the size of a buffer to take on a…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44499"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44500",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). A lack of input validation in calls to eb_div in sr_port/eb_muldiv.c allows attackers to crash the application by performing a div…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44500"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44501",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can cause calls to ZRead to crash due to a NULL pointer dereference.",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44501"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44502",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can control the size of a memset that occurs in calls to util_format in sr_unix/util_output.c.",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44502"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44503",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can cause a call to va_arg on an empty variadic parameter list, most likely causing a memory segm…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44503"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44504",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can cause a size variable, stored as an signed int, to equal an extremely large value, which is i…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44504"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44505",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, an attacker can cause a NULL pointer dereference after calls to ZPrint.",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44505"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44506",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). A lack of input validation in calls to do_verify in sr_unix/do_verify.c allows attackers to attempt to jump to a NULL pointer by c…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44506"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44507",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). A lack of parameter validation in calls to memcpy in str_tok in sr_unix/ztimeoutroutines.c allows attackers to attempt to read fro…",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44507"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44508",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). A lack of NULL checks in calls to ious_open in sr_unix/ious_open.c allows attackers to crash the application by dereferencing a NU…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44508"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44509",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, attackers can cause an integer underflow of the size of calls to memset in op_fnj3 in sr_port/op_fnj3.c in or…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44509"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2021-44510",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in FIS GT.M through V7.0-000 (related to the YottaDB code base). Using crafted input, attackers can cause a calculation of the size of calls to memset in op_fnj3 in sr_port/op_fnj3.c to result in…",
+      "url": "https://ubuntu.com/security/notices/USN-7422-1",
+      "released": "2022-04-15T18:15:00Z",
+      "updated": "2026-11-24T09:45:25Z",
+      "cves": [
+        "CVE-2021-44510"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: fis-gtm"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in fis-gtm 6.2-002A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-003A-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in fis-gtm 6.3-007-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
       "seen": "2026-12-10"
     }
   ]

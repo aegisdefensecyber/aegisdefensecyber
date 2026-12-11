@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-01",
-  "count": 942,
+  "count": 943,
   "items": [
     {
       "id": "ELA-1816-1",
@@ -24723,7 +24723,7 @@
       "title": "aiohttp: AIOHTTP: Arbitrary code execution via untrusted input to CookieJar.load()",
       "url": "https://access.redhat.com/errata/RHSA-2026:62335",
       "released": "2026-09-01T21:52:57Z",
-      "updated": "2026-11-26T05:21:47Z",
+      "updated": "2026-12-10T20:18:31Z",
       "cves": [
         "CVE-2026-34993",
         "CVE-2026-41523",
@@ -24759,6 +24759,50 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:62336",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "aiohttp: AIOHTTP: Arbitrary code execution via untrusted input to CookieJar.load()",
+      "url": "https://access.redhat.com/errata/RHSA-2026:62336",
+      "released": "2026-09-01T21:55:16Z",
+      "updated": "2026-12-10T20:18:32Z",
+      "cves": [
+        "CVE-2026-34993",
+        "CVE-2026-41523",
+        "CVE-2026-42338",
+        "CVE-2026-47155",
+        "CVE-2026-53923",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59204",
+        "CVE-2026-59205",
+        "CVE-2026-59884",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "The container images provided by this update can be downloaded from the Red Hat container registry at registry.redhat.io using the \"podman pull\" command. For details on deploying and configuring RHEL AI, see the Red Hat Enterprise Linux AI…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:62336"
+        },
+        {
+          "t": "Applications using AIOHTTP that are configured to load untrusted files via the `CookieJar.load()` function should implement input sanitization prior to loading. This prevents the injection of malicious code.",
+          "u": null
+        },
+        {
+          "t": "Avoid running vLLM with python -O or PYTHONOPTIMIZE=1 until updated packages are available. Only load models from trusted sources. Restrict who can deploy or update models on inference endpoints. Apply network access controls and authentic…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "WID-SEC-W-2026-3132",

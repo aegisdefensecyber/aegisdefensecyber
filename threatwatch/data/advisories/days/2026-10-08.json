@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-08",
-  "count": 1193,
+  "count": 1196,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1280",
@@ -12737,14 +12737,13 @@
       "title": "HDF5 heap buffer overflow in H5VM_array_fill via crafted fill-value metadata",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-106547.json",
       "released": "2026-10-08T01:11:04Z",
-      "updated": "2026-11-16T22:44:42Z",
+      "updated": "2026-12-06T01:24:52Z",
       "cves": [
         "CVE-2026-106547"
       ],
       "products": [
         "Azure Linux",
         "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4",
         "azl4 vtk 0:9.2.6-49.azl4"
       ],
       "fix": [
@@ -17781,6 +17780,46 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "RHSA-2026:79366",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "lxml: lxml-html-clean: lxml: URL bypass vulnerability in Cleaner via missing xlink:href",
+      "url": "https://access.redhat.com/errata/RHSA-2026:79366",
+      "released": "2026-10-08T15:58:48Z",
+      "updated": "2026-12-10T20:25:22Z",
+      "cves": [
+        "CVE-2026-49825",
+        "CVE-2026-54770",
+        "CVE-2026-59879",
+        "CVE-2026-77403",
+        "CVE-2026-77404",
+        "CVE-2026-77406",
+        "CVE-2026-77409",
+        "CVE-2026-77410",
+        "CVE-2026-77412",
+        "CVE-2026-79921",
+        "CVE-2026-82417",
+        "CVE-2026-87776"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:79366"
+        },
+        {
+          "t": "Applications utilizing the WebOb library should implement strict validation of redirect target URLs. Configure applications to only allow redirects to trusted, fully-qualified URIs or to strictly allowlist permitted redirect destinations. …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, applications should implement input validation to reject or clamp any externally supplied List index or key-path segment that exceeds a sane maximum, specifically values greater than or equal to 2^30. Additionally, …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "RHSA-2026:77534",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -21392,6 +21431,22 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "https://www.zscaler.com/blogs/security-research/suspected-tradertraitor-group-uses-trojanized-terraform-provider-deliver",
+      "src": "zscaler_threatlabz",
+      "vendor": "Zscaler ThreatLabz",
+      "title": "Suspected TraderTraitor Group Uses Trojanized Terraform Provider to Deliver Cross-Platform Malware",
+      "url": "https://www.zscaler.com/blogs/security-research/suspected-tradertraitor-group-uses-trojanized-terraform-provider-deliver",
+      "released": "2026-10-08T19:49:04Z",
+      "updated": "2026-10-08T19:49:04Z",
+      "fix": [
+        {
+          "t": "See the vendor advisory for patches.",
+          "u": "https://www.zscaler.com/blogs/security-research/suspected-tradertraitor-group-uses-trojanized-terraform-provider-deliver"
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "USN-8910-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -21591,6 +21646,48 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:79546",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "github.com/moby/go-archive: moby/go-archive: Arbitrary file write via link following in tar extraction",
+      "url": "https://access.redhat.com/errata/RHSA-2026:79546",
+      "released": "2026-10-08T21:48:01Z",
+      "updated": "2026-12-10T20:25:22Z",
+      "cves": [
+        "CVE-2026-17106",
+        "CVE-2026-49825",
+        "CVE-2026-54770",
+        "CVE-2026-59879",
+        "CVE-2026-77403",
+        "CVE-2026-77404",
+        "CVE-2026-77406",
+        "CVE-2026-77409",
+        "CVE-2026-77410",
+        "CVE-2026-77412",
+        "CVE-2026-79921",
+        "CVE-2026-82417",
+        "CVE-2026-87776",
+        "CVE-2026-94603"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:79546"
+        },
+        {
+          "t": "To mitigate this issue, avoid processing tar archives from untrusted sources. When handling archives from potentially untrusted origins, ensure that the extraction process is executed with the least privileges necessary to limit the impact…",
+          "u": null
+        },
+        {
+          "t": "Applications utilizing the WebOb library should implement strict validation of redirect target URLs. Configure applications to only allow redirects to trusted, fully-qualified URIs or to strictly allowlist permitted redirect destinations. …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "CVE-2026-89091",
@@ -22014,7 +22111,7 @@
       "title": "Golang Go: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3841",
       "released": "2026-10-08T22:00:00Z",
-      "updated": "2026-12-08T23:00:00Z",
+      "updated": "2026-12-09T23:00:00Z",
       "cves": [
         "CVE-2026-56857",
         "CVE-2026-56866",
@@ -22051,7 +22148,7 @@
       "title": "GnuTLS: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3843",
       "released": "2026-10-08T22:00:00Z",
-      "updated": "2026-12-08T23:00:00Z",
+      "updated": "2026-12-09T23:00:00Z",
       "cves": [
         "CVE-2026-67693",
         "CVE-2026-88647",

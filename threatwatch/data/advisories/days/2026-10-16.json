@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-16",
-  "count": 505,
+  "count": 518,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1327",
@@ -12275,7 +12275,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:83157",
       "released": "2026-10-16T12:01:11Z",
-      "updated": "2026-10-30T12:12:58Z",
+      "updated": "2026-12-10T12:04:58Z",
       "cves": [
         "CVE-2026-68377",
         "CVE-2026-72262",
@@ -12288,9 +12288,22 @@
         "CVE-2026-93262"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: bpftool",
+        "Rocky Linux: bpftool-debuginfo",
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-abi-stablelists",
+        "Rocky Linux: kernel-core",
+        "Rocky Linux: kernel-debug"
       ],
       "fix": [
+        {
+          "t": "Fixed in bpftool 0:4.18.0-553.174.1.el8_10",
+          "u": null
+        },
+        {
+          "t": "Fixed in bpftool-debuginfo 0:4.18.0-553.174.1.el8_10",
+          "u": null
+        },
         {
           "t": "Fixed in kernel 0:4.18.0-553.174.1.el8_10",
           "u": null
@@ -12618,7 +12631,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:83207",
       "released": "2026-10-16T12:10:48Z",
-      "updated": "2026-10-30T12:13:20Z",
+      "updated": "2026-12-10T12:04:58Z",
       "cves": [
         "CVE-2026-45859",
         "CVE-2026-46319",
@@ -12642,11 +12655,24 @@
         "CVE-2026-93228"
       ],
       "products": [
-        "Rocky Linux: kernel"
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-64k",
+        "Rocky Linux: kernel-64k-core",
+        "Rocky Linux: kernel-64k-debug",
+        "Rocky Linux: kernel-64k-debug-core",
+        "Rocky Linux: kernel-64k-debug-debuginfo"
       ],
       "fix": [
         {
           "t": "Fixed in kernel 0:6.12.0-211.66.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k 0:6.12.0-211.66.1.el10_2",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel-64k-core 0:6.12.0-211.66.1.el10_2",
           "u": null
         }
       ],
@@ -12724,7 +12750,7 @@
       "title": "Luksmeta: missing slot-range validation permits out-of-gap device i/o",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-111555",
       "released": "2026-10-16T12:19:44Z",
-      "updated": "2026-11-25T01:50:58Z",
+      "updated": "2026-12-10T09:59:10Z",
       "cves": [
         "CVE-2026-111555"
       ],
@@ -12732,10 +12758,10 @@
       "cvss": 6,
       "products": [
         "Red Hat Red Hat Enterprise Linux 10",
-        "Red Hat Red Hat Enterprise Linux 7",
         "Red Hat Red Hat Enterprise Linux 8",
         "Red Hat Red Hat Enterprise Linux 9",
-        "Red Hat Red Hat OpenShift Container Platform 4",
+        "Red Hat Red Hat Enterprise Linux 9.8 Extended Update Support",
+        "Red Hat Red Hat Enterprise Linux 7",
         "Red Hat Red Hat OpenShift Container Platform 4"
       ],
       "seen": "2026-12-03"
@@ -12968,6 +12994,30 @@
       ],
       "lang": "en",
       "seen": "2026-11-29"
+    },
+    {
+      "id": "GHSA-cv23-7vc5-jfh7",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "gomarkdown/markdown IsSafeURL panics on short URLs",
+      "url": "https://github.com/advisories/GHSA-cv23-7vc5-jfh7",
+      "released": "2026-10-16T15:41:39Z",
+      "updated": "2026-10-16T15:41:39Z",
+      "cves": [
+        "CVE-2026-102941"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/gomarkdown/markdown"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/gomarkdown/markdown 0.0.0-20260724235538-61af6e1e6971",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
     },
     {
       "id": "CVE-2026-111581",
@@ -13278,6 +13328,227 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "GHSA-vgf9-9mxx-hq54",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "ClickMigrate has Path Traversal in \"revision -m\" argument",
+      "url": "https://github.com/advisories/GHSA-vgf9-9mxx-hq54",
+      "released": "2026-10-16T19:17:28Z",
+      "updated": "2026-10-16T19:17:28Z",
+      "cves": [
+        "CVE-2026-68549"
+      ],
+      "sev": "LOW",
+      "products": [
+        "PyPI: ClickMigrate"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ClickMigrate 1.0.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-754j-98wh-57rf",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "swoosh has email-derived URL path injection in Microsoft Graph endpoint",
+      "url": "https://github.com/advisories/GHSA-754j-98wh-57rf",
+      "released": "2026-10-16T19:22:31Z",
+      "updated": "2026-10-16T19:22:31Z",
+      "cves": [
+        "CVE-2026-54893"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Hex: swoosh"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in swoosh 1.26.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-vqff-r82h-9crc",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "ckan-mcp-server: DataStore Table UI resource does not validate postMessage origin (in) and posts to targetOrigin \"*\" (out)",
+      "url": "https://github.com/advisories/GHSA-vqff-r82h-9crc",
+      "released": "2026-10-16T19:23:48Z",
+      "updated": "2026-10-16T19:23:48Z",
+      "cves": [
+        "CVE-2026-76894"
+      ],
+      "sev": "LOW",
+      "products": [
+        "npm: @aborruso/ckan-mcp-server"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in @aborruso/ckan-mcp-server 0.4.112",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-74w3-63xv-x9mv",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "CoreDNS `k8s_external` headless AXFR can emit an empty transfer batch that panics the `transfer` plugin",
+      "url": "https://github.com/advisories/GHSA-74w3-63xv-x9mv",
+      "released": "2026-10-16T19:26:42Z",
+      "updated": "2026-10-16T19:26:42Z",
+      "cves": [
+        "CVE-2026-62994"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Go: github.com/coredns/coredns"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/coredns/coredns 1.14.5",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-h4mw-j7qp-8mwm",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Claude Agent SDK: Argument Injection via resume Option Allows Arbitrary Command Execution",
+      "url": "https://github.com/advisories/GHSA-h4mw-j7qp-8mwm",
+      "released": "2026-10-16T19:44:37Z",
+      "updated": "2026-10-16T19:44:37Z",
+      "cves": [
+        "CVE-2026-96620"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "PyPI: claude-agent-sdk"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in claude-agent-sdk 0.2.121",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-rxjv-24xq-76wc",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "JavaCV: Integer Overflow in IPCameraFrameGrabber Causes Infinite-Loop DoS",
+      "url": "https://github.com/advisories/GHSA-rxjv-24xq-76wc",
+      "released": "2026-10-16T19:53:06Z",
+      "updated": "2026-10-16T19:53:06Z",
+      "cves": [
+        "CVE-2026-102834"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Maven: org.bytedeco:javacv"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in org.bytedeco:javacv 1.5.14",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-6fj4-rcr3-r7rr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "lopdf has a stack overflow via deeply nested PDF objects",
+      "url": "https://github.com/advisories/GHSA-6fj4-rcr3-r7rr",
+      "released": "2026-10-16T19:55:39Z",
+      "updated": "2026-10-16T19:55:39Z",
+      "sev": "HIGH",
+      "products": [
+        "crates.io: lopdf"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in lopdf 0.42.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-4ch3-9j33-3pmj",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Wasmtime: WASI hard links bypass wasmtime-wasi's FilePerms for destination",
+      "url": "https://github.com/advisories/GHSA-4ch3-9j33-3pmj",
+      "released": "2026-10-16T19:57:26Z",
+      "updated": "2026-10-16T19:57:26Z",
+      "cves": [
+        "CVE-2026-58494"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "crates.io: wasmtime-wasi"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wasmtime-wasi 24.0.11",
+          "u": null
+        },
+        {
+          "t": "Fixed in wasmtime-wasi 36.0.12",
+          "u": null
+        },
+        {
+          "t": "Fixed in wasmtime-wasi 45.0.3",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-74vm-87hj-r66f",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "kin-openapi openapi3filter: nil-pointer panic in ValidateResponse on a response header declared with content",
+      "url": "https://github.com/advisories/GHSA-74vm-87hj-r66f",
+      "released": "2026-10-16T19:58:46Z",
+      "updated": "2026-10-16T19:58:46Z",
+      "cves": [
+        "CVE-2026-100349"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/getkin/kin-openapi"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/getkin/kin-openapi 0.146.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
       "id": "RHSA-2026:83847",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -13393,6 +13664,75 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "GHSA-mp22-58ff-6fhr",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Arcane: Environment access token bypasses the admin-required authorization gate on `/api/debug/pprof`",
+      "url": "https://github.com/advisories/GHSA-mp22-58ff-6fhr",
+      "released": "2026-10-16T21:12:03Z",
+      "updated": "2026-10-16T21:12:04Z",
+      "cves": [
+        "CVE-2026-96628"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Go: github.com/getarcaneapp/arcane/backend/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/getarcaneapp/arcane/backend/v2 2.11.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "GHSA-pw5q-rjx4-7f7p",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Arcane: Delegated users:update permission allows admin account takeover via password reset (no privilege-hierarchy check)",
+      "url": "https://github.com/advisories/GHSA-pw5q-rjx4-7f7p",
+      "released": "2026-10-16T21:15:03Z",
+      "updated": "2026-10-16T21:15:03Z",
+      "cves": [
+        "CVE-2026-96627"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/getarcaneapp/arcane/backend/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/getarcaneapp/arcane/backend/v2 2.6.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "https://www.zscaler.com/blogs/security-research/cve-2026-88771-inside-exploitation-critical-netscaler-rce-vulnerability",
+      "src": "zscaler_threatlabz",
+      "vendor": "Zscaler ThreatLabz",
+      "title": "CVE-2026-88771: Inside the Exploitation of a Critical NetScaler RCE Vulnerability",
+      "url": "https://www.zscaler.com/blogs/security-research/cve-2026-88771-inside-exploitation-critical-netscaler-rce-vulnerability",
+      "released": "2026-10-16T21:28:21Z",
+      "updated": "2026-10-16T21:28:21Z",
+      "cves": [
+        "CVE-2026-107406",
+        "CVE-2026-75650",
+        "CVE-2026-88771"
+      ],
+      "fix": [
+        {
+          "t": "See the vendor advisory for patches.",
+          "u": "https://www.zscaler.com/blogs/security-research/cve-2026-88771-inside-exploitation-critical-netscaler-rce-vulnerability"
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "CVE-2026-62439",

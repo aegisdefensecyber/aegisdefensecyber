@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-09-04",
-  "count": 214,
+  "count": 216,
   "items": [
     {
       "id": "openSUSE-SU-2025:15520-1",
@@ -455,7 +455,7 @@
       "title": "An integer overflow can be triggered in SQLite’s `concat_ws()` function. The resulting, truncated integer is then used to allocate a buffer. When SQLite then writes the resulting string to the buffer, it uses the origin…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-3277.json",
       "released": "2025-09-04T00:14:10Z",
-      "updated": "2026-12-03T01:05:01Z",
+      "updated": "2026-12-06T01:19:54Z",
       "cves": [
         "CVE-2025-3277"
       ],
@@ -464,10 +464,10 @@
       "products": [
         "Azure Linux",
         "389-ds-base",
+        "libdb",
+        "sqlite2",
         "cbl2 libdb 5.3.28-7",
-        "azl3 sqlite 0:3.44.0-1.azl3",
-        "cbl2 sqlite 0:3.39.2-3.cbl2",
-        "azl3 libdb 0:5.3.28-9.azl3"
+        "azl3 sqlite 0:3.44.0-1.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1061,7 +1061,7 @@
       "title": "An issue was discovered in Mbed TLS before 2.28.1 and 3.x before 3.2.0. In some configurations, an unauthenticated attacker can send an invalid ClientHello message to a DTLS server that causes a heap-based buffer over-r…",
       "url": "https://msrc.microsoft.com/csaf/vex/2022/msrc_cve-2022-35409.json",
       "released": "2025-09-04T00:42:29Z",
-      "updated": "2026-12-01T01:06:35Z",
+      "updated": "2026-12-06T01:20:47Z",
       "cves": [
         "CVE-2022-35409"
       ],
@@ -1069,11 +1069,11 @@
       "cvss": 9.1,
       "products": [
         "Azure Linux",
+        "librist",
         "qemu",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "azl3 qemu 0:8.2.0-16.azl3",
-        "cbl2 qemu 6.2.0-24",
-        "azl4 fluent-bit 0:4.2.2-4.azl4"
+        "cbl2 qemu 6.2.0-24"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1673,6 +1673,44 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2025:15224",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel-rt security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:15224",
+      "released": "2025-09-04T01:18:44Z",
+      "updated": "2026-11-26T20:33:52Z",
+      "cves": [
+        "CVE-2025-38085",
+        "CVE-2025-38159",
+        "CVE-2025-38250",
+        "CVE-2025-38464"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Real Time E4S (v.9.2)",
+        "Red Hat Enterprise Linux Real Time for NFV E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:15224"
+        },
+        {
+          "t": "To mitigate this issue, prevent module rtw88 from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to pr…",
+          "u": null
+        },
+        {
+          "t": "To mitigate these vulnerabilities on the operating system level, disable the Bluetooth functionality via blocklisting kernel modules in the Linux kernel. The k…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-10"
+    },
+    {
       "id": "msrc_CVE-2025-22026",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -2021,6 +2059,44 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2025:15227",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:15227",
+      "released": "2025-09-04T01:50:25Z",
+      "updated": "2026-11-26T20:33:53Z",
+      "cves": [
+        "CVE-2025-38085",
+        "CVE-2025-38159",
+        "CVE-2025-38250",
+        "CVE-2025-38464"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:15227"
+        },
+        {
+          "t": "To mitigate this issue, prevent module rtw88 from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to pr…",
+          "u": null
+        },
+        {
+          "t": "To mitigate these vulnerabilities on the operating system level, disable the Bluetooth functionality via blocklisting kernel modules in the Linux kernel. The k…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-10"
     },
     {
       "id": "msrc_CVE-2023-39319",
@@ -2817,15 +2893,17 @@
       "title": "Glib: glib crash after long command line",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-4056.json",
       "released": "2025-09-04T02:50:16Z",
-      "updated": "2026-11-16T22:29:56Z",
+      "updated": "2026-12-06T01:19:59Z",
       "cves": [
         "CVE-2025-4056"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "glib",
         "azl3 glib 0:2.78.6-2.azl3",
-        "cbl2 glib 0:2.71.0-5.cbl2",
-        "azl4 glib 1:1.2.10-79.azl4"
+        "cbl2 glib 0:2.71.0-5.cbl2"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -3474,7 +3552,7 @@
       "title": "Libxml: null pointer dereference leads to denial of service (dos)",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-49795.json",
       "released": "2025-09-04T03:44:32Z",
-      "updated": "2026-12-01T01:23:03Z",
+      "updated": "2026-12-06T01:24:08Z",
       "cves": [
         "CVE-2025-49795"
       ],
@@ -3484,7 +3562,6 @@
         "Azure Linux",
         "libxml2",
         "azl4 rubygem-nokogiri 0:1.19.7-1.azl4",
-        "azl4 libxml2 0:2.12.10-8.azl4",
         "azl4 rubygem-nokogiri 0:1.19.4-1.azl4",
         "azl4 vtk 0:9.2.6-49.azl4"
       ],
@@ -3791,7 +3868,7 @@
       "title": "Path Traversal vulnerability in onnx.external_data_helper.save_external_data in ONNX 1.17.0 allows attackers to overwrite arbitrary files by supplying crafted external_data.location paths containing traversal sequences,…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-51480.json",
       "released": "2025-09-04T04:33:02Z",
-      "updated": "2026-11-16T22:29:05Z",
+      "updated": "2026-12-06T01:24:26Z",
       "cves": [
         "CVE-2025-51480"
       ],
@@ -3800,7 +3877,7 @@
       "products": [
         "Azure Linux",
         "pytorch",
-        "azl4 onnx 0:1.17.0-15.azl4"
+        "onnx"
       ],
       "fix": [
         {
@@ -3925,7 +4002,7 @@
       "title": "hdf5 v1.14.6 was discovered to contain a heap buffer overflow via the H5Z__filter_scaleoffset function.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-44905.json",
       "released": "2025-09-04T04:59:10Z",
-      "updated": "2026-11-16T22:31:31Z",
+      "updated": "2026-12-06T01:20:28Z",
       "cves": [
         "CVE-2025-44905"
       ],
@@ -3934,7 +4011,6 @@
       "products": [
         "Azure Linux",
         "hdf5",
-        "azl4 hdf5 0:1.14.6-9.azl4",
         "azl4 vtk 0:9.2.6-49.azl4"
       ],
       "fix": [

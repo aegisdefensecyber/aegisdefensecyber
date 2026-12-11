@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-05-14",
-  "count": 113,
+  "count": 114,
   "items": [
     {
       "id": "openSUSE-SU-2026:10777-1",
@@ -306,10 +306,12 @@
       "title": "stale custom cookie host causes cookie leak",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-6276.json",
       "released": "2026-05-14T01:01:45Z",
-      "updated": "2026-11-16T23:08:26Z",
+      "updated": "2026-12-06T01:24:07Z",
       "cves": [
         "CVE-2026-6276"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
         "curl",
@@ -504,14 +506,17 @@
       "title": "wrong reuse of SMB connection",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5773.json",
       "released": "2026-05-14T01:03:14Z",
-      "updated": "2026-10-22T01:13:23Z",
+      "updated": "2026-12-06T01:19:48Z",
       "cves": [
         "CVE-2026-5773"
       ],
+      "sev": "HIGH",
+      "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "curl",
         "azl3 curl 0:8.11.1-6.azl3",
-        "azl4 curl 0:8.15.0-15.azl4.azl4"
+        "azl4 curl 0:8.15.0-15.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -2754,6 +2759,62 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:17668",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Build of Apache Camel 4.18.1 for Spring Boot release.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:17668",
+      "released": "2026-05-14T16:55:24Z",
+      "updated": "2026-11-26T20:37:41Z",
+      "cves": [
+        "CVE-2025-14813",
+        "CVE-2025-67030",
+        "CVE-2026-0636",
+        "CVE-2026-2332",
+        "CVE-2026-3505",
+        "CVE-2026-5588",
+        "CVE-2026-5795",
+        "CVE-2026-6857",
+        "CVE-2026-22731",
+        "CVE-2026-27446",
+        "CVE-2026-33453",
+        "CVE-2026-33454",
+        "CVE-2026-33870",
+        "CVE-2026-33871",
+        "CVE-2026-35554",
+        "CVE-2026-40022",
+        "CVE-2026-40453",
+        "CVE-2026-40858",
+        "CVE-2026-40860",
+        "CVE-2026-40972",
+        "CVE-2026-40973",
+        "CVE-2026-40975",
+        "CVE-2026-41635"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.9,
+      "products": [
+        "Red Hat Build of Apache Camel",
+        "Red Hat build of Apache Camel 4.18.1 for Spring Boot 3.5.14"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:17668"
+        },
+        {
+          "t": "To mitigate this vulnerability, strictly limit the payload encrypted under a single key and Initialization Vector (IV) pair using the GOSTCTR implementation an…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-10"
     },
     {
       "id": "CVE-2026-42897",

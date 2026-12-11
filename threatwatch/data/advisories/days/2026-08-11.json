@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-11",
-  "count": 620,
+  "count": 625,
   "items": [
     {
       "id": "ICSA-26-225-06",
@@ -3878,6 +3878,31 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2026:53364",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "pyasn1: pyasn1: Denial of Service via crafted ASN.1 REAL values",
+      "url": "https://access.redhat.com/errata/RHSA-2026:53364",
+      "released": "2026-08-11T09:07:10Z",
+      "updated": "2026-12-10T20:18:22Z",
+      "cves": [
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:53364"
+        },
+        {
+          "t": "When processing untrusted ASN.1 data with pyasn1, avoid calling prettyPrint(), str(), float(), int(), or performing comparisons or arithmetic on decoded Real (ASN.1 REAL type) objects. Instead, inspect the raw (mantissa, base, exponent) tu…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "AZL-95598",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -3983,6 +4008,56 @@
       ],
       "reviewed": true,
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:53363",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "pyasn1: pyasn1: Denial of Service via crafted ASN.1 REAL values",
+      "url": "https://access.redhat.com/errata/RHSA-2026:53363",
+      "released": "2026-08-11T10:35:55Z",
+      "updated": "2026-12-10T20:18:21Z",
+      "cves": [
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:53363"
+        },
+        {
+          "t": "When processing untrusted ASN.1 data with pyasn1, avoid calling prettyPrint(), str(), float(), int(), or performing comparisons or arithmetic on decoded Real (ASN.1 REAL type) objects. Instead, inspect the raw (mantissa, base, exponent) tu…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "RHSA-2026:53365",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "pyasn1: pyasn1: Denial of Service via crafted ASN.1 REAL values",
+      "url": "https://access.redhat.com/errata/RHSA-2026:53365",
+      "released": "2026-08-11T10:43:55Z",
+      "updated": "2026-12-10T20:18:23Z",
+      "cves": [
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:53365"
+        },
+        {
+          "t": "When processing untrusted ASN.1 data with pyasn1, avoid calling prettyPrint(), str(), float(), int(), or performing comparisons or arithmetic on decoded Real (ASN.1 REAL type) objects. Instead, inspect the raw (mantissa, base, exponent) tu…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "SUSE-SU-2026:23063-1",
@@ -4413,6 +4488,51 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:53520",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "brace-expansion: Brace-expansion: Denial of Service due to exponential-time complexity",
+      "url": "https://access.redhat.com/errata/RHSA-2026:53520",
+      "released": "2026-08-11T14:04:20Z",
+      "updated": "2026-12-10T20:18:23Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-15927",
+        "CVE-2026-39822",
+        "CVE-2026-42504",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-57231",
+        "CVE-2026-59197",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59204",
+        "CVE-2026-59205",
+        "CVE-2026-59869",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:53520"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, making it difficult to isolate. Users should upgrade to a fixed version of brace-ex…",
+          "u": null
+        },
+        {
+          "t": "Restrict network egress from Quay mirror worker pods/containers using network policies or firewall rules to block access to internal network ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and cloud metadata endpoints (169.254.169.254, …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "RHSA-2026:53451",
@@ -14383,6 +14503,34 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "GO-2026-5529",
+      "src": "osv_go",
+      "vendor": "Go",
+      "title": "Unauthenticated restoreTenant mutation allows database overwrite and SSRF in github.com/dgraph-io/dgraph",
+      "url": "https://github.com/dgraph-io/dgraph/security/advisories/GHSA-p5rh-vmhp-gvcw",
+      "released": "2026-08-11T20:19:48Z",
+      "updated": "2026-12-09T19:11:13Z",
+      "cves": [
+        "CVE-2026-34976"
+      ],
+      "products": [
+        "Go: github.com/dgraph-io/dgraph",
+        "Go: github.com/dgraph-io/dgraph/v25",
+        "Go: github.com/hypermodeinc/dgraph/v24"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/dgraph-io/dgraph/v25 25.3.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in github.com/hypermodeinc/dgraph/v24 24.1.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "RHSA-2026:53848",

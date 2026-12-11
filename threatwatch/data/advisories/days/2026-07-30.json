@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-30",
-  "count": 1946,
+  "count": 1947,
   "items": [
     {
       "id": "ICSA-26-211-07",
@@ -47730,6 +47730,47 @@
         "Azure Linux: python-aiohttp"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:48933",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "brace-expansion: Brace-expansion: Denial of Service due to exponential-time complexity",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48933",
+      "released": "2026-07-30T20:01:08Z",
+      "updated": "2026-12-10T20:18:20Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-45822",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59204",
+        "CVE-2026-59205",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48933"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, making it difficult to isolate. Users should upgrade to a fixed version of brace-ex…",
+          "u": null
+        },
+        {
+          "t": "Validate and limit the length of any user-controlled input before passing it to decode-uri-component's decode() function. Inputs containing more than approximately 200 percent-encoded tokens (e.g. '%ab' sequences) can trigger noticeable de…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "CVE-2026-66803",

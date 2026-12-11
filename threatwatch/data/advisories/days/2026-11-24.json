@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-24",
-  "count": 1461,
+  "count": 1463,
   "items": [
     {
       "id": "CVE-2026-12401",
@@ -11352,6 +11352,57 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:102906",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "openstack-keystone: OpenStack Keystone: Unauthorized access and privilege escalation via arbitrary policy attribute injection",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102906",
+      "released": "2026-11-24T10:43:35Z",
+      "updated": "2026-12-10T20:25:22Z",
+      "cves": [
+        "CVE-2026-42999",
+        "CVE-2026-43000",
+        "CVE-2026-44393",
+        "CVE-2026-46448",
+        "CVE-2026-54770",
+        "CVE-2026-55707",
+        "CVE-2026-55952",
+        "CVE-2026-55953",
+        "CVE-2026-69664",
+        "CVE-2026-71195",
+        "CVE-2026-71196",
+        "CVE-2026-71198",
+        "CVE-2026-73270",
+        "CVE-2026-75538",
+        "CVE-2026-76878",
+        "CVE-2026-80182",
+        "CVE-2026-80183",
+        "CVE-2026-94200",
+        "CVE-2026-94571",
+        "CVE-2026-94572",
+        "CVE-2026-97149",
+        "CVE-2026-114613",
+        "CVE-2026-115642"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, see “Updating your environment to the latest maintenance release” at https://docs.red…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102906"
+        },
+        {
+          "t": "To mitigate the risk of man-in-the-middle attacks, restrict network access to the RabbitMQ message broker. Configure firewall rules to permit inbound connections to the RabbitMQ port (typically 5672 or 5671 for AMQPS) only from authorized …",
+          "u": null
+        },
+        {
+          "t": "There is no configuration option to restrict which scheduler hint keys users can supply. However, operators can reduce the attack surface by: 1. Restricting access to the Nova API via network segmentation (firewall rules limiting which net…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "RHSA-2026:102514",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -21117,6 +21168,24 @@
       "seen": "2026-12-07"
     },
     {
+      "id": "CVE-2026-127295",
+      "src": "cvelistv5",
+      "vendor": "Joomla! Project",
+      "title": "Joomla! Core - [20261115] - Core - Improper ACL checks for target categories in webservice endpoints in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-127295",
+      "released": "2026-11-24T17:24:48Z",
+      "updated": "2026-12-10T09:53:05Z",
+      "cves": [
+        "CVE-2026-127295"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.1,
+      "products": [
+        "Joomla! Project Joomla! CMS"
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "CVE-2026-126045",
       "src": "cvelistv5",
       "vendor": "Joomla! Project",
@@ -21440,12 +21509,12 @@
       "title": "Joomla! Core - [20261113] - Core - Improper ACL checks in com_media file overwrite in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-126046",
       "released": "2026-11-24T17:30:50Z",
-      "updated": "2026-12-01T16:30:36Z",
+      "updated": "2026-12-10T10:00:47Z",
       "cves": [
         "CVE-2026-126046"
       ],
       "sev": "MEDIUM",
-      "cvss": 5.5,
+      "cvss": 6.9,
       "products": [
         "Joomla! Project Joomla! CMS"
       ],
@@ -21620,12 +21689,12 @@
       "title": "Joomla! Core - [20261114] - Core - Improper ACL checks in com_menus webservice endpoint in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-127294",
       "released": "2026-11-24T17:31:25Z",
-      "updated": "2026-12-01T16:31:24Z",
+      "updated": "2026-12-10T10:01:44Z",
       "cves": [
         "CVE-2026-127294"
       ],
-      "sev": "LOW",
-      "cvss": 2,
+      "sev": "MEDIUM",
+      "cvss": 5.1,
       "products": [
         "Joomla! Project Joomla! CMS"
       ],
@@ -22215,7 +22284,7 @@
       "title": "Rsyslog: rsyslog: out-of-bounds read in weekday formatting",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-129837.json",
       "released": "2026-11-24T17:38:33Z",
-      "updated": "2026-12-02T01:12:18Z",
+      "updated": "2026-12-06T01:20:36Z",
       "cves": [
         "CVE-2026-129837"
       ],
@@ -22223,8 +22292,7 @@
       "cvss": 7.5,
       "products": [
         "Azure Linux",
-        "rsyslog",
-        "azl4 rsyslog 0:8.2604.0-6.azl4"
+        "rsyslog"
       ],
       "fix": [
         {
@@ -26349,13 +26417,27 @@
       "title": "Issue summary: A QUIC peer that sends many small out-of-order STREAM fragments",
       "url": "https://scout.docker.com/v/DHI-2hpy-elng-dvn4-g4i7",
       "released": "2026-11-24T19:07:35Z",
-      "updated": "2026-12-08T17:53:21Z",
+      "updated": "2026-12-09T01:16:54Z",
       "cves": [
         "CVE-2026-84785"
       ],
       "products": [
         "Docker Hardened Images: openssl",
         "Docker Hardened Images: openssl-provider-fips"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.10-r2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssl 3.5.10-r2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssl 3.5.9-1~deb13u1+dhi2",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -26923,7 +27005,7 @@
       "title": "The Nickname profile can panic with an out-of-bounds slice error when transforming crafted input into a short…",
       "url": "https://scout.docker.com/v/DHI-oe5z-3nrp-qm4r-ra2a",
       "released": "2026-11-24T19:31:07Z",
-      "updated": "2026-12-08T22:08:35Z",
+      "updated": "2026-12-09T02:40:24Z",
       "cves": [
         "CVE-2026-56851"
       ],
@@ -26937,15 +27019,15 @@
       ],
       "fix": [
         {
-          "t": "Fixed in amazon-eks-pod-identity-webhook-dev 0.6.17-r0",
+          "t": "Fixed in alertmanager-dev 0.31.1-r0",
           "u": null
         },
         {
-          "t": "Fixed in amazon-eks-pod-identity-webhook-dev 0.6.17-r0",
+          "t": "Fixed in alertmanager-dev 0.32.1-r3",
           "u": null
         },
         {
-          "t": "Fixed in amazon-eks-pod-identity-webhook-fips-dev 0.6.17-r0",
+          "t": "Fixed in alertmanager-fips-dev 0.31.1-r0",
           "u": null
         }
       ],
@@ -30233,7 +30315,7 @@
       "title": "Red Hat Enterprise Linux (gdm, openscap, cockpit-appstream, pyasn1): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4774",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-08T23:00:00Z",
+      "updated": "2026-12-09T23:00:00Z",
       "cves": [
         "CVE-2026-119194",
         "CVE-2026-119195",
@@ -30458,7 +30540,7 @@
       "title": "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4781",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-07T23:00:00Z",
+      "updated": "2026-12-09T23:00:00Z",
       "cves": [
         "CVE-2022-2226",
         "CVE-2026-117902",
@@ -31040,7 +31122,7 @@
       "title": "Valkey: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-08T23:00:00Z",
+      "updated": "2026-12-09T23:00:00Z",
       "cves": [
         "CVE-2026-130822",
         "CVE-2026-136155",
@@ -31052,6 +31134,7 @@
       "products": [
         "Valkey",
         "Oracle Linux",
+        "RESF Rocky Linux",
         "Red Hat Enterprise Linux"
       ],
       "lang": "de",

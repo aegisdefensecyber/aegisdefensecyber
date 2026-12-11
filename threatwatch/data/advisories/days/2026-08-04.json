@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-04",
-  "count": 74,
+  "count": 79,
   "items": [
     {
       "id": "openSUSE-SU-2026:11442-1",
@@ -963,6 +963,44 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RLSA-2026:49214",
+      "src": "osv_rocky",
+      "vendor": "Rocky",
+      "title": "Important: kernel security update",
+      "url": "https://errata.rockylinux.org/RLSA-2026:49214",
+      "released": "2026-08-04T12:00:48Z",
+      "updated": "2026-12-10T12:07:57Z",
+      "cves": [
+        "CVE-2026-31692",
+        "CVE-2026-43116",
+        "CVE-2026-46150",
+        "CVE-2026-64530"
+      ],
+      "products": [
+        "Rocky Linux: bpftool",
+        "Rocky Linux: bpftool-debuginfo",
+        "Rocky Linux: kernel",
+        "Rocky Linux: kernel-abi-stablelists",
+        "Rocky Linux: kernel-core",
+        "Rocky Linux: kernel-debug"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bpftool 0:4.18.0-553.150.1.el8_10",
+          "u": null
+        },
+        {
+          "t": "Fixed in bpftool-debuginfo 0:4.18.0-553.150.1.el8_10",
+          "u": null
+        },
+        {
+          "t": "Fixed in kernel 0:4.18.0-553.150.1.el8_10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "CVE-2026-70367",
       "src": "cvelistv5",
       "vendor": "Mobi-Com Polska Sp. z o.o.",
@@ -1497,6 +1535,51 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:50319",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "eda-server: ExternalEventStreamViewSet trusts Subject header without validation and leaks expected DN",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50319",
+      "released": "2026-08-04T18:10:56Z",
+      "updated": "2026-12-10T20:18:20Z",
+      "cves": [
+        "CVE-2026-12383",
+        "CVE-2026-27145",
+        "CVE-2026-33811",
+        "CVE-2026-34993",
+        "CVE-2026-39820",
+        "CVE-2026-40898",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-44545",
+        "CVE-2026-48526",
+        "CVE-2026-54059",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, refer to Ansible Automation Platform documentation.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50319"
+        },
+        {
+          "t": "The following practices would help for avoiding exposure and mitigate this flaw: - Ensure the EDA server is not directly accessible from untrusted networks; all traffic should route through the AAP Gateway which should perform mTLS validat…",
+          "u": null
+        },
+        {
+          "t": "A flaw was found in the Go standard library crypto/x509 package. When verifying a TLS certificate hostname, VerifyHostname processed each DNS Subject Alternative Name (SAN) entry in a loop and repeatedly split the candidate hostname on \".\"…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "GHSA-w72q-x6w3-7rj3",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -1595,6 +1678,97 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2026:50340",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "ansible-core: argument injection in ansible-galaxy role install leads to arbitrary code execution",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50340",
+      "released": "2026-08-04T18:38:09Z",
+      "updated": "2026-12-10T20:18:20Z",
+      "cves": [
+        "CVE-2026-11332",
+        "CVE-2026-12383",
+        "CVE-2026-13149",
+        "CVE-2026-13676",
+        "CVE-2026-18141",
+        "CVE-2026-34993",
+        "CVE-2026-40898",
+        "CVE-2026-44545",
+        "CVE-2026-48526",
+        "CVE-2026-48990",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-54283",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59886",
+        "CVE-2026-59939"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platfor…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50340"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "The following practices would help for avoiding exposure and mitigate this flaw: - Ensure the EDA server is not directly accessible from untrusted networks; all traffic should route through the AAP Gateway which should perform mTLS validat…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
+      "id": "RHSA-2026:50336",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "eda-server: ExternalEventStreamViewSet trusts Subject header without validation and leaks expected DN",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50336",
+      "released": "2026-08-04T18:56:41Z",
+      "updated": "2026-12-10T20:18:22Z",
+      "cves": [
+        "CVE-2026-12383",
+        "CVE-2026-18141",
+        "CVE-2026-33811",
+        "CVE-2026-34993",
+        "CVE-2026-39820",
+        "CVE-2026-40898",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-44545",
+        "CVE-2026-48526",
+        "CVE-2026-54059",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, refer to Ansible Automation Platform documentation.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50336"
+        },
+        {
+          "t": "The following practices would help for avoiding exposure and mitigate this flaw: - Ensure the EDA server is not directly accessible from untrusted networks; all traffic should route through the AAP Gateway which should perform mTLS validat…",
+          "u": null
+        },
+        {
+          "t": "Restrict network access to the EDA event stream endpoints at the firewall or load balancer level. Ensure that only trusted sources are permitted to reach the event stream ports. Additionally, monitor EDA event logs for any unexpected event…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "RHBA-2026:50158",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1655,6 +1829,53 @@
         "Ubuntu: vim"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:50479",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "python-pip: Path traversal via malicious entry point name in pip wheel installation allows arbitrary file overwrite",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50479",
+      "released": "2026-08-04T21:39:16Z",
+      "updated": "2026-12-10T20:18:21Z",
+      "cves": [
+        "CVE-2026-8643",
+        "CVE-2026-9595",
+        "CVE-2026-11332",
+        "CVE-2026-13149",
+        "CVE-2026-13676",
+        "CVE-2026-18141",
+        "CVE-2026-34993",
+        "CVE-2026-40898",
+        "CVE-2026-44545",
+        "CVE-2026-48990",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-54283",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59869",
+        "CVE-2026-59886",
+        "CVE-2026-59939"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platfor…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50479"
+        },
+        {
+          "t": "To mitigate this issue, users should avoid installing Python wheels from untrusted sources. It is strongly advised against using `pip install` with elevated privileges, such as `sudo`, when installing wheels. Additionally, administrators s…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, users should avoid configuring `webpack-dev-server` with a broad proxy context (e.g., `/`) when WebSocket forwarding (`ws: true`) is enabled. Instead, define specific paths for the proxy context. Alternatively, disa…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "WID-SEC-W-2026-2645",

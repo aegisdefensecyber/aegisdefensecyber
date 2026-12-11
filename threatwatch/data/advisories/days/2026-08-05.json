@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-05",
-  "count": 88,
+  "count": 90,
   "items": [
     {
       "id": "openSUSE-SU-2026:11452-1",
@@ -1805,6 +1805,32 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:50904",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "python-pyjwt: PyJWT: Authentication bypass due to forged JSON Web Tokens",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50904",
+      "released": "2026-08-05T19:26:10Z",
+      "updated": "2026-12-10T20:18:21Z",
+      "cves": [
+        "CVE-2026-48526",
+        "CVE-2026-59886"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "The Model Transparency CLI Image is a containerized command-line tool for signing and verifying AI/ML workloads against a private Red Hat Trusted Artifact Signer (RHTAS) instance. It lets teams create signatures and attestations for model …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50904"
+        },
+        {
+          "t": "When processing untrusted ASN.1 data with pyasn1, avoid calling prettyPrint(), str(), float(), int(), or performing comparisons or arithmetic on decoded Real (ASN.1 REAL type) objects. Instead, inspect the raw (mantissa, base, exponent) tu…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
+    },
+    {
       "id": "CVE-2026-68746",
       "src": "cvelistv5",
       "vendor": "livebook-dev",
@@ -2209,6 +2235,51 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:50931",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "brace-expansion: Brace-expansion: Denial of Service due to exponential-time complexity",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50931",
+      "released": "2026-08-05T22:01:10Z",
+      "updated": "2026-12-10T20:18:21Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-15927",
+        "CVE-2026-39822",
+        "CVE-2026-42504",
+        "CVE-2026-54058",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-57231",
+        "CVE-2026-59197",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59204",
+        "CVE-2026-59205",
+        "CVE-2026-59869",
+        "CVE-2026-59885",
+        "CVE-2026-59886"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50931"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, making it difficult to isolate. Users should upgrade to a fixed version of brace-ex…",
+          "u": null
+        },
+        {
+          "t": "Restrict network egress from Quay mirror worker pods/containers using network policies or firewall rules to block access to internal network ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and cloud metadata endpoints (169.254.169.254, …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-10"
     },
     {
       "id": "AZL-94490",
