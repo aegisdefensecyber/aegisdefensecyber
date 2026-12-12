@@ -289,9 +289,19 @@ class CompletenessAndFindabilityTest(unittest.TestCase):
         self.assertTrue(any("'Exchange'" in e for e in errs) and any("CVE-2026-0001" in e for e in errs))
         self.assertTrue(warns and "CVE-2026-0002" in warns[0])   # recently exploited, unnamed: warning only
 
-    def test_empty_cve_list_records_are_not_published(self):
-        import build_catalog
-        _, cve5 = build_catalog.advisories_by_cve([
-            {"src": "cvelistv5", "id": "CVE-2025-33881", "title": "CVE-2025-33881", "cves": ["CVE-2025-33881"]},
-            {"src": "cvelistv5", "id": "CVE-2026-1", "title": "SQL injection in Foo", "vendor": "Foo", "cves": ["CVE-2026-1"]}])
-        self.assertEqual(list(cve5), ["CVE-2026-1"])
+    def test_rejected_cve_list_records_are_not_stored(self):
+        from tw.advrepo import Repo
+        with tempfile.TemporaryDirectory() as d:
+            repo = Repo(Path(d))
+            now = "2026-12-12T00:00:00Z"
+            repo.upsert([{"src": "cvelistv5", "id": "CVE-2025-33855", "title": "Foo bug", "vendor": "Foo",
+                          "updated": "2026-11-20", "cves": ["CVE-2025-33855"]}], now)
+            repo.flush(now)
+            repo = Repo(Path(d))
+            repo.upsert([{"src": "cvelistv5", "id": "CVE-2025-33855", "state": "REJECTED", "updated": "2026-11-30",
+                          "reason": "This is a duplicate of CVE-2025-1111.", "cves": ["CVE-2025-33855"]}], now)
+            repo.flush(now)
+            items = [i for f in (Path(d) / "days").glob("2026-*.json") for i in json.loads(f.read_text())["items"]]
+            self.assertEqual(items, [])                                   # earlier copy removed, rejected not stored
+            led = json.loads((Path(d) / "rejected.json").read_text())["cves"]
+            self.assertEqual(led["CVE-2025-33855"], {"date": "2026-11-30", "duplicateOf": "CVE-2025-1111"})

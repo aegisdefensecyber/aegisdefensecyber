@@ -5,6 +5,9 @@
   date AEGIS first collected it, `updated` the source's own modified date, so new vs updated is clear.
 * Files are never pruned: history beyond 90 days is retained. Only days whose content changed are
   rewritten, which keeps repository growth to real changes.
+* CVE List records the CVE Program marks REJECTED are not stored, and any earlier copy is removed. Only a
+  compact ledger is kept (rejected.json: CVE ID -> date, and the replacement CVE when the reason names a
+  duplicate) so the catalog can drop the ID and searchers can be pointed to the right CVE.
 """
 from __future__ import annotations
 
@@ -13,7 +16,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Iterable
 
+import re
+
 from .common import write_json
+
+CVE_ID = re.compile(r"CVE-\d{4}-\d{4,}")
 
 KEEP = ("id", "src", "vendor", "title", "url", "released", "updated", "seen", "cves", "sev", "cvss",
         "products", "fix", "expl", "lang", "reviewed")
@@ -37,6 +44,7 @@ class Repo:
         self.cache: dict[str, dict[tuple, dict]] = {}
         self.dirty: set[str] = set()
         self.added = self.changed = 0
+        self.rejected: dict[str, dict] = {}   # rejected this run: CVE -> {"date", "duplicateOf"?}
 
     def _load(self, day: str) -> dict[tuple, dict]:
         if day not in self.cache:
@@ -47,6 +55,11 @@ class Repo:
 
     def upsert(self, recs: Iterable[dict], now_iso: str) -> None:
         for r in recs:
+            if r.get("src") == "cvelistv5" and str(r.get("state") or "").upper() == "REJECTED":
+                for c in r.get("cves") or []:
+                    dup = [x for x in CVE_ID.findall(str(r.get("reason") or "")) if x != c]
+                    self.rejected[c] = {"date": (r.get("updated") or now_iso)[:10], **({"duplicateOf": dup[0]} if dup else {})}
+                continue
             if not worth_keeping(r):
                 continue
             r = {k: r.get(k) for k in KEEP if r.get(k) not in (None, "", [])}
@@ -65,7 +78,33 @@ class Repo:
                 else:
                     self.added += 1
 
+    def purge_cve_list(self, cves: set[str]) -> int:
+        """Remove stored CVE List records for these CVE IDs from every day file. Returns the count removed."""
+        if not cves:
+            return 0
+        n = 0
+        for p in sorted(self.root.glob("[0-9]*.json")):
+            day = p.stem
+            items = self._load(day)
+            drop = [k for k, i in items.items() if i.get("src") == "cvelistv5" and set(i.get("cves") or []) & cves]
+            for k in drop:
+                del items[k]
+            if drop:
+                n += len(drop)
+                self.dirty.add(day)
+        return n
+
     def flush(self, now_iso: str) -> int:
+        if self.rejected:   # ledger, then remove any copy collected before the record was rejected
+            led_path = self.root.parent / "rejected.json"
+            led = json.loads(led_path.read_text(encoding="utf-8")) if led_path.exists() else {"cves": {}}
+            led["cves"].update(self.rejected)
+            led.update({"schemaVersion": 1, "generatedAt": now_iso, "count": len(led["cves"]),
+                        "note": "CVE IDs the CVE Program rejected. Not stored or published; kept only so they stay out."})
+            led["cves"] = dict(sorted(led["cves"].items()))
+            write_json(led_path, led)
+            self.purge_cve_list(set(self.rejected))
+            self.rejected = {}
         for day in sorted(self.dirty):
             items = sorted(self.cache[day].values(), key=lambda i: (i.get("released") or "", i["src"], i["id"]))
             write_json(self.root / f"{day}.json", {"schemaVersion": 1, "date": day, "count": len(items), "items": items})

@@ -290,7 +290,11 @@ Supporting changes: the search index carries `aka` (the component named in the d
 abbreviations such as IIS, RDP, SMB) and `exploitedAt` (KEV date added or earliest dated exploitation report).
 The catalog lists CVEs first reported exploited in the last 7 days first (until a column is sorted) and has a
 "Newly exploited (last 7 days)" filter. NVD lookups now reach exploited CVEs before newly listed ones, and
-CVE List records with no title, vendor or product (rejected or reserved IDs) are no longer published as empty rows.
+rejected CVE IDs are not kept: the advisory collector no longer stores CVE List records marked REJECTED (and
+removes earlier copies), keeping only a compact ledger (`advisories/rejected.json`: ID, date, replacement CVE for
+duplicates). The catalog drops rejected IDs (ledger or NVD status "Rejected") and CVE List records with no title,
+vendor or description, except CVEs still under investigation: tracked (Emerging or higher), KEV-listed, reported
+exploited or in a brief. A rejected CVE kept for that reason is named in the status warnings for review.
 `validate_data.py` runs the same findability checks on committed data.
 
 ## Exploitation evidence rule (since 28 Nov 2026)

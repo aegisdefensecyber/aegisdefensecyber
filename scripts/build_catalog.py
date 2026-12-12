@@ -137,11 +137,6 @@ def advisories_by_cve(items: list[dict]) -> tuple[dict[str, list[dict]], dict[st
     cve5: dict[str, dict] = {}
     for a in items:
         if a["src"] == "cvelistv5":
-            # A CVE List record with no title, vendor or product (almost always REJECTED or RESERVED) carries
-            # no information; it is not published as an empty catalog row. KEV / exploited / brief CVEs
-            # still enter the catalog through those sources.
-            if (a.get("title") in (None, "", a.get("id"))) and not a.get("vendor") and not a.get("products"):
-                continue
             for c in a.get("cves") or []:
                 cve5[c] = a
             continue
@@ -445,6 +440,34 @@ def build(now, warnings: list[str]) -> dict:
             warnings.append(f"{len(serrs)} significance hard-rule breach(es) in shadow mode; not blocking")
         for cid, s in sig.items():
             records[cid]["significance"] = s
+
+    # ---- rejected and empty CVE IDs. A CVE the CVE Program rejected (ledger from the advisory collector,
+    # or NVD status "Rejected"), or a CVE List record with no title, vendor or description, is not kept,
+    # unless it is still under investigation: tracked (Emerging or higher), KEV-listed, reported exploited
+    # or in a brief. Those stay, and a rejected one is flagged for review.
+    ledger = (read_json(DATA_DIR / "advisories" / "rejected.json", {}) or {}).get("cves") or {}
+    def _empty(r: dict) -> bool:
+        return bool(r.get("cveListOnly")) and not r.get("vendor") and not r.get("product") and \
+            str(r.get("description") or r["cve"]).strip() in ("", r["cve"])
+    dropped, kept_rej = [], []
+    for cid in list(records):
+        r = records[cid]
+        rejected = cid in ledger or str(r.get("nvdStatus") or "").lower() == "rejected"
+        if not (rejected or _empty(r)):
+            continue
+        busy = (r.get("significance") or {}).get("tracked") or cid in kev_by or cid in exploited or cid in brief_cves
+        if busy:
+            if rejected:
+                r["cveRejected"] = {"date": (ledger.get(cid) or {}).get("date"), "duplicateOf": (ledger.get(cid) or {}).get("duplicateOf")}
+                kept_rej.append(cid)
+            continue
+        del records[cid]
+        sig.pop(cid, None)
+        dropped.append(cid)
+    if dropped:
+        print(f"Dropped {len(dropped)} rejected or empty CVE IDs (not tracked, not exploited)")
+    if kept_rej:
+        warnings.append(f"{len(kept_rej)} rejected CVE(s) kept because they are tracked or exploited; review: " + ", ".join(sorted(kept_rej)[:15]))
 
     # ---- write (only changed files), prune removed
     written = 0

@@ -237,7 +237,9 @@ def from_cve5(d: dict, src: str) -> dict:
                 url=f"https://www.cve.org/CVERecord?id={cid}" if cid else None,
                 released=_date(meta.get("datePublished")), updated=_date(meta.get("dateUpdated")),
                 cves=[cid] if cid else [], cvss=best, sev=_sev_of_score(best),
-                products=[f"{a['vendor']} {a.get('product', '')}".strip() for a in aff], state=meta.get("state"))
+                products=[f"{a['vendor']} {a.get('product', '')}".strip() for a in aff], state=meta.get("state"),
+                reason=_clip(next((x.get("value") for x in cna.get("rejectedReasons") or []
+                                   if str(x.get("lang", "")).startswith("en")), None), 300))
 
 
 def from_debian(d: dict, src: str) -> dict:
