@@ -695,6 +695,7 @@ html.ax-sidebar .as-foot span { display: none; }
   .ws { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
   .ws:not(.no-l) .ws-r { display: none; }
   .ws.no-l { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .ws.no-l .ws-r { grid-column: auto; } /* keep the stats beside the table, not below it */
   .ws.no-l.no-r { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1020px) {
@@ -797,3 +798,16 @@ html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
 .ax-doc-main article ul { padding-left: 22px; }
 .ax-doc-main article li, .ax-doc-main article p { margin: 0 0 12px; }
 .ax-doc-main .meta { color: var(--ax-muted); }
+/* Vulnerabilities page: search and catalog filters live in the fixed bar under the title */
+.pg[data-ws="validate"] .vv-bar .pg-persp { display: none; }
+.pg[data-ws="validate"] .vv-bar .pg-filters { flex-direction: column; align-items: stretch; gap: 8px; }
+.pg[data-ws="validate"] .vv-bar .vv-search { display: flex; gap: 8px; margin: 0; max-width: 720px; }
+.pg[data-ws="validate"] .vv-bar .vv-search input { flex: 1; min-height: 34px; height: 34px; font-size: 14px; max-width: none; }
+.pg[data-ws="validate"] .vv-bar .vv-search .btn { min-height: 34px; height: 34px; padding: 0 16px; font-size: 13px; }
+.pg[data-ws="validate"] .vv-bar .filters { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: flex-end; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; width: 100%; }
+.pg[data-ws="validate"] .vv-bar .filters[hidden] { display: none; }
+.pg[data-ws="validate"] .vv-bar .filters label { display: grid; gap: 2px; font-size: 11px; font-weight: 600; color: var(--ax-muted); margin: 0; }
+.pg[data-ws="validate"] .vv-bar .filters label.chk { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ax-text); white-space: nowrap; min-height: 30px; }
+.pg[data-ws="validate"] .vv-bar .filters label.chk input { width: 15px; height: 15px; margin: 0; }
+.pg[data-ws="validate"] .vv-bar .filters select { min-height: 30px; height: 30px; font-size: 13px; padding: 0 8px; min-width: 150px; }
+.pg[data-ws="validate"] .vv-bar .filters .btn { min-height: 30px; height: 30px; font-size: 12px; padding: 0 12px; width: auto; }

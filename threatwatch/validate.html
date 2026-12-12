@@ -19,8 +19,8 @@
 <script src="assets/tw-cvelist.js?v=1" defer></script>
 <script src="assets/tw-assess.js?v=1" defer></script>
 <script src="assets/tw-precedent.js?v=1" defer></script>
-<script src="assets/tw-validate.js?v=20261212d" defer></script>
-<link rel="stylesheet" href="../ui/ui.css?v=21c1">
+<script src="assets/tw-validate.js?v=20261212e" defer></script>
+<link rel="stylesheet" href="../ui/ui.css?v=21c2">
 <script src="../ui/ui-theme.js?v=21c1"></script>
 <script src="../ui/ui-core.js?v=21c1" defer></script>
 <script src="../ui/ui-ws.js?v=21c2" defer></script>
@@ -53,24 +53,13 @@
 <main id="main" class="wide">
 <section class="pg" data-ws="validate" aria-labelledby="pg-t">
   <div class="pg-head"><div class="pg-ht"><p class="ax-eyebrow">Vulnerabilities · Significant Vulnerabilities</p><h1 id="pg-t">Significant Vulnerabilities</h1><p class="pg-purpose">Every screened CVE with its AEGIS rating. Shows tracked CVEs (Emerging or higher) first; widen the AEGIS rating filter to see the rest.</p></div><div class="pg-fresh" id="ws-fresh" role="status"></div></div>
-  <div class="pg-bar"><div class="pg-persp" id="ax-persp"></div><div class="pg-filters" id="ax-filters"></div></div>
-  <div class="ws no-l"><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-pane" id="ws-p-full" aria-label="Vulnerability catalog">
-  <section class="vv-hero" aria-labelledby="vv-title">
-    <div class="eyebrow" id="last-updated" data-src="data/cves/status.json" data-field="lastSuccessAt">Last updated …</div>
-    <h2 class="pg-was-h1" id="vv-title">Validate exposure, not just severity</h2>
-    <p class="lead">Look up a CVE to see cited CVSS, EPSS and exploitation evidence (CISA KEV, Google Project Zero zero-days, ENISA EUVD), public exploits and PoCs, threat actors and MITRE ATT&amp;CK techniques, which versions are affected, and how to confirm exposure safely.</p>
+  <div class="pg-bar vv-bar"><div class="pg-persp" id="ax-persp"></div><div class="pg-filters" id="ax-filters">
     <form id="vv-search" class="vv-search" role="search" aria-label="Search CVEs">
       <label class="sr-only" for="vv-q">CVE ID, vendor or product</label>
       <input type="search" id="vv-q" list="vv-suggest" placeholder="CVE-2024-3400, Ivanti, Fortinet, exchange server…" autocomplete="off" spellcheck="false">
       <datalist id="vv-suggest"></datalist>
       <button class="btn" type="submit">Search</button>
     </form>
-    <p class="notice info vv-disclaimer"><strong>Only test systems you own or are explicitly authorized to assess.</strong> This page is public intelligence and guidance. It does not scan anything, and a severity score, a KEV listing or a detection template alone never proves a specific system is exploitable. <a href="#disclaimer">Read the full disclaimer</a>.</p>
-    <p class="meta" id="vv-status" role="status">Loading catalog…</p>
-    <p><a class="btn secondary" href="#plan" id="plan-jump">Controlled test plan (0)</a></p>
-  </section>
-
-  <div id="vv-search-view">
     <form id="vv-filters" class="filters" aria-label="Filter CVEs">
       <label>AEGIS rating
         <select id="vf-tier"><option value="tracked" selected>Tracked (Emerging+)</option><option value="Critical">Critical</option><option value="High">High</option><option value="Emerging">Emerging</option><option value="Watch">Watch</option><option value="Ledger only">Ledger only</option><option value="">All screened CVEs</option></select>
@@ -92,6 +81,18 @@
       <label class="chk"><input type="checkbox" id="vf-vonly"> Vendor-published, awaiting CVE record</label>
       <button type="button" class="btn secondary" id="vf-reset">Reset</button>
     </form>
+  </div></div>
+  <div class="ws no-l"><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-pane" id="ws-p-full" aria-label="Vulnerability catalog">
+  <section class="vv-hero" aria-labelledby="vv-title">
+    <div class="eyebrow" id="last-updated" data-src="data/cves/status.json" data-field="lastSuccessAt">Last updated …</div>
+    <h2 class="pg-was-h1" id="vv-title">Validate exposure, not just severity</h2>
+    <p class="lead">Look up a CVE to see cited CVSS, EPSS and exploitation evidence (CISA KEV, Google Project Zero zero-days, ENISA EUVD), public exploits and PoCs, threat actors and MITRE ATT&amp;CK techniques, which versions are affected, and how to confirm exposure safely.</p>
+    <p class="notice info vv-disclaimer"><strong>Only test systems you own or are explicitly authorized to assess.</strong> This page is public intelligence and guidance. It does not scan anything, and a severity score, a KEV listing or a detection template alone never proves a specific system is exploitable. <a href="#disclaimer">Read the full disclaimer</a>.</p>
+    <p class="meta" id="vv-status" role="status">Loading catalog…</p>
+    <p><a class="btn secondary" href="#plan" id="plan-jump">Controlled test plan (0)</a></p>
+  </section>
+
+  <div id="vv-search-view">
     <p class="muted" id="vv-count" aria-live="polite"></p>
     <div class="tbl-wrap vv-wide">
       <table id="vv-results">

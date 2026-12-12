@@ -55,8 +55,8 @@
   window.addEventListener("popstate", route);
   function route() {
     var c = current();
-    if (c) { $("vv-search-view").hidden = true; $("vv-detail").hidden = false; showDetail(c); }
-    else { $("vv-detail").hidden = true; $("vv-search-view").hidden = false; document.title = "Vulnerability Validation | Aegis ThreatWatch"; }
+    if (c) { $("vv-search-view").hidden = true; $("vv-filters").hidden = true; $("vv-detail").hidden = false; showDetail(c); }
+    else { $("vv-detail").hidden = true; $("vv-search-view").hidden = false; $("vv-filters").hidden = false; document.title = "Vulnerability Validation | Aegis ThreatWatch"; }
   }
 
   // ------------------------------------------------------------------ search
