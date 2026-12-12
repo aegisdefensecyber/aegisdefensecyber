@@ -777,3 +777,9 @@ html[data-theme="dark"] .st-v { color: var(--ax-text); }
 html[data-theme="dark"] .pg-head h1 { color: var(--ax-text); }
 .pg[data-ws="map"] .ws-c .graph-wrap { margin-left: 16px; margin-right: 16px; }
 .wm-legend .ax-chip.lv-none { color: #fff; }
+
+/* Desktop sidebar is always the icon rail; names show in a tooltip on hover/focus. */
+.as .ax-collapse { display: none !important; }
+.ax-rail-tip { position: fixed; z-index: 400; transform: translateY(-50%); padding: 6px 10px; border-radius: 6px; background: var(--sh-bg); color: var(--sh-text); border: 1px solid var(--sh-line); box-shadow: 0 6px 20px rgba(2,8,20,.3); font: 600 13px/1.2 var(--ax-font); white-space: nowrap; pointer-events: none; }
+.ax-rail-tip::before { content: ""; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px; background: inherit; border-left: 1px solid var(--sh-line); border-bottom: 1px solid var(--sh-line); transform: translateY(-50%) rotate(45deg); }
+.ax-rail-tip[hidden] { display: none; }

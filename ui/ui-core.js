@@ -918,7 +918,7 @@
     }
     document.querySelectorAll("[data-ax-toggle]").forEach(function (b) {
       var k = b.getAttribute("data-ax-toggle"), cls = "ax-" + k;
-      if (k === "sidebar" && pref("sidebar") === "collapsed" && window.innerWidth > 900) DOC.classList.add("ax-sidebar");
+      if (k === "sidebar") return; /* the desktop sidebar is always the icon rail: no toggle */
       b.setAttribute("aria-pressed", DOC.classList.contains(cls) ? "true" : "false");
       b.addEventListener("click", function () {
         var on = DOC.classList.toggle(cls);
@@ -927,6 +927,7 @@
         if (k === "menu") b.setAttribute("aria-expanded", on ? "true" : "false");
       });
     });
+    navRail();
     document.querySelectorAll("[data-ax-theme]").forEach(function (b) {
       function sync() { var t = DOC.getAttribute("data-theme") || "dark"; b.setAttribute("aria-label", "Switch to " + (t === "dark" ? "light" : "dark") + " mode"); b.title = b.getAttribute("aria-label"); b.setAttribute("data-mode", t); }
       sync();
@@ -944,6 +945,39 @@
       sel.value = DOC.getAttribute("data-density") || "comfortable";
       sel.addEventListener("change", function () { DOC.setAttribute("data-density", sel.value); pref("density", sel.value); });
     });
+  }
+
+  /* Desktop sidebar: always collapsed to icons; hovering or focusing an icon shows its name beside it. */
+  function navRail() {
+    var side = document.getElementById("ax-side");
+    if (!side) return;
+    function sync() { DOC.classList.toggle("ax-sidebar", window.innerWidth > 900); }
+    sync();
+    window.addEventListener("resize", sync);
+    var tip = h("div", { cls: "ax-rail-tip", role: "tooltip", id: "ax-rail-tip", hidden: true });
+    document.body.appendChild(tip);
+    side.querySelectorAll(".ax-nav a").forEach(function (a) {
+      var t = a.querySelector(".ax-nav-t"), name = (t && t.textContent) || a.getAttribute("title") || "";
+      if (!name) return;
+      a.removeAttribute("title");
+      a.setAttribute("aria-label", name);
+      function show() {
+        if (!DOC.classList.contains("ax-sidebar")) return;
+        var r = a.getBoundingClientRect();
+        tip.textContent = name;
+        tip.hidden = false;
+        tip.style.top = (r.top + r.height / 2) + "px";
+        tip.style.left = (r.right + 10) + "px";
+        a.setAttribute("aria-describedby", "ax-rail-tip");
+      }
+      function hide() { tip.hidden = true; a.removeAttribute("aria-describedby"); }
+      a.addEventListener("mouseenter", show);
+      a.addEventListener("focus", show);
+      a.addEventListener("mouseleave", hide);
+      a.addEventListener("blur", hide);
+    });
+    side.addEventListener("scroll", function () { tip.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.hidden = true; });
   }
 
   function mountAll() {
