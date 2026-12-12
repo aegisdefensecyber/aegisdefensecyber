@@ -166,7 +166,7 @@
       if (hidden > 0) {
         var sa = el("button", { type: "button", cls: "linkbtn", text: "show all screened CVEs" });
         sa.addEventListener("click", function () { $("vf-tier").value = ""; page = 0; renderResults(); });
-        $("vv-count").appendChild(el("span", null, [" " + hidden.toLocaleString() + " more match outside the selected significance tier: ", sa, "."]));
+        $("vv-count").appendChild(el("span", null, [" " + hidden.toLocaleString() + " more match outside the selected AEGIS rating: ", sa, "."]));
       }
     }
     var qtext = $("vv-q").value.trim();
@@ -355,7 +355,7 @@
     if (sg) {
       var why = sg.decidedBy === "weights" ? "weighted score across the seven significance dimensions" : floorText(sg.decidedBy) + " (rule " + sg.decidedBy + ")";
       var SIGN = { kev: "KEV", itw: "Exploited", poc: "Public PoC", likely: "Likely to be exploited" };
-      d.appendChild(el("p", { cls: "vv-sig" }, [el("b", { text: "Significance: " }), tierChip(sg.tier),
+      d.appendChild(el("p", { cls: "vv-sig" }, [el("b", { text: "AEGIS rating: " }), tierChip(sg.tier),
         " " + (sg.tracked ? "Tracked" : "Not tracked") + " · " + why + ".",
         (sg.trackingSignals || []).length ? el("span", { cls: "muted", text: " Always tracked because: " + sg.trackingSignals.map(function (k) { return SIGN[k] || k; }).join(", ") + "." }) : null]));
     }
@@ -965,7 +965,7 @@
       " · EPSS model date " + (epss.date || "unknown") + ". " + ((status && status.coverage) || "") +
       " The total stays near the same number because new CVEs are added each update while ones older than 90 days (and not exploited) roll off." +
       " Any CVE outside the catalog can still be searched: it is fetched live from the official CVE List." +
-      (F.indexOf("tier") >= 0 ? " The list shows tracked CVEs by default (significance tier Emerging or higher: anything in KEV, exploited, with a public PoC or likely to be exploited, whatever its CVSS, plus high-consequence flaws). Choose “All screened CVEs” to see the rest." : "")));
+      (F.indexOf("tier") >= 0 ? " The list shows tracked CVEs by default (AEGIS rating Emerging or higher: anything in KEV, exploited, with a public PoC or likely to be exploited, whatever its CVSS, plus high-consequence flaws). Choose “All screened CVEs” to see the rest." : "")));
     if (status && status.ok === false) s.appendChild(el("span", { cls: "notice", text: " The latest refresh failed checks; the last verified catalog is shown." }));
   }
 

@@ -19,11 +19,11 @@
 <script src="assets/tw-cvelist.js?v=1" defer></script>
 <script src="assets/tw-assess.js?v=1" defer></script>
 <script src="assets/tw-precedent.js?v=1" defer></script>
-<script src="assets/tw-validate.js?v=20261212c" defer></script>
+<script src="assets/tw-validate.js?v=20261212d" defer></script>
 <link rel="stylesheet" href="../ui/ui.css?v=21c1">
 <script src="../ui/ui-theme.js?v=21c1"></script>
 <script src="../ui/ui-core.js?v=21c1" defer></script>
-<script src="../ui/ui-ws.js?v=21c1" defer></script>
+<script src="../ui/ui-ws.js?v=21c2" defer></script>
 </head>
 <body class="wide" data-page="validate" data-drawer>
 <a class="skip" href="#main">Skip to CVE search</a>
@@ -51,10 +51,10 @@
 
 
 <main id="main" class="wide">
-<section class="pg" data-ws="validate" data-autopane="cve:ws-p-full" aria-labelledby="pg-t">
-  <div class="pg-head"><div class="pg-ht"><p class="ax-eyebrow">Vulnerabilities · Significant Vulnerabilities</p><h1 id="pg-t">Significant Vulnerabilities</h1><p class="pg-purpose">Which vulnerabilities matter, why they matter, and what to do about them. Defaults to significant CVEs, not every published CVE.</p></div><div class="pg-fresh" id="ws-fresh" role="status"></div></div>
+<section class="pg" data-ws="validate" aria-labelledby="pg-t">
+  <div class="pg-head"><div class="pg-ht"><p class="ax-eyebrow">Vulnerabilities · Significant Vulnerabilities</p><h1 id="pg-t">Significant Vulnerabilities</h1><p class="pg-purpose">Every screened CVE with its AEGIS rating. Shows tracked CVEs (Emerging or higher) first; widen the AEGIS rating filter to see the rest.</p></div><div class="pg-fresh" id="ws-fresh" role="status"></div></div>
   <div class="pg-bar"><div class="pg-persp" id="ax-persp"></div><div class="pg-filters" id="ax-filters"></div></div>
-  <div class="ws no-l"><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-tabs" role="tablist" aria-label="Workspace views"><button type="button" role="tab" class="ws-tab" data-pane="ws-c" aria-controls="ws-c" aria-selected="true" tabindex="0">Significant vulnerabilities</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-full" aria-controls="ws-p-full" aria-selected="false" tabindex="-1">Catalog search and records</button></div><div class="ws-pane" id="ws-c" role="tabpanel" aria-label="Significant vulnerabilities"></div><div class="ws-pane" id="ws-p-full" role="tabpanel" aria-label="Catalog search and records" hidden>
+  <div class="ws no-l"><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-pane" id="ws-p-full" aria-label="Vulnerability catalog">
   <section class="vv-hero" aria-labelledby="vv-title">
     <div class="eyebrow" id="last-updated" data-src="data/cves/status.json" data-field="lastSuccessAt">Last updated …</div>
     <h2 class="pg-was-h1" id="vv-title">Validate exposure, not just severity</h2>
@@ -72,7 +72,7 @@
 
   <div id="vv-search-view">
     <form id="vv-filters" class="filters" aria-label="Filter CVEs">
-      <label>Significance
+      <label>AEGIS rating
         <select id="vf-tier"><option value="tracked" selected>Tracked (Emerging+)</option><option value="Critical">Critical</option><option value="High">High</option><option value="Emerging">Emerging</option><option value="Watch">Watch</option><option value="Ledger only">Ledger only</option><option value="">All screened CVEs</option></select>
       </label>
       <label>Severity (CVSS)
@@ -97,7 +97,7 @@
       <table id="vv-results">
         <caption class="sr-only">CVE search results</caption>
         <thead><tr>
-          <th scope="col"><span class="sr-only">Add to test plan</span>Plan</th><th scope="col" data-sort="cve">CVE</th><th scope="col" data-sort="tier">Significance</th><th scope="col" data-sort="vendor">Vendor / product</th><th scope="col" data-sort="cvss">CVSS</th>
+          <th scope="col"><span class="sr-only">Add to test plan</span>Plan</th><th scope="col" data-sort="cve">CVE</th><th scope="col" data-sort="tier">AEGIS rating</th><th scope="col" data-sort="vendor">Vendor / product</th><th scope="col" data-sort="cvss">CVSS</th>
           <th scope="col" data-sort="epss">EPSS pct</th><th scope="col" data-sort="evidence">Evidence</th><th scope="col" data-sort="published" aria-sort="descending">Published</th>
         </tr></thead>
         <tbody></tbody>

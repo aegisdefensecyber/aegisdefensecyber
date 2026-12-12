@@ -118,7 +118,7 @@
   if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   function renderPersp() {
-    if (!PB) return;
+    if (!PB || PAGE === "validate") return; /* the catalog has its own filters */
     clear(PB);
     PB.setAttribute("role", "tablist"); PB.setAttribute("aria-label", "Perspective");
     PERSP[setFor].forEach(function (p) {
@@ -618,81 +618,38 @@
     });
   };
 
-  /* ---------------- Significant Vulnerabilities ---------------- */
+  /* ---------------- Vulnerability catalog (single view; the catalog table is built by tw-validate.js) ---------------- */
   P.validate = function () {
-    FB.appendChild(chips("tier", [["sig", "All significant"], ["Critical", "Critical"], ["High", "High"], ["Emerging", "Emerging"], ["exploited", "Exploited"], ["kev", "CISA KEV"]], "Show"));
-    FB.appendChild(searchBox("q", "Filter by CVE, vendor or product"));
-    head(CP, "Explore", "Significant vulnerabilities"); CP.appendChild(h("p", { cls: "muted", text: "Loading the CVE catalog…" }));
-    Promise.all([AX.json("threatwatch/data/cves/index.json"), AX.opt("threatwatch/data/cves/epss.json", { scores: {} }), prepVuln(), D.latest()]).then(function (r) {
+    function setCat(id, v) {
+      var c = document.getElementById(id); if (!c) return;
+      if (c.type === "checkbox") c.checked = !!v; else c.value = v;
+      c.dispatchEvent(new Event("change", { bubbles: true }));
+      var t = document.getElementById("vv-results"); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    function setTier(v) { setCat("vf-tier", v); }
+    Promise.all([AX.json("threatwatch/data/cves/index.json"), AX.opt("threatwatch/data/cves/epss.json", {}), D.latest()]).then(function (r) {
       var F = {}; r[0].fields.forEach(function (f, i) { F[f] = i; });
-      var items = r[0].items, epss = r[1].scores || {}, lt = r[3], shown = 50;
-      var sig = items.filter(function (x) { return x[F.tier] === "Critical" || x[F.tier] === "High" || x[F.tier] === "Emerging"; });
-      var rank = { Critical: 0, High: 1, Emerging: 2 };
-      sig.sort(function (a, b) { return (rank[a[F.tier]] - rank[b[F.tier]]) || (b[F.kev] - a[F.kev]) || String(b[F.published]).localeCompare(String(a[F.published])); });
-      function rows() {
-        var t = ctx.f.tier || "sig", q = ctx.f.q || "", d = ctx.f.d;
-        return sig.filter(function (x) {
-          if (t === "exploited" && !(x[F.kev] || x[F.itw])) return false;
-          if (t === "kev" && !x[F.kev]) return false;
-          if (rank[t] != null && x[F.tier] !== t) return false;
-          if (q && (x[F.cve] + " " + x[F.vendor] + " " + x[F.product] + " " + (F.aka != null ? x[F.aka] || "" : "")).toLowerCase().indexOf(q) < 0) return false;
-          if (ctx.persp === "priority" && x[F.tier] !== "Critical" && x[F.tier] !== "High") return false;
-          if (ctx.persp === "cyber" && !(x[F.kev] || x[F.itw])) return false;
-          if (d && d.k === "poc" && !x[F.poc]) return false;
-          if (d && d.k === "fix" && !x[F.fixRef]) return false;
-          return true;
-        });
-      }
-      var TIER = { Critical: "Emergency", High: "Urgent", Emerging: "Routine" };
-      function drawC() {
-        head(CP, "Explore", "Significant vulnerabilities");
-        if (needGate(CP)) return;
-        CP.appendChild(perspNote() || h("span"));
-        if (drillChip()) CP.appendChild(drillChip());
-        var rs = rows();
-        CP.appendChild(table(["CVE", "Vendor / Product", "Significance", "CVSS", "EPSS", "Exploitation", "KEV", "Fix", "Published", "Updated", "Investigate"], rs.slice(0, shown).map(function (x) {
-          var id = x[F.cve], e = epss[id] || [];
-          return { key: id, cells: [h("a", { cls: "mono", href: L.validate(id), text: id, data: { rec: "cve", id: id } }), [h("span", { text: x[F.vendor] || "Unknown vendor" }), h("span", { cls: "ax-sub", text: x[F.product] || "" })], badge(TIER[x[F.tier]], x[F.tier]),
-            x[F.cvss] != null ? String(x[F.cvss]) : "Unknown", e[0] != null ? pct(e[0]) : "Unknown",
-            x[F.kev] ? "Confirmed" : x[F.itw] ? "In the wild" : x[F.poc] ? "Public PoC" : "Not confirmed", x[F.kev] ? "Yes" : "No",
-            x[F.fixRef] ? "Available" : "Unknown", fmtDate(x[F.published]), h("span", { cls: "muted", text: "In record" }),
-            h("a", { cls: "ax-act sm", href: L.investigate(id, "validate"), text: "Investigate" })] };
-        }), function (row) { AX.ctx.set({ sel: ctx.sel === row.key ? null : row.key }); }, ctx.sel));
-        CP.appendChild(pager(rs.length, Math.min(shown, rs.length), function () { shown += 50; drawC(); }));
-      }
-      function drawL() {
-        head(LP, "Understand", ctx.sel || "Vulnerability assessment");
-        if (ctx.sel) { cveAssessment(LP, ctx.sel); return; }
-        var rs = rows(), crit = rs.filter(function (x) { return x[F.tier] === "Critical"; }), kev = rs.filter(function (x) { return x[F.kev]; });
-        LP.appendChild(h("p", { cls: "as-lede" }, [h("strong", { text: num(rs.length) + " significant vulnerabilities" }), " in this view: " + num(crit.length) + " critical, " + num(kev.length) + " confirmed exploited (CISA KEV). The full catalog of " + num(items.length) + " CVEs is searchable in the Catalog search tab."]));
-        LP.appendChild(sec("Immediate concerns", h("ul", { cls: "as-list" }, crit.slice(0, 4).map(function (x) { return h("li", null, [h("a", { href: "#", role: "button", cls: "linkish mono", text: x[F.cve], on: { click: function () { AX.ctx.set({ sel: x[F.cve] }); } } }), " " + (x[F.vendor] + " " + x[F.product]).trim()]); }))));
-        var em = rs.filter(function (x) { return x[F.tier] === "Emerging" && x[F.poc]; }).slice(0, 3);
-        LP.appendChild(sec("Emerging threats", em.length ? h("ul", { cls: "as-list" }, em.map(function (x) { return h("li", null, [h("span", { cls: "mono", text: x[F.cve] }), " " + (x[F.vendor] + " " + x[F.product]).trim() + ": public PoC, exploitation not confirmed"]); })) : h("p", { cls: "muted", text: "None in this view." })));
-        LP.appendChild(sec("Why they matter", h("p", { text: "AEGIS significance combines confirmed exploitation, exploit availability, exposure and EPSS. It is kept separate from CVSS (technical severity) and EPSS (probability), so a high CVSS alone does not make a vulnerability significant." })));
-        LP.appendChild(sec("Recommended actions", h("ol", { cls: "as-list" }, ((lt.actions || []).slice(0, 2).map(function (a) { return h("li", { text: a.title }); })).concat([h("li", { text: "Confirm exposure for every Critical entry using Exposure Validation (authorized systems only)." }), h("li", { text: "Add the vendors you run to My Vendors to narrow this list." })]))));
-      }
+      var items = r[0].items, lt = r[2];
       function drawR() {
-        head(RP, "Quantify", ctx.sel ? "CVE metrics" : "Vulnerability statistics");
+        head(RP, "Quantify", ctx.sel ? "CVE metrics" : "AEGIS ratings");
         if (ctx.sel) { cveMetrics(RP, ctx.sel); return; }
-        var rs = rows(), t = Math.max(1, rs.length), c = function (fn) { return rs.filter(fn).length; };
-        var vend = {}; rs.forEach(function (x) { if (x[F.vendor]) vend[x[F.vendor]] = 1; });
-        var tier = function (v) { return function () { setF("tier", ctx.f.tier === v ? "sig" : v); }; }, tf = ctx.f.tier || "sig";
+        var c = function (fn) { return items.filter(fn).length; }, tier = function (v) { return function (x) { return x[F.tier] === v; }; };
+        var tracked = c(function (x) { return x[F.tier] === "Critical" || x[F.tier] === "High" || x[F.tier] === "Emerging"; }), t = Math.max(1, tracked);
         RP.appendChild(stats([
-          stat("Significant CVEs", rs.length, "of " + num(items.length) + " in the catalog", null, null, function () { setF("tier", "sig"); }, false),
-          stat("Critical", c(function (x) { return x[F.tier] === "Critical"; }), null, "crit", c(function (x) { return x[F.tier] === "Critical"; }) / t, tier("Critical"), tf === "Critical"),
-          stat("High", c(function (x) { return x[F.tier] === "High"; }), null, "high", c(function (x) { return x[F.tier] === "High"; }) / t, tier("High"), tf === "High"),
-          stat("Emerging", c(function (x) { return x[F.tier] === "Emerging"; }), null, "mod", c(function (x) { return x[F.tier] === "Emerging"; }) / t, tier("Emerging"), tf === "Emerging"),
-          stat("Exploited (KEV or in the wild)", c(function (x) { return x[F.kev] || x[F.itw]; }), null, "crit", null, tier("exploited"), tf === "exploited"),
-          stat("CISA KEV listed", c(function (x) { return x[F.kev]; }), (lt.executive && lt.executive.counts ? lt.executive.counts.kevAdded + " new this edition" : null), null, null, tier("kev"), tf === "kev"),
-          stat("Public PoC", c(function (x) { return x[F.poc]; }), null, null, null, function () { setDrill("poc", "poc", "Public PoC available"); }, isDrill("poc", "poc")),
-          stat("Affected vendors", Object.keys(vend).length),
-          stat("Fix reference available", c(function (x) { return x[F.fixRef]; }), "vendor-confirmed fix linked", "ok", c(function (x) { return x[F.fixRef]; }) / t, function () { setDrill("fix", "fix", "Fix reference available"); }, isDrill("fix", "fix"))
+          stat("Tracked (Emerging or higher)", tracked, "of " + num(items.length) + " screened CVEs", null, null, function () { setTier("tracked"); }, false),
+          stat("Critical", c(tier("Critical")), null, "crit", c(tier("Critical")) / t, function () { setTier("Critical"); }, false),
+          stat("High", c(tier("High")), null, "high", c(tier("High")) / t, function () { setTier("High"); }, false),
+          stat("Emerging", c(tier("Emerging")), null, "mod", c(tier("Emerging")) / t, function () { setTier("Emerging"); }, false),
+          stat("CISA KEV listed", c(function (x) { return x[F.kev]; }), (lt.executive && lt.executive.counts ? lt.executive.counts.kevAdded + " new this edition" : null), null, null, function () { setTier(""); setCat("vf-kev", true); }, false),
+          stat("Exploited in the wild", c(function (x) { return x[F.itw]; }), null, "crit", null, function () { setTier(""); setCat("vf-itw", true); }, false),
+          stat("Public PoC", c(function (x) { return x[F.poc]; }), null, null, null, function () { setTier(""); setCat("vf-exp", true); }, false)
         ]));
-        RP.appendChild(h("p", { cls: "ws-src", text: "CVE catalog generated " + fmtDate(r[0].generatedAt) + " · EPSS " + (r[1].date || "unknown date") }));
+        RP.appendChild(sec("How the AEGIS rating works", h("p", { text: "The AEGIS rating combines confirmed exploitation, exploit availability, exposure and EPSS. It is kept separate from CVSS (technical severity) and EPSS (probability), so a high CVSS alone does not earn a high rating. Select a figure to filter the catalog." })));
+        RP.appendChild(h("p", { cls: "ws-src", text: "CVE catalog generated " + fmtDate(r[0].generatedAt) }));
       }
-      AX.ctx.on(function (c, p) { if (!("sel" in p) || "f" in p || "persp" in p) shown = 50; drawL(); drawC(); drawR(); });
-      drawL(); drawC(); drawR();
-    }).catch(function () { clear(CP); CP.appendChild(empty("The CVE catalog could not be loaded.")); });
+      AX.ctx.on(function () { drawR(); });
+      drawR();
+    }).catch(function () { clear(RP); RP.appendChild(empty("The CVE catalog could not be loaded.")); });
   };
 
   /* ---------------- Advisory Explorer ---------------- */
