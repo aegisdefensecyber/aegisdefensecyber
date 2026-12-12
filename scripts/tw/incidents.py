@@ -1142,6 +1142,16 @@ def impacts_of(r: dict) -> list[str]:
 MONTH_LIST_CAP = 2500
 
 
+_STOP = {"the", "a", "an", "of", "in", "on", "to", "for", "and", "after", "by", "with", "as", "at", "from", "says",
+         "said", "amid", "over", "its", "is", "are", "hit", "hits"}
+
+
+def _story_key(title: str) -> str:
+    """Headline reduced to its first significant words, so one story syndicated by several outlets matches."""
+    words = [w for w in re.findall(r"[a-z0-9]+", title.lower()) if w not in _STOP]
+    return " ".join(words[:7])
+
+
 def _week(d: str) -> str | None:
     return f"Wk {min(5, (int(d[8:10]) + 6) // 7)}" if len(d) >= 10 else None
 
@@ -1161,10 +1171,23 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
     want = set(keys)
     by_month: dict[str, list[dict]] = defaultdict(list)
+    seen_story: dict[str, dict] = {}
+    today_s = today.isoformat()
     for r in records:
         d = r.get("date") or ""
-        if len(d) >= 7 and d[:7] in want:
-            by_month[d[:7]].append(r)
+        if d > today_s:  # a feed in a time zone ahead of ours: count it today, never in the future
+            r = dict(r, date=today_s)
+            d = today_s
+        if len(d) < 7 or d[:7] not in want:
+            continue
+        # The same news story from several outlets, with no named victim, is one incident (the store merges
+        # only records that name the same victim).
+        if not r.get("victim") and set(r.get("datasets") or []) <= {"news", "directory"}:
+            k = d[:7] + "|" + _story_key(r.get("title") or "")
+            if k in seen_story:
+                continue
+            seen_story[k] = r
+        by_month[d[:7]].append(r)
     kev_by_month: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for cve, c in catalog.items():
         added = str(((c.get("kev") or {}).get("dateAdded")) or "")[:7]

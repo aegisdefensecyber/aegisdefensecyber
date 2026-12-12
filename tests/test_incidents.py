@@ -299,6 +299,14 @@ class Monthly(unittest.TestCase):
                         sector="Healthcare", type_="Ransomware")
         self.assertIn("Safety and physical damage", INC.impacts_of(hosp))
         self.assertEqual(imp["Operational disruption"], 1)  # the DDoS only; a leak-site claim alone is not disruption
+        dup = [INC.make(ds, f"s{i}", date_="2026-12-13" if i == 0 else "2026-12-11", dp="day",
+                        title=t, type_="Data breach", countries=["AU"])
+               for i, (ds, t) in enumerate([("news", "Aussie retailers, government agencies battle cyberattacks"),
+                                            ("directory", "Aussie retailers, government agencies battle cyberattacks"),
+                                            ("news", "Aussie retailers and government agencies battle cyberattacks")])]
+        _, d2 = INC.monthly(dup, listable, {}, _d(2026, 12, 12))
+        self.assertEqual(d2["2026-12"]["total"], 1)
+        self.assertEqual(d2["2026-12"]["events"][0]["date"], "2026-12-12")  # never after today
         claim = INC.make("ransomware_live", "x", date_="2026-12-04", dp="day", title="Clinic listed on Qilin leak site",
                          sector="Healthcare", type_="Ransomware", status="claimed")
         self.assertEqual(INC.impacts_of(claim), ["Extortion", "Data theft and exposure"])
