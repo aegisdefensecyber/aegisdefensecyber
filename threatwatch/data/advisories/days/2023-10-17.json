@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-10-17",
-  "count": 15,
+  "count": 18,
   "items": [
     {
       "id": "GHSA-7v4p-328v-8v5g",
@@ -30,6 +30,42 @@
       ],
       "reviewed": true,
       "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2023:5775",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kpatch-patch security update",
+      "url": "https://access.redhat.com/errata/RHSA-2023:5775",
+      "released": "2023-10-17T09:27:38Z",
+      "updated": "2026-11-26T21:13:02Z",
+      "cves": [
+        "CVE-2023-3609",
+        "CVE-2023-3776",
+        "CVE-2023-4128"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS E4S (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2023:5775"
+        },
+        {
+          "t": "To mitigate this issue, prevent module cls_u32 from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, prevent module cls_fw from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to p…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
     },
     {
       "id": "RHSA-2023:5771",
@@ -430,6 +466,66 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2023:5675",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHSA-2023:5675",
+      "released": "2023-10-17T18:26:04Z",
+      "updated": "2026-12-12T00:04:05Z",
+      "cves": [
+        "CVE-2023-39325",
+        "CVE-2023-44487"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.13 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2023:5675"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        },
+        {
+          "t": "Users are strongly urged to update their software as soon as fixes are available. There are several mitigation approaches for this flaw. 1. If circumstances permit, users may disable http2 endpoints to circumvent the flaw altogether until …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "RHBA-2023:5806",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHBA-2023:5806",
+      "released": "2023-10-17T19:03:49Z",
+      "updated": "2026-12-12T00:03:31Z",
+      "cves": [
+        "CVE-2023-39325",
+        "CVE-2023-44487"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Red Hat Ansible Automation Platform",
+          "u": "https://access.redhat.com/errata/RHBA-2023:5806"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        },
+        {
+          "t": "Users are strongly urged to update their software as soon as fixes are available. There are several mitigation approaches for this flaw. 1. If circumstances permit, users may disable http2 endpoints to circumvent the flaw altogether until …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "BELL-CVE-2023-22067",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2022-05-16",
-  "count": 25,
+  "count": 31,
   "items": [
     {
       "id": "UBUNTU-CVE-2022-1116",
@@ -36,6 +36,89 @@
           "t": "Fixed in linux-gcp-5.4 5.4.0-1075.80~18.04.1",
           "u": null
         }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-29581",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper Update of Reference Count vulnerability in net/sched of Linux Kernel allows local attacker to cause privilege escalation to root. This issue affects: Linux Kernel versions prior to 5.18; version 4.14 and later …",
+      "url": "https://ubuntu.com/security/notices/USN-5442-1",
+      "released": "2022-05-16T00:00:00Z",
+      "updated": "2026-11-24T09:48:07Z",
+      "cves": [
+        "CVE-2022-29581"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1139.152~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1130.139~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1139.152~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-30767",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nfs_lookup_reply in net/nfs.c in Das U-Boot through 2022.04 (and through 2022.07-rc2) has an unbounded memcpy with a failed length check, leading to a buffer overflow. NOTE: this issue exists because of an incorrect fix…",
+      "url": "https://ubuntu.com/security/notices/USN-5764-1",
+      "released": "2022-05-16T03:15:00Z",
+      "updated": "2026-11-24T09:48:08Z",
+      "cves": [
+        "CVE-2022-30767"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: u-boot"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in u-boot 2020.10+dfsg-1ubuntu0~18.04.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in u-boot 2021.01+dfsg-3ubuntu0~20.04.5",
+          "u": null
+        },
+        {
+          "t": "Fixed in u-boot 2022.01+dfsg-2ubuntu2.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-30775",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "xpdf 4.04 allocates excessive memory when presented with crafted input. This can be triggered by (for example) sending a crafted PDF document to the pdftoppm binary. It is most easily reproduced with the DCMAKE_CXX_COMP…",
+      "released": "2022-05-16T03:15:00Z",
+      "updated": "2026-11-24T09:48:08Z",
+      "cves": [
+        "CVE-2022-30775"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: ipe"
       ],
       "seen": "2026-12-11"
     },
@@ -748,6 +831,22 @@
       "seen": "2026-12-10"
     },
     {
+      "id": "UBUNTU-CVE-2022-29017",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Bento4 v1.6.0.0 was discovered to contain a segmentation fault via the component /x86_64/multiarch/strlen-avx2.S.",
+      "released": "2022-05-16T14:15:00Z",
+      "updated": "2026-11-24T09:48:06Z",
+      "cves": [
+        "CVE-2022-29017"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: kodi-inputstream-adaptive"
+      ],
+      "seen": "2026-12-11"
+    },
+    {
       "id": "openSUSE-SU-2022:0133-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -812,6 +911,49 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-25169",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The BPG parser in versions of Apache Tika before 1.28.2 and 2.4.0 may allocate an unreasonable amount of memory on carefully crafted files.",
+      "released": "2022-05-16T17:15:00Z",
+      "updated": "2026-11-24T09:47:59Z",
+      "cves": [
+        "CVE-2022-25169"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: tika"
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-30126",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Apache Tika, a regular expression in our StandardsText class, used by the StandardsExtractingContentHandler could lead to a denial of service caused by backtracking on a specially crafted file. This only affects user…",
+      "url": "https://ubuntu.com/security/notices/USN-7529-1",
+      "released": "2022-05-16T17:15:00Z",
+      "updated": "2026-11-24T09:48:08Z",
+      "cves": [
+        "CVE-2022-30126"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: tika"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tika 1.22-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tika 1.22-2ubuntu0.22.04.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "USN-5311-2",

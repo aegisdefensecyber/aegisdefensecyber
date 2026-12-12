@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-12",
-  "count": 353,
+  "count": 355,
   "items": [
     {
       "id": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-2-2-released/",
@@ -868,7 +868,7 @@
       "title": "BELL-CVE-2026-68107",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-68107",
       "released": "2026-08-12T06:04:20Z",
-      "updated": "2026-11-03T20:03:13Z",
+      "updated": "2026-12-10T20:04:00Z",
       "cves": [
         "CVE-2026-68107"
       ],
@@ -876,6 +876,10 @@
         "Alpaquita: linux-lts"
       ],
       "fix": [
+        {
+          "t": "Fixed in linux-lts 6.1.194-r0",
+          "u": null
+        },
         {
           "t": "Fixed in linux-lts 6.12.103-r0",
           "u": null
@@ -7574,6 +7578,43 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "RHSA-2026:54274",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang.org/x/net/html: golang.org/x/net/html: Arbitrary code execution via Cross-Site Scripting",
+      "url": "https://access.redhat.com/errata/RHSA-2026:54274",
+      "released": "2026-08-12T10:05:52Z",
+      "updated": "2026-12-12T00:02:52Z",
+      "cves": [
+        "CVE-2026-25681",
+        "CVE-2026-27136",
+        "CVE-2026-33186",
+        "CVE-2026-33811",
+        "CVE-2026-33814",
+        "CVE-2026-39820",
+        "CVE-2026-39821",
+        "CVE-2026-39883",
+        "CVE-2026-42499"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "fix": [
+        {
+          "t": "For more information on the RHWA 4.22-0 release, see https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/4.22-0",
+          "u": "https://access.redhat.com/errata/RHSA-2026:54274"
+        },
+        {
+          "t": "To mitigate this flaw, applications processing untrusted HTML input must implement strict input sanitization and ensure all output is properly encoded before rendering. Deploying a comprehensive Content Security Policy (CSP) can restrict s…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
       "id": "SUSE-SU-2026:23176-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -8849,6 +8890,92 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:54435",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "eclipse-vertx/vert.x: eclipse-vertx/vert.x: Denial of Service via TLS handshake with wildcard server name",
+      "url": "https://access.redhat.com/errata/RHSA-2026:54435",
+      "released": "2026-08-12T19:35:14Z",
+      "updated": "2026-12-12T00:02:54Z",
+      "cves": [
+        "CVE-2026-6860",
+        "CVE-2026-10051",
+        "CVE-2026-15075",
+        "CVE-2026-15076",
+        "CVE-2026-16308",
+        "CVE-2026-27145",
+        "CVE-2026-32283",
+        "CVE-2026-33811",
+        "CVE-2026-34478",
+        "CVE-2026-34480",
+        "CVE-2026-34481",
+        "CVE-2026-35554",
+        "CVE-2026-39821",
+        "CVE-2026-39852",
+        "CVE-2026-40983",
+        "CVE-2026-40984",
+        "CVE-2026-42504",
+        "CVE-2026-42578",
+        "CVE-2026-42579",
+        "CVE-2026-42581",
+        "CVE-2026-42583",
+        "CVE-2026-42584",
+        "CVE-2026-42587",
+        "CVE-2026-44249",
+        "CVE-2026-44573",
+        "CVE-2026-44574",
+        "CVE-2026-44575",
+        "CVE-2026-44577",
+        "CVE-2026-44578",
+        "CVE-2026-44579",
+        "CVE-2026-44893",
+        "CVE-2026-45109",
+        "CVE-2026-45416",
+        "CVE-2026-45674",
+        "CVE-2026-47691",
+        "CVE-2026-48043",
+        "CVE-2026-48059",
+        "CVE-2026-49978",
+        "CVE-2026-50193",
+        "CVE-2026-50559",
+        "CVE-2026-54512",
+        "CVE-2026-54513",
+        "CVE-2026-55225",
+        "CVE-2026-55831",
+        "CVE-2026-55833",
+        "CVE-2026-56745",
+        "CVE-2026-56746",
+        "CVE-2026-56819",
+        "CVE-2026-59869",
+        "CVE-2026-59899",
+        "CVE-2026-59901",
+        "CVE-2026-64641",
+        "CVE-2026-64644",
+        "CVE-2026-64645",
+        "CVE-2026-64646",
+        "CVE-2026-64648",
+        "CVE-2026-64649",
+        "CVE-2026-69153"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:54435"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, configure applications utilizing Vert.x HttpClient to strictly validate and restrict the URLs to which HTTP requests can be redirected. Implement allowlists for trusted domains and ensure that any user-supplied or e…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "USN-8629-1",

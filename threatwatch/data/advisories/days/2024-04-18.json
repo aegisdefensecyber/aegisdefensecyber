@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-04-18",
-  "count": 27,
+  "count": 32,
   "items": [
     {
       "id": "ALSA-2024:1828",
@@ -69,6 +69,36 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHEA-2024:1870",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHEA-2024:1870",
+      "released": "2024-04-18T00:11:23Z",
+      "updated": "2026-12-12T00:03:42Z",
+      "cves": [
+        "CVE-2023-39325",
+        "CVE-2023-44487"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Ensuring that the binaries for Helm are available for use to the customers/users. Follow the instructions linked in the References section to download the binaries for Helm and use them.",
+          "u": "https://access.redhat.com/errata/RHEA-2024:1870"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        },
+        {
+          "t": "Users are strongly urged to update their software as soon as fixes are available. There are several mitigation approaches for this flaw. 1. If circumstances permit, users may disable http2 endpoints to circumvent the flaw altogether until …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "RHSA-2024:1872",
@@ -827,6 +857,133 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2024:1919",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: sssd security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:1919",
+      "released": "2024-04-18T13:58:24Z",
+      "updated": "2026-11-26T21:14:03Z",
+      "cves": [
+        "CVE-2023-3758"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.0)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2024:1919"
+        },
+        {
+          "t": "A mitigation can be applied to the sssd.conf file that would make the occurrence of the race condition more difficult: 1. Increase the GPO cache time out editi…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "RHSA-2024:1921",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: sssd security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:1921",
+      "released": "2024-04-18T14:14:09Z",
+      "updated": "2026-11-26T21:14:04Z",
+      "cves": [
+        "CVE-2023-3758"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Virtualization 4 Hypervisor for RHEL 8",
+        "Red Hat Enterprise Linux BaseOS EUS (v.8.6)",
+        "Red Hat CodeReady Linux Builder EUS (v.8.6)"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:1921"
+        },
+        {
+          "t": "A mitigation can be applied to the sssd.conf file that would make the occurrence of the race condition more difficult: 1. Increase the GPO cache time out editi…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "RHSA-2024:1920",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: sssd security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:1920",
+      "released": "2024-04-18T14:16:29Z",
+      "updated": "2026-11-26T21:14:07Z",
+      "cves": [
+        "CVE-2023-3758"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.2)",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.2)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2024:1920"
+        },
+        {
+          "t": "A mitigation can be applied to the sssd.conf file that would make the occurrence of the race condition more difficult: 1. Increase the GPO cache time out editi…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "RHSA-2024:1922",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: sssd security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:1922",
+      "released": "2024-04-18T14:35:34Z",
+      "updated": "2026-11-26T21:14:05Z",
+      "cves": [
+        "CVE-2023-3758"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS EUS (v.8.8)",
+        "Red Hat CodeReady Linux Builder EUS (v.8.8)",
+        "Red Hat Enterprise Linux AppStream EUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2024:1922"
+        },
+        {
+          "t": "A mitigation can be applied to the sssd.conf file that would make the occurrence of the race condition more difficult: 1. Increase the GPO cache time out editi…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
     },
     {
       "id": "AZL-43357",

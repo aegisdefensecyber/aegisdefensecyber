@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2022-09-19",
-  "count": 10,
+  "count": 16,
   "items": [
     {
       "id": "RHSA-2022:6551",
@@ -264,6 +264,37 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2022-40468",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Potential leak of left-over heap data if custom error page templates containing special non-standard variables are used. Tinyproxy commit 84f203f and earlier use uninitialized buffers in process_request() function.",
+      "url": "https://ubuntu.com/security/notices/USN-7140-1",
+      "released": "2022-09-19T17:15:00Z",
+      "updated": "2026-11-24T09:48:18Z",
+      "cves": [
+        "CVE-2022-40468"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tinyproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tinyproxy 1.8.3-3ubuntu14.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in tinyproxy 1.8.3-3ubuntu16.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in tinyproxy 1.8.4-5ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
       "id": "UBUNTU-CVE-2022-3239",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -300,6 +331,54 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "UBUNTU-CVE-2022-28201",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in MediaWiki before 1.35.6, 1.36.x before 1.36.4, and 1.37.x before 1.37.2. Users with the editinterface permission can trigger infinite recursion, because a bare local interwiki is mishandled fo…",
+      "released": "2022-09-19T21:15:00Z",
+      "updated": "2026-11-24T09:48:05Z",
+      "cves": [
+        "CVE-2022-28201"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mediawiki"
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-28203",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A denial-of-service issue was discovered in MediaWiki before 1.35.6, 1.36.x before 1.36.4, and 1.37.x before 1.37.2. When many files exist, requesting Special:NewFiles with actor as a condition can result in a very long…",
+      "released": "2022-09-19T21:15:00Z",
+      "updated": "2026-11-24T09:48:05Z",
+      "cves": [
+        "CVE-2022-28203"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mediawiki"
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-28204",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A denial-of-service issue was discovered in MediaWiki 1.37.x before 1.37.2. Rendering of w/index.php?title=Special%3AWhatLinksHere&target=Property%3AP31&namespace=1&invert=1 can take more than thirty seconds. There is a…",
+      "released": "2022-09-19T21:15:00Z",
+      "updated": "2026-11-24T09:48:05Z",
+      "cves": [
+        "CVE-2022-28204"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mediawiki"
+      ],
+      "seen": "2026-12-11"
+    },
+    {
       "id": "openSUSE-SU-2022:10128-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -324,6 +403,69 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-28321",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Linux-PAM package before 1.5.2-6.1 for openSUSE Tumbleweed allows authentication bypass for SSH logins. The pam_access.so module doesn't correctly restrict login if a user tries to connect from an IP address that is…",
+      "url": "https://ubuntu.com/security/notices/USN-5825-1",
+      "released": "2022-09-19T22:15:00Z",
+      "updated": "2026-11-24T09:48:05Z",
+      "cves": [
+        "CVE-2022-28321"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: pam"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in pam 1.1.8-1ubuntu2.2+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in pam 1.1.8-3.2ubuntu2.3+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in pam 1.1.8-3.6ubuntu2.18.04.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2022-37032",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read in the BGP daemon of FRRouting FRR before 8.4 may lead to a segmentation fault and denial of service. This occurs in bgp_capability_msg_parse in bgpd/bgp_packet.c.",
+      "url": "https://ubuntu.com/security/notices/USN-5685-1",
+      "released": "2022-09-19T22:15:00Z",
+      "updated": "2026-11-24T09:48:15Z",
+      "cves": [
+        "CVE-2022-37032"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: frr",
+        "Ubuntu: quagga"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in quagga 1.2.4-4ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in frr 7.2.1-1ubuntu0.2+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in frr 8.1-1ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     }
   ]
 }

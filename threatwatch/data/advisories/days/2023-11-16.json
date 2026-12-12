@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-11-16",
-  "count": 3,
+  "count": 4,
   "items": [
     {
       "id": "openSUSE-SU-2023:0372-1",
@@ -32,6 +32,36 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHEA-2023:7327",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHEA-2023:7327",
+      "released": "2023-11-16T12:15:55Z",
+      "updated": "2026-12-12T00:03:39Z",
+      "cves": [
+        "CVE-2023-39325",
+        "CVE-2023-44487"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/documentation/en-us/red_hat_3scale_api_management…",
+          "u": "https://access.redhat.com/errata/RHEA-2023:7327"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        },
+        {
+          "t": "Users are strongly urged to update their software as soon as fixes are available. There are several mitigation approaches for this flaw. 1. If circumstances permit, users may disable http2 endpoints to circumvent the flaw altogether until …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "CVE-2023-6121",

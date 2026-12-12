@@ -1,8 +1,38 @@
 {
   "schemaVersion": 1,
   "date": "2023-11-02",
-  "count": 25,
+  "count": 29,
   "items": [
+    {
+      "id": "RHBA-2023:6254",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHBA-2023:6254",
+      "released": "2023-11-02T00:10:43Z",
+      "updated": "2026-12-12T00:03:33Z",
+      "cves": [
+        "CVE-2023-39325",
+        "CVE-2023-44487"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.14, see the following documentation for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.openshift.com/container-platform/4.14/release_no…",
+          "u": "https://access.redhat.com/errata/RHBA-2023:6254"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        },
+        {
+          "t": "Users are strongly urged to update their software as soon as fixes are available. There are several mitigation approaches for this flaw. 1. If circumstances permit, users may disable http2 endpoints to circumvent the flaw altogether until …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
     {
       "id": "SUSE-RU-2023:4332-1",
       "src": "csaf_suse",
@@ -176,6 +206,31 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHBA-2023:6124",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHBA-2023:6124",
+      "released": "2023-11-02T09:07:13Z",
+      "updated": "2026-12-12T00:03:33Z",
+      "cves": [
+        "CVE-2023-39325"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHBA-2023:6124"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "USN-6470-1",
@@ -463,6 +518,31 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "RHBA-2023:5669",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHBA-2023:5669",
+      "released": "2023-11-02T13:16:03Z",
+      "updated": "2026-12-12T00:03:31Z",
+      "cves": [
+        "CVE-2023-39325"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://docs.openshift.com/container-platform/4.14/updating/updating_a_clus…",
+          "u": "https://access.redhat.com/errata/RHBA-2023:5669"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
+    },
+    {
       "id": "AZL-34549",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -549,6 +629,33 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2023:6290",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: python security update",
+      "url": "https://access.redhat.com/errata/RHSA-2023:6290",
+      "released": "2023-11-02T15:54:28Z",
+      "updated": "2026-11-26T21:13:23Z",
+      "cves": [
+        "CVE-2023-40217"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server (v. 6 ELS)",
+        "Red Hat Enterprise Linux Server Optional (v. 6 ELS)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2023:6290"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-11"
     },
     {
       "id": "RHSA-2023:6291",

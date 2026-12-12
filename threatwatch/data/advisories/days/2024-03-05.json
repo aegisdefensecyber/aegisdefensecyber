@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-03-05",
-  "count": 51,
+  "count": 52,
   "items": [
     {
       "id": "RHSA-2024:1074",
@@ -280,6 +280,31 @@
       ],
       "lang": "en",
       "seen": "2026-12-09"
+    },
+    {
+      "id": "RHEA-2024:0531",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang: net/http, x/net/http2: rapid stream resets can cause excessive work (CVE-2023-44487)",
+      "url": "https://access.redhat.com/errata/RHEA-2024:0531",
+      "released": "2024-03-05T13:17:26Z",
+      "updated": "2026-12-12T00:03:40Z",
+      "cves": [
+        "CVE-2023-39325"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.12 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHEA-2024:0531"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-11"
     },
     {
       "id": "GHSA-3qwc-47jf-5rf7",
