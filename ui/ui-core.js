@@ -956,7 +956,17 @@
     window.addEventListener("resize", sync);
     var tip = h("div", { cls: "ax-rail-tip", role: "tooltip", id: "ax-rail-tip", hidden: true });
     document.body.appendChild(tip);
-    side.querySelectorAll(".ax-nav a").forEach(function (a) {
+    /* Footer links (Privacy, Contact) become rail icons too, so they stay reachable when collapsed. */
+    var FOOT_ICON = { privacy: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4", mailto: "M3 6h18v12H3zM3 7l9 6 9-6" };
+    side.querySelectorAll(".as-foot a").forEach(function (a) {
+      var d = /^mailto:/.test(a.getAttribute("href")) ? FOOT_ICON.mailto : FOOT_ICON.privacy;
+      var name = a.textContent.trim();
+      a.textContent = "";
+      a.insertAdjacentHTML("afterbegin", '<svg class="ax-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>');
+      a.appendChild(h("span", { cls: "ax-nav-t", text: name }));
+      a.classList.add("as-foot-a");
+    });
+    side.querySelectorAll(".ax-nav a, .as-foot a").forEach(function (a) {
       var t = a.querySelector(".ax-nav-t"), name = (t && t.textContent) || a.getAttribute("title") || "";
       if (!name) return;
       a.removeAttribute("title");

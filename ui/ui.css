@@ -654,7 +654,8 @@ main .vv-hero, main .brief-head { background: var(--ax-surface); border: 1px sol
 .as-foot a { color: var(--sn-text); text-decoration: none; }
 .as-foot a:hover { text-decoration: underline; }
 .as-foot span { flex-basis: 100%; }
-html.ax-sidebar .as-foot { display: none; }
+html.ax-sidebar .as-foot { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 0 0; border-top: 1px solid var(--sh-line); }
+html.ax-sidebar .as-foot span { display: none; }
 .as .ax-collapse { margin-top: 0; }
 .as .ax-nav { flex: 1; }
 .sub-dlg { width: min(860px, 94vw); padding: 0; border: 1px solid var(--ax-line); border-radius: 12px; background: var(--ax-surface); color: var(--ax-text); box-shadow: 0 30px 80px rgba(2,8,20,.35); }
@@ -783,3 +784,16 @@ html[data-theme="dark"] .pg-head h1 { color: var(--ax-text); }
 .ax-rail-tip { position: fixed; z-index: 400; transform: translateY(-50%); padding: 6px 10px; border-radius: 6px; background: var(--sh-bg); color: var(--sh-text); border: 1px solid var(--sh-line); box-shadow: 0 6px 20px rgba(2,8,20,.3); font: 600 13px/1.2 var(--ax-font); white-space: nowrap; pointer-events: none; }
 .ax-rail-tip::before { content: ""; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px; background: inherit; border-left: 1px solid var(--sh-line); border-bottom: 1px solid var(--sh-line); transform: translateY(-50%) rotate(45deg); }
 .ax-rail-tip[hidden] { display: none; }
+.as-foot a.as-foot-a { display: inline-flex; align-items: center; gap: 6px; }
+.as-foot a.as-foot-a .ax-i { width: 14px; height: 14px; opacity: .85; }
+html.ax-sidebar .as-foot a.as-foot-a { justify-content: center; min-height: 36px; border-radius: 8px; }
+html.ax-sidebar .as-foot a.as-foot-a:hover { background: var(--sn-hover, rgba(127,127,127,.12)); text-decoration: none; }
+html.ax-sidebar .as-foot a.as-foot-a .ax-i { width: 18px; height: 18px; }
+html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
+/* Plain article pages (privacy notice, 404) inside the shared frame */
+.ax-doc-main article { max-width: 760px; margin: 0 auto; background: var(--ax-surface); color: var(--ax-text); border: 1px solid var(--ax-line); border-radius: 10px; padding: 32px clamp(18px, 5vw, 44px); line-height: 1.65; }
+.ax-doc-main article h1 { font-size: 28px; }
+.ax-doc-main article h2 { font-size: 19px; margin: 28px 0 8px; }
+.ax-doc-main article ul { padding-left: 22px; }
+.ax-doc-main article li, .ax-doc-main article p { margin: 0 0 12px; }
+.ax-doc-main .meta { color: var(--ax-muted); }

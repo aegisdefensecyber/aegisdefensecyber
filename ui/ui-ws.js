@@ -932,6 +932,9 @@
     var i = d.querySelector("input[type=email]"); if (i) i.focus();
   });
 
+  /* Arriving from another page via …#subscribe opens the dialog directly */
+  if (location.hash === "#subscribe" && $("ax-sub")) { var sd = $("ax-sub"); if (sd.showModal) sd.showModal(); else sd.setAttribute("open", ""); }
+
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a.linkish[href="#"]'); if (a) e.preventDefault(); });
 
   /* ---------------- boot ---------------- */
