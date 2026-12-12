@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "ELEVATED",
+  "title": "NetScaler SVM authentication bypass CVE-2026-141110 gets unvetted PoC listings - Threat Intelligence Update",
+  "headline": "Unvetted GitHub listings appeared for Citrix NetScaler SVM CVE-2026-141110 (CVSS 4.0 9.4, unauthenticated authentication bypass from the SVM management network). Citrix fixed it on 2026-12-10 in 14.1-73.64 and 13.1-64.43; no exploitation is reported. Update SVM and keep its management IP off untrusted networks.",
+  "summary": "Citrix bulletin CTX697390 (initial publication 2026-12-10, rated Critical) says an unauthenticated attacker can bypass authentication controls to access restricted resources on NetScaler SVM; the precondition is access to the SVM management IP (CVSS 4.0 9.4, adjacent network, CWE-287). Fixed builds are 14.1-73.64 and 13.1-64.43 and later. The same bulletin fixes 11 ADC/Gateway CVEs (CVE-2026-141111 to -141121, CVSS 4.0 7.7 to 9.3). The bulletin contains no exploitation statement. On 2026-12-12 AEGIS listed two GitHub repositories, one described as detection-only triage and one titled as an auth-bypass repository; neither was reviewed.",
+  "changes": [
+    "2026-12-12 00:10 UTC: first PoC listing for CVE-2026-141110 (alert 09e63da12228; GitHub foxcornlab/netscaler-scanner and hashgraph-online repository, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-141110, CVSS 4.0 9.4 (Citrix CTX697390, 2026-12-10; AEGIS record lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Adjacent network: requires access to the NetScaler SVM management IP; no authentication or user interaction."
+    ],
+    [
+      "Potential impact",
+      "Access to restricted resources on the SVM appliance, which manages NetScaler SDX instances (per Citrix)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Two unvetted GitHub listings (one detection-only by its description); not reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-12). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00427, 39th percentile (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in NetScaler SVM 14.1-73.64 and 13.1-64.43 and later (Citrix). Priority: update within 7 days; sooner if the SVM management IP is reachable from user networks."
+    ]
+  ],
+  "affected": [
+    [
+      "Citrix NetScaler SVM before 14.1-73.64 / 13.1-64.43",
+      "Takeover of SDX management plane; access to restricted appliance resources"
+    ],
+    [
+      "NetScaler ADC and Gateway (other CVEs in CTX697390)",
+      "Memory corruption and denial of service in traffic handling"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade NetScaler SVM to 14.1-73.64 or 13.1-64.43 or later; confirm the SVM management IP is reachable only from a dedicated admin network.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Apply the CTX697390 ADC/Gateway fixes in the next maintenance window.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-10 (CTX697390)"
+    ],
+    [
+      "New CVEs",
+      "12 CVEs in CTX697390"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The GitHub repositories were not opened or tested. Citrix's bulletin gives no exploitation statement either way.",
+  "judgment": "Confirmed: Citrix fixed CVE-2026-141110 on 2026-12-10, and exploitation requires access to the SVM management network. The new PoC signal is two unvetted repository listings; no exploitation is reported.",
+  "sources": [
+    {
+      "title": "Citrix CTX697390 - NetScaler ADC, Gateway and SVM Security Bulletin",
+      "url": "https://support.citrix.com/external/article/CTX697390"
+    },
+    {
+      "title": "GitHub foxcornlab/netscaler-scanner (listed in AEGIS; not opened)",
+      "url": "https://github.com/foxcornlab/netscaler-scanner"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141110",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141110"
+    }
+  ],
+  "alertIds": [
+    "09e63da12228"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

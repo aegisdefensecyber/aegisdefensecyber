@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ELEVATED",
+  "title": "Unvetted listing for FortiWeb auth bypass CVE-2026-142383; EPSS rises for exploited FortiManager CVE-2026-147577 - Threat Intelligence Update",
+  "headline": "A GitHub repository of defensive notes appeared for FortiWeb CVE-2026-142383 (path traversal letting an unauthenticated attacker act as administrator, CVSS 9.8); no exploitation is reported. EPSS for KEV-listed FortiManager CVE-2026-147577 rose to 0.040. Patch FortiWeb per Fortinet and keep its admin interface off the internet.",
+  "summary": "CVE-2026-142383 (Fortinet CNA, published 2026-12-09) lets a remote unauthenticated attacker bypass authentication on FortiWeb 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.12 and 7.2.12 and execute requests as an administrator. The AEGIS PoC alert is a GitHub repository described as defensive notes (affected ranges, fixed builds, review steps), not exploit code. Secondary trackers checked on 2026-12-12 report no exploitation and no KEV listing. EPSS for FortiManager/FortiAnalyzer CVE-2026-147577 rose from 0.010 to 0.040; Fortinet states it is exploited and it is due on CISA KEV on 2026-12-13 (briefed 2026-12-11, fixed in 8.0.3 and 7.6.9). The Cisco Talos note on Microsoft's out-of-band IIS update for CVE-2026-105519 was also logged here; it is covered in the windows-microsoft briefing.",
+  "changes": [
+    "2026-12-12 00:10 UTC: first PoC listing for CVE-2026-142383 (3ab1fc33dc7d; hashgraph-online defensive notes, unvetted).",
+    "2026-12-12 00:10 UTC: EPSS 2026-12-11 for CVE-2026-147577 rose 0.010 to 0.040 (430fce22a7bc).",
+    "2026-12-11 23:56 UTC: Cisco Talos note on Microsoft out-of-band update for CVE-2026-105519 (bf77fdf8cc7f, f6d8847790a7)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-142383, CVSS 3.1 9.8 (Fortinet CNA; AEGIS record lastModified 2026-12-11). CVE-2026-147577, CVSS 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, against the FortiWeb management interface (path traversal)."
+    ],
+    [
+      "Potential impact",
+      "Full administrative control of the FortiWeb web application firewall."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-142383 (secondary trackers, 2026-12-12). CVE-2026-147577: Fortinet states exploited."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-142383: one GitHub repository of defensive notes; no exploit code identified."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-142383 not on KEV. CVE-2026-147577 on KEV since 2026-12-10, due 2026-12-13. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-142383 0.0227 (84th pct); CVE-2026-147577 0.040 (91st pct) (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2026-142383: fixed version not stated in sources read (Fortinet advisory not opened). CVE-2026-147577: 8.0.3 and 7.6.9 (Fortinet, 2026-12-09). Priority: FortiManager now; FortiWeb within 7 days."
+    ]
+  ],
+  "affected": [
+    [
+      "FortiWeb 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.12, 7.2.12",
+      "Attacker control of the WAF protecting web applications"
+    ],
+    [
+      "FortiManager / FortiAnalyzer 8.0.1-8.0.2 and 7.6.8 (CVE-2026-147577)",
+      "Unauthenticated code execution on the management platform for Fortinet fleets"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm FortiManager and FortiAnalyzer are on 8.0.3 or 7.6.9 and check Fortinet's indicators for CVE-2026-147577.",
+      "Now; CISA KEV due 2026-12-13"
+    ],
+    [
+      "P2",
+      "Upgrade FortiWeb to the fixed release named in Fortinet's PSIRT advisory and restrict the admin interface to trusted management networks.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-09 (Fortinet PSIRT)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "CVE-2026-147577 exploited per Fortinet; none for CVE-2026-142383"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Fortinet monthly PSIRT release, January 2027 (date not stated)"
+    ]
+  ],
+  "limitations": "Fortinet's PSIRT advisory for CVE-2026-142383 could not be opened, so fixed versions and workarounds are not stated here; the GitHub repository was not reviewed. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: CVE-2026-142383 is a critical unauthenticated FortiWeb flaw with no reported exploitation; the PoC alert is a defensive write-up. FortiManager CVE-2026-147577 remains confirmed exploited and on KEV; the EPSS rise adds no new evidence.",
+  "sources": [
+    {
+      "title": "Fortinet PSIRT entry for CVE-2026-142383 (listed in CVE record; not opened)",
+      "url": "https://fortiguard.fortinet.com/psirt/#7607"
+    },
+    {
+      "title": "stack.watch CVE-2026-142383",
+      "url": "https://stack.watch/vuln/CVE-2026-142383/"
+    },
+    {
+      "title": "SecurityOnline CVE watchtower CVE-2026-142383",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-142383/"
+    },
+    {
+      "title": "Fortinet FG-IR-26-290 (read for the 2026-12-11 AEGIS briefing)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142383",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142383"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147577",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147577"
+    }
+  ],
+  "alertIds": [
+    "3ab1fc33dc7d",
+    "430fce22a7bc",
+    "f6d8847790a7",
+    "bf77fdf8cc7f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

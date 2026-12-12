@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "IIS CVE-2026-105519 KEV deadline 2026-12-13; EPSS for exploited Exchange XSS CVE-2026-145693 rises to 0.24 - Threat Intelligence Update",
+  "headline": "No new Microsoft fix since the 2026-12-10 out-of-band IIS update, but exploited IIS CVE-2026-105519 now has EPSS 0.095 (top 5%) and is due on CISA KEV on 2026-12-13. EPSS for KEV-listed Exchange CVE-2026-145693 rose from 0.031 to 0.238. Finish IIS, .NET and Exchange patching now.",
+  "summary": "AEGIS's 2026-12-12 run re-recorded Microsoft's exploitation flags for IIS CVE-2026-105519, .NET Framework CVE-2026-142748 (NemesIIS) and Exchange CVE-2026-145693, and logged the MSRC entry for CVE-2026-105519 in its advisory feed under the title 'Microsoft Internet Information Services Remote Code Execution Vulnerability' with exploitation reported. The NVD description (AEGIS record lastModified 2026-12-11) likewise says it lets an unauthorized attacker execute code over a network (CVSS 8.1, attack complexity high). The 2026-12-11 AEGIS briefing described it, via CERT-EU, as a Forms-authentication access bypass, with code execution claimed by an unverified PoC. EPSS (2026-12-11) gives CVE-2026-105519 a first score of 0.095 and lifts Exchange CVE-2026-145693 to 0.238 (98th percentile). All three are on CISA KEV; .NET CVE-2026-142748 is due today, 2026-12-12.",
+  "changes": [
+    "2026-12-11 23:56 and 2026-12-12 00:10 UTC: MSRC entry for CVE-2026-105519 logged as 'IIS Remote Code Execution Vulnerability', severity High, exploitation reported (ecd68d147bf2, f17ba38b8304).",
+    "2026-12-12 00:10 UTC: Microsoft exploitation flags recorded for CVE-2026-105519, CVE-2026-142748, CVE-2026-145693 (7764e4752ccb, ff3ccf1a5181, de3999607682).",
+    "2026-12-12 00:10 UTC: EPSS 2026-12-11: CVE-2026-105519 first score 0.095; CVE-2026-145693 0.031 to 0.238 (1cbd89a4507c, 8e91cd831661)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-105519, CVSS 3.1 8.1 (Microsoft via NVD, analysed; AEGIS record lastModified 2026-12-11). Also CVE-2026-142748 (9.8) and CVE-2026-145693 (9.3)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated; CVE-2026-105519 has high attack complexity and per CERT-EU needs ASP.NET Forms authentication with configuration-based restrictions."
+    ],
+    [
+      "Potential impact",
+      "Access-control bypass on IIS sites; NVD and the MSRC title describe code execution."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft flags all three as exploited (AEGIS advisory feed; MSRC not opened this run)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any named organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-105519: unvetted GitHub PoCs claiming source disclosure and conditional ViewState RCE. CVE-2026-142748: widely starred public exploits."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "All on CISA KEV: CVE-2026-145693 due 2026-12-10, CVE-2026-142748 due 2026-12-12, CVE-2026-105519 due 2026-12-13. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-105519 0.095 (96th pct); CVE-2026-145693 0.238 (98th pct); CVE-2026-142748 0.9999 (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Out-of-band IIS update of 2026-12-10 (KBs listed in the 2026-12-11 briefing); December .NET and Exchange updates. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "IIS sites using ASP.NET Forms authentication with configuration-based access rules",
+      "Unauthenticated access to protected content; possible code execution"
+    ],
+    [
+      "Exchange Server 2016, 2019 and Subscription Edition",
+      "Spoofing via cross-site scripting against Outlook on the web users"
+    ],
+    [
+      "IIS with ASP.NET on .NET Framework 3.5-4.8.1",
+      "Unauthenticated remote code execution (CVE-2026-142748)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install the 2026-12-10 out-of-band IIS update and December .NET Framework updates on all IIS servers, internet-facing first.",
+      "Now; CISA KEV due 2026-12-12 (.NET) and 2026-12-13 (IIS)"
+    ],
+    [
+      "P1",
+      "Confirm December Exchange security updates are installed on all Exchange servers.",
+      "Now; CISA KEV due 2026-12-10 has passed"
+    ],
+    [
+      "P2",
+      "Rotate ASP.NET machineKeys on IIS servers that were exposed before patching and review IIS logs for unusual requests to protected paths.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC CVE-2026-105519 logged with RCE title and exploited flag (not opened)"
+    ],
+    [
+      "Release date",
+      "2026-12-10 (out-of-band IIS update)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor exploitation flags on all three; no scale data"
+    ],
+    [
+      "KEV additions",
+      "None new; deadlines 2026-12-12 and 2026-12-13"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Patch Tuesday 2027-01-12"
+    ]
+  ],
+  "limitations": "MSRC, Cisco Talos and the Microsoft Tech Community post could not be opened this run, so whether Microsoft revised its CVE-2026-105519 title or impact text is not verified beyond the AEGIS feed title. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: the three Microsoft flaws are on CISA KEV with deadlines between 2026-12-10 and 2026-12-13, and fixes are available. The RCE wording for CVE-2026-105519 comes from NVD and the AEGIS advisory feed title, not from a Microsoft page read this run. EPSS rises are probability estimates, not new evidence of compromise.",
+  "sources": [
+    {
+      "title": "MSRC CVE-2026-105519 (logged by AEGIS advisory feed; not opened this run)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CERT-EU Security Advisory 2026-024 (read for the 2026-12-11 AEGIS briefing)",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-105519",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-105519"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142748",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142748"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145693",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145693"
+    }
+  ],
+  "alertIds": [
+    "7764e4752ccb",
+    "ff3ccf1a5181",
+    "de3999607682",
+    "1cbd89a4507c",
+    "8e91cd831661",
+    "f17ba38b8304",
+    "ecd68d147bf2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:52:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

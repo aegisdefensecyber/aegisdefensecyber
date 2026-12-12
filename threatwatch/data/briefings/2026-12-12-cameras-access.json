@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "cameras-access",
+  "watchName": "Cameras, video & access control",
+  "priority": "ROUTINE",
+  "title": "First EPSS score of 0.043 for authenticated HikCentral Professional command injection CVE-2026-57591 - Threat Intelligence Update",
+  "headline": "Hikvision HikCentral Professional CVE-2026-57591 (ISAPI command injection, CVSS 9.1, needs valid high-privilege credentials) received a first EPSS score of 0.043 (top 9%). No exploitation or public exploit is reported. Apply Hikvision's fix and restrict HikCentral access.",
+  "summary": "Per the CVE record (Hikvision CNA, published 2026-12-11), insufficient input validation in the ISAPI protocol of some HikCentral Professional versions lets an attacker with valid credentials send malicious commands and execute arbitrary commands. Hikvision rates it CVSS 3.1 9.1 (network, high privileges, scope changed). The AEGIS alert reflects the first EPSS score, not new evidence; AEGIS records no exploitation, PoC or KEV listing. Hikvision's advisory of 2026-12-09 is referenced but could not be opened, so affected and fixed versions are not stated here.",
+  "changes": [
+    "2026-12-12 00:10 UTC: first EPSS score 0.043 (91st percentile, EPSS 2026-12-11) for CVE-2026-57591 (df66ac18e95e)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-57591, CVSS 3.1 9.1 (Hikvision CNA; AEGIS record lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires valid high-privilege credentials."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary command execution on the HikCentral Professional server, which manages video and access control."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None known (AEGIS 2026-12-12)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.04297, 91.6th percentile (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not stated in sources read (Hikvision advisory not opened). Priority: within 30 days; sooner if HikCentral is internet-reachable."
+    ]
+  ],
+  "affected": [
+    [
+      "Hikvision HikCentral Professional (affected versions per Hikvision advisory 2026-12-09)",
+      "Takeover of the video and access-control management server by a credentialed attacker"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply the HikCentral Professional update named in Hikvision's 2026-12-09 advisory; restrict HikCentral to management networks and review admin accounts.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Hikvision advisory 2026-12-09 (not opened)"
+    ],
+    [
+      "Release date",
+      "2026-12-09"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Hikvision's advisory could not be opened, so affected versions, fixed versions and any exploitation statement are unverified. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed from the CVE record: a critical command injection that needs valid high-privilege credentials. The alert is a first probability score, with no exploitation or exploit code reported.",
+  "sources": [
+    {
+      "title": "Hikvision security advisory: HikCentral Professional, 2026-12-09 (not opened)",
+      "url": "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-hikcentral-professional-20261209/"
+    },
+    {
+      "title": "NVD CVE-2026-57591",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57591"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-57591",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-57591"
+    }
+  ],
+  "alertIds": [
+    "df66ac18e95e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

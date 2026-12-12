@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "ELEVATED",
+  "title": "Unpatched root command injection in end-of-support WD My Cloud OS 3 (CVE-2026-100284, -100285) scores EPSS 0.05 - Threat Intelligence Update",
+  "headline": "Western Digital My Cloud OS 3 CVE-2026-100284 (unauthenticated root command injection, CVSS 4.0 9.3) and CVE-2026-100285 (admin-level, CVSS 4.0 8.6) received first EPSS scores of 0.050 and 0.056. OS 3 is no longer supported, so no fix is expected. Take OS 3 devices off networks or replace them.",
+  "summary": "Per the CVE records (WDC PSIRT, published 2026-12-10), CVE-2026-100284 is a set of OS command injections in /cgi-bin/snmp_mgr.cgi that let a remote unauthenticated attacker run commands as root, and CVE-2026-100285 covers command injections in the USB backup page that need administrator access, or none where a separate authentication bypass exists. Both records state 'My Cloud OS 3 is no longer supported.' Credits list Exploitee.rs as finder and VulnCheck as reporter, and a public Exploitee.rs wiki page documents the endpoint. AEGIS records no exploitation or KEV listing. The alerts reflect first EPSS scores (EPSS 2026-12-11).",
+  "changes": [
+    "2026-12-12 00:10 UTC: first EPSS scores 0.050 (CVE-2026-100284) and 0.056 (CVE-2026-100285), top 7% (6ff6daf8ce0d, 5f978f06e272)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-100284 CVSS 4.0 9.3 / 3.1 9.8; CVE-2026-100285 CVSS 4.0 8.6 / 3.1 7.2 (WDC PSIRT; AEGIS records lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; CVE-2026-100284 unauthenticated; CVE-2026-100285 requires administrator access unless chained with an authentication bypass."
+    ],
+    [
+      "Potential impact",
+      "Root command execution on the NAS: data theft, ransomware, botnet enrolment."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public technical write-up (Exploitee.rs wiki) for the SNMP CGI; no exploit repository listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked (VulnCheck is credited as reporter)."
+    ],
+    [
+      "EPSS",
+      "0.05029 (92.7th pct) and 0.05613 (93.3rd pct) (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "No fix: My Cloud OS 3 is no longer supported (per CVE records). Priority: isolate or retire within 7 days."
+    ]
+  ],
+  "affected": [
+    [
+      "Western Digital My Cloud devices running My Cloud OS 3 (end of support)",
+      "Unauthenticated root compromise of stored data and backups"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Find any My Cloud OS 3 devices; disconnect them from the internet and untrusted networks, disable remote access, and plan replacement or migration.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Copy data off OS 3 devices to supported storage and keep offline backups.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "WD advisory and OS 3 end-of-support page referenced (not opened)"
+    ],
+    [
+      "Release date",
+      "2026-12-10 (CVE publication)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "All OS 3 versions"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Western Digital's advisory and support page could not be opened; facts come from the CVE records via a mirror and the AEGIS record. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed from the CVE records: OS 3 is unsupported and CVE-2026-100284 allows unauthenticated root command execution with no fix. No exploitation is reported; the alert is a first probability score, but public technical detail exists.",
+  "sources": [
+    {
+      "title": "Western Digital support answer 29230 (listed in CVE record; not opened)",
+      "url": "https://support-en.wd.com/app/answers/detailweb/a_id/29230"
+    },
+    {
+      "title": "CVE-2026-100284 record (WDC PSIRT, mirror)",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-100284"
+    },
+    {
+      "title": "CVE-2026-100285 record (WDC PSIRT, mirror)",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-100285"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-100284",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-100284"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-100285",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-100285"
+    }
+  ],
+  "alertIds": [
+    "6ff6daf8ce0d",
+    "5f978f06e272"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

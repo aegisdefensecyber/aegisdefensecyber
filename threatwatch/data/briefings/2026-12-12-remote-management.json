@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "remote-management",
+  "watchName": "Remote monitoring & support",
+  "priority": "ROUTINE",
+  "title": "EPSS alert for ConnectWise ScreenConnect ViewState flaw CVE-2025-3935 reflects percentile movement only - Threat Intelligence Update",
+  "headline": "AEGIS raised an EPSS alert for ConnectWise ScreenConnect CVE-2025-3935 (on CISA KEV since 2025-06-02), but its EPSS score stayed at 0.036; only the percentile crossed 90. Nothing new is reported. Keep ScreenConnect on 25.2.4 or later.",
+  "summary": "CVE-2025-3935 affects ScreenConnect 25.2.3 and earlier: an attacker who has already obtained the server's ASP.NET machine keys (which needs privileged system access) can send a malicious ViewState and may achieve remote code execution. ConnectWise's 2025.4 patch disables ViewState (per the CVE description in the AEGIS record). It has been on CISA KEV since 2025-06-02. EPSS was 0.03597 on both 2026-12-10 and 2026-12-11; the percentile moved from 89.93 to 90.02, which tripped the alert.",
+  "changes": [
+    "2026-12-12 00:10 UTC: EPSS percentile crossed 90 (score unchanged at 0.036) for CVE-2025-3935 (57fa703c5e4a)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-3935, CVSS 3.1 7.2 (NVD; AEGIS record lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; needs high privileges (stolen machine keys)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on the ScreenConnect server."
+    ],
+    [
+      "Exploitation attempts",
+      "None newly reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2025-06-02 (due 2025-06-23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.03597, 90.0th percentile (AEGIS EPSS file 2026-12-11; unchanged from 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "ScreenConnect 25.2.4 or later (2025.4 patch disables ViewState). Priority: confirm in routine review."
+    ]
+  ],
+  "affected": [
+    [
+      "ConnectWise ScreenConnect 25.2.3 and earlier (on-premises)",
+      "Code execution on the remote-access server used to reach managed endpoints"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm on-premises ScreenConnect is on 25.2.4 or later and rotate machine keys if a server was ever compromised.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "ConnectWise's advisory was not re-read; facts come from the AEGIS record. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: an older, KEV-listed flaw with a fix available since 2025. The alert is a percentile artefact; EPSS did not change and no new activity is reported.",
+  "sources": [
+    {
+      "title": "NVD CVE-2025-3935",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3935"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-3935",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-3935"
+    }
+  ],
+  "alertIds": [
+    "57fa703c5e4a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

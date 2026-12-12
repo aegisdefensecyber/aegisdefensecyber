@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "Chromium issue-tracker exploit tags for four more Chrome 159 fixes - Threat Intelligence Update",
+  "headline": "NVD tagged Chromium bug links as 'Exploit' for four flaws fixed in Chrome 159.0.8154.58 on 2026-12-08 (CVE-2026-147852, -147880, -147965, -148036; CVSS 9.6). No exploitation is reported. Keep Chrome auto-update working.",
+  "summary": "The four CVEs (FileSystem input validation, Cast use-after-free, Tint out-of-bounds write on Windows, Payments use-after-free on Android) are fixed in Chrome 159.0.8154.58, part of the 2026-12-08 Stable update with 273 security fixes. AEGIS lists no GitHub repositories; the PoC signal is NVD tagging each Chromium issue-tracker link as 'Exploit', which usually means a reproducer attached to the bug. Chrome Unboxed (2026-12-09) reports Google saying there are no confirmed active exploits in the wild for these bugs.",
+  "changes": [
+    "2026-12-12 00:10 UTC: first PoC signal (NVD 'Exploit' tag on Chromium issue links) for CVE-2026-147852, CVE-2026-147880, CVE-2026-147965 and CVE-2026-148036 (c7d32b3c9ff8, aaecda27e6ff, 79e8c5f4a0bc, 2dd23f2cbf42)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-147852, -147880, -147965, -148036; CVSS 3.1 9.6 each (NVD analysed; AEGIS records lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, crafted web page or traffic; user interaction required (Cast flaw needs an adjacent attacker)."
+    ],
+    [
+      "Potential impact",
+      "Code execution outside the sandbox per Chromium descriptions."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Chromium issue-tracker reproducers (NVD 'Exploit' tags); no public exploit repository."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.004 to 0.008, 36th-57th percentile (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 159.0.8154.58 (.59 on Windows/macOS) or later. Priority: standard browser patch cycle."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome before 159.0.8154.58 (desktop; CVE-2026-148036 on Android)",
+      "Code execution on user endpoints after visiting a malicious page"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed Chrome and Chromium-based browsers are on 159.0.8154.58 or later and restarted.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-08 (Chrome 159 Stable)"
+    ],
+    [
+      "New CVEs",
+      "273 security fixes in Chrome 159"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Chrome Releases post could not be opened this run; versions come from NVD data in AEGIS and secondary reporting. The issue-tracker reproducers were not viewed. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: fixes shipped 2026-12-08. The PoC alerts reflect issue-tracker tags, not public exploits, and no exploitation is reported.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, December 2026 (not opened this run)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "Chrome Unboxed: Chrome 159 stable rolls out with 273 security fixes",
+      "url": "https://chromeunboxed.com/chrome-159-stable-rolls-out-to-desktop-and-android-with-273-security-fixes/"
+    },
+    {
+      "title": "Malwarebytes: Chrome update fixes six critical vulnerabilities",
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147852",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147852"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-148036",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-148036"
+    }
+  ],
+  "alertIds": [
+    "c7d32b3c9ff8",
+    "aaecda27e6ff",
+    "79e8c5f4a0bc",
+    "2dd23f2cbf42"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

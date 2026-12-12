@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "industrial-automation",
+  "watchName": "Industrial automation & engineering",
+  "priority": "ROUTINE",
+  "title": "EPSS alert for 2016 Siemens SIMATIC CP 1543-1 SNMP flaw CVE-2016-8562 reflects percentile movement only - Threat Intelligence Update",
+  "headline": "AEGIS raised an EPSS alert for Siemens SIMATIC CP 1543-1 CVE-2016-8562 (on CISA KEV since 2022), but its EPSS score stayed at 0.036; only the percentile crossed 90. Nothing new is reported. Keep CP 1543-1 firmware at V2.0.28 or later.",
+  "summary": "CVE-2016-8562 lets an authenticated attacker write read-only SNMP variables on port 161/udp of SIMATIC CP 1543-1 and SIPLUS NET CP 1543-1 before V2.0.28, which can reduce availability (Siemens SSA-672373, per the AEGIS record). It has been on CISA KEV since 2022-03-03. EPSS was 0.0361 on both 2026-12-10 and 2026-12-11; the percentile moved from 89.96 to 90.06, which tripped the alert.",
+  "changes": [
+    "2026-12-12 00:10 UTC: EPSS percentile crossed 90 (score unchanged at 0.0361) for CVE-2016-8562 (c0436ba9e155)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2016-8562, CVSS 3.1 7.5 (NVD; AEGIS record lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network (161/udp), low privileges, high complexity."
+    ],
+    [
+      "Potential impact",
+      "Write to protected SNMP variables; reduced availability or denial of service."
+    ],
+    [
+      "Exploitation attempts",
+      "None newly reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None known."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV since 2022-03-03 (due 2022-03-24). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0361, 90.1st percentile (AEGIS EPSS file 2026-12-11; unchanged from 2026-12-10)."
+    ],
+    [
+      "Patch availability / priority",
+      "Firmware V2.0.28 or later (Siemens SSA-672373 per AEGIS record). Priority: confirm in routine OT review."
+    ]
+  ],
+  "affected": [
+    [
+      "Siemens SIMATIC CP 1543-1 / SIPLUS NET CP 1543-1 before V2.0.28",
+      "Loss of availability of PLC communications"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm CP 1543-1 modules run V2.0.28 or later and that SNMP is blocked from untrusted networks.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Siemens SSA-672373 was not re-read; the fix version comes from the AEGIS record. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: an old, KEV-listed flaw with a fix since 2016. The alert is a percentile artefact; EPSS did not change and no new activity is reported.",
+  "sources": [
+    {
+      "title": "Siemens SSA-672373 (listed in AEGIS record; not opened)",
+      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-672373.pdf"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2016-8562",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2016-8562"
+    }
+  ],
+  "alertIds": [
+    "c0436ba9e155"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "watch": "international-cert",
+  "watchName": "International & coordinated disclosures",
+  "priority": "EMERGENCY",
+  "title": "Canadian Cyber Centre alert AL26-031 on exploited IIS flaw CVE-2026-105519 - Threat Intelligence Update",
+  "headline": "The Canadian Centre for Cyber Security issued alert AL26-031 on Microsoft IIS CVE-2026-105519, which Microsoft flags as exploited and CISA lists in KEV (due 2026-12-13). Install Microsoft's 2026-12-10 out-of-band IIS update.",
+  "summary": "AEGIS's advisory feed logged Canadian Centre for Cyber Security alert AL26-031, 'Vulnerability impacting Microsoft Internet Information Services (IIS) - CVE-2026-105519', on 2026-12-11. The alert text could not be opened this run. CVE-2026-105519 (CVSS 8.1) is an improper resolution of path equivalence in IIS; Microsoft released an out-of-band update on 2026-12-10, flags it as exploited, and CISA added it to KEV on 2026-12-10 with a 2026-12-13 due date (see the windows-microsoft briefings of 2026-12-11 and 2026-12-12).",
+  "changes": [
+    "2026-12-11 23:56 UTC: Canadian Cyber Centre alert AL26-031 on CVE-2026-105519 logged (bd493bd65cb6, 10d0b8fb21b4)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-105519, CVSS 3.1 8.1 (Microsoft via NVD; AEGIS record lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, high attack complexity; needs ASP.NET Forms authentication with configuration-based restrictions (per CERT-EU)."
+    ],
+    [
+      "Potential impact",
+      "Access-control bypass on IIS sites; NVD describes code execution."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft flags exploitation (AEGIS feed)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any named organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Unvetted GitHub PoCs (see windows-microsoft briefing)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-10, due 2026-12-13. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.095, 96th percentile (AEGIS EPSS file 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Microsoft out-of-band IIS update, 2026-12-10. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Microsoft IIS on supported Windows and Windows Server versions",
+      "Unauthenticated access to protected web content; possible code execution"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install the 2026-12-10 out-of-band IIS update on all IIS servers, internet-facing first.",
+      "Now; CISA KEV due 2026-12-13"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "AL26-031 issued (not opened)"
+    ],
+    [
+      "Release date",
+      "2026-12-10"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Microsoft exploitation flag"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Patch Tuesday 2027-01-12"
+    ]
+  ],
+  "limitations": "The AL26-031 page could not be opened, so its recommendations are not summarised. Advisory fetch limits this run: several vendor pages (Microsoft MSRC, Fortinet, Hikvision, Western Digital, Google Chrome Releases, Canadian Cyber Centre, Cisco Talos) could not be opened by the automated fetcher, so facts from them are taken from AEGIS records (NVD/CNA data) or earlier AEGIS briefings and labelled as such.",
+  "judgment": "Confirmed: CVE-2026-105519 is on CISA KEV and fixed by Microsoft's out-of-band update. The Canadian alert adds national-CERT attention, not new technical facts known to AEGIS.",
+  "sources": [
+    {
+      "title": "Canadian Centre for Cyber Security AL26-031 (logged by AEGIS; not opened)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/al26-031-vulnerability-impacting-microsoft-internet-information-services-iis-cve-2026-105519"
+    },
+    {
+      "title": "MSRC CVE-2026-105519 (not opened this run)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-105519",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-105519"
+    }
+  ],
+  "alertIds": [
+    "10d0b8fb21b4",
+    "bd493bd65cb6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-12T12:51:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
