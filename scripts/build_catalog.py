@@ -36,7 +36,7 @@ from tw import catalog as C  # noqa: E402
 from tw import intel as I  # noqa: E402
 from tw import scoring as SC  # noqa: E402
 from tw import cna as CNA  # noqa: E402
-from tw.common import DATA_DIR, SourceError, fetch_json, fetch_text, iso, now_utc, read_json, write_json  # noqa: E402
+from tw.common import DATA_DIR, SourceError, fetch_json, fetch_text, iso, now_utc, read_json, safe_url, write_json  # noqa: E402
 from tw.detections import combine, index_nmap, index_nuclei, load_reviews, merge  # noqa: E402
 from tw.playbooks import load_playbooks, load_products  # noqa: E402
 from tw.sources import NVD_URL, collect_epss, collect_kev  # noqa: E402
@@ -104,16 +104,24 @@ def cached_source(name: str, label: str, fn, warnings: list[str], meta: dict, ke
 GROUP_LABEL = {"github": "GitHub Advisory Database", "direct_csaf": "CSAF", "fortinet": "Vendor feed", "paloalto": "Vendor feed"}
 
 
-def identity_fallback(cid: str, src: dict, advs: list[dict], c5: dict | None, cna_pair: list | None) -> tuple[dict | None, str | None]:
+def own_advisories(advs: list[dict]) -> list[dict]:
+    """Advisories about this CVE alone. A bundle (an errata or CSAF document listing many CVEs) carries the
+    title and worst-case score of the whole bundle, so it must not supply a CVE's description or CVSS."""
+    return [a for a in advs if not a.get("otherCves")]
+
+
+def identity_fallback(cid: str, src: dict, advs: list[dict], c5: dict | None, cna_pair: list | None,
+                      cna_desc: str | None = None) -> tuple[dict | None, str | None]:
     """Vendor/product (and a description) for CVEs that KEV and NVD CPE data don't identify, in order:
     the official CVE List record (CNA, else CISA ADP), Project Zero / VulnCheck, then the product vendor's
     own advisory or a national CERT. Distro and package-feed advisories never name the vendor: a SUSE or
     Red Hat advisory about a Go library would otherwise label the CVE "SUSE" or "Red Hat"."""
     other = (src.get("p0") or {}).get(cid) or (src.get("vulncheck") or {}).get(cid) or {}
-    desc = other.get("description") or (c5 or {}).get("title")
+    desc = cna_desc or other.get("description") or (c5 or {}).get("title")
     adv_ok = [a for a in advs if a.get("source") != "Distro / package advisory" and CNA._clean(a.get("vendor"))]
-    if adv_ok and not desc:
-        desc = adv_ok[0].get("description") or adv_ok[0].get("title")
+    own = own_advisories(adv_ok)
+    if own and not desc:
+        desc = own[0].get("description") or own[0].get("title")
     if c5 and CNA._clean(c5.get("vendor")):
         v = CNA._clean(c5["vendor"])
         p = CNA._clean((c5.get("products") or [None])[0])
@@ -233,8 +241,11 @@ def build(now, warnings: list[str]) -> dict:
     # ---- per-CVE NVD lookups for KEV / zero-day / brief CVEs still missing NVD data (zero-days first)
     # order: zero-days, KEV, any other exploited CVE, brief CVEs, then everything else newest first, so the
     # per-run lookup budget always reaches exploited CVEs (old exploited IDs used to sort behind new ones)
+    # Within each group, CVEs asked least recently go first (never asked = first): NVD may not have a CVE yet,
+    # and re-asking the same newest IDs every run starved older ones (e.g. a July CVE NVD had for months).
+    nvd_tried = {c: d for c, d in (state.get("nvdTried") or {}).items() if c in universe and c not in nvd_cache}
     missing = sorted((c for c in universe if c not in nvd_cache), key=lambda c: (c not in (src.get("p0") or {}), c not in kev_by,
-                                             c not in exploited, c not in brief_cves,
+                                             c not in exploited, c not in brief_cves, nvd_tried.get(c, ""),
                                              [-int(x) for x in c.split("-")[1:]]))
     key = os.environ.get("NVD_API_KEY", "").strip()
     limit = int(os.environ.get("TW_NVD_LOOKUPS") or (400 if key else 40))
@@ -246,6 +257,9 @@ def build(now, warnings: list[str]) -> dict:
             vulns = raw.get("vulnerabilities") if isinstance(raw, dict) else None
             if vulns:
                 nvd_cache[cid] = C.parse_nvd_full(vulns[0].get("cve", {}))
+                nvd_tried.pop(cid, None)
+            else:
+                nvd_tried[cid] = iso(now)
             looked += 1
         except SourceError:
             pass
@@ -256,13 +270,17 @@ def build(now, warnings: list[str]) -> dict:
     # NVD often publishes a CVE long before it adds CPE configurations; the CNA's record names the product.
     cna_cache = read_json(CVE_DIR / "cna.json", {}) or {}
     need_ident = [c for c in universe if c not in kev_by and not (nvd_cache.get(c) or {}).get("affected") and c not in cve5_by]
+    # CVEs NVD has not processed: take description, CVSS and date from the CVE List record too, never from a
+    # vendor advisory that bundles many CVEs (its title and score belong to the bundle, not to each CVE).
+    need_detail = {c for c in universe if not nvd_cache.get(c)}
     if os.environ.get("TW_CNA_FETCH", "0" if os.environ.get("TW_FIXTURES") else "1") == "1":
         n_look, n_got, cna_errs = CNA.lookup(need_ident, cna_cache, lambda u: fetch_json(u, retries=1, timeout=20), now,
-                                             limit=int(os.environ.get("TW_CNA_LOOKUPS") or 20000))
+                                             limit=int(os.environ.get("TW_CNA_LOOKUPS") or 20000), detail_for=need_detail)
         print(f"CVE List vendor/product: {n_look} looked up, {n_got} found, {len(cna_errs)} errors")
         if len(cna_errs) > 50:
             warnings.append(f"CVE List lookups: {len(cna_errs)} failed this run (retried next run); e.g. {cna_errs[0]}"[:300])
     cna_found = cna_cache.get("found", {})
+    cna_details = cna_cache.get("details", {})
 
     # ---- public exploits / PoCs and ATT&CK (links and metadata only; nothing is executed)
     if intel_on:
@@ -351,7 +369,8 @@ def build(now, warnings: list[str]) -> dict:
             "detections": {"source": "nuclei-templates / nmap", "commitInStatus": True} if cid in detections else None,
         }
         advs = adv_by.get(cid) or []
-        fb, ident_src = identity_fallback(cid, src, advs, cve5_by.get(cid), cna_found.get(cid))
+        cd = cna_details.get(cid) if not nvd else None
+        fb, ident_src = identity_fallback(cid, src, advs, cve5_by.get(cid), cna_found.get(cid), (cd or {}).get("description"))
         r = C.build_record(cid, nvd, kev_by.get(cid), detections.get(cid, []), appears.get(cid, {}), prov, fb)
         r["vendorSource"] = ("CISA KEV" if cid in kev_by else "NVD (CPE)" if (nvd or {}).get("affected") else
                              ident_src if r.get("vendor") or r.get("product") else None)
@@ -363,14 +382,23 @@ def build(now, warnings: list[str]) -> dict:
                       "none proves a specific asset is vulnerable or compromised. PoC repositories are unvetted.")
         r["curatedPlaybook"] = cid in playbooks
         r["vendorAdvisories"] = advs
-        r["vendorPublishedOnly"] = bool(advs) and not nvd and cid not in cve5_by
+        r["vendorPublishedOnly"] = bool(advs) and not nvd and cid not in cve5_by and not cd
+        if cd:
+            # The official CVE List record (CNA) until NVD processes the CVE.
+            r["cveListOnly"] = True
+            if cd.get("cvss") and not r.get("cvss"):
+                r["cvss"] = dict(cd["cvss"], source="CVE List record (CNA)")
+            if cd.get("published") and not r.get("published"):
+                r["published"] = cd["published"]
+            if not r.get("references"):
+                r["references"] = [{"url": u, "tags": []} for u in cd.get("references") or [] if safe_url(u)]
         if not nvd and cid in cve5_by:
             c5 = cve5_by[cid]
             r["cveListOnly"] = True
             if c5.get("cvss") is not None and not r.get("cvss"):
                 r["cvss"] = {"version": None, "score": c5["cvss"], "severity": c5.get("sev"), "vector": None, "source": "CVE List record"}
         if advs and not r.get("cvss"):
-            best = max((a for a in advs if a.get("cvss") is not None), key=lambda a: a["cvss"], default=None)
+            best = max((a for a in own_advisories(advs) if a.get("cvss") is not None), key=lambda a: a["cvss"], default=None)
             if best:
                 r["cvss"] = {"version": None, "score": best["cvss"], "severity": best.get("severity"), "vector": None,
                              "source": (best.get("vendor") or "vendor") + " advisory"}
@@ -381,6 +409,7 @@ def build(now, warnings: list[str]) -> dict:
                 r["exploitation"]["inTheWild"] = True
                 break
         if advs and not r.get("published"):
+            # Last resort: the earliest advisory naming the CVE (an upper bound on when it became public).
             r["published"] = min((a.get("released") or "9999")[:10] for a in advs).replace("9999", "") or None
         ex["reportedExploitation"] = ", ".join(x["source"] for x in r["exploitation"]["sources"]) or None
         bad = C.validate_record(r)
@@ -544,7 +573,7 @@ def build(now, warnings: list[str]) -> dict:
     except Exception as exc:  # never block the catalog on the map
         warnings.append(f"Threat Map not rebuilt: {exc}")
 
-    write_json(CVE_DIR / "cna.json", CNA.prune(cna_cache, set(records)))
+    write_json(CVE_DIR / "cna.json", CNA.prune(cna_cache, set(records), {c for c in records if not nvd_cache.get(c)}))
     write_json(CVE_DIR / "index.json", {"schemaVersion": 1, "generatedAt": iso(now), "fields": C.INDEX_FIELDS,
                                         "count": len(rows), "items": rows})
     if sig:  # compact tracked list (tier >= Emerging) for pages that only need to know what is significant
@@ -553,7 +582,8 @@ def build(now, warnings: list[str]) -> dict:
             "codes": {v: k for k, v in SC.TIER_CODES.items()},
             "cves": {c: SC.TIER_CODES[s["tier"]] for c, s in sorted(sig.items()) if s["tracked"]}})
     if nvd_ok:
-        write_json(CVE_DIR / "state.json", {"nvdCursor": iso(now), "scope": scope})
+        write_json(CVE_DIR / "state.json", {"nvdCursor": iso(now), "scope": scope,
+                                            "nvdTried": {c: d for c, d in sorted(nvd_tried.items()) if c in records and c not in nvd_cache}})
     vonly = sum(1 for r in records.values() if r.get("vendorPublishedOnly"))
     pending = sum(1 for r in records.values() if r["nvdPending"] and not r.get("vendorPublishedOnly"))
     pending_x = sum(1 for r in records.values() if r["nvdPending"] and not r.get("vendorPublishedOnly")
