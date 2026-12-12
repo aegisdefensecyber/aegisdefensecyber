@@ -298,6 +298,10 @@ class Monthly(unittest.TestCase):
         hosp = INC.make("news", "h", date_="2026-12-04", dp="day", title="Hospital ransomware attack forces diversions",
                         sector="Healthcare", type_="Ransomware")
         self.assertIn("Safety and physical damage", INC.impacts_of(hosp))
+        self.assertEqual(imp["Operational disruption"], 1)  # the DDoS only; a leak-site claim alone is not disruption
+        claim = INC.make("ransomware_live", "x", date_="2026-12-04", dp="day", title="Clinic listed on Qilin leak site",
+                         sector="Healthcare", type_="Ransomware", status="claimed")
+        self.assertEqual(INC.impacts_of(claim), ["Extortion", "Data theft and exposure"])
         self.assertEqual(dict(dec["byWeek"]), {"Wk 1": 1, "Wk 2": 1, "Wk 3": 0, "Wk 4": 0, "Wk 5": 0})
         self.assertEqual(dec["recordsExposed"], 500)
         self.assertEqual({v[0]: v[1:] for v in dec["vendors"]}, {"Fortinet": [1, 1, 0], "Ivanti": [1, 0, 1]})

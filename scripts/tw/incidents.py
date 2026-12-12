@@ -1098,7 +1098,7 @@ IMPACT_NOTE = ("Recovery, legal and reputational costs (investigation and restor
                "regulators and litigation, lost customer trust, higher insurance and security spending) follow almost "
                "every incident, so they are not counted separately.")
 _TYPE_IMPACTS = {
-    "Ransomware": ("Operational disruption", "Extortion", "Data loss or corruption", "Data theft and exposure"),
+    "Ransomware": ("Operational disruption", "Extortion"),
     "Outage": ("Operational disruption", "Revenue loss and financial theft"),
     "DDoS": ("Operational disruption", "Revenue loss and financial theft"),
     "Data breach": ("Data theft and exposure",),
@@ -1108,7 +1108,6 @@ _TYPE_IMPACTS = {
     "Error / physical loss": ("Data theft and exposure",),
 }
 _SAFETY_SECTORS = {"Healthcare", "Energy & utilities", "Transportation"}
-_DISRUPTIVE = {"Ransomware", "Outage", "DDoS", "Supply chain"}
 _IMPACT_RX = [
     (re.compile(r"\bextort|\bransom", re.I), "Extortion"),
     (re.compile(r"\bwiper\b|\bwiped\b|\bdeleted\b|\bdestroy|\bencrypted\b", re.I), "Data loss or corruption"),
@@ -1125,12 +1124,17 @@ _IMPACT_RX = [
 def impacts_of(r: dict) -> list[str]:
     """Likely business impact categories for one incident, in IMPACTS order."""
     t = r.get("type") or ""
-    got = set(_TYPE_IMPACTS.get(t, ()))
+    if t == "Ransomware" and r.get("status") == "claimed":
+        # A leak-site post proves only the attacker's claim of stolen data; disruption or encryption must be
+        # stated in the report text before it is counted.
+        got = {"Extortion", "Data theft and exposure"}
+    else:
+        got = set(_TYPE_IMPACTS.get(t, ()))
     text = f"{r.get('title', '')}. {r.get('summary', '')}"
     for rx, cat in _IMPACT_RX:
         if rx.search(text):
             got.add(cat)
-    if r.get("sector") in _SAFETY_SECTORS and (t in _DISRUPTIVE or "Operational disruption" in got):
+    if r.get("sector") in _SAFETY_SECTORS and "Operational disruption" in got:
         got.add("Safety and physical damage")
     return [c for c in IMPACTS if c in got]
 
