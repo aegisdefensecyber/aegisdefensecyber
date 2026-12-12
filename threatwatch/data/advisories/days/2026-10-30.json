@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-30",
-  "count": 1507,
+  "count": 1508,
   "items": [
     {
       "id": "ELA-1872-1",
@@ -37343,6 +37343,38 @@
         "Microsoft Microsoft Edge (Chromium-based)"
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "RHSA-2026:93072",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "bind: BIND: Denial of Service via unbounded processing of crafted DNS messages",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93072",
+      "released": "2026-10-30T17:44:24Z",
+      "updated": "2026-12-12T12:04:26Z",
+      "cves": [
+        "CVE-2026-19630",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93072"
+        },
+        {
+          "t": "Disable GSS-TSIG in the BIND configuration if Kerberos-authenticated dynamic DNS functionality is not required, or restrict network access to the DNS service using firewall controls. To disable GSS-TSIG, comment out or remove the `tkey-gss…",
+          "u": null
+        },
+        {
+          "t": "Ensure all Response Policy Zones (RPZ) configured in `/etc/named.conf` use identical `recursive-only` settings. For example, ensure all RPZ definitions consistently specify `recursive-only yes;` or `recursive-only no;`, eliminating conflic…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "CVE-2026-119777",

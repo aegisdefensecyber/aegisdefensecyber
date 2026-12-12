@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-18",
-  "count": 471,
+  "count": 475,
   "items": [
     {
       "id": "openSUSE-SU-2026:11535-1",
@@ -9606,7 +9606,7 @@
       "title": "sqlparse: TokenList.__init__ materializes O(subtree) value per group, causing CPU DoS before depth/token caps trigger",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-pwgv-4x5q-6m9f",
       "released": "2026-08-18T08:47:49Z",
-      "updated": "2026-10-13T22:21:39Z",
+      "updated": "2026-12-11T08:51:52Z",
       "cves": [
         "CVE-2026-54284"
       ],
@@ -9632,7 +9632,7 @@
       "title": "sqlparse: Inefficient Regex Handling of Dollar-Quoted SQL Literals Leads to ReDoS (Denial of Service)",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-prg7-hcfm-mfcr",
       "released": "2026-08-18T08:47:49Z",
-      "updated": "2026-10-13T22:21:39Z",
+      "updated": "2026-12-11T08:51:52Z",
       "cves": [
         "CVE-2026-59893"
       ],
@@ -9658,7 +9658,7 @@
       "title": "sqlparse: Generated Python and PHP snippets allow SQL string breakout through unescaped backslashes",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-3496-9g83-7v6x",
       "released": "2026-08-18T08:47:49Z",
-      "updated": "2026-10-13T22:21:39Z",
+      "updated": "2026-12-11T08:51:52Z",
       "cves": [
         "CVE-2026-59894"
       ],
@@ -9684,7 +9684,7 @@
       "title": "sqlparse: Quadratic O(n²) DoS in group_comments",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-f2ff-p2ww-7p4p",
       "released": "2026-08-18T08:47:49Z",
-      "updated": "2026-10-13T22:21:39Z",
+      "updated": "2026-12-11T08:51:52Z",
       "cves": [
         "CVE-2026-71491"
       ],
@@ -11094,6 +11094,38 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:56143",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: Incorrect enforcement of email constraints in crypto/x509",
+      "url": "https://access.redhat.com/errata/RHSA-2026:56143",
+      "released": "2026-08-18T12:17:45Z",
+      "updated": "2026-12-12T11:59:02Z",
+      "cves": [
+        "CVE-2026-27137",
+        "CVE-2026-33810",
+        "CVE-2026-39821",
+        "CVE-2026-42504"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:56143"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a fixed golang.org/x/net release that includes the idna correction, via updated golang or dependent package rebuilds.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "GHSA-2rhw-8953-48q3",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -11649,6 +11681,113 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "RHSA-2026:56224",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kpatch-patch-5_14_0-427_100_1, kpatch-patch-5_14_0-427_113_1, kpatch-patch-5_14_0-427_126_1, kpatch-patch-5_14_0-427_68_2, and kpatch-patch-5_14_0-427_84_1 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:56224",
+      "released": "2026-08-18T15:23:05Z",
+      "updated": "2026-11-26T21:38:17Z",
+      "cves": [
+        "CVE-2026-43038",
+        "CVE-2026-43125",
+        "CVE-2026-43329",
+        "CVE-2026-64530"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:56224"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid configuring the Linux kernel's traffic control (tc) subsystem with the RED queue discipline (`red`) that includes `qevent early_d…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:56225",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kpatch-patch-5_14_0-570_116_1, kpatch-patch-5_14_0-570_17_1, kpatch-patch-5_14_0-570_39_1, kpatch-patch-5_14_0-570_66_1, and kpatch-patch-5_14_0-570_94_1 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:56225",
+      "released": "2026-08-18T15:28:40Z",
+      "updated": "2026-11-26T21:38:18Z",
+      "cves": [
+        "CVE-2026-43038",
+        "CVE-2026-43125",
+        "CVE-2026-43329",
+        "CVE-2026-46244",
+        "CVE-2026-64530"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:56225"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid configuring the Linux kernel's traffic control (tc) subsystem with the RED queue discipline (`red`) that includes `qevent early_d…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:56223",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "crypto/x509: Incorrect enforcement of email constraints in crypto/x509",
+      "url": "https://access.redhat.com/errata/RHSA-2026:56223",
+      "released": "2026-08-18T15:31:40Z",
+      "updated": "2026-12-12T11:59:03Z",
+      "cves": [
+        "CVE-2026-27137",
+        "CVE-2026-33810",
+        "CVE-2026-39821",
+        "CVE-2026-42504"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:56223"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a fixed golang.org/x/net release that includes the idna correction, via updated golang or dependent package rebuilds.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "CVE-2026-15806",
@@ -13308,7 +13447,7 @@
       "title": "Red Hat Security Advisory: gstreamer1-plugins-bad-free security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:56521",
       "released": "2026-08-18T21:28:51Z",
-      "updated": "2026-09-18T08:19:10Z",
+      "updated": "2026-11-26T21:39:24Z",
       "cves": [
         "CVE-2026-19387"
       ],

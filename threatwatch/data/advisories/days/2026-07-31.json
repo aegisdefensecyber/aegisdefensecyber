@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-31",
-  "count": 60,
+  "count": 62,
   "items": [
     {
       "id": "openSUSE-SU-2026:11410-1",
@@ -1295,6 +1295,69 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:43226",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "bind: BIND: Denial of Service via maliciously crafted DNSSEC-validated zone",
+      "url": "https://access.redhat.com/errata/RHSA-2026:43226",
+      "released": "2026-07-31T15:08:17Z",
+      "updated": "2026-12-12T11:58:46Z",
+      "cves": [
+        "CVE-2026-1519",
+        "CVE-2026-5450",
+        "CVE-2026-31790"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:43226"
+        },
+        {
+          "t": "To mitigate this issue, disable DNSSEC validation on affected BIND resolvers. Alternatively, configure the BIND server as authoritative-only if recursive queries are not required. Disabling DNSSEC validation may reduce the security posture…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:43252",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "glibc: glibc: Heap Buffer Overflow in `scanf` with `%mc` format specifier and large width",
+      "url": "https://access.redhat.com/errata/RHSA-2026:43252",
+      "released": "2026-07-31T15:14:50Z",
+      "updated": "2026-12-12T11:58:48Z",
+      "cves": [
+        "CVE-2026-5450",
+        "CVE-2026-31790",
+        "CVE-2026-43329",
+        "CVE-2026-53359"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.14 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:43252"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "This vulnerability can be mitigated by disabling nested virtualization. Create a file in `/etc/modprobe.d/` with a descriptive name, such as `cve-2026-53359-mitigation.conf`. In that file, disable nested virtualization for the `kvm_intel` …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:48864",

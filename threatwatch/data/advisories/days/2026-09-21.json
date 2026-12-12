@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-21",
-  "count": 223,
+  "count": 232,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1207",
@@ -1803,7 +1803,7 @@
       "title": "Remote assertion failure via 16-bit length truncation in `dns_ncache_add()`",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19667.json",
       "released": "2026-09-21T01:01:40Z",
-      "updated": "2026-12-06T01:24:10Z",
+      "updated": "2026-12-11T01:24:25Z",
       "cves": [
         "CVE-2026-19667"
       ],
@@ -1910,7 +1910,7 @@
       "title": "Resource Exhaustion via Excessive DNSSEC Cryptographic Material Matching",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19668.json",
       "released": "2026-09-21T01:01:59Z",
-      "updated": "2026-12-01T01:24:05Z",
+      "updated": "2026-12-11T01:24:32Z",
       "cves": [
         "CVE-2026-19668"
       ],
@@ -2084,7 +2084,7 @@
       "title": "qpcache NOQNAME proof use-after-free crashes recursive resolver",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19662.json",
       "released": "2026-09-21T01:02:36Z",
-      "updated": "2026-11-16T22:47:37Z",
+      "updated": "2026-12-11T01:24:18Z",
       "cves": [
         "CVE-2026-19662"
       ],
@@ -2093,12 +2093,16 @@
       "products": [
         "Azure Linux",
         "bind",
-        "azl4 bind 32:9.18.51^git20261003.d0a87358-7.azl4",
-        "azl4 kea 0:3.0.3-2.azl4"
+        "kea",
+        "azl4 bind 32:9.18.51^git20261003.d0a87358-7.azl4"
       ],
       "fix": [
         {
           "t": "0:9.20.30-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:3.0.5-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -2112,7 +2116,7 @@
       "title": "checkwildcard() accepts an out-of-zone NSEC as a wildcard-nonexistence proof",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19941.json",
       "released": "2026-09-21T01:02:42Z",
-      "updated": "2026-11-16T22:50:31Z",
+      "updated": "2026-12-11T01:24:42Z",
       "cves": [
         "CVE-2026-19941"
       ],
@@ -2122,7 +2126,7 @@
         "Azure Linux",
         "bind",
         "bind9-next",
-        "azl4 kea 0:3.0.3-2.azl4"
+        "kea"
       ],
       "fix": [
         {
@@ -2392,6 +2396,52 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:69128",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: vim security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69128",
+      "released": "2026-09-21T03:04:51Z",
+      "updated": "2026-11-26T21:37:13Z",
+      "cves": [
+        "CVE-2026-28417",
+        "CVE-2026-28421",
+        "CVE-2026-34982",
+        "CVE-2026-35177",
+        "CVE-2026-41411",
+        "CVE-2026-46483",
+        "CVE-2026-47162",
+        "CVE-2026-47167",
+        "CVE-2026-52858",
+        "CVE-2026-55693",
+        "CVE-2026-57455",
+        "CVE-2026-57456",
+        "CVE-2026-59858"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server -EXTENSION(v. 6 ELS-EXTENSION)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69128"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable the modeline support by adding the following command to the Vim configuration file: ~~~ set nomodeline ~~~",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
       "id": "RHSA-2026:69103",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -2601,6 +2651,79 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:69114",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: libvirt security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69114",
+      "released": "2026-09-21T04:11:21Z",
+      "updated": "2026-11-26T21:39:40Z",
+      "cves": [
+        "CVE-2026-18917",
+        "CVE-2026-63622"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server (v. 7 ELS)",
+        "Red Hat Enterprise Linux Server Optional (v. 7 ELS)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69114"
+        },
+        {
+          "t": "Restrict access to the libvirt read-only Unix socket to limit which local users can reach the vulnerable RPC handler. In /etc/libvirt/libvirtd.conf, set unix_s…",
+          "u": null
+        },
+        {
+          "t": "If virtual Trusted Platform Module (vTPM) functionality is not required, remove the device definition from the domain XML configuration to prevent the vulnerab…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:69131",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: virt:rhel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69131",
+      "released": "2026-09-21T04:14:51Z",
+      "updated": "2026-11-26T21:39:40Z",
+      "cves": [
+        "CVE-2025-11234",
+        "CVE-2026-18917",
+        "CVE-2026-63622"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.4)",
+        "Red Hat Enterprise Linux AppStream EUS EXTENSION (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69131"
+        },
+        {
+          "t": "Restrict access to the libvirt read-only Unix socket to limit which local users can reach the vulnerable RPC handler. In /etc/libvirt/libvirtd.conf, set unix_s…",
+          "u": null
+        },
+        {
+          "t": "If virtual Trusted Platform Module (vTPM) functionality is not required, remove the device definition from the domain XML configuration to prevent the vulnerab…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:69121",
@@ -3252,6 +3375,39 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:69232",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: gstreamer1-plugins-good security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69232",
+      "released": "2026-09-21T07:05:42Z",
+      "updated": "2026-11-26T21:39:41Z",
+      "cves": [
+        "CVE-2026-18649",
+        "CVE-2026-73433",
+        "CVE-2026-73434"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.8.8)",
+        "Red Hat Enterprise Linux AppStream TUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69232"
+        },
+        {
+          "t": "The following mitigations can reduce risk before a patch is available: 1. Use SRTP or DTLS-SRTP: Deploy the srtpdec element in the pipeline before the depayloa…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
       "id": "RHSA-2026:69235",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -3886,6 +4042,45 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:69259",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: tomcat update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69259",
+      "released": "2026-09-21T11:10:56Z",
+      "updated": "2026-11-26T21:43:03Z",
+      "cves": [
+        "CVE-2026-32990",
+        "CVE-2026-41293",
+        "CVE-2026-42498",
+        "CVE-2026-43512",
+        "CVE-2026-43513",
+        "CVE-2026-43515"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69259"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable DIGEST authentication within Apache Tomcat if it is not essential for your environment. This involves modifying the server's au…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
       "id": "USN-8785-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -4020,6 +4215,37 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:69292",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: libtiff security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69292",
+      "released": "2026-09-21T12:03:41Z",
+      "updated": "2026-11-26T21:35:36Z",
+      "cves": [
+        "CVE-2026-12912"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.4)",
+        "Red Hat Enterprise Linux AppStream EUS EXTENSION (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69292"
+        },
+        {
+          "t": "To mitigate this issue, applications processing untrusted TIFF images should avoid explicitly configuring `PIXARLOGDATAFMT_8BITABGR` when decoding PixarLog-com…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-8788-1",
@@ -5910,6 +6136,132 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:69470",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "org.bouncycastle/bc-java: org.bouncycastle/bc-lts-java: Bouncy Castle for Java: Cryptographic signature bypass in RSA PKCS#1 verification",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69470",
+      "released": "2026-09-21T16:19:28Z",
+      "updated": "2026-12-12T11:59:45Z",
+      "cves": [
+        "CVE-2026-12860",
+        "CVE-2026-19611",
+        "CVE-2026-47857",
+        "CVE-2026-47863",
+        "CVE-2026-58059",
+        "CVE-2026-71497",
+        "CVE-2026-75140",
+        "CVE-2026-77874",
+        "CVE-2026-81829",
+        "CVE-2026-87742",
+        "CVE-2026-87743",
+        "CVE-2026-87795",
+        "CVE-2026-87823",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89045",
+        "CVE-2026-89046",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-93488",
+        "CVE-2026-93491",
+        "CVE-2026-93492",
+        "CVE-2026-93558",
+        "CVE-2026-93562",
+        "CVE-2026-93564",
+        "CVE-2026-93565",
+        "CVE-2026-93566",
+        "CVE-2026-93567",
+        "CVE-2026-93568",
+        "CVE-2026-93569",
+        "CVE-2026-93573",
+        "CVE-2026-93574",
+        "CVE-2026-93579",
+        "CVE-2026-142457"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69470"
+        },
+        {
+          "t": "Enforce strict DigestInfo encoding checks requiring explicit ASN.1 NULL parameters in RSA PKCS#1 v1.5 signature verification, or mandate the use of RSA-PSS signature schemes in application TLS/crypto configuration.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:69440",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "org.bouncycastle/bc-java: org.bouncycastle/bc-lts-java: Bouncy Castle for Java: Cryptographic signature bypass in RSA PKCS#1 verification",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69440",
+      "released": "2026-09-21T16:19:44Z",
+      "updated": "2026-12-12T11:59:40Z",
+      "cves": [
+        "CVE-2026-12860",
+        "CVE-2026-19611",
+        "CVE-2026-47857",
+        "CVE-2026-47863",
+        "CVE-2026-58059",
+        "CVE-2026-71497",
+        "CVE-2026-75140",
+        "CVE-2026-77874",
+        "CVE-2026-81829",
+        "CVE-2026-87742",
+        "CVE-2026-87743",
+        "CVE-2026-87795",
+        "CVE-2026-87823",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89045",
+        "CVE-2026-89046",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-93488",
+        "CVE-2026-93491",
+        "CVE-2026-93492",
+        "CVE-2026-93558",
+        "CVE-2026-93562",
+        "CVE-2026-93564",
+        "CVE-2026-93565",
+        "CVE-2026-93566",
+        "CVE-2026-93567",
+        "CVE-2026-93568",
+        "CVE-2026-93569",
+        "CVE-2026-93573",
+        "CVE-2026-93574",
+        "CVE-2026-93579",
+        "CVE-2026-142457"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69440"
+        },
+        {
+          "t": "Enforce strict DigestInfo encoding checks requiring explicit ASN.1 NULL parameters in RSA PKCS#1 v1.5 signature verification, or mandate the use of RSA-PSS signature schemes in application TLS/crypto configuration.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "USN-8794-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5969,6 +6321,37 @@
         "Red Hat Red Hat Fuse 7"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:69531",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: gstreamer1-plugins-base security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69531",
+      "released": "2026-09-21T17:05:40Z",
+      "updated": "2026-11-26T21:39:42Z",
+      "cves": [
+        "CVE-2026-18297"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.4)",
+        "Red Hat Enterprise Linux AppStream EUS EXTENSION (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69531"
+        },
+        {
+          "t": "Users should avoid opening untrusted OGG files or visiting untrusted websites that may serve malicious OGG content. This operational control reduces the risk o…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:69542",

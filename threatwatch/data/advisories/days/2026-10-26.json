@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-26",
-  "count": 503,
+  "count": 508,
   "items": [
     {
       "id": "ELA-1863-1",
@@ -2729,6 +2729,62 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:89734",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "com.fasterxml.jackson.core/jackson-databind: tools.jackson.core/jackson-databind: jackson-databind: CPU Denial of Service via unbounded numeric parsing",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89734",
+      "released": "2026-10-26T01:46:20Z",
+      "updated": "2026-12-12T12:00:59Z",
+      "cves": [
+        "CVE-2026-68497",
+        "CVE-2026-91777"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89734"
+        },
+        {
+          "t": "Upgrade jackson-databind to 2.18.10, 2.21.6, 2.22.2, or later fixed releases as applicable. Until updated, restrict untrusted JSON input size and complexity.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a patched version. Refer to the advisory for the patched versions: https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-cxp5-3px4-pw24. Example `pom.xml`: ``` <dependency> <groupId>com.fasterxml.jackson.core</g…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:89732",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "grafana: Grafana: Information disclosure vulnerability in Unified Alerting",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89732",
+      "released": "2026-10-26T01:46:55Z",
+      "updated": "2026-12-12T12:00:57Z",
+      "cves": [
+        "CVE-2026-17183",
+        "CVE-2026-94440"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89732"
+        },
+        {
+          "t": "Restrict alert rule creation and editing permissions to trusted administrators using Grafana RBAC, or enforce strict read-only and least-privilege credential scopes directly on backend datasources.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "RHSA-2026:89755",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -4216,7 +4272,7 @@
       "title": "gcc: libstdc++ integer overflow in `new` operator",
       "url": "https://access.redhat.com/errata/RHSA-2026:89830",
       "released": "2026-10-26T09:00:03Z",
-      "updated": "2026-12-01T11:42:32Z",
+      "updated": "2026-12-12T12:01:02Z",
       "cves": [
         "CVE-2026-95619",
         "CVE-2026-102010"
@@ -4303,7 +4359,7 @@
       "title": "virtualenv: Downloaded wheel selection and caching precede verification",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-494p-63j8-28p3",
       "released": "2026-10-26T09:10:34Z",
-      "updated": "2026-12-07T10:11:54Z",
+      "updated": "2026-12-11T09:39:50Z",
       "cves": [
         "CVE-2026-113714"
       ],
@@ -4325,7 +4381,7 @@
       "title": "virtualenv: Venv configuration readback can reinterpret path boundaries",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-qmx5-4p3x-wvqf",
       "released": "2026-10-26T09:10:34Z",
-      "updated": "2026-12-07T10:11:54Z",
+      "updated": "2026-12-11T09:39:50Z",
       "cves": [
         "CVE-2026-113715"
       ],
@@ -4339,6 +4395,28 @@
         }
       ],
       "seen": "2026-12-10"
+    },
+    {
+      "id": "BREW-tox-CVE-2026-113717",
+      "src": "osv_homebrew",
+      "vendor": "Homebrew",
+      "title": "virtualenv: Pip seeding with download omits wheel digest verification",
+      "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-cx28-75q4-x26q",
+      "released": "2026-10-26T09:10:34Z",
+      "updated": "2026-12-11T09:39:50Z",
+      "cves": [
+        "CVE-2026-113717"
+      ],
+      "products": [
+        "Homebrew: tox"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tox 4.67.0",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "BREW-poetry-CVE-2026-113714",
@@ -4521,7 +4599,7 @@
       "title": "virtualenv: Downloaded wheel selection and caching precede verification",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-494p-63j8-28p3",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113714"
       ],
@@ -4543,7 +4621,7 @@
       "title": "virtualenv: Venv configuration readback can reinterpret path boundaries",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-qmx5-4p3x-wvqf",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113715"
       ],
@@ -4565,7 +4643,7 @@
       "title": "virtualenv: Pip seeding with download omits wheel digest verification",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-cx28-75q4-x26q",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113717"
       ],
@@ -4587,7 +4665,7 @@
       "title": "virtualenv: Xonsh activation literals depend on the script decoding codec",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-394h-qwmc-48pf",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113718"
       ],
@@ -4609,7 +4687,7 @@
       "title": "virtualenv: Seed replacement does not contain metadata deletion paths",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-hhxq-47xx-j5xx",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113719"
       ],
@@ -4631,7 +4709,7 @@
       "title": "virtualenv: Seeded files retain permissions from an older cache",
       "url": "https://github.com/pypa/virtualenv/security/advisories/GHSA-fc2g-4w5p-6whm",
       "released": "2026-10-26T09:13:54Z",
-      "updated": "2026-12-02T09:38:58Z",
+      "updated": "2026-12-10T09:54:01Z",
       "cves": [
         "CVE-2026-113720"
       ],
@@ -6864,6 +6942,36 @@
         }
       ],
       "seen": "2026-12-07"
+    },
+    {
+      "id": "RHSA-2026:89924",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "com.fasterxml.jackson.core/jackson-databind: tools.jackson.core/jackson-databind: jackson-databind: CPU Denial of Service via unbounded numeric parsing",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89924",
+      "released": "2026-10-26T13:39:14Z",
+      "updated": "2026-12-12T12:01:05Z",
+      "cves": [
+        "CVE-2026-68497",
+        "CVE-2026-91777"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89924"
+        },
+        {
+          "t": "Upgrade jackson-databind to 2.18.10, 2.21.6, 2.22.2, or later fixed releases as applicable. Until updated, restrict untrusted JSON input size and complexity.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a patched version. Refer to the advisory for the patched versions: https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-cxp5-3px4-pw24. Example `pom.xml`: ``` <dependency> <groupId>com.fasterxml.jackson.core</g…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "CVE-2026-111590",
@@ -9519,6 +9627,28 @@
         "Azure Linux: python-tornado"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:90494",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "urllib3: urllib3: Traffic interception via HTTPS proxy TLS configuration override",
+      "url": "https://access.redhat.com/errata/RHSA-2026:90494",
+      "released": "2026-10-26T21:41:01Z",
+      "updated": "2026-12-12T12:01:10Z",
+      "cves": [
+        "CVE-2026-97687",
+        "CVE-2026-97689"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:90494"
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "AZL-111673",

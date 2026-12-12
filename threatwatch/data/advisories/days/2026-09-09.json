@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-09",
-  "count": 308,
+  "count": 311,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1135",
@@ -1934,6 +1934,83 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:65710",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: dm btree remove: fix use after free in rebalance_children()",
+      "url": "https://access.redhat.com/errata/RHSA-2026:65710",
+      "released": "2026-09-09T01:05:17Z",
+      "updated": "2026-12-12T11:59:24Z",
+      "cves": [
+        "CVE-2021-47600",
+        "CVE-2023-52924",
+        "CVE-2026-17523",
+        "CVE-2026-31411",
+        "CVE-2026-46120",
+        "CVE-2026-53006",
+        "CVE-2026-53016",
+        "CVE-2026-53071",
+        "CVE-2026-53196",
+        "CVE-2026-64191",
+        "CVE-2026-64268",
+        "CVE-2026-74580",
+        "CVE-2026-74582"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:65710"
+        },
+        {
+          "t": "To mitigate this vulnerability, prevent the `bcm` kernel module from loading if it is not required. Create a file named `/etc/modprobe.d/blacklist-bcm.conf` with the content `blacklist bcm`. A system reboot is required for this change to t…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:65711",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: can:bcm: arbitrary kernel code execution leading to escalate privileges",
+      "url": "https://access.redhat.com/errata/RHSA-2026:65711",
+      "released": "2026-09-09T01:05:25Z",
+      "updated": "2026-12-12T11:59:31Z",
+      "cves": [
+        "CVE-2026-17523",
+        "CVE-2026-46056",
+        "CVE-2026-53006",
+        "CVE-2026-53009",
+        "CVE-2026-53071",
+        "CVE-2026-53196",
+        "CVE-2026-64191",
+        "CVE-2026-74582"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:65711"
+        },
+        {
+          "t": "To mitigate this vulnerability, prevent the `bcm` kernel module from loading if it is not required. Create a file named `/etc/modprobe.d/blacklist-bcm.conf` with the content `blacklist bcm`. A system reboot is required for this change to t…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "AZL-100011",
@@ -4227,6 +4304,38 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:65959",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: gstreamer1-plugins-good security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:65959",
+      "released": "2026-09-09T13:06:36Z",
+      "updated": "2026-11-26T21:39:33Z",
+      "cves": [
+        "CVE-2026-18649",
+        "CVE-2026-73433",
+        "CVE-2026-73434"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:65959"
+        },
+        {
+          "t": "The following mitigations can reduce risk before a patch is available: 1. Use SRTP or DTLS-SRTP: Deploy the srtpdec element in the pipeline before the depayloa…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
       "id": "NCSC-2026-0357",
       "src": "csaf_ncscnl",
       "vendor": "Ivanti",
@@ -4912,7 +5021,7 @@
       "title": "Red Hat Security Advisory: gstreamer1-plugins-good security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:65999",
       "released": "2026-09-09T14:07:56Z",
-      "updated": "2026-10-07T17:18:51Z",
+      "updated": "2026-11-26T21:39:34Z",
       "cves": [
         "CVE-2026-18649"
       ],

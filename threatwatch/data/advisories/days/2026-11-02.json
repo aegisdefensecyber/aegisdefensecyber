@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-02",
-  "count": 296,
+  "count": 300,
   "items": [
     {
       "id": "ELA-1878-1",
@@ -1793,6 +1793,36 @@
       ],
       "lang": "en",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "RHSA-2026:93444",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "com.fasterxml.jackson.core/jackson-databind: tools.jackson.core/jackson-databind: jackson-databind: CPU Denial of Service via unbounded numeric parsing",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93444",
+      "released": "2026-11-02T02:39:20Z",
+      "updated": "2026-12-12T12:04:29Z",
+      "cves": [
+        "CVE-2026-68497",
+        "CVE-2026-91777"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93444"
+        },
+        {
+          "t": "Upgrade jackson-databind to 2.18.10, 2.21.6, 2.22.2, or later fixed releases as applicable. Until updated, restrict untrusted JSON input size and complexity.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a patched version. Refer to the advisory for the patched versions: https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-cxp5-3px4-pw24. Example `pom.xml`: ``` <dependency> <groupId>com.fasterxml.jackson.core</g…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:93465",
@@ -6725,6 +6755,38 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:93610",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "bind: BIND: Denial of Service via unbounded processing of crafted DNS messages",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93610",
+      "released": "2026-11-02T12:14:48Z",
+      "updated": "2026-12-12T12:04:32Z",
+      "cves": [
+        "CVE-2026-19630",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93610"
+        },
+        {
+          "t": "Disable GSS-TSIG in the BIND configuration if Kerberos-authenticated dynamic DNS functionality is not required, or restrict network access to the DNS service using firewall controls. To disable GSS-TSIG, comment out or remove the `tkey-gss…",
+          "u": null
+        },
+        {
+          "t": "Ensure all Response Policy Zones (RPZ) configured in `/etc/named.conf` use identical `recursive-only` settings. For example, ensure all RPZ definitions consistently specify `recursive-only yes;` or `recursive-only no;`, eliminating conflic…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "ROOT-APP-MAVEN-CVE-2026-54399",
       "src": "osv_root",
       "vendor": "Root",
@@ -8416,6 +8478,70 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:93925",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "bind: BIND: Denial of Service via unbounded processing of crafted DNS messages",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93925",
+      "released": "2026-11-02T18:25:12Z",
+      "updated": "2026-12-12T12:04:34Z",
+      "cves": [
+        "CVE-2026-19630",
+        "CVE-2026-19662",
+        "CVE-2026-94300"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93925"
+        },
+        {
+          "t": "To mitigate this issue, consider disabling DNSSEC validation on `named` resolvers if it is not a strict requirement for your environment. This can be achieved by setting `dnssec-validation no;` in the `named.conf` file. Disabling DNSSEC va…",
+          "u": null
+        },
+        {
+          "t": "Disable GSS-TSIG in the BIND configuration if Kerberos-authenticated dynamic DNS functionality is not required, or restrict network access to the DNS service using firewall controls. To disable GSS-TSIG, comment out or remove the `tkey-gss…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:94011",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "bind: BIND: Denial of Service via unbounded processing of crafted DNS messages",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94011",
+      "released": "2026-11-02T18:59:36Z",
+      "updated": "2026-12-12T12:04:37Z",
+      "cves": [
+        "CVE-2026-19630",
+        "CVE-2026-19662",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94011"
+        },
+        {
+          "t": "To mitigate this issue, consider disabling DNSSEC validation on `named` resolvers if it is not a strict requirement for your environment. This can be achieved by setting `dnssec-validation no;` in the `named.conf` file. Disabling DNSSEC va…",
+          "u": null
+        },
+        {
+          "t": "Disable GSS-TSIG in the BIND configuration if Kerberos-authenticated dynamic DNS functionality is not required, or restrict network access to the DNS service using firewall controls. To disable GSS-TSIG, comment out or remove the `tkey-gss…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:94039",

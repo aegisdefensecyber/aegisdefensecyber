@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-20",
-  "count": 368,
+  "count": 372,
   "items": [
     {
       "id": "openSUSE-SU-2026:11558-1",
@@ -5361,6 +5361,41 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "RHSA-2026:54187",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: Arm Processors: Privilege escalation or information disclosure via writes to higher exception level resources",
+      "url": "https://access.redhat.com/errata/RHSA-2026:54187",
+      "released": "2026-08-20T15:18:12Z",
+      "updated": "2026-12-12T11:59:00Z",
+      "cves": [
+        "CVE-2025-10263",
+        "CVE-2025-40026",
+        "CVE-2026-14474",
+        "CVE-2026-14476",
+        "CVE-2026-31790",
+        "CVE-2026-43329",
+        "CVE-2026-53359"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.13 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:54187"
+        },
+        {
+          "t": "This vulnerability can be mitigated by disabling nested virtualization. Create a file in `/etc/modprobe.d/` with a descriptive name, such as `cve-2026-53359-mitigation.conf`. In that file, disable nested virtualization for the `kvm_intel` …",
+          "u": null
+        },
+        {
+          "t": "Set ldap_sudo_search_base explicitly in /etc/sssd/sssd.conf to restrict the search to the designated sudoers container: [domain/example.com] ldap_sudo_search_base = ou=sudoers,dc=example,dc=com Additionally, restrict LDAP ACLs to prevent n…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "CVE-2026-19611",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -5453,6 +5488,55 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:57614",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:57614",
+      "released": "2026-08-20T16:42:05Z",
+      "updated": "2026-11-26T21:42:56Z",
+      "cves": [
+        "CVE-2026-34982",
+        "CVE-2026-35177",
+        "CVE-2026-39881",
+        "CVE-2026-41411",
+        "CVE-2026-43961",
+        "CVE-2026-44656",
+        "CVE-2026-45130",
+        "CVE-2026-46483",
+        "CVE-2026-47162",
+        "CVE-2026-47167",
+        "CVE-2026-52858",
+        "CVE-2026-52859",
+        "CVE-2026-52860",
+        "CVE-2026-57451",
+        "CVE-2026-57453",
+        "CVE-2026-57454",
+        "CVE-2026-73073"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:57614"
+        },
+        {
+          "t": "To mitigate this issue, disable the modeline support by adding the following command to the Vim configuration file: ~~~ set nomodeline ~~~",
+          "u": null
+        },
+        {
+          "t": "Avoid opening untrusted zip archives with Vim. This operational control prevents the necessary user interaction required to trigger the path traversal vulnerab…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "AZL-97439",
@@ -6734,6 +6818,36 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2026:57642",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: mod_md security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:57642",
+      "released": "2026-08-20T18:37:13Z",
+      "updated": "2026-11-26T21:37:04Z",
+      "cves": [
+        "CVE-2026-29168"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:57642"
+        },
+        {
+          "t": "Disabling mod_md and restarting httpd will mitigate this flaw.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
       "id": "RHSA-2026:57610",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -6797,6 +6911,36 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:57641",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: mod_md security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:57641",
+      "released": "2026-08-20T18:52:18Z",
+      "updated": "2026-11-26T21:37:04Z",
+      "cves": [
+        "CVE-2026-29168"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:57641"
+        },
+        {
+          "t": "Disabling mod_md and restarting httpd will mitigate this flaw.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "RHSA-2026:57649",
