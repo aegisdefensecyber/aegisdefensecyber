@@ -80,6 +80,12 @@ def threatwatch_errors() -> list[str]:
         files = {p.stem: p for p in (DATA_DIR / "cves").glob("[0-9][0-9][0-9][0-9]/CVE-*.json")}
         if ids != set(files):
             errs.append(f"cves: index has {len(ids)} ids but {len(files)} record files")
+        from tw.catalog import findability_problems
+        canaries = json.loads((DATA_DIR / "validation" / "search-canaries.json").read_text()).get("canaries") or []
+        f_errs, f_warns = findability_problems(index["items"], index["fields"], canaries)
+        errs += [f"cves: {e}" for e in f_errs]
+        for w in f_warns:
+            print(f"::warning::{w}")
         for p in files.values():
             rec = json.loads(p.read_text())
             errs += [f"cves: {e}" for e in validate_record(rec)]

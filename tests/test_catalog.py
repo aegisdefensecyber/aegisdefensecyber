@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -258,3 +259,39 @@ class SearchTermsTest(unittest.TestCase):
                                      "description": "In JetBrains TeamCity before 2023.05.4 authentication bypass leading to RCE was possible."}), "")
         self.assertEqual(self.terms({"vendor": "Microsoft", "product": "Windows",
                                      "description": "Windows Kernel Elevation of Privilege Vulnerability"}), "")
+
+
+class CompletenessAndFindabilityTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from tw import catalog
+        self.C = catalog
+
+    def test_exploited_at_uses_earliest_report_or_kev_date(self):
+        r = {"kev": {"dateAdded": "2026-12-10"}, "exploitation": {"inTheWild": True, "sources": [
+            {"source": "ENISA EUVD (exploited)", "date": "2026-12-08"}, {"source": "CISA KEV", "date": "2026-12-10"}]}}
+        self.assertEqual(self.C.exploited_at(r), "2026-12-08")
+        self.assertIsNone(self.C.exploited_at({"kev": None, "exploitation": {"inTheWild": False, "sources": []}}))
+
+    def test_findability_canaries_and_kev_names(self):
+        F = self.C.INDEX_FIELDS
+        def row(cve, vendor, product, kev=0, aka="", exp=None):
+            r = [None] * len(F)
+            for k, v in dict(cve=cve, vendor=vendor, product=product, kev=kev, aka=aka, exploitedAt=exp).items():
+                r[F.index(k)] = v
+            return r
+        rows = [row("CVE-2026-105519", "Microsoft", "Windows", 1, "Microsoft Internet Information Services IIS"),
+                row("CVE-2026-0001", "", "", 1), row("CVE-2026-0002", "", "", 0, "", "2026-12-10")]
+        errs, warns = self.C.findability_problems(
+            rows, F, [{"query": "IIS", "cve": "CVE-2026-105519"}, {"query": "Exchange", "cve": "CVE-2026-105519"}],
+            datetime(2026, 12, 12, tzinfo=timezone.utc))
+        self.assertEqual(len(errs), 2)                       # the Exchange canary and the unnamed KEV CVE
+        self.assertTrue(any("'Exchange'" in e for e in errs) and any("CVE-2026-0001" in e for e in errs))
+        self.assertTrue(warns and "CVE-2026-0002" in warns[0])   # recently exploited, unnamed: warning only
+
+    def test_empty_cve_list_records_are_not_published(self):
+        import build_catalog
+        _, cve5 = build_catalog.advisories_by_cve([
+            {"src": "cvelistv5", "id": "CVE-2025-33881", "title": "CVE-2025-33881", "cves": ["CVE-2025-33881"]},
+            {"src": "cvelistv5", "id": "CVE-2026-1", "title": "SQL injection in Foo", "vendor": "Foo", "cves": ["CVE-2026-1"]}])
+        self.assertEqual(list(cve5), ["CVE-2026-1"])

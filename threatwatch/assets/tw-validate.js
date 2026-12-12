@@ -66,7 +66,7 @@
     var q = $("vv-q").value.trim().toLowerCase(), sev = $("vf-sev").value, minE = parseFloat($("vf-epss").value) || 0,
         kev = $("vf-kev").checked, det = $("vf-det").checked, exp = $("vf-exp").checked,
         zd = $("vf-zd").checked, itw = $("vf-itw").checked, att = $("vf-att").checked,
-        adv = $("vf-adv").checked, vonly = $("vf-vonly").checked;
+        adv = $("vf-adv").checked, vonly = $("vf-vonly").checked, nw = $("vf-new") && $("vf-new").checked;
     var toks = q.replace(/[_:]+/g, " ").split(/\s+/).filter(Boolean);   // every word must match (order-free)
     return idx.items.filter(function (r) {
       var o = row(r);
@@ -84,12 +84,22 @@
       if (zd && !o.zeroDay) return false;
       if (itw && !(o.itw || o.kev)) return false;
       if (att && !o.attack) return false;
+      if (nw && !isNew(o)) return false;
       if (minE) { var e = ep(o.cve); if (!e || e.percentile < minE) return false; }
       return true;
     });
   }
+  // "Newly exploited": first reported exploited (KEV date added or earliest dated report) within 7 days of
+  // the catalog build, measured on the data's own clock so a stale page never calls old news new.
+  var NEW_DAYS = 7;
+  function newSince() {
+    var g = idx && idx.generatedAt ? new Date(idx.generatedAt) : new Date();
+    return new Date(g.getTime() - NEW_DAYS * 864e5).toISOString().slice(0, 10);
+  }
+  function isNew(o) { return !!(o.exploitedAt && o.exploitedAt >= newSince()); }
   // column sorting: click a header to sort, click again to reverse. Unknown values always sort last.
-  var sortKey = "published", sortDir = -1;
+  // Until a header is clicked, newly exploited CVEs are pinned to the top (most recent first).
+  var sortKey = "published", sortDir = -1, userSorted = false;
   var TIER_RANK = { "Critical": 5, "High": 4, "Emerging": 3, "Watch": 2, "Ledger only": 1 };
   function sortVal(o, k) {
     switch (k) {
@@ -105,6 +115,15 @@
   }
   function sortRows(list) {
     if (!sortKey) return list;
+    if (!userSorted && F.indexOf("exploitedAt") >= 0) {
+      var fresh = [], rest = [];
+      list.forEach(function (r) { (isNew(row(r)) ? fresh : rest).push(r); });
+      fresh.sort(function (a, b) { var x = row(a), y = row(b); return (y.exploitedAt || "").localeCompare(x.exploitedAt || "") || (y.published || "").localeCompare(x.published || ""); });
+      return fresh.concat(sortPlain(rest));
+    }
+    return sortPlain(list);
+  }
+  function sortPlain(list) {
     var keyed = list.map(function (r, i) { return [sortVal(row(r), sortKey), i, r]; });
     keyed.sort(function (a, b) {
       if (a[0] == null || b[0] == null) return a[0] == null && b[0] == null ? a[1] - b[1] : a[0] == null ? 1 : -1;
@@ -119,6 +138,7 @@
       th.textContent = ""; th.appendChild(b);
       b.addEventListener("click", function () {
         var k = th.getAttribute("data-sort");
+        userSorted = true;
         if (sortKey === k) sortDir = -sortDir;
         else { sortKey = k; sortDir = (k === "cve" || k === "vendor") ? 1 : -1; }   // text A→Z first; numbers and dates high→low first
         page = 0; renderResults();
@@ -139,6 +159,8 @@
     page = Math.min(page, pages - 1);
     $("vv-count").textContent = total + " CVE" + (total === 1 ? "" : "s") + " match" + (total === 1 ? "es" : "") +
       (total ? "." : ". Try a CVE ID, vendor or product, or clear the filters.");
+    var nNew = userSorted ? 0 : last.filter(function (r) { return isNew(row(r)); }).length;
+    if (nNew) $("vv-count").appendChild(el("span", null, [" " + nNew + " newly exploited in the last " + NEW_DAYS + " days " + (nNew === 1 ? "is" : "are") + " listed first; sort by a column to change the order."]));
     if (F.indexOf("tier") >= 0 && $("vf-tier").value) {
       var hidden = filtered(true).length - total;
       if (hidden > 0) {
@@ -174,6 +196,7 @@
         el("td", { text: o.cvss != null ? o.cvss + " " + (o.severity || "") : "Not scored" }),
         el("td", { text: e ? pct(e.percentile) : "Unknown" }),
         el("td", null, [el("span", { cls: "chips" }, [
+          isNew(o) ? el("span", { cls: "chip kev new", title: "First reported exploited " + o.exploitedAt, text: "New " + o.exploitedAt.slice(5) }) : null,
           o.zeroDay ? el("span", { cls: "chip zd", text: "Zero-day" }) : null,
           o.kev ? el("span", { cls: "chip kev", text: "KEV" }) : (o.itw ? el("span", { cls: "chip kev", text: "Exploited" }) : null),
           (o.poc || o.exploitRef) ? el("span", { cls: "chip exp", text: o.poc ? "PoC ×" + o.poc : "Exploit ref" }) : null,
@@ -946,7 +969,7 @@
     if (status && status.ok === false) s.appendChild(el("span", { cls: "notice", text: " The latest refresh failed checks; the last verified catalog is shown." }));
   }
 
-  ["vf-tier", "vf-sev", "vf-epss", "vf-kev", "vf-det", "vf-exp", "vf-zd", "vf-itw", "vf-att", "vf-adv", "vf-vonly"].forEach(function (id) { $(id).addEventListener("change", function () { page = 0; renderResults(); }); });
+  ["vf-tier", "vf-sev", "vf-epss", "vf-kev", "vf-det", "vf-exp", "vf-zd", "vf-itw", "vf-att", "vf-adv", "vf-vonly", "vf-new"].forEach(function (id) { if ($(id)) $(id).addEventListener("change", function () { page = 0; renderResults(); }); });
   $("vv-q").addEventListener("input", function () { page = 0; if (!current()) renderResults(); suggest(); });
   // vendor / product suggestions from the NVD CPE dictionary (data/cpe/<first letter>.json, loaded on demand)
   var cpeCache = {}, sugT = null;
@@ -978,7 +1001,7 @@
     }, 180);
   }
   $("vv-filters").addEventListener("submit", function (e) { e.preventDefault(); });
-  $("vf-reset").addEventListener("click", function () { $("vv-filters").reset(); $("vv-q").value = ""; page = 0; renderResults(); });
+  $("vf-reset").addEventListener("click", function () { $("vv-filters").reset(); $("vv-q").value = ""; page = 0; userSorted = false; sortKey = "published"; sortDir = -1; renderResults(); });
   $("vv-search").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var q = $("vv-q").value.trim().toUpperCase();

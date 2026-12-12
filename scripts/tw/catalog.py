@@ -201,6 +201,54 @@ def search_terms(r: dict) -> str:
     return " ".join(dict.fromkeys(out))[:120]
 
 
+def exploited_at(r: dict) -> str | None:
+    """Date the CVE was first reported exploited (CISA KEV date added or the earliest dated exploitation
+    report), so the catalog can show newly exploited CVEs first. None when no exploitation is reported."""
+    ex = r.get("exploitation") or {}
+    dates = [str(x.get("date"))[:10] for x in ex.get("sources") or [] if x.get("date")]
+    if (r.get("kev") or {}).get("dateAdded"):
+        dates.append(str(r["kev"]["dateAdded"])[:10])
+    dates = [d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
+    return min(dates) if dates and (ex.get("inTheWild") or r.get("kev")) else None
+
+
+def search_text(row: list, fields: list[str]) -> str:
+    """What the catalog page searches for a row (keep in step with filtered() in tw-validate.js)."""
+    f = {k: i for i, k in enumerate(fields)}
+    parts = [row[f["cve"]], row[f["vendor"]], row[f["product"]]] + ([row[f["aka"]]] if "aka" in f else [])
+    return re.sub(r"[_:]+", " ", " ".join(str(x or "") for x in parts).lower())
+
+
+def findability_problems(rows: list[list], fields: list[str], canaries: list[dict],
+                         now: datetime | None = None) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for catalog search coverage.
+    Errors: a canary query no longer finds its CVE; a CISA KEV CVE has neither vendor nor product.
+    Warnings: a CVE reported exploited in the last 30 days that has neither vendor nor product."""
+    f = {k: i for i, k in enumerate(fields)}
+    by = {r[f["cve"]]: r for r in rows}
+    errs, warns = [], []
+    for c in canaries:
+        r = by.get(c.get("cve"))
+        if r is None:
+            errs.append(f"search canary: {c.get('cve')} is not in the catalog (query {c.get('query')!r})")
+            continue
+        hay = search_text(r, fields)
+        toks = re.sub(r"[_:]+", " ", str(c.get("query", "")).lower()).split()
+        if not toks or any(t not in hay for t in toks):
+            errs.append(f"search canary: query {c.get('query')!r} no longer finds {c['cve']}")
+    since = ((now or datetime.now(UTC)) - timedelta(days=30)).strftime("%Y-%m-%d")
+    for r in rows:
+        if r[f["vendor"]] or r[f["product"]]:
+            continue
+        if r[f["kev"]]:
+            errs.append(f"findability: CISA KEV {r[f['cve']]} has no vendor or product, so it cannot be found by name")
+        elif "exploitedAt" in f and (r[f["exploitedAt"]] or "") >= since:
+            warns.append(r[f["cve"]])
+    if warns:
+        warns = [f"findability: {len(warns)} recently exploited CVE(s) have no vendor or product yet: " + ", ".join(sorted(warns)[:15])]
+    return errs, warns
+
+
 def index_row(r: dict) -> list:
     cv = r.get("cvss") or {}
     return [r["cve"], r.get("vendor") or "", r.get("product") or "", cv.get("score"),
@@ -215,11 +263,12 @@ def index_row(r: dict) -> list:
             1 if (r.get("attack") or {}).get("techniques") or (r.get("intel") or {}).get("groups") else 0,
             (2 if r.get("vendorPublishedOnly") else 1) if r.get("vendorAdvisories") else 0,
             (r.get("significance") or {}).get("tier"),
-            search_terms(r)]
+            search_terms(r),
+            exploited_at(r)]
 
 
 INDEX_FIELDS = ["cve", "vendor", "product", "cvss", "severity", "kev", "detection",
-                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv", "tier", "aka"]
+                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv", "tier", "aka", "exploitedAt"]
 
 
 def keep_non_kev(nvd: dict, now: datetime, retain_days: int) -> bool:
@@ -302,5 +351,5 @@ def parse_ts(value: str | None) -> datetime | None:
         return None
 
 
-__all__ = ["nvd_modified_since", "parse_nvd_full", "build_record", "index_row", "search_terms", "INDEX_FIELDS",
+__all__ = ["nvd_modified_since", "parse_nvd_full", "build_record", "index_row", "search_terms", "exploited_at", "search_text", "findability_problems", "INDEX_FIELDS",
            "keep_non_kev", "validate_record", "parse_ts", "iso"]

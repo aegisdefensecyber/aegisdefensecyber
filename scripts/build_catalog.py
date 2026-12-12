@@ -137,6 +137,11 @@ def advisories_by_cve(items: list[dict]) -> tuple[dict[str, list[dict]], dict[st
     cve5: dict[str, dict] = {}
     for a in items:
         if a["src"] == "cvelistv5":
+            # A CVE List record with no title, vendor or product (almost always REJECTED or RESERVED) carries
+            # no information; it is not published as an empty catalog row. KEV / exploited / brief CVEs
+            # still enter the catalog through those sources.
+            if (a.get("title") in (None, "", a.get("id"))) and not a.get("vendor") and not a.get("products"):
+                continue
             for c in a.get("cves") or []:
                 cve5[c] = a
             continue
@@ -231,7 +236,10 @@ def build(now, warnings: list[str]) -> dict:
     universe |= adv_new
 
     # ---- per-CVE NVD lookups for KEV / zero-day / brief CVEs still missing NVD data (zero-days first)
+    # order: zero-days, KEV, any other exploited CVE, brief CVEs, then everything else newest first, so the
+    # per-run lookup budget always reaches exploited CVEs (old exploited IDs used to sort behind new ones)
     missing = sorted((c for c in universe if c not in nvd_cache), key=lambda c: (c not in (src.get("p0") or {}), c not in kev_by,
+                                             c not in exploited, c not in brief_cves,
                                              [-int(x) for x in c.split("-")[1:]]))
     key = os.environ.get("NVD_API_KEY", "").strip()
     limit = int(os.environ.get("TW_NVD_LOOKUPS") or (400 if key else 40))
@@ -401,8 +409,16 @@ def build(now, warnings: list[str]) -> dict:
             raise ValueError("Catalog quality gate failed: too many records failed validation "
                              f"({len(quarantined)}), likely a source or parser fault:\n  - "
                              + "\n  - ".join(f"{c}: {'; '.join(e)}" for c, e in list(quarantined.items())[:30]))
-    if len(records) + sum(1 for c in quarantined if c not in records and c in kev_by) < len(kev_by):
-        raise ValueError("Catalog smaller than KEV catalog — refusing to publish")
+    # Completeness gate: every CVE in the CISA KEV catalog must be in the published catalog (by ID, not count).
+    # A KEV CVE whose own record failed validation is quarantined (named in the warnings, the rest still
+    # publishes); any other KEV CVE missing means a source or pipeline fault, so nothing is published.
+    kev_quar = sorted(c for c in kev_by if c not in records and c in quarantined)
+    if kev_quar:
+        warnings.append(f"{len(kev_quar)} CISA KEV CVE(s) left out after failing validation: " + ", ".join(kev_quar[:20]))
+    kev_missing = sorted(c for c in kev_by if c not in records and c not in quarantined)
+    if kev_missing:
+        raise ValueError(f"Catalog is missing {len(kev_missing)} CISA KEV CVE(s) — refusing to publish: "
+                         + ", ".join(kev_missing[:20]))
 
     # ---- significance scoring v1.1 (validation/scoring.json; AEGIS Weighting and Tracking Criteria)
     scfg = read_json(VAL_DIR / "scoring.json", None)
@@ -449,6 +465,12 @@ def build(now, warnings: list[str]) -> dict:
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"Vendor/product suggestions not refreshed ({exc})"[:300])
     rows = sorted((C.index_row(r) for r in records.values()), key=lambda x: (x[8] or "", x[0]), reverse=True)
+    # ---- findability gate: canary searches must still find their CVE and every KEV CVE must be nameable
+    canaries = (read_json(VAL_DIR / "search-canaries.json", {}) or {}).get("canaries") or []
+    f_errs, f_warns = C.findability_problems(rows, C.INDEX_FIELDS, canaries, now)
+    warnings.extend(f_warns)
+    if f_errs:
+        raise ValueError("Catalog findability check failed — refusing to publish:\n  - " + "\n  - ".join(f_errs[:30]))
     # ---- Threat Map: sourced relationships from MITRE ATT&CK (keeps the last good file on any failure)
     try:
         bundle = (locals().get("attack_bundle") or {}).get("bundle")
@@ -511,8 +533,11 @@ def build(now, warnings: list[str]) -> dict:
         write_json(CVE_DIR / "state.json", {"nvdCursor": iso(now), "scope": scope})
     vonly = sum(1 for r in records.values() if r.get("vendorPublishedOnly"))
     pending = sum(1 for r in records.values() if r["nvdPending"] and not r.get("vendorPublishedOnly"))
+    pending_x = sum(1 for r in records.values() if r["nvdPending"] and not r.get("vendorPublishedOnly")
+                    and (r["exploitation"]["inTheWild"] or r.get("kev")))
     if pending:
-        warnings.append(f"{pending} exploited CVEs awaiting NVD enrichment (filled over the next runs)")
+        warnings.append(f"{pending} CVEs awaiting NVD enrichment, {pending_x} of them exploited (filled over the next runs; "
+                        "shown from the CVE List record and vendor advisories meanwhile)")
     if vonly:
         print(f"{vonly} vendor-published CVEs have no NVD record yet (shown from vendor advisories)")
     return {
@@ -527,7 +552,7 @@ def build(now, warnings: list[str]) -> dict:
                    "withPoc": sum(1 for r in records.values() if r["pocs"]["count"]),
                    "withAttack": sum(1 for r in records.values() if r["attack"]["techniques"] or r["intel"]["groups"]),
                    "withDetection": sum(1 for r in records.values() if r["detections"]),
-                   "nvdPending": pending, "nvdSynced": synced, "nvdLookups": looked,
+                   "nvdPending": pending, "nvdPendingExploited": pending_x, "nvdSynced": synced, "nvdLookups": looked,
                    "written": written, "removed": removed},
         "significance": SC.summary(sig, scfg) if sig else None,
         "sources": {"kevCatalogVersion": kev.get("catalogVersion"), "nucleiCommit": nuclei_meta.get("commit"),

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "note": "Findability checks for the CVE catalog search. Each query must find its CVE, using the same matching as the catalog page (every word must appear in the CVE ID, vendor, product or the component named in the description). Add an entry whenever a CVE was hard to find. Checked by build_catalog.py (blocks publication) and validate_data.py.",
+  "canaries": [
+    {"query": "IIS", "cve": "CVE-2026-105519", "why": "KEV lists it as Microsoft Windows; the flaw is in Internet Information Services"},
+    {"query": "Internet Information Services", "cve": "CVE-2026-105519", "why": "full component name"},
+    {"query": "Microsoft IIS", "cve": "CVE-2017-7269", "why": "classic IIS WebDAV CVE listed under its own product"}
+  ]
+}

@@ -276,6 +276,23 @@ A CVE record that fails the catalog's validation is quarantined: it keeps its la
 still valid, or is left out, and every other CVE publishes. If more than 5% of records fail at once, the
 whole catalog keeps its last good build. See docs/PUBLISHING.md.
 
+## Catalog completeness and findability gates (since 12 Dec 2026)
+Each catalog build now refuses to publish (the last good catalog stays live) when:
+- **a CISA KEV CVE is missing** from the catalog, checked by CVE ID rather than by count. A KEV CVE whose own
+  record failed validation is quarantined as before and named in the status warnings;
+- **a search canary fails**: every entry in `threatwatch/data/validation/search-canaries.json` must still be found
+  by its query with the catalog page's matching rules. Add an entry whenever a CVE was hard to find
+  (first entry: "IIS" must find CVE-2026-105519, which KEV lists as Microsoft Windows);
+- **a KEV CVE has neither vendor nor product**, so nobody could find it by name. A recently exploited
+  (30 days) non-KEV CVE without a name is reported as a warning.
+
+Supporting changes: the search index carries `aka` (the component named in the description plus common
+abbreviations such as IIS, RDP, SMB) and `exploitedAt` (KEV date added or earliest dated exploitation report).
+The catalog lists CVEs first reported exploited in the last 7 days first (until a column is sorted) and has a
+"Newly exploited (last 7 days)" filter. NVD lookups now reach exploited CVEs before newly listed ones, and
+CVE List records with no title, vendor or product (rejected or reserved IDs) are no longer published as empty rows.
+`validate_data.py` runs the same findability checks on committed data.
+
 ## Exploitation evidence rule (since 28 Nov 2026)
 Only CISA KEV, Google Project Zero, ENISA EUVD, VulnCheck KEV and structured vendor-advisory flags count
 as exploitation. CVE description text is shown only as an "unverified claim" and never raises priority;
