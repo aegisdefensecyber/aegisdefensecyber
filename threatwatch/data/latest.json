@@ -4,53 +4,126 @@
   "publishedAt": "2026-12-11T11:56:55Z",
   "window": {
     "start": "2026-12-10T23:57:46Z",
-    "end": "2026-12-11T11:56:55Z",
+    "end": "2026-12-11T23:56:58Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
+    "summary": "CISA added 1 vulnerability to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Vite. 1 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 0,
+      "kevAdded": 1,
       "kevRansomware": 0,
-      "emergency": 0,
+      "emergency": 1,
       "urgent": 0,
-      "criticalHigh": 0,
-      "materialChanges": 0,
-      "kevTotal": 1825
+      "criticalHigh": 1,
+      "materialChanges": 2,
+      "kevTotal": 1826
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-140097 — Vite Vite: Vite Improper Encoding or Escaping of Output Vulnerability (emergency)",
+      "CVE-2026-145693: EPSS rose from 0.03 to 0.24 (score date 2026-12-11).",
+      "CVE-2026-67279: EPSS rose from 0.14 to 0.36 (score date 2026-12-11)."
+    ]
   },
   "kevLatest": {
-    "date": "2026-12-10",
-    "dueDate": "2026-12-13",
-    "catalogVersion": "2026.12.10",
-    "released": "2026-12-10T20:48:33.5411Z",
+    "date": "2026-12-11",
+    "dueDate": "2026-12-14",
+    "catalogVersion": "2026.12.11",
+    "released": "2026-12-11T20:18:40.5654Z",
     "items": [
       {
-        "cve": "CVE-2026-0342",
-        "vendor": "Palo Alto Networks",
-        "product": "PAN-OS"
-      },
-      {
-        "cve": "CVE-2026-105519",
-        "vendor": "Microsoft",
-        "product": "Windows"
-      },
-      {
-        "cve": "CVE-2026-136858",
-        "vendor": "JetBrains",
-        "product": "TeamCity"
-      },
-      {
-        "cve": "CVE-2026-147577",
-        "vendor": "Fortinet",
-        "product": "FortiAnalyzer and FortiManager"
+        "cve": "CVE-2026-140097",
+        "vendor": "Vite",
+        "product": "Vite"
       }
     ]
   },
-  "actions": [],
-  "cves": [],
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2026-140097",
+      "priority": "emergency",
+      "title": "Patch or mitigate Vite Vite (CVE-2026-140097)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.1; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Vite Vite instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-14."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+        "https://www.first.org/epss/"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2026-140097",
+      "vendor": "Vite",
+      "product": "Vite",
+      "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+      "kev": {
+        "dateAdded": "2026-12-11",
+        "dueDate": "2026-12-14",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 9.1,
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "security-advisories@github.com"
+      },
+      "epss": {
+        "score": 0.0233,
+        "percentile": 0.84358,
+        "date": "2026-12-11"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-116"
+      ],
+      "nvdStatus": "Received",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.1; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -69,7 +142,9 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [],
+      "emergency": [
+        "CVE-2026-140097"
+      ],
       "urgent": [],
       "routine": [],
       "monitor": []
@@ -81,28 +156,44 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-140097",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-11."
+    },
+    {
+      "cve": "CVE-2026-145693",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.03 to 0.24 (score date 2026-12-11)."
+    },
+    {
+      "cve": "CVE-2026-67279",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.14 to 0.36 (score date 2026-12-11)."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "version": "2026.12.10",
-      "released": "2026-12-10T20:48:33.5411Z",
-      "fetchedAt": "2026-12-11T11:56:56Z",
+      "version": "2026.12.11",
+      "released": "2026-12-11T20:18:40.5654Z",
+      "fetchedAt": "2026-12-11T23:56:58Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-11T11:56:56Z",
+      "fetchedAt": "2026-12-11T23:56:58Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-11T11:56:56Z",
-      "status": "no data",
+      "fetchedAt": "2026-12-11T23:56:58Z",
+      "status": "ok",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -117,15 +208,19 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [],
+    "unknownFields": [
+      "Affected versions",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-11T11:56:55Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-11T23:56:58Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -145,7 +240,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-149213 (webmin)**, a critical security flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-137827 (Apache Software Foundation Apache HTTP Server)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-140097 (Vite)**, a critical security flaw; it is listed in CISA KEV on 2026-12-11 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-11. No fixed release is mapped in NVD data yet. **CVE-2026-141170 (Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition)** is another important newly highlighted issue; it is reported exploited by ENISA EUVD since 2026-12-11."
           },
           {
             "type": "table",
@@ -156,33 +251,37 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: webmin, Apache Software Foundation Apache HTTP Server and Talentsoft Yazılım e-BAP"
+                "5: Vite, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition, Apache Software Foundation Apache HTTP Server, dzikoysk Reposilite and webmin"
               ],
               [
                 "Latest KEV baseline",
-                "1,825 (catalog version 2026.12.10, released 2026-12-10)"
+                "1,826 (catalog version 2026.12.11, released 2026-12-11)"
               ],
               [
                 "New KEV additions",
-                "None verified in reporting window"
+                "CVE-2026-140097 (Vite)"
+              ],
+              [
+                "New zero-day / in-the-wild reports",
+                "CVE-2026-140097 (Vite) and CVE-2026-141170 (Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition)"
               ],
               [
                 "Emergency candidates",
-                "None newly highlighted"
+                "2 newly highlighted: exposed Vite and exposed Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 494 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 672 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for webmin (CVE-2026-149213); (2) apply the vendor fix for Apache Software Foundation Apache HTTP Server (CVE-2026-137827); (3) apply the vendor fix for Talentsoft Yazılım e-BAP (CVE-2026-80468); (4) close previously reported Drupal Core, OSGeo GeoServer, OSGeo GeoServer and Project MONAI MONAI Label KEV exposure; (5) examine webmin hosts for unusual requests and changes."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Vite (CVE-2026-140097); (2) isolate or patch exposed Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition (CVE-2026-141170); (3) apply the vendor fix for Apache Software Foundation Apache HTTP Server (CVE-2026-137827); (4) close previously reported Drupal Core, OSGeo GeoServer, OSGeo GeoServer and Project MONAI MONAI Label KEV exposure; (5) examine Vite hosts for unusual requests and changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **3** need action now, **5** should be reviewed today, **7** had routine vendor security updates and **22** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **3** need action now, **11** should be reviewed today, **5** had routine vendor security updates and **18** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -196,19 +295,19 @@
               [
                 "Confirmed exploitation (CISA KEV)",
                 "Act now",
-                "CVE-2026-0342 (Palo Alto Networks PAN-OS) added to CISA Known Exploited Vulnerabilities (+13 more)",
-                "Attackers are actively using this flaw. If your organization runs Palo Alto Networks, patch or mitigate it now."
+                "New exploitation evidence for CVE-2026-131530 (Cisco Secure Email Gateway) (+16 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Cisco and prioritise the fix."
               ],
               [
                 "Enterprise firewalls, VPNs & application delivery",
                 "Act now",
-                "CVE-2026-0342 (Palo Alto Networks PAN-OS) added to CISA Known Exploited Vulnerabilities (+33 more)",
-                "Attackers are actively using this flaw. If your organization runs Palo Alto Networks, patch or mitigate it now."
+                "New exploitation evidence for CVE-2026-131530 (Cisco Secure Email Gateway) (+36 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Cisco and prioritise the fix."
               ],
               [
                 "Windows & Microsoft enterprise software",
                 "Act now",
-                "CVE-2026-105519 (Microsoft Windows) added to CISA Known Exploited Vulnerabilities (+3 more)",
+                "CVE-2026-105519 (Microsoft Windows) added to CISA Known Exploited Vulnerabilities (+9 more)",
                 "Attackers are actively using this flaw. If your organization runs Microsoft, patch or mitigate it now."
               ],
               [
@@ -224,6 +323,24 @@
                 "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
               ],
               [
+                "Databases, middleware & analytics",
+                "Review today",
+                "Public exploit code now available for CVE-2026-60586 (Oracle Corporation MySQL Connectors) (+2 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "DevOps, containers & artifact repositories",
+                "Review today",
+                "Public exploit code now available for CVE-2026-32286 (github.com/jackc/pgproto3/v2 github.com/jackc/pgproto3/v2)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Linux distributions",
+                "Review today",
+                "Public exploit code now available for CVE-2026-37004 (Red Hat) (+4 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
                 "Mobile, desktop & browsers",
                 "Review today",
                 "Public exploit code now available for CVE-2026-147987 (Google Chrome) (+3 more)",
@@ -236,16 +353,28 @@
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
+                "International & coordinated disclosures",
+                "Review today",
+                "New advisory: AL26-031 - Vulnerability impacting Microsoft Internet Information Services (IIS) - CVE-2026-105519 (+12 more)",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
+                "Other firewalls, routers & wireless",
+                "Review today",
+                "Public exploit code now available for CVE-2010-5330 (Ubiquiti AirOS) (+1 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
                 "Power, utilities & building systems",
                 "Review today",
-                "Exploitation likelihood jumped for CVE-2023-25914 (Danfoss AK-SM 800A Series) (+1 more)",
+                "Exploitation likelihood jumped for CVE-2023-25914 (Danfoss AK-SM 800A Series) (+3 more)",
                 "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
               ],
               [
-                "Linux distributions",
-                "Routine vendor updates",
-                "New advisory: CVE-2026-100002 (+3 more)",
-                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+                "Processors, GPUs & chipsets",
+                "Review today",
+                "Public exploit code now available for CVE-2025-10263 (Arm C1-Ultra)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Privileged access & secrets",
@@ -260,21 +389,15 @@
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "IT operations & observability",
+                "Cameras, video & access control",
                 "Routine vendor updates",
-                "3 new critical CVEs in IT operations & observability",
+                "3 new critical CVEs in Cameras, video & access control",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "International & coordinated disclosures",
+                "IT operations & observability",
                 "Routine vendor updates",
-                "New advisory: Kwetsbaarheid verholpen in Cisco Secure Email Gateway (+5 more)",
-                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
-              ],
-              [
-                "Other firewalls, routers & wireless",
-                "Routine vendor updates",
-                "4 new critical CVEs in Other firewalls, routers & wireless (+1 more)",
+                "3 new critical CVEs in IT operations & observability",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
@@ -284,9 +407,9 @@
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (22)",
+                "Other monitored areas (18)",
                 "No significant change",
-                "Campaigns & urgent alerts; Databases, middleware & analytics; DevOps, containers & artifact repositories; Identity & federation; Managed file transfer; Remote monitoring & support; Virtualization & private cloud; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial automation & engineering; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Processors, GPUs & chipsets; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
+                "Campaigns & urgent alerts; Identity & federation; Managed file transfer; Remote monitoring & support; Virtualization & private cloud; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial automation & engineering; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -305,7 +428,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-149213 - webmin vulnerability (CVSS 9.2).** Webmin before 2.680 and Usermin before 2.580 contain a CRLF injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. Attackers can send HTTP Basic passwords containing newlines to desynchronize the shared extauth helper socket, then claim a queued OK reply as root to execute commands. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-140097 - Vite Vite Improper Encoding or Escaping of Output Vulnerability (CVSS 9.1).** Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external: and __vite-optional-peer-dep: virtual modules into trusted generated JavaScript without escaping. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -316,19 +439,19 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "0.8% probability / 58th percentile (FIRST EPSS)"
+                "2.3% probability / 84th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
-                "Not listed in latest verified baseline"
+                "Listed 2026-12-11; federal due date 2026-12-14"
               ],
               [
                 "Exploitation",
-                "No malicious exploitation confirmed by tracked sources"
+                "Listed in CISA KEV on 2026-12-11 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-11; independently corroborated victim evidence not established"
               ],
               [
                 "Attack precedent",
-                "Its weakness type, CWE-93, has 1 known-exploited CVE (1 used by ransomware), including CVE-2025-61884 (Oracle E-Business Suite, 1 incident)"
+                "Its weakness type, CWE-116, has 5 known-exploited CVEs (2 used by ransomware)"
               ],
               [
                 "Public exploit",
@@ -336,7 +459,44 @@
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-141170 - Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition template injection (CVSS 9.8).** Server-side template injection in the FreeMarker-based e-mail rendering of Magnolia DX Core and Magnolia CMS Community Edition allows an unauthenticated remote attacker to execute arbitrary code on the server by submitting crafted input through public forms or the public user registration function. This issue affects Magnolia 6.2 before 6.2.78-sp1, 6.3 before 6.3.28-sp1 and 6.4 before 6.4.11-sp1. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "Not verified"
+              ],
+              [
+                "CISA KEV",
+                "Not listed in latest verified baseline"
+              ],
+              [
+                "Exploitation",
+                "Reported exploited by ENISA EUVD since 2026-12-11; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-1336 (template injection), has 3 known-exploited CVEs (1 used by ransomware)"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; investigate for signs of prior compromise"
               ]
             ]
           },
@@ -346,15 +506,23 @@
           },
           {
             "type": "p",
-            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history. Public exploit code referenced: 5 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 2.9% probability / 87th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history. Public exploit code referenced: 6 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-80468 - Talentsoft Yazılım e-BAP SQL injection (CVSS 9.8).** Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Talentsoft Yazılım e-BAP allows SQL Injection. This issue affects e-BAP: before 49555. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-149483 - dzikoysk Reposilite authentication bypass (CVSS 9.3).** Reposilite from 3.0.0 before 3.6.7 contains an authentication bypass vulnerability in LdapAuthenticator.authenticate that allows unauthenticated attackers to log in by supplying an empty password. Attackers who know an LDAP username can send HTTP Basic credentials with an empty password, triggering an unauthenticated JNDI simple bind to gain that user's read and deploy access to private repositories. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-89 (SQL injection), has 33 known-exploited CVEs (12 used by ransomware), including CVE-2023-34362 (Progress MOVEit Transfer, 872 incidents) and CVE-2021-44026 (Roundcube Webmail, 2 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 1.4% probability / 74th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-287 (authentication bypass), has 59 known-exploited CVEs (21 used by ransomware), including CVE-2026-147577 (Fortinet FortiAnalyzer and FortiManager, 5 incidents) and CVE-2025-61882 (Oracle E-Business Suite, 4 incidents). Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-149213 - webmin vulnerability (CVSS 9.2).** Webmin before 2.680 and Usermin before 2.580 contain a CRLF injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. Attackers can send HTTP Basic passwords containing newlines to desynchronize the shared extauth helper socket, then claim a queued OK reply as root to execute commands. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 1.0% probability / 65th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-93, has 1 known-exploited CVE (1 used by ransomware), including CVE-2025-61884 (Oracle E-Business Suite, 1 incident). Public exploit code referenced: 3 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -366,15 +534,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "No new zero-day or in-the-wild exploitation reports beyond CISA KEV were identified for newly prioritized CVEs in tracked sources (Google Project Zero, ENISA EUVD, VulnCheck KEV). No reliable campaign-specific IP addresses, hashes or domains were identified."
+            "text": "CVE-2026-140097 (Vite): listed in CISA KEV on 2026-12-11 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-11. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-141170 (Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition): reported exploited by ENISA EUVD since 2026-12-11. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 4 entries added December 10, 2026: Palo Alto Networks PAN-OS, Microsoft Windows, JetBrains TeamCity and Fortinet FortiAnalyzer and FortiManager. The federal remediation deadline for those entries is **December 13, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "CISA added 1 vulnerability to the KEV catalog in the reporting window: Vite Vite. The federal remediation deadline is **December 14, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for webmin (CVE-2026-149213), review the affected service's logs for unusual requests and changes around the disclosure date; for Apache Software Foundation Apache HTTP Server (CVE-2026-137827), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Talentsoft Yazılım e-BAP (CVE-2026-80468), review database errors and anomalous queries originating from the application."
+            "text": "**Defensive hunting:** for Vite (CVE-2026-140097), review the affected service's logs for unusual requests and changes around the disclosure date; for Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition (CVE-2026-141170), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Apache Software Foundation Apache HTTP Server (CVE-2026-137827), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for dzikoysk Reposilite (CVE-2026-149483), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record."
           }
         ]
       },
@@ -393,31 +561,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; targeting unknown"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; targeting unknown"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin dependency exposure"
+                "Potential Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition, Vite and dzikoysk Reposilite dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; no new sector-specific targeting confirmed"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; targeting unknown"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; targeting unknown"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible Apache Software Foundation Apache HTTP Server, Talentsoft Yazılım e-BAP and webmin exposure; targeting unknown"
+                "Possible Apache Software Foundation Apache HTTP Server, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition and Vite exposure; targeting unknown"
               ]
             ]
           },
@@ -441,22 +609,30 @@
             ],
             "rows": [
               [
-                "webmin operators",
-                "No confirmed malicious exploitation or attribution."
+                "Vite operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
               ],
               [
                 "Apache Software Foundation Apache HTTP Server operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "Talentsoft Yazılım e-BAP operators",
+                "dzikoysk Reposilite operators",
+                "No confirmed malicious exploitation or attribution."
+              ],
+              [
+                "webmin operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed webmin, Apache Software Foundation Apache HTTP Server and Talentsoft Yazılım e-BAP services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Vite, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition, Apache Software Foundation Apache HTTP Server and dzikoysk Reposilite services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -476,13 +652,18 @@
             "rows": [
               [
                 "Emergency",
-                "Unremediated confirmed-exploited Acronis Backup, Cisco Secure Email Gateway, Danfoss AK-SM 800A Series, Drupal Core or F5 AI Guardrails and Red Team exposure",
-                "Immediate containment and applicable forensic triage"
+                "Vite (CVE-2026-140097) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
               ],
               [
-                "Urgent",
-                "Vulnerable webmin (CVE-2026-149213)",
-                "Apply applicable vendor fix in 24-72 hours"
+                "Emergency",
+                "Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition (CVE-2026-141170) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Unremediated confirmed-exploited Acronis Backup, Cisco Secure Email Gateway, Danfoss AK-SM 800A Series, Drupal Core or F5 AI Guardrails and Red Team exposure",
+                "Immediate containment and applicable forensic triage"
               ],
               [
                 "Urgent",
@@ -491,7 +672,12 @@
               ],
               [
                 "Urgent",
-                "Vulnerable Talentsoft Yazılım e-BAP (CVE-2026-80468)",
+                "Vulnerable dzikoysk Reposilite (CVE-2026-149483)",
+                "Apply applicable vendor fix in 24-72 hours"
+              ],
+              [
+                "Urgent",
+                "Vulnerable webmin (CVE-2026-149213)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -539,7 +725,7 @@
               ],
               [
                 "Microsoft Windows CVE-2026-105519",
-                "Public exploit code now referenced"
+                "Exploitation now reported by Microsoft advisory; public exploit code now referenced; fixed-version or patch reference added"
               ],
               [
                 "dgamoni LocateAndFilter CVE-2026-116625",
@@ -555,7 +741,7 @@
               ],
               [
                 "Microsoft .NET Framework CVE-2026-142748",
-                "Public exploit references rose to 143"
+                "Exploitation now reported by Microsoft advisory; public exploit references rose to 170"
               ],
               [
                 "Meta Platforms WhatsApp CVE-2026-23871",
@@ -572,16 +758,24 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-149213 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149213"
+        "label": "CVE-2026-140097 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+      },
+      {
+        "label": "CVE-2026-141170 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141170"
       },
       {
         "label": "CVE-2026-137827 NVD record",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137827"
       },
       {
-        "label": "CVE-2026-80468 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80468"
+        "label": "CVE-2026-149483 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149483"
+      },
+      {
+        "label": "CVE-2026-149213 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149213"
       },
       {
         "label": "CISA KEV catalog",
@@ -594,11 +788,13 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 11 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-11T12:07:35Z",
+    "generatedAt": "2026-12-12T00:10:55Z",
     "prioritized": [
-      "CVE-2026-149213",
+      "CVE-2026-140097",
+      "CVE-2026-141170",
       "CVE-2026-137827",
-      "CVE-2026-80468"
+      "CVE-2026-149483",
+      "CVE-2026-149213"
     ]
   }
 }
