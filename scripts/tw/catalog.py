@@ -162,6 +162,45 @@ def _primary(affected: list[dict]) -> tuple[str | None, str | None]:
     return nice(v), nice(p) + (f" (+{others} other product{'s' if others > 1 else ''})" if others else "")
 
 
+# Component names commonly searched by abbreviation (matched in the description, lower case)
+_ACRONYMS = {
+    "internet information services": "IIS", "remote desktop": "RDP", "server message block": "SMB",
+    "lightweight directory access protocol": "LDAP", "common log file system": "CLFS",
+    "server update services": "WSUS", "remote procedure call": "RPC", "message queuing": "MSMQ",
+    "routing and remote access": "RRAS", "dynamic host configuration protocol": "DHCP",
+    "local security authority": "LSASS", "certificate services": "AD CS", "network file system": "NFS",
+}
+_CONNECT = {"for", "and", "of", "on"}
+_GENERIC = {"vulnerability", "privilege", "privileges", "untrusted", "data", "service", "denial", "code", "remote",
+            "information", "disclosure", "elevation", "execution", "memory", "bounds", "input", "the", "a", "an"}
+_COMP_RE = re.compile(r"\b(?:in|within|affecting)\s+(?:the\s+)?([A-Z][\w.+\-]*(?:\s+(?:[A-Z0-9][\w.+\-()]*|for|and|of|on))*)")
+
+
+def search_terms(r: dict) -> str:
+    """Extra catalog search words: the component named in the description when it differs from the
+    listed product (e.g. KEV lists "Microsoft Windows" for an IIS flaw), plus its usual abbreviation."""
+    desc = str(r.get("description") or "")[:600]
+    have = f"{r.get('vendor') or ''} {r.get('product') or ''}".lower().replace("_", " ")
+    out: list[str] = []
+    for m in _COMP_RE.finditer(desc):
+        toks = []
+        for t in m.group(1).split():
+            toks.append(t.rstrip(".,;:"))
+            if t[-1] in ".,;:":
+                break
+        while toks and toks[-1].lower() in _CONNECT:
+            toks.pop()
+        if all(t.lower() in _GENERIC or t.lower() in _CONNECT for t in toks):
+            continue
+        words = set(have.split())
+        if toks and len(" ".join(toks)) >= 3 and any(t.lower() not in words for t in toks if t.lower() not in _CONNECT):
+            out.append(" ".join(toks))   # the first component that adds something to vendor/product
+            break
+    low = desc.lower()
+    out += [a for k, a in _ACRONYMS.items() if k in low and a.lower() not in have]
+    return " ".join(dict.fromkeys(out))[:120]
+
+
 def index_row(r: dict) -> list:
     cv = r.get("cvss") or {}
     return [r["cve"], r.get("vendor") or "", r.get("product") or "", cv.get("score"),
@@ -175,11 +214,12 @@ def index_row(r: dict) -> list:
             (r.get("pocs") or {}).get("count", 0),
             1 if (r.get("attack") or {}).get("techniques") or (r.get("intel") or {}).get("groups") else 0,
             (2 if r.get("vendorPublishedOnly") else 1) if r.get("vendorAdvisories") else 0,
-            (r.get("significance") or {}).get("tier")]
+            (r.get("significance") or {}).get("tier"),
+            search_terms(r)]
 
 
 INDEX_FIELDS = ["cve", "vendor", "product", "cvss", "severity", "kev", "detection",
-                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv", "tier"]
+                "exploitRef", "published", "fixRef", "zeroDay", "itw", "poc", "attack", "vendorAdv", "tier", "aka"]
 
 
 def keep_non_kev(nvd: dict, now: datetime, retain_days: int) -> bool:
@@ -262,5 +302,5 @@ def parse_ts(value: str | None) -> datetime | None:
         return None
 
 
-__all__ = ["nvd_modified_since", "parse_nvd_full", "build_record", "index_row", "INDEX_FIELDS",
+__all__ = ["nvd_modified_since", "parse_nvd_full", "build_record", "index_row", "search_terms", "INDEX_FIELDS",
            "keep_non_kev", "validate_record", "parse_ts", "iso"]

@@ -635,7 +635,7 @@
           if (t === "exploited" && !(x[F.kev] || x[F.itw])) return false;
           if (t === "kev" && !x[F.kev]) return false;
           if (rank[t] != null && x[F.tier] !== t) return false;
-          if (q && (x[F.cve] + " " + x[F.vendor] + " " + x[F.product]).toLowerCase().indexOf(q) < 0) return false;
+          if (q && (x[F.cve] + " " + x[F.vendor] + " " + x[F.product] + " " + (F.aka != null ? x[F.aka] || "" : "")).toLowerCase().indexOf(q) < 0) return false;
           if (ctx.persp === "priority" && x[F.tier] !== "Critical" && x[F.tier] !== "High") return false;
           if (ctx.persp === "cyber" && !(x[F.kev] || x[F.itw])) return false;
           if (d && d.k === "poc" && !x[F.poc]) return false;

@@ -238,3 +238,23 @@ class PlaybookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SearchTermsTest(unittest.TestCase):
+    """The catalog search also finds a CVE by the component its description names (e.g. IIS listed as Windows)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from tw import catalog
+        self.terms = catalog.search_terms
+
+    def test_component_and_abbreviation(self):
+        r = {"vendor": "Microsoft", "product": "Windows",
+             "description": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network."}
+        self.assertEqual(self.terms(r), "Microsoft Internet Information Services IIS")
+
+    def test_nothing_new_or_generic(self):
+        self.assertEqual(self.terms({"vendor": "JetBrains", "product": "TeamCity",
+                                     "description": "In JetBrains TeamCity before 2023.05.4 authentication bypass leading to RCE was possible."}), "")
+        self.assertEqual(self.terms({"vendor": "Microsoft", "product": "Windows",
+                                     "description": "Windows Kernel Elevation of Privilege Vulnerability"}), "")

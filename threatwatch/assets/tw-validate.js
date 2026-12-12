@@ -71,7 +71,7 @@
     return idx.items.filter(function (r) {
       var o = row(r);
       if (toks.length) {
-        var hay = (o.cve + " " + o.vendor + " " + o.product).toLowerCase().replace(/[_:]+/g, " ");
+        var hay = (o.cve + " " + o.vendor + " " + o.product + " " + (o.aka || "")).toLowerCase().replace(/[_:]+/g, " ");
         for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) < 0) return false;
       }
       if (tierSel === "tracked" ? !TRACKED[o.tier] : tierSel && o.tier !== tierSel) return false;
@@ -169,7 +169,8 @@
         el("td", null, [cb]),
         el("td", null, [a, window.TWInv ? window.TWInv.button(o.cve, { from: "validate", ref: o.cve, compact: true }) : null]),
         el("td", null, [tierChip(o.tier)]),
-        el("td", { text: [o.vendor, o.product].filter(Boolean).join(" ") || "Unknown" }),
+        el("td", null, [[o.vendor, o.product].filter(Boolean).join(" ") || "Unknown",
+          o.aka ? el("span", { cls: "vv-aka", text: o.aka }) : null]),   // component named in the description, e.g. IIS
         el("td", { text: o.cvss != null ? o.cvss + " " + (o.severity || "") : "Not scored" }),
         el("td", { text: e ? pct(e.percentile) : "Unknown" }),
         el("td", null, [el("span", { cls: "chips" }, [
