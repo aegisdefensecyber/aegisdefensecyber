@@ -8,9 +8,15 @@
 .filters label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .filters label.chk { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 14px; color: var(--text); }
 .filters input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--corp); }
-#vv-results td, #vv-results th { white-space: nowrap; }
-#vv-results td:nth-child(4) { white-space: normal; min-width: 200px; }   /* vendor / product */
-#vv-results td:nth-child(7) { white-space: normal; min-width: 230px; }   /* evidence chips */
+/* every column fits inside the table: long text wraps instead of pushing Published off the edge */
+#vv-results td, #vv-results th { white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+#vv-results th { white-space: normal; }
+#vv-results td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }   /* vendor / product */
+#vv-results td:nth-child(5) { white-space: normal; }                            /* CVSS: score, then severity */
+#vv-results td:nth-child(7) { white-space: normal; }                            /* evidence chips wrap */
+#vv-results td:nth-child(7) .chip { display: inline-block; margin: 0 4px 4px 0; }
+#vv-results td:first-child, #vv-results th:first-child { width: 1%; }
+@media (max-width: 1400px) { #vv-results { font-size: 13px; } #vv-results td, #vv-results th { padding-left: 6px; padding-right: 6px; } }
 #vv-results a { font-family: var(--mono); }
 .vv-pager { display: flex; gap: 8px; align-items: center; margin: 12px 0 36px; flex-wrap: wrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
