@@ -15,14 +15,14 @@
 <script src="assets/tw-investigate.js?v=1" defer></script>
 <link rel="stylesheet" href="assets/tw-map.css?v=20261126f">
 <script src="assets/tw-cvelist.js?v=1" defer></script>
-<script src="assets/tw-map.js?v=20261203a" defer></script>
+<script src="assets/tw-map.js?v=20261212a" defer></script>
 <link rel="stylesheet" href="assets/tw-hunt.css?v=1">
 <script src="assets/tw-precedent.js?v=1" defer></script>
 <script src="assets/tw-hunt.js?v=2" defer></script>
-<link rel="stylesheet" href="../ui/ui.css?v=21b6">
+<link rel="stylesheet" href="../ui/ui.css?v=21b7">
 <script src="../ui/ui-theme.js?v=21b6"></script>
 <script src="../ui/ui-core.js?v=21b6" defer></script>
-<script src="../ui/ui-ws.js?v=21b6" defer></script>
+<script src="../ui/ui-ws.js?v=21b7" defer></script>
 </head>
 <body class="wide" data-page="map" data-drawer>
 <a class="skip" href="#main">Skip to the explorer</a>
@@ -62,12 +62,9 @@
     <label class="chk"><input type="checkbox" id="f-exposure" checked> Include possible exposure</label>
     <button type="button" class="btn secondary" id="f-reset">Reset</button>
   </form></div></div>
-  <div class="ws no-r"><aside class="ws-l" id="ws-l" aria-label="Assessment" aria-live="polite"><div class="ws-ph"><span class="ws-k">Understand</span><h2>What we know</h2><span class="ws-hint">Select a node in the graph</span></div><aside id="details" class="details" aria-live="polite" aria-labelledby="details-title">
-      <h2 id="details-title">Details</h2>
-      <p class="muted">Select a node to see connected records, evidence, observation dates and why each relationship exists.</p>
-    </aside></aside><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-tabs" role="tablist" aria-label="Workspace views"><button type="button" role="tab" class="ws-tab" data-pane="ws-c" aria-controls="ws-c" aria-selected="true" tabindex="0">Relationship graph</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-actors" aria-controls="ws-p-actors" aria-selected="false" tabindex="-1">Threat actors</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-hunt" aria-controls="ws-p-hunt" aria-selected="false" tabindex="-1">Threat hunting</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-inv" aria-controls="ws-p-inv" aria-selected="false" tabindex="-1">Investigation path</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-table" aria-controls="ws-p-table" aria-selected="false" tabindex="-1">Table view and sources</button></div><div class="ws-pane" id="ws-c" role="tabpanel" aria-label="Relationship graph"><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat relationship graph</h2><div id="ws-c-tools"></div></div><div id="dataset-banner" role="status"></div><figure class="graph-wrap" aria-labelledby="graph-cap">
+  <div class="ws no-l no-r"><section class="ws-c" id="ws-cwrap" aria-label="Workspace"><div class="ws-tabs" role="tablist" aria-label="Workspace views"><button type="button" role="tab" class="ws-tab" data-pane="ws-c" aria-controls="ws-c" aria-selected="true" tabindex="0">Relationship graph</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-actors" aria-controls="ws-p-actors" aria-selected="false" tabindex="-1">Threat actors</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-hunt" aria-controls="ws-p-hunt" aria-selected="false" tabindex="-1">Threat hunting</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-inv" aria-controls="ws-p-inv" aria-selected="false" tabindex="-1">Investigation path</button><button type="button" role="tab" class="ws-tab" data-pane="ws-p-table" aria-controls="ws-p-table" aria-selected="false" tabindex="-1">Table view and sources</button></div><div class="ws-pane" id="ws-c" role="tabpanel" aria-label="Relationship graph"><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat relationship graph</h2><div id="ws-c-tools"></div></div><div id="dataset-banner" role="status"></div><figure class="graph-wrap" aria-labelledby="graph-cap">
       <figcaption id="graph-cap" class="sr-only">Relationship graph. Use Tab to move between nodes and Enter to pin details. A table listing the same relationships follows for screen readers.</figcaption>
-      <p class="graph-hint">Columns run left to right: technique, threat actor, campaign, CVE, indicator of compromise, industry. Point at any box to light up its full chain; click to pin it and see details.</p>
+      <p class="graph-hint">Columns run left to right: technique, threat actor, campaign, CVE, indicator of compromise, industry. Point at any box to light up its full chain; click it to show what we know below the graph.</p>
       <svg id="graph" role="group" aria-label="Threat relationship graph"></svg>
       <div class="legend" aria-label="Legend">
         <span><i class="lg solid"></i> Observed / attributed</span>
@@ -75,7 +72,9 @@
         <span><i class="lg thick"></i> High confidence</span>
         <span>Links that skip a column appear when you point at a box</span>
       </div>
-    </figure></div><div class="ws-pane" id="ws-p-actors" role="tabpanel" aria-label="Threat actors" hidden><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat actors</h2></div><p class="ws-src">Select an actor to narrow the relationship graph to it.</p><div data-w="actors" data-limit="60" data-head="none"></div></div><div class="ws-pane" id="ws-p-hunt" role="tabpanel" aria-label="Threat hunting" hidden><details id="hunt-search" class="hunt-search" open>
+    </figure><section id="map-detail" class="map-detail" hidden aria-label="What we know about the selected item"><p class="ws-k">What we know</p><aside id="details" class="details" aria-live="polite" aria-labelledby="details-title">
+      <h2 id="details-title">Details</h2>
+    </aside></section></div><div class="ws-pane" id="ws-p-actors" role="tabpanel" aria-label="Threat actors" hidden><div class="ws-ph"><span class="ws-k">Explore</span><h2>Threat actors</h2></div><p class="ws-src">Select an actor to narrow the relationship graph to it.</p><div data-w="actors" data-limit="60" data-head="none"></div></div><div class="ws-pane" id="ws-p-hunt" role="tabpanel" aria-label="Threat hunting" hidden><details id="hunt-search" class="hunt-search" open>
     <summary>Threat hunt search: CVE, actor or malware, ATT&amp;CK technique, process, command line, event ID, log source, OS or tactic</summary>
     <form id="hs-form" class="hs-form" role="search" aria-label="Threat hunt search">
       <label class="hs-q">Search<input type="search" id="hs-q" autocomplete="off" maxlength="80" placeholder="e.g. CVE-2021-44228, APT29, Emotet, T1059.001, powershell.exe, -enc, 4688, Sysmon, Okta, Persistence"></label>

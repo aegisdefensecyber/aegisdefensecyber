@@ -415,19 +415,24 @@
     selected = selected === id ? null : id;
     render();
     if (!selected) clearDetails();
+    else { var md = $("map-detail") || $("details"); if (md.scrollIntoView) md.scrollIntoView({ behavior: "smooth", block: "start" }); }
     if (keepFocus) {
       var nodes = $("graph").querySelectorAll(".node");
       for (var i = 0; i < nodes.length; i++) if (nodes[i].getAttribute("aria-label").indexOf(byId[id].label + ".") >= 0) { nodes[i].focus(); break; }
     }
   }
 
+  // "What we know" only appears, below the graph, once a node is selected
+  function showDetails(on) { var md = $("map-detail"); if (md) md.hidden = !on; }
   function clearDetails() {
+    showDetails(false);
     var d = $("details"); d.textContent = "";
     d.appendChild(el("h2", { id: "details-title", text: "Details" }));
     d.appendChild(el("p", { cls: "muted", text: "Select a node to see connected records, evidence, observation dates and why each relationship exists." }));
   }
 
   function renderDetails(id, edges) {
+    showDetails(true);
     var n = byId[id], d = $("details"); d.textContent = "";
     d.appendChild(el("h2", { id: "details-title", text: n.label }));
     d.appendChild(el("p", { cls: "muted", text: n.type === "ioc" ? "Indicator of compromise" : n.type.charAt(0).toUpperCase() + n.type.slice(1) }));

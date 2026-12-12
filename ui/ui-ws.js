@@ -862,13 +862,8 @@
 
   /* ---------------- Investigation Center (Threat Map + Threat Actors + Threat Hunting) ---------------- */
   P.map = function () {
-    var tools = $("ws-c-tools"), wrap = host;
-    var fit = h("button", { type: "button", cls: "ax-act sm", "aria-pressed": "true", text: "Actual size" });
+    /* the graph always fits the width of the workspace; "What we know" appears below it when a node is selected */
     host.classList.add("graph-fit");
-    fit.addEventListener("click", function () { var on = host.classList.toggle("graph-fit"); fit.setAttribute("aria-pressed", String(on)); fit.textContent = on ? "Actual size" : "Fit to width"; });
-    var exp = h("button", { type: "button", cls: "ax-act sm", "aria-pressed": "false", text: "Hide What we know" });
-    exp.addEventListener("click", function () { var on = wrap.classList.toggle("ws-expanded"); exp.setAttribute("aria-pressed", String(on)); exp.textContent = on ? "Show What we know" : "Hide What we know"; window.dispatchEvent(new Event("resize")); });
-    if (tools) { tools.appendChild(fit); tools.appendChild(exp); }
     /* actors tab drives the graph filter: select an actor, the graph narrows to it */
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest(".ws-pane .ax-actor-n");
