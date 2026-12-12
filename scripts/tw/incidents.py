@@ -32,6 +32,7 @@ import html
 import io
 import json
 import re
+import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -1152,6 +1153,84 @@ def _story_key(title: str) -> str:
     return " ".join(words[:7])
 
 
+_GENERIC = {"data", "breach", "breaches", "cyber", "cyberattack", "cyberattacks", "attack", "attacks", "hackers", "hacker",
+            "hacked", "hack", "ransomware", "security", "government", "police", "minister", "ministry", "national",
+            "federal", "state", "council", "city", "county", "university", "hospital", "bank", "group", "company",
+            "customers", "passengers", "patients", "users", "million", "thousands", "report", "reports", "new",
+            "warning", "warns", "alert", "update", "breaking", "exclusive", "news", "today", "week", "how", "why",
+            "what", "who", "this", "that", "these", "after", "amid", "over", "says", "said", "confirms", "confirmed",
+            "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+            "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+            "europe", "european", "america", "american", "africa", "asia", "global", "world", "international",
+            "microsoft", "google", "apple", "amazon", "meta", "windows", "android", "ios", "chrome", "linux", "cisco",
+            "fortinet", "ivanti", "oracle", "ai", "chatgpt", "openai", "dark", "web", "leak", "leaked", "scam",
+            "scams", "fraud", "phishing", "malware", "trojan", "spyware", "botnet", "outage", "ddos", "zero", "day"}
+
+
+def _names(title: str) -> set[str]:
+    """Distinctive capitalised names in a headline (organisations, places, groups), lower-cased."""
+    out = set()
+    for w in re.findall(r"\b[A-Z][\w&'’.-]{3,}", title):
+        k = unicodedata.normalize("NFKD", w.strip(".'’")).encode("ascii", "ignore").decode().lower()
+        if k not in _GENERIC and k not in _STOP and not k.isdigit() and k.upper() not in geo.NAMES and \
+                k.title() not in geo.NAMES.values():
+            out.add(k)
+    return out
+
+
+# Headlines that discuss cyber security rather than report a specific incident: newsletters, roundups,
+# statistics, advice, analysis and opinion. Kept as leads in the store, not counted as incidents.
+_COMMENTARY = re.compile(
+    r"\b(?:bulletin|newsletter|roundup|round-up|recap|week in review|weekly|podcast|webinar|webcast|episode|"
+    r"lessons?|how to|tips?\b|guide|explained|explainer|what we know|what to know|q&a|interview|opinion|op-ed|"
+    r"analysis|deep dive|report finds|survey|study|research shows|statistics|stats|trends?|forecast|"
+    r"predictions?|outlook for|market|funding|raises \$|acquires|acquisition|launches|partnership|award|"
+    r"best practices|checklist|why\b|should\b|could\b|would\b|up \d+%|down \d+%|\d+% of)", re.I)
+
+
+def is_commentary(r: dict) -> bool:
+    """A news or outlet item whose headline is commentary rather than an incident report."""
+    return set(r.get("datasets") or []) <= {"news", "directory"} and bool(_COMMENTARY.search(r.get("title") or ""))
+
+
+def _cluster_news(rows: list[dict], days: int = 4, max_df: int = 15) -> list[dict]:
+    """News and outlet reports without a named victim that name the same organisation within `days` of each
+    other describe one event: keep the earliest report and count the rest as further coverage. A name that
+    appears in more than `max_df` reports of the month is too common to identify one event."""
+    news = [r for r in rows if not r.get("victim") and set(r.get("datasets") or []) <= {"news", "directory"}]
+    other = [r for r in rows if r not in news]
+    df = Counter(n for r in news for n in _names(r.get("title") or ""))
+
+    def day(r):
+        d = r.get("date") or ""
+        return date.fromisoformat(d) if len(d) >= 10 else None
+    # Star clustering: a report joins a group only if it shares a distinctive name with the group's FIRST
+    # report and falls within `days` of it, so unrelated stories never chain together.
+    groups: dict[int, list[dict]] = {}
+    seeds: list[tuple[int, set[str], date | None]] = []
+    for r in sorted(news, key=lambda r: (r.get("date") or "", r["id"])):
+        names = {n for n in _names(r.get("title") or "") if df[n] <= max_df}
+        d = day(r)
+        home = None
+        for gid, sn, sd in seeds:
+            if names & sn and d and sd and abs((d - sd).days) <= days:
+                home = gid
+                break
+        if home is None:
+            home = len(seeds)
+            seeds.append((home, names, d))
+            groups[home] = []
+        groups[home].append(r)
+    kept = []
+    for g in groups.values():
+        g.sort(key=lambda r: (r.get("date") or "", r["id"]))
+        first = dict(g[0])
+        if len(g) > 1:
+            first["_reports"] = len(g)
+        kept.append(first)
+    return other + kept
+
+
 def _week(d: str) -> str | None:
     return f"Wk {min(5, (int(d[8:10]) + 6) // 7)}" if len(d) >= 10 else None
 
@@ -1178,7 +1257,7 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
         if d > today_s:  # a feed in a time zone ahead of ours: count it today, never in the future
             r = dict(r, date=today_s)
             d = today_s
-        if len(d) < 7 or d[:7] not in want:
+        if len(d) < 7 or d[:7] not in want or is_commentary(r):
             continue
         # The same news story from several outlets, with no named victim, is one incident (the store merges
         # only records that name the same victim).
@@ -1193,6 +1272,9 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
         added = str(((c.get("kev") or {}).get("dateAdded")) or "")[:7]
         if added in want and c.get("vendor"):
             kev_by_month[added].append((cve, c["vendor"]))
+
+    for k in list(by_month):
+        by_month[k] = _cluster_news(by_month[k])
 
     def top(counter: Counter, n: int) -> list[list]:
         return [[k, v] for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
@@ -1241,6 +1323,7 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
                 "actor": r.get("actor"),
                 "status": r.get("status"), "records": r.get("records"), "impact": impacts_of(r),
                 "cves": r.get("cves"), "source": src.get("url"), "publisher": src.get("publisher"),
+                "reports": r.get("_reports"),
             }.items() if v not in (None, [], "")})
         complete = key != keys[0]
         doc = {

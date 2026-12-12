@@ -585,6 +585,7 @@
           LP.appendChild(sec("How to read this", h("ul", { cls: "as-list" }, Object.keys(STATUS).filter(function (k) { return ST[k]; }).map(function (k) {
             return h("li", null, [h("strong", { text: k.charAt(0).toUpperCase() + k.slice(1) + " (" + num(ST[k]) + "): " }), STATUS[k]]);
           }).concat([h("li", { text: "Business impact is the likely impact for the attack type and industry, not a figure reported by the victim. A ransomware leak-site claim counts as extortion and data exposure; disruption only when a report says systems were affected." }),
+            h("li", { text: "One event covered by several outlets is counted once; news commentary, statistics and advice pieces are not counted as incidents." }),
             h("li", { text: "Coverage: ransomware leak-site claims are tracked comprehensively; other attacks come from news and government reporting, so DDoS and hacktivist claims are under-counted. Most incidents are never made public, so no count is complete." }),
             cur.countedNotListed ? h("li", { text: num(cur.countedNotListed) + " incidents come from restricted research data: counted in the charts, not listed." }) : null]))));
           /* centre: charts + incident list */
@@ -612,7 +613,7 @@
           tbl.appendChild(table(["Date", "Victim / incident", "Attack type", "Industry", "Threat actor", "Likely impact", "Source"], evs.slice(0, shown).map(function (e, i) {
             var st = e.status ? e.status.charAt(0).toUpperCase() + e.status.slice(1) : "Reported";
             return { key: e.date + i, cells: [e.date.length >= 10 ? fmtDate(e.date) : mName(e.date, true),
-              [h("span", { text: e.victim || e.title }), h("span", { cls: "ax-sub", text: (e.victim ? e.title + " · " : "") + ((e.countries || []).join(", ") || "Country unknown") })],
+              [h("span", { text: e.victim || e.title }), h("span", { cls: "ax-sub", text: (e.victim ? e.title + " · " : "") + ((e.countries || []).join(", ") || "Country unknown") + (e.reports > 1 ? " · reported by " + e.reports + " outlets" : "") })],
               [h("span", { text: e.type || "Unclassified" }), h("span", { cls: "ax-sub", text: st })], e.sector || "Unknown", e.actor || "Not attributed",
               (e.impact || []).map(function (x) { return SHORT[x] || x; }).join(", ") || "Not established",
               e.source ? h("a", { href: e.source, rel: "noopener noreferrer", target: "_blank", text: e.publisher || "Source" }) : "None"] };

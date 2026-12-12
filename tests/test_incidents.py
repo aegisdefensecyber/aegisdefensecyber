@@ -307,6 +307,15 @@ class Monthly(unittest.TestCase):
         _, d2 = INC.monthly(dup, listable, {}, _d(2026, 12, 12))
         self.assertEqual(d2["2026-12"]["total"], 1)
         self.assertEqual(d2["2026-12"]["events"][0]["date"], "2026-12-12")  # never after today
+        heads = ["Ryanair data breach sees 500,000 passengers' data stolen", "Half a million Ryanair customers hit by data breach",
+                 "Wizz Air, Jet2 and Ryanair passengers hit by data breach", "Nestlé investigating potential cyberattack",
+                 "Nestle confirms data breach after hacking groups claim theft", "Hospital in Ohio diverts ambulances after cyberattack",
+                 "Risky Bulletin: NSA urges immediate PQC transition", "Ransomware attacks up 60%, despite drop in payments"]
+        rs = [INC.make("news", f"n{i}", date_=f"2026-12-{8 + i % 3:02d}", dp="day", title=t, type_="Data breach") for i, t in enumerate(heads)]
+        _, d3 = INC.monthly(rs, listable, {}, _d(2026, 12, 12))
+        ev = {e["title"]: e.get("reports", 1) for e in d3["2026-12"]["events"]}
+        self.assertEqual(d3["2026-12"]["total"], 3)  # Ryanair (3 reports), Nestlé (2), hospital; 2 commentary dropped
+        self.assertEqual(sorted(ev.values()), [1, 2, 3])
         claim = INC.make("ransomware_live", "x", date_="2026-12-04", dp="day", title="Clinic listed on Qilin leak site",
                          sector="Healthcare", type_="Ransomware", status="claimed")
         self.assertEqual(INC.impacts_of(claim), ["Extortion", "Data theft and exposure"])
