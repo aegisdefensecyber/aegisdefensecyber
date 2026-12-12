@@ -118,7 +118,7 @@
   if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   if (!PERSP[setFor].some(function (p) { return p[0] === ctx.persp; })) ctx.persp = "all";
   function renderPersp() {
-    if (!PB || PAGE === "validate") return; /* the catalog has its own filters */
+    if (!PB || PAGE === "validate" || PAGE === "monthly") return; /* the catalog has its own filters */
     clear(PB);
     PB.setAttribute("role", "tablist"); PB.setAttribute("aria-label", "Perspective");
     PERSP[setFor].forEach(function (p) {
@@ -525,96 +525,123 @@
   }
 
   /* ---------------- Monthly Summary ---------------- */
+  /* ---------------- Monthly Summary: every cyber incident recorded in the month ---------------- */
   P.monthly = function () {
-    D.monthly().then(function (idx) {
-      var months = idx.months || [];
-      var def = (location.hash.match(/^#(\d{4}-\d{2})$/) || [])[1] || (months.filter(function (m) { return m.complete; })[0] || months[0] || {}).month;
-      FB.appendChild(chips("month", months.slice(0, 6).map(function (m) { return [m.month, fmtDate(m.month + "-15").replace(/ \d+,/, "") + (m.complete ? "" : " (in progress)")]; }).sort(function (a, b) { return a[0] === def ? -1 : b[0] === def ? 1 : 0; }), "Month"));
+    var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function mName(m, short) { var n = MON[+m.slice(5) - 1] || m; return (short ? n.slice(0, 3) : n) + " " + m.slice(0, 4); }
+    var SHORT = { "Operational disruption": "Operations", "Revenue loss and financial theft": "Revenue / theft", "Extortion": "Extortion", "Data loss or corruption": "Data loss", "Data theft and exposure": "Data exposure", "Supply-chain disruption": "Supply chain", "Safety and physical damage": "Safety" };
+    var STATUS = { confirmed: "Confirmed by the victim or an authority", reported: "Publicly reported, not independently confirmed", claimed: "Claimed by the attacker (for example a ransomware leak-site post)", attributed: "Campaign with published attribution" };
+    Promise.all([AX.opt("threatwatch/data/incidents/monthly/index.json", null), AX.opt("global-intelligence/data/cyber-events.json", { events: [] })]).then(function (r0) {
+      var idx = r0[0], curated = r0[1].events || [];
+      if (!idx || !(idx.months || []).length) {
+        head(CP, "Explore", "Cyber incidents by month");
+        CP.appendChild(empty("The monthly incident data is being built. It appears after the next Incident History update."));
+        return;
+      }
+      var months = idx.months.filter(function (m) { return m.total > 0; });
+      var def = (location.hash.match(/^#(\d{4}-\d{2})$/) || [])[1] || (months[0] || {}).month;
+      FB.appendChild(chips("month", months.map(function (m) { return [m.month, mName(m.month, true) + (m.complete ? "" : " (to date)")]; }), "Month"));
+      FB.appendChild(searchBox("q", "Filter incidents by victim, actor or country"));
       ctx.f.month = ctx.f.month || def;
-      var cache = {};
-      function month(m) { if (!cache[m]) cache[m] = AX.opt("threatwatch/data/monthly/" + m + ".json"); return cache[m]; }
+      var cache = {}, shown = 50;
+      function month(m) { if (!cache[m]) cache[m] = AX.opt("threatwatch/data/incidents/monthly/" + m + ".json", null); return cache[m]; }
       function prevOf(m) { var i = months.map(function (x) { return x.month; }).indexOf(m); return months[i + 1] && months[i + 1].month; }
+      function obj(pairs) { var o = {}; (pairs || []).forEach(function (p) { o[p[0]] = p[1]; }); return o; }
+      function match(e, d, q) {
+        if (q && ((e.victim || "") + " " + e.title + " " + (e.actor || "") + " " + (e.countries || []).join(" ")).toLowerCase().indexOf(q) < 0) return false;
+        if (!d) return true;
+        if (d.k === "type") return e.type === d.v;
+        if (d.k === "sector") return (e.sector || "Unknown") === d.v;
+        if (d.k === "impact") return (e.impact || []).indexOf(d.v) >= 0;
+        if (d.k === "country") return (e.countries && e.countries.length ? e.countries : ["Unknown"]).indexOf(d.v) >= 0;
+        if (d.k === "actor") return e.actor === d.v;
+        if (d.k === "status") return e.status === d.v;
+        if (d.k === "week") return e.date.length >= 10 && "Wk " + Math.min(5, Math.ceil(+e.date.slice(8, 10) / 7)) === d.v;
+        return true;
+      }
       function draw() {
         var m = ctx.f.month, pm = prevOf(m);
         Promise.all([month(m), pm ? month(pm) : Promise.resolve(null)]).then(function (r) {
           var cur = r[0], prev = r[1];
-          if (!cur) { head(CP, "Explore", "Monthly analysis"); CP.appendChild(empty("This month could not be loaded.")); return; }
-          var pv = {}; ((prev && prev.metrics) || []).forEach(function (x) { pv[x.id] = x.value; });
-          var base = (cur.events || []).filter(function (e) {
-            if (ctx.persp === "priority") return (e.epssPercentile || 0) >= 0.9;
-            if (ctx.persp === "cyber") return /^known$/i.test(e.ransomware || "");
-            return true;
-          });
-          var d = ctx.f.d;
-          var evs = base.filter(function (e) {
-            if (!d) return true;
-            if (d.k === "ransomware") return /^known$/i.test(e.ransomware || "") === (d.v === "Known") && (d.v !== "Unknown" || !/^known$/i.test(e.ransomware || ""));
-            if (d.k === "epss90") return (e.epssPercentile || 0) >= 0.9;
-            if (d.k === "vendor") return e.vendor === d.v;
-            if (d.k === "week") return "Wk " + Math.min(5, Math.ceil(+e.date.slice(8) / 7)) === d.v;
-            return true;
-          });
-          /* left */
-          head(LP, "Understand", "Strategic assessment · " + fmtDate(m + "-15").replace(/ \d+,/, ""));
-          var s0 = (cur.report && cur.report.sections || [])[0];
-          var ps = s0 ? s0.blocks.filter(function (b) { return b.type === "p"; }).slice(0, 2) : [];
-          ps.forEach(function (b, i) { LP.appendChild(h("p", { cls: i ? "" : "as-lede" }, AX.rich(b.text))); });
-          var deltas = (cur.metrics || []).filter(function (x) { return pv[x.id] != null && typeof x.value === "number"; }).map(function (x) {
-            var d = x.value - pv[x.id]; return h("li", null, [h("strong", { text: x.label + ": " }), x.value + " (" + (d > 0 ? "+" : "") + d + " vs " + pm + ")"]);
-          });
-          LP.appendChild(sec("Changes from the previous month", deltas.length ? h("ul", { cls: "as-list" }, deltas) : h("p", { cls: "muted", text: "No previous month to compare." })));
-          var vend = count(evs, function (e) { return e.vendor; }), topV = Object.keys(vend).sort(function (a, b) { return vend[b] - vend[a]; }).slice(0, 3);
-          LP.appendChild(sec("Strategic implications", h("p", { text: topV.length ? "Exploitation concentrated on " + topV.map(function (v) { return v + " (" + vend[v] + ")"; }).join(", ") + ". Prioritise exposure reviews for these vendors' internet-facing products." : "Not established for this view." })));
-          LP.appendChild(sec("Recommended priorities", h("ol", { cls: "as-list" }, [
-            h("li", { text: "Close every " + fmtDate(m + "-15").replace(/ \d+,/, "") + " KEV entry still open in your estate." }),
-            h("li", { text: "Review CVEs with EPSS above the 95th percentile among the month's entries." }),
-            h("li", { text: "Track the vendors above in the Alerts page watchlist." })
-          ])));
-          LP.appendChild(h("p", { cls: "ws-src", text: cur.notice || "" }));
-          /* centre */
-          head(CP, "Explore", "Charts and trends");
-          if (needGate(CP)) return;
-          CP.appendChild(perspNote() || h("span"));
-          var dk = ctx.f.d ? ctx.f.d.k : null, dvv = ctx.f.d ? ctx.f.d.v : null;
+          if (!cur) { head(CP, "Explore", "Cyber incidents by month"); CP.appendChild(empty("This month could not be loaded.")); return; }
+          var d = ctx.f.d, q = ctx.f.q || "", dk = d ? d.k : null, dvv = d ? d.v : null;
+          var evs = (cur.events || []).filter(function (e) { return match(e, d, q); });
+          var T = obj(cur.byType), S = obj(cur.bySector), I = obj(cur.byImpact), C = obj(cur.byCountry), A = obj(cur.byActor), ST = obj(cur.byStatus);
+          var top = function (o) { return Object.keys(o).filter(function (k) { return k !== "Unknown"; }).sort(function (a, b) { return o[b] - o[a]; })[0]; };
+          var cur_ = curated.filter(function (e) { return e.date.slice(0, 7) === m; });
+          /* left: assessment */
+          head(LP, "Understand", mName(m) + (cur.complete ? "" : " (month to date)"));
+          var nC = Object.keys(C).filter(function (k) { return k !== "Unknown"; }).length;
+          LP.appendChild(h("p", { cls: "as-lede" }, [h("strong", { text: num(cur.total) + " cyber incidents" }), " recorded worldwide" + (nC ? " across " + nC + " countries" : "") + ". " +
+            (top(T) ? "Most common attack: " + top(T) + " (" + num(T[top(T)]) + "). " : "") + (top(S) ? "Most affected industry: " + top(S) + " (" + num(S[top(S)]) + "). " : "") +
+            (top(A) ? "Most active threat actor: " + top(A) + " (" + num(A[top(A)]) + ")." : "")]));
+          if (prev) {
+            var dlt = cur.total - prev.total;
+            LP.appendChild(h("p", { cls: "muted", text: (cur.complete ? "" : "So far, ") + (dlt >= 0 ? "+" : "") + num(dlt) + " incidents compared with " + mName(pm) + " (" + num(prev.total) + ")." }));
+          }
+          LP.appendChild(sec("Business impact", h("ul", { cls: "as-list" }, Object.keys(idx.impacts || {}).map(function (k) {
+            return h("li", null, [h("strong", { text: k + (I[k] ? " (" + num(I[k]) + ")" : "") + ": " }), idx.impacts[k]]);
+          }).concat([h("li", { cls: "muted", text: idx.impactNote || "" })]))));
+          LP.appendChild(sec("How to read this", h("ul", { cls: "as-list" }, Object.keys(STATUS).filter(function (k) { return ST[k]; }).map(function (k) {
+            return h("li", null, [h("strong", { text: k.charAt(0).toUpperCase() + k.slice(1) + " (" + num(ST[k]) + "): " }), STATUS[k]]);
+          }).concat([h("li", { text: "Business impact is the likely impact for the attack type and industry, not a figure reported by the victim." }),
+            cur.countedNotListed ? h("li", { text: num(cur.countedNotListed) + " incidents come from restricted research data: counted in the charts, not listed." }) : null]))));
+          /* centre: charts + incident list */
+          head(CP, "Explore", "Cyber incidents · " + mName(m));
           var g = h("div", { cls: "ch-grid" });
-          var ms = months.slice().reverse();
-          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV additions by month · select a month to open it" }), AX.bars(ms.map(function (x) { return x.kevAdded; }), ms.map(function (x) { return x.month.slice(5) + (x.complete ? "" : "*"); }),
-            { label: "KEV additions by month", active: ms.map(function (x) { return x.month; }).indexOf(m), onClick: function (i) { setF("month", ms[i].month); } })]));
-          var wk = {}; base.forEach(function (e) { var d = +e.date.slice(8); var k = "Wk " + Math.min(5, Math.ceil(d / 7)); wk[k] = (wk[k] || 0) + 1; });
-          var wks = ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"];
-          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "KEV additions per week · select a week to list them" }), AX.bars(wks.map(function (k) { return wk[k] || 0; }), wks,
-            { label: "KEV additions per week", active: dk === "week" ? wks.indexOf(dvv) : -1, onClick: function (i) { setDrill("week", wks[i], wks[i] + " of the month"); } })]));
+          var ms = idx.months.slice().reverse();
+          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "Incidents by month · select a month" }), AX.bars(ms.map(function (x) { return x.total; }), ms.map(function (x) { return x.month.slice(5) + (x.complete ? "" : "*"); }),
+            { label: "Cyber incidents by month", active: ms.map(function (x) { return x.month; }).indexOf(m), onClick: function (i) { if (ms[i].total) setF("month", ms[i].month); } })]));
+          var W = obj(cur.byWeek), wks = ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"];
+          g.appendChild(h("figure", { cls: "ch" }, [h("figcaption", { text: "Incidents per week · select a week" }), AX.bars(wks.map(function (k) { return W[k] || 0; }), wks,
+            { label: "Incidents per week", active: dk === "week" ? wks.indexOf(dvv) : -1, onClick: function (i) { setDrill("week", wks[i], wks[i] + " of the month"); } })]));
           CP.appendChild(g);
-          var vend2 = count(base, function (e) { return e.vendor; });
-          var rw = count(base, function (e) { return /^known$/i.test(e.ransomware || "") ? "Known" : "Unknown"; });
-          CP.appendChild(h("div", { cls: "ch-grid" }, [h("figure", { cls: "ch", id: "mo-vendors" }, [h("figcaption", { text: "Vendor distribution · select a vendor" }), bars(vend2, { max: 8, onClick: function (k) { setDrill("vendor", k, "Vendor: " + k); }, active: dk === "vendor" ? dvv : null })]),
-            h("figure", { cls: "ch" }, [h("figcaption", { text: "Known ransomware use · select to filter" }), bars(rw, { onClick: function (k) { setDrill("ransomware", k, "Ransomware use: " + k); }, active: dk === "ransomware" ? dvv : null })])]));
+          function fig(title, o, k, label, max) {
+            return h("figure", { cls: "ch" }, [h("figcaption", { text: title }), bars(o, { max: max || 8, onClick: k ? function (v) { setDrill(k, v, label + ": " + v); } : null, active: dk === k ? dvv : null })]);
+          }
+          var V = {}; (cur.vendors || []).forEach(function (v) { V[v[0]] = v[1]; });
+          CP.appendChild(h("div", { cls: "ch-grid" }, [fig("Type of attack · select to list", T, "type", "Attack type"), fig("Industries impacted · select to list", S, "sector", "Industry")]));
+          CP.appendChild(h("div", { cls: "ch-grid" }, [fig("Likely business impact · select to list", I, "impact", "Business impact"),
+            h("figure", { cls: "ch" }, [h("figcaption", { text: "Top vendors: products exploited this month" }), Object.keys(V).length ? bars(V, { max: 8 }) : h("p", { cls: "muted", text: "No vendor-linked exploitation recorded." }),
+              h("p", { cls: "ws-src", text: "Counts CISA KEV additions this month plus incidents naming a CVE in the vendor's product." })])]));
+          CP.appendChild(h("div", { cls: "ch-grid" }, [fig("Countries · select to list", C, "country", "Country"), fig("Most active threat actors · select to list", A, "actor", "Threat actor")]));
           var tbl = h("div", { id: "mo-table" });
-          tbl.appendChild(h("h3", { cls: "ws-sub-h", text: (ctx.f.d ? ctx.f.d.label + ": " : "Exploited vulnerabilities this month: ") + evs.length }));
+          tbl.appendChild(h("h3", { cls: "ws-sub-h", text: (d ? d.label + ": " : "All listed incidents: ") + num(evs.length) }));
           if (drillChip()) tbl.appendChild(drillChip());
-          tbl.appendChild(table(["CVE", "Vendor / product", "Added", "EPSS percentile", "Ransomware"], evs.slice().reverse().slice(0, 60).map(function (e) {
-            return { key: e.cve, cells: [h("a", { cls: "mono", href: L.validate(e.cve), text: e.cve, data: { rec: "cve", id: e.cve } }), e.vendor + " " + e.product, fmtDate(e.date), e.epssPercentile != null ? pct(e.epssPercentile) : "Unknown", e.ransomware === "unknown" ? "Unknown" : e.ransomware] };
+          tbl.appendChild(table(["Date", "Victim / incident", "Attack type", "Industry", "Threat actor", "Likely impact", "Source"], evs.slice(0, shown).map(function (e, i) {
+            var st = e.status ? e.status.charAt(0).toUpperCase() + e.status.slice(1) : "Reported";
+            return { key: e.date + i, cells: [e.date.length >= 10 ? fmtDate(e.date) : mName(e.date, true),
+              [h("span", { text: e.victim || e.title }), h("span", { cls: "ax-sub", text: (e.victim ? e.title + " · " : "") + ((e.countries || []).join(", ") || "Country unknown") })],
+              [h("span", { text: e.type || "Unclassified" }), h("span", { cls: "ax-sub", text: st })], e.sector || "Unknown", e.actor || "Not attributed",
+              (e.impact || []).map(function (x) { return SHORT[x] || x; }).join(", ") || "Not established",
+              e.source ? h("a", { href: e.source, rel: "noopener noreferrer", target: "_blank", text: e.publisher || "Source" }) : "None"] };
           })));
+          tbl.appendChild(pager(evs.length, Math.min(shown, evs.length), function () { shown += 50; draw(); }));
+          if (cur.countedNotListed) tbl.appendChild(h("p", { cls: "ws-src", text: num(cur.countedNotListed) + " further incidents from restricted research data are counted above but not listed." }));
           CP.appendChild(tbl);
-          if (ctx.f.d && ctx.f.d.k !== "week" && ctx._scrollTable) { setTimeout(function () { tbl.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30); }
+          if (d && ctx._scrollTable) setTimeout(function () { tbl.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30);
           ctx._scrollTable = false;
-          /* right: every metric opens the matching records */
-          head(RP, "Quantify", "Monthly metrics");
-          var MACT = {
-            kev_added: [function () { if (ctx.f.d) setDrill(ctx.f.d.k, ctx.f.d.v); }, !ctx.f.d],
-            ransomware: [function () { ctx._scrollTable = true; setDrill("ransomware", "Known", "Known ransomware use"); }, isDrill("ransomware", "Known")],
-            epss90: [function () { ctx._scrollTable = true; setDrill("epss90", "90", "EPSS at or above the 90th percentile"); }, isDrill("epss90", "90")],
-            vendors: [function () { AX.showPane("ws-c"); var v = document.getElementById("mo-vendors"); if (v) v.scrollIntoView({ block: "center", behavior: "smooth" }); }, false]
-          };
-          RP.appendChild(stats((cur.metrics || []).slice(0, 9).map(function (x) {
-            var d = pv[x.id] != null && typeof x.value === "number" ? x.value - pv[x.id] : null, a2 = MACT[x.id];
-            return stat(x.label, x.value === null ? null : x.value, d != null ? (d > 0 ? "▲ " : d < 0 ? "▼ " : "") + Math.abs(d) + " vs previous month" : x.source, null, null,
-              a2 ? function () { AX.showPane("ws-c"); a2[0](); } : null, a2 ? a2[1] : false);
-          })));
-          RP.appendChild(h("p", { cls: "ws-src", text: (cur.complete ? "Final" : "In progress") + " · updated " + fmtDate(cur.updatedAt) }));
+          /* right: metrics */
+          head(RP, "Quantify", "Month at a glance");
+          var pT = prev ? obj(prev.byType) : {};
+          function delta(n, p) { return prev ? (n - (p || 0) >= 0 ? "▲ " : "▼ ") + num(Math.abs(n - (p || 0))) + " vs " + mName(pm, true) : null; }
+          function tstat(label, k, cls) { return stat(label, T[k] || 0, delta(T[k] || 0, pT[k]), cls, (T[k] || 0) / Math.max(1, cur.total), function () { ctx._scrollTable = true; setDrill("type", k, "Attack type: " + k); }, isDrill("type", k)); }
+          RP.appendChild(stats([
+            stat("Cyber incidents", cur.total, delta(cur.total, prev && prev.total), null, null, function () { if (d) setDrill(d.k, d.v); }, false),
+            tstat("Ransomware", "Ransomware", "crit"), tstat("Data breaches", "Data breach", "high"), tstat("DDoS", "DDoS", "mod"),
+            tstat("Intrusion / espionage", "Intrusion / espionage", "high"), tstat("Outages", "Outage", null),
+            stat("Countries affected", nC), stat("Records exposed (where reported)", cur.recordsExposed || null),
+            stat("Confirmed incidents", ST.confirmed || 0, "acknowledged by the victim or an authority", "ok", (ST.confirmed || 0) / Math.max(1, cur.total), function () { ctx._scrollTable = true; setDrill("status", "confirmed", "Confirmed incidents"); }, isDrill("status", "confirmed"))
+          ]));
+          RP.appendChild(sec("Notable verified events (AEGIS analysts)", cur_.length ? h("ul", { cls: "as-list" }, cur_.slice(0, 12).map(function (e) {
+            return h("li", null, [h("a", { href: (e.sources[0] || {}).url, rel: "noopener noreferrer", target: "_blank", text: e.title }), h("span", { cls: "muted", text: " · " + fmtDate(e.date) + " · " + e.status })]);
+          })) : h("p", { cls: "muted", text: "None curated for this month yet." })));
+          RP.appendChild(h("p", { cls: "ws-src", text: "Sources: " + (cur.byDataset || []).map(function (x) { return (DSN[x[0]] || x[0]) + " " + num(x[1]); }).join(" · ") + ". Updated " + fmtDate(cur.generatedAt) + "." }));
         });
       }
-      AX.ctx.on(draw); draw();
+      var DSN = { ransomware_live: "Ransomware.live", ransomwatch: "ransomwatch", news: "news feeds", directory: "news outlets", eurepoc: "EuRepoC", csis: "CSIS", vcdb: "VCDB", attack: "MITRE ATT&CK", "import:cedb": "UMD CEDB (restricted)" };
+      AX.ctx.on(function (c, p) { if ("f" in p) shown = 50; draw(); });
+      draw();
     });
   };
 

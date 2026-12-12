@@ -266,3 +266,40 @@ class Directory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Monthly(unittest.TestCase):
+    def test_monthly_counts_lists_and_vendors(self):
+        from datetime import date as _d
+        from tw import incidents as INC
+        pub = INC.make("ransomware_live", "a", date_="2026-12-03", dp="day", title="Acme listed on Akira leak site",
+                       victim="Acme", countries=["US"], sector="Manufacturing", type_="Ransomware", actor="Akira",
+                       status="claimed", sources=[{"publisher": "Ransomware.live", "url": "https://www.ransomware.live/x"}])
+        news = INC.make("news", "b", date_="2026-12-10", dp="day", title="Bank hit by DDoS exploiting CVE-2026-0001",
+                        countries=["FR"], type_="DDoS", sources=[{"publisher": "Feed", "url": "https://example.org/b"}])
+        secret = INC.make("import:cedb", "c", date_="2026-12", dp="month", title="SECRET restricted title",
+                          type_="Data breach", records=500)
+        old = INC.make("news", "d", date_="2025-01-02", dp="day", title="Too old", type_="Outage")
+        cat = {"CVE-2026-0001": {"vendor": "Fortinet"}, "CVE-2026-0002": {"vendor": "Ivanti", "kev": {"dateAdded": "2026-12-05"}}}
+        listable = lambda r: not any(d.startswith("import:") for d in r["datasets"])  # noqa: E731
+        idx, docs = INC.monthly([pub, news, secret, old], listable, cat, _d(2026, 12, 12))
+        self.assertEqual(len(idx["months"]), 12)
+        self.assertEqual(idx["months"][0]["month"], "2026-12")
+        dec = docs["2026-12"]
+        self.assertEqual((dec["total"], dec["listed"], dec["countedNotListed"]), (3, 2, 1))
+        self.assertFalse(dec["complete"])
+        self.assertTrue(docs["2026-11"]["complete"])
+        self.assertEqual(dict(dec["byType"]), {"Ransomware": 1, "DDoS": 1, "Data breach": 1})
+        imp = dict(dec["byImpact"])
+        self.assertEqual(imp["Extortion"], 1)  # ransomware
+        self.assertEqual(imp["Revenue loss and financial theft"], 1)  # DDoS
+        self.assertEqual(imp["Data theft and exposure"], 2)  # ransomware leak post + breach
+        self.assertNotIn("Safety and physical damage", imp)
+        hosp = INC.make("news", "h", date_="2026-12-04", dp="day", title="Hospital ransomware attack forces diversions",
+                        sector="Healthcare", type_="Ransomware")
+        self.assertIn("Safety and physical damage", INC.impacts_of(hosp))
+        self.assertEqual(dict(dec["byWeek"]), {"Wk 1": 1, "Wk 2": 1, "Wk 3": 0, "Wk 4": 0, "Wk 5": 0})
+        self.assertEqual(dec["recordsExposed"], 500)
+        self.assertEqual({v[0]: v[1:] for v in dec["vendors"]}, {"Fortinet": [1, 1, 0], "Ivanti": [1, 0, 1]})
+        self.assertNotIn("SECRET", json.dumps(docs))
+        self.assertNotIn("2025-01", docs)

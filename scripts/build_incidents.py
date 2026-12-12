@@ -475,6 +475,22 @@ def main() -> int:
     pub_changed += _write_if_changed(OUT / "product-history.json", {**meta, "count": len(corr["products"]),
                                                                     "products": corr["products"]})
 
+    # Monthly Summary page: every incident of the last 12 months, by type, industry, country, actor, business
+    # impact and exploited vendor; incidents from restricted datasets counted, not listed.
+    mon_index, mon_docs = I.monthly(counted, listable, catalog, today)
+    mon_dir = OUT / "monthly"
+    for key, doc in mon_docs.items():
+        pub_changed += _write_if_changed(mon_dir / f"{key}.json", {**doc, "generatedAt": iso(now)})
+    for old_f in mon_dir.glob("*.json"):
+        if old_f.stem != "index" and old_f.stem not in mon_docs:
+            old_f.unlink()
+            pub_changed += 1
+    _write_if_changed(mon_dir / "index.json", {**mon_index, "generatedAt": iso(now), "note":
+                      "Cyber incidents recorded by the AEGIS incident store, month by month: ransomware leak-site "
+                      "posts (claims), news and government reports, and research datasets. Business impact is "
+                      "derived from the attack type. Incidents from restricted research datasets are counted, "
+                      "not listed."})
+
     def cnt(key):
         c = Counter()
         for r in records:

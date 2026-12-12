@@ -57,6 +57,20 @@ News and directory items stay `reported` leads (`news-latest.json` in the store)
 curated cyber-event log automatically. Feed text is untrusted input: plain text only, https links only, nothing
 executed.
 
+## Monthly Summary page
+
+`build_incidents.py` also writes `threatwatch/data/incidents/monthly/index.json` and one file per month
+(`YYYY-MM.json`, last 12 months) for `threatwatch/monthly.html`: every incident in the store for the month (after
+de-duplication), counted by attack type, industry, country, threat actor, status, week and likely business impact,
+plus the vendors whose products were exploited (CISA KEV additions that month and CVEs named by the month's
+incidents). Incidents from `full` datasets are listed (up to 2,500 a month); `aggregate` ones are counted only.
+
+Business impact uses seven categories (`IMPACTS` in `scripts/tw/incidents.py`): operational disruption; revenue
+loss and financial theft; extortion; data loss or corruption; data theft and exposure; supply-chain disruption;
+safety and physical damage. Each incident gets every category its attack type, industry and report text point to,
+so the page calls it *likely* impact. Recovery, legal and reputational costs follow almost every incident and are
+noted rather than counted.
+
 ## Where users see it: "Why remediate: attack precedent"
 
 Built by `threatwatch/assets/tw-precedent.js` from the public enrichment and CISA KEV, so every surface says the same:

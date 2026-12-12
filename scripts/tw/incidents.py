@@ -1074,3 +1074,161 @@ def listing_website(page_html: str) -> str | None:
 def looks_like_feed(text: str) -> bool:
     head = (text or "")[:2000].lower()
     return "<rss" in head or "<feed" in head or "<rdf:rdf" in head
+
+
+# ------------------------------------------------------------------ monthly view (Monthly Summary page)
+# Business impact categories (AEGIS consolidation of common cyberattack business impacts). Each incident gets
+# every category its attack type, industry and report text point to; the page labels them "likely impact".
+IMPACTS = {
+    "Operational disruption": "Systems go offline, staff switch to manual work, backlogs grow or production stops; "
+                              "planned work is delayed while people respond.",
+    "Revenue loss and financial theft": "Orders and payments fail or are delayed, sales are cancelled, or attackers "
+                                        "divert payments, steal funds or make fraudulent purchases.",
+    "Extortion": "Attackers demand payment to restore access, to stop disruption or not to publish stolen data.",
+    "Data loss or corruption": "Business records are deleted, encrypted or altered; staff rebuild records and "
+                               "reconcile transactions.",
+    "Data theft and exposure": "Customer, employee, patient or partner information is exposed, or source code, trade "
+                               "secrets, designs and plans are stolen.",
+    "Supply-chain disruption": "A compromised supplier or service provider interrupts deliveries, payments, logistics "
+                               "or shared systems, upstream or downstream.",
+    "Safety and physical damage": "Disruption to healthcare, industrial control, transport or utilities can endanger "
+                                  "people, damage equipment or interrupt essential services.",
+}
+IMPACT_NOTE = ("Recovery, legal and reputational costs (investigation and restoration, notification duties, "
+               "regulators and litigation, lost customer trust, higher insurance and security spending) follow almost "
+               "every incident, so they are not counted separately.")
+_TYPE_IMPACTS = {
+    "Ransomware": ("Operational disruption", "Extortion", "Data loss or corruption", "Data theft and exposure"),
+    "Outage": ("Operational disruption", "Revenue loss and financial theft"),
+    "DDoS": ("Operational disruption", "Revenue loss and financial theft"),
+    "Data breach": ("Data theft and exposure",),
+    "Fraud / theft": ("Revenue loss and financial theft",),
+    "Intrusion / espionage": ("Data theft and exposure",),
+    "Supply chain": ("Supply-chain disruption", "Operational disruption"),
+    "Error / physical loss": ("Data theft and exposure",),
+}
+_SAFETY_SECTORS = {"Healthcare", "Energy & utilities", "Transportation"}
+_DISRUPTIVE = {"Ransomware", "Outage", "DDoS", "Supply chain"}
+_IMPACT_RX = [
+    (re.compile(r"\bextort|\bransom", re.I), "Extortion"),
+    (re.compile(r"\bwiper\b|\bwiped\b|\bdeleted\b|\bdestroy|\bencrypted\b", re.I), "Data loss or corruption"),
+    (re.compile(r"stole (?:funds|\$)|\bheist\b|fraudulent (?:payment|purchase|transfer)|\bdrained\b|"
+                r"diverted payment", re.I), "Revenue loss and financial theft"),
+    (re.compile(r"trade secret|source code|intellectual property|stolen data|data (?:leak|theft|exposed)", re.I),
+     "Data theft and exposure"),
+    (re.compile(r"supplier|third[- ]party|vendor breach|supply chain|service provider", re.I), "Supply-chain disruption"),
+    (re.compile(r"offline|outage|shut ?down|disrupt|manual operations|paper[- ]only|halted", re.I),
+     "Operational disruption"),
+]
+
+
+def impacts_of(r: dict) -> list[str]:
+    """Likely business impact categories for one incident, in IMPACTS order."""
+    t = r.get("type") or ""
+    got = set(_TYPE_IMPACTS.get(t, ()))
+    text = f"{r.get('title', '')}. {r.get('summary', '')}"
+    for rx, cat in _IMPACT_RX:
+        if rx.search(text):
+            got.add(cat)
+    if r.get("sector") in _SAFETY_SECTORS and (t in _DISRUPTIVE or "Operational disruption" in got):
+        got.add("Safety and physical damage")
+    return [c for c in IMPACTS if c in got]
+
+
+MONTH_LIST_CAP = 2500
+
+
+def _week(d: str) -> str | None:
+    return f"Wk {min(5, (int(d[8:10]) + 6) // 7)}" if len(d) >= 10 else None
+
+
+def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict[str, dict], today: date,
+            months: int = 12) -> tuple[dict, dict[str, dict]]:
+    """Per-month view of every incident in the store for the last `months` months (current month included):
+    counts by attack type, industry, country, threat actor, business impact and week, the technology vendors
+    whose products were exploited (CISA KEV additions that month and CVEs named by the month's incidents), and
+    the listable incidents themselves. Records from restricted datasets are counted, never listed.
+    Returns (index, {"YYYY-MM": month document})."""
+    first = date(today.year, today.month, 1)
+    keys = []
+    y, m = first.year, first.month
+    for _ in range(months):
+        keys.append(f"{y:04d}-{m:02d}")
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    want = set(keys)
+    by_month: dict[str, list[dict]] = defaultdict(list)
+    for r in records:
+        d = r.get("date") or ""
+        if len(d) >= 7 and d[:7] in want:
+            by_month[d[:7]].append(r)
+    kev_by_month: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for cve, c in catalog.items():
+        added = str(((c.get("kev") or {}).get("dateAdded")) or "")[:7]
+        if added in want and c.get("vendor"):
+            kev_by_month[added].append((cve, c["vendor"]))
+
+    def top(counter: Counter, n: int) -> list[list]:
+        return [[k, v] for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
+
+    docs: dict[str, dict] = {}
+    index_months = []
+    for key in keys:
+        rows = by_month.get(key, [])
+        types, sectors, countries, actors, impact, status, weeks, dsets = (Counter() for _ in range(8))
+        exposed = 0
+        vend: dict[str, dict] = {}
+        for r in rows:
+            t = r.get("type") or "Unclassified"
+            types[t] += 1
+            sectors[r.get("sector") or "Unknown"] += 1
+            for c in r.get("countries") or ["Unknown"]:
+                countries[geo.NAMES.get(c, c)] += 1
+            if r.get("actor"):
+                actors[r["actor"]] += 1
+            for cat in impacts_of(r) or ["Not established"]:
+                impact[cat] += 1
+            status[r.get("status") or "reported"] += 1
+            w = _week(r.get("date") or "")
+            if w:
+                weeks[w] += 1
+            for ds in r.get("datasets") or []:
+                dsets[ds] += 1
+            if isinstance(r.get("records"), int):
+                exposed += r["records"]
+            for cve in r.get("cves") or []:
+                v = (catalog.get(cve) or {}).get("vendor")
+                if v:
+                    e = vend.setdefault(v, {"incidents": set(), "kev": set()})
+                    e["incidents"].add(r["id"])
+        for cve, v in kev_by_month.get(key, []):
+            vend.setdefault(v, {"incidents": set(), "kev": set()})["kev"].add(cve)
+        vendors = sorted(([v, len(e["incidents"]) + len(e["kev"]), len(e["incidents"]), len(e["kev"])]
+                          for v, e in vend.items()), key=lambda x: (-x[1], x[0]))[:20]
+        listed = sorted((r for r in rows if listable(r)), key=lambda r: (r.get("date") or "", r["id"]), reverse=True)
+        events = []
+        for r in listed[:MONTH_LIST_CAP]:
+            src = (r.get("sources") or [{}])[0]
+            events.append({k: v for k, v in {
+                "date": r.get("date"), "title": r.get("title"), "victim": r.get("victim"), "type": r.get("type"),
+                "sector": r.get("sector"), "countries": [geo.NAMES.get(c, c) for c in r.get("countries") or []],
+                "actor": r.get("actor"),
+                "status": r.get("status"), "records": r.get("records"), "impact": impacts_of(r),
+                "cves": r.get("cves"), "source": src.get("url"), "publisher": src.get("publisher"),
+            }.items() if v not in (None, [], "")})
+        complete = key != keys[0]
+        doc = {
+            "schemaVersion": SCHEMA_VERSION, "month": key, "complete": complete,
+            "total": len(rows), "listed": len(events), "listedAvailable": len(listed),
+            "countedNotListed": len(rows) - len(listed),
+            "byType": top(types, 20), "bySector": top(sectors, 20), "byCountry": top(countries, 30),
+            "byActor": top(actors, 20), "byImpact": top(impact, 12), "impactNote": IMPACT_NOTE, "byStatus": top(status, 6),
+            "byWeek": [[w, weeks.get(w, 0)] for w in ("Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5")],
+            "byDataset": top(dsets, 20), "recordsExposed": exposed or None,
+            "vendors": vendors, "kevAdded": len(kev_by_month.get(key, [])),
+            "events": events,
+        }
+        docs[key] = doc
+        index_months.append({"month": key, "complete": complete, "total": len(rows), "listed": len(events),
+                             "byType": dict(types)})
+    index = {"schemaVersion": SCHEMA_VERSION, "months": index_months, "impacts": IMPACTS, "impactNote": IMPACT_NOTE}
+    return index, docs
