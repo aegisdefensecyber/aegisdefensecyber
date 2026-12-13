@@ -836,3 +836,7 @@ html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
 .ws-tabs .btn-print:hover { border-color: var(--ax-accent); }
 /* the statistics column always scrolls on its own */
 @media (min-width: 1021px) { .ws > .ws-r { overflow-y: auto !important; min-height: 0; } }
+/* Daily brief: the "Last updated / title / Current" header box is not shown; only notices (if any) remain */
+.pg[data-ws="brief"] .brief-head { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; }
+.pg[data-ws="brief"] .brief-head > :not(#notices) { display: none !important; }
+.pg[data-ws="brief"] #notices:not(:empty) { margin: 0 0 12px; }
