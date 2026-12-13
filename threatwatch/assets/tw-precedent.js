@@ -73,6 +73,11 @@
     var parts = ["Remediation justification for " + subject + "."];
     var c = cveLines(a), t = typeLines(a);
     if (c.length) parts.push("This vulnerability has been used in attacks: " + c.join(" "));
+    var smp = listed(a, 3);
+    if (smp.length) parts.push((smp.length === 1 ? "Incident: " : "Incidents: ") + smp.map(function (s) {
+      var u = safe(s.url);
+      return s.date + " " + s.title + (known(s.victim) ? " (victim: " + known(s.victim) + ")" : "") + (u ? " <" + u + ">" : "");
+    }).join("; ") + ".");
     else parts.push("No recorded incident names this CVE (most incident reports do not name CVEs, so this is not evidence it is unexploited).");
     if (t.length) parts.push("Its type of vulnerability has a history of exploitation: " + t.join(" "));
     parts.push("Source: AEGIS ThreatWatch incident history" + (asOf ? ", " + asOf : "") + ". A recorded association shows how this vulnerability or its type has been used; it is not proof of compromise in your environment.");
@@ -85,6 +90,10 @@
     (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
+  function host(u) { var m = typeof u === "string" && u.match(/^https:\/\/([^\/?#]+)/i); return m ? m[1].replace(/^www\./i, "") : ""; }
+  // the incidents behind the count, as listed in the public enrichment (restricted datasets are counted, never listed)
+  function known(v) { return typeof v === "string" && v.trim() && !/^(not available|unknown|n\/?a|none|unspecified|undisclosed|-)$/i.test(v.trim()) ? v.trim() : null; }
+  function listed(a, k) { return ((a.history || {}).samples || []).slice(0, k || 3); }
   function safe(u) { return typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : null; }
 
   // opts: {onCve(cve) for in-page navigation of precedent CVEs, examples: max incidents listed}
@@ -98,12 +107,20 @@
     var left = el("div", null, [el("h4", { text: "This CVE" })]);
     if (c.length) {
       left.appendChild(el("ul", { cls: "plain" }, c.map(function (s) { return el("li", { text: s }); })));
-      var smp = ((a.history || {}).samples || []).slice(0, opts.examples || 3);
-      if (smp.length) left.appendChild(el("ul", { cls: "plain prec-inc" }, smp.map(function (s) {
-        var link = safe(s.url) ? el("a", { href: s.url, rel: "noopener noreferrer", target: "_blank", text: s.title }) : document.createTextNode(s.title);
-        return el("li", null, [s.date + " · ", link, el("span", { cls: "muted", text: " · " + [s.type, s.sector, s.status].filter(Boolean).join(" · ") })]);
-      })));
-      if ((a.history || {}).unlisted) left.appendChild(el("p", { cls: "muted", text: a.history.unlisted + " of these incidents come from restricted research data: counted, not listed." }));
+      var smp = listed(a, opts.examples || 3), hist = a.history || {};
+      if (smp.length) {
+        var total = hist.incidents || smp.length;
+        left.appendChild(el("p", { cls: "prec-inc-h", text: total === 1 ? "The incident:" : (smp.length < total ? "Incidents (" + smp.length + " of " + total + " shown):" : "The incidents:") }));
+        left.appendChild(el("ul", { cls: "plain prec-inc" }, smp.map(function (s) {
+          var u = safe(s.url), src = host(u);
+          var link = u ? el("a", { href: u, rel: "noopener noreferrer", target: "_blank", text: s.title, title: "Open the source report" + (src ? " on " + src : "") }) : el("span", { text: s.title });
+          var who = [known(s.victim) ? "Victim: " + known(s.victim) : null, known(s.actor) ? "Actor: " + known(s.actor) : null].filter(Boolean).join(" · ");
+          return el("li", null, [el("span", { text: s.date + " · " }), link,
+            who ? el("span", { cls: "prec-who", text: " · " + who }) : null,
+            el("span", { cls: "muted", text: " · " + [s.type, s.sector, s.status, src ? "source: " + src : (u ? null : "no public link")].filter(Boolean).join(" · ") })]);
+        })));
+      }
+      if (hist.unlisted) left.appendChild(el("p", { cls: "muted", text: hist.unlisted + " of these incidents come from restricted research data: counted, not listed." }));
     } else {
       left.appendChild(el("p", { cls: "muted", text: "No recorded incident names this CVE. Most incident reports do not name CVEs, so this is not evidence it is unexploited." }));
     }
