@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "dns-cdn-web",
+  "watchName": "DNS, CDN & web security",
+  "priority": "ROUTINE",
+  "title": "EPSS alerts for three known ISC BIND denial-of-service flaws; scores unchanged - Threat Intelligence Update",
+  "headline": "AEGIS raised EPSS alerts for ISC BIND 9 CVE-2025-40775 (EPSS 0.154), CVE-2025-8677 (0.123) and CVE-2025-13878 (0.093). Scores did not change; the CVEs newly entered the watch state. ISC says it is not aware of active exploits of CVE-2025-13878. Keep BIND on current patched releases.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files. All three are remotely triggerable denials of service in named (CVSS 7.5): CVE-2025-13878 (malformed BRID/HHIT records; ISC KB, published 2026-01-21, fixed in 9.18.44, 9.20.18, 9.21.17 and 9.18.44-S1/9.20.18-S1, 'We are not aware of any active exploits', no workarounds), CVE-2025-40775 (invalid TSIG algorithm causes an assertion failure; 9.20.0-9.20.8, 9.21.0-9.21.7 per CNA) and CVE-2025-8677 (malformed DNSKEY records cause CPU exhaustion; 9.18.0-9.18.39, 9.20.0-9.20.13, 9.21.0-9.21.12 per CNA).",
+  "changes": [
+    "2026-12-13 00:13 UTC: EPSS top-10% alerts for CVE-2025-13878, CVE-2025-40775, CVE-2025-8677 (eb637c314365, 7f680d943464, 87b8cb38274f); scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVSS 3.1 7.5 for all three (ISC KB for CVE-2025-13878; ISC CNA via AEGIS records for the others)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction."
+    ],
+    [
+      "Potential impact",
+      "named crash or CPU exhaustion: DNS outage for resolvers and authoritative servers."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; ISC: 'not aware of any active exploits' (CVE-2025-13878)."
+    ],
+    [
+      "Successful compromise",
+      "Not applicable (denial of service); none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2025-40775 0.154; CVE-2025-8677 0.123; CVE-2025-13878 0.093, 95.6th pct (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2025-13878 fixed in 9.18.44, 9.20.18, 9.21.17 (ISC). The others were fixed in earlier ISC releases (not re-read this run). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "ISC BIND 9 resolvers and authoritative DNS servers",
+      "DNS outage affecting all dependent services"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm BIND is on 9.18.44, 9.20.18 or later in its branch.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "ISC KB pages for CVE-2025-40775 and CVE-2025-8677 were not opened; their affected ranges come from ISC's CNA text in AEGIS records.",
+  "judgment": "Confirmed: known BIND denial-of-service flaws with fixes since 2025-2026. The alerts are an AEGIS coverage artefact; no exploitation is reported.",
+  "sources": [
+    {
+      "title": "ISC KB: CVE-2025-13878",
+      "url": "https://kb.isc.org/docs/cve-2025-13878"
+    },
+    {
+      "title": "NVD CVE-2025-40775",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40775"
+    },
+    {
+      "title": "NVD CVE-2025-8677",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-8677"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-13878",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-13878"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-40775",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-40775"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-8677",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-8677"
+    }
+  ],
+  "alertIds": [
+    "eb637c314365",
+    "7f680d943464",
+    "87b8cb38274f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

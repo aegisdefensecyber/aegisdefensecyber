@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "Linux watch picks up 20 alerts for existing CVEs, including EUVD-flagged vsftpd 2.3.4 backdoor and 2011 Apache Range DoS - Threat Intelligence Update",
+  "headline": "AEGIS raised 20 Linux alerts, all for CVEs already known: ENISA EUVD has flagged the vsftpd 2.3.4 backdoor (CVE-2011-2523) and Apache Range-header DoS (CVE-2011-3192) as exploited since 2026-11-23, and the rest are existing PoC listings and EPSS ranks. No EPSS score changed materially. Remove any vsftpd 2.3.4 or pre-2.2.20 Apache builds.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files (all within 0.001; CVE-2026-6951 moved 0.0089 to 0.0091). Two critical events cite ENISA EUVD exploited flags dated 2026-11-23: CVE-2011-2523, the backdoor in vsftpd 2.3.4 copies downloaded between 2011-06-30 and 2011-07-03 (CVSS 9.8, EPSS 0.977), and CVE-2011-3192, the Apache HTTP Server byterange DoS exploited in August 2011 (EPSS 0.918). Neither is on CISA KEV per AEGIS. The remaining alerts are Linux kernel flaws (ksmbd, sctp, tipc, sunrpc, tls), FreeIPA CVE-2025-4404, Yelp CVE-2025-3155 and simple-git CVE-2026-6951 with unvetted PoC references or top-10% EPSS ranks.",
+  "changes": [
+    "2026-12-13 00:13 UTC: EUVD exploited flags (dated 2026-11-23) newly alerted for CVE-2011-2523 and CVE-2011-3192 (ee3dd4a4285a, 6754e17ae150).",
+    "2026-12-13 00:13 UTC: first PoC alerts for CVE-2011-2523, CVE-2011-3192, CVE-2025-38089, CVE-2025-38561, CVE-2025-39946, CVE-2025-4404, CVE-2026-46316, CVE-2026-52924, CVE-2026-52993, CVE-2026-64564, CVE-2026-6951 (existing references, newly in watch state).",
+    "2026-12-13 00:13 UTC: EPSS top-10% alerts for CVE-2011-2523, CVE-2025-21759, CVE-2025-22037, CVE-2025-3155, CVE-2025-37924, CVE-2025-39946, CVE-2026-46242; scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2011-2523 CVSS 3.1 9.8 (NVD; AEGIS record lastModified 2026-06-16). CVE-2011-3192: no CVSS in AEGIS record (lastModified 2026-06-16). Kernel CVEs CVSS 7.5-9.8 (CNA)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2011-2523 and CVE-2011-3192: network, unauthenticated. Kernel flaws vary (remote ksmbd/sctp/tipc; local eventpoll/ipv6)."
+    ],
+    [
+      "Potential impact",
+      "Root shell on port 6200 (vsftpd backdoor); denial of service (Apache Range); kernel crash or possible code execution for the kernel flaws."
+    ],
+    [
+      "Exploitation attempts",
+      "ENISA EUVD flags CVE-2011-2523 and CVE-2011-3192 as exploited (flags dated 2026-11-23). No new reports for the others."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed in sources read."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS for 11 CVEs (e.g. Packet Storm module for CVE-2011-2523); repositories unvetted and not reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None of these CVEs is on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2011-2523 0.977 (99.9th pct); CVE-2011-3192 0.918; CVE-2025-22037 0.696; CVE-2025-37924 0.245 (AEGIS EPSS file 2026-12-12, unchanged from 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "Distribution fixes exist for the kernel CVEs per their CNA records; vsftpd 2.3.4 backdoored copies must be replaced. Specific fixed packages not verified this run. Priority: routine patch cycle; fast-track internet-facing FTP, SMB (ksmbd) and old Apache."
+    ]
+  ],
+  "affected": [
+    [
+      "vsftpd 2.3.4 (backdoored 2011 download)",
+      "Unauthenticated root shell"
+    ],
+    [
+      "Linux servers with ksmbd enabled",
+      "Remote kernel crash or memory corruption via SMB"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm no host runs vsftpd 2.3.4 or Apache httpd older than 2.2.20; replace if found.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Keep kernels on current distribution updates; disable ksmbd, sctp and tipc modules where unused.",
+      "Next patch cycle (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Distribution advisories (Debian, Ubuntu, Red Hat) were not opened; facts come from AEGIS records (NVD/CNA data). PoC references were not reviewed. Advisory fetch limits this run: F5 (my.f5.com), Zyxel, Apache mailing-list (lists.apache.org) and CISA KEV search pages could not be opened by the automated fetcher; facts from them come from AEGIS records (NVD/CNA data) and are labelled as such.",
+  "judgment": "Confirmed: these are long-known CVEs; EUVD's exploited flags for the 2011 CVEs predate this alert and EPSS did not change. The alert volume reflects AEGIS watch-coverage changes, not new attacker activity.",
+  "sources": [
+    {
+      "title": "NVD CVE-2011-2523",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-2523"
+    },
+    {
+      "title": "Debian security tracker CVE-2011-2523",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2011-2523"
+    },
+    {
+      "title": "ENISA EUVD-2011-2508 (CVE-2011-2523)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2011-2508"
+    },
+    {
+      "title": "ENISA EUVD-2011-3156 (CVE-2011-3192)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2011-3156"
+    },
+    {
+      "title": "NVD CVE-2011-3192",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-3192"
+    },
+    {
+      "title": "AEGIS validate: CVE-2011-2523",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2011-2523"
+    },
+    {
+      "title": "AEGIS validate: CVE-2011-3192",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2011-3192"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-22037",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-22037"
+    }
+  ],
+  "alertIds": [
+    "ee3dd4a4285a",
+    "6754e17ae150",
+    "24a97f225aab",
+    "a3eee800a95f",
+    "886101868c34",
+    "a99c7379c655",
+    "209b49ee7a8e",
+    "75463596b6e2",
+    "e8a8a0e74c7c",
+    "fdd899d149d3",
+    "736625a658b2",
+    "e5c85bf98875",
+    "045ca5913fa2",
+    "c392f77a64b7",
+    "2b9a7fc21fe3",
+    "5eb8290c20cb",
+    "a403b50185a9",
+    "d52d541eac9d",
+    "4e735f55ee57",
+    "ad70972b6512"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

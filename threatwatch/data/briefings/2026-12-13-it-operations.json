@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "it-operations",
+  "watchName": "IT operations & observability",
+  "priority": "ROUTINE",
+  "title": "PoC and EPSS alerts for Grafana Enterprise SCIM flaw CVE-2025-41115 and Grafana Loki traversal reflect coverage change - Threat Intelligence Update",
+  "headline": "AEGIS raised PoC and EPSS alerts for Grafana Enterprise CVE-2025-41115 (CVSS 10.0, EPSS 0.175) and an EPSS alert for Grafana OSS CVE-2026-42129 (0.048). Scores are unchanged; the CVEs newly entered the watch state. No exploitation is reported. Confirm Grafana 12.x is on a fixed release.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files. Grafana's advisory (2025-11-19, CVSS 10.0) says CVE-2025-41115 affects Grafana Enterprise 12.x only where SCIM provisioning is enabled (enableSCIM and user_sync_enabled both true): a malicious or compromised SCIM client can provision a user that maps to an existing account, including an admin. Fixed in 12.3.0, 12.2.1, 12.1.3 and 12.0.6. CVE-2026-42129 lets a Viewer use path traversal in the Loki data source to reach admin Loki endpoints (CNA, CVSS 7.7).",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC and EPSS top-10% alerts for CVE-2025-41115 (5f7139d615d5, 8ce004642fc6) and EPSS alert for CVE-2026-42129 (264ab2e5e472); scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-41115 CVSS 3.1 10.0 (Grafana); CVE-2026-42129 CVSS 3.1 7.7 (CNA via AEGIS record)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2025-41115: network, via a malicious or compromised SCIM client. CVE-2026-42129: authenticated Viewer."
+    ],
+    [
+      "Potential impact",
+      "Account impersonation up to Grafana admin; exposure of Loki backend configuration."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS for CVE-2025-41115 (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2025-41115 0.175 (97.3rd pct); CVE-2026-42129 0.048 (92.4th) (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2025-41115: 12.3.0, 12.2.1, 12.1.3, 12.0.6 (Grafana). CVE-2026-42129: Grafana advisory not read; fixed version not stated here. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Grafana Enterprise 12.x with SCIM provisioning",
+      "Takeover of Grafana admin accounts and dashboards' data-source credentials"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm Grafana is on a fixed 12.x release; review SCIM client credentials.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Grafana's advisory for CVE-2026-42129 was not opened. The PoC reference was not reviewed.",
+  "judgment": "Confirmed: a fixed, configuration-dependent Grafana flaw. The alerts reflect AEGIS coverage, not new activity.",
+  "sources": [
+    {
+      "title": "Grafana security advisory CVE-2025-41115",
+      "url": "https://grafana.com/security/security-advisories/cve-2025-41115"
+    },
+    {
+      "title": "NVD CVE-2026-42129",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42129"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-41115",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-41115"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42129",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42129"
+    }
+  ],
+  "alertIds": [
+    "5f7139d615d5",
+    "8ce004642fc6",
+    "264ab2e5e472"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ELEVATED",
+  "title": "EUVD exploited flag newly alerted for 2018 TP-Link TL-WR840N auth bypass; Zyxel CVE-2022-0342 EPSS rank - Threat Intelligence Update",
+  "headline": "AEGIS newly alerted ENISA EUVD's exploited flag (dated 2026-11-23) for TP-Link TL-WR840N/841N authentication bypass CVE-2018-11714, plus its public exploit and EPSS 0.776. Zyxel firewall auth bypass CVE-2022-0342 (EPSS 0.949, also EUVD-flagged) triggered an EPSS alert. Neither score moved materially. Retire or update these devices.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files (CVE-2018-11714 0.7741 to 0.7756). CVE-2018-11714 lets an unauthenticated attacker perform any action on TP-Link TL-WR840N v5 and TL-WR841N v13 (2017 firmware builds) by sending a Referer header for the router's own address (NVD; CVSS 9.8). Exploit-DB 44781 has been public since 2018. CVE-2022-0342 is an authentication bypass in the CGI of Zyxel USG/ZyWALL, USG FLEX, ATP, VPN and NSG firewalls giving administrative access (NVD; CVSS 9.8); ENISA EUVD flags it exploited (2026-11-23).",
+  "changes": [
+    "2026-12-13 00:13 UTC: EUVD exploited flag (dated 2026-11-23), first PoC and EPSS top-10% alerts for CVE-2018-11714 (76e3fdc23811, ed842cdb00d2, dcfeaf55c71b).",
+    "2026-12-13 00:13 UTC: EPSS top-10% alert for CVE-2022-0342, score unchanged at 0.949 (c8e820504909)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2018-11714 CVSS 3.0 9.8 (NVD; AEGIS lastModified 2026-06-17). CVE-2022-0342 CVSS 3.1 9.8 (NVD; AEGIS lastModified 2026-06-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated for both."
+    ],
+    [
+      "Potential impact",
+      "Full administrative control of the router or firewall."
+    ],
+    [
+      "Exploitation attempts",
+      "ENISA EUVD flags both as exploited (flags dated 2026-11-23). Not on CISA KEV per AEGIS."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed in sources read."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2018-11714: Exploit-DB 44781 (public since 2018). CVE-2022-0342: none listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2018-11714 0.776, 99.6th pct; CVE-2022-0342 0.949, 99.9th pct (AEGIS EPSS file 2026-12-12)."
+    ],
+    [
+      "Patch availability / priority",
+      "TP-Link fixed firmware not stated in sources read. Zyxel: NVD lists affected USG/ZyWALL 4.20 to before 4.71; Zyxel's advisory could not be opened, so fixed builds are not stated here. Priority: replace or update exposed units."
+    ]
+  ],
+  "affected": [
+    [
+      "TP-Link TL-WR840N v5 / TL-WR841N v13 (consumer/branch routers)",
+      "Unauthenticated takeover of the router"
+    ],
+    [
+      "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, NSG firewalls on affected firmware",
+      "Administrative takeover of the perimeter firewall"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Inventory TL-WR840N/841N units (common in small offices and remote workers) and replace or update; block WAN-side management.",
+      "Within 14 days (recommended AEGIS target)"
+    ],
+    [
+      "P2",
+      "Confirm Zyxel firewalls run firmware later than the affected ranges and that web management is not internet-exposed.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Zyxel advisory page returned only a redirect and was not read; TP-Link was not checked. Facts come from NVD data in AEGIS records. Advisory fetch limits this run: F5 (my.f5.com), Zyxel, Apache mailing-list (lists.apache.org) and CISA KEV search pages could not be opened by the automated fetcher; facts from them come from AEGIS records (NVD/CNA data) and are labelled as such.",
+  "judgment": "Confirmed: both are old, critical authentication bypasses with EUVD exploitation flags. Nothing new happened externally; AEGIS began watching these CVEs in this build.",
+  "sources": [
+    {
+      "title": "Zyxel security advisory: authentication bypass in firewalls (CVE-2022-0342)",
+      "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml"
+    },
+    {
+      "title": "NVD CVE-2018-11714",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-11714"
+    },
+    {
+      "title": "NVD CVE-2022-0342",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
+    },
+    {
+      "title": "Exploit-DB 44781",
+      "url": "https://www.exploit-db.com/exploits/44781/"
+    },
+    {
+      "title": "ENISA EUVD-2018-3733 (CVE-2018-11714)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2018-3733"
+    },
+    {
+      "title": "ENISA EUVD-2022-15502 (CVE-2022-0342)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-15502"
+    },
+    {
+      "title": "AEGIS validate: CVE-2018-11714",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2018-11714"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-0342",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-0342"
+    }
+  ],
+  "alertIds": [
+    "76e3fdc23811",
+    "ed842cdb00d2",
+    "dcfeaf55c71b",
+    "c8e820504909"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

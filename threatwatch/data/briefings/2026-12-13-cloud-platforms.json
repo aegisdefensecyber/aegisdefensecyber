@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "ROUTINE",
+  "title": "PoC alert for Amazon Redshift Python driver eval() flaw CVE-2026-8838 reflects existing listing - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for CVE-2026-8838 in amazon-redshift-python-driver (redshift_connector) 2.1.13 and earlier, which lets a rogue server or man-in-the-middle run code on the client. AWS fixed it in 2.1.14 on 2026-05-18. EPSS is 0.008 and unchanged. Update the driver.",
+  "summary": "The CVE newly entered the watch state in the 2026-12-13 00:13 UTC build, so an existing PoC reference was alerted as new. AWS bulletin 2026-033-AWS (2026-05-18) says unsafe eval() of server-received data in vector_in() 'could allow a rogue server or man-in-the-middle to execute arbitrary code on the client'; affected <=2.1.13, fixed in 2.1.14. AWS makes no exploitation statement. EPSS 0.0081 (58.6th percentile) on both 2026-12-11 and 2026-12-12.",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC alert for CVE-2026-8838 (e65859d48b13); existing reference, newly in watch state."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-8838, CVSS 3.1 9.8 (CNA via AEGIS record); AWS rates it 'Important'."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; attacker must control the Redshift endpoint or intercept the connection."
+    ],
+    [
+      "Potential impact",
+      "Code execution on the client running the Python driver (ETL hosts, notebooks, apps)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0081, 58.6th percentile (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in amazon-redshift-python-driver 2.1.14 (AWS). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Python applications and data pipelines using redshift_connector 2.1.13 or earlier",
+      "Code execution on analytics or ETL hosts if the connection is intercepted"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Upgrade redshift_connector to 2.1.14 or later and enforce TLS verification to Redshift.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC reference was not reviewed. The AWS bulletin was read from a stored copy dated 2026-11-05.",
+  "judgment": "Confirmed: a fixed client-side flaw needing a rogue server or interception. The alert reflects AEGIS coverage, not new activity.",
+  "sources": [
+    {
+      "title": "AWS Security Bulletin 2026-033-AWS",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-033-aws/"
+    },
+    {
+      "title": "GHSA-29h4-r29x-hchv",
+      "url": "https://github.com/aws/amazon-redshift-python-driver/security/advisories/GHSA-29h4-r29x-hchv"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8838",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8838"
+    }
+  ],
+  "alertIds": [
+    "e65859d48b13"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:44Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

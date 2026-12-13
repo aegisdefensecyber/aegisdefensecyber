@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "EPSS for unauthenticated Apache OFBiz CVE-2026-68524 nearly triples; 27 other Apache alerts are coverage artefacts - Threat Intelligence Update",
+  "headline": "EPSS for Apache OFBiz CVE-2026-68524 (unauthenticated loading of an attacker-controlled Screen definition, fixed in 24.09.08) rose from 0.014 to 0.040. AEGIS also raised 27 PoC and EPSS alerts for older Tomcat, Tika, Kafka, HTTP Server and other Apache CVEs whose scores did not change. Upgrade OFBiz now.",
+  "summary": "CVE-2026-68524 (published 2026-11-05; AEGIS record lastModified 2026-11-12; CVSS 3.1 7.5, network, no authentication) lets an unauthenticated attacker abuse temporary-file handling and an open file descriptor to inject a 'file:' URI so OFBiz loads an attacker-controlled Screen definition. Apache's CVE record says OFBiz before 24.09.08 is affected and recommends 24.09.08. EPSS rose from 0.0143 (74.3rd percentile, 2026-12-11) to 0.0399 (91.0th, 2026-12-12). No exploitation is reported. These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files for the other 27 alerts (Tomcat, Tika, Kafka client, HTTP Server, Spark, Artemis, ActiveMQ, Solr, CXF, Camel, MINA, Ranger, Airflow FAB, CPython tarfile, Parquet).",
+  "changes": [
+    "2026-12-13 00:13 UTC: EPSS for CVE-2026-68524 (Apache OFBiz) 0.014 to 0.040, entering the top 10% (1aab2e804fd4).",
+    "2026-12-13 00:13 UTC: first PoC alerts for 11 CVEs (Tomcat CVE-2025-31651, CVE-2026-29145, CVE-2026-41293, CVE-2026-43512, CVE-2026-43515; Parquet CVE-2025-30065; CPython CVE-2025-4517; Ranger CVE-2025-59059; Camel CVE-2026-40453; MINA CVE-2026-42779; Airflow CVE-2026-59243); existing references, newly in watch state.",
+    "2026-12-13 00:13 UTC: EPSS top-10% alerts for 16 other CVEs (e.g. Tika CVE-2025-66516 0.890, Kafka CVE-2025-27817 0.664, Tomcat CVE-2025-31650 0.558); scores unchanged from 2026-12-11 (CVE-2025-54988 had no 2026-12-11 score)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-68524 CVSS 3.1 7.5 (Apache CNA; AEGIS record lastModified 2026-11-12). Others CVSS 7.5-10.0 (CNA)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-68524: network, unauthenticated, no user interaction."
+    ],
+    [
+      "Potential impact",
+      "OFBiz loading attacker-controlled screen definitions; Apache's text does not state code execution, though OFBiz screen definitions can run scripts (AEGIS assessment, unverified)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-68524 or the other CVEs in sources checked."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed for CVE-2026-68524; unvetted references listed for 11 other CVEs (not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-68524 0.040, 91.0th percentile (AEGIS EPSS file 2026-12-12; 0.014 on 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "OFBiz 24.09.08 (Apache CVE record). Tomcat CVE-2026-43512/43515: 11.0.22, 10.1.55, 9.0.118 (Apache CVE records). Priority: OFBiz within days; others routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Apache OFBiz before 24.09.08 (ERP/e-commerce)",
+      "Unauthenticated manipulation of application screens on internet-facing ERP"
+    ],
+    [
+      "Apache Tomcat 9.0/10.1/11.0 before 9.0.118/10.1.55/11.0.22",
+      "Authentication and authorization bypass in specific configurations (CVE records)"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Apache OFBiz to 24.09.08 or later and restrict internet access to OFBiz back-office paths.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Keep Tomcat, Tika, HTTP Server and other Apache components on current releases.",
+      "Next patch cycle (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "No reports found; EPSS rising for OFBiz"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Apache announcement threads (lists.apache.org) render only with JavaScript and could not be read; OFBiz and Tomcat fixed versions come from Apache's CVE records in AEGIS. Apache's text notes the OFBiz flaw was assigned twice; the duplicate CVE was not checked. PoC references were not reviewed.",
+  "judgment": "Confirmed: CVE-2026-68524 is an unauthenticated OFBiz flaw fixed in 24.09.08, and its EPSS nearly tripled. Exploitation is not reported. The other 27 alerts reflect AEGIS coverage, not new activity.",
+  "sources": [
+    {
+      "title": "Apache OFBiz announcement CVE-2026-68524",
+      "url": "https://lists.apache.org/thread.html/7b2syzksp7klt9fvhdg0olldvs2g83lz"
+    },
+    {
+      "title": "NVD CVE-2026-68524",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68524"
+    },
+    {
+      "title": "Apache Tomcat announcement CVE-2026-43512",
+      "url": "https://lists.apache.org/thread/7x09x7o12solvclslw3sz0288xc8wx73"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-68524",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-68524"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-66516",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-66516"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-27817",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-27817"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-31650",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-31650"
+    }
+  ],
+  "alertIds": [
+    "3371991fd735",
+    "79839a4d7c4d",
+    "70e6b0df5304",
+    "f5d4c26a4869",
+    "fcdfe07fbbbb",
+    "9baa9ed4d412",
+    "b9294874e878",
+    "382d13e4c4e6",
+    "f5de74eb359c",
+    "470ed787050d",
+    "bb7b52a9ddc0",
+    "f7ed7c48d92a",
+    "365331a72c9f",
+    "2a8bd019b359",
+    "76a006e59174",
+    "29e3b7babf65",
+    "528f06d4b2ec",
+    "3577aa896ffd",
+    "578d9d38162b",
+    "cfe09b3d6d91",
+    "2fc36b0bedff",
+    "f819bb3697cb",
+    "dba456b9cc64",
+    "67e6ee8fe5ff",
+    "464f351288d1",
+    "80d89eb9f041",
+    "30d8fd4e5957",
+    "1aab2e804fd4"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

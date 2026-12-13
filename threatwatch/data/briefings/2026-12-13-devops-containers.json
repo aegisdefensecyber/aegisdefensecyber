@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ROUTINE",
+  "title": "PoC and EPSS alerts for IngressNightmare CVE-2025-1974, Argo CD and Jenkins flaws reflect watch-coverage change - Threat Intelligence Update",
+  "headline": "AEGIS raised alerts for Kubernetes ingress-nginx CVE-2025-1974 (EPSS 0.985), Jenkins CVE-2026-53435 (0.341), and Argo CD CVE-2026-42880, CVE-2025-55190 and CVE-2025-59538. Scores are unchanged; the CVEs newly entered the watch state. No new exploitation is reported. Confirm these are patched.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files. CVE-2025-1974 lets an unauthenticated attacker with pod-network access run code in the ingress-nginx controller and read Secrets it can access (cluster-wide by default) (Kubernetes CNA). Jenkins advisory 2026-06-10 (SECURITY-3707): deserialization of attacker-controlled config.xml allows user impersonation and arbitrary file reads; Jenkins 2.567 and LTS 2.555.2 and earlier affected, fixed in 2.568 and LTS 2.555.3. Argo CD GHSA-3v3m-wc6v-x4x3 (2026-05-01, CVSS 9.6): read-only users can extract Kubernetes Secrets via ServerSideDiff in 3.2.0-3.3.8; fixed in 3.3.9 and 3.2.11.",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC alerts for CVE-2025-1974 and CVE-2026-42880 (0563c221a247, afc5736ff317); EPSS top-10% alerts for CVE-2025-1974, CVE-2025-55190, CVE-2025-59538, CVE-2026-53435 (892893122348, 60b32d05bd3e, 0da0a0bee311, b9fe3ea33229); scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-1974 9.8; CVE-2026-42880 9.6 (Argo CD); CVE-2025-55190 10.0; CVE-2026-53435 8.8; CVE-2025-59538 7.5 (CVSS 3.1; CNA or vendor via AEGIS records)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2025-1974: pod network, unauthenticated. Argo CD and Jenkins: low-privileged authenticated users or tokens; CVE-2025-59538 unauthenticated webhook crash."
+    ],
+    [
+      "Potential impact",
+      "Cluster-wide Secret disclosure and code execution in the ingress controller; Secret or credential theft from Argo CD; Jenkins user impersonation up to Script Console."
+    ],
+    [
+      "Exploitation attempts",
+      "None newly reported in sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS for CVE-2025-1974 and CVE-2026-42880 (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2025-1974 0.985 (99.9th pct); CVE-2026-53435 0.341; CVE-2025-59538 0.102; CVE-2025-55190 0.045; CVE-2026-42880 0.007 (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "Jenkins 2.568 / LTS 2.555.3; Argo CD 3.3.9 / 3.2.11 for CVE-2026-42880 (vendor advisories). ingress-nginx fixed release not stated here (Kubernetes advisory not read). Priority: routine; prioritise ingress-nginx given its EPSS."
+    ]
+  ],
+  "affected": [
+    [
+      "Kubernetes clusters running ingress-nginx",
+      "Takeover of the ingress controller and theft of cluster Secrets"
+    ],
+    [
+      "Argo CD and Jenkins CI/CD servers",
+      "Theft of deployment credentials and Secrets; build pipeline compromise"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm ingress-nginx runs a release fixed for CVE-2025-1974 and that its admission webhook is not reachable from untrusted pods.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Confirm Jenkins and Argo CD are on the fixed releases above.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Kubernetes ingress-nginx advisory and the Argo CD advisories for CVE-2025-55190 and CVE-2025-59538 were not opened; facts come from CNA text in AEGIS records. PoC references were not reviewed.",
+  "judgment": "Confirmed: previously fixed CI/CD and Kubernetes flaws, one (CVE-2025-1974) with a very high EPSS. Nothing new is reported; the alerts reflect AEGIS coverage.",
+  "sources": [
+    {
+      "title": "Jenkins Security Advisory 2026-06-10",
+      "url": "https://www.jenkins.io/security/advisory/2026-06-10/#SECURITY-3707"
+    },
+    {
+      "title": "Argo CD GHSA-3v3m-wc6v-x4x3 (CVE-2026-42880)",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-3v3m-wc6v-x4x3"
+    },
+    {
+      "title": "NVD CVE-2025-1974",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-1974"
+    },
+    {
+      "title": "NVD CVE-2025-55190",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55190"
+    },
+    {
+      "title": "NVD CVE-2025-59538",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59538"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-1974",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-1974"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-53435",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-53435"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42880",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42880"
+    }
+  ],
+  "alertIds": [
+    "0563c221a247",
+    "afc5736ff317",
+    "892893122348",
+    "60b32d05bd3e",
+    "0da0a0bee311",
+    "b9fe3ea33229"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

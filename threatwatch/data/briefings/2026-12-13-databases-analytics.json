@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ROUTINE",
+  "title": "PoC and EPSS alerts for Redis Lua RCE CVE-2025-49844 and Parquet CVE-2025-30065 reflect watch-coverage change - Threat Intelligence Update",
+  "headline": "AEGIS raised PoC and EPSS alerts for Redis CVE-2025-49844 (EPSS 0.718), Apache Parquet Java CVE-2025-30065 (0.436) and OpenTelemetry Java instrumentation CVE-2026-33701 (0.010). Scores are unchanged; the CVEs newly entered the watch state. No exploitation is reported. Confirm Redis and Parquet are patched.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files. Redis advisory GHSA-4789-qfc9-5f9q (2025-10-03, CVSS 9.9): an authenticated user can use a crafted Lua script to trigger a use-after-free and possibly run code; all versions with Lua scripting are affected; fixed in 6.2.20, 7.2.11, 7.4.6, 8.0.4 and 8.2.2; workaround is to restrict EVAL/EVALSHA via ACL. Apache's CVE record for CVE-2025-30065 says schema parsing in parquet-avro 1.15.0 and earlier allows code execution and recommends 1.15.1. CVE-2026-33701 affects OpenTelemetry Java instrumentation before 2.26.1 (RMI deserialization on JDK 16 and earlier, per CNA).",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC alerts for CVE-2025-30065, CVE-2025-49844, CVE-2026-33701 (6781923efd70, 2355dfb95511, 0e07f8dd834e); EPSS top-10% alerts for CVE-2025-30065 and CVE-2025-49844 (a32ecf9920e8, feac23d5359e); scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-49844 CVSS 3.1 9.9 (Redis advisory); CVE-2025-30065 CVSS 4.0 10.0; CVE-2026-33701 CVSS 4.0 9.3 (CNA via AEGIS records)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Redis: network, needs an authenticated Redis user. Parquet: crafted Parquet file parsed by the application. OTel: network access to a JMX/RMI port."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on the Redis host, data-processing JVM or instrumented JVM."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS for all three (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2025-49844 0.718 (99.5th pct); CVE-2025-30065 0.436 (98.8th); CVE-2026-33701 0.010 (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "Redis 6.2.20, 7.2.11, 7.4.6, 8.0.4, 8.2.2 (Redis); Parquet 1.15.1 (Apache CVE record); OTel Java instrumentation 2.26.1 (CNA). Priority: routine; faster for Redis reachable by untrusted users."
+    ]
+  ],
+  "affected": [
+    [
+      "Redis servers with Lua scripting",
+      "Code execution by any authenticated client, e.g. shared or exposed caches"
+    ],
+    [
+      "Data pipelines parsing untrusted Parquet files (parquet-avro)",
+      "Code execution in analytics jobs"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Redis to a fixed release, require authentication and restrict EVAL/EVALSHA where Lua is not needed.",
+      "Within 14 days (recommended AEGIS target)"
+    ],
+    [
+      "P3",
+      "Upgrade parquet-avro to 1.15.1+ and OpenTelemetry Java instrumentation to 2.26.1+.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Apache Parquet announcement (lists.apache.org) could not be opened; its fix comes from Apache's CVE record. PoC references were not reviewed. The Redis advisory was read from a stored copy dated 2026-11-04.",
+  "judgment": "Confirmed: fixed flaws with high EPSS for Redis and Parquet but no new reports. The alerts reflect AEGIS coverage, not new activity.",
+  "sources": [
+    {
+      "title": "Redis GHSA-4789-qfc9-5f9q (CVE-2025-49844)",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-4789-qfc9-5f9q"
+    },
+    {
+      "title": "Apache Parquet announcement CVE-2025-30065",
+      "url": "https://lists.apache.org/thread/okzqb3kn479gqzxm21gg5vqr35om9gw5"
+    },
+    {
+      "title": "NVD CVE-2025-30065",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-30065"
+    },
+    {
+      "title": "NVD CVE-2026-33701",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33701"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-49844",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-49844"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-30065",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-30065"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-33701",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-33701"
+    }
+  ],
+  "alertIds": [
+    "6781923efd70",
+    "2355dfb95511",
+    "0e07f8dd834e",
+    "a32ecf9920e8",
+    "feac23d5359e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:44Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

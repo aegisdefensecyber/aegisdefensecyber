@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "campaigns-urgent",
+  "watchName": "Campaigns & urgent alerts",
+  "priority": "EMERGENCY",
+  "title": "Microsoft guidance on exploited ASP.NET (NemesIIS) and IIS flaws logged as urgent alert - Threat Intelligence Update",
+  "headline": "AEGIS logged Microsoft's 2026-12-11 guidance on actively exploited .NET Framework CVE-2026-142748 and IIS CVE-2026-105519 as an urgent alert. Both are on CISA KEV. Patch, reboot and rotate machine keys; full detail is in today's windows-microsoft briefing.",
+  "summary": "Both alerts are the same Microsoft Security Blog post (published 2026-12-11, modified 2026-12-12) logged twice. Microsoft says it is tracking active exploitation of CVE-2026-142748 (unauthenticated code execution in ASP.NET on .NET Framework 3.5 and 4.x) and CVE-2026-105519 (IIS access-restriction bypass, code execution in some configurations). Fixes are the 2026-12-08 .NET Framework update and the 2026-12-10 out-of-band IIS update, and both need a reboot. Huntress reported limited ransomware deployment on compromised Windows Server 2012 R2 hosts from 2026-12-12.",
+  "changes": [
+    "2026-12-12 23:56 and 2026-12-13 00:13 UTC: urgent alert for Microsoft blog 'Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance' (aecc99f946d6, 008312300d4d)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-142748 CVSS 3.1 9.8; CVE-2026-105519 CVSS 3.1 8.1 (Microsoft CNA; AEGIS records lastModified 2026-12-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated (Microsoft)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution, web shells, machine-key theft; access bypass and data exposure for IIS flaw (Microsoft)."
+    ],
+    [
+      "Exploitation attempts",
+      "Confirmed by Microsoft for both CVEs."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed for CVE-2026-142748 (Microsoft case examples; Huntress counts at least 3,395 servers by 2026-12-12). Not confirmed with a named victim for CVE-2026-105519."
+    ],
+    [
+      "Public PoC / exploit",
+      "Not newly listed in AEGIS this run."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: CVE-2026-142748 added 2026-12-09 (due 2026-12-12); CVE-2026-105519 added 2026-12-10 (due 2026-12-13) (AEGIS KEV data). VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-142748 0.9999; CVE-2026-105519 0.555, 99.1st percentile (AEGIS EPSS file 2026-12-12)."
+    ],
+    [
+      "Patch availability / priority",
+      "Available (2026-12-08 .NET update, 2026-12-10 IIS OOB update); reboot required. Priority: immediate."
+    ]
+  ],
+  "affected": [
+    [
+      "IIS servers hosting ASP.NET on .NET Framework",
+      "Unauthenticated server takeover and ransomware (Microsoft, Huntress)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Apply both Microsoft updates to all IIS servers and reboot; follow the windows-microsoft briefing for hunting and key rotation.",
+      "Now; CISA KEV due dates have passed or are today"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Blog modified 2026-12-12"
+    ],
+    [
+      "Release date",
+      "2026-12-11"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploitation confirmed by Microsoft"
+    ],
+    [
+      "KEV additions",
+      "Both already listed"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Microsoft blog was read in part; KB numbers were not read. The duplicate alert reflects two collection runs logging the same post.",
+  "judgment": "Confirmed: Microsoft reports active exploitation of both CVEs and both are on CISA KEV. This is not a new campaign beyond what Microsoft and Huntress describe; it is the same NemesIIS/IIS activity.",
+  "sources": [
+    {
+      "title": "Microsoft Security Blog: Critical ASP.NET and IIS vulnerabilities: exploitation, mitigation and Microsoft guidance (2026-12-11)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+    },
+    {
+      "title": "Huntress: NemesIIS exploitation of IIS/ASP.NET (updated 2026-12-12)",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142748",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142748"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-105519",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-105519"
+    }
+  ],
+  "alertIds": [
+    "008312300d4d",
+    "aecc99f946d6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:44Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

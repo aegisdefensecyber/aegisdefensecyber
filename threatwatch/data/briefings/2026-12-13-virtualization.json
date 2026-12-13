@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "ROUTINE",
+  "title": "PoC alert for Spring Security header-writing flaw CVE-2026-22732 reflects existing listing - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for Spring Security CVE-2026-22732 (servlet apps may not write security HTTP headers). It matched the VMware vendor name in this watch. Spring fixed it on 2026-03-19; EPSS is 0.005 and unchanged. Upgrade Spring Security.",
+  "summary": "The CVE newly entered the watch state in the 2026-12-13 00:13 UTC build. Spring's advisory (2026-03-19, labelled critical) says that under some conditions Spring Security servlet applications using lazy header writing may not write HTTP response headers such as security headers. Affected 7.0.0-7.0.3, 6.5.0-6.5.8, 6.4.0-6.4.14, 6.3.0-6.3.14, 5.8.0-5.8.23 and 5.7.21 and earlier; fixed in 7.0.4 and 6.5.9 (open source) and 6.4.15, 6.3.15, 5.8.24, 5.7.22 (enterprise support only). Workaround: set HeaderWriterFilter.shouldWriteHeadersEagerly to true. No exploitation statement.",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC alert for CVE-2026-22732 (3f63794c95d4); existing reference, newly in watch state."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-22732, CVSS 3.1 9.1 (CNA via AEGIS record); Spring labels it critical."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated (NVD vector linked by Spring)."
+    ],
+    [
+      "Potential impact",
+      "Missing security headers (for example cache-control or framing protections), weakening browser-side protections."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0054, 46.8th percentile (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 7.0.4 and 6.5.9 (OSS) and in enterprise releases listed by Spring. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Java servlet applications using Spring Security",
+      "Responses served without intended security headers"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Upgrade Spring Security to a fixed release or apply Spring's eager header-writing workaround.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC reference was not reviewed. The Spring advisory was read from a copy dated 2026-12-12. This watch matched Spring via the VMware vendor name; it is not a hypervisor flaw.",
+  "judgment": "Confirmed: a fixed application-framework flaw. The alert reflects AEGIS coverage, not new activity.",
+  "sources": [
+    {
+      "title": "Spring Security CVE-2026-22732",
+      "url": "https://spring.io/security/cve-2026-22732"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-22732",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-22732"
+    }
+  ],
+  "alertIds": [
+    "3f63794c95d4"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

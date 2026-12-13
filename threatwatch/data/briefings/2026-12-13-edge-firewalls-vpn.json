@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ROUTINE",
+  "title": "EPSS alerts for four 2026 NGINX flaws reflect watch-coverage change, not new activity - Threat Intelligence Update",
+  "headline": "AEGIS raised EPSS alerts for NGINX CVE-2026-42945 (EPSS 0.604), CVE-2026-27654 (0.211), CVE-2026-8711 (0.082) and CVE-2026-9256 (0.051). Scores did not change from 2026-12-11; the CVEs newly entered the watch state. No exploitation is reported. Keep NGINX on F5's fixed releases.",
+  "summary": "These CVEs were not in the previous run's watch state, so the 2026-12-13 00:13 UTC AEGIS build treated their existing PoC listings and EPSS ranks as new. EPSS scores were unchanged between the 2026-12-11 and 2026-12-12 EPSS files. Per F5's CVE records (CNA): CVE-2026-27654 is a ngx_http_dav_module buffer overflow (CVSS 8.2) when DAV is configured; CVE-2026-42945 and CVE-2026-9256 are ngx_http_rewrite_module flaws triggered by specific rewrite and PCRE-capture configurations (CVSS 8.1), exploitable by an unauthenticated attacker under conditions beyond their control; CVE-2026-8711 is a heap overflow in NGINX JavaScript when js_fetch_proxy uses client-controlled variables (CVSS 8.1). Impact is worker-process crash, with possible code execution or file-name manipulation depending on the flaw.",
+  "changes": [
+    "2026-12-13 00:13 UTC: EPSS top-10% alerts for CVE-2026-27654, CVE-2026-42945, CVE-2026-8711, CVE-2026-9256 (47fb6bbb35c8, c9ed812d0ad1, 6cb2acf0742d, fc1e884a79bc); scores unchanged from 2026-12-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-27654 8.2; CVE-2026-42945, CVE-2026-8711, CVE-2026-9256 8.1 (CVSS 3.1, F5 CNA via AEGIS records)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated; each needs a specific NGINX configuration (DAV, rewrite with PCRE captures, or njs js_fetch_proxy)."
+    ],
+    [
+      "Potential impact",
+      "Worker-process crash; possible code execution or file manipulation depending on flaw (CNA descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in sources checked."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-42945 0.604 (99.2nd pct); CVE-2026-27654 0.211; CVE-2026-8711 0.082; CVE-2026-9256 0.051 (AEGIS EPSS file 2026-12-12, unchanged from 2026-12-11)."
+    ],
+    [
+      "Patch availability / priority",
+      "F5 has published advisories (K000160382, K000161019); fixed versions not stated here because the pages could not be opened. Priority: routine; prioritise internet-facing NGINX with rewrite rules."
+    ]
+  ],
+  "affected": [
+    [
+      "NGINX Open Source / NGINX Plus reverse proxies and load balancers",
+      "Outage of web front ends; possible code execution in specific configurations"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm NGINX Open Source, Plus and njs are on releases F5 lists as fixed; review rewrite rules that use unnamed PCRE captures.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "F5 advisory pages (my.f5.com) returned only a script shell and were not read; facts come from F5's CNA text in AEGIS records. Advisory fetch limits this run: F5 (my.f5.com), Zyxel, Apache mailing-list (lists.apache.org) and CISA KEV search pages could not be opened by the automated fetcher; facts from them come from AEGIS records (NVD/CNA data) and are labelled as such.",
+  "judgment": "Confirmed: four previously published NGINX flaws with vendor fixes. The alerts are an AEGIS coverage artefact; no exploitation or new EPSS movement is reported.",
+  "sources": [
+    {
+      "title": "F5 K000160382 (CVE-2026-27654)",
+      "url": "https://my.f5.com/manage/s/article/K000160382"
+    },
+    {
+      "title": "F5 K000161019 (CVE-2026-42945)",
+      "url": "https://my.f5.com/manage/s/article/K000161019"
+    },
+    {
+      "title": "NVD CVE-2026-42945",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42945"
+    },
+    {
+      "title": "NVD CVE-2026-27654",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27654"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42945",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42945"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-27654",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-27654"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8711",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8711"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-9256",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-9256"
+    }
+  ],
+  "alertIds": [
+    "47fb6bbb35c8",
+    "c9ed812d0ad1",
+    "6cb2acf0742d",
+    "fc1e884a79bc"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

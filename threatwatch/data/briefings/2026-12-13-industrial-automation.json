@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "watch": "industrial-automation",
+  "watchName": "Industrial automation & engineering",
+  "priority": "ROUTINE",
+  "title": "PoC alert for unauthenticated Node-RED access on Siemens SIMATIC IoT2050 (CVE-2026-58115, CVSS 10.0) - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert for Siemens CVE-2026-58115: Node-RED on SIMATIC IoT2050 gateways lacks authentication (CVSS 10.0). Industrial OS V4.3.4-1 fixes it; Example Image installs have no fix. EPSS is 0.022 and unchanged. Update, harden or remove Node-RED.",
+  "summary": "The CVE newly entered the watch state in the 2026-12-13 00:13 UTC build, so an existing PoC reference was alerted as new. Siemens SSA-834709 (published 2026-08-11, V1.2 of 2026-11-10) covers SIMATIC IoT2050 Advanced, Basic, M.2 and SM running Industrial OS below V4.3.4-1 with Node-RED installed, and all Example Image versions with Node-RED. Fix: Industrial OS V4.3.4-1 or later; 'Currently no fix is available' for Example Image. Mitigations: harden Node-RED or uninstall it, and restrict network access. Siemens makes no exploitation statement.",
+  "changes": [
+    "2026-12-13 00:13 UTC: first PoC alert for CVE-2026-58115 (3c9e5b229376); existing reference, newly in watch state."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-58115, CVSS 3.1 10.0 and CVSS 4.0 10.0 (Siemens SSA-834709, V1.2 2026-11-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication (CWE-306)."
+    ],
+    [
+      "Potential impact",
+      "Full control of Node-RED flows and the gateway, with reach into connected OT equipment."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed in AEGIS (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0216, 83.1st percentile (AEGIS EPSS file 2026-12-12, unchanged)."
+    ],
+    [
+      "Patch availability / priority",
+      "Industrial OS V4.3.4-1 or later; no fix for Example Image (Siemens). Priority: routine unless the gateway is reachable from IT or internet networks."
+    ]
+  ],
+  "affected": [
+    [
+      "Siemens SIMATIC IoT2050 gateways running Node-RED",
+      "Unauthenticated control of an OT edge gateway"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Update IoT2050 Industrial OS to V4.3.4-1+, or harden/uninstall Node-RED; move Example Image units to Industrial OS.",
+      "Within 14 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC reference was not reviewed. SSA-834709 was read from a copy dated 2026-12-06.",
+  "judgment": "Confirmed: a critical, vendor-documented missing-authentication flaw with a fix for Industrial OS. No exploitation is reported; the alert reflects AEGIS coverage.",
+  "sources": [
+    {
+      "title": "Siemens SSA-834709",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-834709.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-58115",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-58115"
+    }
+  ],
+  "alertIds": [
+    "3c9e5b229376"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-13T12:48:45Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
