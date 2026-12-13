@@ -324,3 +324,38 @@ class Monthly(unittest.TestCase):
         self.assertEqual({v[0]: v[1:] for v in dec["vendors"]}, {"Fortinet": [1, 1, 0], "Ivanti": [1, 0, 1]})
         self.assertNotIn("SECRET", json.dumps(docs))
         self.assertNotIn("2025-01", docs)
+
+
+class ThirdPartyAndKnownOrgTests(unittest.TestCase):
+    """Major-company incidents reported in general news: victim, industry, third-party type and status."""
+
+    def _rec(self, title, kind="news", summary=""):
+        from tw import incidents as I
+        return I.news_item({"id": "g", "name": "Google News", "kind": kind},
+                           {"title": title, "summary": summary, "link": "https://n.test/" + str(abs(hash(title))),
+                            "date": "2026-11-19"}, None)
+
+    def test_confirmed_third_party_attack_on_a_bank(self):
+        from tw import incidents as I
+        r = self._rec("JPMorgan Confirms Customer Data Breach Following Third-Party Compromise",
+                      summary="Customer names and email addresses were exposed.")
+        self.assertEqual((r["victim"], r["sector"], r["type"], r["status"]),
+                         ("JPMorgan Chase & Co.", "Banking & finance", "Supply chain", "confirmed"))
+        self.assertIn("Data theft and exposure", I.impacts_of(r))
+
+    def test_company_statement_in_news_search_feed(self):
+        r = self._rec("JPMorgan, Visa, Mastercard say third-party vendors targeted in cyberattack - Associated Press",
+                      kind="aggregator")
+        self.assertEqual(r["sources"][0]["publisher"], "Associated Press")
+        self.assertEqual((r["type"], r["status"]), ("Supply chain", "confirmed"))
+
+    def test_unverified_allegation_is_claimed_without_impact(self):
+        from tw import incidents as I
+        r = self._rec("JPMorgan investigating alleged data breach, finds no evidence of leak - Reuters", kind="aggregator")
+        self.assertEqual((r["victim"], r["status"]), ("JPMorgan Chase & Co.", "claimed"))
+        self.assertEqual(I.impacts_of(r), [])
+
+    def test_generic_subjects_are_not_victims(self):
+        self.assertIsNone(self._rec("Visa applicants hit by phishing scam"))
+        r = self._rec("Hackers breach Acme Corp servers in ransomware attack")
+        self.assertNotIn("victim", r)

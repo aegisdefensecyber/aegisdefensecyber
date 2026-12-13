@@ -65,7 +65,16 @@ MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "
                                       "september", "october", "november", "december"], start=1)}
 
 # ------------------------------------------------------------------ classification
+THIRD_PARTY_RX = re.compile(
+    r"third[- ]party (?:vendors?|providers?|suppliers?|service providers?|compromise|breach|attack|cyberattack|hack)|"
+    r"(?:vendor|supplier|service provider)(?:'s|’s)? (?:data )?(?:breach|hack|compromise|cyberattack|attack)|"
+    r"(?:vendors?|suppliers?|service providers?) (?:\w+ ){0,4}(?:were |was |been )?(?:targeted|breached|hacked|"
+    r"compromised|hit)|(?:cyberattack|breach|attack|hack|compromise) (?:on|at|of|via|through) (?:a |an |its |their |"
+    r"one of its )?(?:third[- ]party|vendors?|suppliers?|service providers?)", re.I)
 TYPE_RULES: list[tuple[str, re.Pattern]] = [
+    # An attack that reached the victim through a vendor or service provider is a third-party (supply-chain)
+    # incident even when a ransomware or extortion group is named.
+    ("Supply chain", THIRD_PARTY_RX),
     ("Ransomware", re.compile(r"ransomware|ransom note|encrypt(?:ed|ion) (?:of )?(?:files|systems|servers)|"
                               r"double extortion|leak site|lockbit|akira|qilin|black ?basta|alphv|blackcat|"
                               r"\bplay ransomware|medusa|rhysida|cl0p|clop\b", re.I)),
@@ -665,6 +674,87 @@ def parse_feed(xml_text: str) -> list[dict]:
     return items
 
 
+# Well-known organisations named in news headlines: pattern -> (victim name as the leak-site and research datasets
+# spell it, industry). Headlines rarely state the industry ("JPMorgan confirms ..."), so it is looked up here.
+_BF, _HC, _RC, _TC, _TR = "Banking & finance", "Healthcare", "Retail & consumer", "Telecommunications", "Transportation"
+KNOWN_ORGS: list[tuple[re.Pattern, str, str]] = [(re.compile(p, re.I), n, sec) for p, n, sec in [
+    (r"\bjp ?morgan(?:[ -]?chase)?\b|\bchase bank\b|\bchase (?=(?:said|says|confirm|customers|bank|card))",
+     "JPMorgan Chase & Co.", _BF),
+    (r"\bbank of america\b|\bbofa\b", "Bank of America", _BF), (r"\bwells fargo\b", "Wells Fargo", _BF),
+    (r"\bcitigroup\b|\bcitibank\b|\bciti\b(?= (?:said|says|confirm|customers|bank))", "Citigroup", _BF),
+    (r"\bgoldman sachs\b", "Goldman Sachs", _BF), (r"\bmorgan stanley\b", "Morgan Stanley", _BF),
+    (r"\bcapital one\b", "Capital One", _BF), (r"\bamerican express\b|\bamex\b", "American Express", _BF),
+    (r"\bmastercard\b", "Mastercard", _BF), (r"\bvisa\b(?= (?:inc|said|says|confirm|and|,|customers|card))", "Visa", _BF),
+    (r"\bpaypal\b", "PayPal", _BF), (r"\bcharles schwab\b|\bschwab\b", "Charles Schwab", _BF),
+    (r"\bfidelity investments\b", "Fidelity Investments", _BF), (r"\bu\.?s\.? bancorp\b", "U.S. Bancorp", _BF),
+    (r"\btd bank\b", "TD Bank", _BF), (r"\bpnc\b", "PNC Financial Services", _BF), (r"\btruist\b", "Truist", _BF),
+    (r"\bhsbc\b", "HSBC", _BF), (r"\bbarclays\b", "Barclays", _BF), (r"\bsantander\b", "Santander", _BF),
+    (r"\blloyds (?:bank|banking)\b", "Lloyds Banking Group", _BF), (r"\bnatwest\b", "NatWest", _BF),
+    (r"\bbnp paribas\b", "BNP Paribas", _BF), (r"\bdeutsche bank\b", "Deutsche Bank", _BF),
+    (r"\bsociete generale\b|\bsociété générale\b", "Société Générale", _BF), (r"\bing group\b", "ING Group", _BF),
+    (r"\bubs\b", "UBS", _BF), (r"\bcoinbase\b", "Coinbase", _BF), (r"\bbinance\b", "Binance", _BF),
+    (r"\brobinhood\b", "Robinhood", _BF), (r"\bprudential\b", "Prudential", _BF), (r"\ballianz\b", "Allianz", _BF),
+    (r"\bmetlife\b", "MetLife", _BF), (r"\baflac\b", "Aflac", _BF), (r"\bequifax\b", "Equifax", _BF),
+    (r"\btransunion\b", "TransUnion", _BF), (r"\bexperian\b", "Experian", _BF),
+    (r"\bunitedhealth\b|\bchange healthcare\b", "UnitedHealth Group", _HC), (r"\bkaiser permanente\b", "Kaiser Permanente", _HC),
+    (r"\bascension\b(?= (?:health|hospital|said|says|confirm))", "Ascension", _HC), (r"\bhca healthcare\b", "HCA Healthcare", _HC),
+    (r"\bwalmart\b", "Walmart", _RC), (r"\bcostco\b", "Costco", _RC), (r"\bhome depot\b", "The Home Depot", _RC),
+    (r"\bmarks (?:&|and) spencer\b|\bm&s\b", "Marks & Spencer", _RC), (r"\bticketmaster\b", "Ticketmaster", _RC),
+    (r"\bat&t\b", "AT&T", _TC), (r"\bverizon\b", "Verizon", _TC), (r"\bt-mobile\b", "T-Mobile", _TC),
+    (r"\bcomcast\b", "Comcast", _TC),
+]]
+# A named subject that confirms, discloses or investigates an incident in a headline: "Acme confirms data breach".
+_VICTIM_HEAD = re.compile(
+    r"^(?P<org>[A-Z0-9][\w&.'’-]*(?: (?:[A-Z0-9&][\w&.'’-]*|of|and|de|du|la)){0,5}?)(?:'s|’s)? "
+    r"(?:confirms?|confirmed|discloses?|disclosed|notif(?:ies|ied)|is investigating|investigat(?:es|ing)|"
+    r"says? (?:it|its|hackers|customer|a )|reports? (?:a |data |cyber)|hit by|suffers?|suffered|warns customers)")
+_NOT_VICTIM = re.compile(
+    r"^(?:hackers?|researchers?|police|officials?|authorities|experts?|report|reports|study|survey|government|"
+    r"cisa|fbi|nsa|europol|interpol|ncsc|microsoft|google|cloudflare|crowdstrike|mandiant|sophos|kaspersky|"
+    r"eset|sentinelone|palo alto networks|unit 42|check point|threat actors?|attackers?|criminals?|ransomware|"
+    r"new|the|a|an|us|uk|eu)$", re.I)
+_CLAIMED_RX = re.compile(r"\balleg(?:ed|es|edly|ation)|\bpurported|\bunverified|no evidence|claims? (?:of|to have|it)|"
+                         r"investigating (?:a |an )?(?:claim|report|alleg)|\bclaimed (?:to have|breach)", re.I)
+_CONFIRMED_RX = re.compile(r"\bconfirm(?:s|ed)?\b|\bdisclos(?:es|ed)\b|\bnotif(?:ies|ied)\b|\bsaid (?:it|its|that|on)\b|"
+                           r"\bsays? (?:it|its)\b|\backnowledg", re.I)
+
+
+def known_org(text: str) -> tuple[str, str] | None:
+    for rx, name, sector in KNOWN_ORGS:
+        if rx.search(text or ""):
+            return name, sector
+    return None
+
+
+def refine_news(rec: dict) -> dict:
+    """Name the victim and its industry, and set type and status, for a news or outlet record from its headline
+    and summary. Applied to new items and, on every build, to stored ones, so better rules reach past months."""
+    if not rec or not set(rec.get("datasets") or []) <= {"news", "directory"}:
+        return rec
+    title, summ = rec.get("title") or "", rec.get("summary") or ""
+    text = f"{title}. {summ}"
+    org = known_org(title) or known_org(summ[:300])
+    if org:
+        rec["victim"] = org[0]
+        rec["sector"] = org[1]
+    elif not rec.get("victim"):
+        m = _VICTIM_HEAD.match(title)
+        if m and not _NOT_VICTIM.match(m.group("org").strip()) and len(m.group("org")) >= 3:
+            rec["victim"] = _clean(m.group("org"), 160)
+    if THIRD_PARTY_RX.search(text):
+        rec["type"] = "Supply chain"
+    if _CLAIMED_RX.search(title):
+        rec["status"] = "claimed"
+    elif rec.get("victim") and (_CONFIRMED_RX.search(title) or (
+            org and re.match(r"^[^.:]{0,80}?\b(?:say|says|said)\b", title) and known_org(title.split(" say")[0]))):
+        # the organisation's own statement ("JPMorgan, Visa, Mastercard say vendors were targeted")
+        rec["status"] = "confirmed"
+    return rec
+
+
+_AGG_SUFFIX = re.compile(r"\s+[-–—|]\s+(?P<pub>[^-–—|]{2,60})$")
+
+
 def news_item(feed: dict, it: dict, actors: ActorIndex | None) -> dict | None:
     text = f"{it['title']}. {it['summary']}"
     if not EVENT_RE.search(text):
@@ -675,17 +765,25 @@ def news_item(feed: dict, it: dict, actors: ActorIndex | None) -> dict | None:
     url = safe_url(it.get("link") or "")
     if not url:
         return None
+    title, publisher = it["title"], feed.get("name", "News")
+    if feed.get("kind") == "aggregator":
+        # News search feeds end each headline with the outlet: "Bank confirms breach - Reuters"
+        m = _AGG_SUFFIX.search(title)
+        if m:
+            title, publisher = title[:m.start()].strip(), m.group("pub").strip()
+        text = f"{title}. {it['summary']}"
     found = actors.find(text) if actors else []
     typ = classify_type(text)
     if not typ:
         return None
-    rec = make("news", url, date_=d, dp=dp, title=it["title"], summary=it["summary"][:600],
+    rec = make("news", url, date_=d, dp=dp, title=title, summary=it["summary"][:600],
                countries=countries_in(text), type_=typ, actor=found[0][0] if found else None,
                actor_id=found[0][1] if found else None, status="reported",
-               sources=[{"publisher": feed.get("name", "News"), "url": url, "title": it["title"][:200]}])
+               sources=[{"publisher": publisher, "url": url, "title": title[:200]}])
     if rec:
         rec["feed"] = feed.get("id")
         rec["feedKind"] = feed.get("kind")
+        refine_news(rec)
     return rec
 
 
@@ -1105,7 +1203,7 @@ _TYPE_IMPACTS = {
     "Data breach": ("Data theft and exposure",),
     "Fraud / theft": ("Revenue loss and financial theft",),
     "Intrusion / espionage": ("Data theft and exposure",),
-    "Supply chain": ("Supply-chain disruption", "Operational disruption"),
+    "Supply chain": ("Supply-chain disruption",),
     "Error / physical loss": ("Data theft and exposure",),
 }
 _SAFETY_SECTORS = {"Healthcare", "Energy & utilities", "Transportation"}
@@ -1114,7 +1212,9 @@ _IMPACT_RX = [
     (re.compile(r"\bwiper\b|\bwiped\b|\bdeleted\b|\bdestroy|\bencrypted\b", re.I), "Data loss or corruption"),
     (re.compile(r"stole (?:funds|\$)|\bheist\b|fraudulent (?:payment|purchase|transfer)|\bdrained\b|"
                 r"diverted payment", re.I), "Revenue loss and financial theft"),
-    (re.compile(r"trade secret|source code|intellectual property|stolen data|data (?:leak|theft|exposed)", re.I),
+    (re.compile(r"trade secret|source code|intellectual property|stolen data|data (?:leak|theft|exposed)|"
+                r"data breach|customer (?:data|information|records|contact)|personal (?:data|information)|"
+                r"contact (?:information|details)|names?,? (?:and )?(?:e-?mail|phone|addresses)|\bexposed\b", re.I),
      "Data theft and exposure"),
     (re.compile(r"supplier|third[- ]party|vendor breach|supply chain|service provider", re.I), "Supply-chain disruption"),
     (re.compile(r"offline|outage|shut ?down|disrupt|manual operations|paper[- ]only|halted", re.I),
@@ -1125,6 +1225,9 @@ _IMPACT_RX = [
 def impacts_of(r: dict) -> list[str]:
     """Likely business impact categories for one incident, in IMPACTS order."""
     t = r.get("type") or ""
+    if r.get("status") == "claimed" and set(r.get("datasets") or []) <= {"news", "directory"} \
+            and _CLAIMED_RX.search(r.get("title") or ""):
+        return []  # an unverified allegation reported in the news: no business impact is established yet
     if t == "Ransomware" and r.get("status") == "claimed":
         # A leak-site post proves only the attacker's claim of stolen data; disruption or encryption must be
         # stated in the report text before it is counted.

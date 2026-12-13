@@ -102,3 +102,11 @@ python scripts/build_incidents.py --src DIR    # offline: vcdb.json.zip|vcdb.jso
                                                #   eurepoc.csv, csis.html, enterprise-attack.json, feed-<id>.xml
 python -m unittest tests.test_incidents -v
 ```
+
+## Major-company incidents in general news
+Security-trade feeds miss many incidents that only mainstream outlets (Reuters, AP) report, so `feeds.json` also
+reads news searches (`kind: aggregator`); the outlet is taken from the end of each headline. Every news and outlet
+record, new or stored, is refined on each build (`refine_news`): well-known organisations (`KNOWN_ORGS`) set the
+victim and industry; an attack through a vendor or service provider is typed **Supply chain** (third party) even
+when an extortion group is named; a headline in which the organisation confirms, discloses or states the incident
+is **confirmed**; an alleged or unverified breach is **claimed** and gets no business impact until it is established.

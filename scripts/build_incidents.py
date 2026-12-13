@@ -395,6 +395,8 @@ def main() -> int:
                 merged += fresh[key]
         else:
             merged += old
+    # stored news and outlet records are re-read with the current rules (victim, industry, type, status)
+    merged = [I.refine_news(r) for r in merged]
     seen_ids: set = set()
     uniq = []
     for r in merged:

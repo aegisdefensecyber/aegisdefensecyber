@@ -1,5 +1,5 @@
 {
-  "note": "Feeds read by scripts/build_incidents.py. kind: news | government | vendor. feed_verified becomes true after a scheduled run reads the feed (see index.json -> feeds). Items are treated as untrusted input and stored only as 'reported' leads.",
+  "note": "Feeds read by scripts/build_incidents.py. kind: news | government | vendor | aggregator (news search: each headline ends with its outlet, e.g. '- Reuters'). feed_verified becomes true after a scheduled run reads the feed (see index.json -> feeds). Items are treated as untrusted input and stored only as 'reported' leads.",
   "feeds": [
     {
       "id": "therecord",
@@ -73,7 +73,7 @@
     },
     {
       "id": "theregister",
-      "name": "The Register \u2014 Security",
+      "name": "The Register — Security",
       "url": "https://www.theregister.com/security/headlines.atom",
       "kind": "news",
       "feed_verified": false
@@ -167,6 +167,27 @@
       "name": "SentinelOne Labs",
       "url": "https://www.sentinelone.com/labs/feed/",
       "kind": "vendor",
+      "feed_verified": false
+    },
+    {
+      "id": "gnews-incidents",
+      "name": "Google News",
+      "url": "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=(%22data%20breach%22%20OR%20cyberattack%20OR%20%22cyber%20attack%22%20OR%20hacked%20OR%20ransomware)%20when:2d",
+      "kind": "aggregator",
+      "feed_verified": false
+    },
+    {
+      "id": "gnews-finance",
+      "name": "Google News",
+      "url": "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=(bank%20OR%20banks%20OR%20insurer%20OR%20%22financial%20services%22%20OR%20payments)%20(%22data%20breach%22%20OR%20cyberattack%20OR%20hackers%20OR%20%22third-party%22)%20when:3d",
+      "kind": "aggregator",
+      "feed_verified": false
+    },
+    {
+      "id": "gnews-thirdparty",
+      "name": "Google News",
+      "url": "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=(%22third-party%20vendor%22%20OR%20%22third-party%20provider%22%20OR%20%22service%20provider%22%20OR%20%22alleged%20data%20breach%22%20OR%20%22investigating%20claims%22)%20(breach%20OR%20cyberattack%20OR%20hack)%20when:3d",
+      "kind": "aggregator",
       "feed_verified": false
     }
   ]
