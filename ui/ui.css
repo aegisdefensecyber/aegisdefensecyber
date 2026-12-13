@@ -884,3 +884,9 @@ html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
   .pg[data-ws="validate"] #vv-results thead th { position: sticky; top: 0; z-index: 2; }
 }
 .pg[data-ws="validate"] #ws-p-full > #vv-search-view[hidden] { display: none; }
+
+/* Understand and Quantify columns each scroll on their own; their navy heading stays pinned */
+@media (min-width: 1021px) {
+  .ws > .ws-l, .ws > .ws-r { overflow-y: auto !important; overflow-x: hidden; min-height: 0; overscroll-behavior: contain; }
+  .ws > .ws-l > .ws-ph:first-child, .ws > .ws-r > .ws-ph:first-child { position: sticky; top: 0; z-index: 3; }
+}
