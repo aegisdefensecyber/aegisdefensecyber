@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-06-28",
-  "count": 21,
+  "count": 31,
   "items": [
     {
       "id": "SUSE-SU-2023:2668-1",
@@ -91,6 +91,37 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "UBUNTU-CVE-2023-3297",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Ubuntu's accountsservice an unprivileged local attacker can trigger a use-after-free vulnerability in accountsservice by sending a D-Bus message to the accounts-daemon process.",
+      "url": "https://ubuntu.com/security/notices/USN-6190-1",
+      "released": "2023-06-28T12:00:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3297"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: accountsservice"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in accountsservice 0.6.35-0ubuntu7.3+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in accountsservice 0.6.40-2ubuntu11.6+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in accountsservice 0.6.45-1ubuntu1.3+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "SUSE-SU-2023:2681-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -143,6 +174,27 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1295",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A time-of-check to time-of-use issue exists in io_uring subsystem's IORING_OP_CLOSE operation in the Linux kernel's versions 5.6 - 5.11 (inclusive), which allows a local user to elevate their privileges to root. Introdu…",
+      "released": "2023-06-28T12:15:00Z",
+      "updated": "2026-11-24T09:55:49Z",
+      "cves": [
+        "CVE-2023-1295"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.8",
+        "Ubuntu: linux-azure"
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "SUSE-SU-2023:2686-1",
@@ -543,6 +595,78 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2023-3090",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap out-of-bounds write vulnerability in the Linux Kernel ipvlan network driver can be exploited to achieve local privilege escalation. The out-of-bounds write is caused by missing skb->cb initialization in the ipvla…",
+      "url": "https://ubuntu.com/security/notices/USN-6231-1",
+      "released": "2023-06-28T20:15:00Z",
+      "updated": "2026-11-24T09:55:59Z",
+      "cves": [
+        "CVE-2023-3090"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1121.127",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1168.183~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-243.277~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3389",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free vulnerability in the Linux Kernel io_uring subsystem can be exploited to achieve local privilege escalation. Racing a io_uring cancel poll request with a linked timeout can cause a UAF in a hrtimer. We …",
+      "url": "https://ubuntu.com/security/notices/USN-6246-1",
+      "released": "2023-06-28T20:15:00Z",
+      "updated": "2026-11-24T09:56:02Z",
+      "cves": [
+        "CVE-2023-3389"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1040.45~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1042.49~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1038.46~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "UBUNTU-CVE-2022-4143",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -557,6 +681,93 @@
         "Ubuntu: gitlab"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-2232",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue has been discovered in GitLab affecting all versions starting from 15.10 before 16.1, leading to a ReDoS vulnerability in the Jira prefix",
+      "released": "2023-06-28T21:15:00Z",
+      "updated": "2026-11-24T09:55:56Z",
+      "cves": [
+        "CVE-2023-2232"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3355",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference flaw was found in the Linux kernel's drivers/gpu/drm/msm/msm_gem_submit.c code in the submit_lookup_cmds function, which fails because it lacks a check of the return value of kmalloc(). This i…",
+      "released": "2023-06-28T21:15:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3355"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1038.43~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1040.47~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1036.44~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3439",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the MCTP protocol in the Linux kernel. The function mctp_unregister() reclaims the device's relevant resource when a netcard detaches. However, a running routine may be unaware of this and cause the …",
+      "url": "https://ubuntu.com/security/notices/USN-6246-1",
+      "released": "2023-06-28T21:15:00Z",
+      "updated": "2026-11-24T09:56:03Z",
+      "cves": [
+        "CVE-2023-3439"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1040.45~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1042.49~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1038.46~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "WID-SEC-W-2023-1590",
@@ -580,6 +791,111 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3357",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference flaw was found in the Linux kernel AMD Sensor Fusion Hub driver. This flaw allows a local user to crash the system.",
+      "released": "2023-06-28T22:15:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3357"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1033.37~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1035.42~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-5.15 5.15.0-1035.42~20.04.1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3358",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A null pointer dereference was found in the Linux kernel's Integrated Sensor Hub (ISH) driver. This issue could allow a local user to crash the system.",
+      "released": "2023-06-28T22:15:00Z",
+      "updated": "2026-11-24T09:56:02Z",
+      "cves": [
+        "CVE-2023-3358"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1163.178~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1154.167~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1163.178~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3359",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in the Linux kernel brcm_nvram_parse in drivers/nvmem/brcm_nvram.c. Lacks for the check of the return value of kzalloc() can cause the NULL Pointer Dereference.",
+      "released": "2023-06-28T22:15:00Z",
+      "updated": "2026-11-24T09:56:02Z",
+      "cves": [
+        "CVE-2023-3359"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-allwinner-5.19 5.19.0-1012.12~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-5.19 5.19.0-1025.26~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.19 5.19.0-1024.26~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     }
   ]
 }

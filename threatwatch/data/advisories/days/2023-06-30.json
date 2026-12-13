@@ -1,8 +1,76 @@
 {
   "schemaVersion": 1,
   "date": "2023-06-30",
-  "count": 12,
+  "count": 16,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-2163",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Incorrect verifier pruning in BPF in Linux Kernel >=5.4 leads to unsafe code paths being incorrectly marked as safe, resulting in arbitrary read/write in kernel memory, lateral privilege escalation, and container escape.",
+      "url": "https://ubuntu.com/security/notices/USN-6300-1",
+      "released": "2023-06-30T00:00:00Z",
+      "updated": "2026-11-24T09:55:55Z",
+      "cves": [
+        "CVE-2023-2163"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1109.118~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1115.122~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1112.121~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-2861",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the 9p passthrough filesystem (9pfs) implementation in QEMU. The 9pfs server did not prohibit opening special files on the host side, potentially allowing a malicious client to escape from the export…",
+      "url": "https://ubuntu.com/security/notices/USN-6567-1",
+      "released": "2023-06-30T00:00:00Z",
+      "updated": "2026-11-24T09:55:58Z",
+      "cves": [
+        "CVE-2023-2861"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: kvmtool",
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 2.0.0+dfsg-2ubuntu1.47+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in kvmtool 0.20151104-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:2.5+dfsg-5ubuntu10.51+esm4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
     {
       "id": "openSUSE-SU-2023:0163-1",
       "src": "csaf_opensuse",
@@ -230,6 +298,73 @@
       ],
       "lang": "en",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1206",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A hash collision flaw was found in the IPv6 connection lookup table in the Linux kernel’s IPv6 functionality when a user makes a new kind of SYN flood attack. A user located in the local network or with a high bandwidth…",
+      "url": "https://ubuntu.com/security/notices/USN-6343-1",
+      "released": "2023-06-30T22:15:00Z",
+      "updated": "2026-11-24T09:55:49Z",
+      "cves": [
+        "CVE-2023-1206"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-194.245",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1124.130",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1171.186~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-2908",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A null pointer dereference issue was found in Libtiff's tif_dir.c file. This issue may allow an attacker to pass a crafted TIFF image file to the tiffcp utility which triggers a runtime error that causes undefined behav…",
+      "url": "https://ubuntu.com/security/notices/USN-6290-1",
+      "released": "2023-06-30T22:15:00Z",
+      "updated": "2026-11-24T09:55:58Z",
+      "cves": [
+        "CVE-2023-2908"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tiff"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tiff 4.0.3-7ubuntu0.11+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in tiff 4.0.6-1ubuntu0.8+esm12",
+          "u": null
+        },
+        {
+          "t": "Fixed in tiff 4.0.9-5ubuntu0.10+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "AZL-34801",

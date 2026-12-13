@@ -1,8 +1,110 @@
 {
   "schemaVersion": 1,
   "date": "2024-02-13",
-  "count": 13,
+  "count": 20,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-4408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The DNS message parsing code in `named` includes a section whose computational complexity is overly high. It does not cause problems for typical DNS traffic, but crafted queries and responses may cause excessive CPU loa…",
+      "url": "https://ubuntu.com/security/notices/USN-6633-1",
+      "released": "2024-02-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:11Z",
+      "cves": [
+        "CVE-2023-4408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.16.48-0ubuntu0.20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.18.18-0ubuntu0.22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-5517",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw in query-handling code can cause `named` to exit prematurely with an assertion failure when: - `nxdomain-redirect ;` is configured, and - the resolver receives a PTR query for an RFC 1918 address that would norma…",
+      "url": "https://ubuntu.com/security/notices/USN-6633-1",
+      "released": "2024-02-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:15Z",
+      "cves": [
+        "CVE-2023-5517"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.16.48-0ubuntu0.20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.18.18-0ubuntu0.22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-5679",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A bad interaction between DNS64 and serve-stale may cause `named` to crash with an assertion failure during recursive resolution, when both of these features are enabled. This issue affects BIND 9 versions 9.16.12 throu…",
+      "url": "https://ubuntu.com/security/notices/USN-6633-1",
+      "released": "2024-02-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:15Z",
+      "cves": [
+        "CVE-2023-5679"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.18.18-0ubuntu0.22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-6516",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "To keep its cache database efficient, `named` running as a recursive resolver occasionally attempts to clean up the database. It uses several methods, including some that are asynchronous: a small chunk of memory pointi…",
+      "url": "https://ubuntu.com/security/notices/USN-6642-1",
+      "released": "2024-02-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:17Z",
+      "cves": [
+        "CVE-2023-6516"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.16.48-0ubuntu0.20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
     {
       "id": "msrc_CVE-2023-50387",
       "src": "csaf_microsoft",
@@ -165,6 +267,62 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SUSE-SU-2024:0460-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for rekor",
+      "url": "https://www.suse.com/support/update/announcement/2024/suse-su-20240460-1/",
+      "released": "2024-02-13T14:29:55Z",
+      "updated": "2026-11-15T15:47:29Z",
+      "cves": [
+        "CVE-2023-48795"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Module for Basesystem 15 SP5",
+        "SUSE Linux Enterprise Server 15 SP5",
+        "SUSE Linux Enterprise Desktop 15 SP5",
+        "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+        "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "SUSE-SU-2024:0462-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for openvswitch",
+      "url": "https://www.suse.com/support/update/announcement/2024/suse-su-20240462-1/",
+      "released": "2024-02-13T14:30:23Z",
+      "updated": "2026-11-15T15:47:33Z",
+      "cves": [
+        "CVE-2024-22563"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Module for Package Hub 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-6633-1",
@@ -362,6 +520,22 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-6152",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A user changing their email after signing up and verifying it can change it without verification in profile settings. The configuration option \"verify_email_enabled\" will only validate email only on sign up.",
+      "released": "2024-02-13T22:15:00Z",
+      "updated": "2026-11-24T09:56:16Z",
+      "cves": [
+        "CVE-2023-6152"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: grafana"
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "CVE-2024-1485",

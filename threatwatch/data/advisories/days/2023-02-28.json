@@ -1,8 +1,90 @@
 {
   "schemaVersion": 1,
   "date": "2023-02-28",
-  "count": 41,
+  "count": 45,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-1017",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds write vulnerability exists in TPM2.0's Module Library allowing writing of a 2-byte data past the end of TPM2.0 command in the CryptParameterDecryption routine. An attacker who can successfully exploit t…",
+      "url": "https://ubuntu.com/security/notices/USN-5933-1",
+      "released": "2023-02-28T00:00:00Z",
+      "updated": "2026-11-24T09:55:46Z",
+      "cves": [
+        "CVE-2023-1017"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libtpms"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libtpms 0.9.3-0ubuntu1.22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1018",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read vulnerability exists in TPM2.0's Module Library allowing a 2-byte read past the end of a TPM2.0 command in the CryptParameterDecryption routine. An attacker who can successfully exploit this vulner…",
+      "url": "https://ubuntu.com/security/notices/USN-5933-1",
+      "released": "2023-02-28T00:00:00Z",
+      "updated": "2026-11-24T09:55:46Z",
+      "cves": [
+        "CVE-2023-1018"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libtpms"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libtpms 0.9.3-0ubuntu1.22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1075",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the Linux Kernel. The tls_is_tx_ready() incorrectly checks for list emptiness, potentially accessing a type confused entry to the list_head, leaking the last byte of the confused field that overlaps …",
+      "url": "https://ubuntu.com/security/notices/USN-5978-1",
+      "released": "2023-02-28T00:00:00Z",
+      "updated": "2026-11-24T09:55:47Z",
+      "cves": [
+        "CVE-2023-1075"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1103.111~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1108.114~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1105.114~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
     {
       "id": "USN-5897-1",
       "src": "osv_ubuntu",
@@ -1209,6 +1291,42 @@
         "Azure Linux: golang"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1095",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In nf_tables_updtable, if nf_tables_table_enable returns an error, nft_trans_destroy is called to free the transaction object. nft_trans_destroy() calls list_del(), but the transaction was never placed on a list -- the …",
+      "url": "https://ubuntu.com/security/notices/USN-6001-1",
+      "released": "2023-02-28T23:15:00Z",
+      "updated": "2026-11-24T09:55:48Z",
+      "cves": [
+        "CVE-2023-1095"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1117.123",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1157.172~14.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-239.273~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     }
   ]
 }

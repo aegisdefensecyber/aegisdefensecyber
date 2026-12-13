@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-07-11",
-  "count": 16,
+  "count": 21,
   "items": [
     {
       "id": "SUSE-SU-2023:2805-1",
@@ -273,6 +273,22 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "UBUNTU-CVE-2023-1936",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.7 before 15.11.10, all versions starting from 16.0 before 16.0.6, all versions starting from 16.1 before 16.1.1, which allows an attac…",
+      "released": "2023-07-11T08:15:00Z",
+      "updated": "2026-11-24T09:55:53Z",
+      "cves": [
+        "CVE-2023-1936"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "SUSE-SU-2023:2807-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -325,6 +341,73 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1672",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A race condition exists in the Tang server functionality for key generation and key rotation. This flaw results in a small time window where Tang private keys become readable by other processes on the same host.",
+      "url": "https://ubuntu.com/security/notices/USN-6489-1",
+      "released": "2023-07-11T12:15:00Z",
+      "updated": "2026-11-24T09:55:51Z",
+      "cves": [
+        "CVE-2023-1672"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tang"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tang 6-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tang 7-1ubuntu0.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in tang 11-1ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3269",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability exists in the memory management subsystem of the Linux kernel. The lock handling for accessing and updating virtual memory areas (VMAs) is incorrect, leading to use-after-free problems. This issue can be…",
+      "url": "https://ubuntu.com/security/notices/USN-6249-1",
+      "released": "2023-07-11T12:15:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3269"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.8"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.2 6.2.0-1008.8~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.2 6.2.0-1008.8~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.2 6.2.0-1010.10~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "SUSE-SU-2023:2808-1",
@@ -478,6 +561,27 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "UBUNTU-CVE-2023-3108",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the subsequent get_user_pages_fast in the Linux kernel’s interface for symmetric key cipher algorithms in the skcipher_recvmsg of crypto/algif_skcipher.c function. This flaw allows a local user to cr…",
+      "released": "2023-07-11T16:15:00Z",
+      "updated": "2026-11-24T09:55:59Z",
+      "cves": [
+        "CVE-2023-3108"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3",
+        "Ubuntu: linux-aws-5.8"
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "USN-6216-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -498,6 +602,37 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3354",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the QEMU built-in VNC server. When a client connects to the VNC server, QEMU checks whether the current number of connections crosses a certain threshold and if so, cleans up the previous connection.…",
+      "url": "https://ubuntu.com/security/notices/USN-6567-1",
+      "released": "2023-07-11T17:15:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3354"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:2.11+dfsg-1ubuntu7.42+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:4.2-3ubuntu6.28",
+          "u": null
+        },
+        {
+          "t": "Fixed in qemu 1:6.2+dfsg-2ubuntu6.16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-6217-1",

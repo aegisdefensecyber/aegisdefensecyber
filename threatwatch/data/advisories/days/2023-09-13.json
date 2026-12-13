@@ -1,8 +1,116 @@
 {
   "schemaVersion": 1,
   "date": "2023-09-13",
-  "count": 17,
+  "count": 22,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-3865",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix out-of-bound read in smb2_write ksmbd_smb2_check_message doesn't validate hdr->NextCommand. If ->NextCommand is bigger than Offset + Length …",
+      "url": "https://ubuntu.com/security/notices/USN-6416-1",
+      "released": "2023-09-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:05Z",
+      "cves": [
+        "CVE-2023-3865"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1047.52~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1049.56~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1044.52~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3866",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: validate session id and tree id in the compound request This patch validate session id and tree id in compound request. If first operation in th…",
+      "url": "https://ubuntu.com/security/notices/USN-6416-1",
+      "released": "2023-09-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:05Z",
+      "cves": [
+        "CVE-2023-3866"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1047.52~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1049.56~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1044.52~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3867",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix out of bounds read in smb2_sess_setup ksmbd does not consider the case of that smb2 session setup is in compound request. If this is the sec…",
+      "url": "https://ubuntu.com/security/notices/USN-6464-1",
+      "released": "2023-09-13T00:00:00Z",
+      "updated": "2026-11-24T09:56:06Z",
+      "cves": [
+        "CVE-2023-3867"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1057.63~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1060.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1055.63~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
     {
       "id": "SUSE-SU-2023:3591-1",
       "src": "csaf_suse",
@@ -398,6 +506,52 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3255",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the QEMU built-in VNC server while processing ClientCutText messages. A wrong exit condition may lead to an infinite loop when inflating an attacker controlled zlib buffer in the `inflate_buffer` fun…",
+      "url": "https://ubuntu.com/security/notices/USN-6567-1",
+      "released": "2023-09-13T17:15:00Z",
+      "updated": "2026-11-24T09:56:00Z",
+      "cves": [
+        "CVE-2023-3255"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:6.2+dfsg-2ubuntu6.16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-3301",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in QEMU. The async nature of hot-unplug enables a race scenario where the net device backend is cleared before the virtio-net pci frontend has been unplugged. A malicious guest could use this time windo…",
+      "url": "https://ubuntu.com/security/notices/USN-6567-1",
+      "released": "2023-09-13T17:15:00Z",
+      "updated": "2026-11-24T09:56:01Z",
+      "cves": [
+        "CVE-2023-3301"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:6.2+dfsg-2ubuntu6.16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-6366-1",

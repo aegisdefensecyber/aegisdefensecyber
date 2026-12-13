@@ -1,8 +1,108 @@
 {
   "schemaVersion": 1,
   "date": "2023-10-03",
-  "count": 20,
+  "count": 26,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-4692",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds write flaw was found in grub2's NTFS filesystem driver. This issue may allow an attacker to present a specially crafted NTFS filesystem image, leading to grub's heap metadata corruption. In some circums…",
+      "url": "https://ubuntu.com/security/notices/USN-6410-1",
+      "released": "2023-10-03T00:00:00Z",
+      "updated": "2026-11-24T09:56:12Z",
+      "cves": [
+        "CVE-2023-4692"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: grub2-signed",
+        "Ubuntu: grub2-unsigned"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in grub2-signed 1.187.6~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in grub2-unsigned 2.06-2ubuntu14.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in grub2-signed 1.187.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-4693",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read flaw was found on grub2's NTFS filesystem driver. This issue may allow a physically present attacker to present a specially crafted NTFS file system image to read arbitrary memory locations. A succ…",
+      "url": "https://ubuntu.com/security/notices/USN-6410-1",
+      "released": "2023-10-03T00:00:00Z",
+      "updated": "2026-11-24T09:56:12Z",
+      "cves": [
+        "CVE-2023-4693"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: grub2-signed",
+        "Ubuntu: grub2-unsigned"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in grub2-signed 1.187.6~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in grub2-unsigned 2.06-2ubuntu14.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in grub2-signed 1.187.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-5345",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free vulnerability in the Linux kernel's fs/smb/client component can be exploited to achieve local privilege escalation. In case of an error in smb3_fs_context_parse_param, ctx->password was freed but the fi…",
+      "url": "https://ubuntu.com/security/notices/USN-6461-1",
+      "released": "2023-10-03T03:15:00Z",
+      "updated": "2026-11-24T09:56:14Z",
+      "cves": [
+        "CVE-2023-5345"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1054.62~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-6.2 6.2.0-1016.16~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-6.5 6.5.0-1010.10~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
     {
       "id": "USN-6404-1",
       "src": "osv_ubuntu",
@@ -397,6 +497,33 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2023-4911",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A buffer overflow was discovered in the GNU C Library's dynamic loader ld.so while processing the GLIBC_TUNABLES environment variable. This issue could allow a local attacker to use maliciously crafted GLIBC_TUNABLES en…",
+      "url": "https://ubuntu.com/security/notices/USN-6409-1",
+      "released": "2023-10-03T17:00:00Z",
+      "updated": "2026-11-24T09:56:13Z",
+      "cves": [
+        "CVE-2023-4911"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.35-0ubuntu3.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in glibc 2.38-1ubuntu6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "USN-6408-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -424,6 +551,27 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-4732",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in pfn_swap_entry_to_page in memory management subsystem in the Linux Kernel. In this flaw, an attacker with a local user privilege may cause a denial of service problem due to a BUG statement referenci…",
+      "released": "2023-10-03T17:15:00Z",
+      "updated": "2026-11-24T09:56:12Z",
+      "cves": [
+        "CVE-2023-4732"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "SUSE-SU-2023:3950-1",
@@ -476,6 +624,22 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-5255",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "For certificates that utilize the auto-renew feature in Puppet Server, a flaw exists which prevents the certificates from being revoked.",
+      "released": "2023-10-03T18:15:00Z",
+      "updated": "2026-11-24T09:56:14Z",
+      "cves": [
+        "CVE-2023-5255"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: puppet"
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "AZL-34733",

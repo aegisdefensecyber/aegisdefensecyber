@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-03-27",
-  "count": 27,
+  "count": 35,
   "items": [
     {
       "id": "msrc_CVE-2023-0464",
@@ -23,6 +23,60 @@
       ],
       "lang": "en",
       "seen": "2026-12-08"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-0836",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An information leak vulnerability was discovered in HAProxy 2.1, 2.2 before 2.2.27, 2.3, 2.4 before 2.4.21, 2.5 before 2.5.11, 2.6 before 2.6.8, 2.7 before 2.7.1. There are 5 bytes left uninitialized in the connection b…",
+      "url": "https://ubuntu.com/security/notices/USN-5994-1",
+      "released": "2023-03-27T00:00:00Z",
+      "updated": "2026-11-24T09:55:46Z",
+      "cves": [
+        "CVE-2023-0836"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 2.4.18-0ubuntu1.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1625",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An information leak was discovered in OpenStack heat. This issue could allow a remote, authenticated attacker to use the 'stack show' command to reveal parameters which are supposed to remain hidden. This has a low impa…",
+      "url": "https://ubuntu.com/security/notices/USN-6066-1",
+      "released": "2023-03-27T00:00:00Z",
+      "updated": "2026-11-24T09:55:51Z",
+      "cves": [
+        "CVE-2023-1625"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: heat"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in heat 1:10.0.2-0ubuntu1.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in heat 1:14.2.0-0ubuntu1.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in heat 1:18.0.1-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-5954-2",
@@ -524,6 +578,22 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2023-1655",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Heap-based Buffer Overflow in GitHub repository gpac/gpac prior to 2.4.0.",
+      "released": "2023-03-27T15:15:00Z",
+      "updated": "2026-11-24T09:55:51Z",
+      "cves": [
+        "CVE-2023-1655"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "RHSA-2023:1408",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -576,6 +646,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1654",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Denial of Service in GitHub repository gpac/gpac prior to 2.4.0.",
+      "released": "2023-03-27T16:15:00Z",
+      "updated": "2026-11-24T09:55:51Z",
+      "cves": [
+        "CVE-2023-1654"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-5974-1",
@@ -703,6 +789,94 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "UBUNTU-CVE-2023-0778",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A Time-of-check Time-of-use (TOCTOU) flaw was found in podman. This issue may allow a malicious user to replace a normal file in a volume with a symlink while exporting the volume, allowing for access to arbitrary files…",
+      "released": "2023-03-27T21:15:00Z",
+      "updated": "2026-11-24T09:55:46Z",
+      "cves": [
+        "CVE-2023-0778"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpod"
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1079",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the Linux kernel. A use-after-free may be triggered in asus_kbd_backlight_set when plugging/disconnecting in a malicious USB device, which advertises itself as an Asus device. Similarly to the previo…",
+      "url": "https://ubuntu.com/security/notices/USN-6033-1",
+      "released": "2023-03-27T21:15:00Z",
+      "updated": "2026-11-24T09:55:48Z",
+      "cves": [
+        "CVE-2023-1079"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.15"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1173.188~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1164.177~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1173.188~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1380",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A slab-out-of-bound read problem was found in brcmf_get_assoc_ies in drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c in the Linux Kernel. This issue could occur when assoc_info->req_len data is bigger than t…",
+      "url": "https://ubuntu.com/security/notices/USN-6127-1",
+      "released": "2023-03-27T21:15:00Z",
+      "updated": "2026-11-24T09:55:50Z",
+      "cves": [
+        "CVE-2023-1380"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 3.13.0-194.245",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 4.4.0-1119.125",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1166.181~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
+    },
+    {
       "id": "USN-5975-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -753,6 +927,41 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-1637",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw that boot CPU could be vulnerable for the speculative execution behavior kind of attacks in the Linux kernel X86 CPU Power management options functionality was found in the way user resuming CPU from suspend-to-R…",
+      "released": "2023-03-27T22:15:00Z",
+      "updated": "2026-11-24T09:55:51Z",
+      "cves": [
+        "CVE-2023-1637"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1078.84~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1083.87~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1078.84~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-12"
     },
     {
       "id": "USN-5976-1",
