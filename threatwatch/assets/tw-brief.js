@@ -145,9 +145,9 @@
     }
     bar.appendChild(strip);
     bar.appendChild(printButton());
-    // sit in the workspace tab bar, beside "Priority table | Full daily brief"
-    var tabs = document.querySelector("#ws-cwrap > .ws-tabs");
-    if (tabs && bar.parentNode !== tabs) tabs.appendChild(bar);
+    // sit at the top of the Full daily brief pane, just under the navy band
+    var fp = document.getElementById("ws-p-full");
+    if (fp && fp.firstElementChild !== bar) fp.insertBefore(bar, fp.firstChild);
   }
 
   // ------------------------------------------------------------------ brief
