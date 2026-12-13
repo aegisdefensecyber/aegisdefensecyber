@@ -38,7 +38,8 @@ a:hover { color: var(--ax-link-hover, var(--ax-link)); }
 :focus-visible { outline: 3px solid var(--ax-focus, var(--ax-accent-2)); outline-offset: 2px; }
 .mono, code, kbd { font-family: var(--ax-mono); }
 .muted { color: var(--ax-muted); }
-.skip { background: var(--ax-accent); }
+.skip { background: var(--ax-accent); position: absolute; left: -9999px; top: 8px; z-index: 500; color: #fff; padding: 10px 14px; }
+.skip:focus { left: 8px; }
 
 /* ---------- page heading ---------- */
 .ax-main { width: 100%; max-width: var(--ax-maxw); margin: 0 auto; padding: var(--ax-xl) var(--ax-xl) var(--ax-xxl); }
@@ -667,7 +668,11 @@ html.ax-sidebar .as-foot span { display: none; }
 @media (min-width: 1021px) {
   html, body { height: 100%; }
   body { overflow: hidden; }
-  .ab { height: calc(100vh - 60px); min-height: 0; }
+  /* the page is exactly one window tall: header on top, the rest fills what is left, nothing spills below the screen */
+  body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+  body > .ah { flex: none; }
+  body > .ab { flex: 1 1 auto; height: auto; min-height: 0; }
+  .ac > main { padding-bottom: 16px; }
   .as { height: 100%; position: static; }
   .ac { height: 100%; min-height: 0; overflow: hidden; }
   .ac > main { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 24px 14px; }
