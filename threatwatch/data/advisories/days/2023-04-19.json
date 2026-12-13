@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2023-04-19",
-  "count": 36,
+  "count": 38,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-27043",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The email module of Python through 3.11.3 incorrectly parses e-mail addresses that contain a special character. The wrong portion of an RFC2822 header is identified as the value of the addr-spec. In some applications, a…",
+      "url": "https://ubuntu.com/security/notices/USN-7015-1",
+      "released": "2023-04-19T00:15:00Z",
+      "updated": "2026-11-24T09:56:31Z",
+      "cves": [
+        "CVE-2023-27043"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python2.7",
+        "Ubuntu: python3.10",
+        "Ubuntu: python3.11",
+        "Ubuntu: python3.12",
+        "Ubuntu: python3.4",
+        "Ubuntu: python3.5"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in python2.7 2.7.6-8ubuntu0.6+esm20",
+          "u": null
+        },
+        {
+          "t": "Fixed in python3.5 3.5.2-2ubuntu0~16.04.4~14.04.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in python2.7 2.7.12-1ubuntu0~16.04.18+esm18",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
     {
       "id": "AZL-109662",
       "src": "osv_azurelinux",
@@ -1164,6 +1200,41 @@
         }
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-28327",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference flaw was found in the UNIX protocol in net/unix/diag.c In unix_diag_get_exact in the Linux Kernel. The newly allocated skb does not have sk, leading to a NULL pointer. This flaw allows a local…",
+      "released": "2023-04-19T23:15:00Z",
+      "updated": "2026-11-24T09:56:32Z",
+      "cves": [
+        "CVE-2023-28327"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1097.105~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1104.110~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1101.110~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
     }
   ]
 }
