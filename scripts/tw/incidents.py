@@ -1231,6 +1231,354 @@ def _cluster_news(rows: list[dict], days: int = 4, max_df: int = 15) -> list[dic
     return other + kept
 
 
+# ------------------------------------------------------------------ actual incidents vs claims vs non-incidents
+# The Monthly Summary counts actual cyber incidents: an attack on, or compromise of, an identifiable organisation,
+# reported by the victim, an authority, a research dataset or the press. Ransomware leak-site posts are attacker
+# claims: counted on their own, never in the incident total, and folded into the incident when a report names the
+# same victim. News items that discuss cyber security without reporting an incident are excluded and counted.
+_CURATED_ONLY = {"news", "directory", "ransomware_live"}  # datasets whose items need the incident test
+_NON_INCIDENT = [
+    ("roundup", re.compile(
+        r"threat intelligence report|\bpost archive\b|\bdigest\b|this week in|week in (?:review|security)|"
+        r"\b(?:daily|weekly|monthly) (?:brief|briefing|report|update)\b|\bnewsletter\b|\bbulletin\b|round-?up|recap", re.I)),
+    ("trend or statistics", re.compile(
+        r"\b(?:surge|surges|surged|spike|rise|rises|soar|soars|drop|drops|decline|declines)\b.*\b(?:attacks?|ransomware|incidents?)\b|"
+        r"\b(?:attacks?|ransomware|incidents?)\b.*\b(?:surge|surges|spike|rise|rises|soar|soars|up|down)\b \d|"
+        r"\b\d+(?:\.\d+)?\s?%|\bstate of (?:ransomware|cyber|security)|\bq[1-4] 20\d\d\b|\brecord (?:quarter|year|month)\b|"
+        r"\baverage\b|\bkosten\b|\bcost(?:s)? (?:companies|businesses|firms)", re.I)),
+    ("research or analysis", re.compile(
+        r"\bwho runs\b|\binside (?:the|a)\b|\btracking\b|\bteaches\b|\blessons?\b|\bframework\b|\bplatforms?\b|"
+        r"\btoolkit\b|\btechniques?\b|\btactics\b|\bresearchers? (?:find|found|uncover|discover|spot)|"
+        r"\bnew (?:malware|ransomware strain|backdoor|rat|botnet|loader|variant|attack path|technique|family)\b|"
+        r"\bhow (?:attackers|hackers|criminals)\b|\bexposed server reveals\b|\bset to\b|\bforecast|\bpredict", re.I)),
+    ("warning or advice", re.compile(
+        r"\bscams?\b|\bred flags\b|\btoo[- ]good\b|\bbeware\b|\bhow to\b|\btips?\b|\bguidance\b|\burges?\b|"
+        r"\bwarns? of (?:new|ai|rising|growing|potential|possible)\b|\bwithin (?:two|\d+) years\b|"
+        r"\bfacing\b.*\battacks\b|\bcould\b|\bshould\b|\bsecurity risks? to\b", re.I)),
+    ("law enforcement or policy", re.compile(
+        r"\bindict|\bcharged\b|\bsentenc|\barrest|\bextradit|\bpleads? guilty|\bconvicted\b|\bdismantle|\btakedown\b|"
+        r"\bseiz(?:e|ed|es)\b|\bsanction|\bblames?\b|\barrest warrants?\b|\bnominee\b|\bpick\b|\bappoint|"
+        r"\bcyber director\b|\blegislation\b|\bbill\b|\bregulat|\blawsuit\b|\bsettle(?:s|d|ment)\b", re.I)),
+    ("commentary", re.compile(
+        r"\bunderscores\b|\bhighlights\b|\bshows? how\b|\bwhat we missed\b|\bstop blaming\b|\bgetting cheaper\b|"
+        r"\bidentifies growing\b|\bsoars?\b|\brecord (?:monthly |weekly )?high\b|\bevolution of\b|\bwatched\b|"
+        r"\bbetween two nerds\b|\buses? (?:a )?(?:new|custom)\b.*\btool|\blatest victim in (?:a )?global\b|"
+        r"^[^:]{3,60}:\s*[\"“‘']|\bban\b.*\bpay|\bstop paying\b|\bpayments? ban\b|\bprotecting your\b", re.I)),
+    ("not a cyberattack", re.compile(
+        r"\bnot (?:a |caused by (?:a )?)?cyber ?attack\b|\bno evidence of (?:a )?cyber|\bnot (?:a )?hack\b", re.I)),
+    ("follow-up or politics", re.compile(
+        r"\baccuses?\b|\bscrutiny\b|\bcover-?up\b|\btestimony\b|\bwatchdog finds\b|\bdismisses\b|"
+        r"\burged to\b|\bcalls for\b|\bkey questions\b|\blikely carried out\b|\bfilm\b|\bpoll finds\b", re.I)),
+    ("patch or vulnerability release", re.compile(
+        r"\bpatch(?:es)? tuesday\b|\bfix(?:es|ed)? (?:nearly |over |more than )?[\d,]+\b|\bpatches\b|"
+        r"\bsecurity updates?\b|\b\d+ zero-day findings\b|\bdebuts\b|\blaunch(?:es)?\b|\bunveils?\b", re.I)),
+]
+# Vulnerability write-ups: a flaw disclosed, with no attack reported (ThreatWatch tracks these as CVEs).
+_VULN = re.compile(r"\bflaws?\b|\bvulnerabilit|\bzero-?days?\b|\bbugs?\b|\bCVE-\d", re.I)
+_EXPLOITED = re.compile(r"exploit(?:ed|ing|s)? (?:in|by|to)|exploited|in the wild|under attack|in attacks|"
+                        r"actively|attacks on|confirm attacks|breach|hack(?:ed|ers? (?:breach|stole|hit))", re.I)
+# Headline words that say a cyber attack or compromise happened (English feeds must say so in the headline).
+_TITLE_CUE = re.compile(
+    r"cyber|hack|breach|leak|ransom|attack|intrus|incident|compromis|unauthori[sz]ed|ddos|malware|spyware|"
+    r"phish|stolen|steal|stole|heist|exploit|extort|data (?:theft|exposed|exposure)|expos(?:es|ed|ing) .*data|"
+    r"zero-?day|wiper|botnet|espionage|apt\b|threat actor|outage after|offline after", re.I)
+# Cue words that an item reports a cyber incident, in the languages the feeds carry. An item from a news feed
+# with none of them in its headline or summary is not an incident report (scraping errors, company news).
+_INCIDENT_CUE = re.compile(
+    r"cyber|ciber|kyber|κυβερν|hack|breach|leak|ransom|attack|attaque|angriff|aanval|ataque|attacco|\batak|атак|"
+    r"кибер|violazion|datalek|datenleck|vazamento|fuga de datos|intrus|incident|incidente|vorfall|compromis|"
+    r"unauthori[sz]ed|outage|offline|disrupt|störung|ddos|malware|phish|fraud|theft|heist|stolen|steal|exploit|"
+    r"zero-day|サイバー|攻撃|不正アクセス|漏洩|流出|ランサム|网络攻击|網路攻擊|网络安全事件|資安|外泄|外洩|해킹|유출|"
+    r"사이버|tấn công|siber|útok|kybern", re.I)
+_AFFECTED_CUE = re.compile(
+    r"\bhit\b|\bhits\b|breach|attack on|attacked|targeted in|disrupt|offline|shut|stolen|leak|compromis|expos|"
+    r"confirms|discloses|reveals|investigat|notif|takes? .* offline|outage|ransomware attack|cyberattack|"
+    r"cyber[- ]attack|cyber incident|hacked|heist|exploited", re.I)
+
+
+def incident_test(r: dict) -> str | None:
+    """None if the record reports an actual cyber incident (or is a leak-site claim); otherwise why it is not
+    counted as one. Research datasets (VCDB, EuRepoC, CSIS, CEDB) are curated incidents and always pass."""
+    if r.get("type") == "Policy / advisory":
+        return "warning or advice"
+    if r.get("status") == "claimed" or not set(r.get("datasets") or []) <= _CURATED_ONLY:
+        return None
+    title = r.get("title") or ""
+    text = f"{title}. {r.get('summary') or ''}"
+    victim_named = bool(r.get("victim"))
+    for reason, rx in _NON_INCIDENT:
+        if rx.search(title) and not (victim_named and reason in ("trend or statistics", "research or analysis")):
+            # A headline that reports a specific organisation affected stays an incident even when it uses a
+            # trend word ("... after 23% of systems went offline").
+            if reason in ("trend or statistics", "research or analysis") and _AFFECTED_CUE.search(title) and \
+                    not re.search(r"ransomware attacks|attacks (?:surge|rise)|state of", title, re.I):
+                continue
+            return reason
+    if r.get("type") == "Outage" and not re.search(r"cyber|hack|attack|ddos|ransom|malware|intrus|incident", title, re.I):
+        return "not a cyberattack"
+    if _VULN.search(title) and not _EXPLOITED.search(title) and not re.search(
+            r"\bhit\b|\bhits\b|breached\b|attack on|attacked|targeted in|stolen|compromised|hacked|heist|"
+            r"confirms|discloses|investigat", title, re.I):
+        return "vulnerability disclosure"
+    if not _INCIDENT_CUE.search(text):
+        return "not an incident report"
+    # A headline in a Latin script must itself say an attack happened; the summary of a general news feed
+    # mentions "breach" or "cyber" in passing far too often. Other scripts rely on the multilingual cue above.
+    latin = sum(ch.isascii() for ch in title) >= 0.8 * max(1, len(title))
+    if latin and not _TITLE_CUE.search(title) and not re.search(
+            r"ciber|kyber|κυβερν|attaque|angriff|aanval|ataque|attacco|atak|violazion|datalek|datenleck|vazamento|"
+            r"fuga de datos|vorfall|incidente|tấn công|siber|útok", title, re.I):
+        return "not an incident report"
+    return None
+
+
+_CORP = re.compile(r"\b(?:inc|llc|ltd|limited|corp|corporation|company|co|gmbh|ag|s\.?a\.?|s\.?p\.?a\.?|plc|group|"
+                   r"holdings?|the|bv|nv|srl|sas|kk|pty|pvt)\b")
+
+
+def victim_key(v: str) -> str:
+    """Organisation name or domain reduced to a comparable key: 'aafaq.ae' and 'Aafaq Islamic Finance' -> 'aafaq'
+    only for domains; names keep all their words ('Acme Corp.' -> 'acme')."""
+    v = unicodedata.normalize("NFKD", (v or "").lower()).encode("ascii", "ignore").decode()
+    v = re.sub(r"https?://|www\.", "", v).strip()
+    if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+/?", v):
+        v = v.split(".")[0]
+    v = _CORP.sub(" ", v)
+    return re.sub(r"[^a-z0-9]", "", v)
+
+
+def _title_keys(title: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", (title or "").lower()).encode("ascii", "ignore").decode())
+    return {"".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)}
+
+
+def _days(a: str, b: str) -> int | None:
+    try:
+        return abs((date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days)
+    except ValueError:
+        return None
+
+
+_NUMWORD = {"half a million": 500000, "quarter of a million": 250000}
+_SIG_STOP = _STOP | _GENERIC | {"data", "customers", "people", "systems", "after", "over", "more", "than", "about",
+                                "least", "says", "said", "report", "reported", "reportedly", "attack", "attacks",
+                                "cyberattack", "cyberattacks", "breach", "breached", "hacked", "hackers", "stolen",
+                                "exposed", "exposes", "expose", "affected", "impacts", "impact", "personal",
+                                "information", "details", "latest", "major", "massive", "suspected", "possible",
+                                "potentially", "million", "millions", "thousands", "hundreds", "online"}
+
+
+def _features(title: str) -> tuple[set[str], set[str], set[str]]:
+    """(distinctive names, big numbers, significant words) of a headline, for matching reports of one event."""
+    t = title or ""
+    nums = set()
+    low = t.lower()
+    for w, n in _NUMWORD.items():
+        if w in low:
+            nums.add(str(n))
+    for m in re.finditer(r"(\d[\d,.]*)\s*(million|m\b|k\b|thousand)?", low):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        v *= {"million": 1e6, "m": 1e6, "k": 1e3, "thousand": 1e3}.get(m.group(2) or "", 1)
+        if v >= 1000 and not (1990 <= v <= 2100):
+            nums.add(str(int(round(v, -3))))
+    words = {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", unicodedata.normalize("NFKD", low).encode("ascii", "ignore").decode())
+             if w not in _SIG_STOP}
+    acr = {a.lower() for a in re.findall(r"\b[A-Z]{2,3}\b", t) if a not in {"AI", "US", "UK", "EU", "IT", "CEO", "FBI",
+                                                                           "CVE", "APT", "RCE", "DNS", "VPN", "API"}}
+    return _names(t) | acr, nums, words
+
+
+def _cluster_coverage(rows: list[dict], days: int = 4) -> tuple[list[dict], int]:
+    """Second pass over reports without a named victim: one event told with different headlines ('Airlines say
+    data of half a million customers compromised', '575,000 passengers' data stolen as European airlines suffer
+    cyberattacks') shares a distinctive name, a large figure, or most of its significant words."""
+    free = [r for r in rows if not r.get("victim") and set(r.get("datasets") or []) <= _CURATED_ONLY]
+    fixed = [r for r in rows if r not in free]
+    feats = {r["id"]: _features(r.get("title") or "") for r in free}
+    # A name is too common to identify one event only if it turns up on many different days (Microsoft, Google);
+    # a burst of coverage on one or two days is exactly one big event.
+    name_days: dict[str, set] = defaultdict(set)
+    for r in free:
+        for n in feats[r["id"]][0]:
+            name_days[n].add((r.get("date") or "")[:10])
+    wdf = Counter(w for f in feats.values() for w in f[2])
+    groups: list[dict] = []
+    merged = 0
+    for r in sorted(free, key=lambda r: (r.get("date") or "", r["id"])):
+        names, nums, words = feats[r["id"]]
+        names = {n for n in names if len(name_days[n]) <= 6}
+        home = None
+        for g in groups:
+            dd = _days(g["date"], r.get("date") or "")
+            if dd is None or dd > days or g["type"] != r.get("type") and not (names & g["names"]):
+                continue
+            shared = words & g["words"]
+            share_w = len(shared)
+            weight = sum(2 if wdf[w] <= 4 else 1 for w in shared)  # rare words identify a story
+            big = any(int(n) >= 10000 for n in nums & g["nums"])
+            if names & g["names"] or big or (nums & g["nums"] and share_w >= 1) or \
+                    (share_w >= 2 and weight >= 3 and share_w >= 0.4 * min(len(words), len(g["words"]))):
+                home = g
+                break
+        if home is None:
+            groups.append({"rec": dict(r), "date": r.get("date") or "", "type": r.get("type"),
+                           "names": set(names), "nums": set(nums), "words": set(words)})
+            continue
+        home["names"] |= names
+        home["nums"] |= nums
+        home["words"] |= words
+        home["rec"]["_reports"] = home["rec"].get("_reports", 1) + r.get("_reports", 1)
+        merged += 1
+    # groups started before the group they belong to had gathered the shared name or figure: merge them now
+    changed = True
+    while changed:
+        changed = False
+        for i, a in enumerate(groups):
+            for b in groups[i + 1:]:
+                dd = _days(a["date"], b["date"])
+                if dd is None or dd > days:
+                    continue
+                if (a["names"] & b["names"]) or any(int(n) >= 10000 for n in a["nums"] & b["nums"]):
+                    a["rec"]["_reports"] = a["rec"].get("_reports", 1) + b["rec"].get("_reports", 1)
+                    a["names"] |= b["names"]
+                    a["nums"] |= b["nums"]
+                    a["words"] |= b["words"]
+                    groups.remove(b)
+                    merged += 1
+                    changed = True
+                    break
+            if changed:
+                break
+    # a report that names an incident's victim in its headline is more coverage of that incident
+    out_fixed = [dict(r) for r in fixed]
+    by_key: dict[str, list[dict]] = defaultdict(list)
+    for r in out_fixed:
+        k = victim_key(r.get("victim") or "")
+        if len(k) >= 5:
+            by_key[k].append(r)
+    rest = []
+    for g in groups:
+        rec = g["rec"]
+        hit = None
+        flat = victim_key(rec.get("title") or "")
+        for k, fs in by_key.items():
+            if len(k) >= 6 and k in flat:
+                for f in fs:
+                    dd = _days(f.get("date") or "", rec.get("date") or "")
+                    if dd is not None and dd <= days:
+                        hit = f
+                        break
+            if hit:
+                break
+        if hit:
+            hit["_reports"] = hit.get("_reports", 1) + rec.get("_reports", 1)
+            if rank_of(rec) > rank_of(hit):
+                hit["status"] = rec.get("status")
+            merged += 1
+        else:
+            rest.append(rec)
+    return out_fixed + rest, merged
+
+
+def rank_of(r: dict) -> int:
+    return {"confirmed": 3, "attributed": 2, "reported": 1, "claimed": 0}.get(r.get("status"), 1)
+
+
+def resolve_events(rows: list[dict], prior_claims: list[dict], window: int = 45, repeat_days: int = 90
+                   ) -> tuple[list[dict], list[dict], dict]:
+    """Split one month's records into (incidents, new leak-site claims, stats). Incidents naming the same victim
+    merge whatever their attack type; a claim whose victim is named by an incident within `window` days folds
+    into that incident; a claim of a victim already claimed within `repeat_days` (a repost, or another group) is
+    a repeat. `prior_claims` are the claims of earlier months, oldest first."""
+    stats = Counter()
+    excluded: Counter = Counter()
+    incidents: list[dict] = []
+    claims: list[dict] = []
+    for r in rows:
+        why = incident_test(r)
+        if why:
+            excluded[why] += 1
+        elif r.get("status") == "claimed":
+            claims.append(r)
+        else:
+            incidents.append(r)
+    rank = {"confirmed": 3, "attributed": 2, "reported": 1, "claimed": 0}
+    by_victim: dict[str, dict] = {}
+    merged_incidents: list[dict] = []
+    for r in sorted(incidents, key=lambda r: (r.get("date") or "", r["id"])):
+        k = victim_key(r.get("victim") or "")
+        if len(k) >= 4 and k in by_victim:
+            a = by_victim[k]
+            if rank.get(r.get("status"), 1) > rank.get(a.get("status"), 1):
+                for f in ("status", "type"):
+                    a[f] = r.get(f) or a.get(f)
+            a["datasets"] = sorted(set(a.get("datasets") or []) | set(r.get("datasets") or []))
+            a["_reports"] = a.get("_reports", 1) + r.get("_reports", 1)
+            for f in ("sector", "actor", "records", "summary"):
+                if not a.get(f) and r.get(f):
+                    a[f] = r[f]
+            stats["incidentsMerged"] += 1
+            continue
+        r = dict(r)
+        if len(k) >= 4:
+            by_victim[k] = r
+        merged_incidents.append(r)
+    merged_incidents, n_cov = _cluster_coverage(merged_incidents)
+    stats["incidentsMerged"] += n_cov
+    # index incidents by victim key and by the names in their headline
+    idx: dict[str, list[dict]] = defaultdict(list)
+    for r in merged_incidents:
+        keys = _title_keys(r.get("title") or "")
+        vk = victim_key(r.get("victim") or "")
+        if len(vk) >= 4:
+            keys.add(vk)
+        for k in keys:
+            if len(k) >= 5:
+                idx[k].append(r)
+    last_claim: dict[str, str] = {}
+    for c in prior_claims:
+        k = victim_key(c.get("victim") or "")
+        if len(k) >= 4:
+            last_claim[k] = c.get("date") or ""
+    new_claims = []
+    for c in sorted(claims, key=lambda r: (r.get("date") or "", r["id"])):
+        k = victim_key(c.get("victim") or "")
+        hit = None
+        if len(k) >= 5:
+            for r in idx.get(k, []):
+                dd = _days(r.get("date") or "", c.get("date") or "")
+                if dd is not None and dd <= window:
+                    hit = r
+                    break
+        if hit is not None:
+            hit.setdefault("claimedBy", [])
+            if c.get("actor") and c["actor"] not in hit["claimedBy"]:
+                hit["claimedBy"].append(c["actor"])
+            if not hit.get("actor") and c.get("actor"):
+                hit["actor"] = c["actor"]
+            if hit.get("type") in (None, "Intrusion / espionage", "Data breach", "Outage"):
+                hit["type"] = "Ransomware"
+            hit["datasets"] = sorted(set(hit.get("datasets") or []) | set(c.get("datasets") or []))
+            stats["claimsMerged"] += 1
+            if len(k) >= 4:
+                last_claim[k] = c.get("date") or ""
+            continue
+        if len(k) >= 4 and k in last_claim:
+            dd = _days(last_claim[k], c.get("date") or "")
+            if dd is not None and dd <= repeat_days:
+                stats["claimsRepeat"] += 1
+                last_claim[k] = c.get("date") or ""
+                continue
+        if len(k) >= 4:
+            last_claim[k] = c.get("date") or ""
+        new_claims.append(c)
+    stats["excluded"] = sum(excluded.values())
+    return merged_incidents, new_claims, {**stats, "excludedByReason": dict(excluded.most_common())}
+
+
 def _week(d: str) -> str | None:
     return f"Wk {min(5, (int(d[8:10]) + 6) // 7)}" if len(d) >= 10 else None
 
@@ -1252,12 +1600,19 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
     by_month: dict[str, list[dict]] = defaultdict(list)
     seen_story: dict[str, dict] = {}
     today_s = today.isoformat()
+    lookback = (date.fromisoformat(keys[-1] + "-01") - timedelta(days=90)).isoformat()
+    pre_claims: list[dict] = []  # leak-site claims of the 90 days before the window, to spot reposts
     for r in records:
         d = r.get("date") or ""
         if d > today_s:  # a feed in a time zone ahead of ours: count it today, never in the future
             r = dict(r, date=today_s)
             d = today_s
-        if len(d) < 7 or d[:7] not in want or is_commentary(r):
+        if r.get("status") == "claimed" and lookback <= d < keys[-1]:
+            pre_claims.append(r)
+        if len(d) < 7 or d[:7] not in want:
+            continue
+        if is_commentary(r):
+            by_month["_excluded_" + d[:7]].append(r)
             continue
         # The same news story from several outlets, with no named victim, is one incident (the store merges
         # only records that name the same victim).
@@ -1274,15 +1629,33 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
             kev_by_month[added].append((cve, c["vendor"]))
 
     for k in list(by_month):
-        by_month[k] = _cluster_news(by_month[k])
+        if not k.startswith("_"):
+            by_month[k] = _cluster_news(by_month[k])
+    # oldest month first, so a claim can be recognised as a repost of an earlier month's claim
+    resolved: dict[str, tuple[list[dict], list[dict], dict]] = {}
+    prior = sorted(pre_claims, key=lambda r: r.get("date") or "")
+    for key in reversed(keys):
+        inc, cl, st = resolve_events(by_month.get(key, []), prior)
+        n_comm = len(by_month.get("_excluded_" + key, []))
+        if n_comm:
+            st["excluded"] = st.get("excluded", 0) + n_comm
+            st["excludedByReason"] = dict(Counter(st.get("excludedByReason") or {}) + Counter({"commentary": n_comm}))
+        resolved[key] = (inc, cl, st)
+        prior = prior + sorted((r for r in by_month.get(key, []) if r.get("status") == "claimed"),
+                               key=lambda r: r.get("date") or "")
 
     def top(counter: Counter, n: int) -> list[list]:
         return [[k, v] for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
 
+    # Research datasets (VCDB, CEDB, EuRepoC, CSIS) publish with a lag of weeks to months. A month newer than the
+    # latest month they cover is provisional: its count rests on news reporting alone and will rise.
+    research = [k for k in keys if any(not set(r.get("datasets") or []) <= _CURATED_ONLY for r in resolved[k][0])]
+    covered_to = max(research) if research else None
     docs: dict[str, dict] = {}
     index_months = []
     for key in keys:
-        rows = by_month.get(key, [])
+        rows, claims, rstats = resolved[key]
+        provisional = covered_to is None or key > covered_to
         types, sectors, countries, actors, impact, status, weeks, dsets = (Counter() for _ in range(8))
         exposed = 0
         vend: dict[str, dict] = {}
@@ -1313,32 +1686,49 @@ def monthly(records: list[dict], listable: Callable[[dict], bool], catalog: dict
             vend.setdefault(v, {"incidents": set(), "kev": set()})["kev"].add(cve)
         vendors = sorted(([v, len(e["incidents"]) + len(e["kev"]), len(e["incidents"]), len(e["kev"])]
                           for v, e in vend.items()), key=lambda x: (-x[1], x[0]))[:20]
-        listed = sorted((r for r in rows if listable(r)), key=lambda r: (r.get("date") or "", r["id"]), reverse=True)
-        events = []
-        for r in listed[:MONTH_LIST_CAP]:
+        def ev(r: dict) -> dict:
             src = (r.get("sources") or [{}])[0]
-            events.append({k: v for k, v in {
+            return {k: v for k, v in {
                 "date": r.get("date"), "title": r.get("title"), "victim": r.get("victim"), "type": r.get("type"),
                 "sector": r.get("sector"), "countries": [geo.NAMES.get(c, c) for c in r.get("countries") or []],
-                "actor": r.get("actor"),
+                "actor": r.get("actor"), "claimedBy": r.get("claimedBy"),
                 "status": r.get("status"), "records": r.get("records"), "impact": impacts_of(r),
                 "cves": r.get("cves"), "source": src.get("url"), "publisher": src.get("publisher"),
                 "reports": r.get("_reports"),
-            }.items() if v not in (None, [], "")})
+            }.items() if v not in (None, [], "")}
+        order = lambda r: (r.get("date") or "", r["id"])  # noqa: E731
+        listed = sorted((r for r in rows if listable(r)), key=order, reverse=True)
+        events = [ev(r) for r in listed[:MONTH_LIST_CAP]]
+        c_listed = sorted((r for r in claims if listable(r)), key=order, reverse=True)
+        claim_events = [ev(r) for r in c_listed[:MONTH_LIST_CAP]]
+        c_actor, c_sector, c_country = Counter(), Counter(), Counter()
+        for r in claims:
+            if r.get("actor"):
+                c_actor[r["actor"]] += 1
+            c_sector[r.get("sector") or "Unknown"] += 1
+            for c in r.get("countries") or ["Unknown"]:
+                c_country[geo.NAMES.get(c, c)] += 1
         complete = key != keys[0]
         doc = {
-            "schemaVersion": SCHEMA_VERSION, "month": key, "complete": complete,
+            "schemaVersion": SCHEMA_VERSION, "month": key, "complete": complete, "provisional": provisional,
+            "researchCoveredTo": covered_to,
             "total": len(rows), "listed": len(events), "listedAvailable": len(listed),
             "countedNotListed": len(rows) - len(listed),
+            "claims": len(claims), "claimsListed": len(claim_events),
+            "claimsMerged": rstats.get("claimsMerged", 0), "claimsRepeat": rstats.get("claimsRepeat", 0),
+            "incidentsMerged": rstats.get("incidentsMerged", 0),
+            "excluded": rstats.get("excluded", 0), "excludedByReason": top(Counter(rstats.get("excludedByReason") or {}), 10),
             "byType": top(types, 20), "bySector": top(sectors, 20), "byCountry": top(countries, 30),
             "byActor": top(actors, 20), "byImpact": top(impact, 12), "impactNote": IMPACT_NOTE, "byStatus": top(status, 6),
             "byWeek": [[w, weeks.get(w, 0)] for w in ("Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5")],
             "byDataset": top(dsets, 20), "recordsExposed": exposed or None,
             "vendors": vendors, "kevAdded": len(kev_by_month.get(key, [])),
-            "events": events,
+            "claimsByActor": top(c_actor, 20), "claimsBySector": top(c_sector, 20), "claimsByCountry": top(c_country, 30),
+            "events": events, "claimEvents": claim_events,
         }
         docs[key] = doc
-        index_months.append({"month": key, "complete": complete, "total": len(rows), "listed": len(events),
-                             "byType": dict(types)})
+        index_months.append({"month": key, "complete": complete, "provisional": provisional, "total": len(rows),
+                             "listed": len(events),
+                             "claims": len(claims), "excluded": doc["excluded"], "byType": dict(types)})
     index = {"schemaVersion": SCHEMA_VERSION, "months": index_months, "impacts": IMPACTS, "impactNote": IMPACT_NOTE}
     return index, docs

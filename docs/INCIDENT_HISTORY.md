@@ -65,6 +65,23 @@ de-duplication), counted by attack type, industry, country, threat actor, status
 plus the vendors whose products were exploited (CISA KEV additions that month and CVEs named by the month's
 incidents). Incidents from `full` datasets are listed (up to 2,500 a month); `aggregate` ones are counted only.
 
+**What counts (`resolve_events` in `scripts/tw/incidents.py`).** `total` is *actual incidents*: an attack on, or
+compromise of, an identifiable organisation, reported by the victim, an authority, a research dataset or the press.
+* **One event, one count.** Reports naming the same victim merge whatever their attack type. Reports without a
+  named victim merge when they share a distinctive name (one not seen on more than six days of the month), a figure
+  of 10,000 or more, or most of their rare words, within four days (`_cluster_coverage`). The incident keeps the
+  number of reports (`reports`).
+* **Claims are not incidents.** Ransomware leak-site posts are attacker claims: counted in `claims` and listed in
+  `claimEvents`, never in `total`. A claim whose victim is named by an incident within 45 days folds into it
+  (`claimedBy`, `claimsMerged`); a victim claimed again within 90 days, by the same or another group, is a repeat
+  (`claimsRepeat`).
+* **Not every cyber headline is an incident.** News, outlet-directory and press items must report an attack in the
+  headline (`incident_test`); roundups, trend and statistics pieces, research and analysis, warnings and advice, law
+  enforcement and policy, follow-ups, patch and vulnerability disclosures without exploitation, and outages that were
+  not cyberattacks are excluded and counted (`excluded`, `excludedByReason`). Research datasets always count.
+* **Provisional months.** Research datasets publish weeks to months late. A month newer than the latest month they
+  cover (`researchCoveredTo`) is `provisional`: its count rests on news reporting alone and will rise.
+
 Business impact uses seven categories (`IMPACTS` in `scripts/tw/incidents.py`): operational disruption; revenue
 loss and financial theft; extortion; data loss or corruption; data theft and exposure; supply-chain disruption;
 safety and physical damage. Each incident gets every category its attack type, industry and report text point to,

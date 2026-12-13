@@ -486,10 +486,14 @@ def main() -> int:
             old_f.unlink()
             pub_changed += 1
     _write_if_changed(mon_dir / "index.json", {**mon_index, "generatedAt": iso(now), "note":
-                      "Cyber incidents recorded by the AEGIS incident store, month by month: ransomware leak-site "
-                      "posts (claims), news and government reports, and research datasets. Business impact is "
-                      "derived from the attack type. Incidents from restricted research datasets are counted, "
-                      "not listed."})
+                      "Actual cyber incidents recorded by the AEGIS incident store, month by month: attacks on "
+                      "identifiable organisations reported by the victim, an authority, research datasets or the "
+                      "press, one event counted once however many outlets carry it. Ransomware leak-site posts are "
+                      "attacker claims and are counted separately (claims), not in the total; a claim whose victim "
+                      "is also reported folds into that incident. News items that are not incident reports "
+                      "(commentary, research, advice, policy, patches) are excluded and counted (excluded). Months "
+                      "newer than the research datasets' coverage are provisional. Business impact is derived from "
+                      "the attack type. Incidents from restricted research datasets are counted, not listed."})
 
     def cnt(key):
         c = Counter()

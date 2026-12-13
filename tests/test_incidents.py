@@ -286,14 +286,18 @@ class Monthly(unittest.TestCase):
         self.assertEqual(len(idx["months"]), 12)
         self.assertEqual(idx["months"][0]["month"], "2026-12")
         dec = docs["2026-12"]
-        self.assertEqual((dec["total"], dec["listed"], dec["countedNotListed"]), (3, 2, 1))
+        # the leak-site post is a claim: counted on its own, not in the incident total
+        self.assertEqual((dec["total"], dec["listed"], dec["countedNotListed"]), (2, 1, 1))
+        self.assertEqual((dec["claims"], dec["claimsListed"]), (1, 1))
+        self.assertEqual(dec["claimEvents"][0]["actor"], "Akira")
+        self.assertEqual(dict(dec["claimsByActor"]), {"Akira": 1})
         self.assertFalse(dec["complete"])
         self.assertTrue(docs["2026-11"]["complete"])
-        self.assertEqual(dict(dec["byType"]), {"Ransomware": 1, "DDoS": 1, "Data breach": 1})
+        self.assertEqual(dict(dec["byType"]), {"DDoS": 1, "Data breach": 1})
         imp = dict(dec["byImpact"])
-        self.assertEqual(imp["Extortion"], 1)  # ransomware
+        self.assertNotIn("Extortion", imp)  # only the claim was ransomware
         self.assertEqual(imp["Revenue loss and financial theft"], 1)  # DDoS
-        self.assertEqual(imp["Data theft and exposure"], 2)  # ransomware leak post + breach
+        self.assertEqual(imp["Data theft and exposure"], 1)  # breach
         self.assertNotIn("Safety and physical damage", imp)
         hosp = INC.make("news", "h", date_="2026-12-04", dp="day", title="Hospital ransomware attack forces diversions",
                         sector="Healthcare", type_="Ransomware")
@@ -319,8 +323,86 @@ class Monthly(unittest.TestCase):
         claim = INC.make("ransomware_live", "x", date_="2026-12-04", dp="day", title="Clinic listed on Qilin leak site",
                          sector="Healthcare", type_="Ransomware", status="claimed")
         self.assertEqual(INC.impacts_of(claim), ["Extortion", "Data theft and exposure"])
-        self.assertEqual(dict(dec["byWeek"]), {"Wk 1": 1, "Wk 2": 1, "Wk 3": 0, "Wk 4": 0, "Wk 5": 0})
+        self.assertEqual(dict(dec["byWeek"]), {"Wk 1": 0, "Wk 2": 1, "Wk 3": 0, "Wk 4": 0, "Wk 5": 0})
         self.assertEqual(dec["recordsExposed"], 500)
         self.assertEqual({v[0]: v[1:] for v in dec["vendors"]}, {"Fortinet": [1, 1, 0], "Ivanti": [1, 0, 1]})
         self.assertNotIn("SECRET", json.dumps(docs))
         self.assertNotIn("2025-01", docs)
+
+
+class ActualEvents(unittest.TestCase):
+    """Monthly counts are actual incidents: claims apart, non-incidents out, one event counted once."""
+
+    @staticmethod
+    def n(i, title, date_="2026-11-10", ds="news", **kw):
+        r = I.make(ds, f"k{i}", date_=date_, dp="day", title=title, **kw)
+        r["datasets"] = [ds]
+        return r
+
+    def test_incident_test(self):
+        cases = {
+            "2nd November \u2013 Threat Intelligence Report": "roundup",
+            "Ransomware Attacks Surge 23% in October Following Record Quarter": "trend or statistics",
+            "Who Runs the Ransomware Group Qilin?": "research or analysis",
+            "GTA VI isn\u2019t out yet \u2013 and the scams are already in full swing": "warning or advice",
+            "CTO of \u2018RansomwareHelp\u2019 Indicted for Wire Fraud": "law enforcement or policy",
+            "Microsoft Fixes Nearly 1,100 Security Vulnerabilities": "patch or vulnerability release",
+            "Error 1109": "not an incident report",
+            "I just installed my first flush-mounted TV": "not an incident report",
+            "MTN outage caused by faulty data centre cooling system, not cyberattack": "not a cyberattack",
+            "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks": "vulnerability disclosure",
+            "UK to enact ransomware payments ban for public sector and critical infrastructure": "commentary",
+        }
+        for i, (t, why) in enumerate(cases.items()):
+            self.assertEqual(I.incident_test(self.n(i, t)), why, t)
+        for i, t in enumerate(["Vanderbilt University Takes Systems Offline After Cyber Incident",
+                               "Maersk Reveals Data Breach as Extortion Group Demands $5m",
+                               "Critical Cisco Expressway Flaw Exploited in Attacks",
+                               "Bank hit by DDoS exploiting CVE-2026-0001",
+                               "Cyberangriff auf die Kirchgemeinde",
+                               "\u30ed\u30d5\u30c8\u306b\u30b5\u30a4\u30d0\u30fc\u653b\u6483"]):
+            self.assertIsNone(I.incident_test(self.n(100 + i, t)), t)
+        # research datasets are curated incidents, whatever the wording
+        self.assertIsNone(I.incident_test(self.n(200, "Statistics roundup", ds="vcdb")))
+
+    def test_coverage_of_one_event_counts_once(self):
+        heads = ["Ryanair data breach at payment provider impacts 500,000 passengers",
+                 "Airlines say data from over half a million customers has been compromised",
+                 "575,000 passengers\u2019 data stolen as European airlines suffer cyberattacks",
+                 "Ryanair and Jet2 say data breach affected about 575,000 customers",
+                 "Woolworths halts online shopping after cyberattack"]
+        rows = [self.n(i, t, date_="2026-12-1%d" % (i % 2), type_="Data breach") for i, t in enumerate(heads)]
+        inc, claims, st = I.resolve_events(rows, [])
+        self.assertEqual(len(inc), 2)
+        self.assertEqual(sorted(r.get("_reports", 1) for r in inc), [1, 4])
+
+    def test_claims_fold_into_incidents_and_repeat(self):
+        press = self.n(1, "Kenya Airways confirms cyberattack", date_="2026-12-11", type_="Intrusion / espionage")
+        claim = self.n(2, "kenya-airways.com listed on everest leak site", date_="2026-12-09", ds="ransomware_live",
+                       victim="Kenya Airways", type_="Ransomware", actor="everest", status="claimed")
+        other = self.n(3, "acme.de listed on qilin leak site", date_="2026-12-05", ds="ransomware_live",
+                       victim="acme.de", type_="Ransomware", actor="qilin", status="claimed")
+        again = self.n(4, "Acme listed on akira leak site", date_="2026-12-20", ds="ransomware_live",
+                       victim="ACME GmbH", type_="Ransomware", actor="akira", status="claimed")
+        prior = self.n(5, "beta.io listed on play leak site", date_="2026-10-20", ds="ransomware_live",
+                       victim="beta.io", type_="Ransomware", actor="play", status="claimed")
+        beta = self.n(6, "Beta listed on play leak site", date_="2026-12-01", ds="ransomware_live",
+                      victim="Beta", type_="Ransomware", actor="play", status="claimed")
+        inc, claims, st = I.resolve_events([press, claim, other, again, beta], [prior])
+        self.assertEqual(len(inc), 1)
+        self.assertEqual(inc[0]["claimedBy"], ["everest"])
+        self.assertEqual(inc[0]["type"], "Ransomware")
+        self.assertEqual([c["actor"] for c in claims], ["qilin"])  # akira repeats acme, play repeats beta
+        self.assertEqual((st["claimsMerged"], st["claimsRepeat"]), (1, 2))
+
+    def test_monthly_provisional_and_excluded(self):
+        from datetime import date as _d
+        rows = [self.n(1, "Hospital diverts ambulances after cyberattack", date_="2026-10-03", ds="vcdb"),
+                self.n(2, "Council systems offline after cyber attack", date_="2026-11-03"),
+                self.n(3, "Ransomware Attacks Hit Record Monthly High in November", date_="2026-11-04")]
+        idx, docs = I.monthly(rows, lambda r: True, {}, _d(2026, 11, 20))
+        self.assertFalse(docs["2026-10"]["provisional"])
+        self.assertTrue(docs["2026-11"]["provisional"])
+        self.assertEqual(docs["2026-11"]["researchCoveredTo"], "2026-10")
+        self.assertEqual((docs["2026-11"]["total"], docs["2026-11"]["excluded"]), (1, 1))
+        self.assertEqual(idx["months"][0]["claims"], 0)
