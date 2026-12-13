@@ -541,7 +541,7 @@
       var months = idx.months.filter(function (m) { return m.total > 0; });
       var def = (location.hash.match(/^#(\d{4}-\d{2})$/) || [])[1] || (months[0] || {}).month;
       FB.appendChild(chips("month", months.map(function (m) { return [m.month, mName(m.month, true) + (m.complete ? "" : " (to date)")]; }), "Month"));
-      FB.appendChild(searchBox("q", "Filter incidents by victim, actor or country"));
+      FB.appendChild(searchBox("q", "Search a company, threat actor or country"));
       ctx.f.month = ctx.f.month || def;
       var cache = {}, shown = 50;
       function month(m) { if (!cache[m]) cache[m] = AX.opt("threatwatch/data/incidents/monthly/" + m + ".json", null); return cache[m]; }
@@ -559,8 +559,100 @@
         if (d.k === "week") return e.date.length >= 10 && "Wk " + Math.min(5, Math.ceil(+e.date.slice(8, 10) / 7)) === d.v;
         return true;
       }
+      /* ---- company lookup: is an organisation associated with cyber incidents, how many, and versus its peers ---- */
+      var coP = null, coIdx = null, drawN = 0;
+      function companies() {
+        if (!coP) coP = AX.opt("threatwatch/data/incidents/companies.json", null).then(function (d) {
+          if (d) { coIdx = {}; (d.orgs || []).forEach(function (o) { o._k = cnorm(o.n); coIdx[o._k] = o; }); }
+          return d;
+        });
+        return coP;
+      }
+      function cnorm(v) {
+        v = String(v || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/https?:\/\/|www\./g, "");
+        v = v.replace(/\.(com|net|org|gov|edu|co|io|de|fr|uk|it|es|ca|au|br|in|jp)(\.[a-z]{2})?\b/g, "");
+        v = v.replace(/\b(inc|llc|ltd|corp|corporation|company|co|gmbh|s\.?a\.?|plc|group|the)\b/g, "");
+        return v.replace(/[^a-z0-9]/g, "");
+      }
+      function lookup(D, q) {
+        var qn = cnorm(q), ql = q.toLowerCase().trim(), known = D.known || {}, hit = null;
+        if (qn.length < 3) return null;
+        Object.keys(known).some(function (n) {
+          if (cnorm(n) === qn || (known[n].a || []).indexOf(ql) >= 0) { hit = n; return true; } return false;
+        });
+        if (hit) return { org: coIdx[cnorm(hit)] || { n: hit, s: known[hit].s, t: 0, c: 0, cl: 0, r: 0, e: [] } };
+        var c = (D.orgs || []).filter(function (o) { return o._k.indexOf(qn) >= 0; });
+        /* an exact name wins, unless the query is a generic word that many organisations contain ("health") */
+        if (coIdx[qn] && (c.length <= 3 || coIdx[qn].t >= 2)) return { org: coIdx[qn] };
+        if (c.length === 1) return { org: c[0] };
+        return c.length ? { list: c.slice(0, 12), more: c.length } : { none: true };
+      }
+      function company(q, token) {
+        companies().then(function (D) {
+          if (token !== drawN || !D) return;
+          var res = lookup(D, q); if (!res) return;
+          var span = D.months.length ? mName(D.months[D.months.length - 1], true) + " – " + mName(D.months[0], true) : "the last 12 months";
+          if (res.list || res.none) {
+            head(LP, "Understand", "Organisations matching “" + q + "”");
+            if (res.none) {
+              LP.appendChild(h("p", { cls: "as-lede", text: "No organisation named “" + q + "” is associated with a cyber incident in AEGIS records for " + span + "." }));
+              LP.appendChild(h("p", { cls: "muted", text: D.note }));
+            } else {
+              LP.appendChild(h("p", { cls: "muted", text: num(res.more) + " organisations match. Select one to see its incidents and how it compares with its peers." }));
+              LP.appendChild(h("ul", { cls: "as-list" }, res.list.map(function (o) {
+                return h("li", null, h("button", { type: "button", cls: "ax-link", text: o.n + " · " + o.s + " · " + num(o.t) + (o.t === 1 ? " incident" : " incidents"),
+                  on: { click: function () { var f = {}; for (var k in ctx.f) f[k] = ctx.f[k]; f.q = o.n.toLowerCase(); var i = FB.querySelector("input.fs"); if (i) i.value = o.n; AX.ctx.set({ f: f }); } } }));
+              })));
+            }
+            return;
+          }
+          var o = res.org, S = (D.sectors || {})[o.s] || null;
+          /* left: the organisation's record */
+          head(LP, "Understand", o.n);
+          LP.appendChild(h("p", { cls: "as-lede" }, o.t ? [h("strong", { text: o.n + " is associated with " + num(o.t) + (o.t === 1 ? " cyber incident" : " cyber incidents") }),
+            " in AEGIS records for " + span + ": " + [o.c ? num(o.c) + " confirmed by the organisation or an authority" : null, o.r ? num(o.r) + " publicly reported" : null,
+              o.cl ? num(o.cl) + " claimed by attackers (not confirmed)" : null].filter(Boolean).join(", ") + ". Industry: " + o.s + "."]
+            : [h("strong", { text: "No cyber incident associated with " + o.n }), " was found in AEGIS records for " + span + ". Industry: " + o.s + "."]));
+          var list = h("ul", { cls: "as-list" }, [h("li", { cls: "muted", text: o.t ? "Loading incidents…" : "None recorded." })]);
+          LP.appendChild(sec("Incidents", list));
+          LP.appendChild(sec("How to read this", h("p", { cls: "muted", text: D.note })));
+          if (o.e && o.e.length) {
+            var need = {}; o.e.forEach(function (r) { need[r[0]] = 1; });
+            Promise.all(Object.keys(need).map(function (mm) { return month(mm).then(function (doc) { need[mm] = doc; }); })).then(function () {
+              if (token !== drawN) return;
+              var evs = o.e.map(function (r) { var doc = need[r[0]]; return doc && (doc.events || [])[r[1]]; }).filter(Boolean)
+                .sort(function (a, b) { return b.date < a.date ? -1 : b.date > a.date ? 1 : 0; });
+              clear(list);
+              evs.forEach(function (e) {
+                var st = e.status ? e.status.charAt(0).toUpperCase() + e.status.slice(1) : "Reported";
+                list.appendChild(h("li", null, [h("strong", { text: fmtDate(e.date) + " · " + (e.type || "Unclassified") + " · " + st }), h("br"),
+                  e.title + (e.actor ? " · " + e.actor : "") + " ", e.source ? h("a", { href: e.source, rel: "noopener noreferrer", target: "_blank", text: e.publisher || "Source" }) : null]));
+              });
+            });
+          }
+          /* right: versus peers in the same industry */
+          head(RP, "Quantify", "Compared with peers");
+          var peers = (D.orgs || []).filter(function (x) { return x.s === o.s; });
+          var below = peers.filter(function (x) { return x.t < o.t; }).length;
+          RP.appendChild(stats([
+            stat("Incidents, " + span, o.t, o.t ? "latest " + fmtDate(o.l) : "none recorded", o.t ? "high" : "ok", null),
+            stat("Confirmed", o.c, "acknowledged by the organisation or an authority", o.c ? "crit" : null, o.t ? o.c / o.t : null),
+            stat("Claimed by attackers", o.cl, "leak-site or criminal claims, not confirmed", o.cl ? "mod" : null, o.t ? o.cl / o.t : null),
+            stat(o.s + " organisations with an incident", S ? S.orgs : 0, S ? num(S.incidents) + " incidents · median " + num(S.median) + " each" : null)
+          ]));
+          if (S && o.t) RP.appendChild(h("p", { cls: "muted", text: o.n + " had more incidents than " + Math.round(below / Math.max(1, S.orgs) * 100) + "% of the " + num(S.orgs) +
+            " " + o.s + " organisations with at least one recorded incident (most: " + num(S.max) + ")." }));
+          else if (S) RP.appendChild(h("p", { cls: "muted", text: num(S.orgs) + " " + o.s + " organisations had at least one recorded incident in this period; " + o.n + " had none." }));
+          if (o.s === "Unknown" || o.s === "Other") RP.appendChild(h("p", { cls: "muted", text: "The industry is not established for this organisation, so the peer comparison is only indicative." }));
+          var top = {}; peers.slice(0, 8).forEach(function (x) { top[x.n] = x.t; }); top[o.n] = o.t;
+          RP.appendChild(sec("Most-affected peers in " + o.s, bars(top, { max: 9, active: o.n })));
+          var named = {}; Object.keys(D.known || {}).forEach(function (n) { if (D.known[n].s === o.s) { var k = coIdx[cnorm(n)]; named[n] = k ? k.t : 0; } }); named[o.n] = o.t;
+          if (Object.keys(named).length > 1) RP.appendChild(sec("Major " + o.s + " names", bars(named, { max: 14, active: o.n })));
+          RP.appendChild(h("p", { cls: "ws-src", text: "Peers are organisations in the same industry named in AEGIS incident records for " + span + ". Counts include confirmed, reported and claimed incidents; most incidents are never made public." }));
+        });
+      }
       function draw() {
-        var m = ctx.f.month, pm = prevOf(m);
+        var m = ctx.f.month, pm = prevOf(m), token = ++drawN;
         Promise.all([month(m), pm ? month(pm) : Promise.resolve(null)]).then(function (r) {
           var cur = r[0], prev = r[1];
           if (!cur) { head(CP, "Explore", "Cyber incidents by month"); CP.appendChild(empty("This month could not be loaded.")); return; }
@@ -639,6 +731,7 @@
             return h("li", null, [h("a", { href: (e.sources[0] || {}).url, rel: "noopener noreferrer", target: "_blank", text: e.title }), h("span", { cls: "muted", text: " · " + fmtDate(e.date) + " · " + e.status })]);
           })) : h("p", { cls: "muted", text: "None curated for this month yet." })));
           RP.appendChild(h("p", { cls: "ws-src", text: "Sources: " + (cur.byDataset || []).map(function (x) { return (DSN[x[0]] || x[0]) + " " + num(x[1]); }).join(" · ") + ". Updated " + fmtDate(cur.generatedAt) + "." }));
+          if (q.length >= 3) company(q, token);
         });
       }
       var DSN = { ransomware_live: "Ransomware.live", ransomwatch: "ransomwatch", news: "news feeds", directory: "news outlets", eurepoc: "EuRepoC", csis: "CSIS", vcdb: "VCDB", attack: "MITRE ATT&CK", "import:cedb": "UMD CEDB (restricted)" };

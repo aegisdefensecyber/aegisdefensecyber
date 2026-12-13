@@ -359,3 +359,29 @@ class ThirdPartyAndKnownOrgTests(unittest.TestCase):
         self.assertIsNone(self._rec("Visa applicants hit by phishing scam"))
         r = self._rec("Hackers breach Acme Corp servers in ransomware attack")
         self.assertNotIn("victim", r)
+
+
+class CompanyIndexTests(unittest.TestCase):
+    def test_company_index_groups_names_and_compares_peers(self):
+        import tempfile
+        from pathlib import Path
+        from tw import companies as CO
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "index.json").write_text(json.dumps({"months": [{"month": "2026-12"}, {"month": "2026-11"}]}))
+            ev = lambda v, s, st: {"date": "2026-11-20", "title": "x", "victim": v, "sector": s, "status": st, "type": "Data breach"}
+            (d / "2026-11.json").write_text(json.dumps({"events": [ev("JPMorgan Chase & Co.", "Other", "confirmed"),
+                                                                    ev("Acme Bank", "Banking & finance", "reported"),
+                                                                    ev("Company #3", "Other", "claimed")]}))
+            (d / "2026-12.json").write_text(json.dumps({"events": [ev("JPMorgan", "Banking & finance", "claimed"),
+                                                                    ev("Nestlé", "Retail & consumer", "claimed"),
+                                                                    ev("Nestle", "Retail & consumer", "claimed")]}))
+            doc = CO.build(d)
+        by = {o["n"]: o for o in doc["orgs"]}
+        jpm = by["JPMorgan Chase & Co."]
+        self.assertEqual((jpm["s"], jpm["t"], jpm["c"], jpm["cl"]), ("Banking & finance", 2, 1, 1))
+        self.assertNotIn("Company #3", by)
+        self.assertEqual(sum(o["t"] for o in doc["orgs"] if o["n"].lower().startswith("nestl")), 2)
+        self.assertEqual(len([o for o in doc["orgs"] if o["n"].lower().startswith("nestl")]), 1)
+        self.assertEqual(doc["sectors"]["Banking & finance"]["orgs"], 2)
+        self.assertIn("chase", doc["known"]["JPMorgan Chase & Co."]["a"])

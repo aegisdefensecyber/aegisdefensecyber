@@ -492,6 +492,9 @@ def main() -> int:
                       "posts (claims), news and government reports, and research datasets. Business impact is "
                       "derived from the attack type. Incidents from restricted research datasets are counted, "
                       "not listed."})
+    # company lookup for the Monthly Summary search (built from the public monthly files just written)
+    from tw import companies as CO
+    pub_changed += _write_if_changed(OUT / "companies.json", {**CO.build(mon_dir), "generatedAt": iso(now)})
 
     def cnt(key):
         c = Counter()
