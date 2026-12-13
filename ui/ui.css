@@ -682,7 +682,7 @@ html.ax-sidebar .as-foot span { display: none; }
   .pg-bar { flex: none; margin-bottom: 10px; padding: 6px 10px; }
   .pg-bar:not(:has(.fc, .ps, .filters, input)) { display: none; }
   .ws { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 16px; }
-  .ws > * { height: 100%; max-height: none; position: static; overflow-y: auto; }
+  .ws > * { height: auto; min-height: 0; max-height: none; align-self: stretch; position: static; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable; }
   .ws-c { display: flex; flex-direction: column; overflow: hidden; }
   .ws-c > .ws-pane { flex: 1; min-height: 0; overflow: auto; }
   .ws-c > .ws-pane > .ws-ph:first-child { position: sticky; top: 0; z-index: 3; }
@@ -692,8 +692,10 @@ html.ax-sidebar .as-foot span { display: none; }
 }
 /* Variant B navy column headings are inside the panes; keep them stuck while the pane scrolls */
 @media (min-width: 1021px) and (max-width: 1360px) {
-  .ws { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
-  .ws:not(.no-l) .ws-r { display: none; }
+  /* keep all three columns side by side (equal height, each scrolls on its own) instead of hiding the statistics */
+  .ws { grid-template-columns: minmax(0, 24fr) minmax(0, 52fr) minmax(0, 24fr); gap: 12px; }
+  .ws.no-r { grid-template-columns: minmax(0, 26fr) minmax(0, 74fr); }
+  .ws-r { grid-column: auto; }
   .ws.no-l { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
   .ws.no-l .ws-r { grid-column: auto; } /* keep the stats beside the table, not below it */
   .ws.no-l.no-r { grid-template-columns: minmax(0, 1fr); }
