@@ -866,3 +866,21 @@ html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
   .ws-c:not(:has(> .ws-tabs)) > .ws-pane > .ws-ph:first-child ~ * .ws-t thead th, .ws-c:not(:has(> .ws-tabs)) > .ws-pane > .ws-ph:first-child ~ .ws-tw .ws-t thead th { top: var(--ws-ph-h, 64px); }
 }
 .pg[data-ws="map"] .ws-c > .ws-pane .graph-wrap { margin-left: 0; margin-right: 0; }
+
+/* ---------- Significant Vulnerabilities: the table leads the column; its header row is the navy band ---------- */
+.pg[data-ws="validate"] #ws-p-full { display: flex; flex-direction: column; }
+.pg[data-ws="validate"] #ws-p-full > #vv-search-view { order: -2; display: flex; flex-direction: column; }
+.pg[data-ws="validate"] #ws-p-full > #vv-detail { order: -1; padding-top: 14px; }
+.pg[data-ws="validate"] #vv-search-view > .tbl-wrap { order: -1; margin: 0 -16px; border: 0; border-radius: 0; }
+.pg[data-ws="validate"] #vv-search-view > #vv-count { margin: 12px 0 4px; }
+.pg[data-ws="validate"] #ws-p-full > .vv-hero { margin-top: 16px; }
+.pg[data-ws="validate"] #vv-results thead th { background: #1E3A5F; color: #fff; border-top: 0; border-bottom: 0; height: 64px; box-sizing: border-box; vertical-align: middle; }
+.pg[data-ws="validate"] #vv-results thead th:first-child { padding-left: 16px; }
+.pg[data-ws="validate"] #vv-results tbody td:first-child { padding-left: 16px; }
+.pg[data-ws="validate"] #vv-results thead .sortbtn { color: #fff; }
+.pg[data-ws="validate"] #vv-results thead .sortbtn:focus-visible { outline-color: #8EC5FF; }
+@media (min-width: 1021px) {
+  .pg[data-ws="validate"] #vv-search-view > .tbl-wrap { overflow: visible; }
+  .pg[data-ws="validate"] #vv-results thead th { position: sticky; top: 0; z-index: 2; }
+}
+.pg[data-ws="validate"] #ws-p-full > #vv-search-view[hidden] { display: none; }
