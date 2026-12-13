@@ -137,7 +137,7 @@
         if (!have[day]) btn.disabled = true;
         else btn.addEventListener("click", function () {
           if (day === b.edition) return;
-          getJSON("data/briefs/" + day + ".json").then(function (nb) { renderBrief(nb, status, editions); window.scrollTo(0, 0); })
+          getJSON("data/briefs/" + day + ".json").then(function (nb) { renderBrief(nb, status, editions); window.scrollTo(0, 0); var fp = document.getElementById("ws-p-full"); if (fp) fp.scrollTop = 0; })
             .catch(function () { document.getElementById("notices").appendChild(el("p", { cls: "notice", text: "That edition could not be loaded." })); });
         });
         strip.appendChild(btn);
@@ -145,6 +145,9 @@
     }
     bar.appendChild(strip);
     bar.appendChild(printButton());
+    // sit in the workspace tab bar, beside "Priority table | Full daily brief"
+    var tabs = document.querySelector("#ws-cwrap > .ws-tabs");
+    if (tabs && bar.parentNode !== tabs) tabs.appendChild(bar);
   }
 
   // ------------------------------------------------------------------ brief

@@ -818,3 +818,21 @@ html.ax-sidebar .as-foot a.as-foot-a .ax-nav-t { display: none; }
 .pg[data-ws="validate"] .vv-bar .filters label.chk input { width: 15px; height: 15px; margin: 0; }
 .pg[data-ws="validate"] .vv-bar .filters select { min-height: 30px; height: 30px; font-size: 13px; padding: 0 8px; min-width: 150px; }
 .pg[data-ws="validate"] .vv-bar .filters .btn { min-height: 30px; height: 30px; font-size: 12px; padding: 0 12px; width: auto; }
+
+/* ---------- Daily brief: edition days + print in the workspace tab bar ---------- */
+.ws-tabs:has(> .brief-toolbar) { align-items: center; row-gap: 6px; padding: 6px; }
+.ws-tabs > .brief-toolbar { margin: 0 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.ws-c:has(#ws-p-full[hidden]) .ws-tabs > .brief-toolbar { display: none; }
+.ws-tabs .day-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-tabs .day-strip .day { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; padding: 5px 10px; line-height: 1.2; gap: 1px;
+  font: 600 13px var(--ax-font); color: var(--ax-text); background: var(--ax-surface); border: 1px solid var(--ax-line); border-radius: 8px; cursor: pointer; }
+.ws-tabs .day-strip .day .wk { font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ax-muted); }
+.ws-tabs .day-strip .day .md { font-size: 13.5px; font-weight: 600; }
+.ws-tabs .day-strip .day:hover:not(:disabled) { border-color: var(--ax-accent); }
+.ws-tabs .day-strip .day.on { background: #3563E9; border-color: #3563E9; color: #fff; }
+.ws-tabs .day-strip .day.on .wk { color: rgba(255,255,255,.85); }
+.ws-tabs .day-strip .day:disabled { opacity: .4; cursor: not-allowed; }
+.ws-tabs .btn-print { font: 600 13.5px var(--ax-font); color: var(--ax-text); background: var(--ax-surface); border: 1px solid var(--ax-line); border-radius: 8px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+.ws-tabs .btn-print:hover { border-color: var(--ax-accent); }
+/* the statistics column always scrolls on its own */
+@media (min-width: 1021px) { .ws > .ws-r { overflow-y: auto !important; min-height: 0; } }
