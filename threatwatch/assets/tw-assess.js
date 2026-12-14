@@ -114,7 +114,7 @@
         noUI = cv.userInteraction === "NONE" || v.UI === "N", score = cv.score || 0, top = e && e.percentile >= 0.9;
     var level, window, label, why = [];
     if (kev || itw || r.zeroDay) {
-      level = "emergency"; label = "Remediate immediately"; window = kev && r.kev.dueDate ? "now; the CISA federal deadline was " + r.kev.dueDate : "within 24–72 hours";
+      level = "emergency"; label = "Remediate immediately"; window = kev && r.kev.dueDate ? "now; the CISA federal deadline " + (r.kev.dueDate < new Date().toISOString().slice(0, 10) ? "was " : "is ") + r.kev.dueDate : "within 24–72 hours";
     } else if ((poc && net && noAuth) || top) {
       level = "urgent"; label = "Remediate urgently"; window = "within 7 days";
     } else if (score >= 9) {
@@ -258,18 +258,24 @@
 
     var refs = uniq([].concat(vg.advisories.map(function (a) { return a.url; }), vg.vendorLinks, kev ? ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"] : [],
       ["https://nvd.nist.gov/vuln/detail/" + r.cve, "https://www.cve.org/CVERecord?id=" + r.cve, "https://www.first.org/epss/"]).filter(Boolean)).slice(0, 20);
-    return { title: "Vulnerability assessment — " + r.cve + (prod ? " (" + prod + ")" : ""), decision: d, sections: sections, references: refs, vendor: vg };
+    return { cve: r.cve, title: "Vulnerability assessment — " + r.cve + (prod ? " (" + prod + ")" : ""), decision: d, sections: sections, references: refs, vendor: vg,
+      facts: { product: prod, rating: r.significance && r.significance.tier || null, kev: kev || null, epss: e ? e.score : null, cvss: cv.score != null ? cv.score : null, severity: cv.severity || null } };
   }
 
   // ------------------------------------------------------------------ renderers
   function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
-  function toHTML(m) {
-    var h = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + esc(m.title) + "</title><style>" +
+  function head(title) {
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + esc(title) + "</title><style>" +
       "body{font:15px/1.55 Helvetica,Arial,sans-serif;color:#1f2933;max-width:900px;margin:30px auto;padding:0 20px}h1{font-size:24px;color:#1d3a5f}" +
       "h2{font-size:18px;color:#1d3a5f;border-bottom:2px solid #d9e2ec;padding-bottom:4px;margin-top:28px}h3{font-size:15px}table{border-collapse:collapse;width:100%;margin:8px 0}" +
       "th,td{border:1px solid #d9e2ec;padding:6px 8px;text-align:left;vertical-align:top;font-size:13px}th{background:#1f4e79;color:#fff}pre{background:#f4f6f8;padding:10px;white-space:pre-wrap;font-size:12px}" +
-      ".dec{border-left:5px solid #b42318;background:#fef3f2;padding:10px 14px}.muted{color:#52606d;font-size:12px}</style></head><body>";
-    h += "<h1>" + esc(m.title) + "</h1><p class=\"dec\"><strong>Decision: " + esc(m.decision.label) + "</strong> — " + esc(m.decision.window) + "</p>";
+      ".dec{border-left:5px solid #b42318;background:#fef3f2;padding:10px 14px}.muted{color:#52606d;font-size:12px}" +
+      ".one{break-before:page;page-break-before:always}h1.multi{font-size:21px;border-top:4px solid #1f4e79;padding-top:10px}" +
+      "@media print{body{margin:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}</style></head><body>";
+  }
+  var FOOT = "<p class=\"muted\">AEGIS ThreatWatch · aegisdefensecyber.com/threatwatch · Generated from public data; not a guarantee that a system is or is not vulnerable.</p>";
+  function bodyHTML(m, multi) {
+    var h = "<h1" + (multi ? " class=\"multi\" id=\"" + esc(m.cve) + "\"" : "") + ">" + esc(m.title) + "</h1><p class=\"dec\"><strong>Decision: " + esc(m.decision.label) + "</strong> — " + esc(m.decision.window) + "</p>";
     m.sections.forEach(function (s, i) {
       h += "<h2>" + (i + 1) + ". " + esc(s.h) + "</h2>";
       (s.p || []).forEach(function (p) { h += "<p>" + inline(p) + "</p>"; });
@@ -283,8 +289,37 @@
       if (s.sub) { h += "<h3>" + esc(s.sub.h) + "</h3>"; if (s.sub.bullets) h += "<ul>" + s.sub.bullets.map(function (b) { return "<li>" + inline(b) + "</li>"; }).join("") + "</ul>"; if (s.sub.code) h += "<pre>" + esc(s.sub.code) + "</pre>"; }
     });
     h += "<h2>References</h2><ol>" + m.references.map(function (u) { return "<li><a href=\"" + esc(u) + "\">" + esc(u) + "</a></li>"; }).join("") + "</ol>";
-    h += "<p class=\"muted\">AEGIS ThreatWatch · aegisdefensecyber.com/threatwatch · Generated from public data; not a guarantee that a system is or is not vulnerable.</p></body></html>";
     return h;
+  }
+  function toHTML(m) { return head(m.title) + bodyHTML(m) + FOOT + "</body></html>"; }
+
+  // ---- several CVEs at once: one summary table of decisions, then each full assessment on its own page
+  var ORDER = { emergency: 0, urgent: 1, high: 2, elevated: 3, standard: 4 };
+  function sortModels(models) {
+    return models.slice().sort(function (a, b) { return (ORDER[a.decision.level] - ORDER[b.decision.level]) || ((b.facts.epss || 0) - (a.facts.epss || 0)) || (a.cve < b.cve ? -1 : 1); });
+  }
+  function summaryRows(models) {
+    return sortModels(models).map(function (m) {
+      var f = m.facts;
+      return [m.cve, f.product || "Unknown", f.rating || "Not scored", m.decision.label, m.decision.window,
+        f.kev ? "Yes (" + f.kev + ")" : "No", f.epss != null ? (f.epss * 100).toFixed(1) + "%" : "—", f.cvss != null ? String(f.cvss) + (f.severity ? " " + f.severity : "") : "—"];
+    });
+  }
+  var SUMMARY_COLS = ["CVE", "Product", "AEGIS rating", "Decision", "Target", "CISA KEV", "EPSS", "CVSS"];
+  function multiTitle(models) { return "Vulnerability assessment — " + models.length + " CVE" + (models.length === 1 ? "" : "s"); }
+  function multiCounts(models) {
+    var c = {}; models.forEach(function (m) { c[m.decision.label] = (c[m.decision.label] || 0) + 1; });
+    return sortModels(models).map(function (m) { return m.decision.label; }).filter(function (l, i, a) { return a.indexOf(l) === i; })
+      .map(function (l) { return c[l] + " × " + l.toLowerCase(); }).join("; ");
+  }
+  function toHTMLMulti(models, missing) {
+    var sorted = sortModels(models), t = multiTitle(models);
+    var h = head(t) + "<h1>" + esc(t) + "</h1><p>Prepared " + esc(new Date().toISOString().slice(0, 10)) + " by AEGIS ThreatWatch from public sources. " + esc(multiCounts(models)) + ".</p>";
+    if (missing && missing.length) h += "<p class=\"muted\">Not in the AEGIS catalog, so not assessed: " + esc(missing.join(", ")) + ".</p>";
+    h += "<h2>Summary, most urgent first</h2><table><tr>" + SUMMARY_COLS.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+      summaryRows(models).map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td>" + (i === 0 ? "<a href=\"#" + esc(c) + "\">" + esc(c) + "</a>" : esc(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    sorted.forEach(function (m) { h += "<div class=\"one\">" + bodyHTML(m, true) + "</div>"; });
+    return h + FOOT + "</body></html>";
   }
   function toDOM(m, el) {
     function rich(s) { return String(s).split("**").map(function (part, i) { return i % 2 ? el("strong", { text: part }) : document.createTextNode(part); }); }
@@ -313,5 +348,5 @@
     return root;
   }
 
-  window.TWAssess = { build: build, toHTML: toHTML, toDOM: toDOM, vendorGuidance: vendorGuidance, decision: decision };
+  window.TWAssess = { build: build, toHTML: toHTML, toHTMLMulti: toHTMLMulti, sortModels: sortModels, summaryRows: summaryRows, SUMMARY_COLS: SUMMARY_COLS, multiTitle: multiTitle, multiCounts: multiCounts, toDOM: toDOM, vendorGuidance: vendorGuidance, decision: decision };
 })();

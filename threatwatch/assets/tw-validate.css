@@ -123,6 +123,30 @@
   body > header, body > footer, nav, .subscribe, #vv-search, .badges, #playbook, #plan, .btn { display: none !important; }
   .assess-card { border: 0; } body { background: #fff; color: #000; }
 }
+/* several CVEs at once (#multi) */
+#multi textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--mono, ui-monospace, monospace); padding: 8px 10px; margin: 4px 0 8px; border: 1px solid var(--border, #c8d3df); border-radius: 6px; background: inherit; color: inherit; resize: vertical; }
+.assess-tbl table.assess-sum th, .assess-tbl table.assess-sum td { word-break: normal; overflow-wrap: normal; }
+.assess-item { border-top: 1px solid var(--border, #d9e2ec); padding: 8px 0; }
+.assess-item > summary { cursor: pointer; padding: 4px 0; }
+.assess-item .assess-one > h2 { font-size: 17px; margin: 10px 0 6px; }
+.assess-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+.assess-pill.emergency { color: #b42318; } .assess-pill.urgent { color: #b54708; } .assess-pill.high, .assess-pill.elevated { color: #8a6d00; } .assess-pill.standard { color: #475467; }
+/* print only the assessment(s): the page layout hides its workspace in print, so the report is copied into #assess-print */
+#assess-print { display: none; }
+@media print {
+  body.assess-printing > *:not(#assess-print) { display: none !important; }
+  body.assess-printing #assess-print { display: block !important; color: #000; font-size: 11pt; }
+  #assess-print a { color: #000; }
+  #assess-print h1 { font-size: 20pt; margin: 0 0 6px; }
+  #assess-print .assess-one > h2 { font-size: 15pt; margin: 0 0 8px; }
+  #assess-print .assess-break { break-before: page; page-break-before: always; }
+  #assess-print h4, #assess-print h5 { break-after: avoid; }
+  #assess-print tr, #assess-print pre { break-inside: avoid; }
+  #assess-print .assess-tbl { overflow: visible; }
+  #assess-print .assess-tbl th, #assess-print .assess-tbl td { border-color: #999; }
+  #assess-print .assess-tbl th, #assess-print .assess-tbl td { word-break: normal; overflow-wrap: break-word; font-size: 9.5pt; padding: 4px 6px; }
+  #assess-print .assess-dec { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 
 /* significance tiers (validation/scoring.json) */
 .chip.tier { font-weight: 700; }

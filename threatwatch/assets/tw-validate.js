@@ -646,12 +646,12 @@
   }
 
   // ---- Assess: decision-ready vulnerability assessment
-  var relCache = null;
+  var relCache = null, cveIdxCache = null;
   function assessContext(r) {
     var c = { epss: ep(r.cve), attackers: [], iocs: [] };
     return Promise.all([
       (relCache ? Promise.resolve(relCache) : getJSON("data/relationships.json").then(function (x) { relCache = x; return x; })).catch(function () { return null; }),
-      getJSON("data/cve-index.json").catch(function () { return null; })
+      (cveIdxCache ? Promise.resolve(cveIdxCache) : getJSON("data/cve-index.json").then(function (x) { cveIdxCache = x; return x; })).catch(function () { return null; })
     ]).then(function (res) {
       var rel = res[0], idx = res[1];
       ((idx && idx.cves && idx.cves[r.cve]) || []).forEach(function (a) { c.attackers.push({ name: a.name, via: a.technique ? a.technique.id : null }); });
@@ -680,7 +680,7 @@
       var dl = el("button", { type: "button", cls: "btn", text: "Download assessment (.html, printable to PDF)" });
       dl.addEventListener("click", function () { download(r.cve + "-vulnerability-assessment.html", window.TWAssess.toHTML(m), "text/html"); });
       var pr = el("button", { type: "button", cls: "btn secondary", text: "Print" });
-      pr.addEventListener("click", function () { window.print(); });
+      pr.addEventListener("click", function () { printAssess([assessNode(m)]); });
       var hide = el("button", { type: "button", cls: "btn secondary", text: "Close" });
       hide.addEventListener("click", function () { out.textContent = ""; });
       out.appendChild(el("section", { cls: "card assess-card", "aria-labelledby": "as-h" }, [
@@ -693,6 +693,113 @@
       btn.disabled = false; btn.textContent = "Regenerate assessment";
       out.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  }
+
+  // ---- printing: the page layout hides its workspace when printed, so the assessment is copied into a
+  // print-only container directly under <body> and only that container prints (tw-validate.css, body.assess-printing).
+  function assessNode(m, multi) {
+    return el("article", { cls: "assess-one" + (multi ? " assess-break" : "") }, [
+      el("h2", { text: m.title }),
+      window.TWAssess.toDOM(m, el),
+      el("h4", { text: "References" }),
+      el("ol", null, m.references.map(function (u) { return el("li", null, [link(u)]); }))]);
+  }
+  function printAssess(nodes) {
+    var box = $("assess-print");
+    if (!box) { box = el("div", { id: "assess-print" }); document.body.appendChild(box); }
+    box.textContent = "";
+    nodes.forEach(function (n) { box.appendChild(n); });
+    box.appendChild(el("p", { cls: "muted", text: "AEGIS ThreatWatch · aegisdefensecyber.com/threatwatch · Prepared " + new Date().toISOString().slice(0, 10) + " from public data. Validate against your own inventory and the vendor advisory before acting." }));
+    document.body.classList.add("assess-printing");
+    setTimeout(function () { window.print(); }, 30);
+  }
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("assess-printing");
+    var box = $("assess-print"); if (box) box.textContent = "";
+  });
+
+  // ---- Assess several CVEs at once: one combined report (summary of decisions, then each full assessment)
+  var MULTI_MAX = 25, MULTI_FIND = /CVE-\d{4}-\d{4,}/gi;
+  function parseCves(text) {
+    var seen = {}, out = [];
+    (String(text || "").match(MULTI_FIND) || []).forEach(function (c) { c = c.toUpperCase(); if (!seen[c]) { seen[c] = 1; out.push(c); } });
+    return out;
+  }
+  function summaryTable(models) {
+    var A = window.TWAssess;
+    return el("div", { cls: "assess-tbl" }, [el("table", { cls: "assess-sum" }, [
+      el("caption", { text: "Summary, most urgent first" }),
+      el("thead", null, [el("tr", null, A.SUMMARY_COLS.map(function (c) { return el("th", { scope: "col", text: c }); }))]),
+      el("tbody", null, A.summaryRows(models).map(function (r) {
+        return el("tr", null, r.map(function (c, i) { return el("td", i === 0 ? { cls: "mono" } : null, [i === 0 ? el("a", { href: "?cve=" + c, text: c }) : c]); }));
+      }))])]);
+  }
+  function renderMulti() {
+    var root = $("multi-body"); if (!root || root.firstChild) return;
+    var ta = el("textarea", { id: "multi-ids", rows: "3", spellcheck: "false", autocomplete: "off",
+      placeholder: "CVE-2026-23871, CVE-2024-3400\nCVE-2021-26855 …  (paste any text: CVE IDs are picked out)" });
+    var use = el("button", { type: "button", cls: "btn secondary", id: "multi-plan" });
+    var go = el("button", { type: "button", cls: "btn", id: "multi-go", text: "Assess these vulnerabilities" });
+    var msg = el("p", { cls: "muted", id: "multi-msg", "aria-live": "polite" });
+    function count() {
+      var n = parseCves(ta.value).length;
+      msg.textContent = n ? n + " CVE" + (n === 1 ? "" : "s") + " found" + (n > MULTI_MAX ? ": only the first " + MULTI_MAX + " are assessed." : ".") : "";
+      use.textContent = "Use my test plan (" + plan.length + ")"; use.disabled = !plan.length;
+    }
+    ta.addEventListener("input", count);
+    use.addEventListener("click", function () { ta.value = plan.join("\n"); count(); });
+    go.addEventListener("click", function () { runMulti(parseCves(ta.value)); });
+    root.appendChild(el("label", { "for": "multi-ids", text: "CVE IDs (up to " + MULTI_MAX + ", separated by commas, spaces or new lines)" }));
+    root.appendChild(ta);
+    root.appendChild(el("p", { cls: "multi-actions" }, [go, " ", use]));
+    root.appendChild(msg);
+    root.appendChild(el("div", { id: "multi-out" }));
+    count();
+  }
+  function runMulti(ids) {
+    var out = $("multi-out"), go = $("multi-go"), msg = $("multi-msg"), A = window.TWAssess;
+    if (!out || !A) return;
+    if (!ids.length) { msg.textContent = "No CVE IDs found. Enter IDs such as CVE-2024-3400."; return; }
+    ids = ids.slice(0, MULTI_MAX);
+    go.disabled = true; go.textContent = "Assessing " + ids.length + " CVE" + (ids.length === 1 ? "" : "s") + "…";
+    Promise.all(ids.map(getRecord)).then(function (recs) {
+      var found = recs.filter(function (r) { return !r.missing; }), missing = recs.filter(function (r) { return r.missing; }).map(function (r) { return r.cve; });
+      return Promise.all(found.map(function (r) { return assessContext(r).then(function (c) { return A.build(r, c); }); }))
+        .then(function (models) { drawMulti(out, models, missing); });
+    }).catch(function () {
+      out.textContent = ""; out.appendChild(el("p", { cls: "notice", text: "The assessment could not be generated. Check your connection and try again." }));
+    }).then(function () { go.disabled = false; go.textContent = "Assess these vulnerabilities"; });
+  }
+  function drawMulti(out, models, missing) {
+    var A = window.TWAssess;
+    out.textContent = "";
+    if (!models.length) { out.appendChild(el("p", { cls: "notice", text: "None of these CVEs are in the AEGIS catalog: " + missing.join(", ") + "." })); return; }
+    var sorted = A.sortModels(models), title = A.multiTitle(models), stamp = new Date().toISOString().slice(0, 10);
+    var dl = el("button", { type: "button", cls: "btn", text: "Download report (.html, printable to PDF)" });
+    dl.addEventListener("click", function () { download("aegis-vulnerability-assessment-" + models.length + "-cves-" + stamp + ".html", A.toHTMLMulti(models, missing), "text/html"); });
+    var pr = el("button", { type: "button", cls: "btn secondary", text: "Print" });
+    pr.addEventListener("click", function () {
+      printAssess([el("h1", { text: title }), el("p", { text: "Prepared " + stamp + " by AEGIS ThreatWatch from public sources. " + A.multiCounts(models) + "." }),
+        missing.length ? el("p", { cls: "muted", text: "Not in the AEGIS catalog, so not assessed: " + missing.join(", ") + "." }) : null,
+        summaryTable(models)].filter(Boolean).concat(sorted.map(function (m) { return assessNode(m, true); })));
+    });
+    var hide = el("button", { type: "button", cls: "btn secondary", text: "Close" });
+    hide.addEventListener("click", function () { out.textContent = ""; });
+    var card = el("section", { cls: "card assess-card", "aria-labelledby": "multi-h" }, [
+      el("h3", { id: "multi-h", text: title }),
+      el("p", { text: A.multiCounts(models) + "." }),
+      missing.length ? el("p", { cls: "notice", text: "Not in the AEGIS catalog, so not assessed: " + missing.join(", ") + "." }) : null,
+      el("p", { cls: "muted", text: "Generated in your browser from the AEGIS records and public sources. Validate against your own inventory and the vendor advisories before acting." }),
+      el("p", null, [dl, " ", pr, " ", hide]),
+      summaryTable(models),
+      el("h4", { text: "Full assessments" })]);
+    sorted.forEach(function (m) {
+      card.appendChild(el("details", { cls: "assess-item" }, [
+        el("summary", null, [el("strong", { text: m.cve }), " " + (m.facts.product || "") + " · ", el("span", { cls: "assess-pill " + m.decision.level, text: m.decision.label })]),
+        assessNode(m)]));
+    });
+    out.appendChild(card);
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderPlaybook(r) {
@@ -789,6 +896,7 @@
   function togglePlan(c) {
     if (inPlan(c)) plan.splice(plan.indexOf(c), 1); else if (plan.length < PLAN_MAX) plan.push(c);
     savePlan(); renderPlan(); if (!current()) renderResults();
+    var u = $("multi-plan"); if (u) { u.textContent = "Use my test plan (" + plan.length + ")"; u.disabled = !plan.length; }
   }
   function getRecord(c) {
     if (recCache[c]) return Promise.resolve(recCache[c]);
@@ -861,7 +969,13 @@
       }))])]));
     var clear = el("button", { type: "button", cls: "btn secondary", text: "Clear plan" });
     clear.addEventListener("click", function () { plan = []; savePlan(); renderPlan(); if (!current()) renderResults(); });
-    root.appendChild(el("p", null, [clear]));
+    var asAll = el("button", { type: "button", cls: "btn", text: "Assess all " + plan.length + " CVE" + (plan.length === 1 ? "" : "s") + " in this plan" });
+    asAll.addEventListener("click", function () {
+      var ta = $("multi-ids"); if (ta) { ta.value = plan.join("\n"); ta.dispatchEvent(new Event("input")); }
+      runMulti(plan.slice());
+      var sec = $("multi"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    root.appendChild(el("p", null, [asAll, " ", clear]));
 
     // options
     var tgt = el("input", { type: "text", id: "plan-target", autocomplete: "off", spellcheck: "false", placeholder: "https://app.example.com or 203.0.113.10", value: opts.target });
@@ -1029,6 +1143,7 @@
     if (idx) renderResults(); else $("vv-count").textContent = "";
     if (window.TWInv) window.TWInv.returnBar();   // opened from an investigation: offer the way back
     route();
+    renderMulti();
     renderPlan();
   });
 })();
