@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-02-20",
-  "count": 30,
+  "count": 36,
   "items": [
     {
       "id": "ALSA-2024:0894",
@@ -535,6 +535,33 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2023-52433",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nft_set_rbtree: skip sync GC for new elements in this transaction New elements in this transaction might expired before such transaction end…",
+      "released": "2024-02-20T13:15:00Z",
+      "updated": "2026-11-24T09:56:59Z",
+      "cves": [
+        "CVE-2023-52433"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-nvidia-6.5 6.5.0-1007.7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
       "id": "SUSE-SU-2024:0538-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -955,6 +982,42 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "UBUNTU-CVE-2023-52434",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: smb: client: fix potential OOBs in smb2_parse_contexts() Validate offsets and lengths before dereferencing create contexts in smb2_parse_contexts(). Th…",
+      "url": "https://ubuntu.com/security/notices/USN-6724-1",
+      "released": "2024-02-20T18:15:00Z",
+      "updated": "2026-11-24T09:56:59Z",
+      "cves": [
+        "CVE-2023-52434"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1130.140~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1135.142~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1134.143~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
       "id": "AZL-38203",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -1032,6 +1095,135 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-52435",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: net: prevent mss overflow in skb_segment() Once again syzbot is able to crash the kernel in skb_segment() [1] GSO_BY_FRAGS is a forbidden value, but un…",
+      "url": "https://ubuntu.com/security/notices/USN-6724-1",
+      "released": "2024-02-20T20:15:00Z",
+      "updated": "2026-11-24T09:56:59Z",
+      "cves": [
+        "CVE-2023-52435"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1179.194~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1170.183~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1179.194~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-52437",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "released": "2024-02-20T21:15:00Z",
+      "updated": "2026-11-24T09:56:59Z",
+      "cves": [
+        "CVE-2023-52437"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-52438",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: binder: fix use-after-free in shinker's callback The mmap read lock is used during the shrinker's callback, which means that using alloc->vma pointer i…",
+      "url": "https://ubuntu.com/security/notices/USN-6688-1",
+      "released": "2024-02-20T21:15:00Z",
+      "updated": "2026-11-24T09:57:00Z",
+      "cves": [
+        "CVE-2023-52438"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1122.132~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1127.134~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1126.135~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-52439",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: uio: Fix use-after-free in uio_open core-1 core-2 ------------------------------------------------------- uio_unregister_device uio_open idev = idr_fin…",
+      "url": "https://ubuntu.com/security/notices/USN-6688-1",
+      "released": "2024-02-20T21:15:00Z",
+      "updated": "2026-11-24T09:57:00Z",
+      "cves": [
+        "CVE-2023-52439"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1177.192~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1168.181~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1177.192~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
     },
     {
       "id": "GHSA-x5pm-h33q-cjrw",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-12-06",
-  "count": 28,
+  "count": 32,
   "items": [
     {
       "id": "ALSA-2023:7668",
@@ -70,6 +70,69 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2023-45285",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Using go get to fetch a module with the \".git\" suffix may unexpectedly fallback to the insecure \"git://\" protocol if the module is unavailable via the secure \"https://\" and \"git+ssh://\" protocols, even if GOINSECURE is …",
+      "url": "https://ubuntu.com/security/notices/USN-6574-1",
+      "released": "2023-12-06T00:00:00Z",
+      "updated": "2026-11-24T09:56:53Z",
+      "cves": [
+        "CVE-2023-45285"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.20",
+        "Ubuntu: golang-1.21"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-1.20 1.20.3-1ubuntu0.1~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-1.21 1.21.1-1~ubuntu20.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-1.20 1.20.3-1ubuntu0.1~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-45866",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Bluetooth HID Hosts in BlueZ may permit an unauthenticated Peripheral role HID Device to initiate and establish an encrypted connection, and accept HID keyboard reports, potentially permitting injection of HID messages …",
+      "url": "https://ubuntu.com/security/notices/USN-6540-1",
+      "released": "2023-12-06T00:00:00Z",
+      "updated": "2026-11-24T09:56:53Z",
+      "cves": [
+        "CVE-2023-45866"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bluez"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bluez 5.37-0ubuntu5.3+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in bluez 5.48-0ubuntu3.9+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in bluez 5.53-0ubuntu3.7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
       "id": "RHSA-2023:7606",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -98,6 +161,60 @@
       ],
       "lang": "en",
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46218",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "This flaw allows a malicious HTTP server to set \"super cookies\" in curl that are then passed back to more origins than what is otherwise allowed or possible. This allows a site to set cookies that then would get sent to…",
+      "url": "https://ubuntu.com/security/notices/USN-6535-1",
+      "released": "2023-12-06T07:00:00Z",
+      "updated": "2026-11-24T09:56:54Z",
+      "cves": [
+        "CVE-2023-46218"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: curl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in curl 7.47.0-1ubuntu2.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.58.0-2ubuntu3.24+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.68.0-1ubuntu2.21",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46219",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When saving HSTS data to an excessively long file name, curl could end up removing all contents, making subsequent requests using that file unaware of the HSTS status they should otherwise use.",
+      "url": "https://ubuntu.com/security/notices/USN-6535-1",
+      "released": "2023-12-06T07:00:00Z",
+      "updated": "2026-11-24T09:56:54Z",
+      "cves": [
+        "CVE-2023-46219"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: curl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in curl 8.5.0-2ubuntu1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
     },
     {
       "id": "RHSA-2023:7665",

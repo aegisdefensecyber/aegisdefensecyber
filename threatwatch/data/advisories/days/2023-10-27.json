@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
   "date": "2023-10-27",
-  "count": 7,
+  "count": 13,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2023-46813",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in the Linux kernel before 6.5.9, exploitable by local users with userspace access to MMIO registers. Incorrect access checking in the #VC handler and instruction emulation of the SEV-ES emulatio…",
+      "url": "https://ubuntu.com/security/notices/USN-6533-1",
+      "released": "2023-10-27T03:15:00Z",
+      "updated": "2026-11-24T09:56:55Z",
+      "cves": [
+        "CVE-2023-46813"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1053.58~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1056.64~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1051.59~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
     {
       "id": "SUSE-SU-2023:4222-1",
       "src": "csaf_suse",
@@ -195,6 +231,130 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46604",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Java OpenWire protocol marshaller is vulnerable to Remote Code Execution. This vulnerability may allow a remote attacker with network access to either a Java-based OpenWire broker or client to run arbitrary shell co…",
+      "url": "https://ubuntu.com/security/notices/USN-6910-1",
+      "released": "2023-10-27T15:15:00Z",
+      "updated": "2026-11-24T09:56:54Z",
+      "cves": [
+        "CVE-2023-46604"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: activemq"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in activemq 5.13.2+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in activemq 5.15.8-2~18.04.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in activemq 5.15.11-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46246",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Vim is an improved version of the good old UNIX editor Vi. Heap-use-after-free in memory allocated in the function `ga_grow_inner` in in the file `src/alloc.c` at line 748, which is freed in the file `src/ex_docmd.c` in…",
+      "url": "https://ubuntu.com/security/notices/USN-6557-1",
+      "released": "2023-10-27T19:15:00Z",
+      "updated": "2026-11-24T09:56:54Z",
+      "cves": [
+        "CVE-2023-46246"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: vim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vim 2:7.4.052-1ubuntu3.1+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in vim 2:7.4.1689-3ubuntu1.5+esm22",
+          "u": null
+        },
+        {
+          "t": "Fixed in vim 2:8.0.1453-1ubuntu1.13+esm7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46852",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Memcached before 1.6.22, a buffer overflow exists when processing multiget requests in proxy mode, if there are many spaces after the \"get\" substring.",
+      "url": "https://ubuntu.com/security/notices/USN-6476-1",
+      "released": "2023-10-27T20:15:00Z",
+      "updated": "2026-11-24T09:56:55Z",
+      "cves": [
+        "CVE-2023-46852"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: memcached"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in memcached 1.6.14-1ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46853",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Memcached before 1.6.22, an off-by-one error exists when processing proxy requests in proxy mode, if \\n is used instead of \\r\\n.",
+      "url": "https://ubuntu.com/security/notices/USN-6476-1",
+      "released": "2023-10-27T20:15:00Z",
+      "updated": "2026-11-24T09:56:55Z",
+      "cves": [
+        "CVE-2023-46853"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: memcached"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in memcached 1.6.14-1ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-46490",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "SQL Injection vulnerability in Cacti v1.2.25 allows a remote attacker to obtain sensitive information via the form_actions() function in the managers.php function.",
+      "released": "2023-10-27T22:15:00Z",
+      "updated": "2026-11-24T09:56:54Z",
+      "cves": [
+        "CVE-2023-46490"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-13"
     }
   ]
 }
