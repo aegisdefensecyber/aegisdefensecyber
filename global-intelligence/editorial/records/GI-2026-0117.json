@@ -1,0 +1,208 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-14T23:37:19Z",
+  "last_verified": "2026-12-14T23:37:19Z",
+  "last_substantive_update": "2026-12-14T23:37:19Z",
+  "update_history": [
+    {
+      "date": "2026-12-14T23:37:19Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0117",
+  "title": "Hackers exploiting the NemesIIS flaw breached about 80 US government servers, including NASA and Energy Department systems, using an AI attack framework",
+  "location": "United States (federal, state and local government systems)",
+  "regions": [
+    "North America"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+  ],
+  "priority": "CRITICAL",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-14",
+  "trend": "Escalating",
+  "summary": "Reporting on 14 December 2026, based on attacker files reviewed by Reuters and analysis by security firms Infrawatch, SOCRadar and Hudson Rock, says hackers exploiting the NemesIIS flaw in Microsoft's .NET Framework (CVE-2026-142748) planted backdoors on roughly 80 US government servers within about 13 hours of exploitation beginning on 9 December. Named victims include NASA, the Department of Energy, the National Park Service and the Patent Office, alongside federal courts and many state and local agencies. The firms say the operator used the AI-powered attack framework ARTEX or a copy of it and wrote notes in Chinese, though they caution this does not establish who is behind the campaign. The Energy Department says it has secured its systems; NASA declined to comment on specific reports.",
+  "impact_assessment": "Assessment: this is the first evidence that the NemesIIS flaw (see GI-2026-0091) has been used to compromise US government systems at scale, and it shows AI tooling compressing the gap between patch and mass compromise to hours. Compromised IIS servers can expose credentials, mailboxes and ASP.NET machine keys, which allow persistent access even after patching, so agencies that patched late should assume compromise and hunt for web shells. The campaign overlaps with other AI-assisted intrusions into US agencies reported this month (GI-2026-0067, GI-2026-0103), although no link has been established.",
+  "priority_rationale": "CRITICAL: confirmed mass exploitation reaching federal agencies including NASA and the Energy Department, with AI-accelerated tooling and a large pool of still-unpatched government servers.",
+  "confirmed_facts": [
+    {
+      "text": "Security firms detected a campaign exploiting the NemesIIS flaw (CVE-2026-142748) that compromised around 80 US government systems.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "NASA, the Department of Energy and the National Park Service are among the government bodies named in the attacker data.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Microsoft patched the flaw on 8 December and exploitation began within about a day.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "The Energy Department said it was assessing the reports and had secured its systems.",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "NASA said it does not generally comment on specific vulnerability reports.",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "The security firms say the operator used the AI attack framework ARTEX or a modified copy, and the operator's notes were written partly in Chinese.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "Web shells were planted on 81 US government servers at 65 organisations in under 13 hours, with full system control of 31.",
+      "sources": [
+        2,
+        3
+      ],
+      "attributed_to": "Infrawatch"
+    },
+    {
+      "text": "The campaign reached 83 to 92 hosts, with SYSTEM-level access on 25 to 38; the firms' counts differ across reports.",
+      "sources": [
+        1,
+        2
+      ],
+      "attributed_to": "SOCRadar"
+    },
+    {
+      "text": "The US Patent Office confirmed a very limited breach.",
+      "sources": [
+        0,
+        1
+      ],
+      "attributed_to": "US Patent Office (via TechCrunch and Reuters)"
+    },
+    {
+      "text": "At least 1,800 vulnerable federal .gov servers remain unpatched, including police and 911 systems and emergency alert consoles.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Security researcher Anurag Sen (via TechCrunch)"
+    },
+    {
+      "text": "The attacker files do not establish a particular AI model, autonomous operation or a link to ARTEX.",
+      "sources": [
+        3
+      ],
+      "attributed_to": "Hudson Rock"
+    },
+    {
+      "text": "The Chinese-language notes may only reflect the language used to instruct the AI agent and do not prove who is behind the hacks.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "SOCRadar"
+    },
+    {
+      "text": "No evidence of lateral movement, ransomware or bulk data theft was found in the operator's files.",
+      "sources": [
+        3
+      ],
+      "attributed_to": "SOCRadar"
+    },
+    {
+      "text": "Kentucky's state government detected malicious activity and isolated the affected server.",
+      "sources": [
+        2,
+        3
+      ],
+      "attributed_to": "Kentucky state government (via Reuters)"
+    }
+  ],
+  "unknowns": [
+    "Who is behind the campaign",
+    "What data was taken from NASA, Energy Department and other systems",
+    "Whether the campaign is linked to earlier ARTEX intrusions into US agencies",
+    "How many other organisations worldwide were compromised"
+  ],
+  "reassessment_triggers": [
+    "A CISA emergency directive or official US attribution",
+    "Confirmation of data theft from federal agencies",
+    "Evidence of follow-on intrusions using stolen credentials or machine keys"
+  ],
+  "monitoring_actions": [
+    "Patch CVE-2026-142748 and the related 10 December IIS update immediately",
+    "Hunt for web shells on IIS servers and rotate ASP.NET machine keys and exposed credentials",
+    "Monitor CISA, FBI and security-firm updates on the campaign"
+  ],
+  "sources": [
+    {
+      "publisher": "TechCrunch",
+      "title": "A fresh wave of AI-led hacks hit dozens of U.S. government websites",
+      "published": "2026-12-14",
+      "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+      "type": "news",
+      "accessed": "2026-12-14",
+      "region": "North America"
+    },
+    {
+      "publisher": "Cyber Security News",
+      "title": "AI-Powered Hackers Breach NASA and US Government Agencies Through Microsoft IIS Flaw",
+      "published": "2026-12-14",
+      "url": "https://cybersecuritynews.com/nasa-us-government-ai-cyberattack-iis-flaw/",
+      "type": "news",
+      "accessed": "2026-12-14",
+      "region": "Global"
+    },
+    {
+      "publisher": "Insurance Business",
+      "title": "Chinese-speaking AI-assisted hackers breach NASA, Energy Department and dozens of public agencies",
+      "published": "2026-12-14",
+      "url": "https://www.insurancebusinessmag.com/us/news/cyber/chinesespeaking-aiassisted-hackers-breach-nasa-energy-department-and-dozens-of-public-agencies-601047.aspx",
+      "type": "news",
+      "accessed": "2026-12-14",
+      "region": "North America"
+    },
+    {
+      "publisher": "SQ Magazine",
+      "title": "AI-Powered Hackers Breach NASA and Nearly 80 US Agencies",
+      "published": "2026-12-14",
+      "url": "https://sqmagazine.co.uk/ai-hackers-target-nasa-us-agencies/",
+      "type": "news",
+      "accessed": "2026-12-14",
+      "region": "Europe"
+    }
+  ]
+}
