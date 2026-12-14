@@ -1,7 +1,233 @@
 {
  "demo": false,
- "generated_at": "2026-12-14T11:56:04.914744Z",
+ "generated_at": "2026-12-14T23:38:36.795633Z",
  "records": [
+  {
+   "id": "GI-2026-0117",
+   "demo": false,
+   "record_type": "event",
+   "title": "Hackers exploiting the NemesIIS flaw breached about 80 US government servers, including NASA and Energy Department systems, using an AI attack framework",
+   "location": "United States (federal, state and local government systems)",
+   "regions": [
+    "North America"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+   ],
+   "priority": "CRITICAL",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-14",
+   "published_at": "2026-12-14T23:38:36Z",
+   "last_verified": "2026-12-14T23:38:36Z",
+   "last_substantive_update": "2026-12-14T23:38:36Z",
+   "trend": "Escalating",
+   "summary": "Reporting on 14 December 2026, based on attacker files reviewed by Reuters and analysis by security firms Infrawatch, SOCRadar and Hudson Rock, says hackers exploiting the NemesIIS flaw in Microsoft's .NET Framework (CVE-2026-142748) planted backdoors on roughly 80 US government servers within about 13 hours of exploitation beginning on 9 December. Named victims include NASA, the Department of Energy, the National Park Service and the Patent Office, alongside federal courts and many state and local agencies. The firms say the operator used the AI-powered attack framework ARTEX or a copy of it and wrote notes in Chinese, though they caution this does not establish who is behind the campaign. The Energy Department says it has secured its systems; NASA declined to comment on specific reports.",
+   "confirmed_facts": [
+    {
+     "text": "Security firms detected a campaign exploiting the NemesIIS flaw (CVE-2026-142748) that compromised around 80 US government systems.",
+     "sources": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "NASA, the Department of Energy and the National Park Service are among the government bodies named in the attacker data.",
+     "sources": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Microsoft patched the flaw on 8 December and exploitation began within about a day.",
+     "sources": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "The Energy Department said it was assessing the reports and had secured its systems.",
+     "sources": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "NASA said it does not generally comment on specific vulnerability reports.",
+     "sources": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "The security firms say the operator used the AI attack framework ARTEX or a modified copy, and the operator's notes were written partly in Chinese.",
+     "sources": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Web shells were planted on 81 US government servers at 65 organisations in under 13 hours, with full system control of 31.",
+     "sources": [
+      2,
+      3
+     ],
+     "attributed_to": "Infrawatch"
+    },
+    {
+     "text": "The campaign reached 83 to 92 hosts, with SYSTEM-level access on 25 to 38; the firms' counts differ across reports.",
+     "sources": [
+      1,
+      2
+     ],
+     "attributed_to": "SOCRadar"
+    },
+    {
+     "text": "The US Patent Office confirmed a very limited breach.",
+     "sources": [
+      0,
+      1
+     ],
+     "attributed_to": "US Patent Office (via TechCrunch and Reuters)"
+    },
+    {
+     "text": "At least 1,800 vulnerable federal .gov servers remain unpatched, including police and 911 systems and emergency alert consoles.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Security researcher Anurag Sen (via TechCrunch)"
+    },
+    {
+     "text": "The attacker files do not establish a particular AI model, autonomous operation or a link to ARTEX.",
+     "sources": [
+      3
+     ],
+     "attributed_to": "Hudson Rock"
+    },
+    {
+     "text": "The Chinese-language notes may only reflect the language used to instruct the AI agent and do not prove who is behind the hacks.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "SOCRadar"
+    },
+    {
+     "text": "No evidence of lateral movement, ransomware or bulk data theft was found in the operator's files.",
+     "sources": [
+      3
+     ],
+     "attributed_to": "SOCRadar"
+    },
+    {
+     "text": "Kentucky's state government detected malicious activity and isolated the affected server.",
+     "sources": [
+      2,
+      3
+     ],
+     "attributed_to": "Kentucky state government (via Reuters)"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: this is the first evidence that the NemesIIS flaw (see GI-2026-0091) has been used to compromise US government systems at scale, and it shows AI tooling compressing the gap between patch and mass compromise to hours. Compromised IIS servers can expose credentials, mailboxes and ASP.NET machine keys, which allow persistent access even after patching, so agencies that patched late should assume compromise and hunt for web shells. The campaign overlaps with other AI-assisted intrusions into US agencies reported this month (GI-2026-0067, GI-2026-0103), although no link has been established.",
+   "priority_rationale": "CRITICAL: confirmed mass exploitation reaching federal agencies including NASA and the Energy Department, with AI-accelerated tooling and a large pool of still-unpatched government servers.",
+   "unknowns": [
+    "Who is behind the campaign",
+    "What data was taken from NASA, Energy Department and other systems",
+    "Whether the campaign is linked to earlier ARTEX intrusions into US agencies",
+    "How many other organisations worldwide were compromised"
+   ],
+   "reassessment_triggers": [
+    "A CISA emergency directive or official US attribution",
+    "Confirmation of data theft from federal agencies",
+    "Evidence of follow-on intrusions using stolen credentials or machine keys"
+   ],
+   "monitoring_actions": [
+    "Patch CVE-2026-142748 and the related 10 December IIS update immediately",
+    "Hunt for web shells on IIS servers and rotate ASP.NET machine keys and exposed credentials",
+    "Monitor CISA, FBI and security-firm updates on the campaign"
+   ],
+   "sources": [
+    {
+     "publisher": "TechCrunch",
+     "title": "A fresh wave of AI-led hacks hit dozens of U.S. government websites",
+     "published": "2026-12-14",
+     "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Cyber Security News",
+     "title": "AI-Powered Hackers Breach NASA and US Government Agencies Through Microsoft IIS Flaw",
+     "published": "2026-12-14",
+     "url": "https://cybersecuritynews.com/nasa-us-government-ai-cyberattack-iis-flaw/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Insurance Business",
+     "title": "Chinese-speaking AI-assisted hackers breach NASA, Energy Department and dozens of public agencies",
+     "published": "2026-12-14",
+     "url": "https://www.insurancebusinessmag.com/us/news/cyber/chinesespeaking-aiassisted-hackers-breach-nasa-energy-department-and-dozens-of-public-agencies-601047.aspx",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "SQ Magazine",
+     "title": "AI-Powered Hackers Breach NASA and Nearly 80 US Agencies",
+     "published": "2026-12-14",
+     "url": "https://sqmagazine.co.uk/ai-hackers-target-nasa-us-agencies/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-14T23:38:36Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-14T23:38:36Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 4
+  },
   {
    "id": "GI-2026-0091",
    "demo": false,
@@ -380,6 +606,508 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 6
+  },
+  {
+   "id": "GI-2026-0115",
+   "demo": false,
+   "record_type": "event",
+   "title": "Iran's Revolutionary Guards say they struck a US drone communications centre at Kuwait's Ali Al Salem air base; Kuwait condemns a 'dangerous escalation'",
+   "location": "Ali Al Salem Air Base, Kuwait",
+   "regions": [
+    "Middle East"
+   ],
+   "countries": [
+    "Kuwait",
+    "Iran",
+    "United States"
+   ],
+   "primary_category": "Military",
+   "secondary_categories": [
+    "Geopolitical"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-14",
+   "published_at": "2026-12-14T23:38:36Z",
+   "last_verified": "2026-12-14T23:38:36Z",
+   "last_substantive_update": "2026-12-14T23:38:36Z",
+   "trend": "Escalating",
+   "summary": "Iran's Islamic Revolutionary Guard Corps said early on 14 December 2026 that it had struck a communications centre at Kuwait's Ali Al Salem air base that it says is used to guide US military drones. Kuwait's army said its air defences were responding to hostile drone attacks and that any explosions heard were interceptions; it did not say where the drones came from, what they targeted or whether they caused damage. Kuwait's foreign ministry, according to AFP, condemned the attack as a dangerous escalation. The IRGC presented the strike as a response to what it called a failed US air strike on a telecommunications tower on Iran's Hengam Island late on 13 December. No damage, casualties or US statement had been reported, and the IRGC's account has not been independently verified.",
+   "confirmed_facts": [
+    {
+     "text": "Iran's Revolutionary Guards said on 14 December 2026 that they targeted a communications centre at Kuwait's Ali Al Salem air base that they say is used to guide US drones.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Kuwait's army said its air defences were responding to hostile drone attacks and that any explosion sounds heard were the result of interceptions.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Kuwait's army did not say where the drones came from, what they targeted or whether they caused damage.",
+     "sources": [
+      0,
+      2
+     ]
+    },
+    {
+     "text": "No damage, casualties or US military statement about the attack had been reported.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "In late November two Italian workers were killed in a drone attack in Kuwait that Kuwait and Italy blamed on Iran; Tehran denied involvement.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Kuwait's foreign ministry called the attack, which it said took place at dawn, a dangerous escalation that threatens regional security and stability.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Kuwaiti Ministry of Foreign Affairs (via AFP)"
+    },
+    {
+     "text": "The strike was a response to a failed US air strike on a telecommunications tower on Iran's Hengam Island late on 13 December that violated Iranian airspace.",
+     "sources": [
+      0,
+      2
+     ],
+     "attributed_to": "Islamic Revolutionary Guard Corps"
+    },
+    {
+     "text": "The Ali Al Salem centre supports oil smuggling.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Islamic Revolutionary Guard Corps"
+    },
+    {
+     "text": "Iranian forces shot down two US drones, an MQ-1 south of Qeshm and an MQ-9 over the eastern Strait of Hormuz.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Islamic Revolutionary Guard Corps and Iran's regular army"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: a renewed Iranian strike on a Kuwaiti base hosting US forces, the first reported in weeks, widens the Gulf front of the Iran war beyond the Strait of Hormuz shipping attacks and comes as G20 leaders meet in Florida. Gulf states hosting US assets face a higher risk of drone and missile attacks and of debris falling on civilian or industrial sites, as in the late-November strike in Kuwait that killed two Italian contractors. Shipping, aviation and energy operators in Kuwait and the northern Gulf should expect further alerts and possible airspace disruption.",
+   "priority_rationale": "HIGH: a claimed state attack on a military base in a third country hosting US forces, with the host government condemning it; not CRITICAL because no damage, casualties or wider strike campaign have been confirmed.",
+   "unknowns": [
+    "Whether anything at Ali Al Salem was hit, and any damage or casualties",
+    "Whether the US carried out the strike Iran reports on Hengam Island",
+    "Whether the US will retaliate",
+    "Whether Iran resumes a sustained campaign against Kuwait"
+   ],
+   "reassessment_triggers": [
+    "Confirmed damage or casualties at Ali Al Salem or elsewhere in Kuwait",
+    "A US military statement or retaliatory strike",
+    "Further Iranian strikes on Kuwait or Bahrain",
+    "Kuwait expelling Iranian diplomats or other diplomatic escalation"
+   ],
+   "monitoring_actions": [
+    "Monitor Kuwaiti army and foreign ministry statements and CENTCOM releases",
+    "Track IRGC and IRNA claims against independent reporting",
+    "Watch NOTAMs and airspace restrictions over Kuwait and the northern Gulf"
+   ],
+   "sources": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Iran claims drone attack on Kuwaiti airbase",
+     "published": "2026-12-14",
+     "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Middle East",
+     "state_affiliated": true,
+     "syndicated_from": "AFP"
+    },
+    {
+     "publisher": "Malay Mail (AFP)",
+     "title": "Iran hits Kuwait with drone strike; Gulf nation condemns 'dangerous escalation'",
+     "published": "2026-12-14",
+     "url": "https://www.malaymail.com/news/world/2026/12/14/iran-hits-kuwait-with-drone-strike-gulf-nation-condemns-dangerous-escalation/247165",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "AFP"
+    },
+    {
+     "publisher": "The Defense Post",
+     "title": "Iran's Guards Say They Hit US Drone Center at Kuwait Air Base",
+     "published": "2026-12-14",
+     "url": "https://thedefensepost.com/2026/12/14/iran-hit-us-drone-center/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-14T23:38:36Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-14T23:38:36Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
+  },
+  {
+   "id": "GI-2026-0116",
+   "demo": false,
+   "record_type": "event",
+   "title": "Gunmen kill at least 14 young people at a gathering in Padilla, in Colombia's Cauca department, amid a wave of armed-group attacks",
+   "location": "Padilla municipality, Cauca department, Colombia",
+   "regions": [
+    "Latin America"
+   ],
+   "countries": [
+    "Colombia"
+   ],
+   "primary_category": "Humanitarian",
+   "secondary_categories": [
+    "Geopolitical"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-13",
+   "published_at": "2026-12-14T23:38:36Z",
+   "last_verified": "2026-12-14T23:38:36Z",
+   "last_substantive_update": "2026-12-14T23:38:36Z",
+   "trend": "Escalating",
+   "summary": "Gunmen opened fire on a gathering of young people at a home in a rural area of Padilla municipality, in Colombia's Cauca department, late on 13 December or in the early hours of 14 December 2026. President Abelardo de la Espriella first reported 13 dead and Cauca governor Octavio Guzmán later raised the toll to 14, saying the victims were aged 18 to 23. Seven people were reported injured. The attackers have not been identified. The killings came the same weekend as a drone attack that killed six soldiers in the Catatumbo region and amid what officials and monitors describe as a sharp rise in massacres in Colombia this year.",
+   "confirmed_facts": [
+    {
+     "text": "Gunmen attacked a gathering of young people at a home in a rural area of Padilla municipality, Cauca department, late on 13 December or early on 14 December 2026.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "President Abelardo de la Espriella reported that 13 people were killed and ordered investigations to be expedited.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Cauca governor Octavio Guzmán later raised the death toll to 14 and said the victims were aged 18 to 23.",
+     "sources": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The identity of the attackers is unknown.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Seven people were injured in the attack.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "President Abelardo de la Espriella (via Al Jazeera)"
+    },
+    {
+     "text": "Six Colombian soldiers were killed in a drone attack in the Catatumbo region the same weekend.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Local media (via Al Jazeera)"
+    },
+    {
+     "text": "The attackers arrived in two vehicles.",
+     "sources": [
+      0,
+      2
+     ],
+     "attributed_to": "President Abelardo de la Espriella"
+    },
+    {
+     "text": "Drug gangs and the FARC-EMC dissident group are believed to be fighting over trafficking routes and extortion in the area.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "The Associated Press"
+    },
+    {
+     "text": "Colombia has recorded 119 massacres so far in 2026, up from 78 in all of the previous year.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Colombia's Human Rights Defender's office (via AP)"
+    },
+    {
+     "text": "A reward of up to 100 million pesos is offered for information, and Army, police and anti-drone reinforcements are being sent to Padilla.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Cauca governor Octavio Guzmán"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: one of the deadliest single massacres in Colombia this year, in a department where FARC dissident factions and drug-trafficking groups fight over routes and extortion. Together with the Catatumbo drone attack and other strikes on security forces, it points to escalating armed-group violence against both civilians and the state under the new government's military campaign. Further reprisals, displacement and attacks on public gatherings in Cauca are likely in the near term.",
+   "priority_rationale": "HIGH: a mass-casualty attack on civilians with at least 14 killed, part of a broader escalation of armed-group violence; not CRITICAL because it is a localised attack with no regional spillover.",
+   "unknowns": [
+    "Which armed group carried out the attack and why",
+    "The final number of injured",
+    "Whether the attack is linked to the weekend attacks on soldiers"
+   ],
+   "reassessment_triggers": [
+    "A claim of responsibility or official attribution to a named group",
+    "Further massacres or displacement in Cauca",
+    "A major security-force operation in the area"
+   ],
+   "monitoring_actions": [
+    "Monitor statements from the presidency, Cauca governor and Ombudsman's office",
+    "Track Indepaz and Ombudsman massacre counts",
+    "Watch for further armed-group attacks on civilians and security forces in Cauca and Catatumbo"
+   ],
+   "sources": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Thirteen killed in Colombia's Cauca region amid wave of attacks",
+     "published": "2026-12-14",
+     "url": "https://www.aljazeera.com/news/2026/12/14/thirteen-killed-in-colombias-cauca-region-amid-wave-of-attacks",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Latin America",
+     "state_affiliated": true,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "WRAL (AP)",
+     "title": "Gunmen kill at least 14 in attack in southwestern Colombia",
+     "published": "2026-12-14",
+     "url": "https://www.wral.com/news/ap/b14d9-gunmen-kill-at-least-13-in-attack-in-southwestern-colombia/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": "AP"
+    },
+    {
+     "publisher": "Demócrata",
+     "title": "A shooting at a community meeting in Cauca leaves at least 14 dead",
+     "published": "2026-12-14",
+     "url": "https://www.democrata.es/en/international/expansion-a-shooting-at-a-community-meeting-in-cauca-leaves-at-least-14-dead/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-14T23:38:36Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-14T23:38:36Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
+  {
+   "id": "GI-2026-0118",
+   "demo": false,
+   "record_type": "event",
+   "title": "UK Atomic Energy Authority shuts some Microsoft services after a cyber incident; says its fusion sites remain safe and the incident is contained",
+   "location": "UK Atomic Energy Authority, Culham, United Kingdom",
+   "regions": [
+    "Europe"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-10",
+   "published_at": "2026-12-14T23:38:36Z",
+   "last_verified": "2026-12-14T23:38:36Z",
+   "last_substantive_update": "2026-12-14T23:38:36Z",
+   "trend": "Stable",
+   "summary": "The UK Atomic Energy Authority (UKAEA), the government agency that runs the UK's nuclear fusion research at Culham and other sites, has closed some of its Microsoft services as a precaution after a cyber security incident. It says all of its operational sites and activity remain safe and secure, that it is working with the National Cyber Security Centre and external experts, and, in an update on 12 December, that the incident is contained and a phased return to normal operations is under way. Staff have lost access to services such as email and Teams. UKAEA has not said how the incident began, who is responsible or whether data was taken.",
+   "confirmed_facts": [
+    {
+     "text": "UKAEA closed some of its Microsoft services as a precautionary measure following a cyber security incident.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "UKAEA said all its operational sites and activity remain safe and secure.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "UKAEA said recovery work is under way as part of a carefully managed, phased return to normal operations.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "UKAEA said it is working with the National Cyber Security Centre and external experts.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "UKAEA has not said who was behind the incident, how it began or whether data was taken.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The incident began on Wednesday 9 December and staff could not reach Microsoft email and Teams.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Financial Times (via Reuters)"
+    },
+    {
+     "text": "The incident is contained.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "UK Atomic Energy Authority (12 December update)"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: an incident at a national nuclear research body is significant even with operational sites unaffected, because such agencies hold sensitive research and are priority targets for state actors. It comes days after the NCSC urged immediate patching of the actively exploited NemesIIS flaw and amid a wave of UK cyber incidents, including the UK's attribution of a June energy-sector attack to Russia's FSB (GI-2026-0112); no link has been established. Other research and nuclear-sector bodies running Microsoft services should review exposure and logs.",
+   "priority_rationale": "HIGH: a cyber incident forcing service shutdowns at a national nuclear research agency; not CRITICAL because the agency says sites are safe and the incident is contained.",
+   "unknowns": [
+    "The type of attack and whether ransomware or a state actor is involved",
+    "Whether research or personal data was accessed or taken",
+    "Whether the incident is linked to the NemesIIS flaw",
+    "When services will be fully restored"
+   ],
+   "reassessment_triggers": [
+    "Confirmation of data theft or a ransomware claim",
+    "Attribution to a state actor",
+    "Disruption to fusion research operations"
+   ],
+   "monitoring_actions": [
+    "Monitor UKAEA incident updates and NCSC statements",
+    "Watch ransomware leak sites for a claim",
+    "Advise research and nuclear-sector organisations to check Microsoft and IIS exposure"
+   ],
+   "sources": [
+    {
+     "publisher": "Help Net Security",
+     "title": "Cyber incident disrupts Microsoft services at UK's nuclear fusion research agency",
+     "published": "2026-12-14",
+     "url": "https://www.helpnetsecurity.com/2026/12/14/uk-atomic-energy-authority-cyber-incident-microsoft-services/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "BusinessCloud",
+     "title": "UK's nuclear agency hit by cyber incident",
+     "published": "2026-12-14",
+     "url": "https://businesscloud.co.uk/news/uks-nuclear-agency-hit-by-cyber-incident/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Insurance Journal (Reuters)",
+     "title": "UK Atomic Energy Authority Hit by Cyber Incident",
+     "published": "2026-12-14",
+     "url": "https://www.insurancejournal.com/news/international/2026/12/14/895688.htm",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": "Reuters"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-14T23:38:36Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-14T23:38:36Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0112",
@@ -10748,6 +11476,180 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 7
+  },
+  {
+   "id": "GI-2026-0119",
+   "demo": false,
+   "record_type": "event",
+   "title": "Breach at payments processor APEXX exposes data of about 575,000 Ryanair and Jet2 passengers; Wizz Air reports a separate account breach",
+   "location": "APEXX Global (payment processor) and European airlines",
+   "regions": [
+    "Europe"
+   ],
+   "countries": [
+    "United Kingdom",
+    "Ireland",
+    "Hungary"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-12",
+   "published_at": "2026-12-14T23:38:36Z",
+   "last_verified": "2026-12-14T23:38:36Z",
+   "last_substantive_update": "2026-12-14T23:38:36Z",
+   "trend": "Stable",
+   "summary": "Ryanair and Jet2 said passenger data was exposed after hackers accessed systems at their third-party payment processor APEXX Global. About 500,000 Ryanair customers and 75,000 Jet2 customers are affected; Jet2 says 23 customers also had payment details exposed, while Ryanair says no payment or passport details were taken. Ryanair has stopped processing payments through APEXX. APEXX says it detected a security incident affecting part of its systems that has been contained. Wizz Air separately reported unauthorised access to email addresses and passwords of some customer accounts.",
+   "confirmed_facts": [
+    {
+     "text": "Ryanair and Jet2 said passenger data was compromised after hackers accessed systems at third-party payment processor APEXX Global.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "About 75,000 Jet2 customers were affected and 23 had payment information exposed.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Ryanair said it is not processing payments through APEXX pending resolution of the incident.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "APEXX said it identified a security incident affecting part of its systems and that it was contained.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Wizz Air said an unauthorised third party accessed customers' email addresses and passwords, without payment information being affected.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The breaches together affect more than 575,000 passengers.",
+     "sources": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "About 500,000 Ryanair customers' names, contact details and booking numbers were affected, and no payment or passport details were stolen.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Ryanair (via the Financial Times and ITdaily)"
+    },
+    {
+     "text": "The incident took place in APEXX's systems and had no impact on Ryanair's own IT systems.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Ryanair"
+    },
+    {
+     "text": "An unauthorised third party gained access to the APEXX database around 3 December.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Customer notifications seen by BleepingComputer"
+    },
+    {
+     "text": "The Wizz Air breach is unrelated to APEXX and occurred on 10 December, affecting password hashes of some wizzair.com accounts.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Wizz Air (via The Next Web)"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: a supply-chain breach at a payments provider used by several airlines can expose many more customers than any one carrier, and APEXX has not said how many clients are affected. Stolen names, contact details and booking references are ideal for convincing travel phishing and booking-change fraud during the holiday travel season. Other APEXX customers should check for exposure, and airline customers should be warned about phishing.",
+   "priority_rationale": "MODERATE: a large personal-data breach across several airlines via a shared supplier, but with limited payment-card exposure and no operational disruption.",
+   "unknowns": [
+    "How many other APEXX customers, including other airlines, are affected",
+    "Who carried out the APEXX breach",
+    "How many Wizz Air accounts were affected"
+   ],
+   "reassessment_triggers": [
+    "Other airlines or merchants confirming APEXX exposure",
+    "An extortion group claiming the breach or leaking data",
+    "Evidence of large-scale fraud using the stolen data"
+   ],
+   "monitoring_actions": [
+    "Monitor APEXX and airline statements and data-protection regulator notices",
+    "Warn travellers about booking-related phishing",
+    "Check supplier exposure for organisations using APEXX"
+   ],
+   "sources": [
+    {
+     "publisher": "Fox Business",
+     "title": "Half a million passengers' data potentially breached in cyberattack on budget airliners",
+     "published": "2026-12-12",
+     "url": "https://www.foxbusiness.com/technology/half-million-passengers-data-potentially-breached-cyberattack-budget-airliners",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "ITdaily",
+     "title": "Customer data takes flight: hacks hit Ryanair, Jet2 and Wizz Air",
+     "published": "2026-12-14",
+     "url": "https://itdaily.com/news/security/payment-processor-apexx-hack-ryanair-jet2/",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Insurance Journal (Reuters)",
+     "title": "UK Atomic Energy Authority Hit by Cyber Incident",
+     "published": "2026-12-14",
+     "url": "https://www.insurancejournal.com/news/international/2026/12/14/895688.htm",
+     "type": "news",
+     "accessed": "2026-12-14",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": "Reuters"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-14T23:38:36Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-14T23:38:36Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0114",
