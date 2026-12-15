@@ -315,7 +315,8 @@
      Page workspaces
      ===================================================================== */
   var P = {};
-  var CATS = [["All", "All categories"], ["Military", "Military"], ["Geopolitical", "Geopolitical"], ["Cybersecurity", "Cybersecurity"], ["Critical Infrastructure", "Infrastructure"], ["Humanitarian", "Humanitarian"]];
+  function catOf(c) { return c === "Military" ? "Geopolitical" : c; }
+  var CATS = [["All", "All categories"], ["Geopolitical", "Geopolitical"], ["Cybersecurity", "Cybersecurity"], ["Critical Infrastructure", "Infrastructure"], ["Humanitarian", "Humanitarian"]];
 
   function geoPage(detailed) {
     D.gi().then(function (gi) {
@@ -323,16 +324,16 @@
       if (detailed) FB.appendChild(chips("kind", [["all", "Events and signals"], ["events", "Active events"], ["signals", "Emerging signals"]], "Layer"));
       var all = gi.events.concat(gi.signals);
       function scope() {
-        var cat = ctx.f.cat || "All", kind = ctx.f.kind || "all";
+        var cat = catOf(ctx.f.cat || "All"), kind = ctx.f.kind || "all";
         return all.filter(function (e) {
           if (kind === "events" && gi.signals.indexOf(e) >= 0) return false;
           if (kind === "signals" && gi.events.indexOf(e) >= 0) return false;
-          if (cat !== "All" && e.primary_category !== cat && (e.secondary_categories || []).indexOf(cat) < 0) return false;
+          if (cat !== "All" && catOf(e.primary_category) !== cat && !(e.secondary_categories || []).some(function (c) { return catOf(c) === cat; })) return false;
           var d = ctx.f.d;
           if (d) {
             if (d.k === "pri" && lv(e.priority).t !== d.v) return false;
             if (d.k === "region" && (e.regions || []).indexOf(d.v) < 0) return false;
-            if (d.k === "pcat" && e.primary_category !== d.v) return false;
+            if (d.k === "pcat" && catOf(e.primary_category) !== d.v) return false;
             if (d.k === "ev" && (e.evidence_status || "Unknown") !== d.v) return false;
             if (d.k === "trend" && (e.trend || "Unknown") !== d.v) return false;
             if (d.k === "new" && !within(e.last_substantive_update || e.published_at, 24, new Date(gi.last.generated_at || Date.now()).getTime())) return false;
@@ -408,7 +409,7 @@
         RP.appendChild(sec("Priority distribution", bars(pr, { order: ["Critical", "High", "Moderate", "Low"], cls: function (k) { return { Critical: "crit", High: "high", Moderate: "mod", Low: "low" }[k] || "unk"; }, onClick: function (k) { setDrill("pri", k, k + " priority"); }, active: dv("pri") })));
         RP.appendChild(sec("By region", bars(count(base, function (e) { return e.regions; }), { onClick: function (k) { setDrill("region", k, "Region: " + k); }, active: dv("region") })));
         if (detailed) {
-          RP.appendChild(sec("By category", bars(count(base, function (e) { return e.primary_category; }), { onClick: function (k) { setDrill("pcat", k, "Category: " + k); }, active: dv("pcat") })));
+          RP.appendChild(sec("By category", bars(count(base, function (e) { return catOf(e.primary_category); }), { onClick: function (k) { setDrill("pcat", k, "Category: " + k); }, active: dv("pcat") })));
           RP.appendChild(sec("Evidence confidence", bars(count(base, function (e) { return e.evidence_status || "Unknown"; }), { onClick: function (k) { setDrill("ev", k, "Evidence: " + k); }, active: dv("ev") })));
           RP.appendChild(sec("Escalation trend", bars(count(base, function (e) { return e.trend || "Unknown"; }), { onClick: function (k) { setDrill("trend", k, "Trend: " + k); }, active: dv("trend") })));
         }
