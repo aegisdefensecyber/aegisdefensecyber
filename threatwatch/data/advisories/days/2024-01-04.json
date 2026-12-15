@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-01-04",
-  "count": 7,
+  "count": 9,
   "items": [
     {
       "id": "UBUNTU-CVE-2023-52322",
@@ -68,6 +68,32 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2023:7823",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "golang.org/x/net/http2: avoid quadratic complexity in HPACK decoding",
+      "url": "https://access.redhat.com/errata/RHSA-2023:7823",
+      "released": "2024-01-04T14:41:38Z",
+      "updated": "2026-12-15T00:05:12Z",
+      "cves": [
+        "CVE-2022-41723",
+        "CVE-2023-39325"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.12 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this asynchronous errata update: https://docs.…",
+          "u": "https://access.redhat.com/errata/RHSA-2023:7823"
+        },
+        {
+          "t": "The default stream concurrency limit in golang is 250 streams (requests) per HTTP/2 connection. This value may be adjusted in the golang.org/x/net/http2 package using the Server.MaxConcurrentStreams setting and the ConfigureServer function…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-14"
+    },
+    {
       "id": "UBUNTU-CVE-2023-3726",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -119,6 +145,22 @@
       "sev": "MEDIUM",
       "cvss": 5.3,
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-22051",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CommonMarker versions prior to 0.23.4 are at risk of an integer overflow vulnerability. This vulnerability can result in possibly unauthenticated remote attackers to cause heap memory corruption, potentially leading to …",
+      "released": "2024-01-04T21:15:00Z",
+      "updated": "2026-11-24T10:02:01Z",
+      "cves": [
+        "CVE-2024-22051"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-commonmarker"
+      ],
+      "seen": "2026-12-14"
     }
   ]
 }

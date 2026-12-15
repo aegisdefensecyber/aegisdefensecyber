@@ -1,8 +1,61 @@
 {
   "schemaVersion": 1,
   "date": "2024-02-21",
-  "count": 15,
+  "count": 18,
   "items": [
+    {
+      "id": "RHSA-2024:0930",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:0930",
+      "released": "2024-02-21T00:33:59Z",
+      "updated": "2026-11-27T02:01:45Z",
+      "cves": [
+        "CVE-2021-33655",
+        "CVE-2022-2196",
+        "CVE-2022-3239",
+        "CVE-2022-3625",
+        "CVE-2022-20368",
+        "CVE-2022-23960",
+        "CVE-2022-29581",
+        "CVE-2022-36402",
+        "CVE-2022-38096",
+        "CVE-2022-38457",
+        "CVE-2022-40133",
+        "CVE-2023-1074",
+        "CVE-2023-6546",
+        "CVE-2023-6931",
+        "CVE-2023-30456",
+        "CVE-2023-31084",
+        "CVE-2023-51042",
+        "CVE-2024-1086"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Virtualization 4 Hypervisor for RHEL 8",
+        "Red Hat Enterprise Linux BaseOS EUS (v.8.6)",
+        "Red Hat CodeReady Linux Builder EUS (v.8.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:0930"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "This vulnerability can be mitigated by disabling the nested virtualization feature: ``` # modprobe -r kvm_intel # modprobe kvm_intel nested=0 ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-14"
+    },
     {
       "id": "UBUNTU-CVE-2023-42843",
       "src": "osv_ubuntu",
@@ -388,6 +441,29 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2024-26130",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Starting in version 38.0.0 and prior to version 42.0.4, if `pkcs12.serialize_key_and_certificates` is called with b…",
+      "url": "https://ubuntu.com/security/notices/USN-6673-1",
+      "released": "2024-02-21T17:15:00Z",
+      "updated": "2026-11-24T10:02:08Z",
+      "cves": [
+        "CVE-2024-26130"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-cryptography"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in python-cryptography 41.0.7-4ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-14"
+    },
+    {
       "id": "WID-SEC-W-2024-0457",
       "src": "csaf_certbund",
       "vendor": "Atlassian",
@@ -425,6 +501,22 @@
         "Ubuntu: gitlab"
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26147",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Helm is a package manager for Charts for Kubernetes. Versions prior to 3.14.2 contain an uninitialized variable vulnerability when Helm parses index and plugin yaml files missing expected content. When either an `index.…",
+      "released": "2024-02-21T23:15:00Z",
+      "updated": "2026-11-24T10:02:08Z",
+      "cves": [
+        "CVE-2024-26147"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: helm"
+      ],
+      "seen": "2026-12-14"
     }
   ]
 }
