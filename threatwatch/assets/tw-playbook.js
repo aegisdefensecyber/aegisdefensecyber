@@ -1,9 +1,8 @@
 /* Aegis ThreatWatch — validation playbook builder (browser only; nothing is sent anywhere).
  *
  * The playbook answers one question: is this vulnerability really present and reachable in the analyst's
- * environment? It removes false positives before anyone hunts or patches. Five steps:
- *   1 read the vendor advisory · 2 confirm the installed software · 3 check configuration and exposure ·
- *   4 record the verdict and set urgency · 5 verify remediation.
+ * environment? It removes false positives before anyone hunts or patches. Three steps:
+ *   1 read the vendor advisory · 2 confirm the installed software · 3 check configuration and exposure.
  * Whether the vulnerability was exploited is the threat hunt's question (map.html investigation): indicators
  * of exploitation from curated playbooks are handed to the hunt (model.huntIndicators), not shown as steps.
  *
@@ -23,16 +22,10 @@
      "osquery or the native package manager for host inventory, OpenVAS Community Edition for a second vulnerability scan, Trivy for container images, OSV-Scanner for dependency lockfiles."],
     ["exposure", "3. Check configuration and exposure",
      "Verify that the affected component is running, the required feature is enabled and the service is reachable from the relevant network. For an internet-facing finding, identify whether the observed service is a proxy, load balancer or the affected backend.",
-     "Nmap for port and service identification, curl for ordinary HTTP/TLS checks, and direct configuration or firewall review for prerequisites. Treat remotely detected versions as clues and verify the build on the asset."],
-    ["verdict", "4. Record the verdict and set urgency",
-     "Record the asset, CVE, observed build, applicable prerequisites, reachability, evidence and date, with a verdict: Confirmed, Not affected, Mitigated or Inconclusive. Set priority from business impact, exposure and known exploitation.",
-     "CISA KEV is a public source for known exploitation in the wild. Whether exploitation happened in your environment comes from your own telemetry: that is the threat hunt."],
-    ["verify", "5. Verify remediation",
-     "Confirm the fixed build is running, or that the approved mitigation is in effect, then rerun the original check against the same asset. If a restart or redeploy was required, verify it happened before closing the finding.",
-     "Reuse the same inventory and scan tools as steps 2 and 3, so the before-and-after evidence is comparable."]
+     "Nmap for port and service identification, curl for ordinary HTTP/TLS checks, and direct configuration or firewall review for prerequisites. Treat remotely detected versions as clues and verify the build on the asset."]
   ];
   // curated playbook stages (data schema, scripts/tw/playbooks.py) -> playbook step. "detection" goes to the hunt.
-  var CURATED = { inventory: "installed", configuration: "exposure", exposure: "exposure", mitigation: "verify", verification: "verify" };
+  var CURATED = { inventory: "installed", configuration: "exposure", exposure: "exposure" };   // mitigation / verification: not playbook steps
   var PLATFORM = { linux: "Linux shell", windows: "PowerShell", macos: "macOS shell", kubernetes: "kubectl", container: "Docker",
     "appliance-cli": "Appliance CLI", "web-ui": "Admin UI", network: "From a scanning host", osquery: "osquery", scanner: "Vulnerability scanner",
     dependency: "Project directory" };
@@ -78,10 +71,11 @@
       if (!groups[key]) { groups[key] = { product: p, vendor: a.vendor, name: p ? p.label : (a.vendor + " " + a.product).replace(/_/g, " "), ranges: [], part: a.part, sample: a }; order.push(key); }
       if (groups[key].ranges.indexOf(a.versions) < 0) groups[key].ranges.push(a.versions);
     });
-    var steps = { advisory: [], installed: [], exposure: [], verdict: [], verify: [] }, huntIndicators = [];
+    var steps = { advisory: [], installed: [], exposure: [] }, huntIndicators = [];
     if (curated) curated.steps.forEach(function (s) {
       if (s.stage === "detection") { huntIndicators.push(Object.assign({ source: "curated" }, s)); return; }
-      var to = CURATED[s.stage] || "exposure";
+      var to = CURATED[s.stage];
+      if (!to) return;
       steps[to].push(Object.assign({ source: "curated", origStage: s.stage }, s, { stage: to }));
     });
 
@@ -110,11 +104,9 @@
       steps.exposure.push({ stage: "exposure", platform: d.method === "nuclei" || d.method === "nmap-nse" ? "network" : (d.platform || "network"),
         invasiveness: d.invasiveness || "safe-probe", title: "Remote vulnerability check: " + ({ nuclei: "Nuclei template", "nmap-nse": "Nmap NSE script" }[d.method] || "check") + " — " + (d.name || d.id || ""),
         cmd: cmd, url: d.url, source: d.method, reviewStatus: d.reviewStatus, outOfBand: d.outOfBand,
-        positive: "A remote signal that the service may be vulnerable. It is a clue, not a verdict: confirm with the installed build (step 2) and the prerequisites before recording Confirmed.",
+        positive: "A remote signal that the service may be vulnerable. It is a clue, not proof: confirm with the installed build (step 2) and the prerequisites.",
         negative: "No result does not prove the system is safe (checks can miss backports, non-default paths and WAF-filtered paths)." });
     });
-
-    verifySteps(r, order.map(function (k) { return groups[k]; }), steps);
 
     return { cve: r.cve, record: r, curated: curated, steps: steps, others: others, huntIndicators: huntIndicators, groups: order.map(function (k) { return groups[k]; }) };
   }
@@ -151,7 +143,7 @@
       positive: "Compare the build (and, on Windows, the installed update) with the fixed build in the advisory.", negative: "Build not reported: read it from the OS directly (step 2 native commands)." });
     steps.installed.push({ stage: "installed", platform: "scanner", invasiveness: "safe-probe", source: "tool", tool: "OpenVAS",
       title: "Second opinion: authenticated scan with OpenVAS Community Edition", cmd: "Run an authenticated (credentialed) scan of the asset in Greenbone OpenVAS Community Edition, then filter the results by " + cve + ".",
-      positive: "Both scanners agree and the build matches the advisory: strong evidence for Confirmed.",
+      positive: "Both scanners agree and the build matches the advisory: strong evidence the vulnerability is present.",
       negative: "The scanners disagree: rely on the installed build from the asset itself and record why." });
     if (apps.length) steps.installed.push({ stage: "installed", platform: "container", invasiveness: "passive", source: "tool", tool: "Trivy",
       title: "Container image: deployed digest and vulnerable package (Trivy)",
@@ -161,7 +153,7 @@
     if (apps.length) steps.installed.push({ stage: "installed", platform: "dependency", invasiveness: "passive", source: "tool", tool: "OSV-Scanner",
       title: "Application dependency: version in the lockfile of the deployed release (OSV-Scanner)",
       cmd: "osv-scanner scan source --format json -r . | jq '.results[].packages[] | select(any(.vulnerabilities[]?; .id==\"" + cve + "\" or ((.aliases // []) | index(\"" + cve + "\")))) | .package'",
-      positive: "The lockfile of the release that is deployed pins a vulnerable version: confirm the code path is used before recording Confirmed.",
+      positive: "The lockfile of the release that is deployed pins a vulnerable version: confirm the vulnerable code path is used.",
       negative: "Not in this lockfile. Check the artifact that is actually deployed (it may come from another branch or build)." });
     steps.exposure.push({ stage: "exposure", platform: "network", invasiveness: "safe-probe", source: "tool", tool: "Nmap",
       title: "Which ports and services answer (Nmap service detection)", cmd: "nmap -Pn -sV --version-intensity 5 {host}",
@@ -174,46 +166,9 @@
       negative: "Headers name another product (proxy, CDN, WAF): the finding may belong to the backend behind it, so check that asset directly." });
   }
 
-  function verifySteps(r, groups, steps) {
-    var kinds = { win: false, kernel: false, appliance: false, app: null };
-    groups.forEach(function (g) {
-      var pr = String(g.sample.product);
-      if (/windows/.test(pr)) kinds.win = true;
-      else if (/linux_kernel|^kernel$/.test(pr)) kinds.kernel = true;
-      else if (g.product && g.product.checks.length && g.product.checks.every(function (c) { return /^(appliance-cli|web-ui|network)$/.test(c.platform); })) kinds.appliance = true;
-      else if (g.part !== "h" && !kinds.app) kinds.app = token(pr);
-    });
-    steps.verify.push({ stage: "verify", platform: "linux", invasiveness: "passive", source: "generic",
-      title: "Rerun the step 2 and step 3 checks on the same asset", cmd: "# Rerun the exact step 2 inventory and step 3 exposure commands against the same asset and keep both outputs.",
-      positive: "The fixed build (or the mitigation) is reported, from the same check as before.", negative: "The old build is still reported, so the fix is not effective yet." });
-    if (kinds.app) {
-      var t = kinds.app, pat = "[" + t.charAt(0) + "]" + t.slice(1);
-      steps.verify.push({ stage: "verify", platform: "linux", invasiveness: "passive", source: "generic",
-        title: "Restart happened: process start time is after the patch (Linux)", cmd: "ps -eo pid,lstart,args | grep -i '" + pat + "'",
-        positive: "Every process started after the update was installed.", negative: "A process started before the update is still running the old code: restart it, then recheck." });
-      steps.verify.push({ stage: "verify", platform: "kubernetes", invasiveness: "passive", source: "generic",
-        title: "Redeploy happened: running pods use the fixed image digest", cmd: "kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}/{.metadata.name}{\"\\t\"}{.status.containerStatuses[*].imageID}{\"\\n\"}{end}' | grep -i '" + t + "'",
-        positive: "Every pod runs the fixed digest.", negative: "Some pods still run the old digest: roll them out again." });
-    }
-    if (kinds.kernel) steps.verify.push({ stage: "verify", platform: "linux", invasiveness: "passive", source: "generic",
-      title: "Rebooted into the fixed kernel (Linux)", cmd: "uname -r; ls -1 /boot/vmlinuz-* 2>/dev/null | tail -3; [ -f /var/run/reboot-required ] && echo 'REBOOT REQUIRED'; command -v needs-restarting >/dev/null && needs-restarting -r",
-      positive: "The running kernel (uname -r) is the fixed one and no reboot is pending.", negative: "The fixed kernel is installed but not running: reboot, then recheck." });
-    if (kinds.win || (!kinds.app && !kinds.kernel && !kinds.appliance)) steps.verify.push({ stage: "verify", platform: "windows", invasiveness: "passive", source: "generic",
-      title: "Update installed and host restarted since (Windows)", cmd: "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5 HotFixID,InstalledOn; (Get-CimInstance Win32_OperatingSystem).LastBootUpTime",
-      positive: "The security update is installed and the last boot is after it.", negative: "No restart since the update: schedule one before closing the finding." });
-    if (kinds.appliance) steps.verify.push({ stage: "verify", platform: "appliance-cli", invasiveness: "passive", source: "generic",
-      title: "Running software version after the upgrade and reboot (appliance)", cmd: "Rerun the step 2 version command on every unit, including HA peers and standby members: a pair upgraded on one side only is still exposed.",
-      positive: "Every unit reports the fixed release.", negative: "A unit still reports the old release (often the passive HA peer): upgrade it." });
-  }
-
   function fill(cmd, target) {
     var t = (target || "").trim(), host = t.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "");
     return cmd.replace(/\{target\}/g, t ? "'" + t + "'" : "TARGET").replace(/\{host\}/g, host || "HOST");
-  }
-
-  /* Verdict guide: [verdict, when, next]. From TWVerdict when loaded (tw-verdict.js). */
-  function verdicts() {
-    return (window.TWVerdict ? window.TWVerdict.VERDICTS : []).map(function (v) { return [v[1], v[2], v[3]]; });
   }
 
   /* ---------- exports ---------- */
@@ -246,13 +201,6 @@
             "- Affected product and edition: ____________", "- Vulnerable builds: ____________  Fixed build / package release: ____________", "- Prerequisites (feature, protocol, role): ____________", "");
           return;
         }
-        if (s[0] === "verdict") {
-          L.push("| Asset | Observed build | Prerequisites present | Reachability | Business impact | Verdict | Urgency | Date |", "|---|---|---|---|---|---|---|---|",
-            "|  |  |  |  |  |  |  |  |", "", "Evidence: ____________________", "", "| Verdict | When | Next |", "|---|---|---|");
-          verdicts().forEach(function (d) { L.push("| " + d.join(" | ") + " |"); });
-          L.push("", "Known exploitation: " + (r.kev ? "CISA KEV, added " + (r.kev.dateAdded || "date unknown") : "not in CISA KEV") + ". Confirmed, Mitigated or Inconclusive: continue in the AEGIS Threat Hunt to check your own telemetry for exploitation.", "");
-          return;
-        }
         if (!list.length) { L.push("No step for this stage. Check the vendor advisory.", ""); return; }
         list.forEach(function (st) {
           L.push("- [ ] **" + st.title + "** (" + (PLATFORM[st.platform] || st.platform) + ", " + st.invasiveness + ")", "",
@@ -262,10 +210,11 @@
       });
       if (m.curated && m.curated.mitigations) { L.push("### Mitigations"); m.curated.mitigations.forEach(function (x) { L.push("- " + x); }); L.push(""); }
       if (m.huntIndicators && m.huntIndicators.length) {
-        L.push("### Exploitation indicators (for the threat hunt)", "", "_These answer a different question (were we exploited?) and belong to the hunt, after the verdict._", "");
+        L.push("### Exploitation indicators (for the threat hunt)", "", "_These answer a different question (were we exploited?) and belong to the hunt._", "");
         m.huntIndicators.forEach(function (st) { L.push("- **" + st.title + "**", "", "```bash", fill(st.cmd, opts.target), "```", ""); });
       }
-      L.push("Final verdict: ____________  Recorded by: ____________  Date: ____________", "");
+      L.push("### Next: the threat hunt", "", "Present and reachable: hunt your own telemetry for exploitation in the AEGIS Threat Hunt" + (r.kev ? " (CISA KEV lists " + r.cve + " as exploited in the wild)" : "") + ". Not affected: close the finding with the evidence above.", "",
+        "Result: ____________  Checked by: ____________  Date: ____________", "");
       var srcs = (m.curated ? m.curated.sources : []).concat(["https://nvd.nist.gov/vuln/detail/" + r.cve]);
       L.push("Sources: " + srcs.filter(function (u, i) { return srcs.indexOf(u) === i; }).join(" · "), "");
     });
@@ -308,7 +257,7 @@
       "");
     models.forEach(function (m) {
       L.push("echo; echo \"################ " + m.cve + " ################\"");
-      ["installed", "exposure", "verify"].forEach(function (stage) {
+      ["installed", "exposure"].forEach(function (stage) {
         m.steps[stage].filter(function (s) { return s.platform === "linux" && s.invasiveness === "passive" && s.source !== "tool" && !/\{(host|target)\}/.test(s.cmd) && s.cmd.charAt(0) !== "#"; })
           .forEach(function (s) {
             n++;
@@ -333,7 +282,7 @@
       "Start-Transcript -Path $Out | Out-Null");
     models.forEach(function (m) {
       L.push("Write-Host \"`n################ " + m.cve + " ################\"");
-      ["installed", "exposure", "verify"].forEach(function (stage) {
+      ["installed", "exposure"].forEach(function (stage) {
         m.steps[stage].filter(function (s) { return s.platform === "windows" && s.invasiveness === "passive" && s.source !== "tool" && s.cmd.charAt(0) !== "#"; }).forEach(function (s) {
           any = true;
           L.push("Write-Host \"`n--- [" + stage + "] " + s.title.replace(/["`$]/g, "") + "\"", "try { " + s.cmd + " | Out-String | Write-Host } catch { Write-Host \"  (failed: $($_.Exception.Message))\" }");
@@ -361,5 +310,5 @@
     return any ? L.join("\r\n") + "\r\n" : null;
   }
 
-  window.TWPlaybook = { build: build, fill: fill, md: md, bash: bash, ps1: ps1, STAGES: STAGES, PLATFORM: PLATFORM, verdicts: verdicts };
+  window.TWPlaybook = { build: build, fill: fill, md: md, bash: bash, ps1: ps1, STAGES: STAGES, PLATFORM: PLATFORM };
 })();
