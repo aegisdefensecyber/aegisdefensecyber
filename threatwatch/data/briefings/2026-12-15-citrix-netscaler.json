@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "HIGH",
+  "title": "Public PoC listed for NetScaler Console privilege-escalation CVE-2026-141123; fix is 14.1-74.36 - Threat Intelligence Update",
+  "headline": "A public GitHub proof of concept appeared on 2026-12-15 for NetScaler Console CVE-2026-141123, an injection flaw that lets a low-privileged user with access to the Console IP escalate to root. Citrix fixed it in NetScaler Console 14.1-74.36 on 2026-12-10 and makes no exploitation statement. Upgrade Console now.",
+  "summary": "Citrix bulletin CTX697402 (initial publication 2026-12-10, Critical) covers CVE-2026-141122 (memory overflows, no privileges needed, possible remote code execution) and CVE-2026-141123 (injection, low privileges, escalation to root), both CVSS 4.0 9.4 with adjacent-network attack vector and 'Access to NetScaler Console IP' as the precondition. Affected: NetScaler Console 14.1 before 14.1-74.36; fixed in 14.1-74.36 and later. The bulletin lists no mitigation and gives no separate fixed line for NetScaler Console Agent. At 2026-12-15 12:09 UTC AEGIS listed a GitHub repository (dinosn/CVE-2026-141123, updated 2026-12-15) described as a PoC for NetScaler Console/Agent event-command injection. No exploitation is reported by Citrix or in secondary reporting.",
+  "changes": [
+    "2026-12-15 12:09 UTC: high event 3cd373e6cad2, first public exploit reference for CVE-2026-141123 (GitHub dinosn/CVE-2026-141123, updated 2026-12-15).",
+    "2026-12-10: Citrix CTX697402 initial publication (fix 14.1-74.36)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-141123, CVSS 4.0 9.4 (Citrix CTX697402; AEGIS record lastModified 2026-12-11). Related CVE-2026-141122, CVSS 4.0 9.4."
+    ],
+    [
+      "Attack vector / authentication",
+      "Adjacent network, low privileges, no user interaction; requires access to the NetScaler Console IP (Citrix)."
+    ],
+    [
+      "Potential impact",
+      "Escalation to root on NetScaler Console, the management plane for NetScaler ADC fleets (Citrix)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. Citrix's bulletin makes no exploitation statement; SecurityOnline (2026-12-14 update) says none confirmed."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub dinosn/CVE-2026-141123 listed 2026-12-15 (AEGIS; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data (catalog not opened this run). VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0166, 77.9th percentile (AEGIS EPSS file 2026-12-14; unchanged from 2026-12-12)."
+    ],
+    [
+      "Patch availability / priority",
+      "NetScaler Console 14.1-74.36 and later (Citrix). Agent fixed version not stated by the vendor. Priority: high, within days."
+    ]
+  ],
+  "affected": [
+    [
+      "NetScaler Console (formerly ADM) 14.1 before 14.1-74.36",
+      "Root compromise of the system that manages NetScaler ADC and Gateway appliances"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade NetScaler Console to 14.1-74.36 or later.",
+      "Within 72 hours (recommended AEGIS target)"
+    ],
+    [
+      "P2",
+      "Restrict access to the Console management IP to administrator networks and review low-privileged Console accounts.",
+      "Within 72 hours (recommended AEGIS target)"
+    ],
+    [
+      "P2",
+      "Ask Citrix support for the fixed NetScaler Console Agent build.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CTX697402 initial publication 2026-12-10; no revision seen"
+    ],
+    [
+      "Release date",
+      "2026-12-10"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "Console Agent fixed version not stated"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC listed 2026-12-15; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC repository was not reviewed. The Citrix bulletin was read from a stored copy dated 2026-12-14. CISA KEV was not opened; KEV status comes from AEGIS data.",
+  "judgment": "Confirmed: a critical Console privilege-escalation flaw with a vendor fix since 2026-12-10, and now a public PoC. Not reported: any exploitation. The adjacent-network and low-privilege preconditions limit exposure, but NetScaler management planes are a frequent target, so patch promptly.",
+  "sources": [
+    {
+      "title": "Citrix CTX697402: NetScaler Console Security Bulletin for CVE-2026-141122 and CVE-2026-141123",
+      "url": "https://support.citrix.com/external/article/CTX697402/"
+    },
+    {
+      "title": "SecurityOnline: Citrix NetScaler security update (2026-12-10, updated 2026-12-14)",
+      "url": "https://securityonline.info/citrix-netscaler-security-update-cve-2026-141122/"
+    },
+    {
+      "title": "Rescana: Citrix NetScaler Console CTX697402 flaws (2026-12-11)",
+      "url": "https://www.rescana.com/post/citrix-netscaler-console-ctx697402-flaws-could-let-attackers-run-code-or-gain-root-update-now"
+    },
+    {
+      "title": "GitHub: dinosn/CVE-2026-141123 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/dinosn/CVE-2026-141123"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141123",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141123"
+    }
+  ],
+  "alertIds": [
+    "3cd373e6cad2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "openSUSE advisory for KEV-listed Brotli decoder flaw CVE-2026-111497 - Threat Intelligence Update",
+  "headline": "AEGIS logged openSUSE-SU-2026:12827-1 (High, six CVEs) covering Brotli decoder CVE-2026-111497, which CISA has listed as exploited since 2026-10-27. Update brotli and dependent packages on SUSE and openSUSE systems; SUSE lists openSUSE Leap 16.0 and 16.1 brotli as still affected.",
+  "summary": "CVE-2026-111497 is a buffer overflow in the Brotli decoder (1.0.3 through 1.2.0) that a remote unauthenticated attacker can trigger with a crafted compressed stream, causing denial of service, memory disclosure or possibly code execution; upstream fixes are 1.0.10, 1.1.1 and 1.2.1. It was added to CISA KEV on 2026-10-27 (briefed by AEGIS on 2026-12-09, citing reporting of exploitation mainly through Node.js and .NET). AEGIS raised advisory events at 2026-12-13 14:40 UTC and again at 2026-12-14 00:08 UTC for openSUSE-SU-2026:12827-1 (released 2026-12-12 per AEGIS, severity High, six CVEs). SUSE's CVE page rates the flaw important (SUSE CVSS 3.1 8.1), shows brotli Released for SLES 15 SP7, 16.0 and 16.1, and Affected for openSUSE Leap 16.0 and 16.1.",
+  "changes": [
+    "2026-12-13 14:40 UTC and 2026-12-14 00:08 UTC: high events 88ce6c1753cb and babce2f2d7f2 for openSUSE-SU-2026:12827-1 (same advisory raised twice).",
+    "2026-12-09: AEGIS CVE record lastModified (NVD Analyzed)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-111497, CVSS 4.0 9.2 (Google CNA; AEGIS record lastModified 2026-12-09). SUSE CVSS 3.1 8.1, rating important."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via a crafted Brotli stream reaching a decoder (CVE record)."
+    ],
+    [
+      "Potential impact",
+      "Denial of service, memory disclosure or possible code execution in any service decoding untrusted Brotli data."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV and ENISA EUVD flag exploitation (2026-10-27), mainly via Node.js and .NET per earlier reporting. No SUSE-specific exploitation reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for SUSE or openSUSE systems in sources read."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: public PoCs and scanners listed in AEGIS since 2026-10-25 (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-10-27, due 2026-11-10 (AEGIS KEV data). VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.99987, 99.99th percentile (AEGIS EPSS file 2026-12-14)."
+    ],
+    [
+      "Patch availability / priority",
+      "Upstream 1.0.10, 1.1.1, 1.2.1. SUSE: brotli Released for SLES 15 SP7, 16.0, 16.1; openSUSE Leap 16.0/16.1 Affected (SUSE CVE page). Package versions in openSUSE-SU-2026:12827-1 not verified. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "SUSE Linux Enterprise and openSUSE systems with brotli libraries",
+      "Remote memory corruption in services that decode untrusted Brotli data"
+    ],
+    [
+      "Node.js and .NET applications bundling vulnerable Brotli",
+      "Exploitation path reported in the AEGIS 2026-12-09 briefing"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Apply SUSE/openSUSE brotli updates and restart services that link libbrotlidec; track Leap 16.x until fixed.",
+      "Within 72 hours (recommended AEGIS target; KEV due date 2026-11-10 has passed for federal agencies)"
+    ],
+    [
+      "P2",
+      "Inventory Node.js and .NET runtimes and container images bundling Brotli 1.0.3-1.2.0 and update them.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "openSUSE-SU-2026:12827-1 new in AEGIS 2026-12-13"
+    ],
+    [
+      "Release date",
+      "2026-12-12 (AEGIS advisory date)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "openSUSE Leap 16.0/16.1 still Affected per SUSE"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "Already listed 2026-10-27"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The SUSE CVE page was read only in part; openSUSE-SU-2026:12827-1 itself was not found in the verbatim text read, so its package versions and other five CVEs are not verified. The CISA KEV page was not opened; KEV dates come from AEGIS.",
+  "judgment": "Confirmed: CVE-2026-111497 is on CISA KEV and SUSE has released fixes for its enterprise products. The new alert is a distribution package advisory, not new exploitation. Systems still running vulnerable Brotli should be updated promptly.",
+  "sources": [
+    {
+      "title": "SUSE: CVE-2026-111497",
+      "url": "https://www.suse.com/security/cve/CVE-2026-111497/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (not opened this run; KEV dates via AEGIS KEV data)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-111497",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-111497"
+    }
+  ],
+  "alertIds": [
+    "88ce6c1753cb",
+    "babce2f2d7f2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "unix-bsd",
+  "watchName": "UNIX & BSD",
+  "priority": "ROUTINE",
+  "title": "PoC harness listed for OpenSSH client use-after-free CVE-2026-60002, fixed in 10.4 in July - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert on 2026-12-15 for OpenSSH CVE-2026-60002, a client-side use-after-free when a server changes its host key during re-exchange. OpenSSH fixed it in 10.4 on 2026-07-06; EPSS is 0.004. Make sure ssh clients are at 10.4 or a patched distribution build.",
+  "summary": "OpenSSH 10.4 release notes (2026-07-06) list: 'fix a possible client-side use-after-free if the server changes its host key during a key reexchange', reported by Zhenpeng (Leo) Lin of Depthfirst. Only the ssh client is affected; an attacker must control or impersonate a server the client connects to. NVD scores it CVSS 3.1 9.4 (per the AEGIS record) with a network, no-interaction vector. The GitHub repository listed by AEGIS (PedroAugOliveira/CVE-2026-60002, updated 2026-11-30) describes itself as a reference PoC harness, not maintained; it entered the AEGIS watch state in the 2026-12-15 12:09 UTC build. No exploitation is reported.",
+  "changes": [
+    "2026-12-15 12:09 UTC: high event d84794c0433d, first public exploit reference for CVE-2026-60002 (GitHub repository updated 2026-11-30; newly in watch state)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-60002, CVSS 3.1 9.4 (NVD; AEGIS record lastModified 2026-10-25). OpenSSH gives no severity."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires the victim's ssh client to connect to a malicious or compromised server."
+    ],
+    [
+      "Potential impact",
+      "Client process memory corruption; code execution on the client not demonstrated in sources read."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub PedroAugOliveira/CVE-2026-60002, a reference harness (AEGIS; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0045, 40.8th percentile (AEGIS EPSS file 2026-12-14; unchanged from 2026-12-12)."
+    ],
+    [
+      "Patch availability / priority",
+      "OpenSSH 10.4 / 10.4p1 (2026-07-06); distribution backports vary. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "OpenSSH ssh client before 10.4 (UNIX, BSD, Linux, macOS)",
+      "Admin or automation hosts connecting to untrusted servers"
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm ssh clients on admin workstations and automation hosts are 10.4 or a patched vendor build.",
+      "Within 30 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-07-06"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None new"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC repository was not reviewed. The CVE ID does not appear in the release-notes text read; the match is by description. Vendor (OS) backport status was not checked.",
+  "judgment": "Confirmed: a client-side flaw fixed five months ago. The alert reflects a PoC listing entering AEGIS's watch state, not new attacker activity. The precondition of a malicious server keeps practical risk low.",
+  "sources": [
+    {
+      "title": "OpenSSH 10.4 release notes (2026-07-06)",
+      "url": "https://www.openssh.org/releasenotes.html#10.4p1"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-60002",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-60002"
+    }
+  ],
+  "alertIds": [
+    "d84794c0433d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

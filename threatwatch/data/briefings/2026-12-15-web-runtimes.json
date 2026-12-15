@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "PoC listed for Apache CXF JMS deserialization CVE-2026-135912; upgrade to 4.2.5, 4.1.10 or 3.6.14 - Threat Intelligence Update",
+  "headline": "A public PoC was listed on 2026-12-15 for Apache CXF CVE-2026-135912, where JMS StreamMessages are deserialized before security interceptors run, which may allow code execution with a suitable gadget chain. Apache fixed it in 4.2.5, 4.1.10 and 3.6.14 on 2026-12-11. An OpenSSH client PoC alert also matched this watch.",
+  "summary": "Apache's advisory (oss-security, 2026-12-11, severity important) says CXF's JMS transport always read inbound StreamMessages with readObject(), so an attacker who can publish to a destination consumed by a CXF JMS endpoint or client can trigger Java deserialization even with allowObjectMessages disabled, before CXF security interceptors run. Exposure requires a JMS provider whose StreamMessage decodes serialized objects, such as the RabbitMQ JMS client in its default configuration. Affected: 4.2.0 before 4.2.5, 4.0.0 before 4.1.10, and before 3.6.14. The CNA scores it CVSS 3.1 9.8. AEGIS listed GitHub CaptainAI-Labs/CVE-2026-135912 at 2026-12-15 12:09 UTC. The second alert, OpenSSH client CVE-2026-60002 (fixed in 10.4, July 2026), is covered in today's UNIX & BSD briefing.",
+  "changes": [
+    "2026-12-15 12:09 UTC: high event e4eb5fd0c492, first public exploit reference for CVE-2026-135912 (GitHub CaptainAI-Labs/CVE-2026-135912).",
+    "2026-12-15 12:09 UTC: high event dc0312fe8929, PoC listing for OpenSSH CVE-2026-60002 (see unix-bsd briefing).",
+    "2026-12-14: CVE-2026-135912 published to the CVE list; AEGIS record lastModified 2026-12-15."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-135912, CVSS 3.1 9.8 (CNA; AEGIS record lastModified 2026-12-15); Apache rates it important. CVE-2026-60002 CVSS 9.4 (NVD)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; attacker must be able to publish messages to a JMS destination a CXF endpoint consumes (Apache)."
+    ],
+    [
+      "Potential impact",
+      "Java deserialization leading to remote code execution if a usable gadget chain is on the classpath (Apache)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub CaptainAI-Labs/CVE-2026-135912 (AEGIS 2026-12-15; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet for CVE-2026-135912 (EPSS file 2026-12-14). CVE-2026-60002 0.0045."
+    ],
+    [
+      "Patch availability / priority",
+      "Apache CXF 4.2.5, 4.1.10 and 3.6.14 (Apache, 2026-12-11). Priority: elevated where CXF JMS transport uses RabbitMQ JMS or similar providers."
+    ]
+  ],
+  "affected": [
+    [
+      "Java services using Apache CXF JMS transport with a provider that decodes serialized objects in StreamMessage (e.g. RabbitMQ JMS client default)",
+      "Remote code execution by anyone able to publish to the queue"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Inventory Apache CXF versions and JMS transport use; upgrade to 4.2.5, 4.1.10 or 3.6.14.",
+      "Within 14 days (recommended AEGIS target; sooner if queues accept messages from untrusted parties)"
+    ],
+    [
+      "P2",
+      "Restrict who can publish to JMS destinations consumed by CXF endpoints.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-11"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC 2026-12-15; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The lists.apache.org thread could not be rendered; the advisory text was read from the oss-security copy. The PoC repository was not reviewed. Whether a gadget chain is present depends on each application's classpath.",
+  "judgment": "Confirmed: a fixed CXF deserialization flaw with strong preconditions (queue publish access and a permissive JMS provider). A PoC now exists but no exploitation is reported. Prioritise CXF services on shared or externally reachable message brokers.",
+  "sources": [
+    {
+      "title": "oss-security: CVE-2026-135912 Apache CXF JMS StreamMessage deserialization (2026-12-11)",
+      "url": "https://openwall.com/lists/oss-security/2026/12/11/21"
+    },
+    {
+      "title": "GitHub: CaptainAI-Labs/CVE-2026-135912 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/CaptainAI-Labs/CVE-2026-135912"
+    },
+    {
+      "title": "OpenSSH 10.4 release notes (2026-07-06)",
+      "url": "https://www.openssh.org/releasenotes.html#10.4p1"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-135912",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-135912"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-60002",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-60002"
+    }
+  ],
+  "alertIds": [
+    "e4eb5fd0c492",
+    "dc0312fe8929"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

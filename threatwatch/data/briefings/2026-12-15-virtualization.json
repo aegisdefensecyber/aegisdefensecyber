@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "ELEVATED",
+  "title": "Public PoC for Incus cluster authentication bypass CVE-2026-150683; upgrade to 7.7.0 - Threat Intelligence Update",
+  "headline": "A public GitHub PoC was listed on 2026-12-13 for Incus CVE-2026-150683, which lets a restricted TLS certificate holder impersonate an administrator through forwarded cluster request headers and gain unrestricted access. It is fixed in Incus 7.7.0. Upgrade Incus clusters and review restricted client certificates.",
+  "summary": "Per the CVE record (VulnCheck CNA, published 2026-12-12, CVSS 4.0 9.4), Incus before 7.7.0 trusts X-Incus-forwarded-* headers on forwarded cluster requests, so a restricted certificate holder can claim local administrator identity on another cluster member. The upstream GitHub advisory referenced by the record, GHSA-9m5m-cr24-m367 (published 2026-11-27, Critical, CVSS 3.1 9.9), covers restricted and revoked TLS clients gaining unrestricted access through certificate trust handling, affected below v7.7.0, patched in v7.7.0, with no complete workaround. AEGIS listed GitHub googlesky/CVE-2026-150683 (lab and PoC) at 2026-12-13 14:49 UTC. No exploitation is reported.",
+  "changes": [
+    "2026-12-13 14:49 UTC: high event 3f2ebd975777, first public exploit reference for CVE-2026-150683 (GitHub googlesky/CVE-2026-150683).",
+    "2026-12-12: CVE published; AEGIS record lastModified 2026-12-14."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-150683, CVSS 4.0 9.4 (VulnCheck CNA; AEGIS record lastModified 2026-12-14). Upstream GHSA-9m5m-cr24-m367 rates Critical, CVSS 3.1 9.9."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires a restricted Incus TLS client certificate (low privileges)."
+    ],
+    [
+      "Potential impact",
+      "Unrestricted cluster access: control of all instances and the hosts' Incus daemons."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub googlesky/CVE-2026-150683 with lab (AEGIS 2026-12-13; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00575, 49.1st percentile (AEGIS EPSS file 2026-12-14)."
+    ],
+    [
+      "Patch availability / priority",
+      "Incus 7.7.0 (GHSA-9m5m-cr24-m367). Priority: elevated for multi-tenant or clustered Incus."
+    ]
+  ],
+  "affected": [
+    [
+      "Incus clusters before 7.7.0 with restricted (project-limited) client certificates",
+      "Tenant or delegated user escalating to full cluster administrator"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Incus to 7.7.0 or later on all cluster members.",
+      "Within 14 days (recommended AEGIS target; sooner for multi-tenant clusters)"
+    ],
+    [
+      "P2",
+      "Review and revoke unneeded restricted client certificates.",
+      "Within 14 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-9m5m-cr24-m367 published 2026-11-27; read from a copy of that date"
+    ],
+    [
+      "Release date",
+      "Incus 7.7.0 (date not verified)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC 2026-12-13; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The GHSA copy read (dated 2026-11-27) said 'No known CVE' and describes certificate trust handling broadly; the forwarded-header detail comes from the CVE record in AEGIS (VulnCheck CNA); VulnCheck's page was not opened, so the GHSA may cover several related issues. The PoC repository was not reviewed.",
+  "judgment": "Confirmed: a critical Incus authorization flaw fixed in 7.7.0, now with a public PoC. Not reported: exploitation. Risk concentrates in clusters that hand restricted certificates to less-trusted users.",
+  "sources": [
+    {
+      "title": "Incus GitHub advisory GHSA-9m5m-cr24-m367",
+      "url": "https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367"
+    },
+    {
+      "title": "GitHub: googlesky/CVE-2026-150683 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/googlesky/CVE-2026-150683"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-150683",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-150683"
+    }
+  ],
+  "alertIds": [
+    "3f2ebd975777"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

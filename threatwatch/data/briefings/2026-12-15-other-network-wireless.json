@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "HIGH",
+  "title": "Unauthenticated root command injection in end-of-life D-Link DIR-820LW gets EPSS 0.10; no fix expected - Threat Intelligence Update",
+  "headline": "New CVE-2026-151073 lets an unauthenticated attacker run commands as root on D-Link DIR-820LW routers (firmware through 1.01ALB12); AEGIS's first EPSS score is 0.10 (top 4%). D-Link ended support for the DIR-820L/LW in 2017 and recommends retiring it. A second new flaw, CVE-2026-150724, affects the D-Link E15 extender. Replace DIR-820LW units.",
+  "summary": "VulnCheck published CVE-2026-151073 on 2026-12-13 (CVSS 4.0 9.3): OS command injection in the ncc2 mydlink dispatcher through the api_page parameter with api_name=login, run as root without authentication. No fix status is given. D-Link's SAP10264 notice lists DIR-820L/LW as end of support since 2017-11-01, says firmware development has ceased and recommends retiring the product; that notice predates and does not name this CVE. CVE-2026-150724 (VulDB, CVSS 4.0 8.5, published 2026-12-13) is a command injection through the NTPServer field in D-Link E15 firmware 1.20; the researcher's report says it needs an authenticated admin session but notes factory units have an empty admin password, includes a request template, and says execution could not be observed in emulation. Both CVEs first received EPSS scores in the 2026-12-14 file. No exploitation is reported for either.",
+  "changes": [
+    "2026-12-15 00:17 UTC: high event 40f0a52b3468, EPSS 0.1015 (95.9th percentile) for CVE-2026-151073, first score (AEGIS EPSS 2026-12-14).",
+    "2026-12-15 00:17 UTC: high event 070cca18c7a6, EPSS 0.036 (90.1st percentile) for CVE-2026-150724, first score.",
+    "2026-12-13: both CVEs published (VulnCheck and VulDB CNAs)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151073 CVSS 4.0 9.3 (VulnCheck CNA). CVE-2026-150724 CVSS 4.0 8.5 (VulDB CNA). AEGIS records lastModified 2026-12-13."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-151073: network, unauthenticated. CVE-2026-150724: network, admin privileges (CNA), but blank default admin password on factory units per researcher."
+    ],
+    [
+      "Potential impact",
+      "Root command execution and full router takeover (DIR-820LW); command execution on the E15 extender."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-150724: researcher report includes a request template (unverified execution). CVE-2026-151073: technical write-up referenced by VulnCheck; not listed as PoC in AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-151073 0.1015, 95.9th percentile; CVE-2026-150724 0.036, 90.1st percentile (AEGIS EPSS file 2026-12-14, first scores)."
+    ],
+    [
+      "Patch availability / priority",
+      "DIR-820LW: no fix; product end of life (D-Link SAP10264). E15: fixed version not stated by the vendor. Priority: replace exposed DIR-820LW units."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link DIR-820LW rev A1, firmware through 1.01ALB12 (end of life)",
+      "Unpatchable unauthenticated root takeover; botnet recruitment risk"
+    ],
+    [
+      "D-Link E15 AX1800 mesh range extender, firmware 1.20",
+      "Command execution if admin interface reachable, especially with blank default password"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify and replace any DIR-820LW in business or remote-worker networks; until then block WAN-side management.",
+      "Within 7 days (recommended AEGIS target)"
+    ],
+    [
+      "P2",
+      "Set an admin password on D-Link E15 units and restrict management access; watch D-Link for firmware.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No D-Link advisory naming either CVE found"
+    ],
+    [
+      "Release date",
+      "Not stated"
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-151073, CVE-2026-150724 (2026-12-13)"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "D-Link's SAP10264 page is the end-of-life notice for the DIR-8xxL family and does not mention CVE-2026-151073. No D-Link advisory for the E15 was found. The researcher reports and PoC material were read but not tested. EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: an unauthenticated root flaw in an end-of-life router with no fix coming, and a separate E15 flaw. Not reported: exploitation. Old D-Link routers are routinely absorbed into botnets, so retirement is the only durable remedy.",
+  "sources": [
+    {
+      "title": "D-Link SAP10264: DIR-810L/820L/830L/826L/836L end of life notice",
+      "url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264"
+    },
+    {
+      "title": "VulnCheck: D-Link DIR-820LW OS command injection via api_page (2026-12-13)",
+      "url": "https://www.vulncheck.com/advisories/d-link-dir-820lw-through-1-01alb12-os-command-injection-via-api-page"
+    },
+    {
+      "title": "Researcher report: D-Link E15 1.20.01 NTPServer command injection",
+      "url": "https://github.com/vuln-1/vuln/blob/main/D-Link/E15_V1.20.01/report-1.md"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151073",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151073"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-150724",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-150724"
+    }
+  ],
+  "alertIds": [
+    "40f0a52b3468",
+    "070cca18c7a6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

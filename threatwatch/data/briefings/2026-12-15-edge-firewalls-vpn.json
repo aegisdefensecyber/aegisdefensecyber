@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "Public PoC for unauthenticated Ivanti vTM admin bypass CVE-2026-141275; upgrade to 22.9R7 - Threat Intelligence Update",
+  "headline": "A public GitHub PoC with a lab and Nuclei templates was listed on 2026-12-13 for Ivanti Virtual Traffic Manager CVE-2026-141275, an unauthenticated bypass giving full admin access (CVSS 9.8). Ivanti, per secondary reporting, is not aware of exploitation. Upgrade to 22.9R7 and keep the admin interface off untrusted networks.",
+  "summary": "CVE-2026-141275 (missing authentication, CVSS 3.1 9.8) lets a remote unauthenticated attacker bypass administrator authentication in Ivanti Virtual Traffic Manager before 22.9R7. Ivanti disclosed it on 2026-12-08 with CVE-2026-142393 (authenticated command injection, 7.2). According to Rescana's summary of the Ivanti advisory (the advisory itself could not be opened), affected versions are 22.9R6 and earlier, the fix is 22.9R7, and Ivanti says it is not aware of customers being exploited before disclosure; recommended mitigation is limiting admin access to trusted IPs on a dedicated internal interface. At 2026-12-13 14:49 UTC AEGIS listed GitHub ex-cal1bur/CVE-2026-141275 (updated 2026-12-13), described as a pre-auth bypass via an unsigned SAML response with Docker lab, PoC and Nuclei templates. AEGIS EPSS fell slightly from 0.051 (2026-12-12) to 0.043 (2026-12-14). This was last mentioned in the 2026-12-10 briefing as an EPSS rise.",
+  "changes": [
+    "2026-12-13 14:49 UTC: high event b91bc464ec7a, first public exploit reference for CVE-2026-141275 (GitHub ex-cal1bur/CVE-2026-141275).",
+    "2026-12-12 to 2026-12-14: AEGIS EPSS moved from 0.051 to 0.043."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-141275, CVSS 3.1 9.8 (Ivanti CNA; AEGIS record lastModified 2026-12-10)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction (CNA vector)."
+    ],
+    [
+      "Potential impact",
+      "Full administrative access to the traffic manager, enabling traffic redirection and, chained with CVE-2026-142393, command execution."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. Ivanti: not aware of customers being exploited (as quoted by Rescana, secondary)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub ex-cal1bur/CVE-2026-141275 with Nuclei templates (AEGIS, 2026-12-13; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.0435, 91.7th percentile (AEGIS EPSS file 2026-12-14; 0.051 on 2026-12-12)."
+    ],
+    [
+      "Patch availability / priority",
+      "22.9R7 via Ivanti License System (Rescana, quoting Ivanti; not verified at Ivanti). Fixes for older release lines not stated. Priority: high; ready-made scanning templates raise the chance of opportunistic attacks."
+    ]
+  ],
+  "affected": [
+    [
+      "Ivanti Virtual Traffic Manager 22.9R6 and earlier (per secondary reporting)",
+      "Takeover of load balancing and application delivery for fronted services"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Ivanti vTM to 22.9R7.",
+      "Within 72 hours (recommended AEGIS target)"
+    ],
+    [
+      "P1",
+      "Confirm the vTM admin interface is not reachable from the internet; restrict to trusted IPs on an internal interface.",
+      "Within 24 hours (recommended AEGIS target)"
+    ],
+    [
+      "P2",
+      "Review vTM admin logins and configuration changes since 2026-12-08.",
+      "Within 7 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Not verified (advisory page could not be opened)"
+    ],
+    [
+      "Release date",
+      "2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-142393 disclosed with it"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC 2026-12-13; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Ivanti monthly security update, January 2027 (date not stated)"
+    ]
+  ],
+  "limitations": "The Ivanti advisory page could not be opened by this run's fetcher; affected and fixed versions and Ivanti's exploitation wording come from Rescana's report and the CVE description (fix 22.9R7). The PoC repository was not reviewed.",
+  "judgment": "Confirmed (CVE record): an unauthenticated admin bypass fixed in 22.9R7. Reported: Ivanti not aware of exploitation; a working-looking public PoC and scanner templates now exist. Treat exposed vTM admin interfaces as urgent.",
+  "sources": [
+    {
+      "title": "Ivanti: Security Advisory Ivanti Virtual Traffic Manager (CVE-2026-141275, CVE-2026-142393) (could not be opened this run)",
+      "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393"
+    },
+    {
+      "title": "Rescana: Ivanti Virtual Traffic Manager CVE-2026-141275 (2026-12-10)",
+      "url": "https://www.rescana.com/post/ivanti-virtual-traffic-manager-cve-2026-141275-flaw-lets-attackers-skip-admin-login-upgrade-now"
+    },
+    {
+      "title": "GitHub: ex-cal1bur/CVE-2026-141275 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/ex-cal1bur/CVE-2026-141275"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141275",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141275"
+    }
+  ],
+  "alertIds": [
+    "b91bc464ec7a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

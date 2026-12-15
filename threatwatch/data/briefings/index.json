@@ -2,6 +2,106 @@
   "schemaVersion": 1,
   "briefings": [
     {
+      "file": "2026-12-15-windows-microsoft.json",
+      "date": "2026-12-15",
+      "watch": "windows-microsoft",
+      "title": "AEGIS now records Microsoft's exploited flag for .NET NemesIIS CVE-2026-142748; no new vendor revision - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "AEGIS's 2026-12-15 build added Microsoft's own exploited flag to .NET Framework CVE-2026-142748 (NemesIIS), already on CISA KEV and briefed as actively exploited on 2026-12-13. No Microsoft revision or new exploitation figures were found since then. Patch, reboot and rotate machine keys on any server not yet done.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-web-runtimes.json",
+      "date": "2026-12-15",
+      "watch": "web-runtimes",
+      "title": "PoC listed for Apache CXF JMS deserialization CVE-2026-135912; upgrade to 4.2.5, 4.1.10 or 3.6.14 - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "A public PoC was listed on 2026-12-15 for Apache CXF CVE-2026-135912, where JMS StreamMessages are deserialized before security interceptors run, which may allow code execution with a suitable gadget chain. Apache fixed it in 4.2.5, 4.1.10 and 3.6.14 on 2026-12-11. An OpenSSH client PoC alert also matched this watch.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-virtualization.json",
+      "date": "2026-12-15",
+      "watch": "virtualization",
+      "title": "Public PoC for Incus cluster authentication bypass CVE-2026-150683; upgrade to 7.7.0 - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "A public GitHub PoC was listed on 2026-12-13 for Incus CVE-2026-150683, which lets a restricted TLS certificate holder impersonate an administrator through forwarded cluster request headers and gain unrestricted access. It is fixed in Incus 7.7.0. Upgrade Incus clusters and review restricted client certificates.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-unix-bsd.json",
+      "date": "2026-12-15",
+      "watch": "unix-bsd",
+      "title": "PoC harness listed for OpenSSH client use-after-free CVE-2026-60002, fixed in 10.4 in July - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised a first-PoC alert on 2026-12-15 for OpenSSH CVE-2026-60002, a client-side use-after-free when a server changes its host key during re-exchange. OpenSSH fixed it in 10.4 on 2026-07-06; EPSS is 0.004. Make sure ssh clients are at 10.4 or a patched distribution build.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-other-network-wireless.json",
+      "date": "2026-12-15",
+      "watch": "other-network-wireless",
+      "title": "Unauthenticated root command injection in end-of-life D-Link DIR-820LW gets EPSS 0.10; no fix expected - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "New CVE-2026-151073 lets an unauthenticated attacker run commands as root on D-Link DIR-820LW routers (firmware through 1.01ALB12); AEGIS's first EPSS score is 0.10 (top 4%). D-Link ended support for the DIR-820L/LW in 2017 and recommends retiring it. A second new flaw, CVE-2026-150724, affects the D-Link E15 extender. Replace DIR-820LW units.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-mobile-desktop-browsers.json",
+      "date": "2026-12-15",
+      "watch": "mobile-desktop-browsers",
+      "title": "Exploit-tagged Chromium bug references for three Chrome 159 use-after-free CVEs; fixed in 159.0.8154.58 - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "AEGIS raised first-PoC alerts on 2026-12-14 and 2026-12-15 for Chrome CVE-2026-147998, CVE-2026-147896 and CVE-2026-147905, use-after-free flaws that could allow code execution from a crafted page. Google fixed them in Chrome 159.0.8154.58/.59 on 2026-12-08 and no in-the-wild exploitation was found. Confirm Chrome auto-updates have applied.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-linux.json",
+      "date": "2026-12-15",
+      "watch": "linux",
+      "title": "openSUSE advisory for KEV-listed Brotli decoder flaw CVE-2026-111497 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "AEGIS logged openSUSE-SU-2026:12827-1 (High, six CVEs) covering Brotli decoder CVE-2026-111497, which CISA has listed as exploited since 2026-10-27. Update brotli and dependent packages on SUSE and openSUSE systems; SUSE lists openSUSE Leap 16.0 and 16.1 brotli as still affected.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-edge-firewalls-vpn.json",
+      "date": "2026-12-15",
+      "watch": "edge-firewalls-vpn",
+      "title": "Public PoC for unauthenticated Ivanti vTM admin bypass CVE-2026-141275; upgrade to 22.9R7 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "A public GitHub PoC with a lab and Nuclei templates was listed on 2026-12-13 for Ivanti Virtual Traffic Manager CVE-2026-141275, an unauthenticated bypass giving full admin access (CVSS 9.8). Ivanti, per secondary reporting, is not aware of exploitation. Upgrade to 22.9R7 and keep the admin interface off untrusted networks.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-confirmed-exploitation.json",
+      "date": "2026-12-15",
+      "watch": "confirmed-exploitation",
+      "title": "NemesIIS .NET flaw gains Microsoft exploited flag in AEGIS; EPSS for KEV-listed Novi Survey CVE-2023-29492 jumps to 0.22 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "AEGIS recorded Microsoft's exploited flag for KEV-listed .NET Framework CVE-2026-142748 (NemesIIS), already confirmed exploited on 2026-12-11. Separately, EPSS for Novi Survey CVE-2023-29492, on KEV since 2023, rose from 0.027 to 0.218. Patch .NET now; upgrade any Novi Survey to 8.9.43676 or later.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-15-citrix-netscaler.json",
+      "date": "2026-12-15",
+      "watch": "citrix-netscaler",
+      "title": "Public PoC listed for NetScaler Console privilege-escalation CVE-2026-141123; fix is 14.1-74.36 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "A public GitHub proof of concept appeared on 2026-12-15 for NetScaler Console CVE-2026-141123, an injection flaw that lets a low-privileged user with access to the Console IP escalate to root. Citrix fixed it in NetScaler Console 14.1-74.36 on 2026-12-10 and makes no exploitation statement. Upgrade Console now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
       "file": "2026-12-13-windows-microsoft.json",
       "date": "2026-12-13",
       "watch": "windows-microsoft",

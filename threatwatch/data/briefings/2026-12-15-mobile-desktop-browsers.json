@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "Exploit-tagged Chromium bug references for three Chrome 159 use-after-free CVEs; fixed in 159.0.8154.58 - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts on 2026-12-14 and 2026-12-15 for Chrome CVE-2026-147998, CVE-2026-147896 and CVE-2026-147905, use-after-free flaws that could allow code execution from a crafted page. Google fixed them in Chrome 159.0.8154.58/.59 on 2026-12-08 and no in-the-wild exploitation was found. Confirm Chrome auto-updates have applied.",
+  "summary": "The three alerts come from NVD tagging the Chromium issue-tracker entries as 'Exploit' (2026-12-14 NVD analysis), not from a new public repository. Google's Stable Channel update of 2026-12-08 (Chrome 159.0.8154.58 for Linux, .58/.59 for Windows and Mac; 273 security fixes) lists CVE-2026-147905 (High, use after free in Views, Windows), CVE-2026-147998 (High, use after free in Mobile, Chrome on iOS) and CVE-2026-147896 (Medium, use after free in Media). The Chrome CNA scores each CVSS 3.1 9.6 with user interaction required. No in-the-wild exploitation statement was found in the part of the release post read. AEGIS EPSS for each is 0.007 (2026-12-14).",
+  "changes": [
+    "2026-12-14 12:07 UTC: high event 14f9a27a07dc, exploit reference for CVE-2026-147998 (Chromium issue 578659400).",
+    "2026-12-15 00:17 UTC: high events 49a694e17c1f (CVE-2026-147896) and ed727f869b17 (CVE-2026-147905), Chromium issue tracker exploit tags.",
+    "2026-12-14: NVD analysis of all three (AEGIS records lastModified 2026-12-14)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-147998, CVE-2026-147896, CVE-2026-147905: CVSS 3.1 9.6 each (Chrome CNA via NVD; AEGIS records lastModified 2026-12-14). Chromium severity High, Medium, High."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, user must open a crafted page (UI:R)."
+    ],
+    [
+      "Potential impact",
+      "Code execution, possibly outside the sandbox per CVE descriptions."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Chromium issue-tracker entries tagged Exploit by NVD (AEGIS); contents not reviewed. No public GitHub exploit listed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck not checked."
+    ],
+    [
+      "EPSS",
+      "0.00705, 55.1st percentile for each (AEGIS EPSS file 2026-12-14)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 159.0.8154.58 (Linux) and 159.0.8154.58/.59 (Windows, Mac), released 2026-12-08 (Google). iOS fixed build not stated in the post read. Priority: standard browser update cycle."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome desktop before 159.0.8154.58",
+      "Code execution through a malicious web page"
+    ],
+    [
+      "Chrome on iOS (CVE-2026-147998) and Chromium-based browsers sharing the code",
+      "Same; fixed builds depend on each vendor"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm managed Chrome installs are at 159.0.8154.58 or later and relaunched.",
+      "Within 7 days (recommended AEGIS target)"
+    ],
+    [
+      "P3",
+      "Check Chromium-based browsers (Edge and others) for their corresponding updates.",
+      "Within 14 days (recommended AEGIS target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "None observed"
+    ],
+    [
+      "Release date",
+      "2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated (Chrome stable updates are typically weekly)"
+    ]
+  ],
+  "limitations": "About 60% of the Chrome release post was read verbatim; the rest was summarised, so an in-the-wild statement elsewhere in it cannot be fully excluded. The Chromium issues were not opened (often restricted). The iOS fixed build was not confirmed.",
+  "judgment": "Confirmed: three fixed Chrome flaws from the 2026-12-08 release. The alerts reflect NVD exploit tagging of bug-tracker entries, not new attacker activity. Normal browser patch hygiene is sufficient.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop (2026-12-08)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147998",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147998"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147896",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147896"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147905",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147905"
+    }
+  ],
+  "alertIds": [
+    "14f9a27a07dc",
+    "49a694e17c1f",
+    "ed727f869b17"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-15T12:48:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
