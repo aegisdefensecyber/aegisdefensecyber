@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-05-23",
-  "count": 36,
+  "count": 42,
   "items": [
     {
       "id": "ALSA-2024:3340",
@@ -253,6 +253,48 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2024:3309",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: glibc security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:3309",
+      "released": "2024-05-23T06:33:01Z",
+      "updated": "2026-11-30T22:22:03Z",
+      "cves": [
+        "CVE-2024-2961",
+        "CVE-2024-33599",
+        "CVE-2024-33600",
+        "CVE-2024-33601",
+        "CVE-2024-33602"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.4)",
+        "Red Hat Enterprise Linux BaseOS AUS (v.8.4)",
+        "Red Hat Enterprise Linux AppStream TUS (v.8.4)",
+        "Red Hat Enterprise Linux BaseOS TUS (v.8.4)",
+        "Red Hat Enterprise Linux AppStream E4S (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 For the upda…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:3309"
+        },
+        {
+          "t": "This issue can be mitigated by removing the ISO-2022-CN-EXT from glibc-gconv-extra's modules configuration. This can be done by: 1) Verify if the module is loa…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
       "id": "RHSA-2024:3303",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -390,6 +432,42 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2024-36011",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: HCI: Fix potential null-ptr-deref Fix potential null-ptr-deref in hci_le_big_sync_established_evt().",
+      "url": "https://ubuntu.com/security/notices/USN-6949-1",
+      "released": "2024-05-23T07:15:00Z",
+      "updated": "2026-11-24T10:04:20Z",
+      "cves": [
+        "CVE-2024-36011"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1013.14~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1012.14~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.8 6.8.0-1012.13~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "UBUNTU-CVE-2024-4835",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -404,6 +482,46 @@
         "Ubuntu: gitlab"
       ],
       "seen": "2026-12-14"
+    },
+    {
+      "id": "RHSA-2024:3312",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: glibc security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:3312",
+      "released": "2024-05-23T07:32:55Z",
+      "updated": "2026-11-30T22:21:51Z",
+      "cves": [
+        "CVE-2024-2961",
+        "CVE-2024-33599",
+        "CVE-2024-33600",
+        "CVE-2024-33601",
+        "CVE-2024-33602"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS EUS (v.8.8)",
+        "Red Hat Enterprise Linux AppStream EUS (v.8.8)",
+        "Red Hat CodeReady Linux Builder EUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 For the upda…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:3312"
+        },
+        {
+          "t": "This issue can be mitigated by removing the ISO-2022-CN-EXT from glibc-gconv-extra's modules configuration. This can be done by: 1) Verify if the module is loa…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "RHSA-2024:3319",
@@ -471,6 +589,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-35186",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "gitoxide is a pure Rust implementation of Git. During checkout, `gix-worktree-state` does not verify that paths point to locations in the working tree. A specially crafted repository can, when cloned, place new files an…",
+      "released": "2024-05-23T09:15:00Z",
+      "updated": "2026-11-24T10:03:42Z",
+      "cves": [
+        "CVE-2024-35186"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-gix-fs"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "USN-6663-3",
@@ -802,6 +936,22 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "UBUNTU-CVE-2024-28188",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Jupyter Scheduler is collection of extensions for programming jobs to run now or run on a schedule. The list of conda environments of `jupyter-scheduler` users maybe be exposed, potentially revealing information about p…",
+      "released": "2024-05-23T12:15:00Z",
+      "updated": "2026-11-24T10:03:38Z",
+      "cves": [
+        "CVE-2024-28188"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jupyter-server"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "USN-6784-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -828,6 +978,46 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2024:3339",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: glibc security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:3339",
+      "released": "2024-05-23T13:39:06Z",
+      "updated": "2026-11-30T22:22:18Z",
+      "cves": [
+        "CVE-2024-2961",
+        "CVE-2024-33599",
+        "CVE-2024-33600",
+        "CVE-2024-33601",
+        "CVE-2024-33602"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS (v. 9)",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux CRB (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 For the upda…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:3339"
+        },
+        {
+          "t": "This issue can be mitigated by removing the ISO-2022-CN-EXT from glibc-gconv-extra's modules configuration. This can be done by: 1) Verify if the module is loa…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "RHSA-2024:3343",

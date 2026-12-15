@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-06-28",
-  "count": 11,
+  "count": 18,
   "items": [
     {
       "id": "openSUSE-SU-2024:14081-1",
@@ -211,6 +211,49 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2024-29038",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "tpm2-tools is the source repository for the Trusted Platform Module (TPM2.0) tools. A malicious attacker can generate arbitrary quote data which is not detected by `tpm2 checkquote`. This issue was patched in version 5.…",
+      "released": "2024-06-28T14:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-29038"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tpm2-tools"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-38531",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nix is a package manager for Linux and other Unix systems that makes package management reliable and reproducible. A build process has access to and can change the permissions of the build directory. After creating a se…",
+      "url": "https://ubuntu.com/security/notices/USN-7633-1",
+      "released": "2024-06-28T14:15:00Z",
+      "updated": "2026-11-24T10:04:46Z",
+      "cves": [
+        "CVE-2024-38531"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nix"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nix 2.6.0+dfsg-3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in nix 2.18.1+dfsg-1ubuntu5+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "USN-6844-2",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -236,6 +279,22 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-29039",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "tpm2 is the source repository for the Trusted Platform Module (TPM2.0) tools. This vulnerability allows attackers to manipulate tpm2_checkquote outputs by altering the TPML_PCR_SELECTION in the PCR input file. As a resu…",
+      "released": "2024-06-28T16:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-29039"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tpm2-tools"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "AZL-43015",
@@ -287,6 +346,38 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2024-27629",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue in dc2niix before v.1.0.20240202 allows a local attacker to execute arbitrary code via the generated file name is not properly escaped and injected into a system call when certain types of compression are used.",
+      "released": "2024-06-28T19:15:00Z",
+      "updated": "2026-11-24T10:03:38Z",
+      "cves": [
+        "CVE-2024-27629"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dcm2niix"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-38528",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nptd-rs is a tool for synchronizing your computer's clock, implementing the NTP and NTS protocols. There is a missing limit for accepted NTS-KE connections. This allows an unauthenticated remote attacker to crash ntpd-r…",
+      "released": "2024-06-28T20:15:00Z",
+      "updated": "2026-11-24T10:04:46Z",
+      "cves": [
+        "CVE-2024-38528"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-ntpd"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "AZL-42978",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -307,6 +398,68 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-37370",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can modify the plaintext Extra Count field of a confidential GSS krb5 wrap token, causing the unwrapped token to appear truncated to the application.",
+      "url": "https://ubuntu.com/security/notices/USN-6947-1",
+      "released": "2024-06-28T22:15:00Z",
+      "updated": "2026-11-24T10:04:45Z",
+      "cves": [
+        "CVE-2024-37370"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: krb5"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in krb5 1.12+dfsg-2ubuntu5.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in krb5 1.13.2+dfsg-5ubuntu2.2+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in krb5 1.16-2ubuntu0.4+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-37371",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can cause invalid memory reads during GSS message token handling by sending message tokens with invalid length fields.",
+      "url": "https://ubuntu.com/security/notices/USN-6947-1",
+      "released": "2024-06-28T23:15:00Z",
+      "updated": "2026-11-24T10:04:45Z",
+      "cves": [
+        "CVE-2024-37371"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: krb5"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in krb5 1.12+dfsg-2ubuntu5.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in krb5 1.13.2+dfsg-5ubuntu2.2+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in krb5 1.16-2ubuntu0.4+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     }
   ]
 }

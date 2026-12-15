@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-05-29",
-  "count": 23,
+  "count": 28,
   "items": [
     {
       "id": "USN-6779-2",
@@ -59,6 +59,42 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-36014",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: drm/arm/malidp: fix a possible null pointer dereference In malidp_mw_connector_reset, new memory is allocated with kzalloc, but no check is performed. …",
+      "url": "https://ubuntu.com/security/notices/USN-6949-1",
+      "released": "2024-05-29T07:15:00Z",
+      "updated": "2026-11-24T10:04:20Z",
+      "cves": [
+        "CVE-2024-36014"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1130.140~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1135.142~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1134.143~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "BIT-gitlab-2024-5318",
@@ -336,6 +372,42 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "UBUNTU-CVE-2024-36015",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ppdev: Add an error check in register_device In register_device, the return value of ida_simple_get is unchecked, in witch ida_simple_get will use an i…",
+      "url": "https://ubuntu.com/security/notices/USN-6951-1",
+      "released": "2024-05-29T08:15:00Z",
+      "updated": "2026-11-24T10:04:20Z",
+      "cves": [
+        "CVE-2024-36015"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1188.203~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1180.193~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1188.203~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "RHSA-2024:3462",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -368,6 +440,61 @@
       ],
       "lang": "en",
       "seen": "2026-12-08"
+    },
+    {
+      "id": "RHSA-2024:3464",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: glibc security update",
+      "url": "https://access.redhat.com/errata/RHSA-2024:3464",
+      "released": "2024-05-29T08:33:31Z",
+      "updated": "2026-11-30T22:21:48Z",
+      "cves": [
+        "CVE-2024-2961",
+        "CVE-2024-33599",
+        "CVE-2024-33600",
+        "CVE-2024-33601",
+        "CVE-2024-33602"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v. 8.2)",
+        "Red Hat Enterprise Linux BaseOS AUS (v. 8.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 For the upda…",
+          "u": "https://access.redhat.com/errata/RHSA-2024:3464"
+        },
+        {
+          "t": "This issue can be mitigated by removing the ISO-2022-CN-EXT from glibc-gconv-extra's modules configuration. This can be done by: 1) Verify if the module is loa…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-28826",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper restriction of local upload and download paths in check_sftp in Checkmk before 2.3.0p4, 2.2.0p27, 2.1.0p44, and in Checkmk 2.0.0 (EOL) allows attackers with sufficient permissions to configure the check to read…",
+      "released": "2024-05-29T10:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-28826"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: check-mk"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "SUSE-SU-2024:0556-1",
@@ -603,6 +730,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-35434",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Irontec Sngrep v1.8.1 was discovered to contain a heap buffer overflow via the function rtp_check_packet at /sngrep/src/rtp.c. This vulnerability allows attackers to cause a Denial of Service (DoS) via a crafted SIP pac…",
+      "released": "2024-05-29T19:15:00Z",
+      "updated": "2026-11-24T10:03:43Z",
+      "cves": [
+        "CVE-2024-35434"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: sngrep"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "SUSE-SU-2024:1845-1",

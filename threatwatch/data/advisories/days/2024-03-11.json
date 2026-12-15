@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-03-11",
-  "count": 32,
+  "count": 43,
   "items": [
     {
       "id": "msrc_CVE-2024-27289",
@@ -807,6 +807,339 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2024-26608",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix global oob in ksmbd_nl_policy Similar to a reported issue (check the commit b33fb5b801c6 (\"net: qualcomm: rmnet: fix global oob in rmnet_pol…",
+      "url": "https://ubuntu.com/security/notices/USN-6766-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:13Z",
+      "cves": [
+        "CVE-2024-26608"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1061.67~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1063.72~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1059.67~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26610",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: iwlwifi: fix a memory corruption iwl_fw_ini_trigger_tlv::data is a pointer to a __le32, which means that if we copy to iwl_fw_ini_trigger_tlv::da…",
+      "url": "https://ubuntu.com/security/notices/USN-6766-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:13Z",
+      "cves": [
+        "CVE-2024-26610"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1061.67~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1063.72~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1059.67~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26611",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: xsk: fix usage of multi-buffer BPF helpers for ZC XDP Currently when packet is shrunk via bpf_xdp_adjust_tail() and memory type is set to MEM_TYPE_XSK_…",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:13Z",
+      "cves": [
+        "CVE-2024-26611"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2001.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26612",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfs, fscache: Prevent Oops in fscache_put_cache() This function dereferences \"cache\" and then checks if it's IS_ERR_OR_NULL(). Check first, then dere…",
+      "url": "https://ubuntu.com/security/notices/USN-6818-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:13Z",
+      "cves": [
+        "CVE-2024-26612"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-6.5 6.5.0-1022.23~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.5 6.5.0-1022.24~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-hwe-6.5 6.5.0-41.41~22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26615",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: net/smc: fix illegal rmb_desc access in SMC-D connection dump A crash was found when dumping SMC-D connections. It can be reproduced by following steps…",
+      "url": "https://ubuntu.com/security/notices/USN-6766-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26615"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1124.134~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1129.136~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1128.137~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26616",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: btrfs: scrub: avoid use-after-free when chunk length is not 64K aligned [BUG] There is a bug report that, on a ext4-converted btrfs, scrub leads to var…",
+      "url": "https://ubuntu.com/security/notices/USN-6818-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26616"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-6.5 6.5.0-1022.23~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.5 6.5.0-1022.24~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-hwe-6.5 6.5.0-41.41~22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26617",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: fs/proc/task_mmu: move mmu notification mechanism inside mm lock Move mmu notification mechanism inside mm lock to prevent race condition in other comp…",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26617"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2001.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26618",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: arm64/sme: Always exit sme_alloc() early with existing storage When sme_alloc() is called with existing storage and we are not flushing we will always …",
+      "url": "https://ubuntu.com/security/notices/USN-6818-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26618"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-6.5 6.5.0-1022.23~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.5 6.5.0-1022.24~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-hwe-6.5 6.5.0-41.41~22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26619",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: riscv: Fix module loading free order Reverse order of kfree calls to resolve use-after-free error.",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26619"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2001.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26620",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: s390/vfio-ap: always filter entire AP matrix The vfio_ap_mdev_filter_matrix function is called whenever a new adapter or domain is assigned to the mdev…",
+      "url": "https://ubuntu.com/security/notices/USN-6818-1",
+      "released": "2024-03-11T18:15:00Z",
+      "updated": "2026-11-24T10:02:14Z",
+      "cves": [
+        "CVE-2024-26620"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-6.5 6.5.0-1022.23~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.5 6.5.0-1022.24~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-hwe-6.5 6.5.0-41.41~22.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "USN-6658-2",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1004,6 +1337,34 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-27297",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nix is a package manager for Linux and other Unix systems. A fixed-output derivations on Linux can send file descriptors to files in the Nix store to another program running on the host (or another fixed-output derivati…",
+      "url": "https://ubuntu.com/security/notices/USN-7633-1",
+      "released": "2024-03-11T22:15:00Z",
+      "updated": "2026-11-24T10:03:30Z",
+      "cves": [
+        "CVE-2024-27297"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: guix",
+        "Ubuntu: nix"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in guix 1.3.0-4ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in nix 2.18.1+dfsg-1ubuntu5+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     }
   ]
 }

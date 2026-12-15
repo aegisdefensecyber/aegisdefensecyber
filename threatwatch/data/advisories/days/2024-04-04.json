@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-04-04",
-  "count": 36,
+  "count": 69,
   "items": [
     {
       "id": "USN-6710-2",
@@ -100,6 +100,777 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "UBUNTU-CVE-2024-26745",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: powerpc/pseries/iommu: IOMMU table is not initialized for kdump over SR-IOV When kdump kernel tries to copy dump data over SR-IOV, LPAR panics due to N…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:34Z",
+      "cves": [
+        "CVE-2024-26745"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26746",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: dmaengine: idxd: Ensure safe user copy of completion record If CONFIG_HARDENED_USERCOPY is enabled, copying completion record from event log cache to u…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:34Z",
+      "cves": [
+        "CVE-2024-26746"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26750",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: af_unix: Drop oob_skb ref before purging queue in GC. syzbot reported another task hung in __unix_gc(). [0] The current while loop assumes that all of …",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:35Z",
+      "cves": [
+        "CVE-2024-26750"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-5.15 5.15.0-1065.74~20.04.1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26780",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: af_unix: Fix task hung while purging oob_skb in GC. syzbot reported a task hung; at the same time, GC was looping infinitely in list_for_each_entry_saf…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:40Z",
+      "cves": [
+        "CVE-2024-26780"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26781",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mptcp: fix possible deadlock in subflow diag Syzbot and Eric reported a lockdep splat in the subflow diag: WARNING: possible circular locking dependenc…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:40Z",
+      "cves": [
+        "CVE-2024-26781"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26782",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mptcp: fix double-free on socket dismantle when MPTCP server accepts an incoming connection, it clones its listener socket. However, the pointer to 'in…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:40Z",
+      "cves": [
+        "CVE-2024-26782"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1062.70~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26783",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mm/vmscan: fix a bug calling wakeup_kswapd() with a wrong zone index With numa balancing on, when a numa system is running where a numa node doesn't ha…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:40Z",
+      "cves": [
+        "CVE-2024-26783"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26784",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: pmdomain: arm: Fix NULL dereference on scmi_perf_domain removal On unloading of the scmi_perf_domain module got the below splat, when in the DT provide…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:40Z",
+      "cves": [
+        "CVE-2024-26784"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26785",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: iommufd: Fix protection fault in iommufd_test_syz_conv_iova Syzkaller reported the following bug: general protection fault, probably for non-canonical …",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26785"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26786",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: iommufd: Fix iopt_access_list_id overwrite bug Syzkaller reported the following WARN_ON: WARNING: CPU: 1 PID: 4738 at drivers/iommu/iommufd/io_pagetabl…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26786"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26787",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mmc: mmci: stm32: fix DMA API overlapping mappings warning Turning on CONFIG_DMA_API_DEBUG_SG results in the following warning: DMA-API: mmci-pl18x 482…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26787"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1133.143~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1138.145~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1137.146~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26788",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: dmaengine: fsl-qdma: init irq after reg initialization Initialize the qDMA irqs after the registers are configured so that interrupts that may have bee…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26788"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1126.136~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1131.138~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1130.139~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26789",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: crypto: arm64/neonbs - fix out-of-bounds access on short input The bit-sliced implementation of AES-CTR operates on blocks of 128 bytes, and will fall …",
+      "url": "https://ubuntu.com/security/notices/USN-6895-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26789"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.5 6.5.0-1023.23~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.5 6.5.0-1024.25~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.5 6.5.0-1024.26~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26790",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: dmaengine: fsl-qdma: fix SoC may hang on 16 byte unaligned read There is chip (ls1028a) errata: The SoC may hang on 16 byte unaligned read transactions…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:41Z",
+      "cves": [
+        "CVE-2024-26790"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1126.136~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1131.138~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1130.139~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26792",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: btrfs: fix double free of anonymous device after snapshot creation failure When creating a snapshot we may do a double free of an anonymous device in c…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:42Z",
+      "cves": [
+        "CVE-2024-26792"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-5.15 5.15.0-1065.74~20.04.1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26794",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:42Z",
+      "cves": [
+        "CVE-2024-26794"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26796",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: drivers: perf: ctr_get_width function for legacy is not defined With parameters CONFIG_RISCV_PMU_LEGACY=y and CONFIG_RISCV_PMU_SBI=n linux kernel crash…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:42Z",
+      "cves": [
+        "CVE-2024-26796"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26797",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: drm/amd/display: Prevent potential buffer overflow in map_hw_resources Adds a check in the map_hw_resources function to prevent a potential buffer over…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:42Z",
+      "cves": [
+        "CVE-2024-26797"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26798",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: fbcon: always restore the old font data in fbcon_do_set_font() Commit a5a923038d70 (fbdev: fbcon: Properly revert changes when vc_resize() failed) star…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:43Z",
+      "cves": [
+        "CVE-2024-26798"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1062.70~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26799",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ASoC: qcom: Fix uninitialized pointer dmactl In the case where __lpass_get_dmactl_handle is called and the driver id dai_id is invalid the pointer dmac…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:43Z",
+      "cves": [
+        "CVE-2024-26799"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26800",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: tls: fix use-after-free on failed backlog decryption When the decrypt request goes to the backlog and crypto_aead_decrypt returns -EBUSY, tls_do_decryp…",
+      "url": "https://ubuntu.com/security/notices/USN-7088-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:43Z",
+      "cves": [
+        "CVE-2024-26800"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1135.145~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1140.147~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1139.148~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26801",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: Avoid potential use-after-free in hci_error_reset While handling the HCI_EV_HARDWARE_ERROR event, if the underlying BT controller is not res…",
+      "url": "https://ubuntu.com/security/notices/USN-6774-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:43Z",
+      "cves": [
+        "CVE-2024-26801"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1131.137",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1177.192~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-254.288~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26802",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: stmmac: Clear variable when destroying workqueue Currently when suspending driver and stopping workqueue it is checked whether workqueue is not NULL an…",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:43Z",
+      "cves": [
+        "CVE-2024-26802"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1062.70~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26803",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: net: veth: clear GRO when clearing XDP even when down veth sets NETIF_F_GRO automatically when XDP is enabled, because both features use the same NAPI …",
+      "url": "https://ubuntu.com/security/notices/USN-6820-1",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:44Z",
+      "cves": [
+        "CVE-2024-26803"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1062.70~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26806",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: spi: cadence-qspi: remove system-wide suspend helper calls from runtime PM hooks The ->runtime_suspend() and ->runtime_resume() callbacks are not expec…",
+      "released": "2024-04-04T09:15:00Z",
+      "updated": "2026-11-24T10:02:44Z",
+      "cves": [
+        "CVE-2024-26806"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-raspi-realtime 6.8.0-2002.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "AZL-59490",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -142,6 +913,78 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26808",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nft_chain_filter: handle NETDEV_UNREGISTER for inet/ingress basechain Remove netdevice from inet/ingress basechain in case NETDEV_UNREGISTER…",
+      "url": "https://ubuntu.com/security/notices/USN-6766-1",
+      "released": "2024-04-04T10:15:00Z",
+      "updated": "2026-11-24T10:02:45Z",
+      "cves": [
+        "CVE-2024-26808"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1061.67~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1063.72~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1059.67~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-26809",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nft_set_pipapo: release elements in clone only from destroy path Clone already always provides a current view of the lookup table, use it to…",
+      "url": "https://ubuntu.com/security/notices/USN-6816-1",
+      "released": "2024-04-04T10:15:00Z",
+      "updated": "2026-11-24T10:02:45Z",
+      "cves": [
+        "CVE-2024-26809"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1063.69~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1065.74~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.15 5.15.0-1062.70~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "CVE-2024-3296",
@@ -375,6 +1218,84 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2024-28182",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nghttp2 is an implementation of the Hypertext Transfer Protocol version 2 in C. The nghttp2 library prior to version 1.61.0 keeps reading the unbounded number of HTTP/2 CONTINUATION frames even after a stream is reset t…",
+      "url": "https://ubuntu.com/security/notices/USN-6754-1",
+      "released": "2024-04-04T15:15:00Z",
+      "updated": "2026-11-24T10:03:38Z",
+      "cves": [
+        "CVE-2024-28182"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nghttp2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nghttp2 1.7.1-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in nghttp2 1.30.0-1ubuntu1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in nghttp2 1.40.0-1ubuntu0.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-28871",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "LibHTP is a security-aware parser for the HTTP protocol and the related bits and pieces. Version 0.5.46 may parse malformed request traffic, leading to excessive CPU usage. Version 0.5.47 contains a patch for the issue.…",
+      "url": "https://ubuntu.com/security/notices/USN-7814-1",
+      "released": "2024-04-04T15:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-28871"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libhtp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libhtp 1:0.5.32-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libhtp 1:0.5.39-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libhtp 1:0.5.46-1ubuntu2+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-30261",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Undici is an HTTP/1.1 client, written from scratch for Node.js. An attacker can alter the `integrity` option passed to `fetch()`, allowing `fetch()` to accept requests as valid even if they have been tampered. This vuln…",
+      "released": "2024-04-04T15:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-30261"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-undici"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "AZL-38719",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -469,6 +1390,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-30260",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Undici is an HTTP/1.1 client, written from scratch for Node.js. Undici cleared Authorization and Proxy-Authorization headers for `fetch()`, but did not clear them for `undici.request()`. This vulnerability was patched i…",
+      "released": "2024-04-04T16:15:00Z",
+      "updated": "2026-11-24T10:03:39Z",
+      "cves": [
+        "CVE-2024-30260"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-undici"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "USN-6721-1",
@@ -845,6 +1782,38 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-31210",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "WordPress is an open publishing platform for the Web. It's possible for a file of a type other than a zip file to be submitted as a new plugin by an administrative user on the Plugins -> Add New -> Upload Plugin screen …",
+      "released": "2024-04-04T23:15:00Z",
+      "updated": "2026-11-24T10:03:40Z",
+      "cves": [
+        "CVE-2024-31210"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wordpress"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-31211",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "WordPress is an open publishing platform for the Web. Unserialization of instances of the `WP_HTML_Token` class allows for code execution via its `__destruct()` magic method. This issue was fixed in WordPress 6.4.2 on D…",
+      "released": "2024-04-04T23:15:00Z",
+      "updated": "2026-11-24T10:03:40Z",
+      "cves": [
+        "CVE-2024-31211"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wordpress"
+      ],
+      "seen": "2026-12-15"
     }
   ]
 }
