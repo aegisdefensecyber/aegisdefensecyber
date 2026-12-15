@@ -295,7 +295,7 @@
     "Bosnia and Herzegovina": "Bosnia and Herz.", "Czech Republic": "Czechia", "Ivory Coast": "Côte d'Ivoire", "North Macedonia": "Macedonia",
     "Dominican Republic": "Dominican Rep.", "Equatorial Guinea": "Eq. Guinea", "Eswatini": "eSwatini", "Palestinian Territories": "Palestine", "Gaza": "Palestine", "West Bank": "Palestine",
     "Republic of the Congo": "Congo", "UK": "United Kingdom", "USA": "United States of America", "US": "United States of America" };
-  var CATS = ["All", "Military", "Geopolitical", "Cybersecurity", "Critical Infrastructure", "Humanitarian", "AI", "Environmental"];
+  var CATS = ["All", "Geopolitical", "Cybersecurity", "Critical Infrastructure", "Humanitarian", "AI", "Environmental"];
   W.riskmap = function (el) {
     return Promise.all([D.gi(), D.world()]).then(function (r) {
       var gi = r[0], wd = r[1], cat = "All", sel = null;

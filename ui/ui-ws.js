@@ -157,7 +157,7 @@
       var groups = [
         ["regions", "My Region", ["Africa", "Asia-Pacific", "Europe", "Latin America", "Middle East", "North America"]],
         ["sectors", "My Sector", industries],
-        ["interests", "My Interests (global event categories)", ["Military", "Geopolitical", "Cybersecurity", "Critical Infrastructure", "Humanitarian", "AI", "Environmental"]],
+        ["interests", "My Interests (global event categories)", ["Geopolitical", "Cybersecurity", "Critical Infrastructure", "Humanitarian", "AI", "Environmental"]],
         ["techs", "My Technologies (AEGIS technology watch areas)", r[1].watches.map(function (w) { return w.id + "|" + w.name; })]
       ];
       var form = h("form", { cls: "pf", method: "dialog" });
@@ -209,7 +209,7 @@
     if (key === "cyber") return e.primary_category === "Cybersecurity" || (e.secondary_categories || []).indexOf("Cybersecurity") >= 0 || (e.threatwatch_cves || []).length > 0;
     if (key === "region") return (e.regions || []).some(function (r) { return r === "Global" || p.regions.indexOf(r) >= 0; });
     if (key === "sector") return p.sectors.some(function (s) { return SECTOR_WORDS[s] && SECTOR_WORDS[s].test(txt); });
-    if (key === "interests") return p.interests.indexOf(e.primary_category) >= 0 || (e.secondary_categories || []).some(function (c) { return p.interests.indexOf(c) >= 0; });
+    if (key === "interests") { var ints = p.interests.map(catOf); return ints.indexOf(catOf(e.primary_category)) >= 0 || (e.secondary_categories || []).some(function (c) { return ints.indexOf(catOf(c)) >= 0; }); }
     if (key === "watchlist") return w.terms.some(function (t) { t = t.toLowerCase(); return e.id.toLowerCase() === t || txt.indexOf(t) >= 0 || (e.threatwatch_cves || []).indexOf(t.toUpperCase()) >= 0; });
     return true;
   }
@@ -378,7 +378,7 @@
             var t = byReg[r].slice().sort(function (a, b) { return lv(b.priority).r - lv(a.priority).r; })[0];
             return h("li", null, [h("strong", { text: r + " (" + byReg[r].length + "): " }), t.title]);
           }))));
-          [["Geopolitical and military", ["Military", "Geopolitical"]], ["Cybersecurity", ["Cybersecurity"]], ["Infrastructure", ["Critical Infrastructure"]]].forEach(function (g) {
+          [["Geopolitical", ["Military", "Geopolitical"]], ["Cybersecurity", ["Cybersecurity"]], ["Infrastructure", ["Critical Infrastructure"]]].forEach(function (g) {
             var x = top.filter(function (e) { return g[1].indexOf(e.primary_category) >= 0; });
             LP.appendChild(sec(g[0], x.length ? h("p", { text: x.length + " event(s). Leading: " + x[0].title + "." }) : h("p", { cls: "muted", text: "No active assessment in this view." })));
           });

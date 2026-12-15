@@ -5,7 +5,7 @@
   var PRI = ["CRITICAL", "HIGH", "MODERATE", "LOW"];
   var PRI_LABEL = { CRITICAL: "Critical", HIGH: "High", MODERATE: "Moderate", LOW: "Low" };
   var REGIONS = ["Africa", "Asia-Pacific", "Europe", "Middle East", "North America", "Latin America", "Global"];
-  var CATS = ["Geopolitical", "Military", "Cybersecurity", "AI", "Critical Infrastructure", "Humanitarian", "Environmental"];
+  var CATS = ["Geopolitical", "Cybersecurity", "AI", "Critical Infrastructure", "Humanitarian", "Environmental"];
   var EVID = ["Confirmed", "Reported", "Disputed", "Analytical Assessment"];
   var PERIODS = [["1", "Last 24 hours"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["all", "Historical (all)"]];
   var $ = function (id) { return document.getElementById(id); };

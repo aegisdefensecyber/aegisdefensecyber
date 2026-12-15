@@ -34,7 +34,7 @@ from typing import Any
 from .cyber_events import build_cyber_events
 
 REGIONS = ["Africa", "Asia-Pacific", "Europe", "Middle East", "North America", "Latin America", "Global"]
-CATEGORIES = ["Geopolitical", "Military", "Cybersecurity", "AI", "Critical Infrastructure", "Humanitarian",
+CATEGORIES = ["Geopolitical", "Cybersecurity", "AI", "Critical Infrastructure", "Humanitarian",
               "Environmental"]
 PRIORITIES = ["CRITICAL", "HIGH", "MODERATE", "LOW"]
 EVIDENCE = ["Confirmed", "Reported", "Disputed", "Analytical Assessment"]
@@ -102,6 +102,24 @@ def _texts(v: Any, field: str, rid: str, min_items: int = 0) -> list[str]:
     out = [_text(x, f"{field}[]", rid) for x in v]
     if len(out) < min_items:
         raise RecordError(f"{rid}: {field} needs at least {min_items} item(s)")
+    return out
+
+
+# "Military" is no longer a category: it is folded into "Geopolitical".
+CATEGORY_ALIASES = {"Military": "Geopolitical"}
+
+
+def _cat(v: Any) -> Any:
+    return CATEGORY_ALIASES.get(v, v) if isinstance(v, str) else v
+
+
+def _secondary(raw: dict, rid: str) -> list[str]:
+    primary = _cat(raw.get("primary_category"))
+    out: list[str] = []
+    for c in raw.get("secondary_categories") or []:
+        c = _enum(_cat(c), CATEGORIES, "secondary_categories[]", rid)
+        if c != primary and c not in out:
+            out.append(c)
     return out
 
 
@@ -204,9 +222,8 @@ def validate_record(raw: Any) -> dict:
         "location": _text(raw.get("location"), "location", rid, required=False, max_len=200),
         "regions": list(dict.fromkeys(regions)),
         "countries": _texts(raw.get("countries"), "countries", rid, 1),
-        "primary_category": _enum(raw.get("primary_category"), CATEGORIES, "primary_category", rid),
-        "secondary_categories": [_enum(c, CATEGORIES, "secondary_categories[]", rid)
-                                 for c in raw.get("secondary_categories") or []],
+        "primary_category": _enum(_cat(raw.get("primary_category")), CATEGORIES, "primary_category", rid),
+        "secondary_categories": _secondary(raw, rid),
         "priority": _enum(raw.get("priority"), PRIORITIES, "priority", rid),
         "evidence_status": _enum(raw.get("evidence_status"), EVIDENCE, "evidence_status", rid),
         "event_date": _date(raw.get("event_date"), "event_date", rid),
