@@ -427,7 +427,6 @@
       ])
     ]));
 
-    var vgSec = renderVendorGuidance(r); if (vgSec) d.appendChild(vgSec);
     d.appendChild(renderPlaybook(r));
     var left = el("div"), right = el("div");
     d.appendChild(el("div", { cls: "vv-grid" }, [left, right]));
@@ -613,38 +612,6 @@
   function validTarget() { var t = (opts.target || "").trim(); return t && TARGET_RE.test(t) ? t : ""; }
   function chip(text, cls) { return el("span", { cls: "chip" + (cls ? " " + cls : ""), text: text }); }
 
-  // ---- vendor-guided validation (from vendor advisories / references for this CVE)
-  function renderVendorGuidance(r) {
-    if (!window.TWAssess) return null;
-    var g = window.TWAssess.vendorGuidance(r);
-    if (!g.advisories.length && !g.vendorLinks.length && !g.packages.length && !g.searches.length) return null;
-    var sec = el("section", { cls: "card", "aria-labelledby": "vg-h" }, [el("h3", { id: "vg-h", text: "Vendor guidance: how the vendor says to validate and fix" }),
-      el("p", { cls: "muted", text: "The vendor's advisory is the authority on which versions and configurations are affected. Use it to confirm a scanner finding before raising a ticket: a host is a true positive only if it runs an affected version AND the vulnerable component or configuration is present." })]);
-    if (g.packages.length) {
-      sec.appendChild(el("h4", { text: "Check the installed version (from vendor and distribution advisories)" }));
-      var txt = g.packages.map(function (x) { return "# " + x.platform + " — " + x.source + (x.fixed ? "\n# fixed: " + x.fixed : "") + "\n" + x.command; }).join("\n\n");
-      var cp = el("button", { type: "button", cls: "btn secondary copy", text: "Copy" });
-      cp.addEventListener("click", function () { copy(txt, cp); });
-      sec.appendChild(el("pre", { text: txt })); sec.appendChild(cp);
-      sec.appendChild(el("p", { cls: "muted", text: "Compare the version printed with the fixed version. Distribution packages often backport fixes, so trust the distribution's fixed release, not the upstream version number alone." }));
-    }
-    if (g.affected.length) {
-      sec.appendChild(el("h4", { text: "Affected versions (NVD configuration)" }));
-      sec.appendChild(el("ul", null, g.affected.map(function (t) { return el("li", { text: t }); })));
-    }
-    var links = g.vendorLinks.map(function (u) { return el("li", null, [link(u)]); });
-    g.searches.forEach(function (x) { links.push(el("li", null, [link(x.url, "Search " + x.host + " for " + r.cve + " (detection / workaround notes)")])); });
-    if (links.length) { sec.appendChild(el("h4", { text: "Vendor advisories and knowledge-base articles" })); sec.appendChild(el("ul", null, links)); }
-    sec.appendChild(el("h4", { text: "Removing false positives" }));
-    sec.appendChild(el("ul", null, [
-      "Confirm the product is really installed (authenticated scan or package query), not inferred from a banner or port.",
-      "Confirm the version against the vendor's fixed version; backported patches make banner versions misleading.",
-      "Confirm the vulnerable feature, module or configuration is enabled, as described in the vendor advisory.",
-      "Confirm the attack vector is reachable (internet-facing, internal-only, local); record compensating controls.",
-      "Record the evidence (command output, screenshot, scanner QID/plugin ID) on the ticket so the decision can be audited."].map(function (t) { return el("li", { text: t }); })));
-    return sec;
-  }
-
   // ---- Assess: decision-ready vulnerability assessment
   var relCache = null, cveIdxCache = null;
   function assessContext(r) {
@@ -803,76 +770,129 @@
   }
 
   function renderPlaybook(r) {
-    var P = window.TWPlaybook, m = P.build(r, ctx);
+    var P = window.TWPlaybook, V = window.TWVerdict, m = P.build(r, ctx);
     var sec = el("section", { cls: "card playbook", id: "playbook", "aria-labelledby": "pbk-h" });
-    sec.appendChild(el("h3", { id: "pbk-h", text: "Validation playbook" }));
+    sec.appendChild(el("h3", { id: "pbk-h", text: "Validation playbook: is " + r.cve + " really present here?" }));
     sec.appendChild(el("div", { cls: "chips" }, [
       m.curated ? chip("Reviewed by " + m.curated.reviewedBy + " · " + m.curated.lastReviewed, "det") : chip("Generated — not CVE-specific review", ""),
       chip(m.groups.length + " affected product" + (m.groups.length === 1 ? "" : "s"), ""),
-      chip(r.detections.length ? r.detections.length + " public detection check" + (r.detections.length > 1 ? "s" : "") : "No public detection check", r.detections.length ? "det" : "")
+      chip(r.detections.length ? r.detections.length + " remote check" + (r.detections.length > 1 ? "s" : "") : "No remote check indexed", r.detections.length ? "det" : "")
     ]));
-    sec.appendChild(el("p", { cls: "muted", text: "Ordered from least to most invasive. Work top to bottom and stop when you have enough evidence. Version + configuration evidence from steps 1–2 usually validates a CVE without probing anything. Run only against systems you own or are authorized to test." }));
+    sec.appendChild(el("p", { text: "Five steps to confirm or rule out this vulnerability on your own assets, so false positives are closed before anyone patches or hunts. " +
+      "The playbook answers “are we vulnerable?”; the threat hunt answers “have we been exploited?”. Step 4 hands confirmed findings to the hunt." }));
+    sec.appendChild(el("ol", { cls: "pb-toc" }, P.STAGES.map(function (stg, i) { return el("li", null, [el("a", { href: "#pb-step-" + (i + 1), text: stg[1] })]); })));
+    sec.appendChild(el("p", { cls: "muted", text: "Work top to bottom, least invasive first. Run only against systems you own or are authorized to test. Nothing you type here leaves your browser." }));
+    var body = el("div");
+    sec.appendChild(body);
+    var tgt = el("input", { type: "text", id: "pbk-target", autocomplete: "off", spellcheck: "false", placeholder: "https://app.example.com or 203.0.113.10", value: opts.target });
+    var tmsg = el("span", { cls: "muted" });
+    tgt.addEventListener("input", function () { opts.target = tgt.value; drawSteps(); });
+
+    function stageBox(i) {
+      var stg = P.STAGES[i];
+      return el("div", { cls: "stage pb-stage", id: "pb-step-" + (i + 1) }, [el("h4", { text: stg[1] }),
+        el("p", null, [el("b", { text: "What to verify: " }), stg[2]]),
+        el("p", { cls: "muted" }, [el("b", { text: "Tools and evidence: " }), stg[3]])]);
+    }
+    function stepNode(st, t) {
+      var cmd = P.fill(st.cmd, t), isText = st.platform === "web-ui" || st.platform === "scanner" || (st.platform === "appliance-cli" && /→/.test(st.cmd));
+      var cp = el("button", { type: "button", cls: "btn secondary copy", text: "Copy" });
+      cp.addEventListener("click", function () { copy(cmd, cp); });
+      var src = { curated: ["Reviewed by Aegis", "det"], library: ["Aegis product library", ""], generic: ["Generic — adjust names to your environment", "exp"],
+        tool: [(st.tool || "Open-source tool") + " · open source", ""],
+        nuclei: [st.reviewStatus === "reviewed" ? "Nuclei · reviewed by Aegis" : "Nuclei · community, not reviewed", st.reviewStatus === "reviewed" ? "det" : ""],
+        "nmap-nse": ["Nmap official script", ""] }[st.source] || ["", ""];
+      return el("div", { cls: "step" }, [
+        el("div", { cls: "step-h" }, [el("strong", { text: st.title })]),
+        el("div", { cls: "chips" }, [chip(P.PLATFORM[st.platform] || st.platform),
+          chip(st.invasiveness === "intrusive" ? "Intrusive — needs approval" : st.invasiveness === "passive" ? "Read-only" : "Non-intrusive probe", st.invasiveness === "intrusive" ? "kev" : ""),
+          src[0] ? chip(src[0], src[1]) : null, st.outOfBand ? chip("Out-of-band callback", "exp") : null]),
+        isText ? el("p", { text: cmd }) : el("div", { cls: "cmdrow" }, [el("pre", { cls: "plan-cmd" }, [el("code", { text: cmd })]), cp]),
+        el("p", { cls: "pn" }, [el("b", { text: "Positive: " }), st.positive]),
+        el("p", { cls: "pn" }, [el("b", { text: "Negative: " }), st.negative]),
+        st.url ? el("p", { cls: "muted" }, [link(st.url, "Review the check source before running it")]) : null
+      ]);
+    }
+
+    // ---- step 1: the advisory (curated facts, vendor guidance, NVD ranges)
+    var s1 = stageBox(0);
     if (m.curated) {
-      sec.appendChild(el("p", { text: m.curated.summary }));
-      if (m.curated.conditions) sec.appendChild(el("div", null, [el("strong", { text: "Vulnerable when all of these are true:" }),
+      s1.appendChild(el("p", { text: m.curated.summary }));
+      if (m.curated.conditions) s1.appendChild(el("div", null, [el("strong", { text: "Prerequisites: vulnerable only when all of these are true" }),
         el("ul", { cls: "plain" }, m.curated.conditions.map(function (c) { return el("li", { text: c }); }))]));
-      if (m.curated.fixedVersions) sec.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
-        el("caption", { text: "Affected and fixed versions" }),
+      if (m.curated.fixedVersions) s1.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
+        el("caption", { text: "Affected and fixed builds" }),
         el("thead", null, [el("tr", null, ["Product", "Affected", "Fixed"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
         el("tbody", null, m.curated.fixedVersions.map(function (f) { return el("tr", null, [el("td", { text: f.product }), el("td", { cls: "mono", text: f.affected || "" }), el("td", { cls: "mono", text: f.fixed })]); }))])]));
     } else {
-      sec.appendChild(el("p", { cls: "notice", text: "No Aegis-reviewed playbook for this CVE yet. The steps below come from the NVD affected-product data, the Aegis product library and public detection checks. Read the vendor advisory for configuration prerequisites and fixed versions." }));
+      s1.appendChild(el("p", { cls: "notice", text: "No Aegis-reviewed playbook for this CVE yet. The facts below come from NVD and vendor feeds: read the vendor advisory itself for prerequisites and fixed builds." }));
+      if (m.groups.length) s1.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
+        el("caption", { text: "Affected versions (NVD)" }),
+        el("thead", null, [el("tr", null, ["Product", "Affected versions"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", null, m.groups.map(function (g) { return el("tr", null, [el("td", { text: g.name }), el("td", { cls: "mono", text: g.ranges.join("; ") })]); }))])]));
     }
-
-    // target (local only)
-    var tgt = el("input", { type: "text", id: "pbk-target", autocomplete: "off", spellcheck: "false", placeholder: "https://app.example.com or 203.0.113.10", value: opts.target });
-    var tmsg = el("span", { cls: "muted" });
-    sec.appendChild(el("div", { cls: "pbk-target" }, [el("label", { "for": "pbk-target", text: "Target for network steps (optional; stays in your browser and fills HOST/TARGET in the commands)" }), tgt, tmsg]));
-
-    if (m.others.length) sec.appendChild(el("p", { cls: "muted", text: "Also listed by NVD — check with the vendor or distribution advisory: " +
+    if (m.others.length) s1.appendChild(el("p", { cls: "muted", text: "Also listed by NVD — check with the vendor or distribution advisory: " +
       m.others.map(function (g) { return g.name + " (" + g.ranges.join("; ") + ")"; }).join(", ") + "." }));
-    var body = el("div");
-    sec.appendChild(body);
-    function draw() {
-      body.textContent = "";
+    var vg = window.TWAssess ? window.TWAssess.vendorGuidance(r) : null;
+    if (vg) {
+      var links = vg.advisories.filter(function (a) { return a.url; }).map(function (a) {
+        return el("li", null, [link(a.url, (a.vendor || "Vendor") + (a.id ? " " + a.id : "")), el("span", { cls: "muted", text: (a.title ? " · " + a.title : "") + (a.released ? " · " + a.released : "") + (a.fixes.length ? " · fix: " + a.fixes.map(function (f) { return f.text || "see advisory"; }).join("; ") : "") })]);
+      }).concat(vg.vendorLinks.map(function (u) { return el("li", null, [link(u)]); }));
+      vg.searches.forEach(function (x) { links.push(el("li", null, [link(x.url, "Search " + x.host + " for " + r.cve + " (workaround and detection notes)")])); });
+      s1.appendChild(el("h5", { text: "Vendor and distribution advisories" }));
+      s1.appendChild(links.length ? el("ul", { cls: "plain" }, links) : el("p", { cls: "muted", text: "No vendor advisory is recorded for " + r.cve + " yet. Check the vendor directly; do not assume no fix exists." }));
+      if (vg.packages.length) {
+        var txt = vg.packages.map(function (x) { return "# " + x.platform + " — " + x.source + (x.fixed ? "\n# fixed: " + x.fixed : "") + "\n" + x.command; }).join("\n\n");
+        var cpv = el("button", { type: "button", cls: "btn secondary copy", text: "Copy" });
+        cpv.addEventListener("click", function () { copy(txt, cpv); });
+        s1.appendChild(el("h5", { text: "Fixed package releases named by distribution advisories (use in step 2)" }));
+        s1.appendChild(el("div", { cls: "cmdrow" }, [el("pre", { cls: "plan-cmd" }, [el("code", { text: txt })]), cpv]));
+      }
+    }
+    s1.appendChild(el("p", { cls: "muted", text: "Write down before moving on: the affected product and edition, the vulnerable and fixed builds (for Linux, the exact fixed package release), and every prerequisite." }));
+    body.appendChild(s1);
+
+    // ---- steps 2, 3 and 5 hold commands and are redrawn when the target changes
+    var s2 = stageBox(1), s3 = stageBox(2), s5 = stageBox(4);
+    var s2b = el("div"), s3b = el("div"), s5b = el("div");
+    s2.appendChild(s2b);
+    s3.appendChild(el("div", { cls: "pbk-target" }, [el("label", { "for": "pbk-target", text: "Target for network checks (optional; stays in your browser and fills HOST/TARGET in the commands)" }), tgt, tmsg]));
+    s3.appendChild(s3b);
+    s5.appendChild(s5b);
+    function drawSteps() {
       var t = validTarget();
       tmsg.textContent = opts.target && !t ? " Use a single hostname, IP or http(s) URL." : "";
-      P.STAGES.forEach(function (stg) {
-        var list = m.steps[stg[0]];
-        var box = el("div", { cls: "stage" }, [el("h4", { text: stg[1] }), el("p", { cls: "muted", text: stg[2] })]);
-        if (!list.length) box.appendChild(el("p", { cls: "muted", text: stg[0] === "configuration" ? "No CVE-specific condition is recorded. Check the vendor advisory for required features, modules or exposed interfaces." :
-          stg[0] === "detection" ? "No public Nuclei template or Nmap script is indexed for this CVE. Validate with version + configuration evidence." :
-          stg[0] === "mitigation" ? "Apply the vendor's fixed version (see the references); use vendor-documented workarounds only." : "No step." }));
-        list.forEach(function (st) {
-          var cmd = P.fill(st.cmd, t), isText = st.platform === "web-ui" || (st.platform === "appliance-cli" && /→/.test(st.cmd));
-          var cp = el("button", { type: "button", cls: "btn secondary copy", text: "Copy" });
-          cp.addEventListener("click", function () { copy(cmd, cp); });
-          var src = { curated: ["Reviewed by Aegis", "det"], library: ["Aegis product library", ""], generic: ["Generic search — adjust the name", "exp"],
-            nuclei: [st.reviewStatus === "reviewed" ? "Nuclei · reviewed by Aegis" : "Nuclei · community, not reviewed", st.reviewStatus === "reviewed" ? "det" : ""],
-            "nmap-nse": ["Nmap official script", ""] }[st.source] || ["", ""];
-          box.appendChild(el("div", { cls: "step" }, [
-            el("div", { cls: "step-h" }, [el("strong", { text: st.title })]),
-            el("div", { cls: "chips" }, [chip(P.PLATFORM[st.platform] || st.platform),
-              chip(st.invasiveness === "intrusive" ? "Intrusive — needs approval" : st.invasiveness === "passive" ? "Read-only" : "Non-intrusive probe", st.invasiveness === "intrusive" ? "kev" : ""),
-              src[0] ? chip(src[0], src[1]) : null, st.outOfBand ? chip("Out-of-band callback", "exp") : null]),
-            isText ? el("p", { text: cmd }) : el("div", { cls: "cmdrow" }, [el("pre", { cls: "plan-cmd" }, [el("code", { text: cmd })]), cp]),
-            el("p", { cls: "pn" }, [el("b", { text: "Positive: " }), st.positive]),
-            el("p", { cls: "pn" }, [el("b", { text: "Negative: " }), st.negative]),
-            st.url ? el("p", { cls: "muted" }, [link(st.url, "Review the check source before running it")]) : null
-          ]));
-        });
-        body.appendChild(box);
+      [[s2b, "installed", "No inventory check is recorded. Use your package manager or asset inventory to read the exact build."],
+       [s3b, "exposure", "No CVE-specific configuration check is recorded. Use the prerequisites from step 1 and review the configuration and firewall rules directly."],
+       [s5b, "verify", ""]].forEach(function (x) {
+        x[0].textContent = "";
+        var list = m.steps[x[1]];
+        if (!list.length && x[2]) x[0].appendChild(el("p", { cls: "muted", text: x[2] }));
+        // reviewed steps first, then the open-source tools, then product-specific checks (folded when long)
+        var rank = function (st) { return st.source === "curated" ? 0 : st.source === "tool" ? 1 : 2; };
+        var sorted = list.slice().sort(function (a, b) { return rank(a) - rank(b); });
+        var rest = sorted.filter(function (st) { return rank(st) === 2; });
+        sorted.filter(function (st) { return rank(st) < 2 || rest.length <= 6; }).forEach(function (st) { x[0].appendChild(stepNode(st, t)); });
+        if (rest.length > 6) {
+          var det = el("details", { cls: "pb-more" }, [el("summary", { text: "Product-specific checks (" + rest.length + ") from the Aegis product library and public checks" })]);
+          rest.forEach(function (st) { det.appendChild(stepNode(st, t)); });
+          x[0].appendChild(det);
+        }
       });
-      if (m.curated && m.curated.mitigations) body.appendChild(el("div", { cls: "stage" }, [el("h4", { text: "Mitigation notes" }),
-        el("ul", { cls: "plain" }, m.curated.mitigations.map(function (x) { return el("li", { text: x }); }))]));
-      if (m.curated && m.curated.notes) body.appendChild(el("ul", { cls: "plain muted" }, m.curated.notes.map(function (x) { return el("li", { text: x }); })));
-      body.appendChild(el("div", { cls: "stage" }, [el("h4", { text: "Decide and record" }), el("div", { cls: "tbl-wrap" }, [el("table", null, [
-        el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Finding" }), el("th", { scope: "col", text: "Status" })])]),
-        el("tbody", null, P.DECISION.map(function (x) { return el("tr", null, [el("td", { text: x[0] }), el("td", { text: x[1] })]); }))])])]));
-      if (m.curated) body.appendChild(el("p", { cls: "muted" }, ["Playbook sources: "].concat(m.curated.sources.map(function (u, i) { return el("span", null, [i ? " · " : "", link(u, u.replace(/^https:\/\//, "").split("/")[0])]); }))));
+      if (m.curated && m.curated.mitigations) s5b.insertBefore(el("div", null, [el("strong", { text: "Approved mitigations (if the fix cannot be applied yet)" }),
+        el("ul", { cls: "plain" }, m.curated.mitigations.map(function (x) { return el("li", { text: x }); }))]), s5b.firstChild);
     }
-    tgt.addEventListener("input", function () { opts.target = tgt.value; draw(); });
-    draw();
+    drawSteps();
+    body.appendChild(s2);
+    body.appendChild(s3);
+
+    // ---- step 4: verdict, urgency, hand-off to the hunt
+    var s4 = stageBox(3);
+    body.appendChild(s4);
+    if (V) s4.appendChild(verdictForm(r, m)); else s4.appendChild(el("p", { cls: "notice", text: "The verdict form could not be loaded. Reload the page." }));
+    body.appendChild(s5);
+    if (m.curated && m.curated.notes) body.appendChild(el("ul", { cls: "plain muted" }, m.curated.notes.map(function (x) { return el("li", { text: x }); })));
+    if (m.curated) body.appendChild(el("p", { cls: "muted" }, ["Playbook sources: "].concat(m.curated.sources.map(function (u, i) { return el("span", null, [i ? " · " : "", link(u, u.replace(/^https:\/\//, "").split("/")[0])]); }))));
 
     var dmd = el("button", { type: "button", cls: "btn", text: "Download playbook checklist (.md)" });
     dmd.addEventListener("click", function () { download(r.cve + "-validation-playbook.md", P.md([m], { target: validTarget() }), "text/markdown"); });
@@ -884,6 +904,130 @@
     sec.appendChild(el("p", { cls: "dl-row" }, [dmd, " ", dsh, dps ? " " : null, dps]));
     sec.appendChild(el("p", { cls: "muted", text: "The check scripts are read-only: they run only local version, package and configuration queries, make no network connections and change nothing. Review them before running." }));
     return sec;
+  }
+
+  // Link into the threat hunt for this CVE. From an investigation, go back to it at stage 7 (validate findings);
+  // otherwise open a new one at stage 5 (logs and detection rules), where checking for exploitation starts.
+  function huntLink(cve) {
+    if (!window.TWInv) return null;
+    var p = new URLSearchParams(location.search), back = window.TWInv.canon(p.get("inv")) === cve;
+    return window.TWInv.mapUrl(cve, back ? { from: p.get("from"), ref: p.get("ref"), stage: 7 } : { from: "validate", ref: cve, stage: 5 });
+  }
+
+  function verdictForm(r, m) {
+    var V = window.TWVerdict, e = ep(r.cve), wrap = el("div", { cls: "vd" });
+    function sel(id, label, options) {
+      var s = el("select", { id: id }, options.map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
+      return [s, el("label", { "for": id }, [label, s])];
+    }
+    var asset = el("input", { type: "text", id: "vd-asset", maxlength: "200", autocomplete: "off", spellcheck: "false", placeholder: "web-01.corp.example, 10.0.4.12 or registry/app@sha256:…" });
+    var build = el("input", { type: "text", id: "vd-build", maxlength: "200", autocomplete: "off", spellcheck: "false", placeholder: "e.g. nginx 1.24.0-2ubuntu7.4" });
+    var pre = sel("vd-prereq", "Prerequisites from step 1", [["unknown", "Not yet checked"], ["present", "Present"], ["absent", "Absent"], ["none", "None stated by the advisory"]]);
+    var rea = sel("vd-reach", "Reachability (step 3)", [["unknown", "Unknown"], ["internet", "Internet-facing"], ["internal", "Internal network only"], ["none", "Not reachable from any network"]]);
+    var imp = sel("vd-impact", "Business impact of the asset", [["unknown", "Unknown"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]);
+    var date = el("input", { type: "date", id: "vd-date", value: new Date().toISOString().slice(0, 10) });
+    var evid = el("textarea", { id: "vd-evidence", rows: "4", maxlength: "4000", spellcheck: "false", placeholder: "Command output, scanner plugin ID, configuration lines, firewall rule, ticket… (stays in this browser)" });
+    var radios = el("fieldset", { cls: "vd-verdicts" }, [el("legend", { text: "Verdict" })].concat(V.VERDICTS.map(function (v) {
+      var i = el("input", { type: "radio", name: "vd-verdict", value: v[0] });
+      return el("label", { cls: "vd-v" }, [i, " ", el("strong", { text: v[1] }), el("span", { cls: "muted", text: " — " + v[2] })]);
+    })));
+    var hint = el("p", { cls: "muted", "aria-live": "polite" });
+    var urg = el("div", { cls: "vd-urgency", "aria-live": "polite" });
+    var msg = el("p", { cls: "muted", role: "status" });
+    var saveB = el("button", { type: "button", cls: "btn", text: "Save verdict for this asset" });
+    var saved = el("div"), handoff = el("div");
+
+    function chosen() { var c = radios.querySelector("input:checked"); return c ? c.value : null; }
+    function urgency() {
+      var v = chosen();
+      if (v === "not-affected") return { tier: "Not applicable", window: "Close the finding with the evidence.", reasons: ["Verdict: Not affected."] };
+      var reach = rea[0].value, ex = reach === "internet" ? "internet" : reach === "unknown" ? "unknown" : "internal";
+      var p = priority(r, e, ex, imp[0].value);
+      if (reach === "none") p.reasons.push("Not reachable from any network: urgency treated as internal only.");
+      if (v === "mitigated") { p.window = "Mitigation in place: keep it verified and install the fixed build within the window for " + p.tier.replace(/ —.*$/, "") + ". " + p.window; p.reasons.push("Verdict: Mitigated."); }
+      if (v === "inconclusive") p.reasons.push("Verdict: Inconclusive, so treated as possibly affected until the evidence is complete.");
+      return p;
+    }
+    function refresh() {
+      hint.textContent = pre[0].value === "absent" ? "A required prerequisite is absent: this usually means Not affected (record which prerequisite and how you checked)." :
+        rea[0].value === "none" && chosen() === "confirmed" ? "Not reachable lowers the urgency, not the verdict: the asset is still vulnerable if the build and prerequisites match." : "";
+      urg.textContent = "";
+      if (!chosen()) { urg.appendChild(el("p", { cls: "muted", text: "Choose a verdict to see the urgency." })); return; }
+      var p = urgency();
+      urg.appendChild(el("div", { cls: "tier", text: "Urgency: " + p.tier }));
+      urg.appendChild(el("p", { text: p.window }));
+      urg.appendChild(el("ul", { cls: "plain muted" }, p.reasons.map(function (t) { return el("li", { text: t }); })));
+    }
+    [pre[0], rea[0], imp[0]].forEach(function (x) { x.addEventListener("change", refresh); });
+    radios.addEventListener("change", refresh);
+    saveB.addEventListener("click", function () {
+      var v = chosen();
+      if (!asset.value.trim()) { msg.textContent = "Enter the asset (hostname, IP address or image digest)."; asset.focus(); return; }
+      if (!v) { msg.textContent = "Choose a verdict."; return; }
+      var ok = V.save(r.cve, { asset: asset.value, build: build.value, prereq: pre[0].value, reach: rea[0].value, impact: imp[0].value,
+        evidence: evid.value, verdict: v, urgency: urgency().tier, date: date.value });
+      msg.textContent = ok ? "Saved for " + asset.value.trim() + " (this browser only)." : "Could not save: this browser is blocking local storage.";
+      if (ok) { asset.value = ""; build.value = ""; evid.value = ""; radios.querySelectorAll("input").forEach(function (i) { i.checked = false; }); refresh(); drawSaved(); }
+    });
+
+    function drawSaved() {
+      var sum = V.summary(r.cve);
+      saved.textContent = ""; handoff.textContent = "";
+      if (sum.total) {
+        var dl = el("button", { type: "button", cls: "btn secondary", text: "Download verdicts (.csv)" });
+        dl.addEventListener("click", function () { download(r.cve + "-validation-verdicts.csv", V.csv(r.cve), "text/csv"); });
+        saved.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
+          el("caption", { text: sum.text }),
+          el("thead", null, [el("tr", null, ["Asset", "Build", "Prerequisites", "Reachability", "Verdict", "Urgency", "Date", ""].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+          el("tbody", null, sum.records.map(function (x) {
+            var rm = el("button", { type: "button", cls: "btn secondary copy", text: "Delete", "aria-label": "Delete the verdict for " + x.asset });
+            rm.addEventListener("click", function () { V.remove(r.cve, x.asset); drawSaved(); });
+            var ed = el("button", { type: "button", cls: "linkbtn", text: x.asset, title: "Load into the form to update it" });
+            ed.addEventListener("click", function () {
+              asset.value = x.asset; build.value = x.build; pre[0].value = x.prereq || "unknown"; rea[0].value = x.reach || "unknown"; imp[0].value = x.impact || "unknown";
+              evid.value = x.evidence; date.value = x.date; var ri = radios.querySelector('input[value="' + x.verdict + '"]'); if (ri) ri.checked = true; refresh(); asset.focus();
+            });
+            var vv = V.verdict(x.verdict);
+            return el("tr", null, [el("td", null, [ed]), el("td", { cls: "mono", text: x.build || "—" }), el("td", { text: x.prereq }), el("td", { text: x.reach }),
+              el("td", null, [chip(vv[1], vv[4])]), el("td", { text: x.urgency || "—" }), el("td", { text: x.date }), el("td", null, [rm])]);
+          }))])]));
+        saved.appendChild(el("p", null, [dl]));
+      }
+      // hand-off: the next question is the hunt's
+      var href = huntLink(r.cve), kev = r.kev ? "CISA KEV lists " + r.cve + " as exploited in the wild" + (r.kev.dateAdded ? " (added " + r.kev.dateAdded + ")" : "") + ". " : "";
+      var box = el("div", { cls: "vd-handoff" + (sum.huntNeeded ? " go" : "") });
+      if (sum.huntNeeded) {
+        box.appendChild(el("h5", { text: "Next: check whether it was exploited (threat hunt)" }));
+        box.appendChild(el("p", { text: kev + sum.huntAssets.length + " asset" + (sum.huntAssets.length === 1 ? " is" : "s are") + " Confirmed, Mitigated or Inconclusive: " +
+          sum.huntAssets.slice(0, 6).map(function (x) { return x.asset; }).join(", ") + (sum.huntAssets.length > 6 ? "…" : "") +
+          ". Being vulnerable is not evidence of compromise, and patching is not eradication: hunt your own telemetry on these assets, from the earliest exploitation report or the date the vulnerable build was deployed." }));
+        if (m.huntIndicators.length) box.appendChild(el("p", { cls: "muted", text: "This CVE's reviewed playbook also lists " + m.huntIndicators.length + " exploitation indicator" + (m.huntIndicators.length > 1 ? "s" : "") + "; they are in the hunt's logs and detection rules stage." }));
+        if (href) box.appendChild(el("p", null, [el("a", { cls: "btn", href: href, text: "Hunt for exploitation of " + r.cve + " →" })]));
+      } else if (sum.allClear) {
+        box.appendChild(el("h5", { text: "No hunt needed for the assets checked" }));
+        box.appendChild(el("p", { text: "Every asset recorded is Not affected. Close the findings with the evidence above. If another asset turns up, validate it here first." }));
+      } else {
+        box.appendChild(el("h5", { text: "After the verdict: the threat hunt" }));
+        box.appendChild(el("p", { text: kev + "Save a verdict for each asset. Any Confirmed, Mitigated or Inconclusive asset goes to the threat hunt, which checks your own logs for exploitation." }));
+        if (href) box.appendChild(el("p", null, [el("a", { cls: "btn secondary", href: href, text: "Open the threat hunt for " + r.cve + " →" })]));
+      }
+      handoff.appendChild(box);
+    }
+
+    wrap.appendChild(el("div", { cls: "vd-grid" }, [
+      el("label", { "for": "vd-asset" }, ["Asset", asset]), el("label", { "for": "vd-build" }, ["Observed build or package release (step 2)", build]),
+      pre[1], rea[1], imp[1], el("label", { "for": "vd-date" }, ["Date checked", date])]));
+    wrap.appendChild(hint);
+    wrap.appendChild(el("label", { "for": "vd-evidence", cls: "vd-ev" }, ["Evidence", evid]));
+    wrap.appendChild(radios);
+    wrap.appendChild(urg);
+    wrap.appendChild(el("p", null, [saveB]));
+    wrap.appendChild(msg);
+    wrap.appendChild(saved);
+    wrap.appendChild(handoff);
+    wrap.appendChild(el("p", { cls: "muted", text: "Verdicts are kept in this browser only: never sent to AEGIS and never put in a link. The threat hunt on this site reads them in the same browser. Download the CSV to keep a record." }));
+    refresh(); drawSaved();
+    return wrap;
   }
 
   // ------------------------------------------------------------------ controlled test plan
@@ -1011,7 +1155,7 @@
       var ps = window.TWPlaybook.ps1(models), b3 = null;
       if (ps) { b3 = el("button", { type: "button", cls: "btn secondary", text: "Download combined Windows script (.ps1)" }); b3.addEventListener("click", function () { download("aegis-validate-plan.ps1", ps); }); }
       root.appendChild(el("div", { cls: "card" }, [el("h3", { text: "Validation playbooks for this plan" }),
-        el("p", { cls: "muted", text: "Step-by-step checklist for every selected CVE (inventory → configuration → exposure → detection → remediation → verification), plus read-only scripts that collect version and configuration evidence on each host." }),
+        el("p", { cls: "muted", text: "Five-step checklist for every selected CVE (advisory → installed software → configuration and exposure → verdict and urgency → verify remediation), plus read-only scripts that collect version and configuration evidence on each host." }),
         el("p", { cls: "dl-row" }, [b1, " ", b2, b3 ? " " : null, b3])]));
     }
     var out = el("div", { id: "plan-out", "aria-live": "polite" });

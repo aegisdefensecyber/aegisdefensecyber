@@ -93,7 +93,8 @@
     alerts: function () { return soft(J("data/watch/alerts.json"), { events: [] }); },
     incidents: function () { return soft(J("data/incidents/cve-history.json"), { cves: {} }); },
     weakness: function () { return soft(J("data/incidents/cwe-history.json"), { cwes: {} }); },
-    epss: function () { return soft(J("data/cves/epss.json"), { scores: {} }); }
+    epss: function () { return soft(J("data/cves/epss.json"), { scores: {} }); },
+    playbooks: function () { return soft(J("data/validation/playbooks.json"), { playbooks: [] }); }
   };
 
   // Build the investigation context for a CVE: catalog record (or live CVE List record), ATT&CK actors,
@@ -320,9 +321,35 @@
     });
   }
 
-  function roundTrip(page, ctx, stage) {
+  function roundTrip(page, ctx, stage, step) {
     var q = INV.carry(ctx.cve, stage, S.from, S.ref);
-    return page === "validate" ? "validate.html?cve=" + encodeURIComponent(ctx.cve) + "&" + q : "advisories.html?q=" + encodeURIComponent(ctx.cve) + "&" + q;
+    return page === "validate" ? "validate.html?cve=" + encodeURIComponent(ctx.cve) + "&" + q + (step ? "#pb-step-" + step : "#playbook") : "advisories.html?q=" + encodeURIComponent(ctx.cve) + "&" + q;
+  }
+  // Link to the validation playbook for any CVE (also from entity hunts), carrying the way back to this investigation.
+  function playbookHref(cve, step) {
+    var q = S && S.cve ? INV.carry(S.cve, S.stage, S.from, S.ref) : "";
+    return "validate.html?cve=" + encodeURIComponent(cve) + (q ? "&" + q : "") + "#pb-step-" + (step || 1);
+  }
+
+  /* The playbook's verdicts for this CVE (tw-verdict.js, this browser only): the playbook decides whether the
+   * vulnerability is really present; the hunt decides whether it was exploited. */
+  function verdictPanel(ctx, where) {
+    var V = window.TWVerdict;
+    if (!ctx.cve || !V) return null;
+    var sum = V.summary(ctx.cve), box = el("section", { cls: "inv-verdict" + (sum.huntNeeded ? " warn" : sum.allClear ? " ok" : "") });
+    box.appendChild(h3(where === "validate" ? "Validation verdicts from the playbook" : "Is it really present? Validate before you hunt"));
+    if (!sum.total) {
+      box.appendChild(el("p", { text: "No verdict is recorded in this browser for " + ctx.cve + ". Run the validation playbook first: it confirms the installed build, the prerequisites and reachability on each asset, so the hunt targets real exposure and scanner false positives are closed." }));
+      box.appendChild(el("p", { cls: "inv-actions" }, [el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, S.stage, 1), text: "Open the validation playbook for " + ctx.cve + " →" })]));
+      if (where === "validate") box.appendChild(muted("Without a verdict, “no evidence identified” only means the hunt found nothing; it does not tell you whether the assets were exposed."));
+      return box;
+    }
+    box.appendChild(el("p", null, [el("strong", { text: sum.text + ". " }),
+      sum.huntNeeded ? "Hunt for exploitation on: " + sum.huntAssets.map(function (x) { return x.asset + " (" + V.verdict(x.verdict)[1].toLowerCase() + (x.urgency ? ", " + x.urgency : "") + ")"; }).join("; ") + "."
+        : "Every asset recorded is Not affected: exploitation of " + ctx.cve + " on those assets is not possible as configured, so a CVE-specific hunt there is not needed."]));
+    if (sum.huntNeeded && where === "validate") box.appendChild(muted("Use the verdicts to scope the conclusion: a finding applies to the assets you hunted. A Mitigated asset can still have been exploited before the mitigation went in."));
+    box.appendChild(el("p", { cls: "inv-actions" }, [el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, S.stage, 4), text: "Review or add verdicts →" })]));
+    return box;
   }
 
   function stageVulns(ctx) {
@@ -333,7 +360,8 @@
         Object.keys(ix.cves || {}).forEach(function (c) { (ix.cves[c] || []).forEach(function (x) { if (ids.indexOf(x.attackId) >= 0) list.push([c, x]); }); });
         if (!list.length) { out.push(note("Pick a CVE to assess exposure. " + (ids.length ? "MITRE ATT&CK records no CVE exploited by " + ctx.entity.label + "." : "Search a CVE ID, or open one from the list below."), "info")); return out; }
         out.push(el("p", { text: "CVEs that MITRE ATT&CK records " + ctx.entity.label + " exploiting:" }));
-        out.push(ul(list.slice(0, 30).map(function (x) { return li([el("strong", { text: x[0] }), invBtn(x[0]), el("div", { cls: "muted", text: trunc(x[1].why, 220) })]); })));
+        out.push(ul(list.slice(0, 30).map(function (x) { return li([el("strong", { text: x[0] }), invBtn(x[0]), validateLink(x[0]), el("div", { cls: "muted", text: trunc(x[1].why, 220) })]); })));
+        out.push(muted("Before hunting for one of these, confirm with its validation playbook that the vulnerable build is really installed and reachable on your assets."));
         return out;
       });
     }
@@ -370,7 +398,7 @@
         out.push(ul(fixes.slice(0, 8).map(function (x) { return li([ext(x.url, trunc(x.url.replace(/^https:\/\//, ""), 80)), el("span", { cls: "muted", text: " · " + (x.tags || []).join(", ") })]); })
           .concat(adv.map(function (a) { return li([ext(a.url, (a.publisher || a.source) + " " + (a.id || "")), el("span", { cls: "muted", text: " · " + trunc(a.title, 90) + (a.released ? " · " + a.released.slice(0, 10) : "") })]); }))));
       } else out.push(muted("No vendor fix or advisory is recorded for " + ctx.cve + " yet. Check the vendor directly; do not assume no fix exists."));
-      out.push(el("p", { cls: "inv-actions" }, [el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, 3), text: "Validate exposure in Vulnerability Validation →" }), " ",
+      out.push(el("p", { cls: "inv-actions" }, [el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, 3, 1), text: "Validation playbook for " + ctx.cve + " →" }), " ",
         el("a", { cls: "btn secondary", href: roundTrip("advisories", ctx, 3), text: "Security advisories for " + ctx.cve + " →" })]));
       // related CVEs: exploited by the same actors (ATT&CK)
       var ids = ctx.actors.map(function (a) { return a.id; }), rel = {};
@@ -380,15 +408,20 @@
       });
       var rk = Object.keys(rel);
       out.push(h3("Related CVEs"));
-      out.push(rk.length ? ul(rk.slice(0, 15).map(function (c) { return li([el("strong", { text: c }), invBtn(c), el("span", { cls: "muted", text: " · also exploited by " + uniq(rel[c]).join(", ") + " (MITRE ATT&CK)" })]); }))
+      out.push(rk.length ? ul(rk.slice(0, 15).map(function (c) { return li([el("strong", { text: c }), invBtn(c), validateLink(c), el("span", { cls: "muted", text: " · also exploited by " + uniq(rel[c]).join(", ") + " (MITRE ATT&CK)" })]); }))
         : muted("No related CVE is recorded through a shared actor or campaign."));
       out.push(h3("Exposure assessment"));
       var av = String(cv.attackVector || "").toLowerCase();
       out.push(el("p", { text: "You are exposed only if you run " + ([f.vendor, f.product].filter(Boolean).join(" ") || "the affected product") + " in an affected version" +
         (av === "network" ? " reachable over the network" : av === "local" ? " and an attacker can already run code locally" : av ? " (attack vector: " + av + ")" : "") +
-        ". Confirm inventory and version in Vulnerability Validation. Exposure is not compromise: a vulnerable system is not evidence of an intrusion." }));
+        ". Exposure is not compromise: a vulnerable system is not evidence of an intrusion." }));
+      out.push(verdictPanel(ctx, "vulns"));
       return out;
     });
+  }
+  function validateLink(c) {
+    var V = window.TWVerdict, sum = V ? V.summary(c) : null;
+    return el("a", { cls: "inv-vlink", href: playbookHref(c, sum && sum.total ? 4 : 1), text: sum && sum.total ? "Validated: " + sum.text.replace(/^.*validated: /, "") : "Validate in your environment" });
   }
   function invBtn(c) {
     var b = INV.button(c, { from: "map", ref: S && S.cve ? S.cve : null, compact: true });
@@ -474,9 +507,24 @@
     });
   }
 
+  function playbookIndicators(ctx, pb) {
+    var p = ctx.cve && ((pb && pb.playbooks) || []).filter(function (x) { return x.cve === ctx.cve; })[0];
+    var list = p ? (p.steps || []).filter(function (x) { return x.stage === "detection"; }) : [];
+    if (!list.length) return [];
+    var out = [h3("Exploitation indicators from the AEGIS-reviewed playbook (" + list.length + ")"),
+      muted("Reviewed by " + p.reviewedBy + " on " + p.lastReviewed + " for " + ctx.cve + ". These look for signs of exploitation, so they belong to the hunt; the playbook itself only decides whether the vulnerability is present.")];
+    list.forEach(function (x) {
+      var pre = el("pre", { cls: "inv-q" }, [el("code", { text: x.cmd })]), cp = el("button", { type: "button", cls: "btn secondary", text: "Copy" });
+      cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(x.cmd).then(function () { cp.textContent = "Copied"; }); });
+      out.push(el("article", { cls: "inv-rule" }, [el("strong", { text: x.title }), pre, cp,
+        x.positive ? el("p", null, [el("b", { text: "If found: " }), x.positive]) : null, x.negative ? el("p", { cls: "muted" }, [el("b", { text: "If not found: " }), x.negative]) : null]));
+    });
+    return out;
+  }
+
   function stageLogs(ctx) {
-    return logRows(ctx).then(function (rows) {
-      var out = [];
+    return Promise.all([logRows(ctx), ctx.cve ? D.playbooks() : Promise.resolve(null)]).then(function (res) {
+      var rows = res[0], out = playbookIndicators(ctx, res[1]);
       if (!rows.length) { out.push(note("No ATT&CK analytic lists a log source for the techniques in this investigation. Add techniques in stage 4, or search a log source or event ID.", "warn")); return out; }
       out.push(muted("From MITRE ATT&CK detection strategies and analytics. Rows marked “Documented” add AEGIS-curated details with the vendor's reference."));
       var tb = el("tbody");
@@ -610,6 +658,7 @@
       var fp = {}; rules.forEach(function (x) { (x.falsePositives || []).forEach(function (f) { fp[f] = (fp[f] || 0) + 1; }); });
       var topFp = Object.keys(fp).sort(function (a, b) { return fp[b] - fp[a]; }).slice(0, 8);
       var hasIdentity = rows.some(function (x) { return /okta|signin|4624|4625|4768|4769|4776/i.test(x.key); });
+      out.push(verdictPanel(ctx, "validate"));
       out.push(h3("Correlate the evidence"));
       out.push(el("ol", { cls: "inv-list" }, [
         "Timeline: put every hit on one UTC timeline from the earliest exploitation report or patch date to now; note gaps in log retention.",
@@ -679,7 +728,7 @@
       else out.push(note("No vendor-confirmed fix is recorded for " + ctx.cve + ". Check the vendor's advisory and apply the mitigations below; do not mark it fixed without the vendor's confirmation.", "warn"));
       if (r && r.kev && r.kev.requiredAction) out.push(el("p", null, [el("strong", { text: "CISA KEV required action" + (r.kev.dueDate ? " (federal due date " + r.kev.dueDate + "): " : ": ") }), r.kev.requiredAction]));
       if (ctx.cve) out.push(el("p", { cls: "inv-actions" }, [el("a", { cls: "btn secondary", href: roundTrip("advisories", ctx, 8), text: "Advisories and fixed versions →" }), " ",
-        el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, 8), text: "Post-fix validation checks →" })]));
+        el("a", { cls: "btn secondary", href: roundTrip("validate", ctx, 8, 5), text: "Verify remediation (playbook step 5) →" })]));
       out.push(h3("Compensating controls (ATT&CK mitigations)"));
       var mit = {}; shards.forEach(function (s) { s.mitigations.forEach(function (m) { (mit[m.id] = mit[m.id] || { m: m, t: [] }).t.push(s.id); }); });
       var mk = Object.keys(mit);
@@ -687,7 +736,7 @@
         : muted("ATT&CK lists no mitigation for the techniques in this investigation."));
       out.push(h3("Recover and verify"));
       out.push(ul(["Rebuild compromised hosts from known-good images rather than cleaning them.",
-        "After patching, confirm the fixed version is running (Vulnerability Validation) and re-run the stage 6 hunt: patching is not eradication, and persistence planted before the fix survives it.",
+        "After patching, confirm the fixed build is running with playbook step 5 (same checks as before, restart or redeploy verified) and re-run the stage 6 hunt: patching is not eradication, and persistence planted before the fix survives it.",
         "Document the response plan: what was fixed, what was contained, what remains at risk and who owns it."].map(li)));
       return out;
     });
@@ -754,6 +803,7 @@
       if ((r && r.kev && r.kev.dateAdded) || (ctx.live && ctx.live.kev)) chips.push(chip("CISA KEV", "c-high"));
       if (f.cvss && f.cvss.score != null) chips.push(chip("CVSS " + f.cvss.score));
       if (!r && ctx.live) chips.push(chip("Live CVE List record"));
+      if (window.TWVerdict) { var vs = window.TWVerdict.summary(ctx.cve); chips.push(chip(vs.total ? "Validation: " + vs.text.replace(/^.*validated: /, vs.total + " asset" + (vs.total > 1 ? "s" : "") + " · ") : "Not validated yet", vs.cls)); }
     } else chips.push(chip(ENTITY[ctx.entity.type].label));
     var back = S.from ? INV.returnUrl(S.from, S.ref, S.cve) : null;
     var print = el("button", { type: "button", cls: "btn secondary", text: "Print report" });
@@ -905,7 +955,9 @@
       var lab = (FINDINGS.filter(function (x) { return x[0] === f.finding; })[0] || [null, "Not recorded"])[1];
       box.appendChild(el("section", { cls: "inv-print-findings" }, [el("h2", { text: "Part B · Analyst findings (not public intelligence)" }),
         el("p", null, [el("strong", { text: "Finding: " }), lab]), el("p", { cls: "pre", text: f.notes || "No notes recorded." }),
-        f.updated ? el("p", { cls: "muted", text: "Last edited " + f.updated.slice(0, 16).replace("T", " ") + " UTC in this browser." }) : null]));
+        f.updated ? el("p", { cls: "muted", text: "Last edited " + f.updated.slice(0, 16).replace("T", " ") + " UTC in this browser." }) : null,
+        S.ctx.cve && window.TWVerdict ? el("p", null, [el("strong", { text: "Validation verdicts (playbook): " }), window.TWVerdict.summary(S.ctx.cve).records.map(function (x) {
+          return x.asset + " — " + window.TWVerdict.verdict(x.verdict)[1] + (x.build ? ", build " + x.build : "") + (x.urgency ? ", " + x.urgency : "") + ", " + x.date; }).join("; ") || "None recorded."]) : null]));
       document.body.classList.add("inv-printing");
       window.print();
     });
