@@ -185,3 +185,47 @@ th[aria-sort="descending"] .sortbtn::after { content: "▼"; opacity: 1; }
 .vd-handoff.go { border-left-color: var(--crit); }
 .vd-handoff h5 { margin: 0 0 6px; font-size: 15px; }
 .pb-more { margin: 10px 0; } .pb-more > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+
+/* Summary-first record and decision-first assessment (design reference: approved vulnerability-preview.html).
+   One column on narrow screens: summary, then the assessment, then the collapsed evidence groups. */
+.vv-triage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 12px; }
+.vv-triage > .card, .vv-assess-slot > .card { margin-bottom: 0; }
+.vv-triage:not(.open) .vv-summary { max-width: 860px; }
+@media (min-width: 1100px) { .vv-triage.open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.vv-label { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.vv-summary h3, .assess-card h3 { font-size: 22px; line-height: 1.2; margin: 0 0 10px; }
+.card.vv-summary h4 { margin: 18px 0 4px; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--text); }
+.vv-signals { margin: 0; }
+.vv-signal { display: inline-block; padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); }
+.vv-signal.exploited { color: var(--crit); border-color: var(--crit); background: color-mix(in srgb, var(--crit) 10%, transparent); }
+.vv-signal.poc, .vv-signal.forecast { color: var(--high); border-color: var(--high); }
+.vv-ev.documented { font-weight: 600; }
+.vv-limit { font-size: 14px; }
+.vv-aff { margin: 4px 0; }
+.vv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 0; }
+.vv-ev-h { margin: 30px 0 6px; font-size: 18px; }
+.vv-deeper { margin: 0 0 10px; }
+.vv-group { border-top: 1px solid var(--border); padding: 2px 0; }
+.vv-group:last-child { border-bottom: 1px solid var(--border); }
+.vv-group > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.vv-group > summary .muted { font-weight: 400; }
+.vv-group[open] > summary { margin-bottom: 8px; }
+.vv-group > summary:focus-visible, .assess-more > summary:focus-visible, #as-exp:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.assess-card { scroll-margin-top: 80px; }
+.assess-card h3:focus { outline: 3px solid var(--accent); outline-offset: 4px; }
+.assess-exp-l { display: block; font-weight: 700; font-size: 14px; margin-top: 14px; }
+#as-exp { width: 100%; min-height: 44px; margin: 6px 0 4px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0 10px; font: inherit; }
+.assess-decision { background: color-mix(in srgb, var(--ok) 10%, transparent); border-left: 4px solid var(--ok); border-radius: 6px; padding: 12px 15px; margin: 10px 0 12px; }
+.assess-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.assess-action { margin: 2px 0 6px; font-size: 18px; font-weight: 700; }
+.assess-decision h5 { margin: 12px 0 4px; font-size: 14px; }
+.assess-decision ol { margin: 0; padding-left: 22px; }
+.assess-decision li + li { margin-top: 3px; }
+.assess-more { border-top: 1px solid var(--border); padding: 8px 0; }
+.assess-more > summary { cursor: pointer; font-weight: 600; min-height: 36px; }
+.assess-exp { margin: 8px 0 0; }
+@media (max-width: 600px) {
+  .vv-summary h3, .assess-card h3 { font-size: 19px; }
+  .vv-actions .btn, .assess-card .dl-row .btn { width: 100%; }
+}
+@media print { #assess-print .assess-decision { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

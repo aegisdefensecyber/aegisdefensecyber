@@ -263,14 +263,23 @@
   }
 
   function renderLive(d, r, groups) {
-    var cv = r.cvss, e = ep(r.cve);
+    var cv = r.cvss, e = ep(r.cve), A = window.TWAssess;
     d.appendChild(el("div", { cls: "vv-head" }, [el("h2", { text: r.cve }),
       el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product not stated" }),
       window.TWInv ? window.TWInv.button(r.cve, { from: "validate", ref: r.cve }) : null]));
-    d.appendChild(el("p", { cls: "notice info", text: "This CVE isn’t in the ThreatWatch catalog, so this record was fetched live from the official CVE List (CVE Program, with CISA’s added scores). Exploit, detection and test-plan data are only available for catalog CVEs." }));
-    if (r.state === "REJECTED") d.appendChild(el("p", { cls: "notice", text: "This CVE ID was REJECTED by the CVE Program and does not describe a valid vulnerability." }));
-    if (r.title) d.appendChild(el("p", { cls: "lead", text: r.title }));
-    if (r.description) d.appendChild(el("p", { text: r.description }));
+    // the CVE List record in the catalog's shape, so the summary and the assessment work the same way
+    var shaped = { cve: r.cve, source: "CVE List", vendor: r.vendor, product: r.product, title: r.title, description: r.description, published: r.published,
+      cvss: cv ? { score: cv.score, severity: cv.severity, vector: cv.vector, version: cv.version } : null, kev: r.kev, cwes: r.cwes || [],
+      affected: r.affected || [], references: r.references || [], vendorRefs: [], fixRefs: [], detections: [] };
+    var notices = ["Not in the ThreatWatch catalog: this record was fetched live from the official CVE List (CVE Program, with CISA’s added scores). Exploit, detection, vendor-advisory and test-plan data are only held for catalog CVEs, so the assessment below rests on the CVE record and KEV alone."];
+    if (r.state === "REJECTED") notices.unshift("This CVE ID was REJECTED by the CVE Program and does not describe a valid vulnerability.");
+    var bf = A.brief(shaped, { epss: e });
+    var actions = r.state === "REJECTED" ? [] : [" ", el("a", { href: "map.html?q=" + encodeURIComponent(r.cve), text: "See " + r.cve + " on the Threat Map" })];
+    var sum = summaryCard(shaped, bf, { live: true, notices: notices, assessRecord: shaped, actions: actions });
+    if (r.state === "REJECTED") { var ob = sum.querySelector(".vv-open"); if (ob) ob.parentNode.removeChild(ob); }
+    d.appendChild(el("div", { cls: "vv-triage", id: "vv-triage" }, [sum, el("div", { id: "assess-out", cls: "vv-assess-slot" })]));
+
+    d.appendChild(el("h3", { cls: "vv-ev-h", text: "Supporting evidence" }));
     var expl = r.ssvc && r.ssvc.Exploitation;
     var badges = [
       ["kev", !!r.kev, "KEV-listed", r.kev ? "Added " + (r.kev.dateAdded || "date unknown") : "Not in CISA KEV"],
@@ -279,10 +288,11 @@
       ["epss", !!(e && e.percentile >= 0.95), "High EPSS", e ? (e.score * 100).toFixed(1) + "% · " + pct(e.percentile) + " pct" : "EPSS not held for this CVE"],
       ["exp", groups.length > 0, "Threat actor use (ATT&CK)", groups.length ? groups.map(function (g) { return g.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 6).join(", ") : "None recorded in MITRE ATT&CK"]
     ];
-    d.appendChild(el("div", { cls: "badges", role: "list", "aria-label": "Risk indicators" }, badges.map(function (b) {
+    var g = [el("div", { cls: "badges", role: "list", "aria-label": "Risk indicators" }, badges.map(function (b) {
       return el("div", { cls: "rbadge " + b[0] + (b[1] ? " on" : " off"), role: "listitem" },
         [el("b", { text: b[2] + (b[1] ? "" : ": no") }), el("span", { text: b[3] })]);
-    })));
+    }))];
+    if (r.description) g.push(el("p", { text: r.description }));
     var facts = [
       ["Published", r.published || "Unknown"], ["Last updated", r.updated || "Unknown"], ["Assigned by", r.assigner || "Unknown"],
       ["Weakness (CWE)", null], ["Affected", r.affected.length ? r.affected.join("; ") : "Not stated in the record"]
@@ -300,13 +310,12 @@
       } else dd.textContent = f[1];
       dl.appendChild(el("dt", { text: f[0] })); dl.appendChild(dd);
     });
-    d.appendChild(dl);
-    if (r.references.length) {
-      d.appendChild(el("h3", { text: "References" }));
-      d.appendChild(el("ul", null, r.references.map(function (x) { return el("li", null, [link(x.url, x.name)]); })));
-    }
-    d.appendChild(el("p", null, [el("a", { href: "map.html?q=" + encodeURIComponent(r.cve), text: "See " + r.cve + " on the Threat Map" }), " · ",
-      link(r.recordUrl, "CVE.org record"), " · ", link("https://nvd.nist.gov/vuln/detail/" + r.cve, "NVD")]));
+    g.push(dl);
+    d.appendChild(group("threat-evidence", "CVE record and threat evidence", expl ? "CISA SSVC: " + expl : "from the CVE List", g));
+    var refs = [];
+    if (r.references.length) refs.push(el("ul", null, r.references.map(function (x) { return el("li", null, [link(x.url, x.name)]); })));
+    refs.push(el("p", null, [link(r.recordUrl, "CVE.org record"), " · ", link("https://nvd.nist.gov/vuln/detail/" + r.cve, "NVD")]));
+    d.appendChild(group("sources-refs", "Sources and references", r.references.length + " references", refs));
   }
 
   function notFoundPlain(d, cve) {
@@ -338,36 +347,108 @@
     });
   }
 
+  // ---- expanded CVE record: identify → what is affected → why it matters → assessment action → evidence (collapsed)
+  function shortName(r) {
+    var p = [r.vendor, (r.product || "").replace(/\s*\(\+\d+ other products?\)$/, "")].filter(Boolean).join(" ");
+    return r.aka ? (p ? p + " — " + r.aka : r.aka) : r.title || (p ? p + " vulnerability" : "Product not yet identified");
+  }
+  function summaryCard(r, bf, opts) {
+    var sum = el("section", { cls: "card vv-summary", "aria-labelledby": "vv-sum-h" });
+    var sg = r.significance;
+    sum.appendChild(el("p", { cls: "vv-label", text: (opts.live ? "CVE List record · " : "Significant Vulnerability · ") + r.cve }));
+    sum.appendChild(el("h3", { id: "vv-sum-h", text: shortName(r) }));
+    sum.appendChild(el("p", { cls: "vv-signals" }, [el("span", { cls: "vv-signal " + bf.signal.kind, text: bf.signal.text }),
+      sg && sg.tier && bf.signal.kind !== "rating" ? " " : null, sg && sg.tier && bf.signal.kind !== "rating" ? tierChip(sg.tier) : null]));
+    (opts.notices || []).forEach(function (t) { sum.appendChild(el("p", { cls: "notice vv-limit", text: t })); });
+    var a = bf.affected;
+    sum.appendChild(el("h4", { text: "What is affected?" }));
+    if (!a.lines.length) sum.appendChild(el("p", { text: (a.product ? a.product + ". " : "") + "Affected versions are not published in the data AEGIS holds." }));
+    else if (a.lines.length === 1) sum.appendChild(el("p", { text: a.lines[0] + (a.versionSource ? " (" + a.versionSource + ")" : "") }));
+    else {
+      sum.appendChild(el("ul", { cls: "plain vv-aff" }, a.lines.map(function (l) { return el("li", { text: l }); })));
+      if (a.versionSource) sum.appendChild(el("p", { cls: "muted", text: "Source: " + a.versionSource + "." }));
+    }
+    if (a.fixKnown) sum.appendChild(el("p", null, [el("strong", { text: "Fixed release (" + a.fixSource + "): " }),
+      a.fixed.map(function (f) { return f.product + ": " + f.text; }).join("; ")]));
+    if (a.advisory) sum.appendChild(el("p", null, [el("strong", { text: "Primary advisory: " }), link(a.advisory.url, a.advisory.label)]));
+    if (a.notes.length) sum.appendChild(el("p", { cls: "muted vv-limit", text: a.notes.join(" ") }));
+    if (!a.advisory) sum.appendChild(el("p", { cls: "muted" }, ["Next step: check the vendor’s security advisories, and the ", link("https://nvd.nist.gov/vuln/detail/" + r.cve, "NVD record"), "."]));
+    sum.appendChild(el("h4", { text: "Why it matters" }));
+    sum.appendChild(el("p", null, [bf.why.lead + " ", el("span", { cls: "vv-ev " + bf.why.evidence.kind, text: bf.why.evidence.text })]));
+    var asb = el("button", { type: "button", cls: "btn vv-open", id: "assess-btn", "aria-controls": "assess-out", text: "Open vulnerability assessment →" });
+    asb.addEventListener("click", function () { renderAssessment(opts.assessRecord || r, asb); });
+    sum.appendChild(el("p", { cls: "vv-actions" }, [asb].concat(opts.actions || [])));
+    return sum;
+  }
+  function group(id, title, note, kids) {
+    var g = el("details", { cls: "vv-group", id: id }, [el("summary", null, [el("span", { text: title }), note ? el("span", { cls: "muted", text: " · " + note }) : null])]);
+    kids.forEach(function (k) { if (k) g.appendChild(k); });
+    return g;
+  }
+  // open any collapsed group that holds the #target (deep links such as #playbook and #pb-step-2 from the threat hunt)
+  function openHash() {
+    var id = (location.hash || "").slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    for (var n = t; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
+    t.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", openHash);
+
   function renderRecord(d, r) {
-    var e = ep(r.cve), cv = r.cvss;
+    var e = ep(r.cve), cv = r.cvss, A = window.TWAssess;
+    var bf = A.brief(r, { epss: e, playbook: ctx.playbooks[r.cve] || null });
     d.appendChild(el("div", { cls: "vv-head" }, [el("h2", { text: r.cve }),
       el("span", { cls: "meta", text: [r.vendor, r.product].filter(Boolean).join(" ") || "Product unknown" }),
       window.TWInv ? window.TWInv.button(r.cve, { from: "validate", ref: r.cve }) : null]));
+    var advs = r.vendorAdvisories || [], notices = [];
+    if (r.vendorPublishedOnly) notices.push("Vendor-published, awaiting CVE record: " + (advs[0] && advs[0].vendor ? advs[0].vendor : "the vendor") +
+      " has released an advisory, but NVD and the official CVE List don’t have a record yet. Details come from the vendor advisory until NVD data is published.");
+    else if (r.cveListOnly) notices.push("Published in the official CVE List; NVD hasn’t analysed it yet. Details come from the CVE record and any vendor advisories.");
+    else if (r.nvdPending) notices.push("NVD details haven’t been collected yet, so CVSS and affected versions may be missing until the next catalog run.");
     var pb = el("button", { type: "button", cls: "btn secondary", id: "plan-toggle" });
     function pbText() { pb.textContent = inPlan(r.cve) ? "✓ In test plan — remove" : "Add to controlled test plan"; pb.disabled = !inPlan(r.cve) && plan.length >= PLAN_MAX; }
     pb.addEventListener("click", function () { togglePlan(r.cve); pbText(); });
     pbText();
-    var asb = el("button", { type: "button", cls: "btn", id: "assess-btn", text: "Assess: generate vulnerability assessment" });
-    asb.addEventListener("click", function () { renderAssessment(r, asb); });
-    d.appendChild(el("p", null, [asb, " ", pb, " ", el("a", { href: "#plan", text: "View plan" })]));
-    d.appendChild(el("div", { id: "assess-out" }));
+    d.appendChild(el("div", { cls: "vv-triage", id: "vv-triage" }, [
+      summaryCard(r, bf, { notices: notices, actions: [" ", pb, " ", el("a", { href: "#plan", text: "View plan" })] }),
+      el("div", { id: "assess-out", cls: "vv-assess-slot" })]));
+
+    // supporting evidence, grouped and collapsed below the main action
+    d.appendChild(el("h3", { cls: "vv-ev-h", text: "Supporting evidence and deeper work" }));
+    var pbLink = el("a", { href: "#playbook", text: "Validation playbook" });
+    var hunt = huntLink(r.cve);
+    d.appendChild(el("p", { cls: "vv-deeper" }, ["Go deeper: ", pbLink, hunt ? " · " : null, hunt ? el("a", { href: hunt, text: "Hunt for exploitation in the Investigation Center" }) : null,
+      " · ", el("a", { href: "#plan", text: "Controlled test plan" }), " · ", el("a", { href: "#multi", text: "Assess several CVEs" })]));
+
+    // group 1: affected products and vendor advisories
+    var g1 = [];
+    if (r.title || r.description) g1.push(el("section", { cls: "card" }, [el("h3", { text: "Description" }), r.title ? el("p", { cls: "lead", text: r.title }) : null, r.description ? el("p", { text: r.description }) : null]));
+    var aff = el("section", { cls: "card" }, [el("h3", { text: "Affected products (NVD CPE configuration)" })]);
+    if (!r.affected.length) aff.appendChild(el("p", { cls: "muted", text: "Unknown — NVD hasn’t published affected configurations. Use the vendor advisory." }));
+    else {
+      aff.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
+        el("thead", null, [el("tr", null, ["Vendor", "Product", "Vulnerable versions"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", null, r.affected.map(function (a) { return el("tr", null, [el("td", { text: a.vendor }), el("td", { text: a.product }), el("td", { cls: "mono", text: a.versions })]); }))])]));
+      if (r.affectedTruncated) aff.appendChild(el("p", { cls: "muted", text: "More configurations exist; see NVD." }));
+      aff.appendChild(el("p", { cls: "muted", text: "“< X” means versions before X are listed as vulnerable. Confirm the fixed version in the vendor advisory — backports can differ." }));
+    }
+    g1.push(aff);
+    var advBox = el("div");
+    if (advs.length) renderAdvisories(advBox, advs);
+    g1.push(advBox);
+    d.appendChild(group("affected-details", "Affected products and vendor advisories",
+      (r.affected.length ? r.affected.length + (r.affectedTruncated ? "+" : "") + " NVD entries" : "no NVD entries") + " · " + advs.length + " advisor" + (advs.length === 1 ? "y" : "ies"), g1));
+
+    // group 2: threat evidence
+    var g2 = [];
     var sg = r.significance;
     if (sg) {
       var why = sg.decidedBy === "weights" ? "weighted score across the seven significance dimensions" : floorText(sg.decidedBy) + " (rule " + sg.decidedBy + ")";
       var SIGN = { kev: "KEV", itw: "Exploited", poc: "Public PoC", likely: "Likely to be exploited" };
-      d.appendChild(el("p", { cls: "vv-sig" }, [el("b", { text: "AEGIS rating: " }), tierChip(sg.tier),
+      g2.push(el("p", { cls: "vv-sig" }, [el("b", { text: "AEGIS rating: " }), tierChip(sg.tier),
         " " + (sg.tracked ? "Tracked" : "Not tracked") + " · " + why + ".",
         (sg.trackingSignals || []).length ? el("span", { cls: "muted", text: " Always tracked because: " + sg.trackingSignals.map(function (k) { return SIGN[k] || k; }).join(", ") + "." }) : null]));
     }
-    if (r.title) d.appendChild(el("p", { cls: "lead", text: r.title }));
-    if (r.description) d.appendChild(el("p", { text: r.description }));
-    var advs = r.vendorAdvisories || [];
-    if (r.vendorPublishedOnly) d.appendChild(el("p", { cls: "notice", text: "Vendor-published, awaiting CVE record: " + (advs[0] && advs[0].vendor ? advs[0].vendor : "the vendor") +
-      " has released an advisory for this CVE, but NVD and the official CVE List don’t have a record yet. Details below come from the vendor advisory and will be replaced by NVD data once it is published." }));
-    else if (r.cveListOnly) d.appendChild(el("p", { cls: "notice", text: "Published in the official CVE List; NVD hasn’t analysed it yet. Details below come from the CVE record and any vendor advisories, and will be enriched with NVD data once available." }));
-    else if (r.nvdPending) d.appendChild(el("p", { cls: "notice", text: "NVD details for this CVE haven’t been collected yet. CVSS and affected versions show as Unknown until the next catalog runs fill them in." }));
-
-    // risk badges
     var exploit = r.exploitStatus || {}, xp = r.exploitation || {}, pocs = r.pocs || {}, intel = r.intel || {};
     var others = (xp.sources || []).filter(function (s) { return s.source !== "CISA KEV"; });
     var badges = [
@@ -382,34 +463,18 @@
         r.fixRefs.length || advFixes(advs) ? [r.fixRefs.length ? r.fixRefs.length + " NVD patch/mitigation reference(s)" : null,
           advFixes(advs) ? advFixes(advs) + " fix(es) in vendor advisories" : null].filter(Boolean).join(" · ") : "None referenced in NVD or vendor advisories"]
     ];
-    d.appendChild(el("div", { cls: "badges", role: "list", "aria-label": "Risk indicators" }, badges.map(function (b) {
+    g2.push(el("div", { cls: "badges", role: "list", "aria-label": "Risk indicators" }, badges.map(function (b) {
       return el("div", { cls: "rbadge " + b[0] + (b[1] ? " on" : " off"), role: "listitem" },
         [el("b", { text: b[2] + (b[1] ? "" : ": no") }), el("span", { text: b[3] })]);
     })));
-    d.appendChild(el("p", { cls: "muted", text: "High EPSS = 95th percentile or above. These indicators are separate kinds of evidence — none on its own means a specific system is vulnerable or compromised." }));
+    g2.push(el("p", { cls: "muted", text: "High EPSS = 95th percentile or above. These indicators are separate kinds of evidence — none on its own means a specific system is vulnerable or compromised." }));
     // attack precedent: has this CVE, or its type of vulnerability, been used in recorded attacks? (tw-precedent.js)
     var precSlot = el("div", { id: "prec-slot" });
-    d.appendChild(precSlot);
-    if (window.TWPrecedent) window.TWPrecedent.load().then(function (data) {
-      var badge = d.querySelector(".rbadge.prec");
-      if (!data.ok) { if (badge) badge.querySelector("span").textContent = "Incident history not available"; return; }
-      var a = window.TWPrecedent.assess(r.cve, { vendor: r.vendor, product: r.product, cwes: r.cwes, kev: r.kev }, data);
-      if (badge) {
-        var on = a.level !== "none";
-        badge.className = "rbadge prec " + (on ? "on " + a.level : "off");
-        badge.querySelector("b").textContent = a.level === "used" ? "Used in past attacks" : a.level === "type" ? "Type used in past attacks" : "Used in past attacks: no";
-        var h = a.history;
-        badge.querySelector("span").textContent = a.level === "used" ? ((h && h.incidents) ? h.incidents + " recorded incident" + (h.incidents > 1 ? "s" : "") : "CISA KEV: exploited in the wild")
-          : a.level === "type" ? (a.weakness.cwe + ": " + a.weakness.exploitedCves + " exploited CVEs") : "No recorded precedent";
-      }
-      precSlot.appendChild(window.TWPrecedent.render(a, { asOf: (epss.date || ""), onCve: function (c) { go(c, true); window.scrollTo(0, 0); } }));
-    });
-    if (advs.length) renderAdvisories(d, advs);
-
+    g2.push(precSlot);
     // evidence ribbon
     var usable = r.detections.filter(function (x) { return x.reviewStatus !== "rejected"; });
     var reviewed = usable.filter(function (x) { return x.reviewStatus === "reviewed"; });
-    d.appendChild(el("section", { cls: "card", "aria-labelledby": "rib-h" }, [
+    g2.push(el("section", { cls: "card", "aria-labelledby": "rib-h" }, [
       el("h3", { id: "rib-h", text: "Evidence path" }),
       el("ol", { cls: "ribbon" }, [
         el("li", { cls: "met" }, [el("span", { cls: "st", text: "Advisory" }), el("strong", { text: "Published" }),
@@ -417,7 +482,7 @@
             r.published ? "NVD published " + r.published.slice(0, 10) + "." : (r.kev ? "Listed by CISA KEV." : "Advisory date unknown.") })]),
         el("li", null, [el("span", { cls: "st", text: "Possible exposure" }), el("strong", { text: "Check your inventory" }),
           el("p", { text: r.affected.length ? "Exposed only if you run an affected product and version (see Affected)." :
-            (r.vendorAdvisories || []).some(function (a) { return a.products && a.products.length; }) ? "Check the affected products listed in the vendor advisory above." :
+            advs.some(function (a) { return a.products && a.products.length; }) ? "Check the affected products listed in the vendor advisory." :
             "Affected versions not yet published by NVD; use the vendor advisory." })]),
         el("li", { cls: usable.length ? "" : "na" }, [el("span", { cls: "st", text: "Detection signal" }),
           el("strong", { text: usable.length ? usable.length + " public check" + (usable.length > 1 ? "s" : "") : "No public check indexed" }),
@@ -426,56 +491,6 @@
           el("p", { text: "Only after authorized testing and human review. Never inferred from public data." })])
       ])
     ]));
-
-    d.appendChild(renderPlaybook(r));
-    var left = el("div"), right = el("div");
-    d.appendChild(el("div", { cls: "vv-grid" }, [left, right]));
-
-    // facts
-    var facts = [
-      ["CVSS", cv ? cv.score + " " + (cv.severity || "") + " (v" + cv.version + ", source " + unknown(cv.source) + ")" : "Unknown"],
-      ["Vector", cv ? unknown(cv.vector) : "Unknown"],
-      ["Attack / auth / UI", cv ? [unknown(cv.attackVector), "privileges " + unknown(cv.privileges), "user interaction " + unknown(cv.userInteraction)].join(" · ") : "Unknown"],
-      ["EPSS", e ? (e.score * 100).toFixed(2) + "% probability · " + pct(e.percentile) + " percentile · model date " + (epss.date || "unknown") : "Unknown (no EPSS score published)"],
-      ["CISA KEV", r.kev ? "Listed " + r.kev.dateAdded + " · federal due date " + unknown(r.kev.dueDate) + " · ransomware use " + r.kev.ransomware : "Not listed"],
-      ["Required action (KEV)", r.kev ? unknown(r.kev.requiredAction) : "—"],
-      ["Weakness", r.cwes.length ? r.cwes.join(", ") : "Unknown"],
-      ["NVD status", unknown(r.nvdStatus) + (r.lastModified ? " · modified " + r.lastModified.slice(0, 10) : "")]
-    ];
-    var dl = el("dl", { cls: "facts" });
-    facts.forEach(function (f) { dl.appendChild(el("dt", { text: f[0] })); dl.appendChild(el("dd", { text: f[1] })); });
-    left.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Key facts" }), dl]));
-
-    // affected
-    var aff = el("section", { cls: "card" }, [el("h3", { text: "Affected products (NVD CPE configuration)" })]);
-    if (!r.affected.length) aff.appendChild(el("p", { cls: "muted", text: "Unknown — NVD hasn’t published affected configurations. Use the vendor advisory." }));
-    else {
-      aff.appendChild(el("div", { cls: "tbl-wrap" }, [el("table", null, [
-        el("thead", null, [el("tr", null, ["Vendor", "Product", "Vulnerable versions"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
-        el("tbody", null, r.affected.map(function (a) { return el("tr", null, [el("td", { text: a.vendor }), el("td", { text: a.product }), el("td", { cls: "mono", text: a.versions })]); }))])]));
-      if (r.affectedTruncated) aff.appendChild(el("p", { cls: "muted", text: "More configurations exist; see NVD." }));
-      aff.appendChild(el("p", { cls: "muted", text: "“< X” means versions before X are listed as vulnerable. Confirm the fixed version in the vendor advisory — backports can differ." }));
-    }
-    left.appendChild(aff);
-
-    // priority calculator (right)
-    var expSel = el("select", { id: "pc-exp" }, [["unknown", "Unknown"], ["internet", "Internet-facing"], ["internal", "Internal only"], ["none", "Not deployed"]]
-      .map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
-    var critSel = el("select", { id: "pc-crit" }, [["unknown", "Unknown"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]
-      .map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
-    var out = el("div", { "aria-live": "polite" });
-    right.appendChild(el("section", { cls: "card", "aria-labelledby": "pc-h" }, [
-      el("h3", { id: "pc-h", text: "Priority for your environment" }),
-      el("p", { cls: "muted", text: "Optional. Nothing you choose here leaves your browser." }),
-      el("div", { cls: "calc" }, [el("label", null, ["Exposure", expSel]), el("label", null, ["Asset criticality", critSel])]),
-      out,
-      el("p", { cls: "muted", text: "Guidance only, not policy. Response windows are suggestions." })
-    ]));
-    function calc() { out.textContent = ""; var p = priority(r, e, expSel.value, critSel.value);
-      out.appendChild(el("div", { cls: "tier", text: p.tier })); out.appendChild(el("p", { text: p.window }));
-      out.appendChild(el("ul", { cls: "plain" }, p.reasons.map(function (t) { return el("li", { text: t }); }))); }
-    expSel.addEventListener("change", calc); critSel.addEventListener("change", calc); calc();
-
     // exploitation intelligence
     var xli = (xp.sources || []).map(function (s) {
       return el("li", null, [link(s.url, s.source), s.date ? " · " + s.date : ""]);
@@ -497,8 +512,8 @@
     if ((intel.exploitationReports || []).length) zcard.push(el("p", null, ["Exploitation reports (VulnCheck): "].concat(
       intel.exploitationReports.slice(0, 6).map(function (x, i) { return el("span", null, [i ? ", " : "", link(x.url, x.added || "report " + (i + 1))]); }))));
     zcard.push(el("p", { cls: "muted", text: "Compromise of a specific system can’t be determined from public data. " + (exploit.note || "") }));
-    right.appendChild(el("section", { cls: "card" }, zcard));
-
+    var left = el("div"), right = el("div");
+    left.appendChild(el("section", { cls: "card" }, zcard));
     // public exploits & PoCs
     var pc = [el("h3", { text: "Public exploits & proof-of-concept code" })];
     function pgroup(title, items, fn) { if (items && items.length) pc.push(el("h4", { text: title }), el("ul", { cls: "plain" }, items.map(fn))); }
@@ -512,11 +527,10 @@
     pgroup("GitHub PoCs (top " + (pocs.github || []).length + " of " + (pocs.githubTotal || 0) + " by stars)", pocs.github, function (g) {
       return el("li", null, [link(g.url, g.repo), " · ★" + g.stars + (g.updated ? " · updated " + g.updated : "") + (g.description ? " — " + g.description : "")]);
     });
-    pgroup("References tagged Exploit by NVD", pocs.nvdTagged || r.exploitRefs, function (u, i) { return el("li", null, [link(u)]); });
+    pgroup("References tagged Exploit by NVD", pocs.nvdTagged || r.exploitRefs, function (u) { return el("li", null, [link(u)]); });
     if (pc.length === 1) pc.push(el("p", { cls: "muted", text: "No public exploit or PoC found in Metasploit, Exploit-DB, GitHub (PoC-in-GitHub) or NVD references." }));
     else pc.push(el("p", { cls: "notice", text: "Links only — nothing is downloaded or run. GitHub PoCs are unvetted and sometimes contain malware: review code in an isolated lab, never on production, and only against systems you are authorized to test." }));
-    right.appendChild(el("section", { cls: "card" }, pc));
-
+    left.appendChild(el("section", { cls: "card" }, pc));
     // MITRE ATT&CK and threat actors
     var tech = (r.attack && r.attack.techniques) || [];
     var ac = [el("h3", { text: "Threat actors & MITRE ATT&CK" })];
@@ -531,32 +545,77 @@
     if (ac.length === 1) ac.push(el("p", { cls: "muted", text: "No ATT&CK group, campaign or technique cites this CVE yet." }));
     else ac.push(el("p", { cls: "muted", text: "Groups, campaigns and software are listed only where MITRE ATT&CK’s own text cites this CVE. Technique mappings come from ATT&CK procedure examples and the Center for Threat-Informed Defense KEV mappings." }));
     right.appendChild(el("section", { cls: "card" }, ac));
+    // patch-window rubric (docs/THREATWATCH.md): network position and asset criticality, separate from the exposure status
+    var expSel = el("select", { id: "pc-exp" }, [["unknown", "Unknown"], ["internet", "Internet-facing"], ["internal", "Internal only"], ["none", "Not deployed"]]
+      .map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
+    var critSel = el("select", { id: "pc-crit" }, [["unknown", "Unknown"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]
+      .map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
+    var out = el("div", { "aria-live": "polite" });
+    right.appendChild(el("section", { cls: "card", "aria-labelledby": "pc-h" }, [
+      el("h3", { id: "pc-h", text: "Patch-window rubric" }),
+      el("p", { cls: "muted", text: "Optional. Estimates a response window from network position and asset criticality. Nothing you choose here leaves your browser." }),
+      el("div", { cls: "calc" }, [el("label", null, ["Network position", expSel]), el("label", null, ["Asset criticality", critSel])]),
+      out,
+      el("p", { cls: "muted", text: "Guidance only, not policy. Response windows are suggestions." })
+    ]));
+    function calc() { out.textContent = ""; var p = priority(r, e, expSel.value, critSel.value);
+      out.appendChild(el("div", { cls: "tier", text: p.tier })); out.appendChild(el("p", { text: p.window }));
+      out.appendChild(el("ul", { cls: "plain" }, p.reasons.map(function (t) { return el("li", { text: t }); }))); }
+    expSel.addEventListener("change", calc); critSel.addEventListener("change", calc); calc();
+    g2.push(el("div", { cls: "vv-grid" }, [left, right]));
+    var evNote = [r.kev ? "CISA KEV" : null, xp.zeroDay ? "zero-day" : null, others.length ? "exploitation reports" : null, exploit.publicExploitReference ? "public PoC" : null, (intel.groups || []).length ? "threat actors" : null].filter(Boolean);
+    d.appendChild(group("threat-evidence", "Threat evidence", evNote.length ? evNote.join(", ") : "no exploitation or PoC recorded", g2));
+    if (window.TWPrecedent) window.TWPrecedent.load().then(function (data) {
+      var badge = d.querySelector(".rbadge.prec");
+      if (!data.ok) { if (badge) badge.querySelector("span").textContent = "Incident history not available"; return; }
+      var a = window.TWPrecedent.assess(r.cve, { vendor: r.vendor, product: r.product, cwes: r.cwes, kev: r.kev }, data);
+      if (badge) {
+        var on = a.level !== "none";
+        badge.className = "rbadge prec " + (on ? "on " + a.level : "off");
+        badge.querySelector("b").textContent = a.level === "used" ? "Used in past attacks" : a.level === "type" ? "Type used in past attacks" : "Used in past attacks: no";
+        var h = a.history;
+        badge.querySelector("span").textContent = a.level === "used" ? ((h && h.incidents) ? h.incidents + " recorded incident" + (h.incidents > 1 ? "s" : "") : "CISA KEV: exploited in the wild")
+          : a.level === "type" ? (a.weakness.cwe + ": " + a.weakness.exploitedCves + " exploited CVEs") : "No recorded precedent";
+      }
+      precSlot.appendChild(window.TWPrecedent.render(a, { asOf: (epss.date || ""), onCve: function (c) { go(c, true); window.scrollTo(0, 0); } }));
+    });
 
-    // references with copy
+    // group 3: sources and references
+    var g3 = [];
+    var facts = [
+      ["CVSS", cv ? cv.score + " " + (cv.severity || "") + " (v" + cv.version + ", source " + unknown(cv.source) + ")" : "Unknown"],
+      ["Vector", cv ? unknown(cv.vector) : "Unknown"],
+      ["Attack / auth / UI", cv ? [unknown(cv.attackVector), "privileges " + unknown(cv.privileges), "user interaction " + unknown(cv.userInteraction)].join(" · ") : "Unknown"],
+      ["EPSS", e ? (e.score * 100).toFixed(2) + "% probability · " + pct(e.percentile) + " percentile · model date " + (epss.date || "unknown") : "Unknown (no EPSS score published)"],
+      ["CISA KEV", r.kev ? "Listed " + r.kev.dateAdded + " · federal due date " + unknown(r.kev.dueDate) + " · ransomware use " + r.kev.ransomware : "Not listed"],
+      ["Required action (KEV)", r.kev ? unknown(r.kev.requiredAction) : "—"],
+      ["Weakness", r.cwes.length ? r.cwes.join(", ") : "Unknown"],
+      ["NVD status", unknown(r.nvdStatus) + (r.lastModified ? " · modified " + r.lastModified.slice(0, 10) : "")]
+    ];
+    var dl = el("dl", { cls: "facts" });
+    facts.forEach(function (f) { dl.appendChild(el("dt", { text: f[0] })); dl.appendChild(el("dd", { text: f[1] })); });
+    var l3 = el("div"), r3 = el("div");
+    l3.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Key facts" }), dl]));
     var refs = [{ label: "NVD", url: "https://nvd.nist.gov/vuln/detail/" + r.cve }];
     if (r.kev) refs.push({ label: "CISA KEV", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" });
     r.vendorRefs.concat(r.fixRefs).forEach(function (x) { if (!refs.some(function (y) { return y.url === x.url; })) refs.push({ label: x.tags.join(", ") || "Reference", url: x.url }); });
     r.references.forEach(function (x) { if (refs.length < 14 && !refs.some(function (y) { return y.url === x.url; })) refs.push({ label: x.tags.join(", ") || "Reference", url: x.url }); });
-    right.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Primary references" }),
+    r3.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Primary references" }),
       el("ul", { cls: "plain refs" }, refs.map(function (x) {
         var b = el("button", { type: "button", cls: "btn secondary copy", text: "Copy", "aria-label": "Copy link: " + x.label });
         b.addEventListener("click", function () { copy(x.url, b); });
         return el("li", null, [el("span", { cls: "muted", text: x.label + ": " }), link(x.url), b]);
       }))]));
-
-    // related ThreatWatch content
     var ap = r.appearsIn || {}, rel = [];
     (ap.briefs || []).slice(-5).reverse().forEach(function (b) {
       var isLatest = b === (status && status.latestEdition);
       rel.push(el("li", null, [isLatest ? el("a", { href: "./", text: "Daily brief " + b + " (today’s edition)" }) : "Daily brief " + b]));
     });
     (ap.months || []).forEach(function (m) { rel.push(el("li", null, [el("a", { href: "./#monthly", text: "Monthly summary " + m })])); });
-    right.appendChild(el("section", { cls: "card" }, [el("h3", { text: "In ThreatWatch" }),
+    l3.appendChild(el("section", { cls: "card" }, [el("h3", { text: "In ThreatWatch" }),
       rel.length ? el("ul", { cls: "plain" }, rel) : el("p", { cls: "muted", text: "Not yet featured in a daily brief or monthly summary." })]));
-
-    // provenance
     var pv = r.provenance || {};
-    right.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Sources & freshness" }), el("ul", { cls: "plain" }, [
+    l3.appendChild(el("section", { cls: "card" }, [el("h3", { text: "Sources & freshness" }), el("ul", { cls: "plain" }, [
       pv.nvd ? el("li", null, [link(pv.nvd.url, "NVD"), " · record modified " + unknown(pv.nvd.lastModified).slice(0, 10)]) : el("li", { text: "NVD: not yet collected" }),
       pv.kev ? el("li", null, [link(pv.kev.url, "CISA KEV"), " · catalog " + unknown(pv.kev.catalogVersion) + " · fetched " + fmtTime(pv.kev.fetchedAt)]) : null,
       el("li", { text: "FIRST EPSS · model date " + unknown(epss.date) }),
@@ -564,6 +623,13 @@
       pv.detections ? el("li", { text: "Nuclei templates · commit " + unknown(status && status.sources && status.sources.nucleiCommit) }) : null,
       status ? el("li", { text: "Catalog last updated " + fmtTime(status.lastSuccessAt) }) : null
     ])]));
+    g3.push(el("div", { cls: "vv-grid" }, [l3, r3]));
+    d.appendChild(group("sources-refs", "Sources and references", refs.length + " references", g3));
+
+    // group 4: the validation playbook (deep links #playbook and #pb-step-N open it)
+    d.appendChild(group("playbook-group", "Validation playbook: is " + r.cve + " really present here?", "advisory, installed software, configuration and exposure", [renderPlaybook(r)]));
+    pbLink.addEventListener("click", function (ev) { ev.preventDefault(); var g = $("playbook-group"); g.open = true; g.scrollIntoView({ block: "start" }); });
+    openHash();
   }
 
   // Deterministic rubric — mirrored in docs/THREATWATCH.md.
@@ -638,27 +704,56 @@
       return c;
     });
   }
+  // The exposure status is reported by the reader for the CVE on screen. It lives only in this variable: it is not
+  // saved, not put in a URL and not sent anywhere. Opening a different CVE starts again at Unknown.
+  var expState = { cve: null, status: "unknown" };
   function renderAssessment(r, btn) {
-    var out = $("assess-out"); if (!out || !window.TWAssess) return;
-    btn.disabled = true; btn.textContent = "Generating assessment…";
-    assessContext(r).then(function (ctx2) {
-      var m = window.TWAssess.build(r, ctx2);
+    var out = $("assess-out"), A = window.TWAssess; if (!out || !A) return;
+    var openH = $("as-h");
+    if (openH) { openH.focus(); return; }
+    if (expState.cve !== r.cve) expState = { cve: r.cve, status: "unknown" };
+    btn.disabled = true; btn.textContent = "Opening assessment…";
+    assessContext(r).catch(function () { return { epss: ep(r.cve), attackers: [], iocs: [] }; }).then(function (ctx2) {
+      ctx2.playbook = ctx.playbooks[r.cve] || null; ctx2.exposure = expState.status;
+      var m = A.build(r, ctx2);
       out.textContent = "";
-      var dl = el("button", { type: "button", cls: "btn", text: "Download assessment (.html, printable to PDF)" });
-      dl.addEventListener("click", function () { download(r.cve + "-vulnerability-assessment.html", window.TWAssess.toHTML(m), "text/html"); });
+      var sel = el("select", { id: "as-exp", "aria-describedby": "as-exp-note" }, A.EXPOSURE.map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
+      sel.value = m.exposure.status;
+      var live = el("div", { cls: "assess-live", "aria-live": "polite" }), deferBox = el("div");
+      function draw() {
+        live.textContent = ""; live.appendChild(A.decisionDOM(m, el));
+        deferBox.textContent = "";
+        if (m.exposure.defer.length) deferBox.appendChild(el("details", { cls: "assess-more" }, [el("summary", { text: "When deferral can be justified" }),
+          el("ul", null, m.exposure.defer.map(function (t) { return el("li", { text: t }); }))]));
+      }
+      sel.addEventListener("change", function () { expState.status = sel.value; A.setExposure(m, sel.value); draw(); });
+      draw();
+      var dl = el("button", { type: "button", cls: "btn", text: "Download (.html, printable to PDF)" });
+      dl.addEventListener("click", function () { download(r.cve + "-vulnerability-assessment.html", A.toHTML(m), "text/html"); });
       var pr = el("button", { type: "button", cls: "btn secondary", text: "Print" });
       pr.addEventListener("click", function () { printAssess([assessNode(m)]); });
       var hide = el("button", { type: "button", cls: "btn secondary", text: "Close" });
-      hide.addEventListener("click", function () { out.textContent = ""; });
-      out.appendChild(el("section", { cls: "card assess-card", "aria-labelledby": "as-h" }, [
-        el("h3", { id: "as-h", text: m.title }),
-        el("p", { cls: "muted", text: "Generated in your browser from the AEGIS record and public sources. Validate against your own inventory and the vendor advisory before acting." }),
-        el("p", null, [dl, " ", pr, " ", hide]),
-        window.TWAssess.toDOM(m, el),
-        el("h4", { text: "References" }),
-        el("ol", null, m.references.map(function (u) { return el("li", null, [link(u)]); }))]));
-      btn.disabled = false; btn.textContent = "Regenerate assessment";
-      out.scrollIntoView({ behavior: "smooth", block: "start" });
+      hide.addEventListener("click", function () { out.textContent = ""; var t = $("vv-triage"); if (t) t.classList.remove("open"); btn.focus(); });
+      var why = m.decision.why.length ? m.decision.why : ["No exploitation, public exploit code or critical severity is recorded."];
+      var h = el("h3", { id: "as-h", tabindex: "-1", text: (m.facts.product || r.cve) + " exposure decision" });
+      out.appendChild(el("section", { cls: "card assess-card", id: "assessment", "aria-labelledby": "as-h" }, [
+        el("p", { cls: "vv-label", text: "Vulnerability assessment · " + r.cve }),
+        h,
+        el("p", { cls: "assess-dec " + m.decision.level }, [el("strong", { text: "Public threat priority: " + m.decision.label }), " — " + m.decision.window]),
+        el("label", { "for": "as-exp", cls: "assess-exp-l", text: "Exposure status in your environment" }),
+        sel,
+        el("p", { cls: "muted", id: "as-exp-note", text: "You report this; public data never sets it. It stays in this browser view: not saved, not added to links, not sent anywhere." }),
+        live,
+        el("div", { cls: "assess-ev" }, [
+          deferBox,
+          el("details", { cls: "assess-more" }, [el("summary", { text: "Why this public threat priority" }), el("ul", null, why.map(function (t) { return el("li", { text: t }); }))]),
+          el("details", { cls: "assess-more" }, [el("summary", { text: "Full assessment: threat, exploits, hunting and remediation" }), A.sectionsDOM(m, el)]),
+          el("details", { cls: "assess-more" }, [el("summary", { text: "References (" + m.references.length + ")" }), el("ol", null, m.references.map(function (u) { return el("li", null, [link(u)]); }))])]),
+        el("p", { cls: "dl-row" }, [dl, " ", pr, " ", hide]),
+        el("p", { cls: "muted", text: "Generated in your browser from the AEGIS record and public sources. Print and download include the exposure status you choose here." })]));
+      var t = $("vv-triage"); if (t) t.classList.add("open");
+      btn.disabled = false; btn.textContent = "Open vulnerability assessment →";
+      h.focus();
     });
   }
 
