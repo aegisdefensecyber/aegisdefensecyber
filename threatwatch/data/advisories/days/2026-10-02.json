@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-02",
-  "count": 356,
+  "count": 358,
   "items": [
     {
       "id": "ELA-1841-1",
@@ -3756,6 +3756,42 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:72831",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kpatch-patch-6_12_0-211_16_1 and kpatch-patch-6_12_0-211_49_1 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:72831",
+      "released": "2026-10-02T09:14:56Z",
+      "updated": "2026-12-02T21:13:49Z",
+      "cves": [
+        "CVE-2026-46145",
+        "CVE-2026-46189",
+        "CVE-2026-74581"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:72831"
+        },
+        {
+          "t": "To mitigate this issue, prevent the `vmw_pvrdma` kernel module from loading. Create a file named `/etc/modprobe.d/disable-vmw_pvrdma.conf` with the following c…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable the `ipv6` kernel module at boot using the kernel command-line parameter: ``` grubby --update-kernel=ALL --args=\"ipv6.disable=1…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
       "id": "AZL-107396",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -3792,6 +3828,31 @@
         "Azure Linux: qtbase"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:74865",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:74865",
+      "released": "2026-10-02T09:19:24Z",
+      "updated": "2026-12-04T10:59:11Z",
+      "cves": [
+        "CVE-2026-81871"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:74865"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "RHSA-2026:74865",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-08-08",
-  "count": 58,
+  "count": 65,
   "items": [
     {
       "id": "openSUSE-SU-2024:14244-1",
@@ -608,6 +608,126 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42251",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mm: page_ref: remove folio_try_get_rcu() The below bug was reported on a non-SMP kernel: [ 275.267158][ T4335] ------------[ cut here ]------------ [ 2…",
+      "url": "https://ubuntu.com/security/notices/USN-7089-1",
+      "released": "2024-08-08T09:15:00Z",
+      "updated": "2026-11-24T10:06:16Z",
+      "cves": [
+        "CVE-2024-42251"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1018.19~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1017.20~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.8 6.8.0-1017.19~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42254",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: io_uring: fix error pbuf checking Syz reports a problem, which boils down to NULL vs IS_ERR inconsistent error handling in io_alloc_pbuf_ring(). KASAN:…",
+      "released": "2024-08-08T09:15:00Z",
+      "updated": "2026-11-24T10:06:17Z",
+      "cves": [
+        "CVE-2024-42254"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42255",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: tpm: Use auth only after NULL check in tpm_buf_check_hmac_response() Dereference auth after NULL check in tpm_buf_check_hmac_response(). Otherwise, unl…",
+      "released": "2024-08-08T09:15:00Z",
+      "updated": "2026-11-24T10:06:17Z",
+      "cves": [
+        "CVE-2024-42255"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42256",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: cifs: Fix server re-repick on subrequest retry When a subrequest is marked for needing retry, netfs will call cifs_prepare_write() which will make cifs…",
+      "released": "2024-08-08T09:15:00Z",
+      "updated": "2026-11-24T10:06:17Z",
+      "cves": [
+        "CVE-2024-42256"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42257",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ext4: use memtostr_pad() for s_volume_name As with the other strings in struct ext4_super_block, s_volume_name is not NUL terminated. The other strings…",
+      "released": "2024-08-08T09:15:00Z",
+      "updated": "2026-11-24T10:06:17Z",
+      "cves": [
+        "CVE-2024-42257"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.3"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "AZL-48706",
@@ -1423,6 +1543,22 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2024-41942",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "JupyterHub is software that allows one to create a multi-user server for Jupyter notebooks. Prior to versions 4.1.6 and 5.1.0, if a user is granted the `admin:users` scope, they may escalate their own privileges by maki…",
+      "released": "2024-08-08T15:15:00Z",
+      "updated": "2026-11-24T10:05:54Z",
+      "cves": [
+        "CVE-2024-41942"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jupyterhub"
+      ],
+      "seen": "2026-12-15"
+    },
+    {
       "id": "msrc_CVE-2024-7532",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -1457,6 +1593,22 @@
         "Ubuntu: nvidia-cuda-toolkit"
       ],
       "seen": "2026-12-14"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-42365",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Asterisk is an open source private branch exchange (PBX) and telephony toolkit. Prior to asterisk versions 18.24.2, 20.9.2, and 21.4.2 and certified-asterisk versions 18.9-cert11 and 20.7-cert2, an AMI user with `write=…",
+      "released": "2024-08-08T17:15:00Z",
+      "updated": "2026-11-24T10:06:29Z",
+      "cves": [
+        "CVE-2024-42365"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: asterisk"
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "RHSA-2024:5145",

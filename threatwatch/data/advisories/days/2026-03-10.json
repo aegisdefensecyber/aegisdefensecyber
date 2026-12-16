@@ -1,8 +1,46 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-10",
-  "count": 157,
+  "count": 160,
   "items": [
+    {
+      "id": "ICSA-26-071-04",
+      "src": "csaf_cisa",
+      "vendor": "Siemens",
+      "title": "Siemens SIMATIC",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-452276.html",
+      "released": "2026-03-10T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2025-40943"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.6,
+      "products": [
+        "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0)",
+        "SIMATIC Drive Controller CPU 1507D TF (6ES7615-7DF10-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SJ01-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SK03-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DJ01-0AB0)",
+        "SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DK03-0AB0)"
+      ],
+      "fix": [
+        {
+          "t": "Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only",
+          "u": null
+        },
+        {
+          "t": "Only upload trusted trace files",
+          "u": null
+        },
+        {
+          "t": "Update to V2.9.9 or later version",
+          "u": "https://support.industry.siemens.com/cs/ww/en/view/109478459/"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
     {
       "id": "ICSA-26-078-05",
       "src": "csaf_cisa",
@@ -311,6 +349,43 @@
       ],
       "lang": "en",
       "seen": "2026-12-08"
+    },
+    {
+      "id": "ICSA-26-071-04",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2025-40943",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-452276.html",
+      "released": "2026-03-10T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2025-40943"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.6,
+      "products": [
+        "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0) < V3.1.6",
+        "SIMATIC ET 200SP CPU 1512SP-1 PN (6ES7512-1DM03-0AB0) < V4.1.2",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V2",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V3",
+        "SIMATIC S7-1500 Software Controller CPU 1508S F V4 < V40.1",
+        "SIMATIC S7-1500 Software Controller CPU 1508S T V3"
+      ],
+      "fix": [
+        {
+          "t": "Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only",
+          "u": null
+        },
+        {
+          "t": "Only upload trusted trace files",
+          "u": null
+        },
+        {
+          "t": "Currently no fix is planned",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "ICSA-26-078-05",
@@ -915,6 +990,73 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:4152",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: firefox security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:4152",
+      "released": "2026-03-10T06:11:47Z",
+      "updated": "2026-12-02T20:57:48Z",
+      "cves": [
+        "CVE-2026-2447",
+        "CVE-2026-2757",
+        "CVE-2026-2758",
+        "CVE-2026-2759",
+        "CVE-2026-2760",
+        "CVE-2026-2761",
+        "CVE-2026-2762",
+        "CVE-2026-2763",
+        "CVE-2026-2764",
+        "CVE-2026-2765",
+        "CVE-2026-2766",
+        "CVE-2026-2767",
+        "CVE-2026-2768",
+        "CVE-2026-2769",
+        "CVE-2026-2770",
+        "CVE-2026-2771",
+        "CVE-2026-2772",
+        "CVE-2026-2773",
+        "CVE-2026-2774",
+        "CVE-2026-2775",
+        "CVE-2026-2776",
+        "CVE-2026-2777",
+        "CVE-2026-2778",
+        "CVE-2026-2779",
+        "CVE-2026-2780",
+        "CVE-2026-2781",
+        "CVE-2026-2782",
+        "CVE-2026-2783",
+        "CVE-2026-2784",
+        "CVE-2026-2785",
+        "CVE-2026-2786",
+        "CVE-2026-2787",
+        "CVE-2026-2788",
+        "CVE-2026-2789",
+        "CVE-2026-2790",
+        "CVE-2026-2791",
+        "CVE-2026-2792",
+        "CVE-2026-2793"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:4152"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "AZL-101781",

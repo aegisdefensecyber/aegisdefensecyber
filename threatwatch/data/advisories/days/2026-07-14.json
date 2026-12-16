@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-14",
-  "count": 766,
+  "count": 774,
   "items": [
     {
       "id": "ICSA-26-202-02",
@@ -10,7 +10,7 @@
       "title": "Siemens RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW",
       "url": "https://cert-portal.siemens.com/productcert/html/ssa-104023.html",
       "released": "2026-07-14T00:00:00Z",
-      "updated": "2026-11-17T07:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
       "cves": [
         "CVE-2026-0266",
         "CVE-2026-0272",
@@ -34,7 +34,14 @@
         "CVE-2026-0319",
         "CVE-2026-0320",
         "CVE-2026-0321",
-        "CVE-2026-0322"
+        "CVE-2026-0322",
+        "CVE-2026-0325",
+        "CVE-2026-0326",
+        "CVE-2026-0327",
+        "CVE-2026-0328",
+        "CVE-2026-0329",
+        "CVE-2026-0331",
+        "CVE-2026-123633"
       ],
       "sev": "CRITICAL",
       "cvss": 10.0,
@@ -45,10 +52,90 @@
         {
           "t": "Contact customer support to receive patch and update information",
           "u": null
+        },
+        {
+          "t": "The following measure can be configured using a Web Application Firewall (WAF) or a reverse proxy: Disable HTTP/2 on affected listeners.",
+          "u": null
         }
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "ICSA-26-202-06",
+      "src": "csaf_cisa",
+      "vendor": "Siemens",
+      "title": "Siemens CADRA",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2005-2096",
+        "CVE-2016-9840",
+        "CVE-2016-9841",
+        "CVE-2016-9842",
+        "CVE-2017-14919",
+        "CVE-2018-25032",
+        "CVE-2022-37434",
+        "CVE-2023-45853",
+        "CVE-2025-10585",
+        "CVE-2025-13223",
+        "CVE-2026-22184"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "CADRA"
+      ],
+      "fix": [
+        {
+          "t": "Update to V2511 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        },
+        {
+          "t": "Block access to untrusted or external web content from sensitive systems",
+          "u": null
+        },
+        {
+          "t": "Update to V2611 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "ICSA-26-209-03",
+      "src": "csaf_cisa",
+      "vendor": "Siemens",
+      "title": "Siemens SIMATIC S7-PLCSIM Advanced",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-828211.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2026-54429"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.4,
+      "products": [
+        "SIMATIC S7-PLCSIM Advanced"
+      ],
+      "fix": [
+        {
+          "t": "Disable the S7-PLCSIM Virtual Switch binding on the network adapter used by the affected instance. This prevents the adapter from entering an external communic…",
+          "u": null
+        },
+        {
+          "t": "Restrict multicast traffic on the network segment hosting the SIMATIC S7-PLCSIM Advanced host.",
+          "u": null
+        },
+        {
+          "t": "Use 'Softbus' / 'PLCSIM' network mode. This mode does not accept any packets from the network. This mode is a default network mode. (see SIMATIC S7-PLCSIM Adva…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "openSUSE-SU-2026:11263-1",
@@ -645,7 +732,7 @@
       "title": "CVE-2026-0266",
       "url": "https://cert-portal.siemens.com/productcert/html/ssa-104023.html",
       "released": "2026-07-14T00:00:00Z",
-      "updated": "2026-11-17T07:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
       "cves": [
         "CVE-2026-0266",
         "CVE-2026-0272",
@@ -669,20 +756,111 @@
         "CVE-2026-0319",
         "CVE-2026-0320",
         "CVE-2026-0321",
-        "CVE-2026-0322"
+        "CVE-2026-0322",
+        "CVE-2026-0325",
+        "CVE-2026-0326",
+        "CVE-2026-0327",
+        "CVE-2026-0328",
+        "CVE-2026-0329",
+        "CVE-2026-0331",
+        "CVE-2026-123633"
       ],
       "sev": "CRITICAL",
       "cvss": 10.0,
       "products": [
-        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW"
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with GlobalProtect gateway enabled",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW and with SCTP enabled or DNS proxy object configured and enabled…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with GlobalProtect gateway configured with authentication profil…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with 3rd party VPN clients enabled with the Global Protect Gatew…",
+        "RUGGEDCOM APE1808 with Palo Alto Networks Virtual NGFW with an IKE gateway using certificate authentication with CRL/OC…"
       ],
       "fix": [
         {
           "t": "Contact customer support to receive patch and update information",
           "u": null
+        },
+        {
+          "t": "The following measure can be configured using a Web Application Firewall (WAF) or a reverse proxy: Disable HTTP/2 on affected listeners.",
+          "u": null
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "ICSA-26-202-06",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2005-2096",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2005-2096",
+        "CVE-2016-9840",
+        "CVE-2016-9841",
+        "CVE-2016-9842",
+        "CVE-2017-14919",
+        "CVE-2018-25032",
+        "CVE-2022-37434",
+        "CVE-2023-45853",
+        "CVE-2025-10585",
+        "CVE-2025-13223",
+        "CVE-2026-22184"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "CADRA < V2511",
+        "CADRA < V2611"
+      ],
+      "fix": [
+        {
+          "t": "Update to V2511 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        },
+        {
+          "t": "Block access to untrusted or external web content from sensitive systems",
+          "u": null
+        },
+        {
+          "t": "Update to V2611 or later version",
+          "u": "https://support.sw.siemens.com/product/862138542/"
+        }
+      ],
+      "seen": "2026-12-15"
+    },
+    {
+      "id": "ICSA-26-209-03",
+      "src": "direct_csaf",
+      "vendor": "Siemens",
+      "title": "CVE-2026-54429",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-828211.html",
+      "released": "2026-07-14T00:00:00Z",
+      "updated": "2026-12-15T07:00:00Z",
+      "cves": [
+        "CVE-2026-54429"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.4,
+      "products": [
+        "SIMATIC S7-PLCSIM Advanced < V9.0"
+      ],
+      "fix": [
+        {
+          "t": "Disable the S7-PLCSIM Virtual Switch binding on the network adapter used by the affected instance. This prevents the adapter from entering an external communication mode and removes the attack vector entirely. (see SIMATIC S7-PLCSIM Advanc…",
+          "u": null
+        },
+        {
+          "t": "Restrict multicast traffic on the network segment hosting the SIMATIC S7-PLCSIM Advanced host.",
+          "u": null
+        },
+        {
+          "t": "Use 'Softbus' / 'PLCSIM' network mode. This mode does not accept any packets from the network. This mode is a default network mode. (see SIMATIC S7-PLCSIM Advanced Function Manual V8.0, 11/2025 Section 5.0 and Section 5.1; and SIMATIC S7-P…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "SSA-019113",
@@ -1890,6 +2068,43 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2026-50424",
+      "src": "direct_csaf",
+      "vendor": "Microsoft",
+      "title": "Windows Domain Controller Denial of Service Vulnerability",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50424",
+      "released": "2026-07-14T07:00:00Z",
+      "updated": "2026-12-15T08:00:00Z",
+      "cves": [
+        "CVE-2026-50424"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Windows 11 Version 26H1 for ARM64-based Systems <10.0.28000.2525",
+        "Windows 11 version 26H1 for x64-based Systems <10.0.28000.2525",
+        "Windows 11 Version 25H2 for x64-based Systems <10.0.26200.8875",
+        "Windows 11 Version 25H2 for ARM64-based Systems <10.0.26200.8875",
+        "Windows Server 2025 (Server Core installation) <10.0.26100.33158",
+        "Windows Server 2025 <10.0.26100.33158"
+      ],
+      "fix": [
+        {
+          "t": "10.0.26100.33158:Security Update:https://support.microsoft.com/help/5099536",
+          "u": "https://support.microsoft.com/help/5099536"
+        },
+        {
+          "t": "10.0.26200.8875:Security Update:https://support.microsoft.com/help/5101650",
+          "u": "https://support.microsoft.com/help/5101650"
+        },
+        {
+          "t": "10.0.26100.8875:Security Update:https://support.microsoft.com/help/5101650",
+          "u": "https://support.microsoft.com/help/5101650"
+        }
+      ],
+      "seen": "2026-12-15"
     },
     {
       "id": "msrc_CVE-2026-55121",
@@ -3521,6 +3736,38 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:39183",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: python3.12 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:39183",
+      "released": "2026-07-14T13:14:21Z",
+      "updated": "2026-12-06T05:52:07Z",
+      "cves": [
+        "CVE-2026-15308"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:39183"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
       "id": "SUSE-SU-2026:2987-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -4363,6 +4610,37 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:39320",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: python3 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:39320",
+      "released": "2026-07-14T15:56:27Z",
+      "updated": "2026-12-06T05:52:09Z",
+      "cves": [
+        "CVE-2026-15308"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)",
+        "Red Hat Enterprise Linux BaseOS (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:39320"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
     },
     {
       "id": "SUSE-SU-2026:2991-1",
@@ -12727,6 +13005,58 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:39371",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:39371",
+      "released": "2026-07-14T17:07:57Z",
+      "updated": "2026-12-04T08:27:48Z",
+      "cves": [
+        "CVE-2025-38653",
+        "CVE-2025-68183",
+        "CVE-2025-68724",
+        "CVE-2026-31408",
+        "CVE-2026-43027",
+        "CVE-2026-43074",
+        "CVE-2026-43330",
+        "CVE-2026-43414",
+        "CVE-2026-46113",
+        "CVE-2026-46116",
+        "CVE-2026-46135",
+        "CVE-2026-46173",
+        "CVE-2026-46242",
+        "CVE-2026-46316",
+        "CVE-2026-53359"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)",
+        "Red Hat Enterprise Linux BaseOS EUS (v. 10.0)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder EUS (v. 10.0)",
+        "Red Hat Enterprise Linux Real Time for NFV EUS (v. 10.0)",
+        "Red Hat Enterprise Linux Real Time EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:39371"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-15"
+    },
+    {
       "id": "CVE-2026-50491",
       "src": "cvelistv5",
       "vendor": "Microsoft",
@@ -19035,7 +19365,7 @@
       "title": "Red Hat OpenShift (OpenStack Services): Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2365",
       "released": "2026-07-14T22:00:00Z",
-      "updated": "2026-11-29T23:00:00Z",
+      "updated": "2026-12-14T23:00:00Z",
       "cves": [
         "CVE-2026-34881",
         "CVE-2026-42997"
