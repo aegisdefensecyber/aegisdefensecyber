@@ -1,6 +1,6 @@
 {
  "demo": false,
- "generated_at": "2026-12-15T23:55:01.575364Z",
+ "generated_at": "2026-12-16T11:43:59.358019Z",
  "records": [
   {
    "id": "GI-2026-0117",
@@ -605,6 +605,460 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 6
+  },
+  {
+   "id": "GI-2026-0125",
+   "demo": false,
+   "record_type": "event",
+   "title": "Microsoft says an AI agent-driven supply-chain attack hijacked updates for DEUTZ's SerDia engine diagnostic software, infecting over 1,000 devices at hundreds of organisations",
+   "location": "Germany (global customer base)",
+   "regions": [
+    "Europe",
+    "Global"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-14",
+   "published_at": "2026-12-16T11:43:59Z",
+   "last_verified": "2026-12-16T11:43:59Z",
+   "last_substantive_update": "2026-12-16T11:43:59Z",
+   "trend": "Escalating",
+   "summary": "Microsoft reported on 14 December 2026 that attackers breached the third-party hosting service behind the update channel of SerDia, the diagnostic software of German engine maker DEUTZ AG, and used it to push malicious scripts that stole credentials from the machines running it. Microsoft says the attack affected over a thousand devices across hundreds of enterprises and assesses that it was conducted with an agentic offensive framework (AOF), potentially derived from the ARTEX framework: the collection script was revised and redelivered seven times in under two hours. The malware harvested browser passwords, cloud and developer secrets, SSH keys and VPN and remote-access configurations and uploaded them to an attacker-controlled domain. No threat actor has been named.",
+   "confirmed_facts": [
+    {
+     "text": "Attackers compromised the update channel of DEUTZ AG's SerDia diagnostic software by breaching the hosting service used for it, and pushed malicious updates to users.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Microsoft says the attack affected more than 1,000 devices across hundreds of organisations.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Microsoft assesses the attack was conducted using an agentic offensive framework, potentially derived from ARTEX; the collection script was revised and redelivered seven times in under two hours.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The malware set up persistence through Windows Startup locations and collected browser credentials, SSH keys, cloud and developer credentials, VPN configurations and remote-access credentials, exfiltrating them to infrastructure on the compromised update domain.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Microsoft has not attributed the attack to a named threat actor and says it has lower confidence in attributing the activity to a specific framework.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The malicious updater began installing beacons from 19:00 UTC on 2 December 2026, with widespread distribution from 01:00 UTC on 3 December.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Microsoft Security Blog"
+    },
+    {
+     "text": "The official deutz.com site shows no indication of being impacted; the collector ran on the attacker-controlled domain deutz-diagnose[.]de.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Microsoft Security Blog"
+    },
+    {
+     "text": "Removing the payload alone does not invalidate stolen authentication material; affected organisations should rotate privileged, browser, cloud, Git, SSH and remote-access credentials from a clean device.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Microsoft Security Blog"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: diagnostic tools for industrial and off-highway engines run on workshop and fleet workstations that often hold remote-access and VPN credentials, so stolen secrets could give follow-on access to operational networks at equipment operators, dealers and service firms. The rapid, automated iteration of the payload is a concrete example of AI-agent tooling being used in a live supply-chain compromise, which shortens defenders' detection window. Credential theft persists after malware removal, so organisations that do not rotate secrets remain exposed.",
+   "priority_rationale": "HIGH: confirmed software supply-chain compromise affecting hundreds of organisations through an industrial vendor's update channel, with credential theft and an AI-driven attack framework.",
+   "unknowns": [
+    "Who carried out the attack",
+    "Which sectors and countries the affected organisations are in",
+    "Whether stolen credentials have been used for follow-on intrusions",
+    "DEUTZ's own account of the compromise and its remediation"
+   ],
+   "reassessment_triggers": [
+    "A DEUTZ statement or verified recovery guidance",
+    "Reports of follow-on intrusions using credentials stolen in this campaign",
+    "Attribution to a named group"
+   ],
+   "monitoring_actions": [
+    "Hunt for SerDia updater activity and HTTPS POSTs to deutz-diagnose[.]de since 2 December",
+    "Rotate credentials on any workstation that ran SerDia updates",
+    "Watch for vendor and CERT advisories on the incident"
+   ],
+   "sources": [
+    {
+     "publisher": "Microsoft Security Blog",
+     "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+     "published": "2026-12-14",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+     "type": "research",
+     "accessed": "2026-12-16",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Dark Reading",
+     "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+     "published": "2026-12-15",
+     "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-16T11:43:59Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-16T11:43:59Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
+  },
+  {
+   "id": "GI-2026-0127",
+   "demo": false,
+   "record_type": "event",
+   "title": "UN says at least 297 people were killed in a nine-day anti-gang operation in Carrefour, Haiti, and that the true toll is likely higher",
+   "location": "Carrefour, Port-au-Prince, Haiti",
+   "regions": [
+    "Latin America"
+   ],
+   "countries": [
+    "Haiti"
+   ],
+   "primary_category": "Humanitarian",
+   "secondary_categories": [
+    "Geopolitical"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-15",
+   "published_at": "2026-12-16T11:43:59Z",
+   "last_verified": "2026-12-16T11:43:59Z",
+   "last_substantive_update": "2026-12-16T11:43:59Z",
+   "trend": "Escalating",
+   "summary": "The UN human rights office said on 15 December 2026 that at least 297 people were killed between 2 and 10 December during a security operation against gangs in Carrefour, a suburb of Port-au-Prince, adding that the true casualty figures are likely higher. According to Al Jazeera, the UN also recorded 150 people injured, said more than 16,000 people had been displaced from the area by 13 December, and said the operation was carried out by Haitian police backed by Salvadoran troops and private security contractors from Vectus Global, using helicopter gunfire and armed drones in ways that may violate international law. UN rights chief Volker Türk called for the protection of human life to be the overriding consideration.",
+   "confirmed_facts": [
+    {
+     "text": "The UN said at least 297 people were killed between 2 and 10 December 2026 in a security operation against gangs in Carrefour, on the outskirts of Port-au-Prince.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The UN said the true casualty figures were likely higher.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The UN recorded an additional 150 people injured in the operation.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "UN human rights office, as reported by Al Jazeera"
+    },
+    {
+     "text": "More than 16,000 people have been displaced from Carrefour as of 13 December.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "UN, as reported by Al Jazeera"
+    },
+    {
+     "text": "The operation was conducted by Haitian police backed by Salvadoran troops and private security contractors from Vectus Global.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Al Jazeera"
+    },
+    {
+     "text": "Forces used helicopter gunfire and armed drones, actions that may be in violation of international law.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "UN human rights office, as reported by Al Jazeera"
+    },
+    {
+     "text": "Restoring security and protecting the Haitian population from gang violence are urgent priorities, but the protection of human life must be the overriding consideration.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Volker Türk, UN High Commissioner for Human Rights"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: the scale of deaths in nine days, the use of foreign troops and private contractors, and the UN's warning about possible violations of international law raise the risk of further mass displacement in a densely populated suburb and of legal and political fallout for the forces involved. Continued operations of this kind could deepen Haiti's humanitarian crisis even as they contest gang control.",
+   "priority_rationale": "HIGH: hundreds killed in nine days in a single urban operation, thousands displaced, and UN concern over possible violations of international law.",
+   "unknowns": [
+    "How many of the dead were civilians, gang members or security personnel",
+    "Whether an independent investigation will be opened",
+    "Response of the Haitian authorities to the UN findings"
+   ],
+   "reassessment_triggers": [
+    "A revised UN death toll",
+    "Announcement of an investigation",
+    "New large-scale operations in other Port-au-Prince suburbs"
+   ],
+   "monitoring_actions": [
+    "Track UN OHCHR and IOM updates on casualties and displacement in Carrefour",
+    "Monitor the role of Salvadoran forces and private contractors in Haiti"
+   ],
+   "sources": [
+    {
+     "publisher": "Al Jazeera English",
+     "title": "UN rights chief decries death toll of nearly 300 in Haiti anti-gang drive",
+     "published": "2026-12-15",
+     "url": "https://aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Middle East",
+     "state_affiliated": true,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "CTV News (AFP)",
+     "title": "UN rights chief denounces killings in anti-gang offensive as thousands of Haitians flee",
+     "published": "2026-12-15",
+     "url": "https://www.ctvnews.ca/world/article/nearly-300-killed-in-nine-days-in-haiti-gangs-crackdown-un/",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": "AFP"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-16T11:43:59Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-16T11:43:59Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
+  },
+  {
+   "id": "GI-2026-0128",
+   "demo": false,
+   "record_type": "event",
+   "title": "Russian ballistic missile strike on a Kyiv bus stop kills at least seven and damages the heating network, hours after the first stage of the Russia-Ukraine prisoner exchange",
+   "location": "Kyiv, Ukraine",
+   "regions": [
+    "Europe"
+   ],
+   "countries": [
+    "Ukraine",
+    "Russia"
+   ],
+   "primary_category": "Geopolitical",
+   "secondary_categories": [
+    "Humanitarian",
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-15",
+   "published_at": "2026-12-16T11:43:59Z",
+   "last_verified": "2026-12-16T11:43:59Z",
+   "last_substantive_update": "2026-12-16T11:43:59Z",
+   "trend": "Escalating",
+   "summary": "A Russian ballistic missile strike on the evening of 15 December 2026 hit a bus stop and transit hub in Kyiv's Obolonskyi district, killing at least seven people and injuring others, including four children. The attack also damaged part of the capital's heating network, threatening heating supplies in the Obolonskyi and Podilskyi districts. It came hours after the first stage of the prisoner exchange agreed between Russia and Ukraine, in which 500 Ukrainian prisoners were released, and days after Washington announced holiday ceasefires (GI-2026-0101). Ukrainian officials gave differing injury counts.",
+   "confirmed_facts": [
+    {
+     "text": "A Russian ballistic missile strike on 15 December 2026 hit a bus stop in Kyiv's Obolonskyi district.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "At least seven people were killed.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Four children were among the injured.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The attack damaged Kyiv's heating network, disrupting heating supplies in the Obolonskyi and Podilskyi districts.",
+     "sources": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The strike came on the day of the first stage of the Russia-Ukraine prisoner exchange, in which 500 Ukrainian prisoners were released.",
+     "sources": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Twenty people were injured, including four children aged 12 to 17; the dead were aged 26 to 67.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Kyiv city police, as reported by NV"
+    },
+    {
+     "text": "Ten people were injured, including four children.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Kyiv Post"
+    },
+    {
+     "text": "Moscow is undermining diplomatic efforts to end the war.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Ukrainian President Volodymyr Zelensky, as paraphrased by Kyiv Post"
+    },
+    {
+     "text": "A strike in the Podilskyi district caused fires at an auto repair shop and a business centre.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "NV"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: a deadly strike on civilian transport in the capital on the same day as the first prisoner release undercuts confidence in the announced holiday ceasefires and shows Russia continuing ballistic strikes on Kyiv during talks. Damage to the heating network in winter adds humanitarian pressure on the city's residents.",
+   "priority_rationale": "HIGH: mass-casualty strike on civilians in Kyiv with damage to winter heating infrastructure, during active ceasefire diplomacy.",
+   "unknowns": [
+    "Final death and injury toll",
+    "How long heating outages will last",
+    "Whether the strike affects the remaining stages of the prisoner exchange or the holiday ceasefires"
+   ],
+   "reassessment_triggers": [
+    "Further mass-casualty strikes on Kyiv before the ceasefire dates",
+    "Suspension of the prisoner exchange",
+    "Official confirmation of the final toll"
+   ],
+   "monitoring_actions": [
+    "Track Kyiv city administration updates on casualties and heating",
+    "Monitor completion of the 1,702-for-1,702 prisoner exchange"
+   ],
+   "sources": [
+    {
+     "publisher": "NV (The New Voice of Ukraine)",
+     "title": "Seven killed as Russian strike hits crowded bus stop in Kyiv",
+     "published": "2026-12-16",
+     "url": "https://english.nv.ua/nation/russian-strike-on-a-kyiv-bus-stop-leaves-seven-civilians-dead-50668517.html",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Kyiv Post",
+     "title": "WATCH: Kyiv Post Captures Harrowing Aftermath of Deadly Russian Strike on Kyiv",
+     "published": "2026-12-16",
+     "url": "https://www.kyivpost.com/post/93064",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Africanews",
+     "title": "Ukraine: A shattered bus stop bears witness to Russia's latest attack on Kyiv",
+     "published": "2026-12-16",
+     "url": "https://www.africanews.com/2026/12/16/ukraine-a-shattered-bus-stop-bears-witness-to-russias-latest-attack-on-kyiv/",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Africa",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-16T11:43:59Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-16T11:43:59Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0123",
@@ -11934,6 +12388,313 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 7
+  },
+  {
+   "id": "GI-2026-0126",
+   "demo": false,
+   "record_type": "event",
+   "title": "Trend Micro discloses a data breach after attackers exploited the NemesIIS flaw on one of its servers and exposed partner portal names, emails and passwords",
+   "location": "Japan",
+   "regions": [
+    "Asia-Pacific"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-15",
+   "published_at": "2026-12-16T11:43:59Z",
+   "last_verified": "2026-12-16T11:43:59Z",
+   "last_substantive_update": "2026-12-16T11:43:59Z",
+   "trend": "Escalating",
+   "summary": "Security vendor Trend Micro disclosed on 15 December 2026 that information was leaked from one of its Internet Information Services (IIS) servers affected by the NemesIIS vulnerability, the critical Microsoft flaw disclosed on 8 December and exploited globally soon after (GI-2026-0091, GI-2026-0117). The exposed data relates to its partner portal and includes first and last names, company names, email addresses, usernames and passwords of some customers. Trend Micro says it reset all affected passwords, notified affected parties directly and reported the incident to the authorities, that no unauthorised logins with the leaked data have been confirmed, and that its products, services and contracts are not affected. It has not said how many people are affected.",
+   "confirmed_facts": [
+    {
+     "text": "Trend Micro said information was leaked from one of its IIS servers affected by the NemesIIS vulnerability, affecting some customers.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The exposed data relates to Trend Micro's partner portal and includes first and last names, company names, email addresses, usernames and passwords.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Trend Micro reset all affected passwords, notified affected parties and reported the incident to the authorities, and said no unauthorised logins using the leaked information have been confirmed.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Trend Micro said its products, services and contracts are not affected.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The NemesIIS vulnerability was disclosed on 8 December 2026.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The affected system was a resource server for the Japanese market.",
+     "sources": [
+      1,
+      2
+     ],
+     "attributed_to": "Trend Micro spokesperson, as reported by Neowin and Techzine"
+    },
+    {
+     "text": "Trend Micro identified more than 50,000 potential assets across the group that may have been vulnerable.",
+     "sources": [
+      1,
+      2
+     ],
+     "attributed_to": "Neowin and Techzine"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: a breach at a major security vendor shows how widely NemesIIS exploitation has reached since disclosure, including organisations with strong security capability. The direct risk is credential reuse and targeted phishing against Trend Micro partners and resellers, which could be used to impersonate the vendor. There is no indication that products or update channels were affected.",
+   "priority_rationale": "MODERATE: confirmed breach at a global security vendor tied to an actively exploited critical flaw, but limited to partner portal data with passwords reset and no confirmed misuse.",
+   "unknowns": [
+    "How many partners and customers are affected",
+    "Who exploited the server",
+    "When the intrusion began and was detected"
+   ],
+   "reassessment_triggers": [
+    "Evidence of the leaked credentials being used or sold",
+    "Phishing campaigns impersonating Trend Micro",
+    "Disclosure of affected numbers"
+   ],
+   "monitoring_actions": [
+    "Trend Micro partners should change any reused passwords and watch for impersonation emails",
+    "Track further organisations disclosing NemesIIS-related breaches"
+   ],
+   "sources": [
+    {
+     "publisher": "Security Affairs",
+     "title": "Trend Micro Confirms Partner Portal Leak After NemesIIS Attack",
+     "published": "2026-12-15",
+     "url": "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Neowin",
+     "title": "Security company Trend Micro suffers data breach, revealing partner portal data",
+     "published": "2026-12-15",
+     "url": "https://www.neowin.net/news/security-company-trend-micro-suffers-data-breach-revealing-partner-portal-data/",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Techzine Global",
+     "title": "Trend Micro hit by data breach following NemesIIS attack",
+     "published": "2026-12-16",
+     "url": "https://techzine.eu/news/security/146611/trend-micro-hit-by-data-breach-following-nemesiis-attack",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-16T11:43:59Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-16T11:43:59Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
+  {
+   "id": "GI-2026-0129",
+   "demo": false,
+   "record_type": "event",
+   "title": "Militants kill 10 civilians on Balochistan's Coastal Highway near Pasni after an attack on security forces; the Balochistan Liberation Front claims responsibility",
+   "location": "Pasni, Gwadar district, Balochistan, Pakistan",
+   "regions": [
+    "Asia-Pacific"
+   ],
+   "countries": [
+    "Pakistan"
+   ],
+   "primary_category": "Geopolitical",
+   "secondary_categories": [
+    "Humanitarian"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-15",
+   "published_at": "2026-12-16T11:43:59Z",
+   "last_verified": "2026-12-16T11:43:59Z",
+   "last_substantive_update": "2026-12-16T11:43:59Z",
+   "trend": "Escalating",
+   "summary": "Militants opened fire on vehicles on the Coastal Highway in Pasni tehsil of Balochistan's Gwadar district on 15 December 2026, killing 10 civilians and injuring three, Pakistan's military said. The military said a soldier and six attackers, including a woman, were also killed after security forces thwarted an earlier attack. The banned Balochistan Liberation Front (BLF) claimed responsibility, saying its fighters had targeted Pakistan Navy and coastguard facilities in the area. Pakistan's military blamed what it called Indian-sponsored militants.",
+   "confirmed_facts": [
+    {
+     "text": "Militants fired on vehicles on the Coastal Highway in Pasni tehsil of Gwadar district, Balochistan, on 15 December 2026, killing 10 civilians and injuring three.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Pakistan's military said a soldier and six attackers, including a woman, were killed.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The Balochistan Liberation Front claimed responsibility for the attack.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The BLF said its fighters had attacked Pakistan Navy and coastguard facilities in Pasni.",
+     "sources": [
+      1,
+      2
+     ],
+     "attributed_to": "Balochistan Liberation Front"
+    },
+    {
+     "text": "Security forces thwarted an earlier attack, after which the militants fired indiscriminately on civilians on the Coastal Highway.",
+     "sources": [
+      1,
+      2
+     ],
+     "attributed_to": "Pakistan military (ISPR) and Balochistan Chief Minister Sarfraz Bugti"
+    },
+    {
+     "text": "The attackers were Indian-sponsored terrorists of 'Fitna al-Hindustan'.",
+     "sources": [
+      0,
+      1
+     ],
+     "attributed_to": "Pakistan military (ISPR)"
+    },
+    {
+     "text": "Four soldiers, including an officer, were injured.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Pakistan military (ISPR), as reported by PTI"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: the attack shows Baloch separatists continuing to target security installations around Gwadar, a hub of Chinese-backed development, and civilians on the main coastal route. Pakistan's renewed blame on India adds to regional tension at a time when it is also in open conflict with Afghanistan (GI-2026-0082, GI-2026-0086).",
+   "priority_rationale": "MODERATE: a deadly insurgent attack on civilians and security forces in a strategically important coastal district, within a long-running insurgency.",
+   "unknowns": [
+    "The target and outcome of the earlier attack on security facilities",
+    "Identity of the civilian victims",
+    "Whether the BLA was also involved, as the Interior Minister suggested"
+   ],
+   "reassessment_triggers": [
+    "Further attacks on Gwadar or Coastal Highway traffic",
+    "Pakistani military operations in response",
+    "Attacks on Chinese-linked projects in Gwadar"
+   ],
+   "monitoring_actions": [
+    "Monitor ISPR statements and BLF claims",
+    "Track security incidents along the Makran Coastal Highway"
+   ],
+   "sources": [
+    {
+     "publisher": "Deccan Herald (PTI)",
+     "title": "Ten civilians, six terrorists killed in attack in Pakistan's Balochistan",
+     "published": "2026-12-16",
+     "url": "https://www.deccanherald.com/world/pakistan/ten-civilians-six-terrorists-killed-in-attack-in-pakistans-balochistan-4255789",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "PTI"
+    },
+    {
+     "publisher": "Pajhwok Afghan News",
+     "title": "10 civilians killed in attack on vehicles in Balochistan",
+     "published": "2026-12-16",
+     "url": "https://pajhwok.com/2026/12/16/10-civilians-killed-in-attack-on-vehicles-in-balochistan/",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Eurasia Review (Albawaba)",
+     "title": "Pakistan: 11 Killed In Gun Attack On Balochistan Coastal Highway",
+     "published": "2026-12-16",
+     "url": "https://www.eurasiareview.com/16122026-pakistan-11-killed-in-gun-attack-on-balochistan-coastal-highway/",
+     "type": "news",
+     "accessed": "2026-12-16",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": "Albawaba"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-16T11:43:59Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-16T11:43:59Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0124",
