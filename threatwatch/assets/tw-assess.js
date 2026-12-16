@@ -105,10 +105,11 @@
     var out = { product: prodName(r) || null, lines: [], fixed: [], fixSource: null, notes: [], advisory: null, versionsKnown: false, fixKnown: false, versionSource: null, reviewed: !!cur };
     var advs = r.vendorAdvisories || [];
     if (cur && (cur.fixedVersions || []).length) {
-      cur.fixedVersions.forEach(function (f) {
-        out.lines.push(f.product + (f.affected ? ": " + f.affected : ""));
-        if (f.fixed) out.fixed.push({ product: f.product, text: f.fixed });
+      cur.fixedVersions.forEach(function (f, i) {
+        if (i < 4) out.lines.push(f.product + (f.affected ? ": " + f.affected : ""));
+        if (f.fixed && i < 4) out.fixed.push({ product: f.product, text: f.fixed });
       });
+      if (cur.fixedVersions.length > 4) out.notes.push((cur.fixedVersions.length - 4) + " more affected products and their fixed releases are in the validation playbook.");
       out.versionsKnown = true; out.versionSource = "Aegis-reviewed playbook (reviewed " + cur.lastReviewed + ")";
     } else {
       var groups = {}, order = [];

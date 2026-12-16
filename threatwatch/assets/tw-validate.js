@@ -349,7 +349,7 @@
 
   // ---- expanded CVE record: identify → what is affected → why it matters → assessment action → evidence (collapsed)
   function shortName(r) {
-    var p = [r.vendor, r.product].filter(Boolean).join(" ");
+    var p = [r.vendor, (r.product || "").replace(/\s*\(\+\d+ other products?\)$/, "")].filter(Boolean).join(" ");
     return r.aka ? (p ? p + " — " + r.aka : r.aka) : r.title || (p ? p + " vulnerability" : "Product not yet identified");
   }
   function summaryCard(r, bf, opts) {
