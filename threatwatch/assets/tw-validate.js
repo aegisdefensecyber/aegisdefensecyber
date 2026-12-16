@@ -351,6 +351,7 @@
   function summaryCard(r, bf, opts) {
     var sum = el("section", { cls: "card vv-summary", "aria-labelledby": "vv-sum-h" });
     var sg = r.significance;
+    sum.appendChild(el("section", { cls: "vv-exec", "aria-labelledby": "vv-exec-h" }, [el("h4", { id: "vv-exec-h", text: "Executive summary" }), el("p", { text: bf.exec })]));
     sum.appendChild(el("p", { cls: "vv-label", text: (opts.live ? "CVE List record · " : "Significant Vulnerability · ") + r.cve }));
     sum.appendChild(el("h3", { id: "vv-sum-h", text: shortName(r) }));
     sum.appendChild(el("p", { cls: "vv-signals" }, [el("span", { cls: "vv-signal " + bf.signal.kind, text: bf.signal.text }),

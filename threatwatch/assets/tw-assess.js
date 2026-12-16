@@ -183,7 +183,7 @@
     else ev = { kind: "none", text: "No documented exploitation or public exploit code in AEGIS sources." };
     return { lead: lead, evidence: ev };
   }
-  function brief(r, ctx) { ctx = ctx || {}; return { signal: signal(r, ctx.epss || null), affected: affectedSummary(r, ctx), why: whyItMatters(r, ctx.epss || null) }; }
+  function brief(r, ctx) { ctx = ctx || {}; return { exec: execSummary(r, ctx.epss || null), signal: signal(r, ctx.epss || null), affected: affectedSummary(r, ctx), why: whyItMatters(r, ctx.epss || null) }; }
 
   // ------------------------------------------------------------------ exposure decision (user-reported; never leaves the browser)
   var EXPOSURE = [["unknown", "Unknown"], ["affected", "Affected version confirmed"], ["clear", "No affected installations found"]];
@@ -315,6 +315,15 @@
     return out;
   }
 
+  // One-paragraph executive summary, shared by the CVE record page and the assessment report.
+  function execSummary(r, e) {
+    var cv = r.cvss || {}, d = decision(r, e), prod = prodName(r), kev = r.kev && r.kev.dateAdded, itw = r.exploitation && r.exploitation.inTheWild;
+    return (r.cve + " is a " + (cv.severity ? cv.severity.toLowerCase() + "-severity " : "") + "vulnerability in " + (prod || "the affected product") + ". ") +
+      (kev ? "It is being actively exploited (CISA KEV since " + kev + "). " : itw ? "Exploitation in the wild has been reported. " : "No confirmed exploitation is recorded in AEGIS sources. ") +
+      ((r.pocs && r.pocs.count) ? "Public exploit code exists. " : "No public exploit code is recorded. ") +
+      "Public threat priority: " + d.label.toLowerCase() + ", " + d.window + ". Whether it applies to you depends on your own exposure.";
+  }
+
   function build(r, ctx) {
     ctx = ctx || {};
     var e = ctx.epss || null, cv = r.cvss || {}, d = decision(r, e), vg = vendorGuidance(r);
@@ -322,11 +331,8 @@
     var kev = r.kev && r.kev.dateAdded, itw = r.exploitation && r.exploitation.inTheWild, pocs = r.pocs || {};
     var sections = [];
 
-    // 1. Executive summary
-    var exec = (r.cve + " is a " + (cv.severity ? cv.severity.toLowerCase() + "-severity " : "") + "vulnerability in " + (prod || "the affected product") + ". ") +
-      (kev ? "It is being actively exploited (CISA KEV since " + kev + "). " : itw ? "Exploitation in the wild has been reported. " : "No confirmed exploitation is recorded in AEGIS sources. ") +
-      (pocs.count ? "Public exploit code exists. " : "No public exploit code is recorded. ") +
-      "Public threat priority: " + d.label.toLowerCase() + ", " + d.window + ". Whether it applies to you depends on your own exposure.";
+    // 1. Executive summary (the same text heads the CVE record)
+    var exec = execSummary(r, e);
     sections.push({ h: "Executive summary", p: [exec, r.description ? "What it is: " + String(r.description).slice(0, 700) : null].filter(Boolean),
       table: { cols: ["Question", "Answer"], rows: [
         ["Are attackers using it?", kev ? "Yes: CISA KEV (" + kev + ")" : itw ? "Reported: " + (r.exploitation.sources || []).map(function (s) { return s.source; }).join(", ") : "Not confirmed in tracked sources"],
@@ -557,5 +563,5 @@
   }
 
   window.TWAssess = { build: build, toHTML: toHTML, toHTMLMulti: toHTMLMulti, sortModels: sortModels, summaryRows: summaryRows, SUMMARY_COLS: SUMMARY_COLS, multiTitle: multiTitle, multiCounts: multiCounts, toDOM: toDOM, vendorGuidance: vendorGuidance, decision: decision,
-    brief: brief, EXPOSURE: EXPOSURE, exposureLabel: exposureLabel, exposureDecision: exposureDecision, setExposure: setExposure, decisionDOM: decisionDOM, sectionsDOM: sectionsDOM };
+    brief: brief, execSummary: execSummary, EXPOSURE: EXPOSURE, exposureLabel: exposureLabel, exposureDecision: exposureDecision, setExposure: setExposure, decisionDOM: decisionDOM, sectionsDOM: sectionsDOM };
 })();
