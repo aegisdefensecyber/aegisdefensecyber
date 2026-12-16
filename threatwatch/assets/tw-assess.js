@@ -66,9 +66,168 @@
       vendorLinks: uniq(refs).slice(0, 8),
       searches: hosts.map(function (h) { return { host: h, url: "https://www.google.com/search?q=" + encodeURIComponent("site:" + h + " " + r.cve) }; }),
       packages: packageChecks(r),
-      affected: (r.affected || []).slice(0, 12).map(function (a) { return [a.vendor, a.product, a.versions || "see advisory"].join(" · "); })
+      affected: (r.affected || []).slice(0, 12).map(function (a) { return typeof a === "string" ? a : [a.vendor, a.product, a.versions || "see advisory"].join(" · "); })
     };
   }
+
+  // ------------------------------------------------------------------ record summary (shared by the CVE record and the assessment)
+  function prodName(r) { return [r.vendor, (r.product || "").replace(/\s*\(\+\d+ other products?\)$/, "")].filter(Boolean).join(" "); }
+  function ownVendor(r, a) {
+    var v = String(r.vendor || "").toLowerCase().split(/\s+/)[0];
+    return !!v && String(a.vendor || a.publisher || "").toLowerCase().indexOf(v) >= 0;
+  }
+  function documented(r) {   // exploitation evidence that counts (docs/THREATWATCH.md): KEV, Project Zero, EUVD, VulnCheck KEV, vendor flag
+    if (r.kev && r.kev.dateAdded) return { kind: "kev", text: "CISA lists it as a Known Exploited Vulnerability (added " + r.kev.dateAdded + ")" + (r.kev.ransomware === "known" ? " and notes known use in ransomware campaigns" : "") };
+    if (r.zeroDay || (r.exploitation && r.exploitation.zeroDay)) return { kind: "zd", text: "Google Project Zero tracks it as a zero-day exploited in the wild" };
+    if (r.exploitation && r.exploitation.inTheWild) return { kind: "itw", text: "exploitation is reported by " + (r.exploitation.sources || []).map(function (s) { return s.source; }).join(", ") };
+    var va = (r.vendorAdvisories || []).filter(function (a) { return a.exploited === true; })[0];
+    if (va) return { kind: "vendor", text: (va.vendor || "the vendor") + " reports it as exploited" };
+    return null;
+  }
+  // Strongest sourced signal for the record heading: documented exploitation first, then public exploit code,
+  // then EPSS (a forecast), then the AEGIS rating.
+  function signal(r, e) {
+    var z = r.zeroDay || (r.exploitation && r.exploitation.zeroDay), xs = (r.exploitation && r.exploitation.sources) || [];
+    if (z) return { kind: "exploited", text: "Exploited as a zero-day (Google Project Zero)" };
+    if (r.kev && r.kev.dateAdded) return { kind: "exploited", text: "Exploited: CISA KEV, added " + r.kev.dateAdded };
+    if (r.exploitation && r.exploitation.inTheWild) return { kind: "exploited", text: "Exploitation reported: " + xs.map(function (s) { return s.source; }).join(", ") };
+    if ((r.vendorAdvisories || []).some(function (a) { return a.exploited === true; })) return { kind: "exploited", text: "Vendor reports exploitation" };
+    if ((r.pocs && r.pocs.count) || (r.exploitStatus && r.exploitStatus.publicExploitReference)) return { kind: "poc", text: "Public exploit code referenced; exploitation not documented" };
+    if (e && e.percentile >= 0.95) return { kind: "forecast", text: "High EPSS forecast: top " + pctTop(e.percentile) + "% of CVEs" };
+    if (r.significance && r.significance.tier) return { kind: "rating", text: "AEGIS rating: " + r.significance.tier };
+    return { kind: "none", text: "No exploitation evidence in AEGIS sources" };
+  }
+  // "What is affected?": versions from the Aegis-reviewed playbook (built from vendor guidance), otherwise NVD or
+  // the CVE record. A fixed version is shown only from the reviewed playbook or the product vendor's own advisory.
+  function affectedSummary(r, ctx) {
+    ctx = ctx || {};
+    var cur = ctx.playbook && ctx.playbook.cve === r.cve ? ctx.playbook : null;
+    var out = { product: prodName(r) || null, lines: [], fixed: [], fixSource: null, notes: [], advisory: null, versionsKnown: false, fixKnown: false, versionSource: null, reviewed: !!cur };
+    var advs = r.vendorAdvisories || [];
+    if (cur && (cur.fixedVersions || []).length) {
+      cur.fixedVersions.forEach(function (f) {
+        out.lines.push(f.product + (f.affected ? ": " + f.affected : ""));
+        if (f.fixed) out.fixed.push({ product: f.product, text: f.fixed });
+      });
+      out.versionsKnown = true; out.versionSource = "Aegis-reviewed playbook (reviewed " + cur.lastReviewed + ")";
+    } else {
+      var groups = {}, order = [];
+      (r.affected || []).forEach(function (a) {
+        var mine = typeof a !== "string" && r.product && String(a.product).toLowerCase() === String(r.product).toLowerCase().replace(/\s+/g, "_");
+        var k = typeof a === "string" ? a : mine ? prodName(r) : (a.vendor + " " + a.product).replace(/_/g, " ");
+        if (!(k in groups)) { groups[k] = []; order.push(k); }
+        if (typeof a !== "string" && a.versions && groups[k].indexOf(a.versions) < 0) groups[k].push(a.versions);
+      });
+      order.slice(0, 4).forEach(function (k) {
+        var v = groups[k];
+        out.lines.push(k + ": " + (!v.length ? "versions not stated" : v.length > 6 ? v.slice(0, 6).join("; ") + " and " + (v.length - 6) + " more" : v.join("; ")));
+        if (v.length) out.versionsKnown = true;
+      });
+      if (order.length > 4) out.notes.push((order.length - 4) + " more affected product entries are listed in the full details.");
+      if (order.length) out.versionSource = r.source === "CVE List" ? "the official CVE record" : "NVD";
+      if (!order.length) {
+        var named = [];
+        advs.forEach(function (a) { (a.products || []).forEach(function (p) { if (named.indexOf(p) < 0) named.push(p); }); });
+        if (named.length) { out.lines.push("Named in vendor advisories: " + named.slice(0, 6).join("; ") + (named.length > 6 ? " and " + (named.length - 6) + " more" : "")); out.versionSource = "vendor advisories"; }
+      }
+    }
+    if (!out.fixed.length) advs.filter(function (a) { return ownVendor(r, a); }).forEach(function (a) {
+      (a.fixes || []).forEach(function (f) {
+        if (f.type === "vendor_fix" && f.text && out.fixed.length < 3) out.fixed.push({ product: (a.vendor || "Vendor") + (a.id ? " " + a.id : ""), text: f.text, url: safe(f.url) || safe(a.url) });
+      });
+    });
+    out.fixKnown = out.fixed.length > 0;
+    out.fixSource = !out.fixKnown ? null : cur ? "Aegis-reviewed playbook, from vendor guidance" : "the vendor's advisory";
+    // primary advisory: the product vendor's own, then the reviewed playbook's vendor source, then any advisory
+    function advRef(a) { return { label: (a.vendor || a.publisher || "Vendor") + " advisory" + (a.id ? " " + a.id : ""), url: safe(a.url) }; }
+    var own = advs.filter(function (a) { return ownVendor(r, a) && safe(a.url); })[0];
+    var cs = cur ? (cur.sources || []).filter(function (u) { return safe(u) && ownVendor(r, { vendor: host(u) }); })[0] || null : null;
+    var anyAdv = advs.filter(function (a) { return safe(a.url); })[0];
+    if (own) out.advisory = advRef(own);
+    else if (cs) out.advisory = { label: host(cs) + " advisory", url: cs };
+    else if (anyAdv) out.advisory = advRef(anyAdv);
+    if (!out.advisory) {
+      var vr = (r.vendorRefs || []).map(function (x) { return safe(x.url); }).filter(Boolean)[0] || (r.source === "CVE List" ? (r.references || []).map(function (x) { return safe(x.url); }).filter(Boolean)[0] : null);
+      if (vr) out.advisory = { label: (host(vr) || "Vendor") + " reference", url: vr };
+    }
+    if (!out.lines.length) out.notes.push("Affected products and versions are not published in NVD, the CVE record or a vendor advisory held by AEGIS.");
+    else if (!out.versionsKnown) out.notes.push("Affected versions are not stated in the data AEGIS holds. Get the affected range from the vendor advisory.");
+    else if (!cur && out.versionSource === "NVD") out.notes.push("Version ranges come from NVD. A “< X” range shows where the listed range ends; it is not a confirmed fixed release.");
+    if (!out.fixKnown) out.notes.push("No fixed version is confirmed by vendor guidance in AEGIS data.");
+    if (!out.advisory) out.notes.push("No primary advisory is recorded. Check the vendor’s security advisories and the NVD record.");
+    return out;
+  }
+  // "Why it matters": impact from the CVSS vector (or the record's own description), then the strongest evidence,
+  // keeping documented exploitation, public references and forecasts apart.
+  function whyItMatters(r, e) {
+    var cv = r.cvss || {}, v = vec(cv.vector), lead, ev;
+    if (cv.score != null) {
+      var AVT = { N: "over the network", A: "from an adjacent network", L: "with local access", P: "with physical access" };
+      var how = AVT[v.AV] || (cv.attackVector ? cv.attackVector.toLowerCase().replace("network", "over the network") : null);
+      var pre = [];
+      if (v.PR === "N" || cv.privileges === "NONE") pre.push("credentials");
+      if (v.UI === "N" || cv.userInteraction === "NONE") pre.push("user interaction");
+      var hi = [["C", "confidentiality"], ["I", "integrity"], ["A", "availability"]].filter(function (x) { return v[x[0]] === "H"; }).map(function (x) { return x[1]; });
+      lead = "CVSS " + cv.score + (cv.severity ? " (" + cv.severity.toLowerCase() + ")" : "") + (how ? ": it can be attacked " + how + (pre.length ? " without " + pre.join(" or ") : "") : "") +
+        (hi.length ? (how ? ", with" : ": ") + " high impact on " + hi.join(", ").replace(/, ([^,]*)$/, " and $1") : "") + ".";
+    } else {
+      var t = String(r.title || r.description || "").replace(/\s+/g, " ").trim();
+      var s = /^(.{20,220}?[.!?])(\s|$)/.exec(t);
+      lead = t ? "Not yet scored. " + (s ? s[1] : t.slice(0, 200) + (t.length > 200 ? "…" : "")) : "Impact is not yet scored or described in AEGIS sources.";
+    }
+    var d = documented(r), pocs = (r.pocs && r.pocs.count) || ((r.exploitStatus && r.exploitStatus.publicExploitReference) ? 1 : 0);
+    if (d) ev = { kind: "documented", text: "Documented exploitation: " + d.text + "." };
+    else if (pocs) ev = { kind: "reference", text: "No documented exploitation. Public exploit or proof-of-concept code is referenced" + (r.pocs && r.pocs.count ? " (" + r.pocs.count + ")" : "") + ": it makes attacks easier but is not evidence of attacks." };
+    else if (e && e.percentile >= 0.9) ev = { kind: "inference", text: "No documented exploitation or public exploit code. EPSS forecasts a " + (e.score * 100).toFixed(1) + "% chance of exploitation activity in 30 days: an estimate, not an observation." };
+    else ev = { kind: "none", text: "No documented exploitation or public exploit code in AEGIS sources." };
+    return { lead: lead, evidence: ev };
+  }
+  function brief(r, ctx) { ctx = ctx || {}; return { signal: signal(r, ctx.epss || null), affected: affectedSummary(r, ctx), why: whyItMatters(r, ctx.epss || null) }; }
+
+  // ------------------------------------------------------------------ exposure decision (user-reported; never leaves the browser)
+  var EXPOSURE = [["unknown", "Unknown"], ["affected", "Affected version confirmed"], ["clear", "No affected installations found"]];
+  function exposureLabel(s) { for (var i = 0; i < EXPOSURE.length; i++) if (EXPOSURE[i][0] === s) return EXPOSURE[i][1]; return EXPOSURE[0][1]; }
+  function exposureDecision(m, status) {
+    if (!EXPOSURE.some(function (o) { return o[0] === status; })) status = "unknown";   // a new or invalid status starts at Unknown
+    var d = m.decision, a = m.brief.affected, r = m.record, cv = r.cvss || {}, v = vec(cv.vector);
+    var prod = m.facts.product || "the affected product", doc = documented(r), adv = a.advisory, cur = m.playbook;
+    var av = v.AV || (cv.attackVector || "").charAt(0) || "";
+    var pub = "Public threat priority: " + d.label.toLowerCase() + " (" + d.window + ").";
+    var x = { status: status, statusLabel: exposureLabel(status), action: "", rationale: "", steps: [], defer: [] };
+    if (status === "affected") {
+      x.action = a.fixKnown ? (d.level === "emergency" ? "Apply the vendor fix now" : "Apply the vendor fix") : "Apply supported mitigations and follow the vendor guidance";
+      x.rationale = "You report an affected version in your environment" + (doc ? " and exploitation is documented, so treat reachable installations first" : "") + ". " + pub +
+        (a.fixKnown ? "" : " AEGIS holds no verified fixed version, so use the vendor’s mitigations or advisory until a fix is confirmed.");
+      if (a.fixKnown) x.steps.push("Upgrade to the fixed release named by " + a.fixSource + " (" + a.fixed.slice(0, 3).map(function (f) { return f.product + ": " + f.text; }).join("; ") + ") through your approved change process.");
+      else if (cur && (cur.mitigations || []).length) cur.mitigations.slice(0, 2).forEach(function (t) { x.steps.push(t); });
+      else if (r.kev && r.kev.requiredAction) x.steps.push("CISA required action: " + r.kev.requiredAction);
+      else x.steps.push(adv ? "Follow the mitigations in the " + adv.label + ". Do not assume a version is fixed until the vendor says so." : "Check the vendor’s security advisories for a fix or mitigation. Until one is confirmed, restrict access to the affected service and monitor it.");
+      if (av === "N" || av === "A") x.steps.push("Until the change is complete, restrict network access to affected installations, starting with any that are internet-facing.");
+      x.steps.push("After the change, verify the installed version (or that the mitigation is active) on each installation, and record the result, who verified it and when.");
+      if (doc) x.steps.push("Because exploitation is documented, check the installations that were exposed for signs of compromise (threat hunt).");
+      x.defer = d.defer;
+    } else if (status === "clear") {
+      x.action = "Document the scope and evidence, then close the assessment";
+      x.rationale = "You report no affected installations in the environments you checked. The decision is only as complete as that scope. " + pub + " It applies again if your inventory or the vendor’s affected-version list changes.";
+      x.steps.push("Record which environments, asset groups and installations were checked, how (inventory, package query, management console) and the date.");
+      x.steps.push("Keep the version evidence the decision rests on with the assessment.");
+      x.steps.push("Reassess if your inventory changes or the vendor changes the affected versions" + (adv ? " (" + adv.label + ")" : "") + ".");
+    } else {
+      x.action = "Confirm exposure first";
+      x.rationale = (doc ? "Exploitation is documented: " + doc.text + ". " : (r.pocs && r.pocs.count) ? "Public exploit code is referenced, though exploitation is not documented. " : "Exploitation is not documented in AEGIS sources. ") + pub +
+        " Public evidence sets how urgently to check; your inventory and installed versions decide whether a fix is needed. A high public severity alone does not mean you are affected.";
+      x.steps.push("Identify installations of " + prod + " (asset inventory, package manager, management console or SBOM) and record each installed version.");
+      x.steps.push(a.versionsKnown ? "Compare installed versions with the affected ranges from " + (a.reviewed ? "the Aegis-reviewed playbook" : a.versionSource) + (a.reviewed ? "" : ", and confirm them in " + (adv ? "the " + adv.label : "the vendor advisory")) + "."
+        : "Affected versions aren’t published in AEGIS data: get the affected range from " + (adv ? "the " + adv.label : "the vendor’s advisory") + " before comparing.");
+      if (cur && (cur.conditions || []).length) x.steps.push("Check the prerequisites: " + cur.conditions.join(" "));
+      if (av === "N" || av === "A") x.steps.push("Check whether affected installations are reachable over the network, especially from the internet.");
+      else if (av === "L" || av === "P") x.steps.push("Note which affected hosts allow " + (av === "P" ? "physical" : "local") + " access by untrusted users: the attack needs it.");
+      else x.steps.push("Check whether affected installations are reachable once the attack vector is published.");
+      x.defer = d.defer;
+    }
+    return x;
+  }
+  function setExposure(m, status) { m.exposure = exposureDecision(m, status); return m.exposure; }
 
   // ------------------------------------------------------------------ hunting templates per ATT&CK technique
   var HUNT = {
@@ -166,7 +325,7 @@
     var exec = (r.cve + " is a " + (cv.severity ? cv.severity.toLowerCase() + "-severity " : "") + "vulnerability in " + (prod || "the affected product") + ". ") +
       (kev ? "It is being actively exploited (CISA KEV since " + kev + "). " : itw ? "Exploitation in the wild has been reported. " : "No confirmed exploitation is recorded in AEGIS sources. ") +
       (pocs.count ? "Public exploit code exists. " : "No public exploit code is recorded. ") +
-      "Recommendation: " + d.label.toLowerCase() + ", " + d.window + ".";
+      "Public threat priority: " + d.label.toLowerCase() + ", " + d.window + ". Whether it applies to you depends on your own exposure.";
     sections.push({ h: "Executive summary", p: [exec, r.description ? "What it is: " + String(r.description).slice(0, 700) : null].filter(Boolean),
       table: { cols: ["Question", "Answer"], rows: [
         ["Are attackers using it?", kev ? "Yes: CISA KEV (" + kev + ")" : itw ? "Reported: " + (r.exploitation.sources || []).map(function (s) { return s.source; }).join(", ") : "Not confirmed in tracked sources"],
@@ -174,7 +333,7 @@
         ["How likely is exploitation soon?", e ? "EPSS " + (e.score * 100).toFixed(1) + "% (top " + pctTop(e.percentile) + "% of CVEs)" : "EPSS not available"],
         ["Severity", cv.score != null ? "CVSS " + cv.score + " " + (cv.severity || "") : "Not scored yet"],
         ["Fix available?", (r.fixRefs || []).length || (vg.advisories.some(function (a) { return a.fixes.length; })) ? "Yes: see Remediation" : "No fix reference recorded yet: use mitigations"],
-        ["Decision", d.label + " — " + d.window]] } });
+        ["Public threat priority", d.label + " — " + d.window]] } });
 
     // 2. Business impact
     sections.push({ h: "Business impact", p: [
@@ -196,7 +355,7 @@
     sections.push({ h: "Threat assessment", bullets: tp });
 
     // 4. Decision
-    sections.push({ h: "Should you fix it? Decision and rationale", p: ["**" + d.label + "** — target " + d.window + "."],
+    sections.push({ h: "Public threat priority and rationale", p: ["**" + d.label + "** — target " + d.window + "."],
       bullets: d.why.length ? d.why : ["No exploitation, public exploit code or critical severity is recorded; remediate on the standard schedule."],
       sub: { h: "When deferring or accepting the risk can be justified", bullets: d.defer } });
 
@@ -258,8 +417,14 @@
 
     var refs = uniq([].concat(vg.advisories.map(function (a) { return a.url; }), vg.vendorLinks, kev ? ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"] : [],
       ["https://nvd.nist.gov/vuln/detail/" + r.cve, "https://www.cve.org/CVERecord?id=" + r.cve, "https://www.first.org/epss/"]).filter(Boolean)).slice(0, 20);
-    return { cve: r.cve, title: "Vulnerability assessment — " + r.cve + (prod ? " (" + prod + ")" : ""), decision: d, sections: sections, references: refs, vendor: vg,
-      facts: { product: prod, rating: r.significance && r.significance.tier || null, kev: kev || null, epss: e ? e.score : null, cvss: cv.score != null ? cv.score : null, severity: cv.severity || null } };
+    var bf = brief(r, ctx);
+    if (bf.affected.advisory) refs = uniq([bf.affected.advisory.url].concat(refs)).slice(0, 20);
+    var m = { cve: r.cve, title: "Vulnerability assessment — " + r.cve + (prod ? " (" + prod + ")" : ""), decision: d, sections: sections, references: refs, vendor: vg,
+      facts: { product: prod, rating: r.significance && r.significance.tier || null, kev: kev || null, epss: e ? e.score : null, cvss: cv.score != null ? cv.score : null, severity: cv.severity || null },
+      brief: bf, record: r, playbook: ctx.playbook && ctx.playbook.cve === r.cve ? ctx.playbook : null };
+    // Local exposure is reported by the reader and defaults to Unknown. Public severity never sets it.
+    m.exposure = exposureDecision(m, ctx.exposure || "unknown");
+    return m;
   }
 
   // ------------------------------------------------------------------ renderers
@@ -270,12 +435,24 @@
       "h2{font-size:18px;color:#1d3a5f;border-bottom:2px solid #d9e2ec;padding-bottom:4px;margin-top:28px}h3{font-size:15px}table{border-collapse:collapse;width:100%;margin:8px 0}" +
       "th,td{border:1px solid #d9e2ec;padding:6px 8px;text-align:left;vertical-align:top;font-size:13px}th{background:#1f4e79;color:#fff}pre{background:#f4f6f8;padding:10px;white-space:pre-wrap;font-size:12px}" +
       ".dec{border-left:5px solid #b42318;background:#fef3f2;padding:10px 14px}.muted{color:#52606d;font-size:12px}" +
+      ".exp{border-left:5px solid #16776a;background:#eef7f4;padding:2px 14px 10px;margin:12px 0}.exp h2{border:0;margin-top:12px}" +
       ".one{break-before:page;page-break-before:always}h1.multi{font-size:21px;border-top:4px solid #1f4e79;padding-top:10px}" +
       "@media print{body{margin:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}</style></head><body>";
   }
   var FOOT = "<p class=\"muted\">AEGIS ThreatWatch · aegisdefensecyber.com/threatwatch · Generated from public data; not a guarantee that a system is or is not vulnerable.</p>";
+  // the exposure decision: the same data the on-screen assessment shows
+  function exposureHTML(m) {
+    var x = m.exposure || exposureDecision(m, "unknown"), a = m.brief.affected, w = m.brief.why;
+    return "<div class=\"exp\"><p><strong>Exposure status in your environment:</strong> " + esc(x.statusLabel) + " <span class=\"muted\">(reported by the reader, not derived from public data)</span></p>" +
+      "<h2>Recommended action: " + esc(x.action) + "</h2><p>" + esc(x.rationale) + "</p><h3>How to verify</h3><ol>" + x.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+      "<h3>What is affected</h3><ul>" + a.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + (a.fixKnown ? "<li>Fixed (" + esc(a.fixSource) + "): " + esc(a.fixed.map(function (f) { return f.product + ": " + f.text; }).join("; ")) + "</li>" : "") +
+      (a.advisory ? "<li>Primary advisory: <a href=\"" + esc(a.advisory.url) + "\">" + esc(a.advisory.label) + "</a></li>" : "") + "</ul>" +
+      (a.notes.length ? "<p class=\"muted\">" + esc(a.notes.join(" ")) + "</p>" : "") +
+      "<h3>Why it matters</h3><p>" + esc(w.lead) + " " + esc(w.evidence.text) + "</p>" +
+      (x.defer.length ? "<h3>When deferral can be justified</h3><ul>" + x.defer.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+  }
   function bodyHTML(m, multi) {
-    var h = "<h1" + (multi ? " class=\"multi\" id=\"" + esc(m.cve) + "\"" : "") + ">" + esc(m.title) + "</h1><p class=\"dec\"><strong>Decision: " + esc(m.decision.label) + "</strong> — " + esc(m.decision.window) + "</p>";
+    var h = "<h1" + (multi ? " class=\"multi\" id=\"" + esc(m.cve) + "\"" : "") + ">" + esc(m.title) + "</h1><p class=\"dec\"><strong>Public threat priority: " + esc(m.decision.label) + "</strong> — " + esc(m.decision.window) + "</p>" + exposureHTML(m);
     m.sections.forEach(function (s, i) {
       h += "<h2>" + (i + 1) + ". " + esc(s.h) + "</h2>";
       (s.p || []).forEach(function (p) { h += "<p>" + inline(p) + "</p>"; });
@@ -302,10 +479,11 @@
     return sortModels(models).map(function (m) {
       var f = m.facts;
       return [m.cve, f.product || "Unknown", f.rating || "Not scored", m.decision.label, m.decision.window,
-        f.kev ? "Yes (" + f.kev + ")" : "No", f.epss != null ? (f.epss * 100).toFixed(1) + "%" : "—", f.cvss != null ? String(f.cvss) + (f.severity ? " " + f.severity : "") : "—"];
+        f.kev ? "Yes (" + f.kev + ")" : "No", f.epss != null ? (f.epss * 100).toFixed(1) + "%" : "—", f.cvss != null ? String(f.cvss) + (f.severity ? " " + f.severity : "") : "—",
+        m.exposure ? m.exposure.statusLabel : exposureLabel("unknown")];
     });
   }
-  var SUMMARY_COLS = ["CVE", "Product", "AEGIS rating", "Decision", "Target", "CISA KEV", "EPSS", "CVSS"];
+  var SUMMARY_COLS = ["CVE", "Product", "AEGIS rating", "Public threat priority", "Target", "CISA KEV", "EPSS", "CVSS", "Your exposure"];
   function multiTitle(models) { return "Vulnerability assessment — " + models.length + " CVE" + (models.length === 1 ? "" : "s"); }
   function multiCounts(models) {
     var c = {}; models.forEach(function (m) { c[m.decision.label] = (c[m.decision.label] || 0) + 1; });
@@ -321,14 +499,24 @@
     sorted.forEach(function (m) { h += "<div class=\"one\">" + bodyHTML(m, true) + "</div>"; });
     return h + FOOT + "</body></html>";
   }
-  function toDOM(m, el) {
-    function rich(s) { return String(s).split("**").map(function (part, i) { return i % 2 ? el("strong", { text: part }) : document.createTextNode(part); }); }
+  // DOM renderers (el is the page's safe element builder: text only, never innerHTML)
+  function rich(el, s) { return String(s).split("**").map(function (part, i) { return i % 2 ? el("strong", { text: part }) : document.createTextNode(part); }); }
+  function decisionDOM(m, el) {
+    var x = m.exposure || exposureDecision(m, "unknown");
+    return el("div", { cls: "assess-decision" }, [
+      el("p", { cls: "assess-kicker", text: "Recommended action" }),
+      el("p", { cls: "assess-action", text: x.action }),
+      el("p", { text: x.rationale }),
+      el("h5", { text: "How to verify" }),
+      el("ol", null, x.steps.map(function (s) { return el("li", { text: s }); }))]);
+  }
+  function sectionsDOM(m, el) {
     function cell(c) { return el("td", null, [safe(c) ? el("a", { href: c, rel: "noopener noreferrer", target: "_blank", text: c.replace(/^https:\/\//, "").slice(0, 70) }) : document.createTextNode(c)]); }
-    var root = el("div", { cls: "assess" }, [el("p", { cls: "assess-dec " + m.decision.level }, [el("strong", { text: "Decision: " + m.decision.label }), " — " + m.decision.window])]);
+    var root = el("div", { cls: "assess-secs" });
     m.sections.forEach(function (s, i) {
       var sec = el("section", { cls: "assess-sec" }, [el("h4", { text: (i + 1) + ". " + s.h })]);
-      (s.p || []).forEach(function (p) { sec.appendChild(el("p", null, rich(p))); });
-      if (s.bullets) sec.appendChild(el("ul", null, s.bullets.map(function (b) { return el("li", null, rich(b)); })));
+      (s.p || []).forEach(function (p) { sec.appendChild(el("p", null, rich(el, p))); });
+      if (s.bullets) sec.appendChild(el("ul", null, s.bullets.map(function (b) { return el("li", null, rich(el, b)); })));
       if (s.table) sec.appendChild(el("div", { cls: "assess-tbl" }, [el("table", null, [el("thead", null, [el("tr", null, s.table.cols.map(function (c) { return el("th", { text: c }); }))]),
         el("tbody", null, s.table.rows.map(function (r) { return el("tr", null, r.map(cell)); }))])]));
       (s.hunts || []).forEach(function (x) {
@@ -340,13 +528,33 @@
       });
       if (s.sub) {
         sec.appendChild(el("h5", { text: s.sub.h }));
-        if (s.sub.bullets) sec.appendChild(el("ul", null, s.sub.bullets.map(function (b) { return el("li", null, rich(b)); })));
+        if (s.sub.bullets) sec.appendChild(el("ul", null, s.sub.bullets.map(function (b) { return el("li", null, rich(el, b)); })));
         if (s.sub.code) sec.appendChild(el("pre", { text: s.sub.code }));
       }
       root.appendChild(sec);
     });
     return root;
   }
+  // Static assessment (print, several-CVE view): public priority, the exposure decision, then the full sections.
+  function toDOM(m, el) {
+    var x = m.exposure || exposureDecision(m, "unknown"), a = m.brief.affected, w = m.brief.why;
+    var root = el("div", { cls: "assess" }, [
+      el("p", { cls: "assess-dec " + m.decision.level }, [el("strong", { text: "Public threat priority: " + m.decision.label }), " — " + m.decision.window]),
+      el("p", { cls: "assess-exp" }, [el("strong", { text: "Exposure status in your environment: " }), x.statusLabel, el("span", { cls: "muted", text: " (reported by the reader)" })]),
+      decisionDOM(m, el),
+      el("h5", { text: "What is affected" }),
+      el("ul", null, a.lines.map(function (l) { return el("li", { text: l }); }).concat(
+        a.fixKnown ? [el("li", { text: "Fixed (" + a.fixSource + "): " + a.fixed.map(function (f) { return f.product + ": " + f.text; }).join("; ") })] : [],
+        a.advisory ? [el("li", null, ["Primary advisory: ", el("a", { href: a.advisory.url, rel: "noopener noreferrer", text: a.advisory.label })])] : [])),
+      a.notes.length ? el("p", { cls: "muted", text: a.notes.join(" ") }) : null,
+      el("h5", { text: "Why it matters" }),
+      el("p", { text: w.lead + " " + w.evidence.text }),
+      x.defer.length ? el("h5", { text: "When deferral can be justified" }) : null,
+      x.defer.length ? el("ul", null, x.defer.map(function (s) { return el("li", { text: s }); })) : null,
+      sectionsDOM(m, el)]);
+    return root;
+  }
 
-  window.TWAssess = { build: build, toHTML: toHTML, toHTMLMulti: toHTMLMulti, sortModels: sortModels, summaryRows: summaryRows, SUMMARY_COLS: SUMMARY_COLS, multiTitle: multiTitle, multiCounts: multiCounts, toDOM: toDOM, vendorGuidance: vendorGuidance, decision: decision };
+  window.TWAssess = { build: build, toHTML: toHTML, toHTMLMulti: toHTMLMulti, sortModels: sortModels, summaryRows: summaryRows, SUMMARY_COLS: SUMMARY_COLS, multiTitle: multiTitle, multiCounts: multiCounts, toDOM: toDOM, vendorGuidance: vendorGuidance, decision: decision,
+    brief: brief, EXPOSURE: EXPOSURE, exposureLabel: exposureLabel, exposureDecision: exposureDecision, setExposure: setExposure, decisionDOM: decisionDOM, sectionsDOM: sectionsDOM };
 })();
