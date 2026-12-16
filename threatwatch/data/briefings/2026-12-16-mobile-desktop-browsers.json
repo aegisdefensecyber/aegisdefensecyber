@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "Exploit references indexed for 11 Chrome 159 flaws fixed on 2026-12-08; no in-the-wild exploitation stated - Threat Intelligence Update",
+  "headline": "AEGIS logged exploit references on 2026-12-16 for 11 Chrome CVEs fixed in Chrome 159.0.8154.58/.59 on 2026-12-08, including four High-rated ANGLE and GPU memory bugs. The references are Chromium issue-tracker entries; Google states no exploitation. Confirm browsers are on 159.0.8154.58 or later.",
+  "summary": "Google's 2026-12-08 Stable Channel Update fixed 273 security issues in Chrome 159.0.8154.58 (Linux) and 159.0.8154.58/.59 (Windows, Mac). The alerted CVEs include High-rated CVE-2026-147916, -147941, -147945 (ANGLE) and -148031 (GPU), plus Medium and Low use-after-free bugs. The AEGIS exploit references point to Chromium bug entries, which typically open with reproduction cases once restricted access is lifted; they are not confirmed weaponised exploits. AEGIS also logged EPSS rises for older KEV-listed V8 flaws CVE-2024-0519 and CVE-2026-87491, both long patched.",
+  "changes": [
+    "2026-12-16 00:07 UTC: AEGIS events for exploit references on CVE-2026-147916, CVE-2026-147939, CVE-2026-147941, CVE-2026-147945, CVE-2026-147954, CVE-2026-147956, CVE-2026-147962, CVE-2026-148002, CVE-2026-148031, CVE-2026-148044, CVE-2026-148058.",
+    "2026-12-16 00:07 UTC: AEGIS events 063ab93b1ea6 and c5d430f58c7b, EPSS rises for CVE-2024-0519 and CVE-2026-87491."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Eleven CVEs, CVSS 3.1 9.0-9.6 (Chrome CNA; AEGIS); Chromium severities: 4 High, 6 Medium, 1 Low."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; user visits a crafted page; no authentication."
+    ],
+    [
+      "Potential impact",
+      "Code execution, in several cases outside the sandbox per the CVE descriptions."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Chromium issue-tracker references only (AEGIS 2026-12-16); no standalone exploit reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "The 11 CVEs are not on CISA KEV per AEGIS data. CVE-2024-0519 (added 2024-01-17) and CVE-2026-87491 (added 2026-09-09) are KEV-listed. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "Chrome 159 CVEs 0.004-0.008 (36th-57th percentile); CVE-2024-0519 0.03802, CVE-2026-87491 0.03849 (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 159.0.8154.58 or later (Google 2026-12-08). Priority: elevated; routine browser auto-update suffices if working."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome and Chromium-based browsers before 159.0.8154.58",
+      "Drive-by compromise of user workstations"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Verify fleet Chrome versions are 159.0.8154.58 or later and Chromium-based browsers have taken the matching update; force relaunch where stale.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Chrome Stable update 2026-12-08; Early Stable 160 on 2026-12-09"
+    ],
+    [
+      "Release date",
+      "2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "No in-the-wild statement from Google"
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Chrome 160 stable (date not stated)"
+    ]
+  ],
+  "limitations": "The CISA catalog could not be opened. Chromium issue entries were not reviewed. Chrome release posts after 2026-12-15 were not checked.",
+  "judgment": "Confirmed: 11 serious Chrome bugs fixed on 2026-12-08. Not reported: exploitation; the exploit references are bug-tracker entries. Keep auto-update healthy.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop (2026-12-08)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "Chromium issue 577346013 (CVE-2026-147916)",
+      "url": "https://issues.chromium.org/issues/577346013"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-147916",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-147916"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-87491",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-87491"
+    }
+  ],
+  "alertIds": [
+    "15703530bf01",
+    "ad44e2169ecb",
+    "976d3000e382",
+    "12ca52fee24b",
+    "9529bb86fa98",
+    "5c5b522e05b8",
+    "68e88066ff03",
+    "96ca3e65fbe6",
+    "eb2b6e173073",
+    "e52cf622148f",
+    "a2bd87a077db",
+    "063ab93b1ea6",
+    "c5d430f58c7b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

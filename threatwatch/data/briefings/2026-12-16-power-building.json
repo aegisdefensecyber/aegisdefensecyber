@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "power-building",
+  "watchName": "Power, utilities & building systems",
+  "priority": "HIGH",
+  "title": "ABB MES WebUI bundles Node.js vulnerable to KEV-listed Brotli CVE-2026-111497; update to 9.5.2 - Threat Intelligence Update",
+  "headline": "ABB advisory 4HZK000023 (2026-12-15) says its Manufacturing Execution System WebUI 9.4.6 to 9.5.1 is affected by Node.js Brotli decoder flaw CVE-2026-111497, which CISA lists as exploited since October 2026. ABB fixes it in MES.WebUI 9.5.2 and reports no exploitation of its product.",
+  "summary": "ABB's advisory (version 1, 2026-12-15, CVSS 3.1 9.8) covers MES WebUI (Web Client) 9.4.6, 9.4.7, 9.4.8, 9.4.9, 9.5.0 and 9.5.1, whose bundled Node.js is exposed to the Brotli decoder buffer overflow CVE-2026-111497. An attacker with network access to the node could execute arbitrary code. ABB lists no workarounds beyond network isolation and says it had no information of exploitation when it published. Node.js fixed the flaw in 22.23.4, 24.22.1 and 26.12.1 on 2026-10-21.",
+  "changes": [
+    "2026-12-15 06:00 UTC: ABB published 4HZK000023 (AEGIS events 2d87ceeec35b, 17e2f526b80b, eea14b290c23, da5567fc89c6)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-111497, CVSS 4.0 9.2 (Google CNA; AEGIS lastModified 2026-12-09); ABB scores CVSS 3.1 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; requires network access to the MES WebUI node (ABB)."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution on the MES web node (ABB)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported generally for Brotli since October 2026 (Security Affairs); ABB has no information of exploitation of its product."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for ABB MES."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit for the Brotli flaw reported since October 2026 (Security Affairs)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-111497 on CISA KEV since 2026-10-27 (AEGIS KEV data; one source says 2026-10-26). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.99998, 99.99th percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "ABB MES.WebUI 9.5.2; no workarounds (ABB 2026-12-15). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "ABB MES WebUI (Web Client) 9.4.6 to 9.5.1",
+      "Compromise of manufacturing execution systems and a path toward plant networks"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Ensure MES WebUI nodes are not reachable from the internet or business networks; restrict to required hosts.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Update to MES.WebUI 9.5.2 following plant change control.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "4HZK000023 version 1, 2026-12-15"
+    ],
+    [
+      "Release date",
+      "MES.WebUI 9.5.2 (date not stated)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation of ABB MES reported"
+    ],
+    [
+      "KEV additions",
+      "None new (CVE on KEV since October)"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "ABB's PDF could not be opened; the CSAF version of the same advisory was read. KEV details come from AEGIS data and news reports; the CISA catalog could not be opened.",
+  "judgment": "Confirmed: ABB MES WebUI is affected by a KEV-listed Node.js flaw and has a fix. Not reported: exploitation of ABB products. Isolate and update.",
+  "sources": [
+    {
+      "title": "ABB advisory 4HZK000023 (CSAF), MES Node.js vulnerability in Web User Interface",
+      "url": "https://psirt.abb.com/csaf/2026/4hzk000023.json"
+    },
+    {
+      "title": "ABB cybersecurity alerts and notifications",
+      "url": "https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications"
+    },
+    {
+      "title": "Node.js October 2026 security releases",
+      "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+    },
+    {
+      "title": "SC Media: Node2Shell flaw in Brotli added to CISA KEV",
+      "url": "https://www.scworld.com/news/node2shell-flaw-in-brotli-added-to-cisa-exploited-vulnerabilities-list"
+    },
+    {
+      "title": "SUSE: CVE-2026-111497",
+      "url": "https://www.suse.com/security/cve/CVE-2026-111497/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-111497",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-111497"
+    }
+  ],
+  "alertIds": [
+    "2d87ceeec35b",
+    "17e2f526b80b",
+    "eea14b290c23",
+    "da5567fc89c6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

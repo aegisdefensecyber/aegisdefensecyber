@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "HIGH",
+  "title": "Public PoC for Keycloak broker-login account takeover CVE-2026-127227; Red Hat ships RHBK 26.4.19 - Threat Intelligence Update",
+  "headline": "A public PoC appeared on 2026-12-16 for Keycloak CVE-2026-127227 (CVSS 9.6), which lets a user with any brokered identity-provider account log in as any local user, including realm administrators, without password or MFA. Red Hat fixed it in Red Hat build of Keycloak 26.4.19 on 2026-12-15.",
+  "summary": "Keycloak records that a brokered login finished without tracking which user finished it, so an attacker with a valid account at a linked identity provider can switch the session user and log in as any local user, including realm administrators, without their password or MFA (Red Hat CVE page, CVSS 9.6). Red Hat shipped Red Hat build of Keycloak 26.4.19 in RHSA-2026:115616 (Critical, 2026-12-15). Upstream issue 56244 carries backport labels for 26.4.19, 26.6.10 and 26.8.3; the 26.8.3 upstream fix is inferred from labels and the PoC README, not from a release note. A public PoC (dinosn/CVE-2026-127227) appeared on 2026-12-16. No exploitation is reported.",
+  "changes": [
+    "2026-12-15: CVE published and RHSA-2026:115616 issued (Critical).",
+    "2026-12-16 12:05 UTC: AEGIS event 669cb071ecf2, first public exploit reference."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127227, CVSS 3.1 9.6 (Red Hat; preliminary; AEGIS lastModified 2026-12-15)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; low privileges: a valid account at a brokered identity provider."
+    ],
+    [
+      "Potential impact",
+      "Login as any local user, including realm administrators; MFA bypassed."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub dinosn/CVE-2026-127227 (created 2026-12-16, unvetted, not reviewed); also an exploitation guide repository."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (published 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Red Hat build of Keycloak 26.4.19 (RHSA-2026:115616). Upstream fixed version not stated by the vendor; PoC README claims Keycloak 26.8.3. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Keycloak and Red Hat build of Keycloak realms with identity-provider brokering enabled",
+      "Administrator takeover of the identity platform and every application relying on it"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade to Red Hat build of Keycloak 26.4.19, or the upstream release the Keycloak project names as fixed.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Until patched, review which identity providers are linked and disable untrusted or self-registration brokers.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Review admin-console logins and brokered logins that switched users since 2026-12-15.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "RHSA-2026:115616 issued 2026-12-15"
+    ],
+    [
+      "Release date",
+      "2026-12-15"
+    ],
+    [
+      "New CVEs",
+      "About 10 other Keycloak CVEs fixed in the same erratum"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed (Red Hat score preliminary)"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC 2026-12-16; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Red Hat's CVE page lists no fixed versions; the upstream fix version is inferred. The PoC repository was not reviewed. NVD and the CISA catalog could not be opened.",
+  "judgment": "Confirmed: a critical Keycloak authentication bypass with a vendor fix and a public PoC. Not reported: exploitation. Organisations using brokered logins should patch quickly because the PoC lowers the bar.",
+  "sources": [
+    {
+      "title": "Red Hat CVE-2026-127227",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-127227"
+    },
+    {
+      "title": "RHSA-2026:115616 Red Hat build of Keycloak 26.4.19",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115616"
+    },
+    {
+      "title": "Keycloak issue 56244",
+      "url": "https://github.com/keycloak/keycloak/issues/56244"
+    },
+    {
+      "title": "GitHub: dinosn/CVE-2026-127227 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/dinosn/CVE-2026-127227"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-127227",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127227"
+    }
+  ],
+  "alertIds": [
+    "669cb071ecf2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

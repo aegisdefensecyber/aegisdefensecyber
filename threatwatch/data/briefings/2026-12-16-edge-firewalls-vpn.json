@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ELEVATED",
+  "title": "EPSS rises for KEV-listed F5 AI Guardrails CVE-2026-144435 and NGINX HTTP/2 proxy CVE-2026-42055 - Threat Intelligence Update",
+  "headline": "AEGIS logged EPSS rises on 2026-12-16 for F5 AI Guardrails and Red Team SSRF CVE-2026-144435 (exploited, on CISA KEV since 2026-12-09, due 2026-12-23, fixed in 10.160.5.1) and NGINX CVE-2026-42055 (heap overflow in HTTP/2 and gRPC proxying under non-default settings). No new vendor advisory.",
+  "summary": "CVE-2026-144435 lets an authenticated high-privilege administrator of F5 AI Guardrails and Red Team make requests to local-network services; F5 states it has been exploited, and it requires a non-default private-URL setting according to reporting. It is fixed in 10.160.5.1. CVE-2026-42055 (June 2026) affects NGINX Plus and NGINX Open Source when proxy_http_version 2 or grpc_pass is used with ignore_invalid_headers off and large_client_header_buffers above 2 MB; reporting gives fixes in NGINX Open Source 1.30.3 and 1.31.2 and no exploitation. Both F5 advisories could not be read directly this run.",
+  "changes": [
+    "2026-12-16 00:07 UTC: AEGIS event 623f3949b1dd, EPSS 5.1% for CVE-2026-144435.",
+    "2026-12-16 00:07 UTC: AEGIS event d16f74fed64f, EPSS 5.4% for CVE-2026-42055."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-144435 CVSS 4.0 8.5 (F5; AEGIS lastModified 2026-12-11). CVE-2026-42055 CVSS 3.1 8.1 (F5 CNA; CVSS 4.0 9.2 per cve.report)."
+    ],
+    [
+      "Attack vector / authentication",
+      "144435: network, authenticated high-privilege admin. 42055: network, unauthenticated, high complexity, specific non-default configuration."
+    ],
+    [
+      "Potential impact",
+      "144435: SSRF to internal HTTP services. 42055: NGINX worker crash; code execution possible if ASLR is bypassed."
+    ],
+    [
+      "Exploitation attempts",
+      "144435: F5 says exploited (per CSO Online and BleepingComputer). 42055: none reported."
+    ],
+    [
+      "Successful compromise",
+      "144435: exploitation confirmed via CISA KEV; no specific victims public. 42055: not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None public per Feedly for 144435; none known for 42055."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "144435 on CISA KEV, added 2026-12-09, due 2026-12-23 (AEGIS KEV data). 42055 not on KEV per AEGIS. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "144435: 0.05105, 92.7th pct. 42055: 0.05448, 93.1st pct (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "144435: fixed in 10.160.5.1 (secondary reporting). 42055: NGINX Open Source 1.30.3 and 1.31.2 (HeroDevs); NGINX Plus fixed release not verified. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "F5 AI Guardrails and Red Team 10.102.0 to before 10.160.5.1",
+      "Internal network reach from a compromised admin account"
+    ],
+    [
+      "NGINX proxies using HTTP/2 or gRPC upstreams with ignore_invalid_headers off and large header buffers",
+      "Service disruption; possible code execution"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade F5 AI Guardrails and Red Team to 10.160.5.1 and audit administrator accounts.",
+      "By 2026-12-23 (CISA KEV federal due date)"
+    ],
+    [
+      "P2",
+      "Check NGINX configs; restore ignore_invalid_headers on or keep header buffers at 2 MB or less, and upgrade.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "F5 K000163962 and K000161584 not readable this run"
+    ],
+    [
+      "Release date",
+      "144435 fix 2026-12-09; 42055 fix June 2026"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "No new exploitation intelligence"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "F5 quarterly notification not stated"
+    ]
+  ],
+  "limitations": "Neither F5 advisory could be opened; versions and exploitation wording come from CSO Online, BleepingComputer, Feedly, cve.report, CSA Singapore and HeroDevs. The CISA catalog could not be opened.",
+  "judgment": "Confirmed (via KEV): CVE-2026-144435 has been exploited and has a fix. CVE-2026-42055 has no reported exploitation and needs an unusual configuration. These are probability score changes, not new attacks.",
+  "sources": [
+    {
+      "title": "F5 K000163962 (not readable this run)",
+      "url": "https://my.f5.com/manage/s/article/K000163962"
+    },
+    {
+      "title": "F5 K000161584 (not readable this run)",
+      "url": "https://my.f5.com/manage/s/article/K000161584"
+    },
+    {
+      "title": "CSO Online: F5 warns of actively exploited bugs in BIG-IP and AI security products",
+      "url": "https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html"
+    },
+    {
+      "title": "Feedly: CVE-2026-144435",
+      "url": "https://feedly.com/cve/CVE-2026-144435"
+    },
+    {
+      "title": "cve.report: CVE-2026-42055",
+      "url": "https://cve.report/CVE-2026-42055"
+    },
+    {
+      "title": "CSA Singapore AL-2026-080",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-080/"
+    },
+    {
+      "title": "HeroDevs: CVE-2026-42055 NGINX gRPC heap overflow",
+      "url": "https://www.herodevs.com/blog-posts/cve-2026-42055-nginx-grpc-heap-overflow-hits-ingress-nginx-2026"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-144435",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-144435"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42055",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42055"
+    }
+  ],
+  "alertIds": [
+    "623f3949b1dd",
+    "d16f74fed64f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "Public PoC for Keycloak CVE-2026-127227 (RHBK 26.4.19); kernel ptrace CVE-2026-46333 EPSS rises - Threat Intelligence Update",
+  "headline": "A public PoC appeared on 2026-12-16 for Red Hat build of Keycloak CVE-2026-127227 (CVSS 9.6 account takeover), fixed in RHBK 26.4.19. AEGIS also logged an EPSS rise to 4.4% for Linux kernel CVE-2026-46333 (ssh-keysign-pwn) and a PoC reference for older GIMP CVE-2026-59090.",
+  "summary": "Keycloak records that a brokered login finished without tracking which user finished it, so an attacker with a valid account at a linked identity provider can switch the session user and log in as any local user, including realm administrators, without their password or MFA (Red Hat CVE page, CVSS 9.6). Red Hat shipped Red Hat build of Keycloak 26.4.19 in RHSA-2026:115616 (Critical, 2026-12-15). Upstream issue 56244 carries backport labels for 26.4.19, 26.6.10 and 26.8.3; the 26.8.3 upstream fix is inferred from labels and the PoC README, not from a release note. A public PoC (dinosn/CVE-2026-127227) appeared on 2026-12-16. No exploitation is reported. Kernel CVE-2026-46333 (May 2026) lets a local user steal file descriptors from exiting privileged processes; Canonical classes it as information disclosure (for example /etc/shadow or SSH host keys) and other sources report root escalation; fixed in stable kernels 5.10.256, 5.15.207, 6.1.173, 6.6.139, 6.12.89, 6.18.31 and 7.0.8 (OSV). GIMP CVE-2026-59090 (PSD parser) was fixed in GIMP 3.2.6 and RHEL 9 errata. openSUSE-SU-2026:12827-1 (tempo-cli, Brotli) was re-logged and was covered in the 2026-12-15 briefing.",
+  "changes": [
+    "2026-12-16 12:05 UTC: AEGIS event f50ad3314f7c, public PoC for CVE-2026-127227.",
+    "2026-12-16 00:07 UTC: AEGIS event 6165de4e4295, EPSS 4.4% for CVE-2026-46333; event 8cf30b8f205d, exploit reference for CVE-2026-59090 (GIMP issue tracker).",
+    "2026-12-15 23:55 and 2026-12-16 00:07 UTC: events 3a0bd0eddf70 and 71c842882be6 re-logged openSUSE-SU-2026:12827-1, already briefed 2026-12-15."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127227, CVSS 3.1 9.6 (Red Hat; preliminary; AEGIS lastModified 2026-12-15)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; low privileges: a valid account at a brokered identity provider."
+    ],
+    [
+      "Potential impact",
+      "Login as any local user, including realm administrators; MFA bypassed."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub dinosn/CVE-2026-127227 (created 2026-12-16, unvetted, not reviewed); also an exploitation guide repository."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (published 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Red Hat build of Keycloak 26.4.19 (RHSA-2026:115616). Upstream fixed version not stated by the vendor; PoC README claims Keycloak 26.8.3. Priority: high."
+    ],
+    [
+      "Kernel CVE-2026-46333",
+      "CNA CVSS 7.1 (AEGIS); local, unprivileged. Canonical: information disclosure, CVSS 5.5; The Hacker News and Tenable report root escalation and public PoCs. Not on KEV per AEGIS. EPSS 0.04374, 91.7th percentile (2026-12-15). Mitigation per Canonical: kernel.yama.ptrace_scope=2."
+    ],
+    [
+      "GIMP CVE-2026-59090",
+      "Red Hat: Important, CVSS 8.4 (NVD 9.9); needs a user to open a crafted .psd. Fixed in GIMP 3.2.6 and RHSA-2026:61587 (RHEL 9). EPSS 0.00819. No exploitation reported."
+    ]
+  ],
+  "affected": [
+    [
+      "Red Hat build of Keycloak before 26.4.19 with identity brokering",
+      "Administrator takeover of the identity platform"
+    ],
+    [
+      "Multi-user Linux hosts on unpatched kernels",
+      "Local disclosure of secrets such as password hashes and SSH host keys"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Red Hat build of Keycloak to 26.4.19 (RHSA-2026:115616).",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Confirm kernels include the CVE-2026-46333 fix; set kernel.yama.ptrace_scope=2 where patching lags.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Update GIMP on desktops and workstations via vendor errata.",
+      "Next maintenance cycle (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "RHSA-2026:115616 issued 2026-12-15"
+    ],
+    [
+      "Release date",
+      "2026-12-15"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Keycloak PoC 2026-12-16; kernel and GIMP: no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Red Hat's Keycloak CVE page lists no fixed versions; the upstream fix is inferred. Sources disagree on the impact of CVE-2026-46333. The GIMP issue page and PoC repositories were not opened. The CISA catalog could not be opened.",
+  "judgment": "Confirmed: a critical Keycloak bypass with a Red Hat fix and a public PoC. The kernel and GIMP items are older, patched flaws with rising scores but no reported exploitation. Prioritise Keycloak.",
+  "sources": [
+    {
+      "title": "Red Hat CVE-2026-127227",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-127227"
+    },
+    {
+      "title": "RHSA-2026:115616 Red Hat build of Keycloak 26.4.19",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115616"
+    },
+    {
+      "title": "OSV: CVE-2026-46333",
+      "url": "https://osv.dev/vulnerability/CVE-2026-46333"
+    },
+    {
+      "title": "Canonical: ssh-keysign-pwn Linux vulnerability fixes available",
+      "url": "https://ubuntu.com/blog/ssh-keysign-pwn-linux-vulnerability-fixes-available"
+    },
+    {
+      "title": "The Hacker News: 9-year-old Linux kernel flaw (2026-05-21)",
+      "url": "https://thehackernews.com/2026/05/9-year-old-linux-kernel-flaw-enables.html"
+    },
+    {
+      "title": "Red Hat CVE-2026-59090",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-59090"
+    },
+    {
+      "title": "GIMP 3.2.6 released",
+      "url": "https://www.gimp.org/news/2026/09/10/gimp-3-2-6-released/"
+    },
+    {
+      "title": "GitHub: dinosn/CVE-2026-127227 (unvetted PoC, not reviewed)",
+      "url": "https://github.com/dinosn/CVE-2026-127227"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-127227",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127227"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-46333",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-46333"
+    }
+  ],
+  "alertIds": [
+    "f50ad3314f7c",
+    "6165de4e4295",
+    "8cf30b8f205d",
+    "3a0bd0eddf70",
+    "71c842882be6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

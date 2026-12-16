@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "chips-gpus",
+  "watchName": "Processors, GPUs & chipsets",
+  "priority": "EMERGENCY",
+  "title": "Broadcom-matched alert: VMware vCenter CVE-2026-123903 added to CISA KEV, due 2026-12-18 - Threat Intelligence Update",
+  "headline": "This watch matched Broadcom as a vendor: CISA added Broadcom VMware vCenter Server authentication bypass CVE-2026-123903 (CVSS 9.8) to KEV on 2026-12-15. No Broadcom chip or GPU product is involved; the virtualization briefing of the same date covers the detail.",
+  "summary": "Both alerts on this watch matched on the vendor name Broadcom, not on processor or chipset products. CVE-2026-123903 is an unauthenticated authentication bypass in vCenter's VMware Directory Service, fixed in vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m (VMSA-2026-0011). It is on CISA KEV with a public PoC. The second alert is a public exploit reference for Broadcom RabbitMQ CVE-2026-57216, rated Moderate by the vendor and fixed in 3.13.15, 4.0.20, 4.1.11 and 4.2.6. No hardware advisory changed.",
+  "changes": [
+    "2026-12-15: CISA KEV added CVE-2026-123903, due 2026-12-18 (AEGIS event da1416091498).",
+    "2026-12-16 00:07 UTC: AEGIS event 3ebc7e2de9fb, public exploit reference for RabbitMQ CVE-2026-57216."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-123903, CVSS 3.1 9.8 (VMware CNA; AEGIS record lastModified 2026-12-16). VMSA-2026-0011 rates it Critical."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; targets the VMware Directory Service (vmdir) on vCenter."
+    ],
+    [
+      "Potential impact",
+      "Authentication bypass to vCenter SSO: reported intrusions created rogue administrator accounts, dumped the SSO directory and stole the SAML signing key (Hive Pro)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported: Lupovis sensors logged administrator binds from 27 Nov to 10 Dec 2026 (23 binds, 13 sources); Hive Pro describes a 29 Nov intrusion on an internet-facing vCenter 8.0.0 in Japan. Secondary sources."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV listing (2026-12-15). Hive Pro reports one compromised vCenter; AEGIS cannot confirm specific victims."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: Rapid7 (2026-11-25) confirmed a working public PoC; GitHub repos Hann1bl3L3ct3r/CVE-2026-123903 and dinosn/CVE-2026-123903 (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-15, federal due date 2026-12-18 (AEGIS KEV data; corroborated by The Hacker News and Security Affairs; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.20709, 97.6th percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in vCenter 9.1.2, 9.0.2.0300, 8.0 U3m; VCF 5.2.5; Telco KB463501; 7.0: contact Broadcom support (VMSA-2026-0011). No workaround listed. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "VMware vCenter Server and VMware Cloud Foundation before the VMSA-2026-0011 builds",
+      "Takeover of virtualization management and SSO"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Patch every vCenter Server to 9.1.2, 9.0.2.0300 or 8.0 U3m (VCF 5.2.5); remove vCenter management interfaces from the internet.",
+      "Within 48 hours; CISA KEV federal due date is 2026-12-18"
+    ],
+    [
+      "P3",
+      "Review watch matching: Broadcom software alerts land in the chips watch; no hardware action needed.",
+      "Next watchlist review (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "VMSA-2026-0011 no change-log revision since 2026-11-24"
+    ],
+    [
+      "Release date",
+      "2026-11-24"
+    ],
+    [
+      "New CVEs",
+      "None observed for Broadcom hardware"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "vCenter exploitation reported by Hive Pro and Lupovis"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-123903 added 2026-12-15"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "CISA pages could not be opened; KEV dates come from AEGIS data and news reports. This briefing exists because of vendor-name matching; see the 2026-12-16 virtualization briefing for full context.",
+  "judgment": "Confirmed: CVE-2026-123903 is on KEV and patched. No processor, GPU or chipset issue is involved. Act on vCenter through the virtualization briefing.",
+  "sources": [
+    {
+      "title": "Broadcom VMSA-2026-0011 (VMware vCenter Server and ESX)",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "title": "The Hacker News: CISA flags critical VMware vCenter and ONLYOFFICE flaws (KEV additions 2026-12-15)",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+    },
+    {
+      "title": "Rapid7 ETR: CVE-2026-123903 VMware Directory Service authentication bypass (2026-11-25)",
+      "url": "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter"
+    },
+    {
+      "title": "Hive Pro: AI-driven actor hijacks vCenter SSO via CVE-2026-123903 (2026-12-10)",
+      "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123903",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123903"
+    }
+  ],
+  "alertIds": [
+    "da1416091498",
+    "3ebc7e2de9fb"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

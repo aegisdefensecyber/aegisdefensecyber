@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ELEVATED",
+  "title": "D-Link DIR-600L WAN DHCP command injection CVE-2026-151342 has public PoC and EPSS 4.3%; no fix found - Threat Intelligence Update",
+  "headline": "D-Link DIR-600L firmware 2.17b02 has an unauthenticated OS command injection in its WAN DHCP client (CVE-2026-151342, disclosed 2026-12-14) with a public PoC; EPSS rose to 4.3% on 2026-12-16. No D-Link advisory or fix was found; replace these routers.",
+  "summary": "VulDB (VDB-457378) describes OS command injection in /etc/services/INET/inet_ipv4.php of the WAN DHCP client, exploitable by an attacker on the adjacent network segment (for example a rogue DHCP server upstream) without authentication. A PoC is published on GitHub. D-Link's support announcement page has no entry for it. A secondary source reports D-Link confirmed end-of-life for DIR-600L hardware revision A1 in April 2026; this CVE concerns revision B, whose status is not verified. No exploitation is reported.",
+  "changes": [
+    "2026-12-14: CVE published (VulDB CNA).",
+    "2026-12-16 00:07 UTC: AEGIS event b0002067f040, EPSS 4.3%."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151342, CVSS 4.0 8.6 (VulDB CNA; AEGIS lastModified 2026-12-15); VulDB CVSS 3.1 9.6."
+    ],
+    [
+      "Attack vector / authentication",
+      "Adjacent network (WAN-side DHCP); no authentication."
+    ],
+    [
+      "Potential impact",
+      "Root command execution on the router."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub dujiaode/D-Link (not opened; unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0427, 91.5th percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "No fix found; fixed version not stated by the vendor. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link DIR-600L revision B, firmware 2.17b02",
+      "Router takeover, traffic interception, botnet enrolment"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Replace DIR-600L routers, especially at branch or home-office sites used for business.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No D-Link advisory found"
+    ],
+    [
+      "Release date",
+      "None"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Public PoC; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The PoC repository could not be opened. End-of-life status for revision B is unverified. The CISA catalog could not be opened.",
+  "judgment": "Confirmed: a public PoC for an unauthenticated command injection with no vendor fix found. Not reported: exploitation. Old D-Link routers are common botnet targets, so replacement is the practical fix.",
+  "sources": [
+    {
+      "title": "D-Link security announcements (no entry found)",
+      "url": "https://supportannouncement.us.dlink.com/"
+    },
+    {
+      "title": "VulDB VDB-457378: CVE-2026-151342",
+      "url": "https://vuldb.com/vuln/457378"
+    },
+    {
+      "title": "Securin: DIR-600L A1 end-of-life (secondary, different CVE)",
+      "url": "https://www.securin.io/zero-day/cve-2026-42375-hardcoded-telnet-backdoor-in-d-link-dir-600l-a1-end-of-life-"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151342",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151342"
+    }
+  ],
+  "alertIds": [
+    "b0002067f040"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

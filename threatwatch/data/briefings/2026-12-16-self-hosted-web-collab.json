@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "self-hosted-web-collab",
+  "watchName": "Self-hosted websites, email & collaboration",
+  "priority": "ELEVATED",
+  "title": "Exploit reference listed for Roundcube zero-click XSS CVE-2026-54433, fixed in 1.6.17 and 1.7.2 since July - Threat Intelligence Update",
+  "headline": "AEGIS listed a public exploit for Roundcube Webmail CVE-2026-54433 on 2026-12-16: opening or previewing a crafted plain-text email runs attacker JavaScript in the victim's session. Roundcube fixed it in 1.6.17 and 1.7.2 on 2026-07-05; the PoC found dates from August and no exploitation is reported.",
+  "summary": "Roundcube's 2026-07-05 security release fixed a zero-click stored XSS in plain-text rendering (CVE-2026-54433) in 1.6.17 and 1.7.2. The public PoC found (aramosf/CVE-2026-54433, Python plus Docker lab) records a test run on 2026-08-14, so the AEGIS alert reflects a newly indexed reference rather than a new exploit. Roundcube has been a frequent target of email-borne XSS campaigns in earlier years, so unpatched servers are at risk. ONLYOFFICE Workspace CVE-2026-142119, added to CISA KEV on 2026-12-15, is covered in the confirmed-exploitation briefing.",
+  "changes": [
+    "2026-12-16 12:05 UTC: AEGIS event e9b3a05a34b9, first public exploit reference for CVE-2026-54433.",
+    "2026-07-05: Roundcube 1.6.17 and 1.7.2 released."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-54433, CVSS 3.1 10.0 (NVD; AEGIS lastModified 2026-10-24)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network via email; no authentication; victim only opens or previews the message."
+    ],
+    [
+      "Potential impact",
+      "Script execution in the victim's webmail session: mail theft, forwarding rules, credential capture."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported (SecurityOnline 2026-07-09; exploit-intel)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub aramosf/CVE-2026-54433 (dated August 2026; unvetted, not reviewed in full)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00374, 33.3rd percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 1.6.17 and 1.7.2 (Roundcube 2026-07-05). Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Roundcube Webmail before 1.6.17 and 1.7.x before 1.7.2",
+      "Mailbox compromise through a single received email"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm all Roundcube installs, including hosting-panel bundles, run 1.6.17, 1.7.2 or later.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Roundcube release 2026-07-05; no revision seen"
+    ],
+    [
+      "Release date",
+      "2026-07-05"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "PoC public since August; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA catalog could not be opened. The PoC repository was viewed but its code was not reviewed.",
+  "judgment": "Confirmed: a critical zero-click XSS fixed since July with a public PoC. Not reported: exploitation. Any server still unpatched five months on should be updated now.",
+  "sources": [
+    {
+      "title": "Roundcube: security updates 1.6.17 and 1.7.2",
+      "url": "https://roundcube.net/news/2026/07/05/security-updates-1.6.17-and-1.7.2"
+    },
+    {
+      "title": "GitHub: aramosf/CVE-2026-54433 (unvetted PoC)",
+      "url": "https://github.com/aramosf/CVE-2026-54433"
+    },
+    {
+      "title": "SecurityOnline: Roundcube zero-click XSS CVE-2026-54433",
+      "url": "https://securityonline.info/roundcube-zero-click-xss-cve-2026-54433/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-54433",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-54433"
+    }
+  ],
+  "alertIds": [
+    "e9b3a05a34b9"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

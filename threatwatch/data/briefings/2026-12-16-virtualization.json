@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "EMERGENCY",
+  "title": "CISA adds VMware vCenter auth bypass CVE-2026-123903 to KEV; patch to 9.1.2, 9.0.2.0300 or 8.0 U3m - Threat Intelligence Update",
+  "headline": "CISA added VMware vCenter Server authentication bypass CVE-2026-123903 (CVSS 9.8, VMSA-2026-0011) to KEV on 2026-12-15 with a federal due date of 2026-12-18; a public PoC exists and reported intrusions stole SSO signing keys. EUVD now also flags ESX CVE-2026-123910 as exploited, which Broadcom does not state.",
+  "summary": "Broadcom published VMSA-2026-0011 on 2026-11-24 covering 23 vCenter and ESX CVEs. CVE-2026-123903 lets an unauthenticated network attacker bypass authentication in the VMware Directory Service; it is fixed in vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m. Rapid7 confirmed a working public PoC on 2026-11-25. Hive Pro (2026-12-10) and Lupovis (2026-12-16) report exploitation from late November, and CISA listed it as exploited on 2026-12-15. Separately, AEGIS recorded an ENISA EUVD exploited flag for ESX heap overflow CVE-2026-123910 (CVSS 9.8, same advisory); Broadcom makes no exploitation statement and no corroborating report was found. A RabbitMQ PoC alert (CVE-2026-57216) also matched this watch; that flaw is rated Moderate by the vendor and needs valid credentials.",
+  "changes": [
+    "2026-12-15: CISA KEV added CVE-2026-123903, due 2026-12-18 (AEGIS event 323560ef02c7 at 2026-12-16 00:07 UTC; reported by The Hacker News and Security Affairs).",
+    "2026-12-16 12:05 UTC: AEGIS event f10ddfbe7a1a, ENISA EUVD marks ESX CVE-2026-123910 exploited (EUVD page not readable this run).",
+    "2026-12-16: Lupovis published sensor data on CVE-2026-123903 exploitation from 27 Nov.",
+    "2026-12-16 00:07 UTC: AEGIS event 17044b6e03eb, public exploit reference for RabbitMQ CVE-2026-57216 (the GitHub advisory's own reproduction steps; no separate PoC repository found)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-123903, CVSS 3.1 9.8 (VMware CNA; AEGIS record lastModified 2026-12-16). VMSA-2026-0011 rates it Critical."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; targets the VMware Directory Service (vmdir) on vCenter."
+    ],
+    [
+      "Potential impact",
+      "Authentication bypass to vCenter SSO: reported intrusions created rogue administrator accounts, dumped the SSO directory and stole the SAML signing key (Hive Pro)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported: Lupovis sensors logged administrator binds from 27 Nov to 10 Dec 2026 (23 binds, 13 sources); Hive Pro describes a 29 Nov intrusion on an internet-facing vCenter 8.0.0 in Japan. Secondary sources."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV listing (2026-12-15). Hive Pro reports one compromised vCenter; AEGIS cannot confirm specific victims."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: Rapid7 (2026-11-25) confirmed a working public PoC; GitHub repos Hann1bl3L3ct3r/CVE-2026-123903 and dinosn/CVE-2026-123903 (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-15, federal due date 2026-12-18 (AEGIS KEV data; corroborated by The Hacker News and Security Affairs; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.20709, 97.6th percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in vCenter 9.1.2, 9.0.2.0300, 8.0 U3m; VCF 5.2.5; Telco KB463501; 7.0: contact Broadcom support (VMSA-2026-0011). No workaround listed. Priority: emergency."
+    ],
+    [
+      "ESX CVE-2026-123910",
+      "CVSS 3.1 9.8 heap out-of-bounds write in the ESX I/O filter service; fixed in ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133, ESXi80U3m-25926933 (VMSA-2026-0011; workaround KB463535 for 8.0). EUVD exploited flag per AEGIS 2026-12-16; not on KEV per AEGIS; EPSS 0.01406, 73.9th percentile (2026-12-15)."
+    ],
+    [
+      "RabbitMQ CVE-2026-57216",
+      "GHSA-36m6-588r-vqcw: Moderate, CVSS 3.1 6.8; loopback-only users such as guest can log in remotely through a trusted PROXY-protocol path; needs that user's credentials. Fixed in 3.13.15, 4.0.20, 4.1.11, 4.2.6. AEGIS shows NVD CVSS 10.0. EPSS 0.00511, 45.2nd percentile. No exploitation reported."
+    ]
+  ],
+  "affected": [
+    [
+      "VMware vCenter Server 7.0, 8.0, 9.0, 9.1 and VMware Cloud Foundation 5.x before the fixed builds",
+      "Full takeover of virtual infrastructure management and SSO identity"
+    ],
+    [
+      "VMware ESX 7.0, 8.0, 9.0, 9.1 before the fixed builds",
+      "Hypervisor compromise affecting all hosted workloads"
+    ],
+    [
+      "RabbitMQ behind a PROXY-protocol load balancer with a loopback-bound listener",
+      "Remote login as guest or another loopback-only account"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Patch every vCenter Server to 9.1.2, 9.0.2.0300 or 8.0 U3m (VCF 5.2.5); remove vCenter management interfaces from the internet.",
+      "Within 48 hours; CISA KEV federal due date is 2026-12-18"
+    ],
+    [
+      "P1",
+      "Hunt for compromise: unexpected SSO administrator accounts, vmdir binds as administrator@vsphere.local from unknown sources since 27 Nov, directory export activity.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "If compromise is suspected, rotate the vCenter SSO SAML signing certificate and all SSO credentials after patching.",
+      "Immediately on finding (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Apply the VMSA-2026-0011 ESX builds (or KB463535 on 8.0) to all hosts.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Upgrade RabbitMQ to 3.13.15, 4.0.20, 4.1.11 or 4.2.6 and remove or disable the guest account.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "VMSA-2026-0011 initial 2026-11-24; portal shows last updated 2026-12-02, no change log entry; no exploitation statement"
+    ],
+    [
+      "Release date",
+      "Fixes shipped 2026-11-24"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "ESX 9.0.x patches for CVE-2026-123914/-123915 still pending per advisory"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV listing 2026-12-15 for vCenter; EUVD exploited flag for ESX 2026-12-16 (uncorroborated)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-123903 added 2026-12-15"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA KEV page and ENISA EUVD pages could not be opened; KEV dates come from AEGIS KEV data and two news reports. The basis for the EUVD exploited flag on CVE-2026-123910 is unknown. Hive Pro and Lupovis are vendor reports not independently verified. PoC repositories were not reviewed. VMSA-2026-0011 was read from the Broadcom portal.",
+  "judgment": "Confirmed: CVE-2026-123903 is on CISA KEV, a public PoC works, and fixes exist. Reported but not independently verified: specific vCenter intrusions and SAML key theft. Unconfirmed: exploitation of ESX CVE-2026-123910, which rests on an EUVD flag only. Treat vCenter as an emergency patch and hunt.",
+  "sources": [
+    {
+      "title": "Broadcom VMSA-2026-0011 (VMware vCenter Server and ESX)",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "title": "The Hacker News: CISA flags critical VMware vCenter and ONLYOFFICE flaws (KEV additions 2026-12-15)",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+    },
+    {
+      "title": "Security Affairs: CISA adds ONLYOFFICE Workspace and VMware vCenter Server flaws to KEV",
+      "url": "https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Hive Pro: AI-driven actor hijacks vCenter SSO via CVE-2026-123903 (2026-12-10)",
+      "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903"
+    },
+    {
+      "title": "Lupovis: vCenter CVE-2026-123903 exploitation before KEV (2026-12-16)",
+      "url": "https://www.lupovis.io/blog/vcenter-cve-2026-123903-exploitation-before-kev"
+    },
+    {
+      "title": "Rapid7 ETR: CVE-2026-123903 VMware Directory Service authentication bypass (2026-11-25)",
+      "url": "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter"
+    },
+    {
+      "title": "RabbitMQ GitHub advisory GHSA-36m6-588r-vqcw",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-36m6-588r-vqcw"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123903",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123903"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123910",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123910"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-57216",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-57216"
+    }
+  ],
+  "alertIds": [
+    "323560ef02c7",
+    "f10ddfbe7a1a",
+    "17044b6e03eb"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

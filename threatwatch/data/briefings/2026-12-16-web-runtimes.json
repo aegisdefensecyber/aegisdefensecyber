@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "HIGH",
+  "title": "ABB MES WebUI ships Node.js vulnerable to KEV-listed Brotli CVE-2026-111497; EPSS rises for Tomcat and Node.js flaws - Threat Intelligence Update",
+  "headline": "ABB advisory 4HZK000023 (2026-12-15) adds MES WebUI 9.4.6 to 9.5.1 to products exposed to the KEV-listed Node.js Brotli flaw CVE-2026-111497, fixed in MES.WebUI 9.5.2. AEGIS also logged EPSS rises for older Apache Tomcat and Node.js denial-of-service and bypass flaws, all with existing fixes.",
+  "summary": "ABB's advisory says its MES web client bundles a Node.js build exposed to CVE-2026-111497 (Brotli decoder overflow, on CISA KEV since October 2026), with code execution possible for a network attacker; ABB reports no exploitation of its product. Node.js fixed the flaw in 22.23.4, 24.22.1 and 26.12.1 on 2026-10-21. EPSS rose for Tomcat CVE-2025-31651 (rewrite rule bypass, fixed in 11.0.6, 10.1.40, 9.0.104) and CVE-2025-48989 (HTTP/2 made-you-reset DoS, fixed in 11.0.10, 10.1.44, 9.0.108), and Node.js CVE-2025-59465 (HTTP/2 crash, January 2026 releases) and CVE-2026-48933 (WebCrypto crash, June 2026 releases). None of those four has reported exploitation.",
+  "changes": [
+    "2026-12-15: ABB published 4HZK000023 (AEGIS events 66ac43b26d35, b92cf460e668).",
+    "2026-12-16 00:07 UTC: AEGIS EPSS-rise events eb240eae4f99 (CVE-2025-31651), f6ee075beb6b (CVE-2025-48989), e0d9331d8ca8 (CVE-2025-59465), e04c3f70170e (CVE-2026-48933)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-111497, CVSS 4.0 9.2 (Google CNA; AEGIS lastModified 2026-12-09); ABB scores CVSS 3.1 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; requires network access to the MES WebUI node (ABB)."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution on the MES web node (ABB)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported generally for Brotli since October 2026 (Security Affairs); ABB has no information of exploitation of its product."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for ABB MES."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit for the Brotli flaw reported since October 2026 (Security Affairs)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-111497 on CISA KEV since 2026-10-27 (AEGIS KEV data; one source says 2026-10-26). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.99998, 99.99th percentile (AEGIS EPSS file 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "ABB MES.WebUI 9.5.2; no workarounds (ABB 2026-12-15). Priority: high."
+    ],
+    [
+      "Tomcat and Node.js EPSS rises",
+      "CVE-2025-31651 EPSS 0.04347; CVE-2025-48989 0.03812; CVE-2025-59465 0.03962; CVE-2026-48933 0.03711 (all about 90th-92nd percentile, AEGIS EPSS file 2026-12-15). Not on KEV per AEGIS; no exploitation reported."
+    ]
+  ],
+  "affected": [
+    [
+      "ABB MES WebUI 9.4.6 to 9.5.1",
+      "Code execution on manufacturing web nodes"
+    ],
+    [
+      "Node.js 22, 24, 26 before 22.23.4, 24.22.1, 26.12.1",
+      "Code execution via crafted Brotli streams"
+    ],
+    [
+      "Apache Tomcat before 11.0.10, 10.1.44, 9.0.108",
+      "Denial of service; rewrite-rule bypass in rare configurations"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm Node.js runtimes and bundled copies are at 22.23.4, 24.22.1, 26.12.1 or later; update ABB MES WebUI to 9.5.2.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Keep Tomcat at 11.0.10, 10.1.44, 9.0.108 or later and Node.js at the June 2026 releases or later.",
+      "Next maintenance cycle (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "4HZK000023 version 1, 2026-12-15"
+    ],
+    [
+      "Release date",
+      "Node.js 2026-10-21; ABB 9.5.2 date not stated"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Brotli exploitation reported since October; none for the Tomcat and Node.js DoS CVEs"
+    ],
+    [
+      "KEV additions",
+      "None new"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "ABB's PDF and the Tomcat security pages could not be opened; ABB's CSAF file, oss-security posts and GitLab advisories were used. The CISA catalog could not be opened.",
+  "judgment": "Confirmed: another vendor product carries the KEV-listed Brotli flaw, with a fix. The Tomcat and Node.js items are score changes on patched flaws without reported exploitation.",
+  "sources": [
+    {
+      "title": "ABB advisory 4HZK000023 (CSAF), MES Node.js vulnerability in Web User Interface",
+      "url": "https://psirt.abb.com/csaf/2026/4hzk000023.json"
+    },
+    {
+      "title": "ABB cybersecurity alerts and notifications",
+      "url": "https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications"
+    },
+    {
+      "title": "Node.js October 2026 security releases",
+      "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+    },
+    {
+      "title": "SC Media: Node2Shell flaw in Brotli added to CISA KEV",
+      "url": "https://www.scworld.com/news/node2shell-flaw-in-brotli-added-to-cisa-exploited-vulnerabilities-list"
+    },
+    {
+      "title": "oss-security: Apache Tomcat CVE-2025-48989",
+      "url": "https://openwall.com/lists/oss-security/2025/08/13/2"
+    },
+    {
+      "title": "GitLab advisory: Apache Tomcat CVE-2025-31651",
+      "url": "https://advisories.gitlab.com/maven/org.apache.tomcat.embed/tomcat-embed-core/CVE-2025-31651/"
+    },
+    {
+      "title": "Node.js January 2026 security releases (CVE-2025-59465)",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2025-security-releases"
+    },
+    {
+      "title": "Node.js June 2026 security releases (CVE-2026-48933)",
+      "url": "https://nodejs.org/en/blog/vulnerability/june-2026-security-releases"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-111497",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-111497"
+    }
+  ],
+  "alertIds": [
+    "66ac43b26d35",
+    "b92cf460e668",
+    "eb240eae4f99",
+    "f6ee075beb6b",
+    "e0d9331d8ca8",
+    "e04c3f70170e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

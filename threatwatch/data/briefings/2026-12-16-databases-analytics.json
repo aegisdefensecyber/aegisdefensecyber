@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "HIGH",
+  "title": "Working public exploits for Oracle Database XML DB pre-auth RCE CVE-2026-127507 a day after the December CSPU - Threat Intelligence Update",
+  "headline": "Several public exploits appeared on 2026-12-16 for Oracle Database CVE-2026-127507 (CVSS 9.8), an unauthenticated flaw in the XML Database component reachable over HTTPS, one day after Oracle's December 2026 Critical Security Patch Update. Apply the update and restrict database listener access now.",
+  "summary": "Oracle's Critical Security Patch Update Advisory for December 2026 (Rev 1, 2026-12-15) lists CVE-2026-127507 in XML Database: easily exploitable by an unauthenticated attacker over HTTPS, affecting 19.3-19.32, 21.3-21.24 and 23.4.0-23.26.3, with takeover of XML Database. Oracle states no CVE-specific exploitation. Researcher Xint (2026-12-16, 'Oracle24Shell') says it is reachable in the default configuration and fixed in 19.33, 23.26.4 and 21.x with the December patch; GitHub repositories with pre-auth code execution exploits appeared the same day. AEGIS also logged an EPSS rise for Redis CVE-2025-46817 (authenticated Lua integer overflow, fixed in 8.2.2).",
+  "changes": [
+    "2026-12-15: Oracle December 2026 Critical Security Patch Update Advisory, Rev 1.",
+    "2026-12-16 12:05 UTC: AEGIS event 89c8557140d9, first public exploit reference for CVE-2026-127507.",
+    "2026-12-16 00:07 UTC: AEGIS event 3577f25c09d7, EPSS 3.9% for Redis CVE-2025-46817."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127507, CVSS 3.1 9.8 (Oracle; AEGIS lastModified 2026-12-16)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network over HTTPS (XDB listener path); no authentication."
+    ],
+    [
+      "Potential impact",
+      "Takeover of XML Database; researchers and PoC authors report remote code execution on the database host."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: dinosn/CVE-2026-127507 (pre-auth RCE, lab-tested) and ProbiusOfficial and other repositories created 2026-12-16 (unvetted, not reviewed); Xint exploit demo."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (published 2026-12-15)."
+    ],
+    [
+      "Patch availability / priority",
+      "Oracle December 2026 CSPU (patch document CPU465). Oracle's advisory lists affected, not fixed, versions; Xint names 19.33, 23.26.4 and the 21.x December patch. Priority: high."
+    ],
+    [
+      "Redis CVE-2025-46817",
+      "CVSS 3.1 7.0 (GHSA-m8fj-85cg-7vhp, which lists patched versions as TBD); authenticated Lua script; fixed in 8.2.2 per Redis release and Debian. EPSS 0.03892, 90.7th percentile (2026-12-15). Public PoCs reported by Wiz; not on KEV per Wiz."
+    ]
+  ],
+  "affected": [
+    [
+      "Oracle Database 19c, 21c and 23ai with the XML DB HTTP(S) listener reachable",
+      "Unauthenticated database takeover and data theft"
+    ],
+    [
+      "Redis below 8.2.2 with Lua scripting and untrusted authenticated users",
+      "Possible code execution on the Redis host"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Block network access to Oracle listener and XDB HTTP(S) ports from untrusted networks; disable the (PRESENTATION=HTTP) XDB dispatcher if unused.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Apply the Oracle December 2026 Critical Security Patch Update to all affected databases.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Upgrade Redis to 8.2.2 or a patched distribution build; restrict EVAL and FUNCTION via ACLs.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Oracle CSPU December 2026 Rev 1, 2026-12-15"
+    ],
+    [
+      "Release date",
+      "2026-12-15"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Multiple public exploits 2026-12-16; no exploitation reported"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated in sources read"
+    ]
+  ],
+  "limitations": "Oracle's advisory was read in part (about 200,000 of 229,000 characters) and gives no fixed version numbers; those come from Xint. Exploit repositories were not reviewed. The CISA catalog and NVD could not be opened.",
+  "judgment": "Confirmed: an unauthenticated critical Oracle Database flaw with a vendor patch. Reported: working public exploits within a day of the patch. Not reported: exploitation in the wild, but rapid scanning is likely given public exploit code.",
+  "sources": [
+    {
+      "title": "Oracle Critical Security Patch Update Advisory - December 2026",
+      "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+    },
+    {
+      "title": "Xint: Oracle24Shell remote code execution (2026-12-16)",
+      "url": "https://xint.io/blog/oracle24shell-remote-code-execution"
+    },
+    {
+      "title": "GitHub: dinosn/CVE-2026-127507 (unvetted exploit, not reviewed)",
+      "url": "https://github.com/dinosn/CVE-2026-127507"
+    },
+    {
+      "title": "Redis GitHub advisory GHSA-m8fj-85cg-7vhp",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-m8fj-85cg-7vhp"
+    },
+    {
+      "title": "Debian security tracker: CVE-2025-46817",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2025-46817"
+    },
+    {
+      "title": "Wiz: CVE-2025-46817",
+      "url": "https://www.wiz.io/vulnerability-database/cve/cve-2025-46817"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-127507",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127507"
+    }
+  ],
+  "alertIds": [
+    "89c8557140d9",
+    "3577f25c09d7"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-16T12:59:19Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
