@@ -504,7 +504,7 @@
       el.appendChild(sec("Why it matters", h("p", { text: (extra && extra.why) || (s.tier ? "AEGIS significance " + s.tier + (s.trackingSignals && s.trackingSignals.length ? ", tracked for " + s.trackingSignals.join(", ") : "") + "." : "Significance not scored.") })));
       el.appendChild(sec("Exploitation evidence", h("p", { text: r.kev ? "Confirmed: listed in CISA KEV on " + r.kev.dateAdded + "." : ex.inTheWild ? "Reported in the wild by " + (ex.sources || []).map(function (x) { return x.source; }).join(", ") + "." : (r.pocs && r.pocs.count) ? "Public exploit code exists (" + r.pocs.count + "); exploitation not confirmed." : "Not confirmed." })));
       el.appendChild(sec("Recommended action", h("p", { text: (extra && extra.steps && extra.steps[0]) || (r.kev && r.kev.requiredAction) || "Confirm whether affected versions are deployed, then follow the vendor's guidance." })));
-      el.appendChild(h("div", { cls: "ax-dacts" }, [h("a", { cls: "ax-act pri", href: L.validate(id), text: "Full record" }), h("a", { cls: "ax-act", href: L.investigate(id, PAGE), text: "Investigate" }), h("a", { cls: "ax-act", href: L.validate(id) + "#plan", text: "Validate exposure" }), AX.monBtn(id),
+      el.appendChild(h("div", { cls: "ax-dacts" }, [h("a", { cls: "ax-act pri", href: L.validate(id), text: "Full record" }), h("a", { cls: "ax-act", href: L.investigate(id, PAGE), text: "Investigate" }), h("a", { cls: "ax-act", href: L.validate(id) + "#playbook", text: "Validate exposure" }), AX.monBtn(id),
         h("button", { type: "button", cls: "ax-act", text: "Clear selection", on: { click: function () { AX.ctx.set({ sel: null }); } } })]));
     });
   }
@@ -954,7 +954,7 @@
       ["input", "change", "search"].forEach(function (t) { q.dispatchEvent(new Event(t, { bubbles: true })); });
       AX.showPane("ws-c");
     });
-    var stages = [["Events", "alerts.html#al-events"], ["Actors and campaigns", "#ws-p-actors"], ["Vulnerabilities", "validate.html"], ["Techniques", "#hunt-search"], ["Detection", "#hunt-search"], ["Threat hunt", "#hunt-search"], ["Validate", "validate.html#plan"], ["Remediate", "advisories.html"], ["Monitor", "alerts.html#my-title"]];
+    var stages = [["Events", "alerts.html#al-events"], ["Actors and campaigns", "#ws-p-actors"], ["Vulnerabilities", "validate.html"], ["Techniques", "#hunt-search"], ["Detection", "#hunt-search"], ["Threat hunt", "#hunt-search"], ["Validate", "validate.html"], ["Remediate", "advisories.html"], ["Monitor", "alerts.html#my-title"]];
     var below = $("ws-below");
     if (below) below.appendChild(h("nav", { cls: "stg", "aria-label": "Investigation path" }, [h("h2", { cls: "stg-h", text: "Investigation path" }), h("ol", null, stages.map(function (s, i) {
       return h("li", null, h("a", { href: s[1] }, [h("span", { cls: "stg-n", text: String(i + 1).padStart(2, "0") }), h("span", { text: s[0] })]));
