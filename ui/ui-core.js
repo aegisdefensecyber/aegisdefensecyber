@@ -866,7 +866,7 @@
         actions([
           h("a", { cls: "ax-act pri", href: L.validate(r.cve), text: "View details" }),
           h("a", { cls: "ax-act", href: L.investigate(r.cve, "home"), text: "Investigate" }),
-          h("a", { cls: "ax-act", href: L.validate(r.cve) + "#plan", text: "Validate exposure" }),
+          h("a", { cls: "ax-act", href: L.validate(r.cve) + "#playbook", text: "Validate exposure" }),
           vadv ? h("a", { cls: "ax-act", href: vadv.url, rel: "noopener noreferrer", target: "_blank", text: "View advisory" }) : null,
           h("a", { cls: "ax-act", href: "https://nvd.nist.gov/vuln/detail/" + r.cve, rel: "noopener noreferrer", target: "_blank", text: "View evidence (NVD)" }),
           monBtn(r.cve), share(new URL(L.validate(r.cve), location.href).href), exportBtn(r, r.cve)
