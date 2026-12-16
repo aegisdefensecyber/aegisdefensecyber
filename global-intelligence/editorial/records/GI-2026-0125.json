@@ -1,0 +1,135 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "id": "GI-2026-0125",
+  "published_at": "2026-12-16T11:42:42Z",
+  "last_verified": "2026-12-16T11:42:42Z",
+  "last_substantive_update": "2026-12-16T11:42:42Z",
+  "update_history": [
+    {
+      "date": "2026-12-16T11:42:42Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "title": "Microsoft says an AI agent-driven supply-chain attack hijacked updates for DEUTZ's SerDia engine diagnostic software, infecting over 1,000 devices at hundreds of organisations",
+  "location": "Germany (global customer base)",
+  "regions": [
+    "Europe",
+    "Global"
+  ],
+  "countries": [
+    "Germany"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-14",
+  "trend": "Escalating",
+  "summary": "Microsoft reported on 14 December 2026 that attackers breached the third-party hosting service behind the update channel of SerDia, the diagnostic software of German engine maker DEUTZ AG, and used it to push malicious scripts that stole credentials from the machines running it. Microsoft says the attack affected over a thousand devices across hundreds of enterprises and assesses that it was conducted with an agentic offensive framework (AOF), potentially derived from the ARTEX framework: the collection script was revised and redelivered seven times in under two hours. The malware harvested browser passwords, cloud and developer secrets, SSH keys and VPN and remote-access configurations and uploaded them to an attacker-controlled domain. No threat actor has been named.",
+  "impact_assessment": "Assessment: diagnostic tools for industrial and off-highway engines run on workshop and fleet workstations that often hold remote-access and VPN credentials, so stolen secrets could give follow-on access to operational networks at equipment operators, dealers and service firms. The rapid, automated iteration of the payload is a concrete example of AI-agent tooling being used in a live supply-chain compromise, which shortens defenders' detection window. Credential theft persists after malware removal, so organisations that do not rotate secrets remain exposed.",
+  "priority_rationale": "HIGH: confirmed software supply-chain compromise affecting hundreds of organisations through an industrial vendor's update channel, with credential theft and an AI-driven attack framework.",
+  "confirmed_facts": [
+    {
+      "text": "Attackers compromised the update channel of DEUTZ AG's SerDia diagnostic software by breaching the hosting service used for it, and pushed malicious updates to users.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Microsoft says the attack affected more than 1,000 devices across hundreds of organisations.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Microsoft assesses the attack was conducted using an agentic offensive framework, potentially derived from ARTEX; the collection script was revised and redelivered seven times in under two hours.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "The malware set up persistence through Windows Startup locations and collected browser credentials, SSH keys, cloud and developer credentials, VPN configurations and remote-access credentials, exfiltrating them to infrastructure on the compromised update domain.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Microsoft has not attributed the attack to a named threat actor and says it has lower confidence in attributing the activity to a specific framework.",
+      "sources": [
+        0,
+        1
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The malicious updater began installing beacons from 19:00 UTC on 2 December 2026, with widespread distribution from 01:00 UTC on 3 December.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Microsoft Security Blog"
+    },
+    {
+      "text": "The official deutz.com site shows no indication of being impacted; the collector ran on the attacker-controlled domain deutz-diagnose[.]de.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Microsoft Security Blog"
+    },
+    {
+      "text": "Removing the payload alone does not invalidate stolen authentication material; affected organisations should rotate privileged, browser, cloud, Git, SSH and remote-access credentials from a clean device.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Microsoft Security Blog"
+    }
+  ],
+  "unknowns": [
+    "Who carried out the attack",
+    "Which sectors and countries the affected organisations are in",
+    "Whether stolen credentials have been used for follow-on intrusions",
+    "DEUTZ's own account of the compromise and its remediation"
+  ],
+  "reassessment_triggers": [
+    "A DEUTZ statement or verified recovery guidance",
+    "Reports of follow-on intrusions using credentials stolen in this campaign",
+    "Attribution to a named group"
+  ],
+  "monitoring_actions": [
+    "Hunt for SerDia updater activity and HTTPS POSTs to deutz-diagnose[.]de since 2 December",
+    "Rotate credentials on any workstation that ran SerDia updates",
+    "Watch for vendor and CERT advisories on the incident"
+  ],
+  "sources": [
+    {
+      "publisher": "Microsoft Security Blog",
+      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "published": "2026-12-14",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "type": "research",
+      "accessed": "2026-12-16",
+      "region": "Global"
+    },
+    {
+      "publisher": "Dark Reading",
+      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+      "published": "2026-12-15",
+      "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+      "type": "news",
+      "accessed": "2026-12-16",
+      "region": "Global"
+    }
+  ]
+}
