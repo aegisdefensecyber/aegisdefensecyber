@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-09-16",
-  "count": 90,
+  "count": 102,
   "items": [
     {
       "id": "openSUSE-SU-2025:15555-1",
@@ -60,6 +60,37 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-10256",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference vulnerability exists in FFmpeg’s Firequalizer filter (libavfilter/af_firequalizer.c) due to a missing check on the return value of av_malloc_array() in the config_input() function. An attacker…",
+      "url": "https://ubuntu.com/security/notices/USN-7830-1",
+      "released": "2025-09-16T00:00:00Z",
+      "updated": "2026-11-24T10:11:37Z",
+      "cves": [
+        "CVE-2025-10256"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:3.4.11-0ubuntu0.1+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:4.2.7-0ubuntu0.1+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1+esm10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:15874",
@@ -372,6 +403,113 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "SUSE-SU-2025:20747-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for net-tools",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520747-1/",
+      "released": "2025-09-16T06:28:45Z",
+      "updated": "2026-11-15T17:26:15Z",
+      "cves": [
+        "CVE-2025-46836"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.6,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.1"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20748-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for gdk-pixbuf",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520748-1/",
+      "released": "2025-09-16T06:29:08Z",
+      "updated": "2026-11-15T17:26:17Z",
+      "cves": [
+        "CVE-2025-6199",
+        "CVE-2025-7345"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.1"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20749-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for python311",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520749-1/",
+      "released": "2025-09-16T06:57:40Z",
+      "updated": "2026-11-15T17:26:18Z",
+      "cves": [
+        "CVE-2025-8194"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.1"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20717-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for rust-keylime",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520717-1/",
+      "released": "2025-09-16T07:50:08Z",
+      "updated": "2026-11-15T17:25:42Z",
+      "cves": [
+        "CVE-2024-58266",
+        "CVE-2025-3416",
+        "CVE-2025-55159"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.0"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:15921",
@@ -1730,6 +1868,23 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2025-4953",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in Podman. In a Containerfile or Podman, data written to RUN --mount=type=bind mounts during the podman build is not discarded. This issue can lead to files created within the container appearing in the…",
+      "released": "2025-09-16T15:15:00Z",
+      "updated": "2026-11-24T10:11:34Z",
+      "cves": [
+        "CVE-2025-4953"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpod",
+        "Ubuntu: podman"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "AZL-67608",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -2271,6 +2426,22 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2025-10492",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A Java deserialisation vulnerability has been discovered in Jaspersoft Library. Improper handling of externally supplied data may allow attackers to execute arbitrary code remotely on systems that use the affected libra…",
+      "released": "2025-09-16T17:15:00Z",
+      "updated": "2026-11-24T10:11:37Z",
+      "cves": [
+        "CVE-2025-10492"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jasperreports"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "RHSA-2025:16008",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -2572,6 +2743,64 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "CVE-2023-53325",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53325",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53325.json",
+      "released": "2025-09-16T23:29:23Z",
+      "updated": "2026-12-16T01:11:13Z",
+      "cves": [
+        "CVE-2023-53325"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "SLES 15 SP1 CHOST Images for Amazon EC2",
+        "SLES 15 SP2 CHOST Images for Amazon EC2",
+        "SLES 15 SP3 CHOST Images for Amazon EC2",
+        "SLES 15 SP4 CHOST Images for Amazon EC2",
+        "SLES 15 SP5 CHOST Images for Amazon EC2",
+        "SLES 15 SP1 CHOST Images for Google"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "CVE-2023-53323",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53323",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53323.json",
+      "released": "2025-09-16T23:29:26Z",
+      "updated": "2026-12-16T01:11:15Z",
+      "cves": [
+        "CVE-2023-53323"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "SLES 15 SP1 CHOST Images for Amazon EC2",
+        "SLES 15 SP2 CHOST Images for Amazon EC2",
+        "SLES 15 SP3 CHOST Images for Amazon EC2",
+        "SLES 15 SP4 CHOST Images for Amazon EC2",
+        "SLES 15 SP5 CHOST Images for Amazon EC2",
+        "SLES 15 SP1 CHOST Images for Google"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "CVE-2023-53321",
       "src": "direct_csaf",
       "vendor": "SUSE",
@@ -2599,6 +2828,93 @@
         }
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "CVE-2023-53314",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53314",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53314.json",
+      "released": "2025-09-16T23:29:38Z",
+      "updated": "2026-12-16T01:11:16Z",
+      "cves": [
+        "CVE-2023-53314"
+      ],
+      "sev": "LOW",
+      "cvss": 3.3,
+      "products": [
+        "SLES 15 SP1 CHOST Images for Amazon EC2",
+        "SLES 15 SP2 CHOST Images for Amazon EC2",
+        "SLES 15 SP3 CHOST Images for Amazon EC2",
+        "SLES 15 SP4 CHOST Images for Amazon EC2",
+        "SLES 15 SP5 CHOST Images for Amazon EC2",
+        "SLES 15 SP1 CHOST Images for Google"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "CVE-2023-53264",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53264",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53264.json",
+      "released": "2025-09-16T23:30:45Z",
+      "updated": "2026-12-16T01:11:18Z",
+      "cves": [
+        "CVE-2023-53264"
+      ],
+      "sev": "LOW",
+      "cvss": 3.3,
+      "products": [
+        "SLES 15 SP1 CHOST Images for Amazon EC2",
+        "SLES 15 SP2 CHOST Images for Amazon EC2",
+        "SLES 15 SP3 CHOST Images for Amazon EC2",
+        "SLES 15 SP4 CHOST Images for Amazon EC2",
+        "SLES 15 SP5 CHOST Images for Amazon EC2",
+        "SLES 15 SP1 CHOST Images for Google"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "CVE-2023-53231",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53231",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53231.json",
+      "released": "2025-09-16T23:31:19Z",
+      "updated": "2026-12-16T01:11:20Z",
+      "cves": [
+        "CVE-2023-53231"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "kernel-default as component of SLES-LTSS-TERADATA 15 SP2",
+        "kernel-source as component of SLES-LTSS-TERADATA 15 SP2",
+        "kernel-default as component of SUSE Linux Enterprise High Performance Computing 15 SP2",
+        "kernel-default-devel as component of SUSE Linux Enterprise High Performance Computing 15 SP2",
+        "kernel-devel as component of SUSE Linux Enterprise High Performance Computing 15 SP2",
+        "kernel-macros as component of SUSE Linux Enterprise High Performance Computing 15 SP2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     }
   ]
 }

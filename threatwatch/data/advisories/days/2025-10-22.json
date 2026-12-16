@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-10-22",
-  "count": 61,
+  "count": 88,
   "items": [
     {
       "id": "openSUSE-SU-2025:15657-1",
@@ -54,6 +54,39 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-8677",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Querying for records within a specially crafted zone containing certain malformed DNSKEY records can lead to CPU exhaustion. This issue affects BIND 9 versions 9.18.0 through 9.18.39, 9.20.0 through 9.20.13, 9.21.0 thro…",
+      "url": "https://ubuntu.com/security/notices/USN-7836-1",
+      "released": "2025-10-22T00:00:00Z",
+      "updated": "2026-11-24T10:11:36Z",
+      "cves": [
+        "CVE-2025-8677"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "USN-7834-1",
@@ -221,6 +254,49 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2025:18932",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18932",
+      "released": "2025-10-22T00:27:35Z",
+      "updated": "2026-12-08T21:19:07Z",
+      "cves": [
+        "CVE-2022-50228",
+        "CVE-2023-53125",
+        "CVE-2023-53305",
+        "CVE-2025-22026",
+        "CVE-2025-37797",
+        "CVE-2025-38461",
+        "CVE-2025-38556",
+        "CVE-2025-39730",
+        "CVE-2025-39751"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS E4S (v.8.8)",
+        "Red Hat Enterprise Linux BaseOS TUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18932"
+        },
+        {
+          "t": "To mitigate this issue, prevent module smsc75xx from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to…",
+          "u": null
+        },
+        {
+          "t": "To mitigate these vulnerabilities on the operating system level, disable the Bluetooth functionality via blocklisting kernel modules in the Linux kernel. The k…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "msrc_CVE-2025-40005",
@@ -406,13 +482,441 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "SUSE-SU-2025:3716-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253716-1/",
+      "released": "2025-10-22T07:11:59Z",
+      "updated": "2026-11-15T17:33:34Z",
+      "cves": [
+        "CVE-2022-2602",
+        "CVE-2022-2978",
+        "CVE-2022-36280",
+        "CVE-2022-43945",
+        "CVE-2022-49980",
+        "CVE-2022-50233",
+        "CVE-2022-50234",
+        "CVE-2022-50235",
+        "CVE-2022-50239",
+        "CVE-2022-50241",
+        "CVE-2022-50246",
+        "CVE-2022-50247",
+        "CVE-2022-50248",
+        "CVE-2022-50249",
+        "CVE-2022-50250",
+        "CVE-2022-50251",
+        "CVE-2022-50252",
+        "CVE-2022-50255",
+        "CVE-2022-50257",
+        "CVE-2022-50258",
+        "CVE-2022-50260",
+        "CVE-2022-50261",
+        "CVE-2022-50264",
+        "CVE-2022-50266",
+        "CVE-2022-50267",
+        "CVE-2022-50268",
+        "CVE-2022-50269",
+        "CVE-2022-50271",
+        "CVE-2022-50272",
+        "CVE-2022-50275",
+        "CVE-2022-50276",
+        "CVE-2022-50277",
+        "CVE-2022-50278",
+        "CVE-2022-50279",
+        "CVE-2022-50282",
+        "CVE-2022-50286",
+        "CVE-2022-50289",
+        "CVE-2022-50294",
+        "CVE-2022-50297",
+        "CVE-2022-50298",
+        "CVE-2022-50299",
+        "CVE-2022-50301",
+        "CVE-2022-50308",
+        "CVE-2022-50309",
+        "CVE-2022-50312",
+        "CVE-2022-50317",
+        "CVE-2022-50318",
+        "CVE-2022-50320",
+        "CVE-2022-50321",
+        "CVE-2022-50324",
+        "CVE-2022-50328",
+        "CVE-2022-50329",
+        "CVE-2022-50330",
+        "CVE-2022-50331",
+        "CVE-2022-50333",
+        "CVE-2022-50340",
+        "CVE-2022-50342",
+        "CVE-2022-50344",
+        "CVE-2022-50346",
+        "CVE-2022-50347"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Micro 5.3",
+        "SUSE Linux Enterprise Micro 5.4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:3717-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 41 for SLE 15 SP4)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253717-1/",
+      "released": "2025-10-22T09:45:07Z",
+      "updated": "2026-11-15T17:33:35Z",
+      "cves": [
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:3720-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 43 for SLE 15 SP4)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253720-1/",
+      "released": "2025-10-22T09:45:17Z",
+      "updated": "2026-11-15T17:33:36Z",
+      "cves": [
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:3721-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 19 for SLE 15 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253721-1/",
+      "released": "2025-10-22T11:06:14Z",
+      "updated": "2026-11-15T17:33:37Z",
+      "cves": [
+        "CVE-2024-49974",
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:3725-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253725-1/",
+      "released": "2025-10-22T11:48:19Z",
+      "updated": "2026-11-15T17:33:42Z",
+      "cves": [
+        "CVE-2023-53261",
+        "CVE-2023-5633",
+        "CVE-2024-58090",
+        "CVE-2025-22022",
+        "CVE-2025-38119",
+        "CVE-2025-38216",
+        "CVE-2025-38234",
+        "CVE-2025-38255",
+        "CVE-2025-38263",
+        "CVE-2025-38351",
+        "CVE-2025-38402",
+        "CVE-2025-38408",
+        "CVE-2025-38418",
+        "CVE-2025-38419",
+        "CVE-2025-38456",
+        "CVE-2025-38466",
+        "CVE-2025-38488",
+        "CVE-2025-38514",
+        "CVE-2025-38526",
+        "CVE-2025-38527",
+        "CVE-2025-38533",
+        "CVE-2025-38544",
+        "CVE-2025-38556",
+        "CVE-2025-38574",
+        "CVE-2025-38584",
+        "CVE-2025-38590",
+        "CVE-2025-38593",
+        "CVE-2025-38595",
+        "CVE-2025-38597",
+        "CVE-2025-38614",
+        "CVE-2025-38616",
+        "CVE-2025-38622",
+        "CVE-2025-38623",
+        "CVE-2025-38628",
+        "CVE-2025-38639",
+        "CVE-2025-38640",
+        "CVE-2025-38643",
+        "CVE-2025-38645",
+        "CVE-2025-38659",
+        "CVE-2025-38660",
+        "CVE-2025-38664",
+        "CVE-2025-38676",
+        "CVE-2025-38678",
+        "CVE-2025-38679",
+        "CVE-2025-38684",
+        "CVE-2025-38701",
+        "CVE-2025-38703",
+        "CVE-2025-38705",
+        "CVE-2025-38709",
+        "CVE-2025-38710",
+        "CVE-2025-38721",
+        "CVE-2025-38722",
+        "CVE-2025-38730",
+        "CVE-2025-38732",
+        "CVE-2025-39677",
+        "CVE-2025-39678",
+        "CVE-2025-39681",
+        "CVE-2025-39682",
+        "CVE-2025-39691",
+        "CVE-2025-39695"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP7",
+        "SUSE Real Time Module 15 SP7",
+        "SUSE Linux Enterprise Real Time 15 SP7"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20868-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for expat",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520868-1/",
+      "released": "2025-10-22T12:00:46Z",
+      "updated": "2026-11-15T17:28:16Z",
+      "cves": [
+        "CVE-2025-59375"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.0"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20895-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for expat",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520895-1/",
+      "released": "2025-10-22T12:11:31Z",
+      "updated": "2026-11-15T17:28:49Z",
+      "cves": [
+        "CVE-2025-59375"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.1"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20896-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for openssl-3",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520896-1/",
+      "released": "2025-10-22T12:18:32Z",
+      "updated": "2026-11-15T17:28:50Z",
+      "cves": [
+        "CVE-2025-9230"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.1"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:20869-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for podman",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-202520869-1/",
+      "released": "2025-10-22T12:25:33Z",
+      "updated": "2026-11-15T17:28:17Z",
+      "cves": [
+        "CVE-2024-6104",
+        "CVE-2025-22869",
+        "CVE-2025-27144",
+        "CVE-2025-6032",
+        "CVE-2025-9566"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.3,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.0"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-11411",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "NLnet Labs Unbound up to and including version 1.24.1 is vulnerable to possible domain hijack attacks. Promiscuous NS RRSets that complement positive DNS replies in the authority section can be used to trick resolvers t…",
+      "url": "https://ubuntu.com/security/notices/USN-7855-1",
+      "released": "2025-10-22T13:15:00Z",
+      "updated": "2026-11-24T10:11:37Z",
+      "cves": [
+        "CVE-2025-11411"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unbound 1.13.1-1ubuntu5.14",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.19.2-1ubuntu3.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.22.0-2ubuntu2.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "SUSE-SU-2025:3729-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for krb5",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253729-1/",
+      "released": "2025-10-22T13:19:35Z",
+      "updated": "2026-11-15T17:33:43Z",
+      "cves": [
+        "CVE-2025-3576"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Micro 5.3",
+        "SUSE Linux Enterprise Micro 5.4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "RHSA-2025:18979",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
       "title": "Red Hat Security Advisory: Red Hat Ansible Automation Platform 2.5 Product Security and Bug Fix Update",
       "url": "https://access.redhat.com/errata/RHSA-2025:18979",
       "released": "2025-10-22T13:21:59Z",
-      "updated": "2026-11-05T16:37:06Z",
+      "updated": "2026-12-08T12:49:53Z",
       "cves": [
         "CVE-2025-59343",
         "CVE-2025-59682"
@@ -436,6 +940,36 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "SUSE-SU-2025:3731-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 22 for SLE 15 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253731-1/",
+      "released": "2025-10-22T13:34:30Z",
+      "updated": "2026-11-15T17:33:44Z",
+      "cves": [
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "UBUNTU-CVE-2022-50557",
@@ -1790,6 +2324,37 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "SUSE-SU-2025:3734-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 20 for SLE 15 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253734-1/",
+      "released": "2025-10-22T17:04:43Z",
+      "updated": "2026-11-15T17:33:47Z",
+      "cves": [
+        "CVE-2024-49974",
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "USN-7829-3",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1917,6 +2482,224 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "SUSE-SU-2025:3733-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 28 for SLE 15 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253733-1/",
+      "released": "2025-10-22T18:34:34Z",
+      "updated": "2026-11-15T17:33:46Z",
+      "cves": [
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18817",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 8u472 Windows Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18817",
+      "released": "2025-10-22T19:45:40Z",
+      "updated": "2026-12-07T08:49:40Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 8u472"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18817"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18816",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 8u472 Security Update for Portable Linux Builds",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18816",
+      "released": "2025-10-22T19:45:52Z",
+      "updated": "2026-12-07T08:49:39Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 8u472"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18816"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18826",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 21.0.9 Security Update for Windows Builds",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18826",
+      "released": "2025-10-22T19:46:43Z",
+      "updated": "2026-12-07T08:49:43Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066",
+        "CVE-2025-61748"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 21.0.9"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18826"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18825",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 21.0.9 Security Update for Portable Linux Builds",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18825",
+      "released": "2025-10-22T19:48:10Z",
+      "updated": "2026-12-07T08:49:43Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066",
+        "CVE-2025-61748"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 21.0.9"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18825"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18822",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 17.0.17 Security Update for Portable Linux Builds",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18822",
+      "released": "2025-10-22T19:48:16Z",
+      "updated": "2026-12-07T08:49:41Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 17.0.16"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18822"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18823",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenJDK 17.0.17 Security Update for Windows Builds",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18823",
+      "released": "2025-10-22T19:49:16Z",
+      "updated": "2026-12-07T08:49:42Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "OpenJDK",
+        "Red Hat Build of OpenJDK 17.0.17"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18823"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "RHSA-2025:18983",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1947,6 +2730,77 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2025:18821",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: java-17-openjdk security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18821",
+      "released": "2025-10-22T20:08:41Z",
+      "updated": "2026-12-07T08:49:41Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.0)",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.4)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.4)",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18821"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2025:18824",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: java-21-openjdk security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18824",
+      "released": "2025-10-22T20:28:30Z",
+      "updated": "2026-12-07T08:49:43Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066",
+        "CVE-2025-61748"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.4)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.4)",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder (v. 9)",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18824"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "WID-SEC-W-2025-2390",
@@ -2077,6 +2931,38 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2025:18814",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: java-1.8.0-openjdk security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:18814",
+      "released": "2025-10-22T22:15:50Z",
+      "updated": "2026-12-07T08:49:38Z",
+      "cves": [
+        "CVE-2025-53057",
+        "CVE-2025-53066"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server (v. 7 ELS)",
+        "Red Hat Enterprise Linux Server Optional (v. 7 ELS)"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:18814"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "USN-7837-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -2101,6 +2987,65 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "SUSE-SU-2025:3736-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for the Linux Kernel (Live Patch 25 for SLE 15 SP5)",
+      "url": "https://www.suse.com/support/update/announcement/2025/suse-su-20253736-1/",
+      "released": "2025-10-22T22:41:33Z",
+      "updated": "2026-11-15T17:33:48Z",
+      "cves": [
+        "CVE-2025-21971",
+        "CVE-2025-38206",
+        "CVE-2025-38499",
+        "CVE-2025-38644",
+        "CVE-2025-38678"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Live Patching 15 SP5"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "CVE-2023-53731",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2023-53731",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2023-53731.json",
+      "released": "2025-10-22T23:58:58Z",
+      "updated": "2026-12-16T01:10:58Z",
+      "cves": [
+        "CVE-2023-53731"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
+      "products": [
+        "kernel-default as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "kernel-default-devel as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "kernel-devel as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "kernel-macros as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "kernel-source as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "reiserfs-kmp-default as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-26",
-  "count": 524,
+  "count": 538,
   "items": [
     {
       "id": "ELA-1863-1",
@@ -2853,6 +2853,134 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "RHSA-2026:89741",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89741",
+      "released": "2026-10-26T02:35:34Z",
+      "updated": "2026-12-16T11:15:35Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89741"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89748",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "libreswan: IKEv2 pre-authentication Null Pointer deref in EAP code",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89748",
+      "released": "2026-10-26T02:43:58Z",
+      "updated": "2026-12-16T11:15:36Z",
+      "cves": [
+        "CVE-2026-77206",
+        "CVE-2026-77207",
+        "CVE-2026-94453"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89748"
+        },
+        {
+          "t": "Red Hat is not aware of a practical temporary workaround that fully mitigates this issue or meets Red Hat Product Security's standards for usability, deployment, applicability, or stability. Customers are advised to apply the relevant secu…",
+          "u": null
+        },
+        {
+          "t": "If IKE-over-TCP is not required, administrators can temporarily mitigate this vulnerability by setting `listen-tcp=no` in the Libreswan configuration. This disables the vulnerable IKE-over-TCP functionality. If IKE-over-TCP is required, ad…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89752",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89752",
+      "released": "2026-10-26T03:01:45Z",
+      "updated": "2026-12-16T11:15:37Z",
+      "cves": [
+        "CVE-2026-56853",
+        "CVE-2026-78660",
+        "CVE-2026-78667",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89752"
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1 clients. Where this topology is required, restrict upstream connections to trus…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89744",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "grafana: Grafana: Information disclosure vulnerability in Unified Alerting",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89744",
+      "released": "2026-10-26T03:03:30Z",
+      "updated": "2026-12-16T11:15:36Z",
+      "cves": [
+        "CVE-2026-17183",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89744"
+        },
+        {
+          "t": "Restrict alert rule creation and editing permissions to trusted administrators using Grafana RBAC, or enforce strict read-only and least-privilege credential scopes directly on backend datasources.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "RHSA-2026:89755",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -2882,6 +3010,172 @@
       ],
       "lang": "en",
       "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2026:89740",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89740",
+      "released": "2026-10-26T03:10:17Z",
+      "updated": "2026-12-16T11:15:35Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89740"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89751",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89751",
+      "released": "2026-10-26T03:26:20Z",
+      "updated": "2026-12-16T11:15:37Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89751"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89756",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: firefox security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89756",
+      "released": "2026-10-26T03:32:23Z",
+      "updated": "2026-12-07T10:24:17Z",
+      "cves": [
+        "CVE-2026-45186",
+        "CVE-2026-109704",
+        "CVE-2026-109705",
+        "CVE-2026-109706",
+        "CVE-2026-109707",
+        "CVE-2026-109708",
+        "CVE-2026-109709",
+        "CVE-2026-109711",
+        "CVE-2026-109712",
+        "CVE-2026-109713",
+        "CVE-2026-109715",
+        "CVE-2026-109716",
+        "CVE-2026-109717",
+        "CVE-2026-109718",
+        "CVE-2026-109719",
+        "CVE-2026-109720",
+        "CVE-2026-109721",
+        "CVE-2026-109722",
+        "CVE-2026-109723",
+        "CVE-2026-109724",
+        "CVE-2026-109725",
+        "CVE-2026-109726",
+        "CVE-2026-109727",
+        "CVE-2026-109728",
+        "CVE-2026-109729",
+        "CVE-2026-109730",
+        "CVE-2026-109732",
+        "CVE-2026-109733",
+        "CVE-2026-109736",
+        "CVE-2026-109737",
+        "CVE-2026-109738",
+        "CVE-2026-109740",
+        "CVE-2026-109741",
+        "CVE-2026-109742",
+        "CVE-2026-109743",
+        "CVE-2026-109744",
+        "CVE-2026-109745",
+        "CVE-2026-109751",
+        "CVE-2026-109752",
+        "CVE-2026-109753",
+        "CVE-2026-109782"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89756"
+        },
+        {
+          "t": "To mitigate this vulnerability, restrict the maximum size of incoming XML payloads. It is especially critical to limit the decompressed size if the application…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89761",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "podman: Arbitrary file write when importing OCI archive",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89761",
+      "released": "2026-10-26T03:32:58Z",
+      "updated": "2026-12-16T11:15:38Z",
+      "cves": [
+        "CVE-2025-11395",
+        "CVE-2026-78660",
+        "CVE-2026-78667",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89761"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1 clients. Where this topology is required, restrict upstream connections to trus…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2026:89754",
@@ -2922,6 +3216,113 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:89757",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: firefox security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89757",
+      "released": "2026-10-26T04:16:53Z",
+      "updated": "2026-12-07T10:24:17Z",
+      "cves": [
+        "CVE-2026-45186",
+        "CVE-2026-109704",
+        "CVE-2026-109705",
+        "CVE-2026-109706",
+        "CVE-2026-109707",
+        "CVE-2026-109708",
+        "CVE-2026-109709",
+        "CVE-2026-109711",
+        "CVE-2026-109712",
+        "CVE-2026-109713",
+        "CVE-2026-109715",
+        "CVE-2026-109716",
+        "CVE-2026-109717",
+        "CVE-2026-109718",
+        "CVE-2026-109719",
+        "CVE-2026-109720",
+        "CVE-2026-109721",
+        "CVE-2026-109722",
+        "CVE-2026-109723",
+        "CVE-2026-109724",
+        "CVE-2026-109725",
+        "CVE-2026-109726",
+        "CVE-2026-109727",
+        "CVE-2026-109728",
+        "CVE-2026-109729",
+        "CVE-2026-109730",
+        "CVE-2026-109732",
+        "CVE-2026-109733",
+        "CVE-2026-109736",
+        "CVE-2026-109737",
+        "CVE-2026-109738",
+        "CVE-2026-109740",
+        "CVE-2026-109741",
+        "CVE-2026-109742",
+        "CVE-2026-109743",
+        "CVE-2026-109744",
+        "CVE-2026-109745",
+        "CVE-2026-109751",
+        "CVE-2026-109752",
+        "CVE-2026-109753",
+        "CVE-2026-109754",
+        "CVE-2026-109756",
+        "CVE-2026-109757",
+        "CVE-2026-109759",
+        "CVE-2026-109760",
+        "CVE-2026-109762",
+        "CVE-2026-109763",
+        "CVE-2026-109782"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89757"
+        },
+        {
+          "t": "To mitigate this vulnerability, restrict the maximum size of incoming XML payloads. It is especially critical to limit the decompressed size if the application…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89760",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89760",
+      "released": "2026-10-26T04:35:02Z",
+      "updated": "2026-12-16T11:15:38Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89760"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2026:89745",
@@ -4153,6 +4554,38 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:89832",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89832",
+      "released": "2026-10-26T08:49:03Z",
+      "updated": "2026-12-16T11:15:38Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89832"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "SUSE-SU-2026:24433-1",
@@ -5401,6 +5834,39 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "RHSA-2026:89884",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89884",
+      "released": "2026-10-26T09:56:07Z",
+      "updated": "2026-12-16T11:15:38Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89884"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "BREW-pre-commit-CVE-2026-113714",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -5924,7 +6390,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89892",
       "released": "2026-10-26T10:34:56Z",
-      "updated": "2026-12-07T12:09:32Z",
+      "updated": "2026-12-16T11:15:39Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -5956,7 +6422,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89885",
       "released": "2026-10-26T10:35:17Z",
-      "updated": "2026-12-07T12:09:36Z",
+      "updated": "2026-12-16T11:15:38Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -5989,7 +6455,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89888",
       "released": "2026-10-26T10:36:51Z",
-      "updated": "2026-12-07T12:09:32Z",
+      "updated": "2026-12-16T11:15:39Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -6229,7 +6695,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89908",
       "released": "2026-10-26T11:19:40Z",
-      "updated": "2026-12-07T12:09:32Z",
+      "updated": "2026-12-16T11:15:40Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -6654,7 +7120,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89915",
       "released": "2026-10-26T12:22:30Z",
-      "updated": "2026-12-07T12:09:33Z",
+      "updated": "2026-12-16T11:15:40Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -6732,6 +7198,37 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:89923",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "libreswan: Denial of Service via sending bogus X.509 certificates",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89923",
+      "released": "2026-10-26T12:52:47Z",
+      "updated": "2026-12-16T11:15:40Z",
+      "cves": [
+        "CVE-2026-77205",
+        "CVE-2026-77207",
+        "CVE-2026-94453"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89923"
+        },
+        {
+          "t": "Disabling FIPS mode will prevent this attack vector. However, disabling FIPS mode may violate security or compliance requirements and should not be used as a workaround without authorization.",
+          "u": null
+        },
+        {
+          "t": "Red Hat is not aware of a practical temporary workaround that fully mitigates this issue or meets Red Hat Product Security's standards for usability, deployment, applicability, or stability. Customers are advised to apply the relevant secu…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "openSUSE-SU-2026:22170-1",
@@ -7842,7 +8339,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89914",
       "released": "2026-10-26T14:46:46Z",
-      "updated": "2026-12-07T12:09:33Z",
+      "updated": "2026-12-16T11:15:40Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -8078,7 +8575,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:90332",
       "released": "2026-10-26T15:02:31Z",
-      "updated": "2026-12-15T02:10:07Z",
+      "updated": "2026-12-16T11:15:41Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-33818",
@@ -8480,7 +8977,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:89933",
       "released": "2026-10-26T15:21:04Z",
-      "updated": "2026-12-07T12:09:35Z",
+      "updated": "2026-12-16T11:15:40Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -9418,7 +9915,7 @@
       "title": "podman: Arbitrary file write when importing OCI archive",
       "url": "https://access.redhat.com/errata/RHSA-2026:90362",
       "released": "2026-10-26T19:35:01Z",
-      "updated": "2026-12-07T12:09:39Z",
+      "updated": "2026-12-16T11:15:41Z",
       "cves": [
         "CVE-2025-11395",
         "CVE-2026-78660",
@@ -10013,7 +10510,7 @@
       "title": "podman: Arbitrary file write when importing OCI archive",
       "url": "https://access.redhat.com/errata/RHSA-2026:90424",
       "released": "2026-10-26T20:43:55Z",
-      "updated": "2026-12-07T12:09:38Z",
+      "updated": "2026-12-16T11:15:41Z",
       "cves": [
         "CVE-2025-11395",
         "CVE-2026-56855",
@@ -10046,7 +10543,7 @@
       "title": "podman: Arbitrary file write when importing OCI archive",
       "url": "https://access.redhat.com/errata/RHSA-2026:90462",
       "released": "2026-10-26T21:03:54Z",
-      "updated": "2026-12-07T12:09:38Z",
+      "updated": "2026-12-16T11:15:42Z",
       "cves": [
         "CVE-2025-11395",
         "CVE-2026-78660",
@@ -10104,6 +10601,37 @@
         }
       ],
       "seen": "2026-12-07"
+    },
+    {
+      "id": "RHSA-2026:90492",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "libreswan: IKEv2 pre-authentication Null Pointer deref in EAP code",
+      "url": "https://access.redhat.com/errata/RHSA-2026:90492",
+      "released": "2026-10-26T21:12:23Z",
+      "updated": "2026-12-16T11:15:42Z",
+      "cves": [
+        "CVE-2026-77206",
+        "CVE-2026-77207",
+        "CVE-2026-94453"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:90492"
+        },
+        {
+          "t": "Red Hat is not aware of a practical temporary workaround that fully mitigates this issue or meets Red Hat Product Security's standards for usability, deployment, applicability, or stability. Customers are advised to apply the relevant secu…",
+          "u": null
+        },
+        {
+          "t": "If IKE-over-TCP is not required, administrators can temporarily mitigate this vulnerability by setting `listen-tcp=no` in the Libreswan configuration. This disables the vulnerable IKE-over-TCP functionality. If IKE-over-TCP is required, ad…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "AZL-111736",
@@ -12040,7 +12568,7 @@
       "title": "Red Hat Enterprise Linux (xdg-dbus-proxy): Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4172",
       "released": "2026-10-26T23:00:00Z",
-      "updated": "2026-12-09T23:00:00Z",
+      "updated": "2026-12-15T23:00:00Z",
       "cves": [
         "CVE-2026-94422"
       ],
@@ -12049,7 +12577,8 @@
         "Fedora Linux",
         "Oracle Linux",
         "RESF Rocky Linux",
-        "Red Hat Enterprise Linux"
+        "Red Hat Enterprise Linux",
+        "Ubuntu Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"
@@ -12061,7 +12590,7 @@
       "title": "GNU patch: Schwachstelle ermöglicht Manipulation von Dateien",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4173",
       "released": "2026-10-26T23:00:00Z",
-      "updated": "2026-12-14T23:00:00Z",
+      "updated": "2026-12-15T23:00:00Z",
       "cves": [
         "CVE-2026-115207"
       ],
@@ -12197,7 +12726,7 @@
       "title": "Red Hat Enterprise Linux Libreswan: Mehrere Schwachstellen ermöglichen Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4183",
       "released": "2026-10-26T23:00:00Z",
-      "updated": "2026-12-09T23:00:00Z",
+      "updated": "2026-12-15T23:00:00Z",
       "cves": [
         "CVE-2026-77205",
         "CVE-2026-77206",

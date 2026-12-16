@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-01",
-  "count": 1719,
+  "count": 1721,
   "items": [
     {
       "id": "ELA-1838-1",
@@ -5108,7 +5108,7 @@
       "title": "PCRE2 before 10.49, when there is an attacker-controlled regular expression and certain JIT API usage, allows an out-of-bounds write with arbitrary data.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-103111.json",
       "released": "2026-10-01T01:04:57Z",
-      "updated": "2026-12-07T01:12:09Z",
+      "updated": "2026-12-16T01:01:49Z",
       "cves": [
         "CVE-2026-103111"
       ],
@@ -5123,6 +5123,10 @@
         "python-wxpython4"
       ],
       "fix": [
+        {
+          "t": "0:10.49-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "0:10.49-1.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -32260,6 +32264,42 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2026:74499",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: dracut security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:74499",
+      "released": "2026-10-01T15:05:54Z",
+      "updated": "2026-12-08T10:27:58Z",
+      "cves": [
+        "CVE-2026-6893",
+        "CVE-2026-15816"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Server -EXTENSION(v. 6 ELS-EXTENSION)",
+        "Red Hat Enterprise Linux Server Optional -EXTENSION (v. 6 ELS -EXTENSION)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:74499"
+        },
+        {
+          "t": "To mitigate this issue, ensure that systems configured to obtain network settings via DHCP in the initramfs are only booted on trusted networks. This vulnerabi…",
+          "u": null
+        },
+        {
+          "t": "Restrict DHCP server access on networks used for network boot (DHCP snooping, dedicated/trusted provisioning VLANs) until a fix is available.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "GHSA-fp3h-c4fm-7vvf",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -37611,6 +37651,41 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:70646",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.12.99 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:70646",
+      "released": "2026-10-01T18:01:10Z",
+      "updated": "2026-12-07T10:15:53Z",
+      "cves": [
+        "CVE-2026-58014",
+        "CVE-2026-58015"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.3,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.12"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.12 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:70646"
+        },
+        {
+          "t": "To mitigate this vulnerability, implement input validation to sanitize untrusted key files (such as .desktop or .ini files), specifically rejecting or strippin…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that applications only connect to trusted D-Bus servers and operate within secure, isolated networks to prevent man-in-t…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "RLSA-2026:73971",

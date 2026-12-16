@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-09-03",
-  "count": 453,
+  "count": 456,
   "items": [
     {
       "id": "openSUSE-SU-2025:15516-1",
@@ -416,6 +416,37 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "UBUNTU-CVE-2025-7039",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in glib. An integer overflow during temporary file creation leads to an out-of-bounds memory access, allowing an attacker to potentially perform path traversal or access private temporary file content b…",
+      "url": "https://ubuntu.com/security/notices/USN-7942-1",
+      "released": "2025-09-03T02:15:00Z",
+      "updated": "2026-11-24T10:11:35Z",
+      "cves": [
+        "CVE-2025-7039"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: glib2.0"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glib2.0 2.40.2-0ubuntu1.1+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in glib2.0 2.48.2-0ubuntu4.8+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in glib2.0 2.56.4-0ubuntu0.18.04.9+esm5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "AZL-66783",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -473,6 +504,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-9817",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "SSH dissector crash in Wireshark 4.4.0 to 4.4.8 allows denial of service",
+      "released": "2025-09-03T08:15:00Z",
+      "updated": "2026-11-24T10:11:37Z",
+      "cves": [
+        "CVE-2025-9817"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wireshark"
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "AZL-66770",
@@ -618,6 +665,23 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-9901",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in libsoup’s caching mechanism, SoupCache, where the HTTP Vary header is ignored when evaluating cached responses. This header ensures that responses vary appropriately based on request headers such as …",
+      "released": "2025-09-03T13:15:00Z",
+      "updated": "2026-11-24T10:11:37Z",
+      "cves": [
+        "CVE-2025-9901"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: libsoup2.4",
+        "Ubuntu: libsoup3"
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:15121",
@@ -4314,7 +4378,7 @@
       "title": "Stack overflow in Protocol Buffers Java Lite",
       "url": "https://msrc.microsoft.com/csaf/vex/2024/msrc_cve-2024-7254.json",
       "released": "2025-09-03T21:12:43Z",
-      "updated": "2026-12-07T01:20:28Z",
+      "updated": "2026-12-16T01:04:11Z",
       "cves": [
         "CVE-2024-7254"
       ],
@@ -4322,11 +4386,17 @@
       "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "bazel",
         "mysql8.4",
         "protobuf",
         "python-torch",
-        "bazel",
         "cbl2 tensorflow 0:2.11.1-2.cbl2"
+      ],
+      "fix": [
+        {
+          "t": "0:6.5.0-3.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
