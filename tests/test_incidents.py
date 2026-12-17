@@ -355,6 +355,20 @@ class ThirdPartyAndKnownOrgTests(unittest.TestCase):
         self.assertEqual((r["victim"], r["status"]), ("JPMorgan Chase & Co.", "claimed"))
         self.assertEqual(I.impacts_of(r), [])
 
+    def test_reddit_post_is_never_confirmed(self):
+        r = self._rec("JPMorgan Confirms Customer Data Breach Following Third-Party Compromise", kind="community")
+        self.assertEqual((r["victim"], r["status"], r["feedKind"]), ("JPMorgan Chase & Co.", "reported", "community"))
+        r = self._rec("JPMorgan investigating alleged data breach, finds no evidence of leak", kind="community")
+        self.assertEqual(r["status"], "claimed")
+
+    def test_reddit_feeds_are_configured_as_community(self):
+        cfg = json.loads((ROOT / "threatwatch" / "data" / "incidents" / "feeds.json").read_text())
+        reddit = [f for f in cfg["feeds"] if "reddit.com" in f["url"]]
+        self.assertTrue(reddit)
+        for f in reddit:
+            self.assertEqual(f["kind"], "community")
+            self.assertTrue(f["url"].startswith("https://www.reddit.com/r/") and f["url"].endswith("/.rss"))
+
     def test_generic_subjects_are_not_victims(self):
         self.assertIsNone(self._rec("Visa applicants hit by phishing scam"))
         r = self._rec("Hackers breach Acme Corp servers in ransomware attack")

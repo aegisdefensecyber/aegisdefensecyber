@@ -13,12 +13,14 @@ Sources (each optional; a failing source keeps its last good records and is repo
 | csis             | CSIS "Significant Cyber Incidents" timeline, 2006 on   | public web page              |
 | attack           | MITRE ATT&CK campaigns (dated, attributed)             | GitHub STIX                  |
 | news             | Cyber news, government and vendor RSS/Atom feeds        | feeds in incident-feeds.json |
+|                  | and Reddit community feeds (kind "community")          |                              |
 | imports          | Analyst-supplied CSV exports (UMD Cyber Events DB, CFR | threatwatch/data/incidents/  |
 |                  | tracker, Hackmageddon, ...)                            | imports/*.csv                |
 
 Evidence levels (``status``): ``confirmed`` (acknowledged by victim or authority, or curated by a research
 dataset that requires it), ``reported`` (public reporting; not independently confirmed), ``claimed`` (threat-actor
-claim, e.g. a leak-site post) and ``attributed`` (MITRE ATT&CK campaign). News items are always ``reported``:
+claim, e.g. a leak-site post) and ``attributed`` (MITRE ATT&CK campaign). Community posts (Reddit) are never
+``confirmed``, whatever their headline says. News items are always ``reported``:
 nothing here is promoted into the curated AEGIS cyber-event log (global-intelligence/editorial/cyber-events.json)
 automatically.
 
@@ -745,6 +747,10 @@ def refine_news(rec: dict) -> dict:
         rec["type"] = "Supply chain"
     if _CLAIMED_RX.search(title):
         rec["status"] = "claimed"
+    elif rec.get("feedKind") == "community":
+        # Reddit and other community posts are user-written: a headline saying "X confirms" is not X's own
+        # statement, so these stay "reported" leads until a news, government or vendor source covers them.
+        rec["status"] = "reported"
     elif rec.get("victim") and (_CONFIRMED_RX.search(title) or (
             org and re.match(r"^[^.:]{0,80}?\b(?:say|says|said)\b", title) and known_org(title.split(" say")[0]))):
         # the organisation's own statement ("JPMorgan, Visa, Mastercard say vendors were targeted")
