@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-04-09",
-  "count": 201,
+  "count": 205,
   "items": [
     {
       "id": "openSUSE-SU-2026:10511-1",
@@ -1854,6 +1854,37 @@
       "seen": "2026-12-16"
     },
     {
+      "id": "SUSE-RU-2026:1228-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Recommended update for shadow",
+      "url": "https://lists.suse.com/pipermail/sle-updates/2026-April/045360.html",
+      "released": "2026-04-09T08:27:26Z",
+      "updated": "2026-12-15T10:06:08Z",
+      "cves": [
+        "CVE-2013-4235",
+        "CVE-2023-4641"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.7,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+        "SUSE Linux Enterprise Server 15 SP7",
+        "SUSE Linux Enterprise Desktop 15 SP7",
+        "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+        "Open Enterprise Server 25.4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "RHSA-2026:6552",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -2715,6 +2746,46 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:7299",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:7299",
+      "released": "2026-04-09T11:44:30Z",
+      "updated": "2026-12-10T11:39:37Z",
+      "cves": [
+        "CVE-2026-4105",
+        "CVE-2026-29111",
+        "CVE-2026-40223",
+        "CVE-2026-40224",
+        "CVE-2026-40225",
+        "CVE-2026-40226",
+        "CVE-2026-40227",
+        "CVE-2026-40228"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:7299"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "This issue can be mitigated by changing the permission of the varsock file located at: ~~~ /run/systemd/io.systemd.Manager ~~~ to be accessible only by trusted…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "RUSTSEC-2026-0085",
@@ -4999,6 +5070,44 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "RHSA-2026:7316",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:7316",
+      "released": "2026-04-09T14:13:59Z",
+      "updated": "2026-12-11T01:01:12Z",
+      "cves": [
+        "CVE-2025-15281",
+        "CVE-2026-0861",
+        "CVE-2026-0915",
+        "CVE-2026-3904",
+        "CVE-2026-4437",
+        "CVE-2026-4438"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:7316"
+        },
+        {
+          "t": "To mitigate this issue, consider refactoring the use of the wordexp function to not use the WRDE_REUSE and WRDE_APPEND flags together.",
+          "u": null
+        },
+        {
+          "t": "Applications calling one of the vulnerable functions and allowing the alignment parameter to be set by user-controlled input can implement additional validatio…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "USN-8161-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5250,6 +5359,37 @@
       ],
       "lang": "en",
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-62718",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Axios is a promise based HTTP client for the browser and Node.js. Prior to 1.15.0 and 0.31.0, Axios does not correctly handle hostname normalization when checking NO_PROXY rules. Requests to loopback addresses like loca…",
+      "url": "https://ubuntu.com/security/notices/USN-8638-1",
+      "released": "2026-04-09T15:16:00Z",
+      "updated": "2026-11-24T10:18:55Z",
+      "cves": [
+        "CVE-2025-62718"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-axios"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in node-axios 0.19.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in node-axios 0.26.0+dfsg-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in node-axios 1.6.8+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-85478",

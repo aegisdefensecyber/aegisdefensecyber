@@ -1,8 +1,39 @@
 {
   "schemaVersion": 1,
   "date": "2025-07-04",
-  "count": 55,
+  "count": 61,
   "items": [
+    {
+      "id": "UBUNTU-CVE-2025-53367",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "DjVuLibre is a GPL implementation of DjVu, a web-centric format for distributing documents and images. Prior to version 3.5.29, the MMRDecoder::scanruns method is affected by an OOB-write vulnerability, because it does …",
+      "url": "https://ubuntu.com/security/notices/USN-7631-1",
+      "released": "2025-07-04T00:00:00Z",
+      "updated": "2026-11-24T10:18:51Z",
+      "cves": [
+        "CVE-2025-53367"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: djvulibre"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in djvulibre 3.5.27.1-5ubuntu0.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in djvulibre 3.5.27.1-8ubuntu0.4+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in djvulibre 3.5.27.1-14ubuntu0.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
     {
       "id": "CVE-2025-5372",
       "src": "cvelistv5",
@@ -318,6 +349,38 @@
         }
       ],
       "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-48172",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CHMLib through 2bef8d0, as used in SumatraPDF and other products, has a chm_lib.c _chm_decompress_block integer overflow. There is a resultant heap-based buffer overflow in _chm_fetch_bytes.",
+      "released": "2025-07-04T13:15:00Z",
+      "updated": "2026-11-24T10:18:48Z",
+      "cves": [
+        "CVE-2025-48172"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: chmlib"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-49809",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "mtr through 0.95, in certain privileged contexts, mishandles execution of a program specified by the MTR_PACKET environment variable. NOTE: mtr on macOS may often have Sudo rules, as an indirect consequence of Homebrew …",
+      "released": "2025-07-04T13:15:00Z",
+      "updated": "2026-11-24T10:18:49Z",
+      "cves": [
+        "CVE-2025-49809"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: mtr"
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-65232",
@@ -1490,6 +1553,84 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-49601",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In MbedTLS 3.3.0 before 3.6.4, mbedtls_lms_import_public_key does not check that the input buffer is at least 4 bytes before reading a 32-bit field, allowing a possible out-of-bounds read on truncated input. Specificall…",
+      "released": "2025-07-04T15:15:00Z",
+      "updated": "2026-11-24T10:18:49Z",
+      "cves": [
+        "CVE-2025-49601"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mbedtls"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-52496",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mbed TLS before 3.6.4 has a race condition in AESNI detection if certain compiler optimizations occur. An attacker may be able to extract an AES key from a multithreaded program, or perform a GCM forgery.",
+      "url": "https://ubuntu.com/security/notices/USN-8123-1",
+      "released": "2025-07-04T15:15:00Z",
+      "updated": "2026-11-24T10:18:50Z",
+      "cves": [
+        "CVE-2025-52496"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mbedtls"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mbedtls 2.8.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mbedtls 2.16.4-1ubuntu2+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mbedtls 2.28.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-52497",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mbed TLS before 3.6.4 has a PEM parsing one-byte heap-based buffer underflow, in mbedtls_pem_read_buffer and two mbedtls_pk_parse functions, via untrusted PEM input.",
+      "url": "https://ubuntu.com/security/notices/USN-8123-1",
+      "released": "2025-07-04T15:15:00Z",
+      "updated": "2026-11-24T10:18:50Z",
+      "cves": [
+        "CVE-2025-52497"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mbedtls"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mbedtls 2.8.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mbedtls 2.16.4-1ubuntu2+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mbedtls 2.28.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "USN-7618-1",

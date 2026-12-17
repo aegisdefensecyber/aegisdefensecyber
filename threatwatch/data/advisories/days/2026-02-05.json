@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-02-05",
-  "count": 133,
+  "count": 139,
   "items": [
     {
       "id": "openSUSE-SU-2026:10147-1",
@@ -1195,6 +1195,32 @@
     },
     {
       "id": "SUSE-SU-2026:20234-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for libxml2",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202620234-1/",
+      "released": "2026-02-05T11:26:16Z",
+      "updated": "2026-12-14T10:32:54Z",
+      "cves": [
+        "CVE-2026-0989"
+      ],
+      "sev": "LOW",
+      "cvss": 3.7,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "SUSE-SU-2026:20234-1",
       "src": "direct_csaf",
       "vendor": "SUSE",
       "title": "CVE-2026-0989",
@@ -1272,6 +1298,42 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:2084",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: python3.11 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:2084",
+      "released": "2026-02-05T11:58:50Z",
+      "updated": "2026-12-10T16:24:07Z",
+      "cves": [
+        "CVE-2025-12084",
+        "CVE-2025-13836"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.8.8)",
+        "Red Hat Enterprise Linux AppStream TUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:2084"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Since this vulnerability is triggered when no read amount is specified and the client defaults to using the potentially malicious Content-Length header, develo…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "USN-8017-1",
@@ -2053,6 +2115,47 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "RHSA-2026:1541",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.15.61 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:1541",
+      "released": "2026-02-05T16:26:06Z",
+      "updated": "2026-12-10T11:01:33Z",
+      "cves": [
+        "CVE-2025-5318",
+        "CVE-2025-5914",
+        "CVE-2025-5987",
+        "CVE-2025-8677",
+        "CVE-2025-9714",
+        "CVE-2025-40778",
+        "CVE-2025-40780",
+        "CVE-2025-59375"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.15"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:1541"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "A workaround for this issue is to disable the chacha20-poly1305@openssh.com cipher in applications using libssh when libssh is compiled with the OpenSSL backen…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "UBUNTU-CVE-2020-37127",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -2178,6 +2281,74 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-47911",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The html.Parse function in golang.org/x/net/html has quadratic parsing complexity when processing certain inputs, which can lead to denial of service (DoS) if an attacker provides specially crafted HTML content.",
+      "url": "https://ubuntu.com/security/notices/USN-8089-1",
+      "released": "2026-02-05T18:16:00Z",
+      "updated": "2026-11-24T10:18:48Z",
+      "cves": [
+        "CVE-2025-47911"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-golang-x-net",
+        "Ubuntu: golang-golang-x-net-dev",
+        "Ubuntu: juju-core",
+        "Ubuntu: lxd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-golang-x-net-dev 1:0.0+git20160110.4fd4a9f-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in juju-core 2.3.7-0ubuntu0.16.04.1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-58190",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The html.Parse function in golang.org/x/net/html has an infinite parsing loop when processing certain inputs, which can lead to denial of service (DoS) if an attacker provides specially crafted HTML content.",
+      "url": "https://ubuntu.com/security/notices/USN-8089-1",
+      "released": "2026-02-05T18:16:00Z",
+      "updated": "2026-11-24T10:18:53Z",
+      "cves": [
+        "CVE-2025-58190"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-golang-x-net",
+        "Ubuntu: golang-golang-x-net-dev",
+        "Ubuntu: juju-core",
+        "Ubuntu: lxd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-golang-x-net-dev 1:0.0+git20160110.4fd4a9f-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in juju-core 2.3.7-0ubuntu0.16.04.1+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-76793",
@@ -3329,6 +3500,32 @@
       ],
       "lang": "en",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "SUSE-SU-2026:20235-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for python-maturin",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202620235-1/",
+      "released": "2026-02-05T20:51:34Z",
+      "updated": "2026-12-14T10:32:55Z",
+      "cves": [
+        "CVE-2025-58160"
+      ],
+      "sev": "LOW",
+      "cvss": 3.1,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "SUSE-SU-2026:20335-1",
