@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "business-saas",
+  "watchName": "Business applications & SaaS",
+  "priority": "EMERGENCY",
+  "title": "SAP NetWeaver SAML bypass CVE-2026-120017 exploited and added to KEV; Adobe AEM CVE-2025-54249 also on KEV - Threat Intelligence Update",
+  "headline": "CISA added SAP NetWeaver AS ABAP SAML 2.0 authentication bypass CVE-2026-120017 (CVSS 10.0, SAP Note 3849308) to KEV on 2026-12-16, due 2026-12-19, after Onapsis reported automated attacks impersonating SAP* and DDIC. Adobe Experience Manager SSRF CVE-2025-54249 was also added (due 2026-12-30), and an unvetted PoC appeared for ColdFusion CVE-2026-130526.",
+  "summary": "CVE-2026-120017 lets an unauthenticated attacker forge SAML 2.0 responses to an SAP NetWeaver AS ABAP system acting as SAML Service Provider and log on as any user, including SAP* and DDIC. SAP fixed it on 2026-11-10 (Security Note 3849308, per Onapsis and Help Net Security; the SAP note itself was not readable). Onapsis reports automated exploitation from the second week of December 2026 and says SAP lists no workaround. CISA KEV lists it with a 2026-12-19 due date. CVE-2025-54249 is an authenticated (low-privilege) SSRF in AEM giving unauthorised read access; Adobe rated it Important in APSB25-90 (2025-09-09) and fixed it in AEM Cloud Service 2025.9 and GRANITE-61551 hotfixes for 6.5.23 and 6.5 LTS SP1. No public detail of the AEM exploitation exists beyond the KEV listing. ColdFusion CVE-2026-130526 (XXE to code execution, CVSS 10.0, Adobe APSB26-192 of 2026-12-08) now has two unvetted GitHub exploit listings; Adobe says it is not aware of exploits and it is not on KEV.",
+  "changes": [
+    "2026-12-16: CISA KEV added SAP NetWeaver CVE-2026-120017, federal due date 2026-12-19 (AEGIS event 294347d3724b at 2026-12-17 00:15 UTC; corroborated by Security Affairs 2026-12-17).",
+    "2026-12-15/16: Onapsis published exploitation details for CVE-2026-120017 (forged SAML logons as SAP* and DDIC from the second week of December); Help Net Security reported it on 2026-12-16.",
+    "2026-12-16: CISA KEV added Adobe Experience Manager CVE-2025-54249, federal due date 2026-12-30 (AEGIS event 46fa737f5a5c at 2026-12-17 00:15 UTC; corroborated by Security Affairs).",
+    "2026-12-17 12:07 UTC: AEGIS event 74c0e1b34896, first public exploit reference for ColdFusion CVE-2026-130526 (GitHub al4n4n/achilles-heel and Fland0ru/CVE-2026-130526-Exploit; unvetted, not reviewed).",
+    "Previous briefing (2026-12-10) covered an EPSS rise for Adobe Dreamweaver CVE-2026-141165; no new event for it in this digest."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-120017: CVSS 3.1 10.0, AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H (cna@sap.com; AEGIS record lastModified 2026-12-16 21:21 UTC). CVE-2025-54249: CVSS 3.1 6.5 (psirt@adobe.com; AEGIS lastModified 2026-12-16 21:19 UTC); Adobe severity Important, priority 3."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-120017: network, no authentication; requires SAML 2.0 Service Provider enabled; endpoint /sap/saml2/sp/acs/<client>, metadata at /sap/saml2/sp/metadata (Onapsis). CVE-2025-54249: network, low-privileged account required (Adobe)."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-120017: impersonation of any user including SAP* and DDIC; SAP says full system compromise possible, extending to connected systems. CVE-2025-54249: SSRF and security feature bypass giving unauthorised read access (Adobe)."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE-2026-120017: Onapsis observed automated forged SAML POSTs impersonating DDIC and SAP* from the second week of December 2026 (vendor research, secondary to SAP). CVE-2025-54249: KEV listing only; no public detail."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. Onapsis/Help Net do not state whether attacks succeeded or how many organisations were hit. KEV confirms exploitation, not compromise of a given organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-120017: none known (Onapsis); none in AEGIS data. CVE-2025-54249: none in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-16: CVE-2026-120017 due 2026-12-19; CVE-2025-54249 due 2026-12-30 (AEGIS KEV data; corroborated by Security Affairs; CISA alert page could not be opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-120017: 0.0044, 39.9th percentile. CVE-2025-54249: 0.02248, 83.8th percentile (AEGIS EPSS file 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "SAP: Security Note 3849308 (November 2026 Patch Day, 2026-11-10; per Onapsis), no workaround per SAP as reported by Onapsis. AEM: Cloud Service Release 2025.9; GRANITE-61551 hotfix for 6.5.23 and 6.5 LTS SP1; contact Adobe for 6.4 and earlier (APSB25-90). Priority: emergency for SAP."
+    ],
+    [
+      "Adobe AEM vendor exploitation statement",
+      "APSB25-90 (last updated 2025-10-02): Adobe is not aware of any exploits in the wild. This predates the KEV listing; no updated Adobe statement found."
+    ],
+    [
+      "ColdFusion CVE-2026-130526",
+      "APSB26-192 (2026-12-08): XXE (CWE-611) to arbitrary code execution, Critical, CVSS 10.0, priority 2; ColdFusion 2025.14 and 2023.26 and earlier affected; fixed in 2025 Update 15 and 2023 Update 27. Adobe not aware of exploits. EPSS 0.01817, 79.8th pct (2026-12-16). Not on KEV. Two unvetted GitHub repos listed."
+    ]
+  ],
+  "affected": [
+    [
+      "SAP NetWeaver AS ABAP and ABAP Platform with SAML 2.0 SSO (Service Provider) enabled, SAP_BASIS releases listed in Note 3849308 (per Onapsis)",
+      "Unauthenticated takeover of ERP and other ABAP systems as SAP* or DDIC, with risk to connected systems"
+    ],
+    [
+      "Adobe Experience Manager 6.5.23 and earlier, 6.5 LTS SP1 and earlier, AEM Cloud Service before 2025.9",
+      "Unauthorised read access to internal resources via SSRF from a low-privileged account"
+    ],
+    [
+      "Adobe ColdFusion 2025 (2025.14 and earlier) and 2023 (2023.26 and earlier)",
+      "Remote code execution on application servers"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Apply SAP Security Note 3849308 on all AS ABAP systems; where SAML SSO is not used, block /sap/saml2/ at the Web Dispatcher or reverse proxy until patched.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Run a compromise assessment on SAML-enabled ABAP systems reachable since 2026-11-10: Security Audit Log for SAML logons as SAP*, DDIC or other privileged users, metadata GET followed by ACS POST, bursts of SAML POSTs, new users or role changes.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Apply the APSB25-90 fix to AEM (Cloud Service 2025.9 or GRANITE-61551 hotfix on 6.5.23 / 6.5 LTS SP1); review low-privilege AEM accounts.",
+      "By 2026-12-30 (CISA KEV federal due date)"
+    ],
+    [
+      "P2",
+      "Update ColdFusion to 2025 Update 15 or 2023 Update 27 and restrict administrative and XML-handling endpoints from the internet.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SAP Note 3849308 not readable; APSB25-90 last updated 2025-10-02; APSB26-192 published 2026-12-08, no revisions"
+    ],
+    [
+      "Release date",
+      "SAP fix 2026-11-10; AEM fix 2025-09-09; ColdFusion fix 2026-12-08"
+    ],
+    [
+      "New CVEs",
+      "None in this digest"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Onapsis reports automated SAML forgery against SAP from mid-December 2026; AEM exploitation rests on KEV only; EUVD flags per AEGIS (AEM 2026-11-23, SAP 2026-12-16)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-120017 and CVE-2025-54249 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated in the sources read"
+    ]
+  ],
+  "limitations": "SAP's Security Note 3849308 and patch day page require login or blocked automated access; the note number, affected releases and no-workaround statement come from Onapsis and Help Net Security (secondary). The CISA alert page could not be opened; KEV dates are from AEGIS data and Security Affairs. No public detail explains the AEM KEV listing. EUVD pages were not read. ColdFusion PoC repositories were not reviewed; one repo name does not reference the CVE.",
+  "judgment": "Confirmed: CISA lists SAP CVE-2026-120017 and AEM CVE-2025-54249 as exploited, and fixes exist for both. Reported by Onapsis but not independently verified: automated forged-SAML logons as SAP* and DDIC since mid-December; whether any succeeded is unknown. Adobe has not stated exploitation of AEM or ColdFusion; the ColdFusion PoC is unvetted. Treat SAML-enabled SAP ABAP systems as an emergency patch and hunt.",
+  "sources": [
+    {
+      "title": "Adobe security bulletin APSB25-90 (Experience Manager)",
+      "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
+    },
+    {
+      "title": "Adobe security bulletin APSB26-192 (ColdFusion)",
+      "url": "https://www.adobe.com/trust/security/products/coldfusion/apsb26-192"
+    },
+    {
+      "title": "Onapsis: CVE-2026-120017 SAML 2.0 authentication bypass in SAP NetWeaver AS ABAP",
+      "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+    },
+    {
+      "title": "Help Net Security: Exploited SAP NetWeaver SAML vulnerability (2026-12-16)",
+      "url": "https://www.helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability/"
+    },
+    {
+      "title": "Security Affairs: U.S. CISA adds a record-breaking 22 vulnerabilities to its KEV catalog (2026-12-17)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Cyber Security News: CISA warns hackers are actively exploiting 22 security flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-120017",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-120017"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-54249",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-54249"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-130526",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-130526"
+    }
+  ],
+  "alertIds": [
+    "294347d3724b",
+    "46fa737f5a5c",
+    "74c0e1b34896"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

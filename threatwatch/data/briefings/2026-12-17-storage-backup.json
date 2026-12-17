@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "EMERGENCY",
+  "title": "CISA adds Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073 to KEV; federal due date 2026-12-19 - Threat Intelligence Update",
+  "headline": "Per AEGIS KEV data, CISA added Veeam Service Provider Console flaws CVE-2026-58072 (file write to RCE, CVSS 4.0 9.0) and CVE-2026-58073 (unauthenticated agent impersonation, CVSS 4.0 9.5) to KEV on 2026-12-16, due 2026-12-19. Canada's Cyber Centre reported exploitation on 2026-12-02. Upgrade VSPC to 9.3.0.35057 or later now.",
+  "summary": "Veeam fixed both flaws on 2026-08-04 (KB4893). CVE-2026-58073 lets an unauthenticated attacker impersonate a managed backup agent and obtain its credentials; CVE-2026-58072 lets a low-privileged user write arbitrary files on the management server, which can lead to remote code execution. Chained, they can give an attacker the console and, through it, the backup tenants it manages (N-able analysis). The Canadian Centre for Cyber Security (AV26-777, updated 2026-12-02) said open-source reporting indicates both are exploited in the wild; ENISA EUVD flagged them exploited on 2026-11-23. AEGIS recorded CISA KEV additions for both on 2026-12-16 with a federal due date of 2026-12-19. Reports name VSPC 9.2.1.33875 and earlier 9.x builds as affected and 9.3.0.35057 as the fix. No threat actor, victim count or ransomware link has been published. A Bishop Fox detection script for CVE-2026-58073 has been public since August 2026. Upgrading does not revoke agent certificates already issued, so review enrolled agents too. This is the first AEGIS briefing on these CVEs; the previous storage briefing (2026-12-12) covered WD My Cloud OS 3.",
+  "changes": [
+    "2026-12-16: CISA KEV added CVE-2026-58072 and CVE-2026-58073, federal due date 2026-12-19 (AEGIS events 84215057564a and 4dbb9bdd8cd7 at 2026-12-17 00:15 UTC; CISA alert page not opened this run).",
+    "2026-12-16: AEGIS CVE records last modified (2026-12-16 21:22 UTC); NVD status Undergoing Analysis.",
+    "2026-12-02 to 2026-12-05 (not covered in the 2026-12-12 briefing): Canadian Centre for Cyber Security AV26-777 reported in-the-wild exploitation; reported by Field Effect, BleepingComputer, N-able and The Hacker News.",
+    "2026-11-23 (earlier context): ENISA EUVD flagged both CVEs as exploited (AEGIS exploitation sources EUVD-2026-52761 and EUVD-2026-52758)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-58073: CVSS 4.0 9.5 Critical; CVE-2026-58072: CVSS 4.0 9.0 Critical (both HackerOne CNA via AEGIS record, lastModified 2026-12-16)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network. CVE-2026-58073 needs no authentication (impersonate a managed agent; agent port TCP 9999 per N-able). CVE-2026-58072 needs low privileges, which CVE-2026-58073 can supply."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary file write on the VSPC server leading to code execution; theft of agent credentials; possible tampering with backups of every managed tenant (N-able assessment). Veeam Backup & Replication itself is not affected (N-able)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported: Canadian Centre for Cyber Security says open-source reporting indicates exploitation in the wild (via BleepingComputer, Field Effect, The Hacker News). No attack details, actor or victim count published."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV listing (per AEGIS KEV data). No specific compromised organisation publicly confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-58073: public detection script BishopFox/CVE-2026-58073-check (AEGIS, unvetted; described as safe check) and Bishop Fox root-cause analysis 2026-08-26 (per Field Effect). CVE-2026-58072: none known to AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: both added 2026-12-16, federal due date 2026-12-19, ransomware use unknown (AEGIS KEV data; CISA page not opened). EU KEV/EUVD exploited since 2026-11-23. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-58072: 0.00474, 42.5th percentile; CVE-2026-58073: 0.00317, 26.3rd percentile (AEGIS EPSS 2026-12-16). EPSS understates risk here given KEV listing."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in VSPC 9.3.0.35057 (released 2026-08-04 per secondary reports citing Veeam KB4893; matches AEGIS affected range < 9.3.0.35057). No separate 9.2 hotfix (N-able). KB4893 not read this run. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Veeam Service Provider Console 9.2.1.33875 and earlier 9.x builds (per BleepingComputer, N-able, Field Effect)",
+      "Takeover of the MSP backup management console and access to managed agents and tenant backups"
+    ],
+    [
+      "Managed service providers and enterprises running VSPC with Cloud Connect gateways",
+      "Supply-chain style compromise of downstream customers' backup and recovery"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory every VSPC server and upgrade to 9.3.0.35057 or later.",
+      "CISA KEV federal due date 2026-12-19; AEGIS recommends within 48 hours"
+    ],
+    [
+      "P1",
+      "Restrict TCP 9999 (agents), TCP 1280 (web UI) and TCP 6180 (gateway) to known sources until patched.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Preserve VSPC logs, then hunt: agent certificate re-issue sequences, file saves outside share folders, new files in C:\\inetpub\\wwwroot, w3wp.exe spawning cmd or PowerShell (N-able indicators).",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Review enrolled agents and re-enrol or reject unknown ones, since patching does not revoke issued certificates; check tenants for changed or deleted backup jobs.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "KB4893 not read this run; no Veeam exploitation statement found in secondary reporting"
+    ],
+    [
+      "Release date",
+      "Fix released 2026-08-04 (secondary reports)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "CCCS AV26-777 (2026-12-02); EUVD 2026-11-23; CISA KEV 2026-12-16"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-58072 and CVE-2026-58073 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Veeam KB4893 and the CISA alert page could not be opened this run (fetch blocked); fixed build and KEV dates come from AEGIS data and secondary reports (BleepingComputer, N-able, Field Effect, The Hacker News) that cite KB4893 and CCCS. The CCCS advisory itself was not read. No attack details are public. PoC repository not reviewed.",
+  "judgment": "Confirmed (per AEGIS KEV data): CISA lists both CVEs as exploited, due 2026-12-19, and a fix has existed since August. Reported but not independently verified: CCCS open-source exploitation reports; no actor or victims named. Because VSPC controls backups for many tenants, treat unpatched consoles as an emergency and hunt for prior compromise.",
+  "sources": [
+    {
+      "title": "Veeam KB4893: Vulnerabilities resolved in Veeam Service Provider Console 9.3 (not readable this run)",
+      "url": "https://www.veeam.com/kb4893"
+    },
+    {
+      "title": "CISA alert 2026-12-16: CISA adds 22 known exploited vulnerabilities to catalog (not opened this run)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "BleepingComputer: Hackers now exploiting critical Veeam flaws patched in August (2026-12-04)",
+      "url": "https://bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august"
+    },
+    {
+      "title": "N-able: Reported exploitation of unpatched Veeam Service Provider Console servers (2026-12-04)",
+      "url": "https://www.n-able.com/blog/reported-exploitation-of-unpatched-veeam-service-provider-console-servers-heres-what-to-know"
+    },
+    {
+      "title": "Field Effect: Veeam Service Provider Console vulnerabilities (2026-12-03)",
+      "url": "https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities"
+    },
+    {
+      "title": "The Hacker News: Hackers exploit 10 Veeam and OpenEMR flaws (2026-12-05)",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-58072",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-58072"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-58073",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-58073"
+    }
+  ],
+  "alertIds": [
+    "84215057564a",
+    "4dbb9bdd8cd7"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

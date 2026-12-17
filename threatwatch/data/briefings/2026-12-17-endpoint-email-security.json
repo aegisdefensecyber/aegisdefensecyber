@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "endpoint-email-security",
+  "watchName": "Endpoint & email security",
+  "priority": "EMERGENCY",
+  "title": "Trellix confirms exploited HX zero-day; HX Console CVE-2026-13403 and CVE-2026-107101 fixed in Hotfix 25 - Threat Intelligence Update",
+  "headline": "Trellix's own advisory says it confirmed exploitation of an HX appliance vulnerability on 2026-12-05 that let an unauthenticated user take control of internet-facing appliances; it issued CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105 on 2026-12-14 without saying which was exploited. Confirm 5.3.x HF2 or 10.0.x HF3 (Hotfix 25) is installed.",
+  "summary": "AEGIS logged ENISA EUVD exploited flags on 2026-12-17 for two more Trellix HX Console CVEs: CVE-2026-13403 (unauthenticated SSRF in a PDF generation endpoint leading to command execution, CVSS 4.0 10.0) and CVE-2026-107101 (authentication bypass via host header injection, CVSS 4.0 9.2), both naming HX 10.0.5. This run the Trellix advisory 'Security Update for Trellix HX Appliances' (posted 2026-12-14, updated 2026-12-16) could be read. It says Trellix Threat Research confirmed exploitation on 2026-12-05 after reports from a small number of customers, that an unauthenticated user could gain control of an internet-facing HX appliance, and that it is still investigating. Hotfix 22 shipped for manual install on 2026-12-07; Hotfix 25 (5.3.x HF2 / 10.0.x HF3) auto-deployed to online appliances from 2026-12-12; HX-DMZ needs HX-DMZ HF1. Trellix lists the three CVEs together and does not map exploitation to a specific CVE, so per-CVE exploitation is unconfirmed. Not on CISA KEV per AEGIS. IOCs are available from Trellix on request. This updates the 2026-12-16 briefing, which could not read the advisory.",
+  "changes": [
+    "2026-12-17 12:07 UTC: AEGIS events 017553d86e54 (CVE-2026-107101) and 3a0dff91ff72 (CVE-2026-13403), ENISA EUVD marks both exploited (EUVD-2026-155652 and EUVD-2026-155649, flag dated 2026-12-16 in AEGIS).",
+    "2026-12-16: Trellix advisory 'Security Update for Trellix HX Appliances' last updated; read this run. It confirms vendor-observed exploitation (2026-12-05) and gives Hotfix 25 as the fix, resolving the unknown fixed version in the 2026-12-16 briefing.",
+    "2026-12-15: NCSC-NL NCSC-2026-0568 'Vulnerabilities resolved in Trellix HX Console' (AEGIS vendor-advisory feed, 13:43 UTC); AEGIS CVE records last modified."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-13403: CVSS 4.0 10.0 Critical (SSRF, CWE-918). CVE-2026-107101: CVSS 4.0 9.2 Critical (auth bypass via host header, CWE-290). Trellix CNA via AEGIS records, lastModified 2026-12-15."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication for either CVE; needs reach to the HX Console. Trellix says the exploited flaw affected internet-facing appliances."
+    ],
+    [
+      "Potential impact",
+      "Trellix: an unauthenticated user could gain control of the HX appliance. CVE records: arbitrary command execution (13403), access to protected information (107101). Control of an EDR server may extend to managed endpoints (AEGIS assessment)."
+    ],
+    [
+      "Exploitation attempts",
+      "Confirmed by the vendor: Trellix Threat Research confirmed exploitation on 2026-12-05 after reports from a small number of customers. Trellix does not say which of the three CVEs was used. EUVD flags both CVEs exploited (basis not visible)."
+    ],
+    [
+      "Successful compromise",
+      "Vendor-confirmed for a small number of customers (unnamed); investigation ongoing. Not attributable to a specific CVE."
+    ],
+    [
+      "Public PoC / exploit",
+      "None known to AEGIS; SecurityOnline pages mention no PoC."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data (2026-12-17). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-107101: 0.00699, 54.8th percentile; CVE-2026-13403: 0.00679, 54.1st percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Trellix: Hotfix 25 (5.3.x HF2 or 10.0.x HF3; verify with 'show images hotfix'), auto-deployed to online appliances from 2026-12-12; Hotfix 22 manual from 2026-12-07; HX-DMZ HF1 for DMZ appliances; Security Content 999.108/999.208. Priority: emergency."
+    ],
+    [
+      "CVE-2026-107105 (related, briefed 2026-12-16)",
+      "Same advisory; unauthenticated authorization bypass with file upload, CVSS 4.0 9.2; EUVD exploited flag 2026-12-16. Fixed by the same hotfix per Trellix."
+    ]
+  ],
+  "affected": [
+    [
+      "Trellix HX (Endpoint Security) appliances / HX Console; CVE records name 10.0.5, SecurityOnline says 10.0.5 and earlier; Trellix gives fixed hotfix levels for 5.3.x and 10.0.x",
+      "Takeover of the endpoint security server, loss of EDR trust and possible reach to managed endpoints"
+    ],
+    [
+      "Trellix HX-DMZ appliances",
+      "Internet-facing exposure; Trellix advises disconnecting and applying HX-DMZ HF1"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Verify every HX appliance runs 5.3.x HF2 or 10.0.x HF3 ('show images hotfix'); install manually on offline appliances; disconnect HX-DMZ and apply HX-DMZ HF1.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Request Trellix's official IOCs and hunt for activity back to at least late November 2026.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Remove internet exposure of the controller; restrict WebUI, SSH and management port 3000 to trusted ranges.",
+      "Within 24 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "If compromise is suspected: confirm Security Content 999.108/999.208, rotate PKI keys and redeploy agents per Trellix.",
+      "On finding (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Trellix HX advisory posted 2026-12-14, updated 2026-12-16; read this run"
+    ],
+    [
+      "Release date",
+      "Hotfix 22 on 2026-12-07; Hotfix 25 auto-deploy from 2026-12-12"
+    ],
+    [
+      "New CVEs",
+      "Three CVEs issued 2026-12-14 (13403, 107101, 107105); none new since"
+    ],
+    [
+      "Affected-version changes",
+      "CVE records name 10.0.5; Trellix gives fixed hotfix levels for 5.3.x and 10.0.x without an affected-version list"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor-confirmed exploitation 2026-12-05; EUVD flags on all three CVEs; no CVE-level mapping"
+    ],
+    [
+      "KEV additions",
+      "None (AEGIS 2026-12-17)"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Trellix does not say which CVE was exploited, so per-CVE exploitation rests on EUVD flags whose basis is not visible; EUVD pages were not opened. The Trellix advisory was read via a fetch tool summary (short quotes only), and support article 000015975 was not opened. The advisory gives no affected-version list. No independent news reporting of the incidents was found. IOCs are not public.",
+  "judgment": "Confirmed by the vendor: an HX appliance vulnerability was exploited against a small number of customers from at least 2026-12-05, and Hotfix 25 fixes the three CVEs issued 2026-12-14. Not confirmed: which CVE was exploited, the number of victims, or whether CVE-2026-13403 and CVE-2026-107101 were each used. Treat all HX appliances as an emergency: verify the hotfix, cut exposure and hunt with Trellix IOCs.",
+  "sources": [
+    {
+      "title": "Trellix: Security Update for Trellix HX Appliances (security advisory page, updated 2026-12-16)",
+      "url": "https://www.trellix.com/trust/information-security/security-advisory/"
+    },
+    {
+      "title": "SecurityOnline CVE Watchtower: CVE-2026-13403",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-13403/"
+    },
+    {
+      "title": "SecurityOnline CVE Watchtower: CVE-2026-107101",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-107101/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-13403",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-13403"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-107101",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-107101"
+    }
+  ],
+  "alertIds": [
+    "017553d86e54",
+    "3a0dff91ff72"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "EMERGENCY",
+  "title": "Cisco ASA/FTD VPN RCE CVE-2026-131524 exploited; FortiWeb and F5 BIG-IP flaws added to CISA KEV, due 2026-12-19 - Threat Intelligence Update",
+  "headline": "Cisco disclosed CVE-2026-131524 (CVSS 10.0), an unauthenticated root code execution flaw in the ASA/FTD VPN web server that it says was actively exploited from November 2026; CISA added it, FortiWeb CVE-2026-142383 and F5 BIG-IP CVE-2026-41225 to KEV on 2026-12-16 with a federal due date of 2026-12-19.",
+  "summary": "Cisco advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV (2026-12-16, Critical, no workarounds) covers ASA and FTD devices with SSL VPN or IKEv2 remote access client services enabled; Cisco PSIRT became aware of active exploitation in November 2026. Censys counts about 132,000 internet-reachable ASA/FTD hosts. FortiWeb CVE-2026-142383 (FG-IR-26-280, CVSS 9.8) lets an unauthenticated attacker bypass GUI authentication; fixed in 8.0.6, 7.6.10, 7.4.14 and 7.2.13. Public PoC and a mass-exploitation tool exist; Fortinet's advisory still says Known Exploited: No, while CISA lists it as exploited. F5 BIG-IP CVE-2026-41225 (K000160916, May 2026) needs a Manager-role account to run commands via iControl REST; exploitation is per CISA, not F5. PAN-OS CVE-2026-0342 (KEV since 2026-12-10, due 2026-12-24) rose to EPSS 0.04324. A ClamAV CVE-2025-20260 PoC listing is lower priority: the flaw needs non-default scan limits and was fixed in June 2025.",
+  "changes": [
+    "2026-12-16 16:00 UTC: Cisco published cisco-sa-asaftd-vpn-rce-r4rHZ4QV for CVE-2026-131524 (CVSS 10.0) with an active-exploitation statement; AEGIS event 28cebd874475 (new critical CVE) at 2026-12-17 00:15 UTC.",
+    "2026-12-16: CISA KEV added CVE-2026-131524 (Cisco ASA/FTD), CVE-2026-142383 (Fortinet FortiWeb) and CVE-2026-41225 (F5 BIG-IP), federal due date 2026-12-19; AEGIS events 2d9310172baf, b943648b7336 and ce5483b311c6 at 2026-12-17 00:15 UTC. Part of a 22-CVE addition (Cybersecurity News).",
+    "2026-12-17 00:15 UTC: AEGIS event 3948fa1c160f, EPSS for PAN-OS CVE-2026-0342 rose to 0.04324 (91.6th percentile, EPSS 2026-12-16). Already on KEV since 2026-12-10.",
+    "2026-12-17 12:07 UTC: AEGIS event 8fee963c7745, public exploit reference for CVE-2026-131524: GitHub Sable-Research/CVE-2026-131524-Exploit, whose description advertises a 'private exploit module' (not reviewed; no working public code verified). Censys reported no public PoC as of 2026-12-16.",
+    "2026-12-17 12:07 UTC: AEGIS event dffa3fe9fc7d, public exploit reference for ClamAV CVE-2025-20260 (two GitHub repositories, unvetted, not reviewed).",
+    "2026-12-14: Fortinet updated FG-IR-26-280 to widen the FortiWeb 7.4 affected range to 7.4.13 (Fortinet PSIRT revision history)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-131524, CVSS 3.1 10.0 Critical (Cisco PSIRT; AEGIS record lastModified 2026-12-16). CVE-2026-142383, CVSS 3.1 9.8 (Fortinet; AEGIS lastModified 2026-12-16). CVE-2026-41225, CVSS 4.0 8.6 (F5; AEGIS lastModified 2026-12-16)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Cisco: network, unauthenticated, crafted HTTP requests to the VPN web server. FortiWeb: network, unauthenticated, management GUI. F5: network, requires an authenticated account with at least the Manager role, via iControl REST."
+    ],
+    [
+      "Potential impact",
+      "Cisco: code execution as root, full device compromise, or DoS reload (Cisco). FortiWeb: authentication bypass and execution of any request as administrator (Fortinet). F5: arbitrary command execution via crafted configuration objects (F5 per AEGIS record)."
+    ],
+    [
+      "Exploitation attempts",
+      "Cisco states active exploitation known since November 2026. FortiWeb and F5: exploitation per CISA KEV only; no vendor statement and no public victim reporting found. PAN-OS CVE-2026-0342: Palo Alto says it is aware of exploit attempts on unpatched devices without mitigations."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by Cisco for CVE-2026-131524 and by CISA KEV for all three. No specific compromised organizations are public; AEGIS cannot confirm victims. Censys notes patching does not remove an attacker already on a device."
+    ],
+    [
+      "Public PoC / exploit",
+      "FortiWeb: yes, several GitHub repos including pouyadarabi/CVE-2026-142383 (2026-12-13) and Hika-sec/Forti-Kill mass scanner/exploiter (2026-12-14) (unvetted, not reviewed). Cisco: GitHub repo advertising a private module (unvetted; not verified as working code). F5: none known per AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-16 for CVE-2026-131524, CVE-2026-142383 and CVE-2026-41225, due 2026-12-19 (AEGIS KEV data; corroborated by Censys, Rescana and Tuskira; CISA page not opened). PAN-OS CVE-2026-0342 added 2026-12-10, due 2026-12-24. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-16: CVE-2026-131524 no score yet; CVE-2026-142383 0.02469 (85.3rd pct); CVE-2026-41225 0.00367 (32.4th pct); CVE-2026-0342 0.04324 (91.6th pct); CVE-2025-20260 0.01839 (80.1st pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "Cisco: no workarounds; advisory points to Cisco Software Checker and the September 2026 hardening advisory (first-fixed ASA 9.16.4.103, 9.18.4.94, 9.20.4.49, 9.22.3.26, 9.23.1.47, 9.24.1.26; FTD 7.0.10, 7.2.12, 7.4.8, 7.6.6, 7.7.13, 10.0.2 per Rapid7, secondary). FortiWeb: 8.0.6, 7.6.10, 7.4.14, 7.2.13. Priority: emergency."
+    ],
+    [
+      "F5 BIG-IP CVE-2026-41225 fixes",
+      "Per Rescana's reading of K000160916 (F5 page not opened): fixed in 21.0.0.2, 17.5.1.6 and 17.1.3.2 (with listed engineering hotfixes); 16.1.x no fix listed. Mitigation: Port Lockdown to block iControl REST on self IPs, restrict management access, remove untrusted users."
+    ],
+    [
+      "PAN-OS CVE-2026-0342",
+      "CVSS 4.0 8.3 (Palo Alto, exploit maturity Attacked). SAML signature validation flaw: unauthenticated DoS (reboot to maintenance mode) or requests to internal services when a SAML auth profile is active. Fixed builds per branch, e.g. 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 (Palo Alto); Threat IDs 510056/510059/510060 as interim mitigation."
+    ],
+    [
+      "ClamAV CVE-2025-20260",
+      "CVSS 3.1 9.8 (CNA; AEGIS record has no lastModified). PDF parser buffer overflow; only when max file-size >= 1024MB and max scan-size >= 1025MB (ClamAV blog). Fixed in 1.4.3 and 1.0.9 (2025-06-18). No exploitation reported; two unvetted GitHub PoC repos."
+    ]
+  ],
+  "affected": [
+    [
+      "Cisco Secure Firewall ASA and FTD with SSL VPN or IKEv2 remote access client services enabled (ASA 5500-X, Firepower 1000/2100, ISA 3000 and others per Cisco CSAF)",
+      "Unauthenticated root compromise of the perimeter VPN, giving access to internal networks and VPN credentials"
+    ],
+    [
+      "Fortinet FortiWeb 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.13, 7.2.12",
+      "Administrative takeover of the web application firewall protecting published applications"
+    ],
+    [
+      "F5 BIG-IP (all modules) 21.0.0, 17.5.0-17.5.1, 17.1.0-17.1.3, 16.1.0-16.1.6",
+      "Command execution on the load balancer by a Manager-role account, e.g. a stolen or misused admin credential"
+    ],
+    [
+      "Palo Alto PAN-OS PA-Series, VM-Series and Panorama with an active SAML authentication profile",
+      "Firewall outage (maintenance mode) and requests from the firewall to internal services"
+    ],
+    [
+      "ClamAV before 1.4.3 / 1.0.9 configured with very large scan limits",
+      "Scanner crash; code execution not proven"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify all ASA/FTD devices with webvpn or IKEv2 client-services enabled; upgrade using Cisco Software Checker to a release covering CVE-2026-131524 and the 2026-12-16 SSL VPN advisory. No workaround exists.",
+      "Within 48 hours; CISA KEV federal due date is 2026-12-19"
+    ],
+    [
+      "P1",
+      "Hunt on ASA/FTD for compromise since November 2026 (unexpected crashes/reloads, new accounts, config changes, unusual VPN web server requests); investigate before and after patching.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Upgrade FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13; restrict the management GUI to management networks; review admin accounts for additions.",
+      "Within 48 hours; CISA KEV federal due date is 2026-12-19"
+    ],
+    [
+      "P1",
+      "Upgrade BIG-IP per K000160916; meanwhile block iControl REST on self IPs, restrict management access, and review Manager/Admin accounts.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Patch PAN-OS devices using SAML to the fixed build for their branch, or apply Threat IDs 510056/510059/510060 and restrict portal/management access.",
+      "By 2026-12-24 (CISA KEV federal due date)"
+    ],
+    [
+      "P3",
+      "Confirm ClamAV is at 1.4.3, 1.0.9 or later, or that scan limits are below the vulnerable thresholds.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Cisco cisco-sa-asaftd-vpn-rce-r4rHZ4QV v1.0 Final 2026-12-16. Fortinet FG-IR-26-280 updated 2026-12-14 (Known Exploited still No). Palo Alto CVE-2026-0342 updated 2026-12-14. F5 K000160916 last updated 2026-11-20 (secondary)."
+    ],
+    [
+      "Release date",
+      "Cisco fixes in September 2026 hardening releases and 2026-12-16 SSL VPN advisory; FortiWeb fixes 2026-12-09; F5 fixes listed since 2026; PAN-OS fixes 2026-12-09 to 12-14."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-131524 (new critical, 2026-12-16). Cisco also published SSL VPN advisory CVE-2026-131525/-131526/-131527/-131529 (not exploited per Cisco)."
+    ],
+    [
+      "Affected-version changes",
+      "FortiWeb 7.4.13 added to affected range 2026-12-14. Cisco ASA 9.19 and FTD 7.3 have no listed fix (Rapid7)."
+    ],
+    [
+      "CVSS changes",
+      "None observed."
+    ],
+    [
+      "Exploitation intelligence",
+      "Cisco confirms exploitation of CVE-2026-131524; Sophos X-Ops also reports active exploitation. FortiWeb and F5 exploitation per CISA only."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-131524, CVE-2026-142383, CVE-2026-41225 added 2026-12-16 (due 2026-12-19)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Cisco FTD 7.4.13 and 7.6.11 expected January 2027 (Cisco SSL VPN advisory); others not stated."
+    ]
+  ],
+  "limitations": "The CISA alert page and KEV catalog were not opened; KEV dates come from AEGIS KEV data and secondary reports. F5 K000160916 was not opened; F5 fixed versions and the absence of an F5 exploitation statement come from Rescana and Vulners (secondary). Cisco's advisory gives no version numbers; first-fixed releases come from Rapid7. ENISA EUVD pages were not opened. No PoC repository was reviewed or run. EPSS for CVE-2026-131524 is not yet available.",
+  "judgment": "Confirmed: Cisco states CVE-2026-131524 was actively exploited, and CISA lists it, FortiWeb CVE-2026-142383 and F5 CVE-2026-41225 as exploited with a 2026-12-19 due date. Reported but not verified: who was targeted and whether any specific organization was compromised. Fortinet's own advisory does not yet acknowledge exploitation, but public exploit tooling makes the FortiWeb risk high. Treat internet-facing ASA/FTD VPN and FortiWeb management interfaces as emergency patch-and-hunt items.",
+  "sources": [
+    {
+      "title": "Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV (CVE-2026-131524)",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "title": "Fortinet PSIRT FG-IR-26-280: Path confusion vulnerability in GUI (CVE-2026-142383)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+    },
+    {
+      "title": "Palo Alto Networks CVE-2026-0342 PAN-OS Improper Signature Validation",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
+      "title": "Cisco Security Advisory cisco-sa-asaftd-authbypass-h79qD82x (SSL VPN, 2026-12-16)",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
+    },
+    {
+      "title": "ClamAV blog: 1.4.3 and 1.0.9 security patch releases (June 2025)",
+      "url": "https://blog.clamav.net/2025/06/"
+    },
+    {
+      "title": "Rapid7 ETR: CVE-2026-131524 critical RCE in Cisco ASA and FTD",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/"
+    },
+    {
+      "title": "Censys advisory: CVE-2026-131524 (2026-12-16)",
+      "url": "https://censys.com/advisory/cve-2026-131524/"
+    },
+    {
+      "title": "Sophos: Cisco ASA and FTD CVE-2026-131524 in active exploitation",
+      "url": "https://www.sophos.com/en-us/vulnerability-advisories/cve-2026-131524"
+    },
+    {
+      "title": "Cybersecurity News: CISA warns of 22 actively exploited flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "Rescana: F5 BIG-IP iControl REST CVE-2026-41225 (2026-12-16, secondary reading of K000160916)",
+      "url": "https://www.rescana.com/post/f5-big-ip-icontrol-rest-cve-2026-41225-flaw-exploited-to-let-manager-accounts-run-commands-upgrade-now"
+    },
+    {
+      "title": "Vulners: F5 K000160916",
+      "url": "https://vulners.com/f5/F5:K000160916"
+    },
+    {
+      "title": "Tuskira: CVE-2026-142383 FortiWeb admin bypass, on CISA KEV",
+      "url": "https://www.tuskira.ai/advisories/cve-2026-142383"
+    },
+    {
+      "title": "Rescana: FortiWeb CVE-2026-142383 (2026-12-14)",
+      "url": "https://www.rescana.com/post/fortinet-fortiweb-cve-2026-142383-flaw-can-let-attackers-act-as-admin-without-a-login-upgrade-now"
+    },
+    {
+      "title": "The Hacker News: Palo Alto Networks warns of exploited PAN-OS flaw (2026-12-10)",
+      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    },
+    {
+      "title": "F5 K000160916 (not readable this run)",
+      "url": "https://my.f5.com/manage/s/article/K000160916"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-131524",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-131524"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142383",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142383"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-41225",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-41225"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-0342",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-0342"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-20260",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-20260"
+    }
+  ],
+  "alertIds": [
+    "dffa3fe9fc7d",
+    "8fee963c7745",
+    "2d9310172baf",
+    "b943648b7336",
+    "ce5483b311c6",
+    "3948fa1c160f",
+    "28cebd874475"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

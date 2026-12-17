@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "EMERGENCY",
+  "title": "CISA adds 2022 Zyxel firewall auth bypass CVE-2022-0342 to KEV, due 2026-12-19; patches available since 2022 - Threat Intelligence Update",
+  "headline": "CISA added Zyxel firewall authentication bypass CVE-2022-0342 (CVSS 9.8) to KEV on 2026-12-16 with a federal due date of 2026-12-19. Zyxel fixed it in March 2022; any USG/ZyWALL, USG FLEX, ATP, VPN or NSG device still on affected firmware should be patched or isolated now.",
+  "summary": "CVE-2022-0342 is an authentication bypass in the CGI program of Zyxel USG/ZyWALL (ZLD 4.20-4.70), USG FLEX (4.50-5.20), ATP (4.32-5.20), VPN (4.30-5.20) and NSG (1.20-1.33 Patch 4) firmware that gives an unauthenticated remote attacker administrative access. Zyxel's advisory (2022-03-29, revised 2022-05-27) lists fixes in ZLD 4.71 (USG/ZyWALL), 5.21 Patch 1 (USG FLEX and ATP), 5.21 (VPN) and an NSG hotfix V1.33p4_WK11 via support (standard V1.33 Patch 5 was planned for mid-June 2022). Zyxel makes no exploitation statement; exploitation is confirmed by the CISA KEV listing, and AEGIS also recorded an ENISA EUVD exploited flag dated 2026-11-23. AEGIS EPSS is very high (0.94874, 99.9th percentile). No public PoC is listed in AEGIS data and no specific victims are public.",
+  "changes": [
+    "2026-12-16: CISA KEV added CVE-2022-0342 (Zyxel multiple firewalls), federal due date 2026-12-19 (AEGIS event 41dbb1f6763f at 2026-12-17 00:15 UTC; corroborated by Cybersecurity News' list of the 22 additions).",
+    "2026-12-16 21:19 UTC: NVD record lastModified, status Undergoing Analysis (AEGIS record).",
+    "2026-11-23: ENISA EUVD flagged CVE-2022-0342 as exploited (AEGIS data; EUVD page not opened).",
+    "Previous briefing (2026-12-16) covered D-Link DIR-600L CVE-2026-151342; no update on that item today."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2022-0342, CVSS 3.1 9.8 Critical (NVD; AEGIS record lastModified 2026-12-16)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; CGI program of the firewall web interface (Zyxel)."
+    ],
+    [
+      "Potential impact",
+      "Authentication bypass giving administrative access to the firewall (Zyxel)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploitation per CISA KEV and ENISA EUVD flag (AEGIS). No vendor statement and no public reporting of campaigns found this run."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV listing; no specific compromised organizations are public. AEGIS cannot confirm victims."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data (no GitHub, Exploit-DB or Metasploit entries)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-16, federal due date 2026-12-19, ransomware use unknown (AEGIS KEV data; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.94874, 99.9th percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed: USG/ZyWALL ZLD 4.71; USG FLEX and ATP ZLD 5.21 Patch 1; VPN ZLD 5.21; NSG hotfix V1.33p4_WK11 via Zyxel support (Zyxel). Priority: emergency for any device still on affected firmware."
+    ]
+  ],
+  "affected": [
+    [
+      "Zyxel USG/ZyWALL series, ZLD 4.20 through 4.70",
+      "Administrative takeover of the perimeter firewall"
+    ],
+    [
+      "Zyxel USG FLEX series, ZLD 4.50 through 5.20",
+      "Administrative takeover of the perimeter firewall and VPN"
+    ],
+    [
+      "Zyxel ATP series, ZLD 4.32 through 5.20",
+      "Administrative takeover of the perimeter firewall"
+    ],
+    [
+      "Zyxel VPN series, ZLD 4.30 through 5.20",
+      "Administrative takeover of the VPN gateway"
+    ],
+    [
+      "Zyxel NSG series, V1.20 through V1.33 Patch 4",
+      "Administrative takeover of the gateway"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory Zyxel USG/ZyWALL, USG FLEX, ATP, VPN and NSG devices and confirm firmware is at or above the fixed release; upgrade any that are not.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Block internet access to the web management interface of Zyxel firewalls; replace devices that cannot be upgraded.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "On any device that ran affected firmware with exposed management, review admin accounts, configuration changes and VPN users for unauthorized changes.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Zyxel advisory initial 2022-03-29, last revised 2022-05-27 (NSG patch plan); no exploitation statement."
+    ],
+    [
+      "Release date",
+      "Fixes released March 2022; NSG standard patch planned mid-June 2022."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None observed."
+    ],
+    [
+      "CVSS changes",
+      "None observed; NVD record undergoing re-analysis (modified 2026-12-16)."
+    ],
+    [
+      "Exploitation intelligence",
+      "CISA KEV 2026-12-16; ENISA EUVD exploited flag 2026-11-23 (AEGIS). No campaign reporting found."
+    ],
+    [
+      "KEV additions",
+      "CVE-2022-0342 added 2026-12-16."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated."
+    ]
+  ],
+  "limitations": "The CISA alert and KEV catalog pages were not opened; KEV dates come from AEGIS KEV data and secondary reporting. The ENISA EUVD page was not opened. No reporting describing who exploited this flaw or when was found, so the basis of the 2026 KEV listing is unknown. Support/end-of-life status of individual Zyxel models was not checked.",
+  "judgment": "Confirmed: CISA lists CVE-2022-0342 as exploited, and Zyxel has offered fixes since 2022. Not established: who is exploiting it or any specific victims. The very high EPSS and the unauthenticated admin bypass make any unpatched, internet-exposed Zyxel firewall an emergency item, though most well-maintained estates should already be patched.",
+  "sources": [
+    {
+      "title": "Zyxel security advisory for authentication bypass vulnerability of firewalls (CVE-2022-0342)",
+      "url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls"
+    },
+    {
+      "title": "Cybersecurity News: CISA warns of 22 actively exploited flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "NVD: CVE-2022-0342",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-0342",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-0342"
+    }
+  ],
+  "alertIds": [
+    "41dbb1f6763f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "ELEVATED",
+  "title": "Public PoC references for Spring Framework XsltView SSRF/RCE CVE-2026-47884; narrow preconditions, no exploitation - Threat Intelligence Update",
+  "headline": "AEGIS listed public PoC repositories for Spring Framework CVE-2026-47884 (XsltView SSRF and RCE, CVSS 9.8). Only Spring MVC apps that render XsltView through a '/**' mapping without an explicit view name are exposed. No exploitation is reported; the Spring advisory could not be read, so the fixed release is not stated by the vendor here (secondary sources report 7.0.9).",
+  "summary": "CVE-2026-47884 (published 2026-08-27) is a path-limitation flaw in Spring MVC's XsltView: when a catch-all '/**' mapping falls through to view rendering and the view name is not set explicitly, the stylesheet location is derived from the request path, enabling SSRF and remote code execution. Affected: Spring Framework 7.0.0-7.0.8, 6.2.0-6.2.19, 6.1.0-6.1.28, 6.0.0-6.0.30, 5.3.0-5.3.49 and 5.2.25 and earlier (CVE record). Secondary sources (GitLab advisory database, HeroDevs) give 7.0.9 as the open-source fix; fixes for older branches were not verified and may be commercial-only. The Spring advisory itself could not be opened this run. AEGIS first listed three GitHub PoC repositories on 2026-12-17 (updated 2026-10-15 to 2026-11-23); they are unvetted. No exploitation or KEV listing is known. This alert matched the virtualization watch through the 'VMware' vendor tag; Spring is an application framework, not a hypervisor component. The previous virtualization briefing (2026-12-16) covered the KEV-listed vCenter flaw CVE-2026-123903, which remains the priority for this watch.",
+  "changes": [
+    "2026-12-17 12:07 UTC: AEGIS event 3de4836dd457, first public exploit references for CVE-2026-47884 (GitHub LLCForge/CVE-2026-47884, cveForge/CVE-2026-47884, xiaoqiMikko/spring-cvss-check; unvetted).",
+    "No change to CVSS, affected versions or exploitation status; AEGIS CVE record last modified 2026-09-10.",
+    "Context: downstream fixes have appeared in packaged images (Docker Hardened Images datahub 1.7.0.1-7/-8, CleanStart rundeck 6.3.0-r0, apache-hive 4.2.0-r13) per AEGIS vendor-advisory feeds, November to December 2026."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-47884: CVSS 3.1 9.8 Critical (CISA ADP via AEGIS record, lastModified 2026-09-10; NVD status Analyzed). HeroDevs reports the vendor severity as Critical (Spring advisory not read)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, but only when an app uses XsltView behind a '/**' mapping with no explicit view name."
+    ],
+    [
+      "Potential impact",
+      "Server-side request forgery and remote code execution in the affected Spring MVC application."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; no exploitation statement found."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit references (unvetted, 0 stars): LLCForge/CVE-2026-47884, cveForge/CVE-2026-47884; xiaoqiMikko/spring-cvss-check appears to be a version and severity checker, not an exploit. Not reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00552, 47.7th percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Open-source fix 7.0.9 per GitLab and HeroDevs (secondary; AEGIS CPE data says < 7.0.8.1, unreconciled). Other branches: fix not stated in sources read. Mitigation: set view names explicitly; avoid '/**' mappings that render views. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Spring MVC applications on Spring Framework 5.2.x-7.0.8 that use XsltView with a '/**' view-rendering mapping",
+      "SSRF and remote code execution on the application server"
+    ],
+    [
+      "Packaged products embedding vulnerable spring-webmvc (e.g. Rundeck, DataHub, Apache Hive images per AEGIS feeds)",
+      "Exposure depends on whether XsltView is used; check vendor bulletins"
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Search code for XsltView use and '/**' mappings that render views; set view names explicitly where found.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Confirm the fixed release for each branch in the Spring advisory or with commercial support (secondary sources report 7.0.9 for 7.0.x) and upgrade.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Apply vendor updates for packaged products that embed spring-webmvc.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Spring advisory not opened this run"
+    ],
+    [
+      "Release date",
+      "CVE published 2026-08-27"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "AEGIS CPE fixed boundary (7.0.8.1) differs from secondary sources (7.0.9)"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None; PoC references only"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The Spring advisory (spring.io/security/cve-2026-47884) could not be opened, so vendor severity and fixed versions come from the GitLab advisory database, HeroDevs and Red Hat Bugzilla (secondary). Fixed versions for 5.3.x and 6.x branches were not verified. PoC repositories were not reviewed. The AEGIS EPSS figure is dated 2026-12-16.",
+  "judgment": "Confirmed: a critical but configuration-dependent Spring MVC flaw with a fix in 7.0.9 per secondary sources. Reported: unvetted public PoC repositories. Not confirmed: any exploitation. Review XsltView usage and patch on a normal accelerated cycle; this does not displace the vCenter KEV emergency from the 2026-12-16 briefing.",
+  "sources": [
+    {
+      "title": "Spring security advisory CVE-2026-47884 (not readable this run)",
+      "url": "https://spring.io/security/cve-2026-47884"
+    },
+    {
+      "title": "GitLab advisory database: CVE-2026-47884 spring-webmvc",
+      "url": "https://advisories.gitlab.com/maven/org.springframework/spring-webmvc/CVE-2026-47884/"
+    },
+    {
+      "title": "HeroDevs vulnerability directory: CVE-2026-47884",
+      "url": "https://www.herodevs.com/vulnerability-directory/cve-2026-47884"
+    },
+    {
+      "title": "Red Hat Bugzilla 2524858: CVE-2026-47884",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2524858"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-47884",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-47884"
+    }
+  ],
+  "alertIds": [
+    "3de4836dd457"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:54:24Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

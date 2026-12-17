@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "EMERGENCY",
+  "title": "CISA adds Apache HTTP Server CVE-2024-38474 and Tomcat CVE-2023-45648 to KEV, due 2026-12-19 - Threat Intelligence Update",
+  "headline": "CISA added Apache HTTP Server mod_rewrite flaw CVE-2024-38474 (fixed in 2.4.60) and Apache Tomcat trailer-header request smuggling CVE-2023-45648 to KEV on 2026-12-16, with a federal due date of 2026-12-19. AEGIS also logged unvetted PoC listings for CVE-2024-38474 and httpd CVE-2025-23048, and an EPSS rise for Windows-only Node.js CVE-2025-27210.",
+  "summary": "Both KEV additions are older flaws with fixes since 2023-2024. CVE-2024-38474 (Apache rating: important) lets crafted requests abuse unsafe mod_rewrite substitutions to run scripts in directories not directly reachable by URL or to disclose CGI source; Apache fixed it in 2.4.60 on 2024-07-01. CVE-2023-45648 (Apache rating: important) lets a crafted invalid HTTP trailer header make Tomcat treat one request as several, enabling request smuggling behind a reverse proxy; Apache lists 11.0.0-M12, 10.1.14, 9.0.81 and 8.5.94 as fixed. CISA gives no exploitation details; Security Affairs says Italy's ACN reported Tomcat exploitation in automated, AI-assisted campaigns (secondary, not verified). Neither vendor announcement states exploitation. Separately, an unvetted GitHub PoC was listed for CVE-2024-38474 and for httpd CVE-2025-23048 (moderate mod_ssl TLS 1.3 vhost access bypass), and EPSS for Node.js CVE-2025-27210 (Windows path traversal, fixed July 2025) reached 0.144. No exploitation is reported for those two.",
+  "changes": [
+    "2026-12-16: CISA KEV added Apache HTTP Server CVE-2024-38474, federal due date 2026-12-19 (AEGIS event 1e5cd9ced34f at 2026-12-17 00:15 UTC; reported by Security Affairs and Cyber Security News on 2026-12-17).",
+    "2026-12-16: CISA KEV added Apache Tomcat CVE-2023-45648, federal due date 2026-12-19 (AEGIS event 657a4565ab9e at 2026-12-17 00:15 UTC; Security Affairs cites ACN Italy exploitation reporting).",
+    "2026-12-17 12:07 UTC: AEGIS event 48f7b03efe5f, first public exploit reference for CVE-2024-38474 (GitHub d13-l1t3/cve-2024-38474; unvetted, not reviewed).",
+    "2026-12-17 12:07 UTC: AEGIS event 40d668037db9, first public exploit reference for httpd CVE-2025-23048 (GitHub absholi7ly/CVE-2025-23048-POC; unvetted, not reviewed).",
+    "2026-12-17 12:07 UTC: AEGIS event ef95c42fe622, EPSS jump for Node.js CVE-2025-27210 to 0.14411 (96.8th percentile, EPSS file 2026-12-16).",
+    "Since the 2026-12-16 briefing (ABB MES WebUI / Node.js Brotli CVE-2026-111497 and Tomcat/Node.js EPSS rises): no change to those items was recorded in this digest."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2024-38474: CVSS 3.1 9.8 (nvd@nist.gov; AEGIS record lastModified 2026-12-16 21:19 UTC); Apache rates it important. CVE-2023-45648: CVSS 3.1 5.3 (nvd@nist.gov; AEGIS lastModified 2026-12-16 21:19 UTC); Apache rates it important."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network, no authentication. CVE-2024-38474 depends on RewriteRules that capture and substitute unsafely; CVE-2023-45648 matters when Tomcat sits behind a reverse proxy."
+    ],
+    [
+      "Potential impact",
+      "CVE-2024-38474: script execution in directories permitted by configuration but not URL-reachable, or disclosure of CGI script source (Apache). CVE-2023-45648: HTTP request smuggling, which can bypass proxy access controls or poison responses (Apache describes smuggling; downstream effects are general knowledge)."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV listing confirms exploitation of both (2026-12-16). Security Affairs reports ACN Italy linked Tomcat exploitation to automated campaigns using AI red-team frameworks (secondary; ACN bulletin not opened). AEGIS shows ENISA EUVD exploited flags dated 2026-11-23 for both. No details for httpd."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any specific organisation. KEV confirms exploitation, not compromise of a given asset."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2024-38474: one GitHub repo (d13-l1t3/cve-2024-38474) listed 2026-12-17, unvetted. CVE-2023-45648: none in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: both added 2026-12-16, federal due date 2026-12-19 (AEGIS KEV data; corroborated by Security Affairs; CISA alert page could not be opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2024-38474: 0.02456, 85.2nd percentile. CVE-2023-45648: 0.05883, 93.5th percentile (AEGIS EPSS file 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "httpd: upgrade to 2.4.60 or later (Apache); some unsafe RewriteRules then fail unless flag UnsafeAllow3F is set. Tomcat: Apache lists 11.0.0-M12, 10.1.14, 9.0.81, 8.5.94 as fixed, but also lists 9.0.81 as last affected (see limitations). Priority: emergency."
+    ],
+    [
+      "httpd CVE-2025-23048",
+      "Apache: moderate; mod_ssl with multiple vhosts each trusting different client CAs, and SSLStrictSNIVHostCheck off, lets a client trusted on one vhost reach another via TLS 1.3 resumption; 2.4.35-2.4.63 affected; fixed version not stated by the vendor announcement. AEGIS CNA CVSS 9.1; EPSS 0.01077, 66.7th pct. Not on KEV; no exploitation reported."
+    ],
+    [
+      "Node.js CVE-2025-27210",
+      "Node.js: high; incomplete fix for CVE-2025-23084, Windows device names (CON, PRN, AUX) bypass path traversal protection in path.normalize/path.join; Windows only. July 15 2025 security releases v20.19.4, v22.17.1, v24.4.1. AEGIS CNA CVSS 7.5; EPSS 0.14411, 96.8th pct; PoCs: Exploit-DB 52369 and 2 GitHub repos (unvetted). No exploitation reported."
+    ]
+  ],
+  "affected": [
+    [
+      "Apache HTTP Server 2.4.0 through 2.4.59 using mod_rewrite with unsafe capture/substitution rules",
+      "Script execution or CGI source disclosure on internet-facing web servers"
+    ],
+    [
+      "Apache Tomcat 11.0.0-M1 to M11, 10.1.0-M1 to 10.1.13, 9.0.0-M1 to 9.0.81, 8.5.0 to 8.5.93 behind a reverse proxy",
+      "Request smuggling past proxy controls"
+    ],
+    [
+      "Apache HTTP Server 2.4.35 to 2.4.63 with mod_ssl per-vhost client-certificate trust",
+      "Client-certificate access control bypass between virtual hosts"
+    ],
+    [
+      "Node.js 20.x, 22.x, 24.x on Windows before the July 2025 security releases",
+      "Path traversal in applications that build file paths with path.join"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory Apache HTTP Server (including vendor-bundled and distro builds) and upgrade to 2.4.60 or later; prioritise internet-facing servers using mod_rewrite. Test RewriteRules that may need UnsafeAllow3F.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Upgrade Apache Tomcat to the current release of each branch (at least 11.0.0-M12, 10.1.14, 8.5.94; on 9.0 use a release later than 9.0.81 to avoid the advisory ambiguity). Replace EOL 8.5 installs.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P2",
+      "Review web and proxy logs for requests targeting rewritten paths, CGI source retrieval, and malformed chunked trailers since late November 2026.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Upgrade httpd to a current 2.4.x release, or enable SSLStrictSNIVHostCheck on vhosts relying on distinct client-certificate CAs (CVE-2025-23048).",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Confirm Node.js on Windows hosts is on v20.19.4, v22.17.1, v24.4.1 or later supported releases.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Apache announcements unchanged: CVE-2024-38474 on 2024-07-01; CVE-2023-45648 on 2023-10-10; neither states exploitation"
+    ],
+    [
+      "Release date",
+      "Fixes released 2024-07-01 (httpd 2.4.60) and 2023-10-10 (Tomcat)"
+    ],
+    [
+      "New CVEs",
+      "None in this digest"
+    ],
+    [
+      "Affected-version changes",
+      "None observed; Tomcat 9.0.81 listed as both affected and fixed by Apache"
+    ],
+    [
+      "CVSS changes",
+      "None observed; NVD records under analysis (AEGIS lastModified 2026-12-16)"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV 2026-12-16 for both; ACN Italy Tomcat reporting cited by Security Affairs; EUVD flags 2026-11-23 (AEGIS)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2024-38474 and CVE-2023-45648 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA alert page, the Apache httpd security page and the Tomcat lists.apache.org thread could not be opened; vendor details come from Apache's own oss-security announcements on openwall, and KEV dates from AEGIS data corroborated by Security Affairs. The ACN Italy bulletin and EUVD pages were not read; the Tomcat exploitation attribution is secondary. Apache's Tomcat text lists 9.0.81 as both last affected and fixed. PoC repositories were not reviewed.",
+  "judgment": "Confirmed: CISA lists CVE-2024-38474 and CVE-2023-45648 as exploited with a 2026-12-19 federal due date, and vendor fixes have existed since 2024 and 2023. Reported but unverified: ACN Italy linking Tomcat exploitation to automated AI-assisted campaigns. Not reported as exploited: httpd CVE-2025-23048 and Node.js CVE-2025-27210, which only gained PoC or EPSS signals. Treat unpatched Apache httpd and Tomcat as an emergency.",
+  "sources": [
+    {
+      "title": "Apache HTTP Server announcement: CVE-2024-38474 mod_rewrite substitution encoding (oss-security, 2024-07-01)",
+      "url": "https://openwall.com/lists/oss-security/2024/07/01/7"
+    },
+    {
+      "title": "Apache Tomcat announcement: CVE-2023-45648 trailer header parsing (oss-security, 2023-10-10)",
+      "url": "https://www.openwall.com/lists/oss-security/2023/10/10/10"
+    },
+    {
+      "title": "Apache HTTP Server announcement: CVE-2025-23048 mod_ssl TLS 1.3 access control bypass (oss-security, 2025-07-10)",
+      "url": "https://openwall.com/lists/oss-security/2025/07/10/8"
+    },
+    {
+      "title": "Node.js July 2025 security releases",
+      "url": "https://nodejs.org/en/blog/vulnerability/july-2025-security-releases"
+    },
+    {
+      "title": "Security Affairs: U.S. CISA adds a record-breaking 22 vulnerabilities to its KEV catalog (2026-12-17)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Cyber Security News: CISA warns hackers are actively exploiting 22 security flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2024-38474",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2024-38474"
+    },
+    {
+      "title": "AEGIS validate: CVE-2023-45648",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2023-45648"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-23048",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-23048"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-27210",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-27210"
+    }
+  ],
+  "alertIds": [
+    "1e5cd9ced34f",
+    "657a4565ab9e",
+    "48f7b03efe5f",
+    "40d668037db9",
+    "ef95c42fe622"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

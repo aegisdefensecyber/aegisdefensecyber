@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "EMERGENCY",
+  "title": "CISA adds Argo CD unauthenticated settings exposure CVE-2024-37152 to KEV, due 2026-12-19 - Threat Intelligence Update",
+  "headline": "CISA added Argo CD CVE-2024-37152 to KEV on 2026-12-16 with a federal due date of 2026-12-19. The flaw lets unauthenticated users read the /api/v1/settings endpoint; Argo CD rates it Moderate (CVSS 5.3) and fixed it in 2.11.3, 2.10.12 and 2.9.17 in June 2024.",
+  "summary": "Argo CD advisory GHSA-87p9-x75h-p4j2 (2024-06-06) says the /api/v1/settings endpoint was reachable without authentication, leaking configuration data; all sensitive settings are hidden except passwordPattern. It is fixed in 2.11.3, 2.10.12 and 2.9.17. The direct impact is information disclosure that can aid reconnaissance against the GitOps control plane, but CISA now lists it as exploited, with a three-day federal deadline. No attacker, campaign or technical exploitation detail has been published (Security Affairs). AEGIS carries the NVD score of 7.5 (high confidentiality impact), higher than the vendor's 5.3. Any Argo CD 2.9 to 2.11 instance still running is also likely missing many later fixes.",
+  "changes": [
+    "2026-12-16: CISA KEV added Argo CD CVE-2024-37152, federal due date 2026-12-19 (AEGIS event dc0948c20837 at 2026-12-17 00:15 UTC; corroborated by Security Affairs and Cyber Security News on 2026-12-17).",
+    "AEGIS shows an ENISA EUVD exploited flag for CVE-2024-37152 dated 2026-11-23 (EUVD page not read).",
+    "Previous briefing (2026-12-13) covered coverage-change PoC/EPSS alerts for ingress-nginx CVE-2025-1974, Jenkins and newer Argo CD 3.x flaws; no new events for those in this digest."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2024-37152: vendor (GHSA) CVSS 3.1 5.3 Moderate, C:L; AEGIS carries NVD CVSS 3.1 7.5, C:H (nvd@nist.gov; AEGIS record lastModified 2026-12-16 21:19 UTC)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, no user interaction; HTTP GET to /api/v1/settings on the Argo CD API server."
+    ],
+    [
+      "Potential impact",
+      "Disclosure of Argo CD configuration (vendor: deployment settings, security configuration, internal network information); sensitive settings hidden except passwordPattern. Useful for reconnaissance; no direct code execution."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploitation confirmed by CISA KEV listing (2026-12-16); no public technical detail or attribution (Security Affairs). EUVD exploited flag 2026-11-23 per AEGIS."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any organisation. KEV confirms exploitation, not compromise of a given asset."
+    ],
+    [
+      "Public PoC / exploit",
+      "None in AEGIS data; exploitation is a single unauthenticated request, so no special tooling is needed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-16, federal due date 2026-12-19 (AEGIS KEV data; corroborated by Security Affairs; CISA alert page could not be opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.02348, 84.5th percentile (AEGIS EPSS file 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 2.11.3, 2.10.12, 2.9.17 (GHSA-87p9-x75h-p4j2); no workaround listed. Fix commit 256d901 (AEGIS). Priority: emergency by KEV deadline, though technical impact is limited."
+    ]
+  ],
+  "affected": [
+    [
+      "Argo CD 2.9.3 up to 2.9.17, 2.10.0 up to 2.10.12, 2.11.0 up to 2.11.3 (AEGIS CPE ranges; vendor lists v2.9.3+6eba5be as affected)",
+      "Unauthenticated disclosure of GitOps control-plane configuration aiding further attacks on Kubernetes clusters"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Find all Argo CD instances (including vendor-bundled ones) and upgrade to a currently supported release, at minimum 2.11.3, 2.10.12 or 2.9.17.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Remove internet exposure of the Argo CD API server and UI; require SSO and network restrictions in front of it.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Review API server access logs for unauthenticated requests to /api/v1/settings and follow-on login attempts; rotate admin and SSO client credentials if suspicious access is found.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-87p9-x75h-p4j2 published 2024-06-06; no exploitation statement"
+    ],
+    [
+      "Release date",
+      "Fixes released June 2024 (2.11.3, 2.10.12, 2.9.17)"
+    ],
+    [
+      "New CVEs",
+      "None in this digest"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed; vendor 5.3 vs NVD 7.5 discrepancy persists"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV listing 2026-12-16 with no public detail; EUVD flag 2026-11-23 (AEGIS)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2024-37152 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA alert page could not be opened; KEV dates come from AEGIS data corroborated by Security Affairs and Cyber Security News. No source explains how CVE-2024-37152 was exploited. EUVD pages were not read. The vendor's affected-version field is ambiguous (v2.9.3+6eba5be); affected ranges here use AEGIS CPE data.",
+  "judgment": "Confirmed: CISA lists CVE-2024-37152 as exploited with a 2026-12-19 federal due date, and Argo CD fixed it in June 2024. The flaw itself only exposes configuration, so its main risk is reconnaissance against an exposed GitOps control plane. No exploitation detail or attribution is public. Patch and remove internet exposure now.",
+  "sources": [
+    {
+      "title": "Argo CD advisory GHSA-87p9-x75h-p4j2 (CVE-2024-37152)",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+    },
+    {
+      "title": "Security Affairs: U.S. CISA adds a record-breaking 22 vulnerabilities to its KEV catalog (2026-12-17)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Cyber Security News: CISA warns hackers are actively exploiting 22 security flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2024-37152",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2024-37152"
+    }
+  ],
+  "alertIds": [
+    "dc0948c20837"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "Samba AD DC WINS hook RCE CVE-2025-10230: public PoCs, EPSS 43.8%; Red Hat says RHEL not affected - Threat Intelligence Update",
+  "headline": "AEGIS listed public PoC references for Samba CVE-2025-10230 (unauthenticated root-level command injection, CVSS 10.0) and its EPSS rose to 43.8% (98.8th percentile). Only Samba AD domain controllers with WINS support and a wins hook set are exposed; Red Hat says RHEL Samba packages are not affected. Fixed in Samba 4.23.2, 4.22.5 and 4.21.9.",
+  "summary": "Samba's advisory says that on an Active Directory domain controller with wins support enabled and a wins hook configured, a remote unauthenticated client can register a NetBIOS name containing shell metacharacters that is passed to a shell; all versions since 4.0 are affected and 4.23.2, 4.22.5 and 4.21.9 fix it. WINS support is off by default. Red Hat rates it Critical but says Samba on RHEL 6 to 10 is not affected because Red Hat does not ship AD DC functionality, so the AEGIS label 'Red Hat Enterprise Linux 10' overstates RHEL exposure; Debian and other distributions that ship the AD DC do need the update. Three GitHub PoC repositories (oldest updated 2025-10-19) were first listed by AEGIS today; they are unvetted. No exploitation is reported and it is not on KEV. Other alerts: GNOME Yelp CVE-2025-3155 (file exfiltration via a malicious help document, user interaction required) reached EPSS 14.8%; Red Hat fixed it in RHEL 8 and 9 in 2025. Netty HTTP/2 CVE-2026-93567 (Host header used as CONNECT authority, egress-policy bypass) in Red Hat Build of Apache Camel reached EPSS 3.7%; Netty 4.1.138 and 4.2.18 fix it.",
+  "changes": [
+    "2026-12-17 12:07 UTC: AEGIS event fc5108fc2d10, first public PoC listing for CVE-2025-10230 (repos dptsec, nehkark, marcostolosa; updated 2025-10-19 to 2025-11-26, so not new code).",
+    "2026-12-17 00:15 UTC: AEGIS event 9b5fd74edaf9, EPSS for CVE-2025-10230 rose to 0.4383 (98.8th percentile, EPSS 2026-12-16).",
+    "2026-12-17 12:07 UTC: AEGIS event 388d2d20230d, EPSS for Yelp CVE-2025-3155 at 0.14803 (96.8th percentile, EPSS 2026-12-16); the 2026-12-13 briefing listed it among top-10% EPSS alerts.",
+    "2026-12-17 00:15 UTC: AEGIS event aa9ca987bd87, EPSS for Netty CVE-2026-93567 (Red Hat Build of Apache Camel) at 3.7%, top 10% (EPSS 2026-12-16).",
+    "None of these CVEs appeared in the previous Linux briefing (2026-12-16, Keycloak CVE-2026-127227)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-10230: CVSS 3.1 10.0 (CVE List record CNA via AEGIS; AEGIS record has no lastModified, published 2025-11-07). Samba and Red Hat (Critical) both give 10.0."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via WINS name registration packets; only on Samba AD DCs with 'wins support = yes' and a 'wins hook' set (Samba advisory). Member and standalone servers are not vulnerable."
+    ],
+    [
+      "Potential impact",
+      "Remote command execution as the Samba process on a domain controller, i.e. likely domain compromise (AEGIS assessment)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; Samba and Red Hat make no exploitation statement; no reports found."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit references (unvetted): GitHub dptsec/CVE-2025-10230, nehkark/CVE-2025-10230, marcostolosa/CVE-2025-10230 (AEGIS). Not reviewed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2025-10230: 0.4383, 98.8th percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Samba 4.23.2, 4.22.5, 4.21.9 or patches; Debian bookworm 2:4.17.12+dfsg-0+deb12u3 (AEGIS Debian feed). Workaround: unset wins hook or set wins support = no. RHEL: not affected (Red Hat). Priority: high for AD DCs with WINS."
+    ],
+    [
+      "Yelp CVE-2025-3155",
+      "CVSS 3.1 7.4, Red Hat Important; needs a user to open a malicious help document. Fixed RHEL 8 RHSA-2025:7569, RHEL 9 RHSA-2025:7430 (plus EUS/AUS errata); RHEL 7 and RHEL 9 yelp-xsl listed Affected. EPSS 0.14803, 96.8th pct (2026-12-16). No PoC or exploitation known."
+    ],
+    [
+      "Netty CVE-2026-93567",
+      "CVSS 3.1 7.5 (Red Hat CNA, AEGIS lastModified 2026-12-15); Host header becomes HTTP/2 CONNECT authority, bypassing tunnel allow-lists. Fixed in netty-codec-http2 4.1.138 and 4.2.18 (GitLab advisory); Red Hat says addressed in JBoss EAP 8.1 (RHSA-2026:95221). EPSS 3.7%. No PoC or exploitation known."
+    ]
+  ],
+  "affected": [
+    [
+      "Samba Active Directory domain controllers with WINS support and a wins hook (Samba 4.0 and later before 4.21.9/4.22.5/4.23.2)",
+      "Unauthenticated remote code execution on a domain controller"
+    ],
+    [
+      "RHEL 7 and RHEL 9 desktop systems with unpatched Yelp / yelp-xsl (Red Hat package state)",
+      "Exfiltration of user files via a malicious help document"
+    ],
+    [
+      "Java applications using Netty HTTP/2 to convert HTTP/1 CONNECT (e.g. Red Hat Build of Apache Camel, JBoss EAP 8.1)",
+      "Bypass of egress or tunnel allow-list policy"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Find Samba AD DCs with wins support = yes and a wins hook; upgrade to 4.23.2, 4.22.5 or 4.21.9 (or distro fix) or disable the hook / WINS.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Block NetBIOS name service (UDP 137) to domain controllers from untrusted networks.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Confirm Yelp errata RHSA-2025:7569 / RHSA-2025:7430 are applied on RHEL 8/9 desktops.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Update Netty to 4.1.138 / 4.2.18 or apply vendor errata in Camel and EAP builds that proxy CONNECT.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Samba CVE-2025-10230 advisory unchanged; Red Hat CVE page still 'not affected'"
+    ],
+    [
+      "Release date",
+      "Samba advisory page is undated; fixes are in 4.23.2, 4.22.5 and 4.21.9 (already released)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "Red Hat lists RHEL as not affected, unlike the AEGIS product label"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None for any of the three CVEs"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "Red Hat CVE pages for CVE-2025-3155 and CVE-2026-93567 and the Netty GitHub advisory could not be opened; Red Hat data came from its security-data JSON and Bugzilla, Netty fixed versions from the GitLab advisory database. The Samba advisory page has no date. PoC repositories were not reviewed. The AEGIS product label for CVE-2025-10230 (RHEL 10) conflicts with Red Hat's not-affected statement.",
+  "judgment": "Confirmed: CVE-2025-10230 is a critical unauthenticated RCE with vendor fixes, but only in a non-default AD DC plus WINS configuration, and RHEL is not affected per Red Hat. Reported: unvetted public PoCs and a high EPSS score; no exploitation evidence. The Yelp and Netty alerts are EPSS movements only and fixes exist.",
+  "sources": [
+    {
+      "title": "Samba security advisory CVE-2025-10230",
+      "url": "https://devel.samba.org/samba/security/CVE-2025-10230.html"
+    },
+    {
+      "title": "Red Hat CVE page CVE-2025-10230",
+      "url": "https://access.redhat.com/security/cve/CVE-2025-10230"
+    },
+    {
+      "title": "Debian security tracker CVE-2025-10230",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2025-10230"
+    },
+    {
+      "title": "Red Hat security data CVE-2025-3155 (JSON)",
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2025-3155.json"
+    },
+    {
+      "title": "Red Hat Bugzilla 2536955: CVE-2026-93567 netty-codec-http2",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2536955"
+    },
+    {
+      "title": "GitLab advisory database: CVE-2026-93567 io.netty/netty-codec-http2",
+      "url": "https://advisories.gitlab.com/maven/io.netty/netty-codec-http2/CVE-2026-93567/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-10230",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-10230"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-3155",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-3155"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-93567",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-93567"
+    }
+  ],
+  "alertIds": [
+    "fc5108fc2d10",
+    "388d2d20230d",
+    "9b5fd74edaf9",
+    "aa9ca987bd87"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

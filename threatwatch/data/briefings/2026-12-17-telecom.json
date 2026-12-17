@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "telecom",
+  "watchName": "Telecom & service-provider equipment",
+  "priority": "HIGH",
+  "title": "ADTRAN/SmartRG SmartOS unauthenticated root command injection CVE-2026-132152: EPSS 4.6%, vendor fix not confirmed - Threat Intelligence Update",
+  "headline": "EPSS for ADTRAN SmartOS CVE-2026-132152 (unauthenticated root command injection in the orangerpcd login method, CVSS 9.8) rose to 4.6% (92nd percentile). CERT/CC VU#690630 disclosed it with nine other SmartOS flaws on 2026-12-15; the researcher's repository includes PoC scripts. Reporting says ADTRAN recommends SmartOS 26.11.4.1; end-of-life SRG units may get no fix.",
+  "summary": "CVE-2026-132152 (CERT/CC CNA, published 2026-12-08) affects SmartOS 26.6.7.1 and earlier on ADTRAN and SmartRG residential gateways: unsanitised parameters to the login JSON-RPC method of the orangerpcd WebSocket server reach a system() call, letting an unauthenticated attacker run commands as root. RuntimeWire reports the default firewall blocks WAN and guest access, so the management interface is typically reachable from the LAN; devices with remote management exposed would be at higher risk (AEGIS assessment). CERT/CC VU#690630 (2026-12-15) lists ten SmartOS CVEs, including unauthenticated file read (CVE-2026-132184), weak default Wi-Fi keys (CVE-2026-132188) and a hard-coded firmware key (CVE-2026-132191). RuntimeWire reports ADTRAN recommends SmartOS 26.11.4.1 and that end-of-life SmartRG SRG-series devices may not be updated; the ADTRAN advisory was not found. The CVE record references PoC scripts in the researcher's GitHub repository (unvetted; AEGIS lists no PoC). CISA ADP SSVC marks exploitation 'poc' and automatable 'yes'. No in-the-wild exploitation or KEV listing is known. This is the first AEGIS telecom briefing.",
+  "changes": [
+    "2026-12-17 00:15 UTC: AEGIS event c9cd7dfab863, EPSS for CVE-2026-132152 rose to 0.04595 (92.1st percentile, EPSS 2026-12-16).",
+    "2026-12-15: CERT/CC published VU#690630 covering ten SmartOS CVEs (AEGIS vendor-advisory feed 15:13 UTC; RuntimeWire report same day); CVE record and NVD last modified (NVD status Deferred).",
+    "2026-12-08: CVE-2026-132152 published (CERT/CC CNA).",
+    "First telecom briefing: no previous briefing exists for this watch."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-132152: CVSS 3.1 9.8 Critical (CISA ADP Vulnrichment via AEGIS record, lastModified 2026-12-15). CWE-78."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via the orangerpcd JSON-RPC-over-WebSocket login method; management interface typically LAN-side by default (RuntimeWire)."
+    ],
+    [
+      "Potential impact",
+      "Root command execution on the gateway: traffic interception, persistence and use of the router as a pivot or botnet node (AEGIS assessment)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit reference (unvetted): rileytheriault/smartos-vulnerabilities poc-scripts/CVE-2026-132152, referenced by the CVE record (via OpenCVE). AEGIS PoC count is 0, so AEGIS has not yet indexed it. CISA ADP SSVC: exploitation 'poc', automatable 'yes'."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.04595, 92.1st percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "ADTRAN advisory not found or read; RuntimeWire reports ADTRAN recommends SmartOS 26.11.4.1 for supported devices. Vendor-confirmed fixed version not stated. EOL SRG-series may get no update. Priority: high for ISPs."
+    ],
+    [
+      "Other VU#690630 CVEs",
+      "CVE-2026-132184 unauthenticated file read; 132183 info disclosure; 132179 authenticated file write; 132186 and 132187 DoS; 132189 authenticated root via clish tcl; 132190 path traversal; 132188 predictable default Wi-Fi PSK; 132191 weak hard-coded firmware key (RuntimeWire summary of CERT/CC)."
+    ]
+  ],
+  "affected": [
+    [
+      "ADTRAN and SmartRG residential gateways running SmartOS 26.6.7.1 and earlier (no model list published per RuntimeWire)",
+      "Root compromise of customer premises equipment"
+    ],
+    [
+      "Internet service providers deploying these gateways, especially end-of-life SmartRG SRG-series units",
+      "Unpatchable fleet exposure and subscriber network compromise"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "ISPs: identify SmartOS gateways and versions; confirm with ADTRAN the fixed release (reported as 26.11.4.1) and push it to supported devices.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Ensure remote (WAN) management and the orangerpcd WebSocket service are not internet-reachable.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Plan replacement of end-of-life SRG-series units that cannot be updated; change default Wi-Fi keys derived from MAC and serial.",
+      "Within 30 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CERT/CC VU#690630 published 2026-12-15 (not opened this run); ADTRAN advisory not located"
+    ],
+    [
+      "Release date",
+      "Fixed release 26.11.4.1 reported; release date not stated"
+    ],
+    [
+      "New CVEs",
+      "Ten SmartOS CVEs disclosed together"
+    ],
+    [
+      "Affected-version changes",
+      "No model list published"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "None; PoC scripts public per CVE references"
+    ],
+    [
+      "KEV additions",
+      "None"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CERT/CC note VU#690630 could not be opened and no ADTRAN advisory was found, so the fixed version (26.11.4.1) comes from RuntimeWire and is not vendor-verified. Affected models are not published. PoC scripts were not reviewed. CVE details come from the AEGIS record and OpenCVE.",
+  "judgment": "Confirmed: an unauthenticated root command injection in SmartOS 26.6.7.1 and earlier, publicly disclosed by CERT/CC with PoC scripts referenced in the CVE record. Reported but not vendor-verified: the fix in 26.11.4.1 and lack of updates for EOL units. Not confirmed: any exploitation. ISPs should patch and restrict management access promptly, as router flaws with public PoCs are often exploited quickly.",
+  "sources": [
+    {
+      "title": "CERT/CC VU#690630: Multiple vulnerabilities in SmartOS affecting ADTRAN and SmartRG routers (not opened this run)",
+      "url": "https://kb.cert.org/vuls/id/690630"
+    },
+    {
+      "title": "RuntimeWire: CERT/CC discloses SmartOS router vulnerabilities (2026-12-15)",
+      "url": "https://runtimewire.com/article/cert-cc-discloses-smartos-router-vulnerabilities"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-132152",
+      "url": "https://app.opencve.io/cve/CVE-2026-132152"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-132152",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-132152"
+    }
+  ],
+  "alertIds": [
+    "c9cd7dfab863"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:44Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

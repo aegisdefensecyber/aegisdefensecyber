@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "EMERGENCY",
+  "title": "Windows HTTP.sys IIS2Bleed CVE-2026-145705 now exploited and on CISA KEV, due 2026-12-19 - Threat Intelligence Update",
+  "headline": "Microsoft revised its advisory on 2026-12-16 to say it has reliable evidence that HTTP.sys out-of-bounds read CVE-2026-145705 (IIS2Bleed) is being exploited, and CISA added it to KEV the same day with a federal due date of 2026-12-19. Patch every IIS/HTTP.sys server with the December 2026 cumulative update now.",
+  "summary": "CVE-2026-145705 is an unauthenticated network out-of-bounds read in the Windows HTTP.sys driver (CVSS 3.1 7.5, Microsoft), patched on 2026-12-08. On 2026-12-11 AEGIS briefed it as not exploited; researchers had shown it can leak IIS memory including ASP.NET machine keys and be chained to code execution. SecurityWeek (2026-12-17) reports Microsoft's revised advisory: as of 2026-12-16 Microsoft has reliable evidence of exploitation; CISA KEV listed it on 2026-12-16 with a 2026-12-19 due date. Earlier secondary reports cite probing from 2026-12-11 (ConnectWise), a Health-ISAC member report of exploitation (2026-12-11) and an Etherscan statement (2026-12-14) that some servers were hit; none are independently verified. AEGIS EPSS is now 0.76908 (99.56th percentile, 2026-12-16), up from 0.109 on 2026-12-10. Separately, a first public exploit reference appeared for critical .NET/MsQuic use-after-free CVE-2026-135352 (CVSS 9.8, patched 2026-12-08); it is a new, unvetted GitHub repository and no exploitation is reported.",
+  "changes": [
+    "2026-12-16: Microsoft revised the CVE-2026-145705 advisory to state it has reliable evidence of exploitation (as reported by SecurityWeek and Windows Forum on 2026-12-17; MSRC page not opened this run). At release on 2026-12-08 it was rated Exploitation Less Likely.",
+    "2026-12-16: CISA added CVE-2026-145705 to KEV, federal due date 2026-12-19 (AEGIS event e1db06012e05 at 2026-12-17 00:15 UTC; AEGIS KEV data; corroborated by Cybersecurity News and SecurityWeek, 2026-12-17).",
+    "2026-12-17 00:15 UTC: AEGIS event 70bb6e105a21, public exploit references for CVE-2026-145705 (AEGIS counts 16 GitHub repositories, e.g. YOLOP0wn/iis2bleed-exploit, caveeroo/IIS2BLEED; unvetted). Several were already noted in the 2026-12-11 briefing.",
+    "2026-12-16: AEGIS EPSS for CVE-2026-145705 rose to 0.76908 (99.56th percentile) from 0.109 (96.0th, 2026-12-10). AEGIS record lastModified 2026-12-16 22:22 (NVD Undergoing Analysis).",
+    "2026-12-17 12:07 UTC: AEGIS event 9072947f5314, first public exploit reference for .NET/MsQuic CVE-2026-135352 (GitHub Fland0ru/CVE-2026-135352-Exploit, 0 stars, updated 2026-12-17; unvetted, not reviewed)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-145705: CVSS 3.1 7.5 High, AV:N/AC:L/PR:N/UI:N/C:H/I:N/A:N, CWE-125 (Microsoft CNA; AEGIS record lastModified 2026-12-16). Microsoft severity Important; researchers rate the IIS chain about 9.8 (Armis/ServiceNow report, 2026-12-09)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, no user interaction; HTTP/2 or HTTP/3 requests to HTTP.sys, the kernel driver behind IIS and other Windows HTTP listeners (secondary: Armis, SecurityWeek)."
+    ],
+    [
+      "Potential impact",
+      "Disclosure of server memory; researchers showed theft of ASP.NET machine keys leading to code execution on IIS, and a crash condition (secondary reporting, 2026-12-09 to 2026-12-17). Microsoft classifies it as information disclosure."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft: reliable evidence of exploitation as of 2026-12-16 (via SecurityWeek and Windows Forum). Reported, unverified: probing from 2026-12-11 (ConnectWise), Health-ISAC member report 2026-12-11, Etherscan statement 2026-12-14."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by Microsoft and CISA KEV; no victim counts published. Etherscan's statement that some servers were exploited is secondhand. AEGIS cannot confirm compromise of any specific organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: AEGIS lists 16 GitHub repositories (exploits and a scanner), unvetted and not reviewed; researchers published technical details and a demo on 2026-12-08 (SecurityWeek)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-16, federal due date 2026-12-19, ransomware use unknown (AEGIS KEV data; CISA alert page not opened; corroborated by Cybersecurity News and SecurityWeek). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-145705: 0.76908, 99.56th percentile (AEGIS EPSS 2026-12-16). CVE-2026-135352: 0.02461, 85.2nd percentile (2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "December 2026 cumulative updates (2026-12-08). CVE record (Microsoft CNA, via OpenCVE) fixed builds include Server 2019 10.0.17763.9623, Server 2022 10.0.20348.6016, Server 2025 10.0.26100.34029, Win11 24H2 10.0.26100.10248. KBs per Armis: KB5133464 (2022), KB5134640 (2019), KB5134635 (2025). Priority: emergency."
+    ],
+    [
+      ".NET / MsQuic CVE-2026-135352",
+      "Use-after-free in Microsoft QUIC, unauthenticated network RCE, CVSS 3.1 9.8 with E:U (Microsoft; AEGIS lastModified 2026-12-10). Windows only. Fixed in .NET 10.0.16 and 11.0.1 (Microsoft GHSA-xgmw-vgg5-rr4v via Corgea mirror), plus Windows and Visual Studio builds in the CVE record. Not on KEV; no exploitation reported; one unvetted GitHub exploit reference."
+    ]
+  ],
+  "affected": [
+    [
+      "Windows Server 2019, 2022, 2025 running IIS or other HTTP.sys listeners, internet-facing in particular",
+      "Unauthenticated memory disclosure; theft of ASP.NET machine keys enabling follow-on code execution and persistence"
+    ],
+    [
+      "Windows 10 1809/21H2/22H2 and Windows 11 24H2-26H2 exposing HTTP.sys services",
+      "Same memory disclosure where HTTP.sys listens on reachable interfaces"
+    ],
+    [
+      "Siemens Desigo CC and SENTRON Powermanager V8-V10 (IIS-based)",
+      "Building-management and power-monitoring servers exposed via IIS (Siemens SSA-774070, per AEGIS)"
+    ],
+    [
+      ".NET 10.0 before 10.0.16 and .NET 11.0.0 on Windows using QUIC/HTTP/3",
+      "Remote code execution in applications that accept QUIC connections (CVE-2026-135352)"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install the December 2026 Windows cumulative update on every server running IIS or HTTP.sys, internet-facing first, and reboot.",
+      "By 2026-12-19 (CISA KEV federal due date); AEGIS recommends within 24 hours for exposed servers"
+    ],
+    [
+      "P1",
+      "Where patching must wait, disable HTTP/2 and HTTP/3 in HTTP.sys (EnableHttp2Tls, EnableHttp2Cleartext, EnableHttp3 = 0, reboot) and restrict IIS to trusted networks; test for service impact first.",
+      "Immediately (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "On IIS servers unpatched after 2026-12-08, hunt for compromise and rotate ASP.NET machine keys and other secrets that may have been in server memory.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Update .NET 10 to 10.0.16 and .NET 11 to 11.0.1 on Windows; rebuild and redeploy self-contained applications.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Apply Siemens SSA-774070 guidance to Desigo CC and SENTRON Powermanager servers.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CVE-2026-145705 advisory revised 2026-12-16 with exploitation statement (secondary reporting; MSRC page not opened)"
+    ],
+    [
+      "Release date",
+      "Fixes shipped 2026-12-08 (December Patch Tuesday)"
+    ],
+    [
+      "New CVEs",
+      "None observed"
+    ],
+    [
+      "Affected-version changes",
+      "CVE-2026-135352 record added Windows 11 and Server 2025 Server Core on 2026-12-12 (OpenCVE history)"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "Microsoft exploitation statement 2026-12-16; no actor or victim counts published"
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-145705 added 2026-12-16, due 2026-12-19"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Patch Tuesday 2027-01-12 (second Tuesday)"
+    ]
+  ],
+  "limitations": "The MSRC advisories for CVE-2026-145705 and CVE-2026-135352 and the CISA 2026-12-16 alert could not be opened this run; Microsoft's exploitation statement is taken from SecurityWeek and Windows Forum, KEV dates from AEGIS KEV data plus news reports. Fixed builds come from the CVE record via OpenCVE; KB numbers from Armis (2026-12-09). The .NET advisory was read on a Corgea mirror. Etherscan, ConnectWise and Health-ISAC reports are unverified. PoC repositories were not reviewed.",
+  "judgment": "Confirmed: CVE-2026-145705 is exploited (Microsoft, 2026-12-16) and on CISA KEV with a 2026-12-19 due date, and fixes have existed since 2026-12-08. Reported but unverified: specific victims such as Etherscan and early probing. Treat unpatched IIS servers as an emergency and assume machine keys on long-exposed servers may be compromised. The .NET MsQuic flaw is critical but has no reported exploitation; patch on a normal urgent cycle.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-145705 HTTP.sys Information Disclosure (vendor advisory; not opened this run)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
+      "title": "SecurityWeek: Microsoft flags in-the-wild exploitation of IIS2Bleed vulnerability (2026-12-17)",
+      "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
+    },
+    {
+      "title": "Windows Forum: Microsoft confirms IIS2Bleed attacks after Less Likely rating (2026-12-17)",
+      "url": "https://windowsforum.com/news/microsoft-confirms-iis2bleed-attacks-after-less-likely-rating-cve-2026-145705.457357/"
+    },
+    {
+      "title": "CISA: Adds 22 known exploited vulnerabilities to catalog (2026-12-16; not opened this run)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Cybersecurity News: CISA warns hackers are exploiting 22 flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-145705 (CVE record affected builds and history)",
+      "url": "https://app.opencve.io/cve/CVE-2026-145705"
+    },
+    {
+      "title": "Armis via ServiceNow: NemesIIS and IIS2Bleed intelligence report (2026-12-09)",
+      "url": "https://www.servicenow.com/community/armis-blog/updated-nemesiis-cve-2026-142748-iis2bleed-cve-2026-145705/ba-p/3628979"
+    },
+    {
+      "title": "Feedly: CVE-2026-145705 (aggregated exploitation reports)",
+      "url": "https://feedly.com/cve/CVE-2026-145705"
+    },
+    {
+      "title": "Microsoft MSRC: CVE-2026-135352 Microsoft QUIC RCE (vendor advisory; not opened this run)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352"
+    },
+    {
+      "title": "Microsoft .NET advisory GHSA-xgmw-vgg5-rr4v for CVE-2026-135352 (Corgea mirror)",
+      "url": "https://corgea.com/advisories/vulnerabilities/GHSA-xgmw-vgg5-rr4v"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-135352",
+      "url": "https://app.opencve.io/cve/CVE-2026-135352"
+    },
+    {
+      "title": "Siemens SSA-774070: NemesIIS and iis2bleed in Siemens products (listed in AEGIS data; not opened this run)",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145705",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145705"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-135352",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-135352"
+    }
+  ],
+  "alertIds": [
+    "9072947f5314",
+    "e1db06012e05",
+    "70bb6e105a21"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

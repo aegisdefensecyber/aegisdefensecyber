@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "it-operations",
+  "watchName": "IT operations & observability",
+  "priority": "EMERGENCY",
+  "title": "CISA adds Grafana open redirect and XSS CVE-2025-4123 to KEV, due 2026-12-30 - Threat Intelligence Update",
+  "headline": "CISA added Grafana CVE-2025-4123 (client path traversal plus open redirect leading to XSS, and full-read SSRF with the Image Renderer plugin) to KEV on 2026-12-16, due 2026-12-30. Grafana rated it High (CVSS 7.6) and fixed it in May 2025; public exploit code has existed since 2025 and EPSS is 0.974.",
+  "summary": "Grafana's advisory (published 2025-05-21) says CVE-2025-4123 lets an attacker send a victim a link that redirects to a site hosting a malicious frontend plugin, running JavaScript in the victim's Grafana session; no editor rights are needed and it works with anonymous access. With the Grafana Image Renderer plugin installed, the open redirect gives a full-read SSRF. Grafana says the default Content-Security-Policy connect-src directive blocks the XSS. Fixed builds are 10.4.18, 11.2.9, 11.3.6, 11.4.4, 11.5.4, 11.6.1 and 12.0.0, each +security-01. CISA now lists it as exploited; no campaign detail is public. AEGIS lists an Exploit-DB entry and six GitHub repositories, and EPSS ranks it in the top 0.2% of CVEs.",
+  "changes": [
+    "2026-12-16: CISA KEV added Grafana CVE-2025-4123, federal due date 2026-12-30 (AEGIS event ad48fb51eebb at 2026-12-17 00:15 UTC; corroborated by Security Affairs and Cyber Security News on 2026-12-17).",
+    "AEGIS shows an ENISA EUVD exploited flag for CVE-2025-4123 dated 2026-11-23 (EUVD page not read).",
+    "Previous briefing (2026-12-13) covered PoC/EPSS alerts for Grafana Enterprise SCIM CVE-2025-41115 and Loki CVE-2026-42129; no new events for those in this digest."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-4123: Grafana CVSS 3.1 7.6 High (AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L); AEGIS carries NVD CVSS 3.1 6.1 Medium (nvd@nist.gov; AEGIS record lastModified 2026-12-16 21:19 UTC)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no privileges; requires a victim to follow a crafted link (user interaction). SSRF variant needs the Image Renderer plugin."
+    ],
+    [
+      "Potential impact",
+      "JavaScript execution in a Grafana user's session, which can expose the session and data source access; full-read SSRF to internal resources with Image Renderer (Grafana)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploitation confirmed by CISA KEV listing (2026-12-16); no public detail or attribution (Security Affairs). EUVD exploited flag 2026-11-23 per AEGIS."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any organisation. KEV confirms exploitation, not compromise of a given asset."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: Exploit-DB 52491 (SSRF via /render/public, marked unverified) and 6 GitHub repos, e.g. NightBloodZ/CVE-2025-4123 (AEGIS; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV: added 2026-12-16, federal due date 2026-12-30 (AEGIS KEV data; corroborated by Security Affairs; CISA alert page could not be opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.97396, 99.9th percentile (AEGIS EPSS file 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 10.4.18+security-01, 11.2.9+security-01, 11.3.6+security-01, 11.4.4+security-01, 11.5.4+security-01, 11.6.1+security-01, 12.0.0+security-01 or later (Grafana). Azure Linux grafana 10.2.6-25.azl4 (Microsoft, per AEGIS). Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Grafana OSS and Enterprise before the +security-01 fixed builds (AEGIS CPE: below 10.4.18; 11.2.x to 11.6.0)",
+      "Session hijack of Grafana users, exposing dashboards, data source access and credentials"
+    ],
+    [
+      "Grafana with the Image Renderer plugin installed",
+      "Full-read SSRF into internal networks and cloud metadata services"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade all Grafana instances (including vendor-bundled and container images) to a fixed +security-01 build or later release.",
+      "By 2026-12-30 (CISA KEV federal due date); recommended AEGIS target within 7 days"
+    ],
+    [
+      "P1",
+      "Until patched: keep the default CSP, disable anonymous access, remove internet exposure, and remove the Image Renderer plugin if not needed.",
+      "Within 48 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Review Grafana and proxy logs for redirect requests carrying encoded path traversal, unexpected plugin loads, and /render requests to external or internal hosts.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Grafana advisory published 2025-05-21; no exploitation statement"
+    ],
+    [
+      "Release date",
+      "Fixes released May 2025"
+    ],
+    [
+      "New CVEs",
+      "None in this digest"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed; vendor 7.6 vs NVD 6.1 discrepancy persists"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV listing 2026-12-16 with no public detail; EUVD flag 2026-11-23 (AEGIS)"
+    ],
+    [
+      "KEV additions",
+      "CVE-2025-4123 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA alert page could not be opened; KEV dates come from AEGIS data corroborated by Security Affairs and Cyber Security News. No source explains how CVE-2025-4123 was exploited. The Grafana advisory page was read from a stored copy dated 2026-10-27. EUVD pages, Exploit-DB and PoC repositories were not opened; PoC listings are AEGIS data.",
+  "judgment": "Confirmed: CISA lists CVE-2025-4123 as exploited with a 2026-12-30 federal due date, Grafana fixed it in May 2025, and public exploit code exists. No exploitation detail or attribution is public, and exploitation needs a victim to click a link unless the SSRF path is used. Patch exposed Grafana instances now.",
+  "sources": [
+    {
+      "title": "Grafana security advisory CVE-2025-4123",
+      "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
+    },
+    {
+      "title": "Security Affairs: U.S. CISA adds a record-breaking 22 vulnerabilities to its KEV catalog (2026-12-17)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Cyber Security News: CISA warns hackers are actively exploiting 22 security flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-4123",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-4123"
+    }
+  ],
+  "alertIds": [
+    "ad48fb51eebb"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

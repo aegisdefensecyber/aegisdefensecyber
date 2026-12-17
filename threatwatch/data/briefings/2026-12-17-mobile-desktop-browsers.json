@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "EMERGENCY",
+  "title": "CISA adds 2022 Apple kernel flaws and 2024 Chromium sandbox escape to KEV; fixes long available - Threat Intelligence Update",
+  "headline": "On 2026-12-16 CISA added Apple CVE-2022-26771 and CVE-2022-32793 (due 2026-12-19) and Chromium CVE-2024-3157 (due 2026-12-30) to KEV. All three were fixed in 2022 or 2024, so risk sits with devices and browsers that never updated. Other alerts are low-value EPSS rises and exploit references for patched Chrome and Firefox bugs, plus a Google MCP Toolbox scanner.",
+  "summary": "CISA's 2026-12-16 batch of 22 KEV additions includes three old browser and mobile flaws. Apple CVE-2022-26771 (IOSurfaceAccelerator memory corruption, kernel code execution by a malicious app) was fixed in iOS and iPadOS 15.5 in May 2022. Apple CVE-2022-32793 (GPU Drivers out-of-bounds writes, kernel memory disclosure) was fixed in macOS Monterey 12.5 in July 2022. Chromium CVE-2024-3157 (Compositing out-of-bounds write, sandbox escape after GPU process compromise) was fixed in Chrome 123.0.6312.122 in April 2024. Neither Apple nor Google states exploitation in the advisories read; CISA has not published the campaigns behind the listings, and no public reporting linking them to a campaign was found. Exploitation is confirmed by the KEV listing only. Also logged: EPSS rises for seven 2025 Chrome and Firefox bugs, exploit references for patched Chrome 158/159 bugs (Chromium issue-tracker entries) and Firefox CVE-2025-14321, and a detection-only scanner for Google MCP Toolbox CVE-2026-115487. None of these is reported as exploited.",
+  "changes": [
+    "2026-12-16: CISA KEV added CVE-2022-26771 and CVE-2022-32793 (Apple Multiple Products, due 2026-12-19) and CVE-2024-3157 (Google Chromium, due 2026-12-30). AEGIS events 4fbd12d7a83b, 5e28bdaf1491, f84b94ef27a9 at 2026-12-17 00:15 UTC; AEGIS KEV data; listing corroborated by Cybersecurity News (2026-12-17).",
+    "2026-12-17 00:15 UTC: AEGIS event dc0f5ddd9787, exploit reference for CVE-2024-3157: the NVD-tagged Chromium issue 331237485, not a standalone exploit.",
+    "2026-12-17 00:15 UTC: AEGIS events bc100303b4de, 0c34c689d4ea, bdf0317d1440, d16a8ee460cd, 7476b3c2bce3, 8c991acbceed: exploit references for Chrome CVE-2026-141800, -141803, -141806 (fixed in 158.0.8127.107) and CVE-2026-148106, -148114, -148121 (fixed in 159.0.8154.58). All are Chromium issue-tracker entries tagged Exploit by NVD.",
+    "2026-12-17 00:15 and 12:07 UTC: AEGIS events 5319762a3c6d, 7187682b0d1f, d4cc85ed14fa, 10f4ab38d72a, c18848ffed8e, 90639b7ec918, 3acb8eeb5724: EPSS rises for CVE-2025-0247 (Firefox) and Chrome CVE-2025-0291, -0434, -10891, -12036, -12428 and -2135. All patched in 2025.",
+    "2026-12-17 12:07 UTC: AEGIS event 653d706c452d, GitHub repository h3raklez/CVE-2025-14321 (Firefox WebRTC use-after-free, fixed in Firefox 146 and ESR 140.6). Unvetted and not reviewed.",
+    "2026-12-17 12:07 UTC: AEGIS event 135ac9f5b486, exploit reference for Google MCP Toolbox CVE-2026-115487 (published 2026-12-14). It is foxcornlab/mcp-toolbox-scanner, which describes itself as detection-only. Unvetted."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2022-26771: CVSS 3.1 7.8 (NVD; AEGIS lastModified 2026-12-16). CVE-2022-32793: 7.5 (NVD; AEGIS 2026-12-16). Its AV:N vector conflicts with Apple's 'an app may disclose kernel memory'. CVE-2024-3157: 9.6 (NVD; AEGIS 2026-12-16); Chromium severity High."
+    ],
+    [
+      "Attack vector / authentication",
+      "Apple CVEs: a malicious app on the device (local). Per Apple, an app must run on the device. CVE-2024-3157: remote, but needs an attacker who already controls the GPU process plus specific UI gestures, so it is a chain component (Google CVE text)."
+    ],
+    [
+      "Potential impact",
+      "CVE-2022-26771: kernel code execution on iPhone/iPad. CVE-2022-32793: kernel memory disclosure on Mac, usable to defeat protections in a chain. CVE-2024-3157: Chrome sandbox escape."
+    ],
+    [
+      "Exploitation attempts",
+      "Not described publicly. CISA gives no campaign detail in the sources read. Apple's HT213258 and Monterey 12.5 notes and Google's 2024-04-10 release note make no exploitation statement."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by the CISA KEV listing (2026-12-16) for all three. No victims or actors identified. Not a compromise of any specific organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Apple CVEs: none in AEGIS. CVE-2024-3157: Chromium issue reference only (AEGIS 2026-12-17). Chrome 158/159 CVEs: issue-tracker references only. Firefox CVE-2025-14321 and Chrome CVE-2025-10891 and -2135 have unvetted GitHub repositories."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2022-26771 and CVE-2022-32793 added 2026-12-16, due 2026-12-19. CVE-2024-3157 added 2026-12-16, due 2026-12-30. Ransomware use unknown (AEGIS KEV data; CISA alert not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS 2026-12-16: CVE-2022-26771 0.01104 (67.4th pct); CVE-2022-32793 0.0119 (69.5th); CVE-2024-3157 0.00857 (60.1st); CVE-2026-115487 0.00703 (55.0th)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2022-26771: iOS/iPadOS 15.5 (Apple HT213258); watchOS 8.6 and tvOS 15.5 per the Apple CVE text. CVE-2022-32793: macOS Monterey 12.5 (Apple); watchOS 8.7, tvOS 15.6 and iOS/iPadOS 15.6 per CVE text. CVE-2024-3157: Chrome 123.0.6312.122/.123 (Windows), .122/.123/.124 (Mac), .122 (Linux) (Google). Priority: verify no stragglers."
+    ],
+    [
+      "Low-value EPSS rises (7 CVEs)",
+      "AEGIS 2026-12-16: CVE-2025-0247 Firefox 0.10691 (96.0th); Chrome CVE-2025-0291 0.08126, -0434 0.05954, -10891 0.09421, -12036 0.0388, -12428 0.08365, -2135 0.06523 (90.7th-95.6th). All fixed in 2025 releases (Chrome 131-142, Firefox 134). None on KEV or reported exploited."
+    ],
+    [
+      "Chrome 158/159 exploit references (6 CVEs)",
+      "CVE-2026-141800/-141803/-141806 (CVSS 9.6, Chrome CNA; fixed in 158.0.8127.107, released 2026-12-01 per SmartScope) and CVE-2026-148106/-148114/-148121 (9.6; fixed in 159.0.8154.58). EPSS 0.004-0.007 (37th-55th pct). No exploitation statement reported."
+    ],
+    [
+      "Firefox CVE-2025-14321",
+      "Use-after-free in WebRTC Signaling, Mozilla impact High (MFSA 2025-94, 2025-12-09); fixed in Firefox 146 and ESR 140.6. CVSS 9.8 (CNA). EPSS 0.00634 (52.0th pct). New unvetted GitHub repository; no exploitation stated by Mozilla."
+    ],
+    [
+      "Google MCP Toolbox CVE-2026-115487",
+      "Missing authentication in genai-toolbox 0.26.0-1.14.0 when UseClientOAuth is disabled; lets an unauthenticated attacker run privileged tools against Google Cloud resources. CVSS 4.0 9.5 (Google CNA, AEGIS 2026-12-14). Fixed version not stated by the vendor in sources read. A secondary source infers 1.15.0 (PR 4254). Scanner only; no exploitation reported."
+    ]
+  ],
+  "affected": [
+    [
+      "iPhone and iPad on iOS/iPadOS before 15.5 (CVE-2022-26771) or before 15.6 (CVE-2022-32793)",
+      "Kernel compromise of unmanaged or unupdatable devices holding corporate data or MFA apps"
+    ],
+    [
+      "Macs on macOS Monterey before 12.5",
+      "Kernel memory disclosure aiding a local exploit chain"
+    ],
+    [
+      "Chrome and Chromium-based browsers before 123.0.6312.122, including embedded or pinned Chromium",
+      "Sandbox escape as part of a browser exploit chain"
+    ],
+    [
+      "Google MCP Toolbox (genai-toolbox) 0.26.0-1.14.0 with UseClientOAuth disabled",
+      "Unauthenticated execution of privileged tools that modify Google Cloud resources"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Use MDM inventory to find any iOS/iPadOS below 15.6 and macOS Monterey below 12.5 (or any unsupported Apple OS). Update them, or block them from corporate access.",
+      "By 2026-12-19 (CISA KEV federal due date)"
+    ],
+    [
+      "P1",
+      "Confirm no Chrome or Chromium-based browser, kiosk or embedded Chromium build is older than 123.0.6312.122. Current fleet should already be on Chrome 159.0.8154.58 or later.",
+      "By 2026-12-30 (CISA KEV federal due date); AEGIS recommends within 7 days"
+    ],
+    [
+      "P2",
+      "Upgrade Google MCP Toolbox deployments past 1.14.0 and confirm the fix against the vendor release notes. Restrict network access to the toolbox server.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Verify browser auto-update is working: Chrome 159.0.8154.58 or later, Firefox 146 or later, ESR 140.6 or later. This covers all EPSS and PoC alerts in this briefing.",
+      "Within 14 days (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No Apple or Google revision adding an exploitation statement was found for the three KEV CVEs"
+    ],
+    [
+      "Release date",
+      "Fixes: Apple 2022-05-16 and 2022-07-20; Chrome 2024-04-10"
+    ],
+    [
+      "New CVEs",
+      "Google MCP Toolbox CVE-2026-115487 published 2026-12-14"
+    ],
+    [
+      "Affected-version changes",
+      "None observed"
+    ],
+    [
+      "CVSS changes",
+      "None observed"
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV listings only; no campaign or actor reporting found"
+    ],
+    [
+      "KEV additions",
+      "CVE-2022-26771, CVE-2022-32793, CVE-2024-3157 added 2026-12-16"
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated"
+    ]
+  ],
+  "limitations": "The CISA 2026-12-16 alert and KEV catalog could not be opened. KEV dates come from AEGIS KEV data, the listing is corroborated by Cybersecurity News, and the CVE-2022-26771 due date is also confirmed by Helix. Apple HT213253/HT213254 (watchOS, tvOS) and the iOS 15.6 notes were not opened, so those fixed versions come from Apple's CVE text. The Chrome 2026-12 release posts and the MCP Toolbox vendor advisory/PR could not be opened. Chromium issue entries and GitHub repositories were not reviewed.",
+  "judgment": "Confirmed: CISA lists all three old Apple and Chromium flaws as exploited, and vendor fixes have existed since 2022 and 2024. Not known: who exploited them and when; no vendor or public reporting describes the activity. Practical risk is limited to stale devices and browsers, so this is an inventory exercise against tight federal dates rather than a fleet-wide patch. The remaining Chrome, Firefox and MCP Toolbox alerts are not reported as exploited.",
+  "sources": [
+    {
+      "title": "Apple: About the security content of iOS 15.5 and iPadOS 15.5 (HT213258)",
+      "url": "https://support.apple.com/HT213258"
+    },
+    {
+      "title": "Apple: About the security content of macOS Monterey 12.5 (French-language page read)",
+      "url": "https://support.apple.com/fr-afri/102891"
+    },
+    {
+      "title": "Google Chrome Releases: Stable Channel Update for Desktop (2024-04-10)",
+      "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
+    },
+    {
+      "title": "Mozilla MFSA 2025-94: Security vulnerabilities fixed in Firefox ESR 140.6",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2025-94/"
+    },
+    {
+      "title": "CISA: Adds 22 known exploited vulnerabilities to catalog (2026-12-16; not opened this run)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Cybersecurity News: CISA warns hackers are exploiting 22 flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "Helix: Apple Multiple Products CVE-2022-26771 KEV entry",
+      "url": "https://helix.ml/threat-watch/i/apple-multiple-products-cve-2022-26771"
+    },
+    {
+      "title": "SmartScope: Chrome 158.0.8127.107 security fixes (secondary)",
+      "url": "https://smartscope.blog/en/blog/chrome-158-0-8127-107-229-security-fixes-2026/"
+    },
+    {
+      "title": "SecurityOnline: CVE-2026-115487 Google MCP Toolbox authentication bypass",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-115487/"
+    },
+    {
+      "title": "SmartScope: Google MCP Toolbox CVE-2026-115487 (secondary; infers fix in 1.15.0)",
+      "url": "https://smartscope.blog/en/blog/google-mcp-toolbox-cve-2026-115487-authentication-bypass-2026/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-26771",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-26771"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-32793",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-32793"
+    },
+    {
+      "title": "AEGIS validate: CVE-2024-3157",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2024-3157"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115487",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115487"
+    }
+  ],
+  "alertIds": [
+    "653d706c452d",
+    "135ac9f5b486",
+    "3acb8eeb5724",
+    "4fbd12d7a83b",
+    "5e28bdaf1491",
+    "f84b94ef27a9",
+    "dc0f5ddd9787",
+    "bc100303b4de",
+    "0c34c689d4ea",
+    "bdf0317d1440",
+    "d16a8ee460cd",
+    "7476b3c2bce3",
+    "8c991acbceed",
+    "5319762a3c6d",
+    "7187682b0d1f",
+    "d4cc85ed14fa",
+    "10f4ab38d72a",
+    "c18848ffed8e",
+    "90639b7ec918"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -2,6 +2,156 @@
   "schemaVersion": 1,
   "briefings": [
     {
+      "file": "2026-12-17-windows-microsoft.json",
+      "date": "2026-12-17",
+      "watch": "windows-microsoft",
+      "title": "Windows HTTP.sys IIS2Bleed CVE-2026-145705 now exploited and on CISA KEV, due 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Microsoft revised its advisory on 2026-12-16 to say it has reliable evidence that HTTP.sys out-of-bounds read CVE-2026-145705 (IIS2Bleed) is being exploited, and CISA added it to KEV the same day with a federal due date of 2026-12-19. Patch every IIS/HTTP.sys server with the December 2026 cumulative update now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-web-runtimes.json",
+      "date": "2026-12-17",
+      "watch": "web-runtimes",
+      "title": "CISA adds Apache HTTP Server CVE-2024-38474 and Tomcat CVE-2023-45648 to KEV, due 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Apache HTTP Server mod_rewrite flaw CVE-2024-38474 (fixed in 2.4.60) and Apache Tomcat trailer-header request smuggling CVE-2023-45648 to KEV on 2026-12-16, with a federal due date of 2026-12-19. AEGIS also logged unvetted PoC listings for CVE-2024-38474 and httpd CVE-2025-23048, and an EPSS rise for Windows-only Node.js CVE-2025-27210.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-virtualization.json",
+      "date": "2026-12-17",
+      "watch": "virtualization",
+      "title": "Public PoC references for Spring Framework XsltView SSRF/RCE CVE-2026-47884; narrow preconditions, no exploitation - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "AEGIS listed public PoC repositories for Spring Framework CVE-2026-47884 (XsltView SSRF and RCE, CVSS 9.8). Only Spring MVC apps that render XsltView through a '/**' mapping without an explicit view name are exposed. No exploitation is reported; the Spring advisory could not be read, so the fixed release is not stated by the vendor here (secondary sources report 7.0.9).",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-telecom.json",
+      "date": "2026-12-17",
+      "watch": "telecom",
+      "title": "ADTRAN/SmartRG SmartOS unauthenticated root command injection CVE-2026-132152: EPSS 4.6%, vendor fix not confirmed - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "EPSS for ADTRAN SmartOS CVE-2026-132152 (unauthenticated root command injection in the orangerpcd login method, CVSS 9.8) rose to 4.6% (92nd percentile). CERT/CC VU#690630 disclosed it with nine other SmartOS flaws on 2026-12-15; the researcher's repository includes PoC scripts. Reporting says ADTRAN recommends SmartOS 26.11.4.1; end-of-life SRG units may get no fix.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-storage-backup.json",
+      "date": "2026-12-17",
+      "watch": "storage-backup",
+      "title": "CISA adds Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073 to KEV; federal due date 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Per AEGIS KEV data, CISA added Veeam Service Provider Console flaws CVE-2026-58072 (file write to RCE, CVSS 4.0 9.0) and CVE-2026-58073 (unauthenticated agent impersonation, CVSS 4.0 9.5) to KEV on 2026-12-16, due 2026-12-19. Canada's Cyber Centre reported exploitation on 2026-12-02. Upgrade VSPC to 9.3.0.35057 or later now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-other-network-wireless.json",
+      "date": "2026-12-17",
+      "watch": "other-network-wireless",
+      "title": "CISA adds 2022 Zyxel firewall auth bypass CVE-2022-0342 to KEV, due 2026-12-19; patches available since 2022 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Zyxel firewall authentication bypass CVE-2022-0342 (CVSS 9.8) to KEV on 2026-12-16 with a federal due date of 2026-12-19. Zyxel fixed it in March 2022; any USG/ZyWALL, USG FLEX, ATP, VPN or NSG device still on affected firmware should be patched or isolated now.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-mobile-desktop-browsers.json",
+      "date": "2026-12-17",
+      "watch": "mobile-desktop-browsers",
+      "title": "CISA adds 2022 Apple kernel flaws and 2024 Chromium sandbox escape to KEV; fixes long available - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "On 2026-12-16 CISA added Apple CVE-2022-26771 and CVE-2022-32793 (due 2026-12-19) and Chromium CVE-2024-3157 (due 2026-12-30) to KEV. All three were fixed in 2022 or 2024, so risk sits with devices and browsers that never updated. Other alerts are low-value EPSS rises and exploit references for patched Chrome and Firefox bugs, plus a Google MCP Toolbox scanner.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-linux.json",
+      "date": "2026-12-17",
+      "watch": "linux",
+      "title": "Samba AD DC WINS hook RCE CVE-2025-10230: public PoCs, EPSS 43.8%; Red Hat says RHEL not affected - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "AEGIS listed public PoC references for Samba CVE-2025-10230 (unauthenticated root-level command injection, CVSS 10.0) and its EPSS rose to 43.8% (98.8th percentile). Only Samba AD domain controllers with WINS support and a wins hook set are exposed; Red Hat says RHEL Samba packages are not affected. Fixed in Samba 4.23.2, 4.22.5 and 4.21.9.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-it-operations.json",
+      "date": "2026-12-17",
+      "watch": "it-operations",
+      "title": "CISA adds Grafana open redirect and XSS CVE-2025-4123 to KEV, due 2026-12-30 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Grafana CVE-2025-4123 (client path traversal plus open redirect leading to XSS, and full-read SSRF with the Image Renderer plugin) to KEV on 2026-12-16, due 2026-12-30. Grafana rated it High (CVSS 7.6) and fixed it in May 2025; public exploit code has existed since 2025 and EPSS is 0.974.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-endpoint-email-security.json",
+      "date": "2026-12-17",
+      "watch": "endpoint-email-security",
+      "title": "Trellix confirms exploited HX zero-day; HX Console CVE-2026-13403 and CVE-2026-107101 fixed in Hotfix 25 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Trellix's own advisory says it confirmed exploitation of an HX appliance vulnerability on 2026-12-05 that let an unauthenticated user take control of internet-facing appliances; it issued CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105 on 2026-12-14 without saying which was exploited. Confirm 5.3.x HF2 or 10.0.x HF3 (Hotfix 25) is installed.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-edge-firewalls-vpn.json",
+      "date": "2026-12-17",
+      "watch": "edge-firewalls-vpn",
+      "title": "Cisco ASA/FTD VPN RCE CVE-2026-131524 exploited; FortiWeb and F5 BIG-IP flaws added to CISA KEV, due 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "Cisco disclosed CVE-2026-131524 (CVSS 10.0), an unauthenticated root code execution flaw in the ASA/FTD VPN web server that it says was actively exploited from November 2026; CISA added it, FortiWeb CVE-2026-142383 and F5 BIG-IP CVE-2026-41225 to KEV on 2026-12-16 with a federal due date of 2026-12-19.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-devops-containers.json",
+      "date": "2026-12-17",
+      "watch": "devops-containers",
+      "title": "CISA adds Argo CD unauthenticated settings exposure CVE-2024-37152 to KEV, due 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Argo CD CVE-2024-37152 to KEV on 2026-12-16 with a federal due date of 2026-12-19. The flaw lets unauthenticated users read the /api/v1/settings endpoint; Argo CD rates it Moderate (CVSS 5.3) and fixed it in 2.11.3, 2.10.12 and 2.9.17 in June 2024.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-confirmed-exploitation.json",
+      "date": "2026-12-17",
+      "watch": "confirmed-exploitation",
+      "title": "CISA adds 22 exploited flaws to KEV incl. Cisco ASA/FTD, FortiWeb, SAP NetWeaver, IIS2Bleed; most due 2026-12-19 - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added 22 CVEs to KEV on 2026-12-16, a record single batch: 18 are due 2026-12-19 and 4 on 2026-12-30. The most urgent are internet-facing: Cisco ASA/FTD VPN RCE CVE-2026-131524 (CVSS 10.0), FortiWeb GUI auth bypass CVE-2026-142383, SAP NetWeaver SAML bypass CVE-2026-120017, Windows HTTP.sys IIS2Bleed CVE-2026-145705, Veeam SPC and Next.js.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-citrix-netscaler.json",
+      "date": "2026-12-17",
+      "watch": "citrix-netscaler",
+      "title": "Public exposure checker listed for NetScaler Gateway memory overflow CVE-2026-107412 (CVSS 9.5); patch to 14.1-73.57 or 13.1-64.39 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "AEGIS listed a public GitHub reference on 2026-12-17 for NetScaler ADC and Gateway CVE-2026-107412 (CVSS 4.0 9.5), a memory overflow on Gateway or AAA virtual servers fixed by Citrix on 2026-11-12. The repository describes itself as an exposure checker, not an exploit; no exploitation is reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-17-business-saas.json",
+      "date": "2026-12-17",
+      "watch": "business-saas",
+      "title": "SAP NetWeaver SAML bypass CVE-2026-120017 exploited and added to KEV; Adobe AEM CVE-2025-54249 also on KEV - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added SAP NetWeaver AS ABAP SAML 2.0 authentication bypass CVE-2026-120017 (CVSS 10.0, SAP Note 3849308) to KEV on 2026-12-16, due 2026-12-19, after Onapsis reported automated attacks impersonating SAP* and DDIC. Adobe Experience Manager SSRF CVE-2025-54249 was also added (due 2026-12-30), and an unvetted PoC appeared for ColdFusion CVE-2026-130526.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
       "file": "2026-12-16-web-runtimes.json",
       "date": "2026-12-16",
       "watch": "web-runtimes",

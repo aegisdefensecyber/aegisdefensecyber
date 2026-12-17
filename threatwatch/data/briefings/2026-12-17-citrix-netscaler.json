@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "HIGH",
+  "title": "Public exposure checker listed for NetScaler Gateway memory overflow CVE-2026-107412 (CVSS 9.5); patch to 14.1-73.57 or 13.1-64.39 - Threat Intelligence Update",
+  "headline": "AEGIS listed a public GitHub reference on 2026-12-17 for NetScaler ADC and Gateway CVE-2026-107412 (CVSS 4.0 9.5), a memory overflow on Gateway or AAA virtual servers fixed by Citrix on 2026-11-12. The repository describes itself as an exposure checker, not an exploit; no exploitation is reported.",
+  "summary": "Citrix bulletin CTX697305 (Critical, 2026-11-12) covers 28 NetScaler ADC and Gateway CVEs. CVE-2026-107412 (CWE-119, CVSS 4.0 9.5) is a set of memory overflows that can cause unpredictable behaviour and denial of service; it applies when the appliance is configured as a Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server. Affected: 14.1 before 14.1-73.57, 13.1 before 13.1-64.39, 14.1 FIPS before 14.1-73.58 FIPS, 13.1 FIPS/NDcPP before 13.1-37.293. Citrix lists no workaround and makes no exploitation statement. At 2026-12-17 12:07 UTC AEGIS listed GitHub Oviainc/netscaler-check-ovia-inc (updated 2026-12-17), described as an exposure checker for CTX697305 that compares builds and configured features against inventories. It was not reviewed and is not known to contain exploit code. EPSS is 0.00398 (35.9th percentile).",
+  "changes": [
+    "2026-12-17 12:07 UTC: AEGIS event 46b6164bc6dc, public exploit reference for CVE-2026-107412: GitHub Oviainc/netscaler-check-ovia-inc, self-described as a NetScaler exposure checker for CTX697305 (unvetted, not reviewed).",
+    "Previous briefing (2026-12-15) covered NetScaler Console CVE-2026-141123 (CTX697402); no new information on that item today.",
+    "No change to Citrix CTX697305 since 2026-11-12 (revision history: initial publication and CVE number update the same day)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-107412, CVSS 4.0 9.5 Critical (Citrix CNA; AEGIS record lastModified 2026-11-17). NVD awaiting analysis."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication or user interaction; attack requirements present (AT:P); needs a Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA vserver (Citrix)."
+    ],
+    [
+      "Potential impact",
+      "Memory overflow leading to unpredictable or erroneous behaviour and denial of service (Citrix); the CVSS vector rates high confidentiality, integrity and availability impact."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. Citrix's bulletin makes no exploitation statement; SecNews notes none listed."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit reference (unvetted): GitHub Oviainc/netscaler-check-ovia-inc, self-described exposure checker, not reviewed; no exploit code verified."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV per AEGIS data; not among the 22 KEV additions of 2026-12-16 (Cybersecurity News). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00398, 35.9th percentile (AEGIS EPSS 2026-12-16)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 14.1-73.57, 13.1-64.39, 14.1-73.58 FIPS and 13.1-37.293 FIPS/NDcPP and later (Citrix CTX697305). No workaround. Priority: high, patch within days if not already done."
+    ]
+  ],
+  "affected": [
+    [
+      "NetScaler Gateway / ADC 14.1 before 14.1-73.57 and 13.1 before 13.1-64.39 configured as Gateway or AAA vserver",
+      "Outage of remote access (SSL VPN, ICA Proxy for Citrix virtual apps) and possible further impact per the CVSS rating"
+    ],
+    [
+      "NetScaler ADC FIPS before 14.1-73.58 FIPS, FIPS/NDcPP before 13.1-37.293",
+      "Same, on regulated deployments"
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every customer-managed NetScaler ADC/Gateway runs 14.1-73.57, 13.1-64.39 (or the FIPS/NDcPP builds) or later; prioritise appliances with 'add vpn vserver' or 'add authentication vserver' in the configuration.",
+      "Within 72 hours (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Upgrade end-of-life NetScaler branches to a supported fixed release.",
+      "Within 7 days (recommended AEGIS target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Monitor Gateway appliances for unexpected crashes or restarts that could indicate exploitation attempts.",
+      "Ongoing (recommended AEGIS target, not a CISA deadline)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CTX697305 initial 2026-11-12; no later update."
+    ],
+    [
+      "Release date",
+      "Fixed builds available since 2026-11-12."
+    ],
+    [
+      "New CVEs",
+      "None today."
+    ],
+    [
+      "Affected-version changes",
+      "None observed."
+    ],
+    [
+      "CVSS changes",
+      "None observed."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported for CVE-2026-107412."
+    ],
+    [
+      "KEV additions",
+      "None for this watch."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated."
+    ]
+  ],
+  "limitations": "The GitHub repository was not opened or reviewed; its description is from AEGIS data. No independent exploitation reporting was found for this CVE. NVD has not analysed the record. Citrix's bulletin was read via its public support page; its 'Updated On' field is blank.",
+  "judgment": "Confirmed: CVE-2026-107412 is a critical-rated, unauthenticated memory overflow on NetScaler Gateway/AAA vservers, fixed since 2026-11-12. The new public reference appears to be a defensive exposure checker, not exploit code, and there is no report of exploitation. NetScaler Gateway is a frequent target, so any appliance still unpatched a month after the fix should be updated promptly.",
+  "sources": [
+    {
+      "title": "Citrix CTX697305: NetScaler ADC and NetScaler Gateway Security Bulletin",
+      "url": "https://support.citrix.com/external/article/CTX697305"
+    },
+    {
+      "title": "SecNews: CVE-2026-107412 Citrix NetScaler updates (2026-11-13)",
+      "url": "https://www.secnews.gr/en/750996/cve-2026-107412-citrix-netscaler-updates/"
+    },
+    {
+      "title": "Cybersecurity News: CISA warns of 22 actively exploited flaws (2026-12-17)",
+      "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/"
+    },
+    {
+      "title": "GitHub: Oviainc/netscaler-check-ovia-inc (unvetted, not reviewed)",
+      "url": "https://github.com/Oviainc/netscaler-check-ovia-inc"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-107412",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-107412"
+    }
+  ],
+  "alertIds": [
+    "46b6164bc6dc"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-17T12:53:27Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
