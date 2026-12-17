@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-05-28",
-  "count": 35,
+  "count": 43,
   "items": [
     {
       "id": "ALSA-2025:8246",
@@ -74,6 +74,66 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-32801",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Kea configuration and API directives can be used to load a malicious hook library. Many common configurations run Kea as root, leave the API entry points unsecured by default, and/or place the control sockets in insecur…",
+      "released": "2025-05-28T00:00:00Z",
+      "updated": "2026-11-24T10:13:19Z",
+      "cves": [
+        "CVE-2025-32801"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-32802",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Kea configuration and API directives can be used to overwrite arbitrary files, subject to permissions granted to Kea. Many common configurations run Kea as root, leave the API entry points unsecured by default, and/or p…",
+      "released": "2025-05-28T00:00:00Z",
+      "updated": "2026-11-24T10:13:19Z",
+      "cves": [
+        "CVE-2025-32802"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in isc-kea 2.6.3-1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-32803",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In some cases, Kea log files or lease files may be world-readable. This issue affects Kea versions 2.4.0 through 2.4.1, 2.6.0 through 2.6.2, and 2.7.0 through 2.7.8.",
+      "released": "2025-05-28T00:00:00Z",
+      "updated": "2026-11-24T10:13:19Z",
+      "cves": [
+        "CVE-2025-32803"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in isc-kea 2.6.3-1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:8247",
@@ -912,6 +972,42 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "RHSA-2025:8254",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: pcs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:8254",
+      "released": "2025-05-28T10:43:02Z",
+      "updated": "2026-12-10T10:05:20Z",
+      "cves": [
+        "CVE-2025-46727",
+        "CVE-2025-47287"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux HighAvailability (v. 8)",
+        "Red Hat Enterprise Linux ResilientStorage (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2025:8254"
+        },
+        {
+          "t": "This issue can be mitigated without upgrading by preventing oversized requests from reaching Rack. Deploy a reverse proxy (such as Nginx) in front of the appli…",
+          "u": null
+        },
+        {
+          "t": "No mitigation is currently available that meets Red Hat Product Security’s standards for usability, deployment, applicability, or stability.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
+    },
+    {
       "id": "SUSE-SU-2025:01723-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -940,6 +1036,37 @@
       ],
       "lang": "en",
       "seen": "2026-12-14"
+    },
+    {
+      "id": "RHSA-2025:8256",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: pcs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:8256",
+      "released": "2025-05-28T11:44:22Z",
+      "updated": "2026-12-10T10:05:21Z",
+      "cves": [
+        "CVE-2025-46727"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux High Availability (v. 9)",
+        "Red Hat Enterprise Linux Resilient Storage (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2025:8256"
+        },
+        {
+          "t": "This issue can be mitigated without upgrading by preventing oversized requests from reaching Rack. Deploy a reverse proxy (such as Nginx) in front of the appli…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "BIT-pytorch-2025-3121",
@@ -1125,6 +1252,60 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "UBUNTU-CVE-2025-31500",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Best Practical RT (Request Tracker) 5.0 through 5.0.7 allows XSS via JavaScript injection in an Asset name.",
+      "url": "https://ubuntu.com/security/notices/USN-7692-1",
+      "released": "2025-05-28T18:15:00Z",
+      "updated": "2026-11-24T10:13:19Z",
+      "cves": [
+        "CVE-2025-31500"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: request-tracker5"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in request-tracker5 5.0.1+dfsg-1ubuntu1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in request-tracker5 5.0.5+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-31501",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Best Practical RT (Request Tracker) 5.0 through 5.0.7 allows XSS via JavaScript injection in an RT permalink.",
+      "url": "https://ubuntu.com/security/notices/USN-7692-1",
+      "released": "2025-05-28T18:15:00Z",
+      "updated": "2026-11-24T10:13:19Z",
+      "cves": [
+        "CVE-2025-31501"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: request-tracker5"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in request-tracker5 5.0.1+dfsg-1ubuntu1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in request-tracker5 5.0.5+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "USN-7544-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1233,6 +1414,42 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2025:8279",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: pcs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:8279",
+      "released": "2025-05-28T23:37:50Z",
+      "updated": "2026-12-10T10:05:23Z",
+      "cves": [
+        "CVE-2025-46727",
+        "CVE-2025-47287"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux High Availability EUS (v.8.8)",
+        "Red Hat Enterprise Linux Resilient Storage EUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2025:8279"
+        },
+        {
+          "t": "This issue can be mitigated without upgrading by preventing oversized requests from reaching Rack. Deploy a reverse proxy (such as Nginx) in front of the appli…",
+          "u": null
+        },
+        {
+          "t": "No mitigation is currently available that meets Red Hat Product Security’s standards for usability, deployment, applicability, or stability.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     }
   ]
 }

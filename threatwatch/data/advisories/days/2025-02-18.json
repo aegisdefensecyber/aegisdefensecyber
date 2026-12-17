@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-02-18",
-  "count": 88,
+  "count": 94,
   "items": [
     {
       "id": "openSUSE-SU-2025:14815-1",
@@ -185,6 +185,61 @@
       ],
       "lang": "en",
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26465",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was found in OpenSSH when the VerifyHostKeyDNS option is enabled. A machine-in-the-middle attack can be performed by a malicious machine impersonating a legit server. This issue occurs due to how OpenSSH…",
+      "url": "https://ubuntu.com/security/notices/USN-7270-1",
+      "released": "2025-02-18T00:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26465"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openssh",
+        "Ubuntu: openssh-ssh1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssh 1:7.2p2-4ubuntu2.10+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssh 1:7.2p2-4ubuntu2.fips.2.10.7",
+          "u": null
+        },
+        {
+          "t": "Fixed in openssh 1:7.6p1-4ubuntu0.7+esm4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26466",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the OpenSSH package. For each ping packet the SSH server receives, a pong packet is allocated in a memory buffer and stored in a queue of packages. It is only freed when the server/client key exchang…",
+      "url": "https://ubuntu.com/security/notices/USN-7270-1",
+      "released": "2025-02-18T00:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26466"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openssh"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssh 1:9.6p1-3ubuntu13.8",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "ESSA-2025:2436",
@@ -863,6 +918,42 @@
       ],
       "lang": "en",
       "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-21703",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netem: Update sch->q.qlen before qdisc_tree_reduce_backlog() qdisc_tree_reduce_backlog() notifies parent qdisc only if child qdisc becomes empty, there…",
+      "url": "https://ubuntu.com/security/notices/USN-7445-1",
+      "released": "2025-02-18T15:15:00Z",
+      "updated": "2026-11-24T10:11:53Z",
+      "cves": [
+        "CVE-2025-21703"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1144.154~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1149.156~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1147.156~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "USN-7272-1",
@@ -1582,6 +1673,37 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "UBUNTU-CVE-2025-26603",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Vim is a greatly improved version of the good old UNIX editor Vi. Vim allows to redirect screen messages using the `:redir` ex command to register, variables and files. It also allows to show the contents of registers u…",
+      "url": "https://ubuntu.com/security/notices/USN-7419-1",
+      "released": "2025-02-18T19:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26603"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: vim"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in vim 2:7.4.052-1ubuntu3.1+esm21",
+          "u": null
+        },
+        {
+          "t": "Fixed in vim 2:7.4.1689-3ubuntu1.5+esm27",
+          "u": null
+        },
+        {
+          "t": "Fixed in vim 2:8.0.1453-1ubuntu1.13+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "AZL-57067",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -2158,6 +2280,68 @@
         },
         {
           "t": "Fixed in u-boot 2025.10-0ubuntu0.24.04.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-24928",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a stack-based buffer overflow in xmlSnprintfElements in valid.c. To exploit this, DTD validation must occur for an untrusted document or untrusted DTD. NOTE: this is s…",
+      "url": "https://ubuntu.com/security/notices/USN-7302-1",
+      "released": "2025-02-18T23:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-24928"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libxml2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libxml2 2.9.1+dfsg1-3ubuntu4.13+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in libxml2 2.9.3+dfsg1-1ubuntu0.7+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in libxml2 2.9.4+dfsg1-6.1ubuntu1.9+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-27113",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a NULL pointer dereference in xmlPatMatch in pattern.c.",
+      "url": "https://ubuntu.com/security/notices/USN-7302-1",
+      "released": "2025-02-18T23:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-27113"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libxml2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libxml2 2.9.1+dfsg1-3ubuntu4.13+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in libxml2 2.9.3+dfsg1-1ubuntu0.7+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in libxml2 2.9.4+dfsg1-6.1ubuntu1.9+esm2",
           "u": null
         }
       ],

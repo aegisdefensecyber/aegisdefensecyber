@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-11-11",
-  "count": 66,
+  "count": 68,
   "items": [
     {
       "id": "openSUSE-SU-2025:15725-1",
@@ -511,6 +511,103 @@
       ],
       "lang": "en",
       "seen": "2026-12-15"
+    },
+    {
+      "id": "RHSA-2025:20518",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:20518",
+      "released": "2025-11-11T09:13:24Z",
+      "updated": "2026-12-10T10:04:45Z",
+      "cves": [
+        "CVE-2022-48830",
+        "CVE-2022-49024",
+        "CVE-2022-49269",
+        "CVE-2022-49353",
+        "CVE-2022-49357",
+        "CVE-2022-49432",
+        "CVE-2022-49437",
+        "CVE-2022-49443",
+        "CVE-2022-49623",
+        "CVE-2022-49627",
+        "CVE-2022-49643",
+        "CVE-2022-49648",
+        "CVE-2022-49657",
+        "CVE-2022-49670",
+        "CVE-2022-49672",
+        "CVE-2022-49845",
+        "CVE-2022-50143",
+        "CVE-2022-50504",
+        "CVE-2023-52941",
+        "CVE-2023-53426",
+        "CVE-2023-53781",
+        "CVE-2023-54119",
+        "CVE-2023-54152",
+        "CVE-2023-54237",
+        "CVE-2023-54318",
+        "CVE-2024-36286",
+        "CVE-2024-36350",
+        "CVE-2024-36357",
+        "CVE-2024-46689",
+        "CVE-2024-46744",
+        "CVE-2024-47679",
+        "CVE-2024-47727",
+        "CVE-2024-49570",
+        "CVE-2024-49864",
+        "CVE-2024-50060",
+        "CVE-2024-50195",
+        "CVE-2024-50294",
+        "CVE-2024-52332",
+        "CVE-2024-53052",
+        "CVE-2024-53090",
+        "CVE-2024-53119",
+        "CVE-2024-53135",
+        "CVE-2024-53170",
+        "CVE-2024-53229",
+        "CVE-2024-53241",
+        "CVE-2024-53680",
+        "CVE-2024-54456",
+        "CVE-2024-56603",
+        "CVE-2024-56645",
+        "CVE-2024-56662",
+        "CVE-2024-56672",
+        "CVE-2024-56675",
+        "CVE-2024-56690",
+        "CVE-2024-56709",
+        "CVE-2024-56739",
+        "CVE-2024-56786",
+        "CVE-2024-57981",
+        "CVE-2024-57982",
+        "CVE-2024-57986",
+        "CVE-2024-57987"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux BaseOS (v. 9)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder (v. 9)",
+        "Red Hat Enterprise Linux Real Time for NFV (v. 9)",
+        "Red Hat Enterprise Linux Real Time (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:20518"
+        },
+        {
+          "t": "To mitigate this issue, prevent the `m_can` kernel module from loading. Create a file `/etc/modprobe.d/blacklist-m_can.conf` with the content `blacklist m_can`…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, prevent the `xive_spapr` kernel module from loading on PowerPC systems. Create a file named `/etc/modprobe.d/disable-xive-spapr.conf` w…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:20518",
@@ -1350,6 +1447,42 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2025:20957",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: runc security update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:20957",
+      "released": "2025-11-11T15:07:24Z",
+      "updated": "2026-12-10T10:04:46Z",
+      "cves": [
+        "CVE-2025-31133",
+        "CVE-2025-52565",
+        "CVE-2025-52881"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2025:20957"
+        },
+        {
+          "t": "Potential mitigations for this issue include: * Using user namespaces, with the host root user not mapped into the container's namespace. procfs file permissio…",
+          "u": null
+        },
+        {
+          "t": "Potential mitigations for this issue include: * Using rootless containers, as doing so will block most of the inadvertent writes (runc would run with reduced p…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-16"
     },
     {
       "id": "RHSA-2025:20955",

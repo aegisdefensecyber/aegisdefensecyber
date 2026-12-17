@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-02-25",
-  "count": 66,
+  "count": 81,
   "items": [
     {
       "id": "msrc_CVE-2023-29499",
@@ -864,6 +864,278 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2025-26594",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free flaw was found in X.Org and Xwayland. The root cursor is referenced in the X server as a global variable. If a client frees the root cursor, the internal reference points to freed memory and causes a us…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26594"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26595",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A buffer overflow flaw was found in X.Org and Xwayland. The code in XkbVModMaskText() allocates a fixed-sized buffer on the stack and copies the names of the virtual modifiers to that buffer. The code fails to check the…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26595"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26596",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap overflow flaw was found in X.Org and Xwayland. The computation of the length in XkbSizeKeySyms() differs from what is written in XkbWriteKeySyms(), which may lead to a heap-based buffer overflow.",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26596"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26597",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A buffer overflow flaw was found in X.Org and Xwayland. If XkbChangeTypesOfKey() is called with a 0 group, it will resize the key symbols table to 0 but leave the key actions unchanged. If the same function is later cal…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26597"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26598",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds write flaw was found in X.Org and Xwayland. The function GetBarrierDevice() searches for the pointer device based on its device ID and returns the matching value, or supposedly NULL, if no match was fou…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26598"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26599",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An access to an uninitialized pointer flaw was found in X.Org and Xwayland. The function compCheckRedirect() may fail if it cannot allocate the backing pixmap. In that case, compRedirectWindow() will return a BadAlloc e…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26599"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26600",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free flaw was found in X.Org and Xwayland. When a device is removed while still frozen, the events queued for that device remain while the device is freed. Replaying the events will cause a use-after-free.",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26600"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-26601",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-free flaw was found in X.Org and Xwayland. When changing an alarm, the values of the change mask are evaluated one after the other, changing the trigger values as requested, and eventually, SyncInitTrigger()…",
+      "url": "https://ubuntu.com/security/notices/USN-7299-1",
+      "released": "2025-02-25T15:00:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-26601"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: xorg-server",
+        "Ubuntu: xorg-server-hwe-16.04",
+        "Ubuntu: xorg-server-hwe-18.04",
+        "Ubuntu: xwayland"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in xorg-server 2:1.18.4-0ubuntu0.12+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server-hwe-16.04 2:1.19.6-1ubuntu4.1~16.04.6+esm9",
+          "u": null
+        },
+        {
+          "t": "Fixed in xorg-server 2:1.19.6-1ubuntu4.15+esm12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "RHSA-2025:1838",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -1225,6 +1497,54 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2025-21626",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI is a free asset and IT management software package. Starting in version 0.71 and prior to version 10.0.18, an anonymous user can fetch sensitive information from the `status.php` endpoint. Version 10.0.18 contains …",
+      "released": "2025-02-25T16:15:00Z",
+      "updated": "2026-11-24T10:11:41Z",
+      "cves": [
+        "CVE-2025-21626"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-21627",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI is a free asset and IT management software package. In versions prior to 10.0.18, a malicious link can be crafted to perform a reflected XSS attack on the search page. If the anonymous ticket creation is enabled, t…",
+      "released": "2025-02-25T16:15:00Z",
+      "updated": "2026-11-24T10:11:41Z",
+      "cves": [
+        "CVE-2025-21627"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-23024",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI is a free asset and IT management software package. Starting in version 0.72 and prior to version 10.0.18, an anonymous user can disable all the active plugins. Version 10.0.18 contains a patch. As a workaround, on…",
+      "released": "2025-02-25T16:15:00Z",
+      "updated": "2026-11-24T10:13:08Z",
+      "cves": [
+        "CVE-2025-23024"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "AZL-57277",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -1509,6 +1829,38 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2025-23046",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI is a free asset and IT management software package. Starting in version 9.5.0 and prior to version 10.0.18, if a \"Mail servers\" authentication provider is configured to use an Oauth connection provided by the Oauth…",
+      "released": "2025-02-25T18:15:00Z",
+      "updated": "2026-11-24T10:13:08Z",
+      "cves": [
+        "CVE-2025-23046"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-25192",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI is a free asset and IT management software package. Prior to version 10.0.18, a low privileged user can enable debug mode and access sensitive information. Version 10.0.18 contains a patch. As a workaround, one may…",
+      "released": "2025-02-25T18:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-25192"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
       "id": "USN-7289-3",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1638,6 +1990,22 @@
         }
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-27110",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Libmodsecurity is one component of the ModSecurity v3 project. The library codebase serves as an interface to ModSecurity Connectors taking in web traffic and applying traditional ModSecurity processing. A bug that exis…",
+      "released": "2025-02-25T20:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-27110"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: modsecurity"
+      ],
+      "seen": "2026-12-16"
     },
     {
       "id": "UBUNTU-CVE-2024-53870",
@@ -1780,6 +2148,22 @@
       "sev": "LOW",
       "products": [
         "Ubuntu: nvidia-cuda-toolkit"
+      ],
+      "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-27148",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Gradle is a build automation tool, and its native-platform tool provides Java bindings for native APIs. On Unix-like systems, the system temporary directory can be created with open permissions that allow multiple users…",
+      "released": "2025-02-25T21:15:00Z",
+      "updated": "2026-11-24T10:13:17Z",
+      "cves": [
+        "CVE-2025-27148"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gradle"
       ],
       "seen": "2026-12-16"
     },
