@@ -1,0 +1,149 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "id": "GI-2026-0138",
+  "published_at": "2026-12-17T23:41:24Z",
+  "last_verified": "2026-12-17T23:41:24Z",
+  "last_substantive_update": "2026-12-17T23:41:24Z",
+  "update_history": [
+    {
+      "date": "2026-12-17T23:41:24Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "title": "Redis says hijacked engineer GitHub accounts dumped CI/CD secrets across nine repositories and attackers took backup data from 26 customer databases",
+  "location": "Global (Redis development systems and GitHub repositories)",
+  "regions": [
+    "Global"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure"
+  ],
+  "priority": "MODERATE",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-16",
+  "trend": "Stable",
+  "summary": "Redis confirmed on 16 December 2026 that an attacker used compromised GitHub credentials of its engineers to push secret-dumping workflows to nine public repositories on 14 December, exposing CI/CD credentials, and retrieved 8.4 MB of backup data from 26 customer databases. Two of the workflows targeted the build job holding the key used to sign Redis's Linux packages, and Redis has not said whether that key was copied. Redis says it disabled GitHub Actions across 208 repositories, isolated affected systems and rotated keys, and that it has found no confirmed tampering of packages or container images.",
+  "impact_assessment": "Assessment: a supply-chain intrusion at the maker of one of the most widely deployed in-memory databases. If the package-signing key was copied, attackers could sign malicious Linux packages that downstream systems would trust. The incident adds to a run of CI/CD credential-theft attacks on open-source build pipelines this month.",
+  "priority_rationale": "MODERATE: confirmed breach of a widely used open-source vendor's build pipeline with customer data taken and possible exposure of a package-signing key, but no confirmed tampering of released software.",
+  "confirmed_facts": [
+    {
+      "text": "On 14 December 2026 an attacker used compromised Redis engineer GitHub credentials to push secret-dumping workflows to nine public Redis repositories.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "The attacker retrieved 8.4 MB of backup data for 26 customer databases.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Two workflows targeted the build job holding the key used to sign Redis's Linux packages, and Redis has not said whether the key was copied.",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Redis says it has found no confirmed tampering of packages or container images.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "No public reporting attributes the attack to a named group.",
+      "sources": [
+        1,
+        2
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The attack began on 13 December when the attacker accessed the service Redis uses for test result management and read stored credentials.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Redis, as reported by SecurityWeek"
+    },
+    {
+      "text": "\"By December 15, we had confirmed that GitHub Actions was disabled across 208 repositories in our incident inventory.\"",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Redis"
+    },
+    {
+      "text": "The first account pushed 27 commits: one probe and 26 secret-dumping payloads.",
+      "sources": [
+        0,
+        2
+      ],
+      "attributed_to": "StepSecurity"
+    },
+    {
+      "text": "Readable secrets included AWS keys, two GitHub App private keys and a package publishing token.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Aikido Security"
+    }
+  ],
+  "unknowns": [
+    "Whether the Linux package-signing key was copied",
+    "Who carried out the attack and how the engineers' credentials were first obtained",
+    "Which customers' databases were affected"
+  ],
+  "reassessment_triggers": [
+    "Evidence of tampered Redis packages, images or Terraform provider releases",
+    "Confirmation that the signing key was stolen",
+    "Attribution to a known threat group"
+  ],
+  "monitoring_actions": [
+    "Track Redis incident updates and key rotations",
+    "Watch for malicious packages signed with Redis keys"
+  ],
+  "sources": [
+    {
+      "publisher": "SecurityWeek",
+      "title": "Redis Development Systems Hacked, Customer Data Exposed",
+      "published": "2026-12-17",
+      "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+      "type": "news",
+      "accessed": "2026-12-17",
+      "region": "Global"
+    },
+    {
+      "publisher": "The Hacker News",
+      "title": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
+      "published": "2026-12-16",
+      "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+      "type": "news",
+      "accessed": "2026-12-17",
+      "region": "Global"
+    },
+    {
+      "publisher": "SOCRadar",
+      "title": "Redis GitHub Breach: Hijacked Accounts Dump CI Secrets",
+      "published": "2026-12-17",
+      "url": "https://socradar.io/blog/redis-github-breach-ci-secrets/",
+      "type": "news",
+      "accessed": "2026-12-17",
+      "region": "Global"
+    }
+  ]
+}
