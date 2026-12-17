@@ -1,6 +1,6 @@
 {
  "demo": false,
- "generated_at": "2026-12-16T23:55:54.534971Z",
+ "generated_at": "2026-12-17T11:39:06.604257Z",
  "records": [
   {
    "id": "GI-2026-0117",
@@ -605,6 +605,370 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 6
+  },
+  {
+   "id": "GI-2026-0133",
+   "demo": false,
+   "record_type": "event",
+   "title": "US Justice Department confirms hackers breached a legacy emergency notification system through the NemesIIS flaw; researchers say data on federal staff may have been stolen",
+   "location": "Washington, DC (US Justice Department systems hosted in AWS government cloud)",
+   "regions": [
+    "North America"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-16",
+   "published_at": "2026-12-17T11:39:06Z",
+   "last_verified": "2026-12-17T11:39:06Z",
+   "last_substantive_update": "2026-12-17T11:39:06Z",
+   "trend": "Escalating",
+   "summary": "The US Justice Department confirmed on 16 December 2026 that hackers breached a legacy system that was being decommissioned, and took it offline. Researchers at Israeli firm Gambit Security, first reported by Forbes, said attackers exploited the NemesIIS flaw (CVE-2026-142748) in Microsoft IIS to compromise the department's emergency notification system for federal employees, and discovered the intrusion after the attackers exposed logs from the ARTEX AI attack framework. The logs indicated access to databases holding government employees' phone numbers and text communications. The department says it is still assessing the impact and has not confirmed whether data was stolen. The breach extends the NemesIIS campaign against US government servers (GI-2026-0117), which Microsoft has since warned is also spreading through a self-propagating worm.",
+   "confirmed_facts": [
+    {
+     "text": "The US Justice Department confirmed a breach affecting a legacy system that was being decommissioned, and the system was taken offline.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The attackers exploited NemesIIS (CVE-2026-142748), a critical Microsoft IIS remote code execution flaw that Microsoft patched on 8 December 2026.",
+     "sources": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Gambit Security found the breach after the attackers exposed logs from ARTEX, an AI-driven attack framework; Forbes first reported the findings.",
+     "sources": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "The affected system was the Justice Department's emergency notification system used to alert federal employees.",
+     "sources": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "The attackers' logs indicated access to databases believed to contain government employees' phone numbers and text communications.",
+     "sources": [
+      0,
+      3
+     ]
+    },
+    {
+     "text": "Microsoft warned of a self-propagating worm exploiting the NemesIIS flaw.",
+     "sources": [
+      2,
+      3
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "There was evidence that data on federal law enforcement personnel was stolen.",
+     "sources": [
+      0,
+      1
+     ],
+     "attributed_to": "Gambit Security and a source familiar with the incident, as reported by Forbes"
+    },
+    {
+     "text": "\"It has been taken offline. The matter is under investigation.\"",
+     "sources": [
+      0
+     ],
+     "attributed_to": "US Justice Department spokesperson, speaking to Reuters"
+    },
+    {
+     "text": "The department continues to assess the impact and is taking immediate steps to remediate it without disrupting operations.",
+     "sources": [
+      3
+     ],
+     "attributed_to": "US Justice Department spokesperson, speaking to Forbes"
+    },
+    {
+     "text": "Successful NemesIIS exploitation was seen at 96 organizations, mostly US federal, state and local government, with 150 webshells on 92 servers.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "SOCRadar"
+    },
+    {
+     "text": "The wider campaign targeted about 290 organizations in nearly 60 countries.",
+     "sources": [
+      2,
+      3
+     ],
+     "attributed_to": "CrowdStrike"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: a confirmed compromise of a Justice Department system used to alert federal employees, with possible theft of contact details and messages of federal law enforcement personnel, raises risks of targeting, phishing and doxxing of officials. It shows that AI-coordinated exploitation of NemesIIS is reaching cabinet-level departments, and the appearance of a self-propagating worm increases the risk to any unpatched IIS server. Further federal victims are likely to surface.",
+   "priority_rationale": "HIGH: confirmed breach of a federal law enforcement department's emergency notification system with possible theft of personnel data, part of an active, escalating AI-driven exploitation campaign.",
+   "unknowns": [
+    "Whether data was exfiltrated and how many federal employees are affected",
+    "Who operated the ARTEX-driven campaign against the department",
+    "Whether other Justice Department components or connected systems were reached"
+   ],
+   "reassessment_triggers": [
+    "Justice Department or FBI confirmation of data theft",
+    "Official attribution of the NemesIIS campaign",
+    "Further cabinet-level departments confirming NemesIIS breaches"
+   ],
+   "monitoring_actions": [
+    "Track CISA and FBI advisories on NemesIIS exploitation and the worm",
+    "Monitor Justice Department statements and notifications to affected staff"
+   ],
+   "sources": [
+    {
+     "publisher": "BleepingComputer",
+     "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+     "published": "2026-12-16",
+     "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Engadget",
+     "title": "The Justice Department was targeted in an AI-powered cyberattack",
+     "published": "2026-12-16",
+     "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Security Affairs",
+     "title": "AI-powered attack reportedly breached US Justice Department exploiting NemesIIS flaw",
+     "published": "2026-12-16",
+     "url": "https://securityaffairs.com/205755/hacking/ai-powered-attack-reportedly-breached-us-justice-department-exploiting-nemesiis-flaw.html",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Decrypt (via Yahoo News)",
+     "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
+     "published": "2026-12-16",
+     "url": "https://www.yahoo.com/news/us/articles/us-justice-department-hit-ai-181929662.html",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-17T11:39:06Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-17T11:39:06Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 4
+  },
+  {
+   "id": "GI-2026-0134",
+   "demo": false,
+   "record_type": "event",
+   "title": "Death toll from explosion at India's Chinakuri No. 3 coal mine near Asansol rises to 33, with dozens of miners still missing",
+   "location": "Chinakuri No. 3 colliery, Kulti area near Asansol, Paschim Bardhaman district, West Bengal",
+   "regions": [
+    "Asia-Pacific"
+   ],
+   "countries": [
+    "India"
+   ],
+   "primary_category": "Humanitarian",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-13",
+   "published_at": "2026-12-17T11:39:06Z",
+   "last_verified": "2026-12-17T11:39:06Z",
+   "last_substantive_update": "2026-12-17T11:39:06Z",
+   "trend": "Escalating",
+   "summary": "An explosion at around 7 pm on Sunday 13 December 2026 at the Chinakuri No. 3 coal mine near Asansol in West Bengal, operated by Coal India subsidiary Eastern Coalfields Limited (ECL), trapped dozens of workers underground. On 17 December rescuers located 15 more bodies, raising the death toll to 33. Dozens of workers remain unaccounted for; officials say toxic gas has hampered the rescue and the chances of finding survivors are low. Police have made arrests and the state says it would not object to a federal CBI investigation.",
+   "confirmed_facts": [
+    {
+     "text": "An explosion occurred on the evening of Sunday 13 December 2026 at the Chinakuri No. 3 coal mine near Asansol in West Bengal.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "On 17 December 2026 rescuers located 15 more bodies, bringing the death toll to 33.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Dozens of workers remained trapped or unaccounted for underground as of 17 December.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The mine is operated by Eastern Coalfields Limited, a Coal India subsidiary.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "About 60 people were estimated to be missing after the explosion.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "West Bengal Chief Minister Suvendu Adhikari, as reported by Reuters"
+    },
+    {
+     "text": "Rescuers advanced up to 1,500 metres underground to reach 29 workers feared trapped for nearly 84 hours.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Rescue officials and ECL, as reported by PTI"
+    },
+    {
+     "text": "The blast was suspected to have been triggered by methane after the main ventilation fan broke down.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Officials, as reported by PTI"
+    },
+    {
+     "text": "Carbon monoxide levels in several sections were over 40 times the permissible limit, and chances of finding survivors are low.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Experts, rescuers and officials, as reported by Reuters"
+    },
+    {
+     "text": "Police arrested a third accused, and seven people including the company owner are named in the police complaint.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Police, as reported by PTI"
+    },
+    {
+     "text": "An impartial investigation is needed; more than 170 workers were killed at the same mine in 1958.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Congress leader Rahul Gandhi"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: this is one of India's deadliest mining disasters in years, at the same colliery where more than 170 miners died in 1958. The final toll is likely to rise substantially. Expect scrutiny of safety and contractor practices across Coal India's operations, possible criminal prosecutions and political pressure in West Bengal; disruption to Eastern Coalfields' output is likely but local.",
+   "priority_rationale": "HIGH: a mass-casualty industrial disaster with 33 confirmed dead and dozens more missing at a state-owned coal mine.",
+   "unknowns": [
+    "Final number of dead and missing",
+    "Cause of the explosion and whether safety warnings were ignored",
+    "Whether any trapped workers are still alive"
+   ],
+   "reassessment_triggers": [
+    "Official declaration that no survivors remain or a rescue of survivors",
+    "Launch of a CBI investigation or charges against mine operators",
+    "Suspension of operations at other ECL mines"
+   ],
+   "monitoring_actions": [
+    "Track ECL and West Bengal government rescue bulletins",
+    "Monitor Directorate General of Mines Safety findings"
+   ],
+   "sources": [
+    {
+     "publisher": "Al Jazeera (Reuters)",
+     "title": "Death toll rises to 33 in India coal mine explosion",
+     "published": "2026-12-17",
+     "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Asia-Pacific",
+     "state_affiliated": true,
+     "syndicated_from": "Reuters"
+    },
+    {
+     "publisher": "Business Standard (PTI)",
+     "title": "Bengal coal mine blast: 15 more bodies found, death toll rises to 33",
+     "published": "2026-12-17",
+     "url": "https://www.business-standard.com/india-news/bengal-coal-mine-blast-15-more-bodies-found-death-toll-rises-to-33-126121700260_1.html",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "PTI"
+    },
+    {
+     "publisher": "Siasat (PTI)",
+     "title": "Bengal mine blast: Five dead, 53 still trapped",
+     "published": "2026-12-15",
+     "url": "https://www.siasat.com/bengal-mine-blast-five-dead-53-still-trapped-3602096/",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "PTI"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-17T11:39:06Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-17T11:39:06Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
   },
   {
    "id": "GI-2026-0130",
@@ -12817,6 +13181,183 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 7
+  },
+  {
+   "id": "GI-2026-0135",
+   "demo": false,
+   "record_type": "event",
+   "title": "Russian strikes kill at least eight and wound more than 70 in Ukraine's Zaporizhzhia and Kharkiv regions as Moscow says it hit Dnipro bridges in Zaporizhzhia",
+   "location": "Zaporizhzhia city and region; Kharkiv city and region, Ukraine",
+   "regions": [
+    "Europe"
+   ],
+   "countries": [
+    "Ukraine",
+    "Russia"
+   ],
+   "primary_category": "Geopolitical",
+   "secondary_categories": [
+    "Humanitarian",
+    "Critical Infrastructure"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-16",
+   "published_at": "2026-12-17T11:39:06Z",
+   "last_verified": "2026-12-17T11:39:06Z",
+   "last_substantive_update": "2026-12-17T11:39:06Z",
+   "trend": "Escalating",
+   "summary": "Russian attacks over 24 hours to 17 December 2026 killed at least eight people and wounded more than 70 in Ukraine's Zaporizhzhia and Kharkiv regions, according to local authorities. Four people, including a child, were killed in Zaporizhzhia region and four in Kharkiv city. In Zaporizhzhia city a massive drone attack injured 23 people, including two children, and damaged a five-storey apartment block. Russia's defence ministry said it struck two Dnipro River bridges in Zaporizhzhia used for supplies. The strikes come days after strikes on buses in Zaporizhzhia (GI-2026-0100) and ahead of the holiday ceasefires announced for late December (GI-2026-0101).",
+   "confirmed_facts": [
+    {
+     "text": "Russian attacks over the previous 24 hours killed at least eight people and wounded more than 70 in the Zaporizhzhia and Kharkiv regions, according to local authorities.",
+     "sources": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Four people, among them three men and an 85-year-old woman, were killed in Kharkiv, according to Governor Oleh Syniehubov.",
+     "sources": [
+      0,
+      2
+     ]
+    },
+    {
+     "text": "Four people, including a child, were killed in Zaporizhzhia region, according to regional official Ivan Fedorov.",
+     "sources": [
+      0,
+      3
+     ]
+    },
+    {
+     "text": "In Zaporizhzhia city, 23 people including two children were injured in the attack.",
+     "sources": [
+      1,
+      3
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Russian forces struck two Dnipro River bridges in Zaporizhzhia used for supplies, one of them for the third day in a row.",
+     "sources": [
+      0,
+      1
+     ],
+     "attributed_to": "Russian Defence Ministry, as reported by Reuters"
+    },
+    {
+     "text": "There were 748 strikes on Zaporizhzhia region in a day, including 639 drones, mostly FPV, and 109 artillery strikes, on 47 settlements.",
+     "sources": [
+      3
+     ],
+     "attributed_to": "Ivan Fedorov, Zaporizhzhia regional official"
+    },
+    {
+     "text": "Russian forces attacked Kharkiv and 11 other settlements with five missiles and more than 200 drones, injuring 36 people including three children.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Oleh Syniehubov, head of the Kharkiv Regional Military Administration"
+    },
+    {
+     "text": "Russian forces are about 23 km from Zaporizhzhia city, not 2 km as Russia claims.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Ukrainian President Volodymyr Zelenskiy, speaking to Reuters"
+    },
+    {
+     "text": "Russia does not deliberately target civilians.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Russian government, as reported by Reuters"
+    }
+   ],
+   "international_perspectives": [],
+   "impact_assessment": "Assessment: sustained, high-volume drone and missile strikes on Zaporizhzhia and Kharkiv, together with Russian strikes on Dnipro crossings, point to pressure on Zaporizhzhia's supply lines and continued civilian harm despite the announced holiday ceasefires. Expect further strikes on the city's bridges and infrastructure in the run-up to 31 December.",
+   "priority_rationale": "MODERATE: multiple civilian deaths and dozens injured in a single day, plus strikes on strategic bridges, in an ongoing war with daily attacks.",
+   "unknowns": [
+    "Extent of damage to the Dnipro bridges and Zaporizhzhia's supply routes",
+    "Whether the holiday ceasefires will hold"
+   ],
+   "reassessment_triggers": [
+    "Further mass-casualty strikes on Zaporizhzhia or Kharkiv",
+    "Loss of a Dnipro crossing or a Russian advance toward Zaporizhzhia city",
+    "Collapse or start of the announced holiday ceasefires"
+   ],
+   "monitoring_actions": [
+    "Track Zaporizhzhia and Kharkiv regional administration reports",
+    "Monitor Russian Defence Ministry claims about Zaporizhzhia crossings"
+   ],
+   "sources": [
+    {
+     "publisher": "The Kathmandu Post (Reuters)",
+     "title": "Eight killed, dozens wounded in Russian strikes on Ukraine's Zaporizhzhia, Kharkiv",
+     "published": "2026-12-17",
+     "url": "https://kathmandupost.com/world/2026/12/17/eight-killed-dozens-wounded-in-russian-strikes-on-ukraine-s-zaporizhzhia-kharkiv",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "Reuters"
+    },
+    {
+     "publisher": "Cyprus Mail (Reuters)",
+     "title": "Russian strikes batter southeastern Ukraine, kill one and injure more than 20",
+     "published": "2026-12-17",
+     "url": "https://cyprus-mail.com/2026/12/17/russian-strikes-batter-southeastern-ukraine-kill-one-and-injure-more-than-20",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": "Reuters"
+    },
+    {
+     "publisher": "LB.ua",
+     "title": "Russians Strike 12 Settlements in Kharkiv Region: Four Killed, Dozens Injured",
+     "published": "2026-12-17",
+     "url": "https://en.lb.ua/news/2026/12/17/54910_russians_strike_12_settlements.html",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "LB.ua",
+     "title": "Russia Killed Four Residents in Zaporizhzhia Region Yesterday, Including a Child (Updated)",
+     "published": "2026-12-17",
+     "url": "https://en.lb.ua/news/2026/12/17/54996_russia_killed_four_residents.html",
+     "type": "news",
+     "accessed": "2026-12-17",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-17T11:39:06Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-17T11:39:06Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
   },
   {
    "id": "GI-2026-0131",
