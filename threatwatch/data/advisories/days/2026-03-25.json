@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-25",
-  "count": 164,
+  "count": 176,
   "items": [
     {
       "id": "openSUSE-SU-2026:10420-1",
@@ -349,6 +349,141 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-1519",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "If a BIND resolver is performing DNSSEC validation and encounters a maliciously crafted zone, the resolver may consume excessive CPU. Authoritative-only servers are generally unaffected, although there are circumstances…",
+      "url": "https://ubuntu.com/security/notices/USN-8124-1",
+      "released": "2026-03-25T00:00:00Z",
+      "updated": "2026-11-24T10:20:36Z",
+      "cves": [
+        "CVE-2026-1519"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-3104",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A specially crafted domain can be used to cause a memory leak in a BIND resolver simply by querying this domain. This issue affects BIND 9 versions 9.20.0 through 9.20.20, 9.21.0 through 9.21.19, and 9.20.9-S1 through 9…",
+      "url": "https://ubuntu.com/security/notices/USN-8124-1",
+      "released": "2026-03-25T00:00:00Z",
+      "updated": "2026-11-24T10:20:37Z",
+      "cves": [
+        "CVE-2026-3104"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.20.11-1ubuntu2.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-3119",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Under certain conditions, `named` may crash when processing a correctly signed query containing a TKEY record. The affected code can only be reached if an incoming request has a valid transaction signature (TSIG) from a…",
+      "url": "https://ubuntu.com/security/notices/USN-8124-1",
+      "released": "2026-03-25T00:00:00Z",
+      "updated": "2026-11-24T10:20:37Z",
+      "cves": [
+        "CVE-2026-3119"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.20.11-1ubuntu2.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-3591",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A use-after-return vulnerability exists in the `named` server when handling DNS queries signed with SIG(0). Using a specially-crafted DNS request, an attacker may be able to cause an ACL to improperly (mis)match an IP a…",
+      "url": "https://ubuntu.com/security/notices/USN-8124-1",
+      "released": "2026-03-25T00:00:00Z",
+      "updated": "2026-11-24T10:20:38Z",
+      "cves": [
+        "CVE-2026-3591"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.20.11-1ubuntu2.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-3608",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Sending a maliciously crafted message to the kea-ctrl-agent, kea-dhcp-ddns, kea-dhcp4, or kea-dhcp6 daemons over any configured API socket or HA listener can cause the receiving daemon to exit with a stack overflow erro…",
+      "url": "https://ubuntu.com/security/notices/USN-8403-1",
+      "released": "2026-03-25T00:00:00Z",
+      "updated": "2026-11-24T10:20:38Z",
+      "cves": [
+        "CVE-2026-3608"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: isc-kea"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in isc-kea 2.4.1-3ubuntu0.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in isc-kea 2.6.3-2ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "msrc_CVE-2026-33056",
@@ -2038,6 +2173,40 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "SUSE-SU-2026:1008-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for Prometheus",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20261008-1/",
+      "released": "2026-03-25T10:07:27Z",
+      "updated": "2026-12-15T10:15:55Z",
+      "cves": [
+        "CVE-2025-12816",
+        "CVE-2025-13465",
+        "CVE-2025-61140",
+        "CVE-2026-1615",
+        "CVE-2026-25547"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Manager Client Tools 15",
+        "SUSE Manager Client Tools for SLE Micro 5",
+        "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+        "SUSE Linux Enterprise Server 15 SP7",
+        "SUSE Linux Enterprise Desktop 15 SP7"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "SUSE-SU-2026:1010-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -2288,6 +2457,39 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SUSE-SU-2026:1028-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for salt",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20261028-1/",
+      "released": "2026-03-25T10:16:17Z",
+      "updated": "2026-12-15T10:15:57Z",
+      "cves": [
+        "CVE-2025-13836",
+        "CVE-2025-67724",
+        "CVE-2025-67725",
+        "CVE-2025-67726"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Micro 5.3",
+        "SUSE Linux Enterprise Micro 5.4",
+        "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+        "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+        "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "SUSE-SU-2026:1029-1",
@@ -3480,6 +3682,37 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "SUSE-SU-2026:1040-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for systemd",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20261040-1/",
+      "released": "2026-03-25T12:43:09Z",
+      "updated": "2026-12-15T10:15:59Z",
+      "cves": [
+        "CVE-2026-29111",
+        "CVE-2026-4105"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+        "SUSE Linux Enterprise Server 15 SP7",
+        "SUSE Linux Enterprise Desktop 15 SP7",
+        "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+        "Open Enterprise Server 25.4"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "USN-8098-7",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -3707,6 +3940,24 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "CVE-2026-25401",
+      "src": "cvelistv5",
+      "vendor": "Arni Cinco",
+      "title": "WordPress WPCargo Track & Trace plugin <= 8.0.5 - Broken Access Control vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-25401",
+      "released": "2026-03-25T16:14:48Z",
+      "updated": "2026-12-09T22:39:05Z",
+      "cves": [
+        "CVE-2026-25401"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Arni Cinco WPCargo Track & Trace"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
       "id": "USN-8123-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -3890,6 +4141,38 @@
         "Ubuntu: gitlab"
       ],
       "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-2726",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GitLab has remediated an issue in GitLab CE/EE affecting all versions from 11.10 before 18.8.7, 18.9 before 18.9.3, and 18.10 before 18.10.1 that could have allowed an authenticated user to perform unauthorized actions …",
+      "released": "2026-03-25T17:16:00Z",
+      "updated": "2026-11-24T10:20:37Z",
+      "cves": [
+        "CVE-2026-2726"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-2745",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GitLab has remediated an issue in GitLab CE/EE affecting all versions from 7.11 before 18.8.7, 18.9 before 18.9.3, and 18.10 before 18.10.1 that could have allowed an unauthenticated user to bypass WebAuthn two-factor a…",
+      "released": "2026-03-25T17:16:00Z",
+      "updated": "2026-11-24T10:20:37Z",
+      "cves": [
+        "CVE-2026-2745"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gitlab"
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-80996",
@@ -4581,6 +4864,23 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-70952",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "pf4j before 20c2f80 has a path traversal vulnerability in the extract() function of Unzip.java, where improper handling of zip entry names can allow directory traversal or Zip Slip attacks, due to a lack of proper path …",
+      "released": "2026-03-25T19:16:00Z",
+      "updated": "2026-11-24T10:19:57Z",
+      "cves": [
+        "CVE-2025-70952"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpf4j-java",
+        "Ubuntu: libpf4j-update-java"
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "SUSE-SU-2026:1046-1",

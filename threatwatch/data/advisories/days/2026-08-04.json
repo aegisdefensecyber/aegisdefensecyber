@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-04",
-  "count": 107,
+  "count": 112,
   "items": [
     {
       "id": "openSUSE-SU-2026:11442-1",
@@ -311,9 +311,15 @@
       "vendor": "Ossfuzz",
       "title": "Bad-cast to typename shared_ptr ::element_type' (aka 'Assimp::Blender::CollectionChild') from Assimp::Blender::CollectionObject",
       "released": "2026-08-04T00:03:21Z",
-      "updated": "2026-11-10T14:33:13Z",
+      "updated": "2026-12-17T14:29:37Z",
       "products": [
         "OSS-Fuzz: assimp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in assimp 3c9628a900af839f4b776ec9c0de3d87d704e4ae",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -1009,6 +1015,23 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-10050",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Eclipse Jetty, the Digest authentication server-side component uses ISO-8859-1 to encode the password as bytes. This was done because the initial specification for HTTP did not specify explicitly a charset, and it wa…",
+      "released": "2026-08-04T11:22:00Z",
+      "updated": "2026-11-24T10:20:46Z",
+      "cves": [
+        "CVE-2026-10050"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jetty12",
+        "Ubuntu: jetty9"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
       "id": "CVE-2026-66884",
       "src": "cvelistv5",
       "vendor": "Erlang Ecosystem Foundation",
@@ -1405,6 +1428,35 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "RHSA-2026:50070",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50070",
+      "released": "2026-08-04T12:45:07Z",
+      "updated": "2026-12-12T12:55:59Z",
+      "cves": [
+        "CVE-2026-69153"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50070"
+        },
+        {
+          "t": "Pass map: false when invoking PostCSS to disable source map auto-loading. This prevents the path traversal from being triggered, though it removes source map s…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "RHSA-2026:50065",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1546,6 +1598,37 @@
         "Red Hat Red Hat Enterprise Linux 9"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:50085",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat JBoss Enterprise Application Platform 8.1.7.1 XP 6.0.5.1 release",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50085",
+      "released": "2026-08-04T13:59:30Z",
+      "updated": "2026-12-12T01:44:28Z",
+      "cves": [
+        "CVE-2026-42587",
+        "CVE-2026-48043"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat JBoss Enterprise Application Platform",
+        "Red Hat JBoss Enterprise Application Platform 6.0.5.GA"
+      ],
+      "fix": [
+        {
+          "t": "Before applying the update, make sure all previously released errata relevant to your system have been applied. Also, back up your existing installation, inclu…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50085"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-94574",
@@ -1973,6 +2056,47 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:50221",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Satellite 6.19.3 Async Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50221",
+      "released": "2026-08-04T16:01:00Z",
+      "updated": "2026-12-12T01:43:49Z",
+      "cves": [
+        "CVE-2026-2332",
+        "CVE-2026-12515",
+        "CVE-2026-54059",
+        "CVE-2026-54060",
+        "CVE-2026-54297",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-57236"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Satellite 6",
+        "Red Hat Satellite 6.19 for RHEL 9"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For detailed instructions how to apply this up…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50221"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected…",
+          "u": null
+        },
+        {
+          "t": "Red Hat is not aware of a practical temporary workaround that fully mitigates this issue or meets Red Hat Product Security's standards for usability, deploymen…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
       "id": "SUSE-SU-2026:3496-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -2064,6 +2188,42 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:50287",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50287",
+      "released": "2026-08-04T16:47:41Z",
+      "updated": "2026-12-12T12:55:31Z",
+      "cves": [
+        "CVE-2026-69153",
+        "CVE-2026-72815",
+        "CVE-2026-73086",
+        "CVE-2026-73646"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50287"
+        },
+        {
+          "t": "Pass map: false when invoking PostCSS to disable source map auto-loading. This prevents the path traversal from being triggered, though it removes source map s…",
+          "u": null
+        },
+        {
+          "t": "Do not rely on the `RealIP` middleware when accepting connections from untrusted networks. Instead, configure an upstream reverse proxy (such as NGINX or HAPro…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "RHSA-2026:50119",

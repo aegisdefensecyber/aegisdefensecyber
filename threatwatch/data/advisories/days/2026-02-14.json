@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-02-14",
-  "count": 31,
+  "count": 37,
   "items": [
     {
       "id": "openSUSE-SU-2026:10201-1",
@@ -323,6 +323,42 @@
       "seen": "2026-12-09"
     },
     {
+      "id": "UBUNTU-CVE-2025-71200",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: mmc: sdhci-of-dwcmshc: Prevent illegal clock reduction in HS200/HS400 mode When operating in HS200 or HS400 timing modes, reducing the clock frequency …",
+      "url": "https://ubuntu.com/security/notices/USN-8278-1",
+      "released": "2026-02-14T15:16:00Z",
+      "updated": "2026-11-24T10:20:22Z",
+      "cves": [
+        "CVE-2025-71200"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1057.60~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1059.65~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1058.65~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
       "id": "AZL-77691",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -394,6 +430,42 @@
         "Linux Linux"
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-71201",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfs: Fix early read unlock of page with EOF in middle The read result collection for buffered reads seems to run ahead of the completion of subreques…",
+      "url": "https://ubuntu.com/security/notices/USN-8570-1",
+      "released": "2026-02-14T16:15:00Z",
+      "updated": "2026-11-24T10:20:23Z",
+      "cves": [
+        "CVE-2025-71201"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure-6.17 6.17.0-1021.21~24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-6.17 6.17.0-1021.24~24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-hwe-6.17 6.17.0-41.41~24.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-77724",
@@ -589,6 +661,120 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-71203",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: riscv: Sanitize syscall table indexing under speculation The syscall number is a user-controlled value used to index into the syscall table. Use array_…",
+      "url": "https://ubuntu.com/security/notices/USN-8567-1",
+      "released": "2026-02-14T17:15:00Z",
+      "updated": "2026-11-24T10:20:23Z",
+      "cves": [
+        "CVE-2025-71203"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1061.64~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1063.71~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1062.69~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-71204",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: smb/server: fix refcount leak in parse_durable_handle_context() When the command is a replay operation and -ENOEXEC is returned, the refcount of ksmbd_…",
+      "released": "2026-02-14T17:15:00Z",
+      "updated": "2026-11-24T10:20:23Z",
+      "cves": [
+        "CVE-2025-71204"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-71220",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: smb/server: call ksmbd_session_rpc_close() on error path in create_smb2_pipe() When ksmbd_iov_pin_rsp() fails, we should call ksmbd_session_rpc_close().",
+      "url": "https://ubuntu.com/security/notices/USN-8278-1",
+      "released": "2026-02-14T17:15:00Z",
+      "updated": "2026-11-24T10:20:23Z",
+      "cves": [
+        "CVE-2025-71220"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1111.118~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1116.125~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-5.15 5.15.0-1116.125~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-71223",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: smb/server: fix refcount leak in smb2_open() When ksmbd_vfs_getattr() fails, the reference count of ksmbd_file must be released.",
+      "released": "2026-02-14T17:15:00Z",
+      "updated": "2026-11-24T10:20:24Z",
+      "cves": [
+        "CVE-2025-71223"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-77757",

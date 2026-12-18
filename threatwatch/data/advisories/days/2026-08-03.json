@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-03",
-  "count": 125,
+  "count": 130,
   "items": [
     {
       "id": "openSUSE-SU-2026:11438-1",
@@ -740,6 +740,38 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-6694",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in GIMP's file-png plugin. A remote attacker can exploit this by crafting a malicious Animated Portable Network Graphics (APNG) image containing an oversized tRNS chunk. This can lead to a stack-based b…",
+      "released": "2026-08-03T06:16:00Z",
+      "updated": "2026-11-24T10:20:42Z",
+      "cves": [
+        "CVE-2026-6694"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gimp"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6695",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in GIMP. A remote attacker could exploit this by tricking a user into opening a specially crafted PAA (Paint Shop Pro Array) image file. This vulnerability, a heap-based out-of-bounds write in the decod…",
+      "released": "2026-08-03T06:16:00Z",
+      "updated": "2026-11-24T10:20:42Z",
+      "cves": [
+        "CVE-2026-6695"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gimp"
+      ],
+      "seen": "2026-12-17"
+    },
+    {
       "id": "GHSA-qp49-qgx5-5m26",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -1215,6 +1247,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-12259",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In nltk version 3.9.4, the `nltk.downloader.Downloader._download_package()` function writes downloaded package bytes to disk and may extract them before enforcing SHA-256 or MD5 checksum validation. This allows an attac…",
+      "released": "2026-08-03T08:17:00Z",
+      "updated": "2026-11-24T10:20:48Z",
+      "cves": [
+        "CVE-2026-12259"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nltk"
+      ],
+      "seen": "2026-12-17"
     },
     {
       "id": "PYSEC-2026-4318",
@@ -2088,6 +2136,96 @@
       ],
       "reviewed": true,
       "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:49701",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat JBoss Enterprise Application Platform 8.1.7 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:49701",
+      "released": "2026-08-03T15:40:37Z",
+      "updated": "2026-12-12T01:44:02Z",
+      "cves": [
+        "CVE-2026-42578",
+        "CVE-2026-42579",
+        "CVE-2026-42581",
+        "CVE-2026-42584",
+        "CVE-2026-42585",
+        "CVE-2026-42587",
+        "CVE-2026-44249",
+        "CVE-2026-45416",
+        "CVE-2026-45674",
+        "CVE-2026-47691",
+        "CVE-2026-50010"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Red Hat JBoss Enterprise Application Platform",
+        "Red Hat JBoss Enterprise Application Platform 8.1.7.GA"
+      ],
+      "fix": [
+        {
+          "t": "Before applying the update, make sure all previously released errata relevant to your system have been applied. Also, back up your existing installation, inclu…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:49701"
+        },
+        {
+          "t": "Applications utilizing Netty's HttpProxyHandler must ensure that any user-controlled input used to populate outbound headers is rigorously sanitized to prevent…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:49700",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat JBoss Enterprise Application Platform 8.1.7 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:49700",
+      "released": "2026-08-03T15:45:22Z",
+      "updated": "2026-12-12T01:44:02Z",
+      "cves": [
+        "CVE-2026-42578",
+        "CVE-2026-42579",
+        "CVE-2026-42581",
+        "CVE-2026-42584",
+        "CVE-2026-42585",
+        "CVE-2026-42587",
+        "CVE-2026-44249",
+        "CVE-2026-45416",
+        "CVE-2026-45674",
+        "CVE-2026-47691",
+        "CVE-2026-50010"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Red Hat JBoss Enterprise Application Platform",
+        "Red Hat JBoss EAP 8.1 for RHEL 9",
+        "Red Hat JBoss EAP 8.1 for RHEL 8",
+        "Red Hat JBoss EAP 8.1 for RHEL 10"
+      ],
+      "fix": [
+        {
+          "t": "Before applying the update, make sure all previously released errata relevant to your system have been applied. Also, back up your existing installation, inclu…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:49700"
+        },
+        {
+          "t": "Applications utilizing Netty's HttpProxyHandler must ensure that any user-controlled input used to populate outbound headers is rigorously sanitized to prevent…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-17"
     },
     {
       "id": "AZL-94599",
