@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-11",
-  "count": 917,
+  "count": 995,
   "items": [
     {
       "id": "ASB-A-328182084",
@@ -2081,7 +2081,7 @@
       "title": "The MongoDB Node.js driver does not consistently enforce its permitted-host restriction during OIDC authentication. A…",
       "url": "https://scout.docker.com/v/DHI-bvev-lrwj-ede4-o2w4",
       "released": "2026-12-11T00:30:37Z",
-      "updated": "2026-12-16T09:09:06Z",
+      "updated": "2026-12-18T05:37:29Z",
       "cves": [
         "CVE-2026-126835"
       ],
@@ -6241,6 +6241,29 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "CVE-2026-149757",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "Sssd: sssd: out-of-bounds read in sssd_pam via zero-length string item in extract_string()",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149757",
+      "released": "2026-12-11T01:00:44Z",
+      "updated": "2026-12-11T16:05:57Z",
+      "cves": [
+        "CVE-2026-149757"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Red Hat DPU kit for NVIDIA",
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "Red Hat Red Hat Enterprise Linux 7",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "msrc_CVE-2026-122155",
       "src": "csaf_microsoft",
       "vendor": "Microsoft",
@@ -6578,14 +6601,22 @@
       "title": "Apache HTTP Server: mod_ssl HTTP/2 per-location authentication bypass",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-106165.json",
       "released": "2026-12-11T01:07:17Z",
-      "updated": "2026-12-13T01:08:35Z",
+      "updated": "2026-12-17T14:10:16Z",
       "cves": [
         "CVE-2026-106165"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
       "products": [
         "Azure Linux",
-        "azl4 httpd 0:2.4.71-1.2.1.azl4",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "httpd",
+        "azl4 httpd 0:2.4.71-1.2.1.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6747,7 +6778,7 @@
       "title": "Apache HTTP Server: mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-121991.json",
       "released": "2026-12-11T01:12:29Z",
-      "updated": "2026-12-14T22:07:35Z",
+      "updated": "2026-12-17T14:10:11Z",
       "cves": [
         "CVE-2026-121991"
       ],
@@ -6755,8 +6786,13 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "httpd",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "httpd"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6768,7 +6804,7 @@
       "title": "Apache HTTP Server: mod_http2 assertion in stream setup",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-141404.json",
       "released": "2026-12-11T01:12:29Z",
-      "updated": "2026-12-15T01:09:24Z",
+      "updated": "2026-12-17T14:09:37Z",
       "cves": [
         "CVE-2026-141404"
       ],
@@ -6778,6 +6814,12 @@
         "Azure Linux",
         "httpd",
         "mod_http2"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6807,15 +6849,23 @@
       "title": "Apache HTTP Server: mod_http2 Use-After-Free in nghttp2 user_data",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-58577.json",
       "released": "2026-12-11T01:12:47Z",
-      "updated": "2026-12-13T01:08:15Z",
+      "updated": "2026-12-17T14:09:27Z",
       "cves": [
         "CVE-2026-58577"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
+        "httpd",
         "azl4 httpd 0:2.4.71-1.2.1.azl4",
-        "azl4 mod_http2 0:2.0.42-2.azl4",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "azl4 mod_http2 0:2.0.42-2.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6827,14 +6877,22 @@
       "title": "Apache HTTP Server: mod_authn_socache race conditions",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-128881.json",
       "released": "2026-12-11T01:13:19Z",
-      "updated": "2026-12-13T01:08:26Z",
+      "updated": "2026-12-17T14:09:55Z",
       "cves": [
         "CVE-2026-128881"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
-        "azl4 httpd 0:2.4.71-1.2.1.azl4",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "httpd",
+        "azl4 httpd 0:2.4.71-1.2.1.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6886,14 +6944,21 @@
       "title": "Apache HTTP Server: htcacheclean escalation of privileges",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-130902.json",
       "released": "2026-12-11T01:14:05Z",
-      "updated": "2026-12-14T22:07:55Z",
+      "updated": "2026-12-17T14:09:48Z",
       "cves": [
         "CVE-2026-130902"
       ],
+      "sev": "LOW",
+      "cvss": 2.5,
       "products": [
         "Azure Linux",
-        "httpd",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "httpd"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-11"
@@ -6943,14 +7008,21 @@
       "title": "Apache HTTP Server: mod_authnz_ldap incorrect authorization with \"AuthLDAPCompareDNOnServer ON\" and \"Require ldap-dn\"",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-135118.json",
       "released": "2026-12-11T01:15:43Z",
-      "updated": "2026-12-14T22:07:59Z",
+      "updated": "2026-12-17T14:10:06Z",
       "cves": [
         "CVE-2026-135118"
       ],
+      "sev": "LOW",
+      "cvss": 3.7,
       "products": [
         "Azure Linux",
-        "httpd",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "httpd"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-12"
@@ -7001,7 +7073,7 @@
       "title": "Apache HTTP Server: mod_http2 RCE via host name lookups",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-137827.json",
       "released": "2026-12-11T01:16:15Z",
-      "updated": "2026-12-15T01:09:20Z",
+      "updated": "2026-12-17T14:09:30Z",
       "cves": [
         "CVE-2026-137827"
       ],
@@ -7011,6 +7083,12 @@
         "Azure Linux",
         "httpd",
         "mod_http2"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-12"
@@ -7022,7 +7100,7 @@
       "title": "Dbus: dbus: privilege escalation via forged replies in libdbus",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-143951.json",
       "released": "2026-12-11T01:16:17Z",
-      "updated": "2026-12-15T01:07:14Z",
+      "updated": "2026-12-17T14:08:47Z",
       "cves": [
         "CVE-2026-143951"
       ],
@@ -7034,6 +7112,12 @@
         "rust",
         "rust-libdbus-sys"
       ],
+      "fix": [
+        {
+          "t": "0:1.15.8-4.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
+      ],
       "lang": "en",
       "seen": "2026-12-12"
     },
@@ -7044,7 +7128,7 @@
       "title": "Apache HTTP Server: mod_http2 mmap() use-after-free",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-137884.json",
       "released": "2026-12-11T01:16:23Z",
-      "updated": "2026-12-14T22:08:06Z",
+      "updated": "2026-12-17T14:09:22Z",
       "cves": [
         "CVE-2026-137884"
       ],
@@ -7053,8 +7137,13 @@
       "products": [
         "Azure Linux",
         "httpd",
-        "mod_http2",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "mod_http2"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-12"
@@ -7110,7 +7199,7 @@
       "title": "Apache HTTP Server: mod_http2 method pseudo-header NULL pointer dereference",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-138782.json",
       "released": "2026-12-11T01:16:37Z",
-      "updated": "2026-12-15T01:09:27Z",
+      "updated": "2026-12-17T14:10:01Z",
       "cves": [
         "CVE-2026-138782"
       ],
@@ -7120,6 +7209,12 @@
         "Azure Linux",
         "httpd",
         "mod_http2"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-12"
@@ -7151,7 +7246,7 @@
       "title": "Apache HTTP Server: mod_http2 race condition in allocator",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-138785.json",
       "released": "2026-12-11T01:16:42Z",
-      "updated": "2026-12-13T01:08:21Z",
+      "updated": "2026-12-17T14:09:42Z",
       "cves": [
         "CVE-2026-138785"
       ],
@@ -7160,8 +7255,13 @@
       "products": [
         "Azure Linux",
         "httpd",
-        "mod_http2",
-        "azl3 httpd 0:2.4.71-1.azl3"
+        "mod_http2"
+      ],
+      "fix": [
+        {
+          "t": "0:2.4.72-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-12-12"
@@ -7474,14 +7574,14 @@
       "title": "middleware.SupressNotFound calls Match with the live request routing context, mutating URLParams and RoutePath before…",
       "url": "https://scout.docker.com/v/DHI-lksa-i2ly-pomc-afxj",
       "released": "2026-12-11T01:19:43Z",
-      "updated": "2026-12-15T23:38:05Z",
+      "updated": "2026-12-18T09:00:57Z",
       "products": [
         "Docker Hardened Images: arangodb",
         "Docker Hardened Images: cloudflared",
         "Docker Hardened Images: cloudflared-dev",
         "Docker Hardened Images: cloudflared-fips",
         "Docker Hardened Images: cloudflared-fips-dev",
-        "Docker Hardened Images: connaisseur"
+        "Docker Hardened Images: cosign-2"
       ],
       "seen": "2026-12-13"
     },
@@ -7889,6 +7989,24 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "CVE-2026-103959",
+      "src": "cvelistv5",
+      "vendor": "wclovers",
+      "title": "WCFM Marketplace – Multivendor Marketplace for WooCommerce <= 3.8.3 - Authenticated (Custom+) Stored Cross-Site Scripting via Vendor Store 'Phone' and 'Social' Fields",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-103959",
+      "released": "2026-12-11T01:27:08Z",
+      "updated": "2026-12-11T12:43:06Z",
+      "cves": [
+        "CVE-2026-103959"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "wclovers WCFM Marketplace – Multivendor Marketplace for WooCommerce"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "DHI-xzus-iww3-wcuc-bpgq",
       "src": "osv_dhi",
       "vendor": "Dhi",
@@ -7950,7 +8068,7 @@
       "title": "Parsing deeply nested JSON structures can exceed Go's stack limit, and decrypting a ciphertext with A128CBC-HS256…",
       "url": "https://scout.docker.com/v/DHI-ycbe-paoz-tgdt-p3kl",
       "released": "2026-12-11T02:24:15Z",
-      "updated": "2026-12-14T23:34:49Z",
+      "updated": "2026-12-18T08:55:46Z",
       "products": [
         "Docker Hardened Images: alloy",
         "Docker Hardened Images: alloy-dev",
@@ -7982,7 +8100,7 @@
       "title": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview…",
       "url": "https://scout.docker.com/v/DHI-ftrl-it3r-bac6-nfcj",
       "released": "2026-12-11T03:04:25Z",
-      "updated": "2026-12-17T09:51:20Z",
+      "updated": "2026-12-18T09:12:18Z",
       "cves": [
         "CVE-2026-111189"
       ],
@@ -8017,7 +8135,7 @@
       "title": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in…",
       "url": "https://scout.docker.com/v/DHI-g6ff-a7w7-uhyc-5oxp",
       "released": "2026-12-11T03:04:25Z",
-      "updated": "2026-12-17T09:51:20Z",
+      "updated": "2026-12-18T09:12:18Z",
       "cves": [
         "CVE-2026-120506"
       ],
@@ -8052,7 +8170,7 @@
       "title": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning…",
       "url": "https://scout.docker.com/v/DHI-ikab-ruup-oxlr-2a2r",
       "released": "2026-12-11T03:04:25Z",
-      "updated": "2026-12-17T09:51:20Z",
+      "updated": "2026-12-18T09:12:18Z",
       "cves": [
         "CVE-2026-111182"
       ],
@@ -8079,6 +8197,24 @@
         }
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "CVE-2026-150049",
+      "src": "cvelistv5",
+      "vendor": "express-restify-mongoose project",
+      "title": "express-restify-mongoose before 8.0.0 allows disclosure of possibly sensitive information because its default onError middleware does not remove enough error details.",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150049",
+      "released": "2026-12-11T04:44:55Z",
+      "updated": "2026-12-11T16:06:27Z",
+      "cves": [
+        "CVE-2026-150049"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.9,
+      "products": [
+        "express-restify-mongoose project express-restify-mongoose"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-PYPI-GHSA-4ghm-82rg-pg6c",
@@ -9453,12 +9589,22 @@
       "title": "BELL-CVE-2026-145923",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-145923",
       "released": "2026-12-11T06:09:29Z",
-      "updated": "2026-12-11T06:21:29Z",
+      "updated": "2026-12-17T20:02:29Z",
       "cves": [
         "CVE-2026-145923"
       ],
       "products": [
         "Alpaquita: linux-lts"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts 6.12.122-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts 6.18.68-r1",
+          "u": null
+        }
       ],
       "seen": "2026-12-11"
     },
@@ -9469,12 +9615,22 @@
       "title": "BELL-CVE-2026-145926",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-145926",
       "released": "2026-12-11T06:09:29Z",
-      "updated": "2026-12-11T06:21:29Z",
+      "updated": "2026-12-17T20:02:29Z",
       "cves": [
         "CVE-2026-145926"
       ],
       "products": [
         "Alpaquita: linux-lts"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts 6.12.122-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts 6.18.68-r1",
+          "u": null
+        }
       ],
       "seen": "2026-12-11"
     },
@@ -9485,12 +9641,22 @@
       "title": "BELL-CVE-2026-145927",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-145927",
       "released": "2026-12-11T06:09:29Z",
-      "updated": "2026-12-11T06:21:29Z",
+      "updated": "2026-12-17T20:02:29Z",
       "cves": [
         "CVE-2026-145927"
       ],
       "products": [
         "Alpaquita: linux-lts"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-lts 6.12.122-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts 6.18.68-r1",
+          "u": null
+        }
       ],
       "seen": "2026-12-11"
     },
@@ -9716,7 +9882,7 @@
       "title": "Important: .NET 11.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112618",
       "released": "2026-12-11T06:10:32Z",
-      "updated": "2026-12-17T18:14:36Z",
+      "updated": "2026-12-18T06:12:19Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -9765,7 +9931,7 @@
       "title": "Important: .NET 10.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112621",
       "released": "2026-12-11T06:10:32Z",
-      "updated": "2026-12-17T18:14:35Z",
+      "updated": "2026-12-18T06:12:18Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -9814,7 +9980,7 @@
       "title": "Important: gdm security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112863",
       "released": "2026-12-11T06:10:32Z",
-      "updated": "2026-12-17T18:14:36Z",
+      "updated": "2026-12-18T06:12:18Z",
       "cves": [
         "CVE-2026-133445"
       ],
@@ -9842,13 +10008,40 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "BELL-CVE-2026-145112",
+      "src": "osv_bellsoft",
+      "vendor": "Bellsoft",
+      "title": "BELL-CVE-2026-145112",
+      "url": "https://docs.bell-sw.com/security/cves/CVE-2026-145112",
+      "released": "2026-12-11T06:11:33Z",
+      "updated": "2026-12-18T06:00:36Z",
+      "cves": [
+        "CVE-2026-145112"
+      ],
+      "products": [
+        "Alpaquita: glibc",
+        "BellSoft Hardened Containers: glibc"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in glibc 2.43.0-r19",
+          "u": null
+        },
+        {
+          "t": "Fixed in glibc 2.43.0-r19",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RLSA-2026:112620",
       "src": "osv_rocky",
       "vendor": "Rocky",
       "title": "Important: .NET 10.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112620",
       "released": "2026-12-11T06:15:09Z",
-      "updated": "2026-12-17T18:18:18Z",
+      "updated": "2026-12-18T06:16:32Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -9897,7 +10090,7 @@
       "title": "Important: .NET 11.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112622",
       "released": "2026-12-11T06:15:09Z",
-      "updated": "2026-12-17T18:18:18Z",
+      "updated": "2026-12-18T06:16:32Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -9946,7 +10139,7 @@
       "title": "Moderate: rpm security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112781",
       "released": "2026-12-11T06:15:09Z",
-      "updated": "2026-12-17T18:18:18Z",
+      "updated": "2026-12-18T06:16:32Z",
       "cves": [
         "CVE-2026-103242",
         "CVE-2026-95519",
@@ -9984,7 +10177,7 @@
       "title": "Critical: httpd and mod_http2 security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112930",
       "released": "2026-12-11T06:15:09Z",
-      "updated": "2026-12-17T18:18:18Z",
+      "updated": "2026-12-18T06:16:32Z",
       "cves": [
         "CVE-2026-137827",
         "CVE-2026-137884",
@@ -10034,6 +10227,258 @@
         "GROWI"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-137005",
+      "src": "cvelistv5",
+      "vendor": "easywpstuff",
+      "title": "Easy Optimizer <= 2.8.2 - Unauthenticated Stored Cross-Site Scripting via HTTP Host Header",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137005",
+      "released": "2026-12-11T06:41:51Z",
+      "updated": "2026-12-11T12:42:40Z",
+      "cves": [
+        "CVE-2026-137005"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "easywpstuff Easy Optimizer – Speed, Cache & Core Web Vitals for PageSpeed (Unused CSS, Delay JS)"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-144400",
+      "src": "cvelistv5",
+      "vendor": "jetmonsters",
+      "title": "JetFormBuilder <= 3.6.8.3 - Unauthenticated Stored Cross-Site Scripting via 'required_mark' Block Attribute",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144400",
+      "released": "2026-12-11T06:41:51Z",
+      "updated": "2026-12-11T12:42:53Z",
+      "cves": [
+        "CVE-2026-144400"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "jetmonsters JetFormBuilder — Dynamic Blocks Form Builder"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-128110",
+      "src": "cvelistv5",
+      "vendor": "johndarrel",
+      "title": "Hide My WP Ghost <= 7.0.19 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-128110",
+      "released": "2026-12-11T06:41:52Z",
+      "updated": "2026-12-11T12:42:27Z",
+      "cves": [
+        "CVE-2026-128110"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "johndarrel Hide My WP Ghost – Security & Firewall"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-144221",
+      "src": "cvelistv5",
+      "vendor": "hivepress",
+      "title": "HivePress <= 1.8.3 - Unauthenticated Stored Cross-Site Scripting via User Attribute Value",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144221",
+      "released": "2026-12-11T06:41:52Z",
+      "updated": "2026-12-11T12:42:14Z",
+      "cves": [
+        "CVE-2026-144221"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "hivepress HivePress – Business Directory, Listings & Classified Ads Plugin"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-132197",
+      "src": "cvelistv5",
+      "vendor": "wunderfarm",
+      "title": "WF Magnific Lightbox <= 0.9.14 - Unauthenticated Stored Cross-Site Scripting via Comment Link href",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-132197",
+      "released": "2026-12-11T06:41:53Z",
+      "updated": "2026-12-11T12:41:48Z",
+      "cves": [
+        "CVE-2026-132197"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "wunderfarm WF Magnific Lightbox"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-141428",
+      "src": "cvelistv5",
+      "vendor": "g5theme",
+      "title": "Essential Real Estate <= 5.3.9 - Authenticated (Subscriber+) Stored DOM-Based Cross-Site Scripting via 'property_map_address' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-141428",
+      "released": "2026-12-11T06:41:53Z",
+      "updated": "2026-12-11T12:42:01Z",
+      "cves": [
+        "CVE-2026-141428"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "g5theme Essential Real Estate"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-137054",
+      "src": "cvelistv5",
+      "vendor": "netweblogic",
+      "title": "Events Manager <= 7.7.1 - Unauthenticated Stored Cross-Site Scripting via JPEG IPTC 2:120 Caption",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137054",
+      "released": "2026-12-11T06:41:54Z",
+      "updated": "2026-12-11T12:41:35Z",
+      "cves": [
+        "CVE-2026-137054"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
+      "products": [
+        "netweblogic Events Manager – Calendar, Bookings, Tickets, Appointments and more!"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-142139",
+      "src": "cvelistv5",
+      "vendor": "philkurth",
+      "title": "Advanced Forms for ACF <= 1.9.3.9 - Unauthenticated Stored Cross-Site Scripting via 'af_submission' AJAX Action",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-142139",
+      "released": "2026-12-11T06:41:54Z",
+      "updated": "2026-12-11T12:41:23Z",
+      "cves": [
+        "CVE-2026-142139"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "philkurth Advanced Forms for ACF"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-107766",
+      "src": "cvelistv5",
+      "vendor": "invisnet",
+      "title": "WP fail2ban <= 5.4.2 - Unauthenticated Stored Cross-Site Scripting via 'purchased_plan' Parameter via Freemius Purchase-Completed Branch",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-107766",
+      "released": "2026-12-11T06:41:55Z",
+      "updated": "2026-12-11T12:41:10Z",
+      "cves": [
+        "CVE-2026-107766"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "invisnet WP fail2ban – Advanced Security"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-120480",
+      "src": "cvelistv5",
+      "vendor": "codepress",
+      "title": "Admin Columns <= 7.1.8 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Users Custom Field Column",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120480",
+      "released": "2026-12-11T06:41:56Z",
+      "updated": "2026-12-11T12:40:57Z",
+      "cves": [
+        "CVE-2026-120480"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "codepress Admin Columns"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-136997",
+      "src": "cvelistv5",
+      "vendor": "opajaap",
+      "title": "WP Photo Album Plus <= 9.3.08.001 - Unauthenticated Stored Cross-Site Scripting via 'wppa-shortcode' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136997",
+      "released": "2026-12-11T06:41:57Z",
+      "updated": "2026-12-11T12:40:44Z",
+      "cves": [
+        "CVE-2026-136997"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "opajaap WP Photo Album Plus"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-127918",
+      "src": "cvelistv5",
+      "vendor": "wpmanageninja",
+      "title": "Ninja Tables <= 5.5.1 - Unauthenticated Stored Cross-Site Scripting via Fluent Forms Submission Value",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-127918",
+      "released": "2026-12-11T06:41:58Z",
+      "updated": "2026-12-11T12:40:18Z",
+      "cves": [
+        "CVE-2026-127918"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
+      "products": [
+        "wpmanageninja Ninja Tables – Responsive Table Builder for Data, Pricing & Product Tables"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-136487",
+      "src": "cvelistv5",
+      "vendor": "dfactory",
+      "title": "Responsive Lightbox & Gallery <= 2.7.11.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136487",
+      "released": "2026-12-11T06:41:58Z",
+      "updated": "2026-12-11T12:40:31Z",
+      "cves": [
+        "CVE-2026-136487"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
+      "products": [
+        "dfactory Responsive Lightbox & Gallery"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-136889",
+      "src": "cvelistv5",
+      "vendor": "peterschulznl",
+      "title": "WP Data Access <= 5.5.95 - Unauthenticated Stored Cross-Site Scripting via 'wpda/app/insert' REST Endpoint",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136889",
+      "released": "2026-12-11T06:41:59Z",
+      "updated": "2026-12-11T12:40:05Z",
+      "cves": [
+        "CVE-2026-136889"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "peterschulznl WP Data Access – App Builder for Tables, Forms, Dashboards, Charts & Maps"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "BREW-bbot-CVE-2026-111182",
@@ -10882,6 +11327,24 @@
         }
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "CVE-2026-148770",
+      "src": "cvelistv5",
+      "vendor": "Rometheme",
+      "title": "WordPress RTMKit plugin < 3.0.2 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148770",
+      "released": "2026-12-11T07:16:18Z",
+      "updated": "2026-12-11T12:39:52Z",
+      "cves": [
+        "CVE-2026-148770"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Rometheme RTMKit"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-NPM-CVE-2025-62718",
@@ -11962,6 +12425,24 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "CVE-2026-148773",
+      "src": "cvelistv5",
+      "vendor": "Rometheme",
+      "title": "WordPress RTMKit plugin < 3.0.2 - Broken Access Control vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148773",
+      "released": "2026-12-11T07:31:02Z",
+      "updated": "2026-12-11T16:06:43Z",
+      "cves": [
+        "CVE-2026-148773"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Rometheme RTMKit"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "ROOT-OS-DEBIAN-12-CVE-2007-0086",
       "src": "osv_root",
       "vendor": "Root",
@@ -11987,6 +12468,276 @@
         }
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "CVE-2026-137116",
+      "src": "cvelistv5",
+      "vendor": "robin-w",
+      "title": "bbp style pack <= 6.5.3 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Author Display Name",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137116",
+      "released": "2026-12-11T07:41:55Z",
+      "updated": "2026-12-11T12:39:39Z",
+      "cves": [
+        "CVE-2026-137116"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "robin-w bbp style pack"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-125010",
+      "src": "cvelistv5",
+      "vendor": "multiparcels",
+      "title": "NOPARCELS / MultiParcels Shipping For WooCommerce <= 1.30.47 - Unauthenticated Stored Cross-Site Scripting via 'set_sender_location' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-125010",
+      "released": "2026-12-11T07:41:56Z",
+      "updated": "2026-12-11T12:39:13Z",
+      "cves": [
+        "CVE-2026-125010"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "multiparcels NOPARCELS / MultiParcels Shipping For WooCommerce"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-145550",
+      "src": "cvelistv5",
+      "vendor": "radykal",
+      "title": "Fancy Product Designer <= 6.5.4 - Unauthenticated Stored Cross-Site Scripting via 'fpd_createshareurl' AJAX Action",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-145550",
+      "released": "2026-12-11T07:41:56Z",
+      "updated": "2026-12-11T12:39:01Z",
+      "cves": [
+        "CVE-2026-145550"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "radykal Fancy Product Designer"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-149128",
+      "src": "cvelistv5",
+      "vendor": "rubengc",
+      "title": "GamiPress <= 8.2.3 - Authenticated (Contributor+) Stored Cross-Site Scripting via 'type' Shortcode Attribute",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149128",
+      "released": "2026-12-11T07:41:56Z",
+      "updated": "2026-12-11T12:39:26Z",
+      "cves": [
+        "CVE-2026-149128"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "rubengc GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148776",
+      "src": "cvelistv5",
+      "vendor": "NOUS Ouvert Utile et Simple",
+      "title": "WordPress Event post plugin < 6.1.4 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148776",
+      "released": "2026-12-11T07:57:46Z",
+      "updated": "2026-12-11T12:38:48Z",
+      "cves": [
+        "CVE-2026-148776"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "NOUS Ouvert Utile et Simple Event post"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-141006",
+      "src": "cvelistv5",
+      "vendor": "Magepeople inc.",
+      "title": "WordPress WpEvently plugin < 5.7.18 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-141006",
+      "released": "2026-12-11T08:00:43Z",
+      "updated": "2026-12-11T12:38:35Z",
+      "cves": [
+        "CVE-2026-141006"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Magepeople inc. WpEvently"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148786",
+      "src": "cvelistv5",
+      "vendor": "POSIMYTH Innovations",
+      "title": "WordPress Nexter Blocks plugin < 5.0.16 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148786",
+      "released": "2026-12-11T08:02:13Z",
+      "updated": "2026-12-11T12:38:22Z",
+      "cves": [
+        "CVE-2026-148786"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "POSIMYTH Innovations Nexter Blocks"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-144175",
+      "src": "cvelistv5",
+      "vendor": "Brainstorm Force",
+      "title": "WordPress SureDash plugin < 1.13.6 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144175",
+      "released": "2026-12-11T08:02:22Z",
+      "updated": "2026-12-11T12:38:09Z",
+      "cves": [
+        "CVE-2026-144175"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Brainstorm Force SureDash"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148789",
+      "src": "cvelistv5",
+      "vendor": "TMS",
+      "title": "WordPress IvyForms plugin < 1.7 - Content Injection vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148789",
+      "released": "2026-12-11T08:02:55Z",
+      "updated": "2026-12-11T16:06:56Z",
+      "cves": [
+        "CVE-2026-148789"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "TMS IvyForms"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148791",
+      "src": "cvelistv5",
+      "vendor": "PublishPress",
+      "title": "WordPress Gutenberg Blocks plugin < 3.7.9 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148791",
+      "released": "2026-12-11T08:03:32Z",
+      "updated": "2026-12-11T12:37:56Z",
+      "cves": [
+        "CVE-2026-148791"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "PublishPress Gutenberg Blocks"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148793",
+      "src": "cvelistv5",
+      "vendor": "King Addons",
+      "title": "WordPress King Addons for Elementor plugin < 51.1.91 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148793",
+      "released": "2026-12-11T08:03:58Z",
+      "updated": "2026-12-11T12:37:43Z",
+      "cves": [
+        "CVE-2026-148793"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "King Addons King Addons for Elementor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148794",
+      "src": "cvelistv5",
+      "vendor": "POSIMYTH Innovations",
+      "title": "WordPress Nexter Blocks plugin < 5.0.16 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148794",
+      "released": "2026-12-11T08:03:59Z",
+      "updated": "2026-12-11T12:37:31Z",
+      "cves": [
+        "CVE-2026-148794"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "POSIMYTH Innovations Nexter Blocks"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148798",
+      "src": "cvelistv5",
+      "vendor": "Cozmoslabs",
+      "title": "WordPress Paid Member Subscriptions plugin < 3.1.6 - Broken Access Control vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148798",
+      "released": "2026-12-11T08:04:54Z",
+      "updated": "2026-12-11T16:07:16Z",
+      "cves": [
+        "CVE-2026-148798"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Cozmoslabs Paid Member Subscriptions"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148812",
+      "src": "cvelistv5",
+      "vendor": "Atarim",
+      "title": "WordPress Atarim plugin < 5.2.2 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148812",
+      "released": "2026-12-11T08:16:57Z",
+      "updated": "2026-12-11T12:37:18Z",
+      "cves": [
+        "CVE-2026-148812"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Atarim Atarim"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148813",
+      "src": "cvelistv5",
+      "vendor": "AyeCode Ltd",
+      "title": "WordPress GeoDirectory plugin < 2.8.211 - Content Injection vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148813",
+      "released": "2026-12-11T08:17:01Z",
+      "updated": "2026-12-11T18:06:59Z",
+      "cves": [
+        "CVE-2026-148813"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "AyeCode Ltd GeoDirectory"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "AZL-120801",
@@ -12052,6 +12803,96 @@
       ],
       "lang": "nl",
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-149688",
+      "src": "cvelistv5",
+      "vendor": "wpzoom",
+      "title": "Recipe Card Blocks Lite <= 4.0.5 - Authenticated (Contributor+) Stored Cross-Site Scripting via Post Content",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149688",
+      "released": "2026-12-11T08:29:18Z",
+      "updated": "2026-12-11T12:37:05Z",
+      "cves": [
+        "CVE-2026-149688"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "wpzoom Recipe Card Blocks Lite"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148999",
+      "src": "cvelistv5",
+      "vendor": "ryanhellyer",
+      "title": "Simple Colorbox <= 1.6.3 - Unauthenticated Stored DOM-Based Cross-Site Scripting",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148999",
+      "released": "2026-12-11T08:29:20Z",
+      "updated": "2026-12-11T12:36:38Z",
+      "cves": [
+        "CVE-2026-148999"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
+      "products": [
+        "ryanhellyer Simple Colorbox"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-149545",
+      "src": "cvelistv5",
+      "vendor": "gamerz",
+      "title": "WP-EMail <= 3.0.1 - Authenticated (Contributor+) Stored Cross-Site Scripting via 'wp-email-title' Post Meta",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149545",
+      "released": "2026-12-11T08:29:20Z",
+      "updated": "2026-12-11T12:36:51Z",
+      "cves": [
+        "CVE-2026-149545"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "gamerz WP-EMail"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-149548",
+      "src": "cvelistv5",
+      "vendor": "wpzoom",
+      "title": "Recipe Card Blocks Lite <= 4.0.4 - Authenticated (Author+) Stored Cross-Site Scripting via 'details' Block Attribute Object Keys",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149548",
+      "released": "2026-12-11T08:29:20Z",
+      "updated": "2026-12-11T12:36:25Z",
+      "cves": [
+        "CVE-2026-149548"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "wpzoom Recipe Card Blocks Lite"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-118206",
+      "src": "cvelistv5",
+      "vendor": "shortpixel",
+      "title": "ShortPixel Adaptive Images <= 3.11.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-118206",
+      "released": "2026-12-11T08:29:21Z",
+      "updated": "2026-12-11T12:36:12Z",
+      "cves": [
+        "CVE-2026-118206"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "shortpixel ShortPixel Adaptive Images – WebP, AVIF, CDN, Image Optimization"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-MAVEN-CVE-2025-27427",
@@ -12562,6 +13403,78 @@
         }
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "CVE-2026-147306",
+      "src": "cvelistv5",
+      "vendor": "Icegram",
+      "title": "WordPress Icegram plugin < 3.1.52 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147306",
+      "released": "2026-12-11T09:09:27Z",
+      "updated": "2026-12-11T12:35:59Z",
+      "cves": [
+        "CVE-2026-147306"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Icegram Icegram"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-147308",
+      "src": "cvelistv5",
+      "vendor": "GS Plugins",
+      "title": "WordPress GS Testimonial Slider plugin < 3.4.0 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147308",
+      "released": "2026-12-11T09:09:27Z",
+      "updated": "2026-12-11T12:35:46Z",
+      "cves": [
+        "CVE-2026-147308"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "GS Plugins GS Testimonial Slider"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-144024",
+      "src": "cvelistv5",
+      "vendor": "David Lingren",
+      "title": "WordPress Media LIbrary Assistant plugin < 3.45 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144024",
+      "released": "2026-12-11T09:09:28Z",
+      "updated": "2026-12-11T12:35:33Z",
+      "cves": [
+        "CVE-2026-144024"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "David Lingren Media LIbrary Assistant"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-144010",
+      "src": "cvelistv5",
+      "vendor": "Streamline",
+      "title": "WordPress CartBounty – Save and recover abandoned carts for WooCommerce plugin < 8.12 - PHP Object Injection vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144010",
+      "released": "2026-12-11T09:09:29Z",
+      "updated": "2026-12-11T16:07:33Z",
+      "cves": [
+        "CVE-2026-144010"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Streamline CartBounty – Save and recover abandoned carts for WooCommerce"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-MAVEN-CVE-2025-49146",
@@ -13375,6 +14288,24 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "CVE-2026-138541",
+      "src": "cvelistv5",
+      "vendor": "Qode Interactive",
+      "title": "WordPress Qi Blocks plugin < 1.5.7 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138541",
+      "released": "2026-12-11T10:00:14Z",
+      "updated": "2026-12-11T12:34:29Z",
+      "cves": [
+        "CVE-2026-138541"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Qode Interactive Qi Blocks"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-141007",
       "src": "cvelistv5",
       "vendor": "WPVibes",
@@ -13391,6 +14322,78 @@
         "WPVibes Elementor Addon Elements"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-144059",
+      "src": "cvelistv5",
+      "vendor": "wpsoul",
+      "title": "WordPress Greenshift plugin < 13.2.5 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144059",
+      "released": "2026-12-11T10:00:14Z",
+      "updated": "2026-12-11T12:35:20Z",
+      "cves": [
+        "CVE-2026-144059"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "wpsoul Greenshift"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-147309",
+      "src": "cvelistv5",
+      "vendor": "GS Plugins",
+      "title": "WordPress WordPress Team Members – GS Plugins plugin < 2.8.6 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147309",
+      "released": "2026-12-11T10:00:14Z",
+      "updated": "2026-12-11T12:34:54Z",
+      "cves": [
+        "CVE-2026-147309"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "GS Plugins WordPress Team Members – GS Plugins"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-147315",
+      "src": "cvelistv5",
+      "vendor": "XplodedThemes",
+      "title": "WordPress WPIDE – File Manager & Code Editor plugin < 3.6.7 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147315",
+      "released": "2026-12-11T10:00:14Z",
+      "updated": "2026-12-11T12:35:07Z",
+      "cves": [
+        "CVE-2026-147315"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "XplodedThemes WPIDE – File Manager & Code Editor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-147320",
+      "src": "cvelistv5",
+      "vendor": "Xylus Themes",
+      "title": "WordPress WP Event Aggregator plugin < 1.9.7 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147320",
+      "released": "2026-12-11T10:00:14Z",
+      "updated": "2026-12-11T12:34:42Z",
+      "cves": [
+        "CVE-2026-147320"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Xylus Themes WP Event Aggregator"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "BREW-semgrep-CVE-2026-62980",
@@ -14660,6 +15663,24 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "CVE-2026-148133",
+      "src": "cvelistv5",
+      "vendor": "FluxPress",
+      "title": "WordPress Easy Optimizer – PageSpeed, Cache & Core Web Vitals (Unused CSS, Delay JS, Lazy Load) plugin < 2.9.0 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148133",
+      "released": "2026-12-11T11:00:12Z",
+      "updated": "2026-12-11T12:34:16Z",
+      "cves": [
+        "CVE-2026-148133"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "FluxPress Easy Optimizer – PageSpeed, Cache &amp; Core Web Vitals (Unused CSS, Delay JS, Lazy Load)"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "openSUSE-SU-2026:22771-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -15041,6 +16062,60 @@
         }
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "CVE-2026-129325",
+      "src": "cvelistv5",
+      "vendor": "g5theme",
+      "title": "Essential Real Estate <= 5.3.6 - Unauthenticated Stored Cross-Site Scripting via 'property_title' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-129325",
+      "released": "2026-12-11T11:27:09Z",
+      "updated": "2026-12-11T12:34:03Z",
+      "cves": [
+        "CVE-2026-129325"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "g5theme Essential Real Estate"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-118236",
+      "src": "cvelistv5",
+      "vendor": "sojahu",
+      "title": "Rencontre <= 3.14 - Unauthenticated Authentication Bypass via CBC Bitflipping of 'rencii' IV Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-118236",
+      "released": "2026-12-11T11:27:10Z",
+      "updated": "2026-12-11T12:07:19Z",
+      "cves": [
+        "CVE-2026-118236"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "sojahu Rencontre – Dating Site"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-149761",
+      "src": "cvelistv5",
+      "vendor": "maxfoundry",
+      "title": "MaxGalleria <= 6.5.6 - Authenticated (Contributor+) Stored DOM-Based Cross-Site Scripting via 'maxgallery_lightbox_close_text_image_tiles' Parameter",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149761",
+      "released": "2026-12-11T11:27:11Z",
+      "updated": "2026-12-11T12:33:50Z",
+      "cves": [
+        "CVE-2026-149761"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.4,
+      "products": [
+        "maxfoundry MaxGalleria"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "JVNDB-2026-047487",
@@ -16060,6 +17135,29 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "CVE-2026-126983",
+      "src": "cvelistv5",
+      "vendor": "Samba",
+      "title": "Samba: smb3_11 aes-128-gmac signing reuses nonces on session binds (multichannel), revealing the ghash key and allowing forged signatures on all channels of the session",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126983",
+      "released": "2026-12-11T11:55:08Z",
+      "updated": "2026-12-11T16:08:58Z",
+      "cves": [
+        "CVE-2026-126983"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.4,
+      "products": [
+        "Samba Samba",
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "Red Hat Red Hat Enterprise Linux 7",
+        "Red Hat Red Hat Enterprise Linux 8"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
       "src": "cisa_advisories",
       "vendor": "CISA",
@@ -16232,7 +17330,7 @@
       "title": "Critical: httpd:2.4 security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:113680",
       "released": "2026-12-11T12:10:47Z",
-      "updated": "2026-12-17T18:14:36Z",
+      "updated": "2026-12-18T06:12:19Z",
       "cves": [
         "CVE-2026-137827"
       ],
@@ -16267,7 +17365,7 @@
       "title": "Important: redis:7 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:111497",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-130822",
         "CVE-2026-136156"
@@ -16302,7 +17400,7 @@
       "title": "Important: .NET 10.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112619",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -16351,7 +17449,7 @@
       "title": "Important: .NET 11.0 security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112623",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-128145",
         "CVE-2026-133284",
@@ -16400,7 +17498,7 @@
       "title": "Important: redis security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112713",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-136156"
       ],
@@ -16434,7 +17532,7 @@
       "title": "Important: image-builder security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112760",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-116591",
@@ -16485,7 +17583,7 @@
       "title": "Important: gdm security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:112866",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-133445"
       ],
@@ -16519,7 +17617,7 @@
       "title": "Critical: httpd and mod_http2 security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:113232",
       "released": "2026-12-11T12:13:49Z",
-      "updated": "2026-12-17T18:16:32Z",
+      "updated": "2026-12-18T06:14:35Z",
       "cves": [
         "CVE-2026-137827",
         "CVE-2026-137884",
@@ -16726,6 +17824,42 @@
         }
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "CVE-2026-144046",
+      "src": "cvelistv5",
+      "vendor": "Dylan Kuhn",
+      "title": "WordPress Geo Mashup plugin < 1.13.28 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144046",
+      "released": "2026-12-11T13:00:13Z",
+      "updated": "2026-12-11T18:07:42Z",
+      "cves": [
+        "CVE-2026-144046"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Dylan Kuhn Geo Mashup"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-148132",
+      "src": "cvelistv5",
+      "vendor": "JS Morisset",
+      "title": "WordPress WPSSO Core plugin < 22.8.3 - Cross Site Scripting (XSS) vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148132",
+      "released": "2026-12-11T13:00:13Z",
+      "updated": "2026-12-11T16:09:13Z",
+      "cves": [
+        "CVE-2026-148132"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "JS Morisset WPSSO Core"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "DHI-4oq2-muic-s7lz-ieu5",
@@ -17188,6 +18322,42 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "CVE-2026-150000",
+      "src": "cvelistv5",
+      "vendor": "vBulletin",
+      "title": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 CSRF via Admin CP",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150000",
+      "released": "2026-12-11T14:03:04Z",
+      "updated": "2026-12-11T18:07:22Z",
+      "cves": [
+        "CVE-2026-150000"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "vBulletin vBulletin"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-137331",
+      "src": "cvelistv5",
+      "vendor": "vBulletin",
+      "title": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 Unauthenticated Content Deletion via Type Juggling",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137331",
+      "released": "2026-12-11T14:03:06Z",
+      "updated": "2026-12-11T16:10:04Z",
+      "cves": [
+        "CVE-2026-137331"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "vBulletin vBulletin"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-120972",
       "src": "cvelistv5",
       "vendor": "Samba",
@@ -17209,6 +18379,119 @@
         "Red Hat Red Hat Enterprise Linux 8"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-56107",
+      "src": "cvelistv5",
+      "vendor": "Iocharger",
+      "title": "Iocharger firmware before 20261027 Unauthenticated ctrl202 Manufacturing Test Mode Activation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-56107",
+      "released": "2026-12-11T14:11:40Z",
+      "updated": "2026-12-11T16:13:54Z",
+      "cves": [
+        "CVE-2026-56107"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Iocharger Iocharger firmware"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-56105",
+      "src": "cvelistv5",
+      "vendor": "Iocharger",
+      "title": "Iocharger firmware before 20261027 OS Command Injection via OCPP DataTransfer",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-56105",
+      "released": "2026-12-11T14:11:43Z",
+      "updated": "2026-12-11T18:02:45Z",
+      "cves": [
+        "CVE-2026-56105"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.2,
+      "products": [
+        "Iocharger Iocharger firmware"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-22671",
+      "src": "cvelistv5",
+      "vendor": "Iocharger",
+      "title": "Iocharger firmware before 20261027 Path Traversal via Bluetooth LE File Upload",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-22671",
+      "released": "2026-12-11T14:11:45Z",
+      "updated": "2026-12-11T16:10:50Z",
+      "cves": [
+        "CVE-2026-22671"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Iocharger Iocharger firmware"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-22669",
+      "src": "cvelistv5",
+      "vendor": "Iocharger",
+      "title": "Iocharger firmware before 20261027 OS Command Injection via Bluetooth LE Command",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-22669",
+      "released": "2026-12-11T14:11:47Z",
+      "updated": "2026-12-11T18:06:15Z",
+      "cves": [
+        "CVE-2026-22669"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Iocharger Iocharger firmware"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-22667",
+      "src": "cvelistv5",
+      "vendor": "Iocharger",
+      "title": "Iocharger firmware before 20261027 OS Command Injection via Bluetooth LE Registration",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-22667",
+      "released": "2026-12-11T14:11:49Z",
+      "updated": "2026-12-11T16:11:22Z",
+      "cves": [
+        "CVE-2026-22667"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Iocharger Iocharger firmware"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150108",
+      "src": "cvelistv5",
+      "vendor": "Red Hat",
+      "title": "389-ds-base: sasl plain authentication failures are not counted toward account lockout",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150108",
+      "released": "2026-12-11T14:12:23Z",
+      "updated": "2026-12-11T18:06:34Z",
+      "cves": [
+        "CVE-2026-150108"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Red Hat Directory Server 11",
+        "Red Hat Red Hat Directory Server 12",
+        "Red Hat Red Hat Directory Server 13",
+        "Red Hat Red Hat Enterprise Linux 10",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "Red Hat Red Hat Enterprise Linux 7"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-NPM-CVE-2026-140235",
@@ -18937,6 +20220,24 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "CVE-2026-150137",
+      "src": "cvelistv5",
+      "vendor": "CESNET",
+      "title": "CESNET libnetconf2 2.0.1 through 4.6.4 Type Confusion via NETCONF Hello Handling",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150137",
+      "released": "2026-12-11T15:40:16Z",
+      "updated": "2026-12-11T18:05:46Z",
+      "cves": [
+        "CVE-2026-150137"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "CESNET libnetconf2"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-150136",
       "src": "cvelistv5",
       "vendor": "CESNET",
@@ -18953,6 +20254,132 @@
         "CESNET libnetconf2"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-150135",
+      "src": "cvelistv5",
+      "vendor": "Sudo project",
+      "title": "Sudo 1.9.8 through 1.9.17p2 NULL Pointer Dereference in sudo_logsrvd via AlertMessage",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150135",
+      "released": "2026-12-11T15:40:18Z",
+      "updated": "2026-12-11T16:11:47Z",
+      "cves": [
+        "CVE-2026-150135"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Sudo project Sudo"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150133",
+      "src": "cvelistv5",
+      "vendor": "cacalabs",
+      "title": "libcaca through 0.99.beta20 Out-of-Bounds Read via import_caca Frame Dimension Integer Overflow",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150133",
+      "released": "2026-12-11T15:40:20Z",
+      "updated": "2026-12-11T18:04:56Z",
+      "cves": [
+        "CVE-2026-150133"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.9,
+      "products": [
+        "cacalabs libcaca"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150131",
+      "src": "cvelistv5",
+      "vendor": "glpi-project",
+      "title": "GLPI 11.0.0 through 11.0.14 and 12.0.0 through 12.0.3 Missing Authorization via delegation_users_id",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150131",
+      "released": "2026-12-11T15:40:22Z",
+      "updated": "2026-12-11T16:12:19Z",
+      "cves": [
+        "CVE-2026-150131"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "glpi-project GLPI"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150129",
+      "src": "cvelistv5",
+      "vendor": "faye",
+      "title": "faye-websocket 0.11.0 before 0.13.1 Improper Certificate Validation via WebSocket Client Handshake",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150129",
+      "released": "2026-12-11T15:40:24Z",
+      "updated": "2026-12-11T18:04:07Z",
+      "cves": [
+        "CVE-2026-150129"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "faye faye-websocket"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150006",
+      "src": "cvelistv5",
+      "vendor": "webmin",
+      "title": "Webmin 2.003 before 2.660 Incorrect Permission Assignment via syslog/save_log.cgi",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150006",
+      "released": "2026-12-11T15:40:29Z",
+      "updated": "2026-12-11T18:03:30Z",
+      "cves": [
+        "CVE-2026-150006"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "webmin webmin"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150004",
+      "src": "cvelistv5",
+      "vendor": "mewebstudio",
+      "title": "mews/pos through 2.0.0 Timing Side Channel via PosNet 3D Secure check3DHash()",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150004",
+      "released": "2026-12-11T15:40:31Z",
+      "updated": "2026-12-11T16:13:10Z",
+      "cves": [
+        "CVE-2026-150004"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.3,
+      "products": [
+        "mewebstudio pos"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-150002",
+      "src": "cvelistv5",
+      "vendor": "tinyhttp",
+      "title": "tinyhttp @tinyhttp/send before 2.2.13 Denial of Service via sendFile() Directory Path",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150002",
+      "released": "2026-12-11T15:40:33Z",
+      "updated": "2026-12-11T17:58:39Z",
+      "cves": [
+        "CVE-2026-150002"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "tinyhttp send"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ROOT-APP-NPM-GHSA-qrww-3xmv-qhgm",
@@ -19133,6 +20560,25 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "CVE-2026-150205",
+      "src": "cvelistv5",
+      "vendor": "tinyhttp",
+      "title": "Tinyhttp @tinyhttp/res before 2.3.3 and @tinyhttp/app before 3.0.19 Path Traversal via download()",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150205",
+      "released": "2026-12-11T16:27:24Z",
+      "updated": "2026-12-11T18:01:59Z",
+      "cves": [
+        "CVE-2026-150205"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "tinyhttp res",
+        "tinyhttp app"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-150204",
       "src": "cvelistv5",
       "vendor": "iterate GmbH",
@@ -19149,6 +20595,24 @@
         "iterate GmbH Cyberduck"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-24424",
+      "src": "cvelistv5",
+      "vendor": "alexpevzner",
+      "title": "sane-airscan through 0.99.38 Out-of-Bounds Write via WS-Discovery Address",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-24424",
+      "released": "2026-12-11T16:27:31Z",
+      "updated": "2026-12-11T17:57:59Z",
+      "cves": [
+        "CVE-2026-24424"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "alexpevzner sane-airscan"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:112792",
@@ -19221,6 +20685,24 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "CVE-2026-150266",
+      "src": "cvelistv5",
+      "vendor": "usebruno",
+      "title": "Bruno 3.3.0 before 4.4.0 GitHub Token Exposure via Git Clone Deep Link",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150266",
+      "released": "2026-12-11T16:46:17Z",
+      "updated": "2026-12-11T18:01:19Z",
+      "cves": [
+        "CVE-2026-150266"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "usebruno Bruno"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-150265",
       "src": "cvelistv5",
       "vendor": "openspout",
@@ -19237,6 +20719,24 @@
         "openspout OpenSpout"
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "CVE-2026-150262",
+      "src": "cvelistv5",
+      "vendor": "stoatchat",
+      "title": "Stoatchat before 0.16.6 Incorrect Authorization via Channel Role Permission Override",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150262",
+      "released": "2026-12-11T16:46:22Z",
+      "updated": "2026-12-11T18:00:46Z",
+      "cves": [
+        "CVE-2026-150262"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
+      "products": [
+        "stoatchat stoatchat"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "CVE-2026-150257",
@@ -19386,6 +20886,24 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "CVE-2026-144168",
+      "src": "cvelistv5",
+      "vendor": "axew3.com",
+      "title": "WordPress WP w3all phpBB plugin < 3.2.8.9 - Privilege Escalation vulnerability",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144168",
+      "released": "2026-12-11T17:07:06Z",
+      "updated": "2026-12-11T17:59:43Z",
+      "cves": [
+        "CVE-2026-144168"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "axew3.com WP w3all phpBB"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "AZL-120822",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -19513,6 +21031,24 @@
         "CVE-2026-112713"
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "CVE-2026-81874",
+      "src": "cvelistv5",
+      "vendor": "tyrmoga",
+      "title": "KeyGuard Express: Cross-tenant authorization bypass in org-scoped admin tokens",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-81874",
+      "released": "2026-12-11T17:30:03Z",
+      "updated": "2026-12-11T17:59:15Z",
+      "cves": [
+        "CVE-2026-81874"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.2,
+      "products": [
+        "tyrmoga keyguard_express"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "https://aws.amazon.com/security/security-bulletins/rss/2026-212-aws/",

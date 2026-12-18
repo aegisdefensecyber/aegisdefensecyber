@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-25",
-  "count": 1124,
+  "count": 1126,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1615",
@@ -2907,7 +2907,7 @@
       "title": "Kubevirt: containerized-data-importer: kubevirt/cdi: cross-namespace pvc clone authorization bypass via user-controlled checkstaticvolume datavolume annotation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-133879.json",
       "released": "2026-11-25T01:06:20Z",
-      "updated": "2026-12-01T14:06:30Z",
+      "updated": "2026-12-17T14:08:40Z",
       "cves": [
         "CVE-2026-133879"
       ],
@@ -2918,6 +2918,12 @@
         "containerized-data-importer",
         "azl3 kubevirt 0:1.8.4-5.azl3",
         "azl3 kubevirt-openvmm 0:1.9.0-1.azl3"
+      ],
+      "fix": [
+        {
+          "t": "0:1.62.0-13.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -7229,7 +7235,7 @@
       "title": "BELL-CVE-2026-129975",
       "url": "https://docs.bell-sw.com/security/cves/CVE-2026-129975",
       "released": "2026-11-25T06:10:23Z",
-      "updated": "2026-11-27T20:06:30Z",
+      "updated": "2026-12-17T18:25:54Z",
       "cves": [
         "CVE-2026-129975"
       ],
@@ -7237,6 +7243,10 @@
         "Alpaquita: gpgme"
       ],
       "fix": [
+        {
+          "t": "Fixed in gpgme 1.24.2-r2",
+          "u": null
+        },
         {
           "t": "Fixed in gpgme 2.3.1-r0",
           "u": null
@@ -11945,6 +11955,51 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "RHSA-2026:103492",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: php security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103492",
+      "released": "2026-11-25T10:57:32Z",
+      "updated": "2026-12-15T18:11:41Z",
+      "cves": [
+        "CVE-2026-6735",
+        "CVE-2026-15353",
+        "CVE-2026-126714",
+        "CVE-2026-127960",
+        "CVE-2026-128064",
+        "CVE-2026-128090",
+        "CVE-2026-129289",
+        "CVE-2026-129291",
+        "CVE-2026-129292",
+        "CVE-2026-129496",
+        "CVE-2026-129506",
+        "CVE-2026-129538"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103492"
+        },
+        {
+          "t": "Restrict network access to the PHP-FPM status page to trusted internal networks or localhost. This can be achieved by configuring web server access controls (e…",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "CVE-2026-135042",
       "src": "cvelistv5",
       "vendor": "Themefic",
@@ -14741,6 +14796,54 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:103495",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: php security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103495",
+      "released": "2026-11-25T14:20:25Z",
+      "updated": "2026-12-15T18:11:41Z",
+      "cves": [
+        "CVE-2026-6722",
+        "CVE-2026-7261",
+        "CVE-2026-15353",
+        "CVE-2026-17543",
+        "CVE-2026-91765",
+        "CVE-2026-126714",
+        "CVE-2026-127960",
+        "CVE-2026-128064",
+        "CVE-2026-128090",
+        "CVE-2026-129289",
+        "CVE-2026-129291",
+        "CVE-2026-129292",
+        "CVE-2026-129496",
+        "CVE-2026-129506",
+        "CVE-2026-129538"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103495"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "If SoapServer is unused, disable or remove the SOAP extension (php-soap / extension=soap) so the vulnerable parser is not loaded. Restrict any exposed SoapServ…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "CVE-2026-133742",
@@ -25597,7 +25700,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4816",
       "released": "2026-11-25T23:00:00Z",
-      "updated": "2026-12-15T23:00:00Z",
+      "updated": "2026-12-17T23:00:00Z",
       "cves": [
         "CVE-2024-53071",
         "CVE-2026-68445",
@@ -25614,6 +25717,7 @@
         "Debian Linux",
         "Open Source Linux Kernel",
         "Oracle Linux",
+        "SUSE Linux",
         "Ubuntu Linux"
       ],
       "lang": "de",
@@ -25626,7 +25730,7 @@
       "title": "Red Hat Satellite (python3.12, openvox-agent: ruby): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4817",
       "released": "2026-11-25T23:00:00Z",
-      "updated": "2026-12-15T23:00:00Z",
+      "updated": "2026-12-17T23:00:00Z",
       "cves": [
         "CVE-2019-25781",
         "CVE-2026-111064",
@@ -25800,7 +25904,7 @@
       "title": "PowerDNS (DNSdist): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4824",
       "released": "2026-11-25T23:00:00Z",
-      "updated": "2026-11-29T23:00:00Z",
+      "updated": "2026-12-17T23:00:00Z",
       "cves": [
         "CVE-2026-123755",
         "CVE-2026-123756",
@@ -25815,7 +25919,8 @@
       "sev": "MEDIUM",
       "products": [
         "Debian Linux",
-        "PowerDNS"
+        "PowerDNS",
+        "SUSE Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"

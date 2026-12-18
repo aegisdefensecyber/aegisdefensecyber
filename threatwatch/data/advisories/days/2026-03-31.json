@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-03-31",
-  "count": 68,
+  "count": 76,
   "items": [
     {
       "id": "openSUSE-SU-2026:10465-1",
@@ -1306,6 +1306,86 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-24028",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to trigger an out-of-bounds read by sending a crafted DNS response packet, when custom Lua code uses newDNSPacketOverlay to parse DNS packets. The out-of-bounds read might trigger a crash, lead…",
+      "released": "2026-03-31T12:16:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-24028"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24029",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When the early_acl_drop (earlyACLDrop in Lua) option is disabled (default is enabled) on a DNS over HTTPs frontend using the nghttp2 provider, the ACL check is skipped, allowing all clients to send DoH queries regardles…",
+      "released": "2026-03-31T12:16:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-24029"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24030",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to trick DNSdist into allocating too much memory while processing DNS over QUIC or DNS over HTTP/3 payloads, resulting in a denial of service. In setups with a large quantity of memory availabl…",
+      "released": "2026-03-31T12:16:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-24030"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-27853",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to trigger an out-of-bounds write by sending crafted DNS responses to a DNSdist using the DNSQuestion:changeName or DNSResponse:changeName methods in custom Lua code. In some cases the rewritte…",
+      "released": "2026-03-31T12:16:00Z",
+      "updated": "2026-11-24T10:22:39Z",
+      "cves": [
+        "CVE-2026-27853"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-27854",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to trigger a use-after-free by sending crafted DNS queries to a DNSdist using the DNSQuestion:getEDNSOptions method in custom Lua code. In some cases DNSQuestion:getEDNSOptions might refer to a…",
+      "released": "2026-03-31T12:16:00Z",
+      "updated": "2026-11-24T10:22:39Z",
+      "cves": [
+        "CVE-2026-27854"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:6259",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1526,6 +1606,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-20915",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Stored cross-site scripting (XSS) in Checkmk version 2.5.0 (beta) before 2.5.0b2 allows authenticated users with permission to create pending changes to inject malicious JavaScript into the Pending Changes sidebar, whic…",
+      "released": "2026-03-31T15:16:00Z",
+      "updated": "2026-11-24T10:20:56Z",
+      "cves": [
+        "CVE-2026-20915"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: check-mk"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:6268",
@@ -1904,6 +2000,40 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:6308",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Ansible Automation Platform 2.5 Container Release Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:6308",
+      "released": "2026-03-31T22:34:16Z",
+      "updated": "2026-12-15T13:35:01Z",
+      "cves": [
+        "CVE-2025-69223",
+        "CVE-2026-1615",
+        "CVE-2026-25639",
+        "CVE-2026-25990",
+        "CVE-2026-26007"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Ansible Automation Platform",
+        "Red Hat Ansible Automation Platform 2.5"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:6308"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "GHSA-3r9x-f23j-gc73",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -1950,6 +2080,50 @@
       ],
       "reviewed": true,
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:6309",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Ansible Automation Platform 2.6 Container Release Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:6309",
+      "released": "2026-03-31T23:31:56Z",
+      "updated": "2026-12-15T13:35:02Z",
+      "cves": [
+        "CVE-2025-69223",
+        "CVE-2025-69873",
+        "CVE-2026-1615",
+        "CVE-2026-25639",
+        "CVE-2026-25990",
+        "CVE-2026-26007",
+        "CVE-2026-28498",
+        "CVE-2026-28802",
+        "CVE-2026-29074",
+        "CVE-2026-30827",
+        "CVE-2026-30922"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Ansible Automation Platform",
+        "Red Hat Ansible Automation Platform 2.6"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:6309"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable the $data feature if your application does not require it. If $data must be used, implement strict validation of the input fiel…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     }
   ]
 }

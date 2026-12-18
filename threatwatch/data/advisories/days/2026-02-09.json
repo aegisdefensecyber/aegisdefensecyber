@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-02-09",
-  "count": 57,
+  "count": 75,
   "items": [
     {
       "id": "RHSA-2026:2217",
@@ -685,6 +685,37 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-25916",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Roundcube Webmail before 1.5.13 and 1.6 before 1.6.13, when \"Block remote images\" is used, does not block SVG feImage.",
+      "url": "https://ubuntu.com/security/notices/USN-8223-1",
+      "released": "2026-02-09T09:16:00Z",
+      "updated": "2026-11-24T10:22:38Z",
+      "cves": [
+        "CVE-2026-25916"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: roundcube"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in roundcube 1.3.6+dfsg.1-1ubuntu0.1~esm8",
+          "u": null
+        },
+        {
+          "t": "Fixed in roundcube 1.4.3+dfsg.1-1ubuntu0.1~esm8",
+          "u": null
+        },
+        {
+          "t": "Fixed in roundcube 1.5.0+dfsg.1-2ubuntu0.1~esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:2303",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1221,6 +1252,22 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-24027",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Crafted zones can lead to increased incoming network traffic.",
+      "released": "2026-02-09T15:16:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-24027"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:2350",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -1287,6 +1334,22 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24095",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper permission enforcement in Checkmk versions 2.4.0 before 2.4.0p21, 2.3.0 before 2.3.0p43, and 2.2.0 (EOL) allows users with the \"Use WATO\" permission to access the \"Analyze configuration\" page by directly naviga…",
+      "released": "2026-02-09T16:16:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-24095"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: check-mk"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:2352",
@@ -1378,6 +1441,346 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-23948",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, a NULL pointer dereference vulnerability in rdp_write_logon_info_v2() allows a malicious RDP server to crash FreeRDP proxy by sending a s…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:36Z",
+      "cves": [
+        "CVE-2026-23948"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24491",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, video_timer can send client notifications after the control channel is closed, dereferencing a freed callback and triggering a use after …",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24491"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.5.1+dfsg1-0ubuntu1.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.16.0+dfsg-2ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24675",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, urb_select_interface can free the device's MS config on error but later code still dereferences it, leading to a use after free in libusb…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24675"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24676",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, AUDIN format renegotiation frees the active format list while the capture thread continues using audin->format, leading to a use after fr…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24676"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24677",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, ecam_encoder_compress_h264 trusts server-controlled dimensions and does not validate the source buffer size, leading to an out-of-bounds …",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24677"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.16.0+dfsg-2ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24679",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, The URBDRC client uses server-supplied interface numbers as array indices without bounds checks, causing an out-of-bounds read in libusb_…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24679"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24680",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, sdl_Pointer_New frees data on failure, then pointer_free calls sdl_Pointer_Free and frees it again, triggering ASan UAF. This vulnerabili…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24680"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.5.1+dfsg1-0ubuntu1.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.16.0+dfsg-2ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24681",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, aAsynchronous bulk transfer completions can use a freed channel callback after URBDRC channel close, leading to a use after free in urb_w…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24681"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24682",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, audin_server_recv_formats frees an incorrect number of audio formats on parse failure (i + i), leading to out-of-bounds access in audio_f…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24682"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.2.0+dfsg1-0ubuntu0.18.04.4+esm5",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24683",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. ainput_send_input_event caches channel_callback in a local variable and later uses it without synchronization; a concurrent channel close can free or rein…",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24683"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.5.1+dfsg1-0ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-24684",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.22.0, the RDPSND async playback thread can process queued PDUs after the channel is closed and internal state is freed, leading to a use after …",
+      "url": "https://ubuntu.com/security/notices/USN-8042-1",
+      "released": "2026-02-09T19:15:00Z",
+      "updated": "2026-11-24T10:22:37Z",
+      "cves": [
+        "CVE-2026-24684"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-0ubuntu0.20.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp2 2.6.1+dfsg1-3ubuntu2.10",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.5.1+dfsg1-0ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:2368",
@@ -1589,6 +1992,38 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2026-25639",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Axios is a promise based HTTP client for the browser and Node.js. Prior to versions 0.30.3 and 1.13.5, the mergeConfig function in axios crashes with a TypeError when processing configuration objects containing __proto_…",
+      "released": "2026-02-09T21:15:00Z",
+      "updated": "2026-11-24T10:22:38Z",
+      "cves": [
+        "CVE-2026-25639"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-axios"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-25765",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Faraday is an HTTP client library abstraction layer that provides a common interface over many adapters. Prior to 2.14.1, Faraday's build_exclusive_url method (in lib/faraday/connection.rb) uses Ruby's URI#merge to comb…",
+      "released": "2026-02-09T21:15:00Z",
+      "updated": "2026-11-24T10:22:38Z",
+      "cves": [
+        "CVE-2026-25765"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-faraday"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "AZL-77631",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -1653,6 +2088,22 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2026-25918",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "unity-cli is a command line utility for the Unity Game Engine. Prior to 1.8.2 , the sign-package command in @rage-against-the-pixel/unity-cli logs sensitive credentials in plaintext when the --verbose flag is used. Comm…",
+      "released": "2026-02-09T22:16:00Z",
+      "updated": "2026-11-24T10:22:38Z",
+      "cves": [
+        "CVE-2026-25918"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unity"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "WID-SEC-W-2026-0355",
       "src": "csaf_certbund",
       "vendor": "Debian",
@@ -1672,6 +2123,33 @@
       ],
       "lang": "de",
       "seen": "2026-12-14"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-25934",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "go-git is a highly extensible git implementation library written in pure Go. Prior to 5.16.5, a vulnerability was discovered in go-git whereby data integrity values for .pack and .idx files were not properly verified. T…",
+      "url": "https://ubuntu.com/security/notices/USN-8088-1",
+      "released": "2026-02-09T23:16:00Z",
+      "updated": "2026-11-24T10:22:38Z",
+      "cves": [
+        "CVE-2026-25934"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-go-git-go-git"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-github-go-git-go-git 5.4.2-3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-github-go-git-go-git 5.4.2-4ubuntu0.24.04.3+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
     }
   ]
 }
