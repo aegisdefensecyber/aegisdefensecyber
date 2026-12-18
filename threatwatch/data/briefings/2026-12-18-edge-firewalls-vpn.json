@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "EMERGENCY",
+  "title": "Cisco ASA/FTD CVE-2026-131524 exploitation flag confirmed and FortiWeb CVE-2026-142383 attacks reported; KEV due 2026-12-19 - Threat Intelligence Update",
+  "headline": "AEGIS now records Cisco's own exploited flag for ASA/FTD VPN web server RCE CVE-2026-131524, and EPSS rose for it (0.09441) and FortiWeb CVE-2026-142383 (0.04795); both are on CISA KEV with a federal due date of 2026-12-19, tomorrow.",
+  "summary": "No new vendor fix or advisory revision was confirmed since the 2026-12-17 briefing. The new signals are AEGIS's ingestion of Cisco's exploited flag (event at 2026-12-18 12:06 UTC) and EPSS increases dated 2026-12-17. Secondary reporting adds that a FortiWeb honeypot run by Lava Security was exploited within hours of going online by several apparently unrelated sources (SecurityWeek), and that no threat-actor attribution, compromised-device count or new CISA directive exists for the Cisco flaw as of 2026-12-17 (Tenable, Cybersecurity Dive). Secondary sources disagree on Cisco first-fixed builds, so use Cisco Software Checker.",
+  "changes": [
+    "2026-12-18 12:06 UTC: AEGIS event a58f01b6fddc, Cisco advisory exploited flag recorded for CVE-2026-131524 (AEGIS record lists CISA KEV, ENISA EUVD and Cisco advisory as exploitation sources).",
+    "2026-12-18 00:17 UTC: AEGIS events 9bd137dd9de0 and 28b34d657e81, EPSS for CVE-2026-131524 0.09441 (95.6th pct) and CVE-2026-142383 0.04795 (92.3rd pct), EPSS 2026-12-17.",
+    "2026-12-15/16: Lava Security honeypot saw FortiWeb CVE-2026-142383 exploitation from seven sources (SecurityWeek, secondary)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-131524 CVSS 3.1 10.0 (Cisco PSIRT; AEGIS lastModified 2026-12-17). CVE-2026-142383 CVSS 3.1 9.8 (Fortinet; AEGIS lastModified 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network, unauthenticated: crafted HTTP requests to the ASA/FTD VPN web server; FortiWeb management path traversal."
+    ],
+    [
+      "Potential impact",
+      "Cisco: code execution as root or DoS reload (CVE record). FortiWeb: authentication bypass and execution of requests as administrator (CVE record)."
+    ],
+    [
+      "Exploitation attempts",
+      "Cisco: exploitation known since November 2026 (Cisco via Tenable, secondary). FortiWeb: honeypot exploitation by multiple sources 2026-12-15/16 (SecurityWeek, secondary)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per Cisco and CISA KEV; no named victims or device counts public (Tenable, Cybersecurity Dive)."
+    ],
+    [
+      "Public PoC / exploit",
+      "FortiWeb: public PoC since about 2026-12-13 (Help Net Security; unvetted). Cisco: GitHub repository advertising a private module (unvetted; no working public code verified)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Both added 2026-12-16, due 2026-12-19 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2026-131524 0.09441 (95.6th pct); CVE-2026-142383 0.04795 (92.3rd pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "Cisco: no workarounds; first-fixed builds differ between The Hacker News and Qualys (secondary), so use Cisco Software Checker. FortiWeb fixed in 8.0.6, 7.6.10, 7.4.14, 7.2.13 (Help Net Security, secondary). Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Cisco Secure Firewall ASA and FTD with SSL VPN or IKEv2 client services",
+      "Perimeter firewall takeover and VPN credential and traffic exposure (CVE record; Tenable)."
+    ],
+    [
+      "Fortinet FortiWeb 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.13, 7.2.12",
+      "WAF administrative takeover (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Finish patching Cisco ASA/FTD and FortiWeb; treat devices that ran vulnerable releases with VPN exposed as possibly compromised and run compromise checks.",
+      "By 2026-12-19 (KEV due date)"
+    ],
+    [
+      "P1",
+      "Restrict FortiWeb management interfaces to trusted networks.",
+      "Immediately"
+    ],
+    [
+      "P2",
+      "Review VPN and WAF logs for anomalous HTTP requests and new admin accounts since November 2026.",
+      "Within 48 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No Cisco or Fortinet revision confirmed since 2026-12-16 / 2026-12-14 (pages not opened this run)."
+    ],
+    [
+      "Release date",
+      "Cisco 2026-12-16; FortiWeb 2026-12-09."
+    ],
+    [
+      "New CVEs",
+      "Companion Cisco SSL VPN CVEs 2026-131525/131526/131527/131529 reported unexploited (THN, secondary)."
+    ],
+    [
+      "Affected-version changes",
+      "None confirmed since 2026-12-14."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for actor attribution, IoCs and device counts."
+    ],
+    [
+      "KEV additions",
+      "None new since 2026-12-16."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Cisco bundled publication and Fortinet monthly PSIRT cycle (dates not confirmed)."
+    ]
+  ],
+  "limitations": "The Cisco advisory, FortiGuard FG-IR-26-280 and CISA pages could not be opened this run; facts on them come from AEGIS data and secondary reporting. Fixed Cisco builds conflict between secondary sources and are not stated here.",
+  "judgment": "Confirmed: Cisco and CISA KEV state exploitation of CVE-2026-131524, and CISA KEV lists FortiWeb CVE-2026-142383, both due 2026-12-19. Reported only: honeypot exploitation of FortiWeb and the absence of attribution. Today's change is in evidence strength, not in required action, which remains patch and hunt now.",
+  "sources": [
+    {
+      "title": "Cisco cisco-sa-asaftd-vpn-rce-r4rHZ4QV (not opened by this run; listed for reference)",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "title": "Fortinet FG-IR-26-280 FortiWeb (not opened by this run; listed for reference)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+    },
+    {
+      "title": "Tenable FAQ: CVE-2026-131524 Cisco ASA/FTD VPN web server (secondary)",
+      "url": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web"
+    },
+    {
+      "title": "Cybersecurity Dive: Attackers exploiting max-severity Cisco firewall defect (2026-12-17, secondary)",
+      "url": "https://www.cybersecuritydive.com/news/cisco-attackers-exploiting-max-severity-defect-firewalls/886169/"
+    },
+    {
+      "title": "The Hacker News: Cisco discloses actively exploited CVSS 10 flaw (secondary)",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+    },
+    {
+      "title": "Qualys ThreatPROTECT: Cisco ASA/FTD RCE under active exploitation (2026-12-17, secondary)",
+      "url": "https://threatprotect.qualys.com/2026/12/17/cisco-asa-ftd-remote-code-execution-vulnerability-under-active-exploitation-cve-2026-131524/"
+    },
+    {
+      "title": "SecurityWeek: Recently patched FortiWeb vulnerability comes under attack (secondary)",
+      "url": "https://securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack"
+    },
+    {
+      "title": "Help Net Security: Attackers use FortiWeb flaw CVE-2026-142383 (2026-12-16, secondary)",
+      "url": "https://helpnetsecurity.com/2026/12/16/attackers-use-fortiweb-flaw-cve-2026-142383"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "a58f01b6fddc",
+    "9bd137dd9de0",
+    "28b34d657e81"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

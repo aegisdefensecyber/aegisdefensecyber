@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "self-hosted-web-collab",
+  "watchName": "Self-hosted websites, email & collaboration",
+  "priority": "EMERGENCY",
+  "title": "Drupal core JSON:API access bypass CVE-2026-154269 exploited, on CISA KEV, due 2026-12-20 - Threat Intelligence Update",
+  "headline": "Drupal SA-CORE-2026-020 (CVE-2026-154269) is an unauthenticated JSON:API access-control bypass that the Canadian Cyber Centre says Drupal reports as exploited in the wild; CISA added it to KEV on 2026-12-17, due 2026-12-20, and a public PoC was referenced the same day.",
+  "summary": "The Canadian Cyber Centre (AV26-1276, 2026-12-17) summarises the Drupal advisory as Critical, information disclosure, affecting versions before 10.6.24, 11.4.15, 11.5.1 and 12.0.1, and exploited in the wild. RansomNews (secondary) adds that only sites with JSON:API enabled are affected, attackers need no account, uninstalling JSON:API is a workaround, 10.6.24 is the last Drupal 10 security release, and the patch may cause HTTP 500 errors on some nested requests. The CNA's CVSS 3.1 score is 5.3. The drupal.org advisory could not be opened by this run.",
+  "changes": [
+    "2026-12-17: CVE-2026-154269 published; AEGIS event 6ba397fd8e58 (new critical CVE) at 2026-12-18 00:17 UTC.",
+    "2026-12-17: CISA KEV added CVE-2026-154269, due 2026-12-20; AEGIS event bac0367f6b99 at 2026-12-18 00:17 UTC (AEGIS KEV data).",
+    "2026-12-18 00:17 UTC: AEGIS event b672dbb06fd5, public PoC reference (GitHub dinosn/CVE-2026-154269, unvetted, not reviewed)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-154269, CVSS 3.1 5.3 (Drupal CNA; AEGIS lastModified 2026-12-18). Drupal risk rating reported as Critical (Canadian Cyber Centre)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication; JSON:API module must be enabled (RansomNews, secondary)."
+    ],
+    [
+      "Potential impact",
+      "Access-control bypass ('forceful browsing') disclosing restricted content (CVE record; Canadian Cyber Centre)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited in the wild per Drupal as summarised by the Canadian Cyber Centre; RansomNews dates Drupal's confirmation to 2026-12-16 (unverified)."
+    ],
+    [
+      "Successful compromise",
+      "No victims or data-exposure counts published."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: GitHub PoC references dinosn/CVE-2026-154269 and another repository (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-17, due 2026-12-20 (AEGIS KEV data; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (EPSS 2026-12-17)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed releases reported as 10.6.24, 11.4.15, 11.5.1 and 12.0.1 (Canadian Cyber Centre; RansomNews); drupal.org advisory not opened. Workaround: uninstall JSON:API (secondary). Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Drupal core sites with JSON:API enabled",
+      "Unauthenticated disclosure of unpublished or restricted content and user data exposed through the API (Canadian Cyber Centre; RansomNews)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Update Drupal core to the fixed release for the branch in use, or uninstall JSON:API until patched.",
+      "Within 24 hours; KEV due 2026-12-20"
+    ],
+    [
+      "P2",
+      "Review web logs for anomalous /jsonapi requests since early December and assess what restricted content was reachable.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Plan migration off Drupal 10, reported to receive its last security release with 10.6.24.",
+      "Next planning cycle (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SA-CORE-2026-020 not read; check for revisions (regression notes)."
+    ],
+    [
+      "Release date",
+      "2026-12-16/17 (secondary)."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "CVE record ranges read as inclusive of fix releases; confirm on drupal.org."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for mass-scanning reports and Drupal Steward updates."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-17."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Drupal core security window is Wednesdays (next 2026-12-23)."
+    ]
+  ],
+  "limitations": "drupal.org and the CISA alert could not be opened; Drupal's statements are taken from the Canadian Cyber Centre and RansomNews. The CVE record's affected ranges ('from 0.0.0 to 10.6.24') conflict with the 'before 10.6.24' wording of the government summary; confirm the fixed release on drupal.org.",
+  "judgment": "Confirmed: AEGIS KEV data lists CVE-2026-154269 as exploited, due 2026-12-20, and a government CERT reports Drupal states exploitation in the wild. Reported but not verified first-hand: the exact fixed releases, workaround and regression note. The low CVSS score understates urgency because the flaw is exploited and needs no account.",
+  "sources": [
+    {
+      "title": "Drupal SA-CORE-2026-020 (not opened by this run; listed for reference)",
+      "url": "https://drupal.org/sa-core-2026-020"
+    },
+    {
+      "title": "Canadian Centre for Cyber Security AV26-1276: Drupal security advisory (2026-12-17)",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276"
+    },
+    {
+      "title": "CISA: Adds three known exploited vulnerabilities to catalog, 2026-12-17 (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "RansomNews: Drupal CVE-2026-154269 JSON:API (secondary)",
+      "url": "https://ransomnews.com/drupal-cve-2026-154269-json-api-2026/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "bac0367f6b99",
+    "b672dbb06fd5",
+    "6ba397fd8e58"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

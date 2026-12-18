@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "HIGH",
+  "title": "Public exploit references for Microsoft Purview CVE-2026-125148 and Windows NetBIOS CVE-2026-125554 - Threat Intelligence Update",
+  "headline": "AEGIS flagged public exploit references on 2026-12-18 for Microsoft Purview authentication bypass CVE-2026-125148 (CVSS 9.8, published 2026-12-17) and Windows NetBIOS heap overflow CVE-2026-125554 (December 2026 update); neither is on CISA KEV and no exploitation has been reported.",
+  "summary": "CVE-2026-125148 was published on 2026-12-17 as an authentication bypass by spoofing in Microsoft Purview allowing network privilege escalation; a GitHub repository claiming a full-chain research exploit appeared on 2026-12-18 (unvetted). Whether it is a Microsoft-side cloud fix needing no customer action could not be confirmed because the MSRC page was not readable. CVE-2026-125554 is a NetBIOS heap overflow fixed in the 2026-12-08 updates; AEGIS shows NVD CVSS 9.8, while a CVE-record mirror shows the Microsoft vector at 8.1 with high attack complexity and exploit maturity unproven. The only 'PoC' reference is a read-only PowerShell patch-check script, not an exploit.",
+  "changes": [
+    "2026-12-17: CVE-2026-125148 (Microsoft Purview) published; AEGIS event 7964c30d4b31 at 2026-12-18 12:06 UTC for a GitHub exploit reference (Fland0ru/CVE-2026-125148-Exploit, unvetted, not reviewed).",
+    "2026-12-18 12:06 UTC: AEGIS event e96259d9dab4, public reference for CVE-2026-125554 (raikoit/december-2026-windows-patch-check, a read-only patch check, not exploit code)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-125148 CVSS 3.1 9.8 (Microsoft; AEGIS lastModified 2026-12-17). CVE-2026-125554 CVSS 3.1 9.8 (NVD per AEGIS, lastModified 2026-12-17); a CVE-record mirror shows 8.1 AV:N/AC:H with E:U (secondary)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network, unauthenticated per their CVSS vectors."
+    ],
+    [
+      "Potential impact",
+      "Purview: privilege elevation via authentication bypass. NetBIOS: remote code execution (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in any source read."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Purview: GitHub repository claiming a research exploit (unvetted). NetBIOS: no exploit; the referenced repository is a patch-check script."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither in CISA KEV per AEGIS data (2026-12-18). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2026-125554 0.00723 (55.7th pct); CVE-2026-125148 no score yet."
+    ],
+    [
+      "Patch availability / priority",
+      "NetBIOS: fixed in the December 2026 Windows cumulative updates (MSRC lists the patch; fixed builds per mirror e.g. Server 2022 20348.6016, secondary). Purview: remediation not confirmed (MSRC page not read). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Windows client and server (NetBIOS)",
+      "Remote code execution on unpatched hosts reachable over NetBIOS (CVE description)."
+    ],
+    [
+      "Microsoft Purview",
+      "Privilege escalation in data governance and compliance tooling (CVE description)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm the December 2026 cumulative update is installed on all Windows hosts; block NetBIOS (UDP 137/138, TCP 139) at perimeters.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Check MSRC for CVE-2026-125148 and whether customer action is needed for Purview; review Purview admin activity.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Track the Purview exploit repository for verified working code.",
+      "Ongoing"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC entries not readable this run."
+    ],
+    [
+      "Release date",
+      "NetBIOS 2026-12-08; Purview 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "NetBIOS score differs between NVD (9.8) and CNA mirror (8.1)."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft Patch Tuesday, 2027-01-12."
+    ]
+  ],
+  "limitations": "MSRC pages could not be opened; Microsoft's exploitability ratings, KB numbers and Purview customer-action status are not confirmed. Fixed builds come from a secondary mirror. The exploit repositories were not reviewed.",
+  "judgment": "Confirmed: AEGIS recorded new public references for both CVEs and neither is on KEV. Not confirmed: that the Purview repository contains working code, and Microsoft's own exploitability assessment. Risk is real but not yet active exploitation.",
+  "sources": [
+    {
+      "title": "MSRC CVE-2026-125148 (not opened by this run; listed for reference)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148"
+    },
+    {
+      "title": "MSRC CVE-2026-125554 (not opened by this run; listed for reference)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125554"
+    },
+    {
+      "title": "CVE record mirror: CVE-2026-125554 (secondary)",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-125554"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "7964c30d4b31",
+    "e96259d9dab4"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

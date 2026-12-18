@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ELEVATED",
+  "title": "Redis XACKDEL overflow CVE-2025-62507 EPSS rises to 0.085 - Threat Intelligence Update",
+  "headline": "EPSS for Redis CVE-2025-62507, a stack buffer overflow in XACKDEL affecting 8.2.0 to 8.2.2 and fixed in 8.2.3, rose to 0.08466 (95.2nd percentile); it is not on CISA KEV and no exploitation is reported.",
+  "summary": "An authenticated user able to run XACKDEL with many IDs can overflow a stack buffer, which may lead to code execution. OSV lists affected 8.2.0-8.2.2 and fixed 8.2.3, with an ACL block on XACKDEL as a workaround. JFrog (vendor research, January 2026) achieved a lab reverse shell with ASLR disabled and counted about 2,924 exposed unauthenticated Redis servers on vulnerable versions; a public PoC repository exists.",
+  "changes": [
+    "2026-12-18 12:06 UTC: AEGIS event 9bb7e4416274, EPSS 0.08466 (95.2nd pct), EPSS 2026-12-17."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-62507 CVSS 4.0 7.7 (CNA, per AEGIS); Tenable also shows CVSS 3.1 8.8 (secondary)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires a user able to run XACKDEL (unauthenticated where Redis has no password)."
+    ],
+    [
+      "Potential impact",
+      "Stack overflow, potential remote code execution (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub repository GartonChan/redis-cve-2025-62507 (unvetted); JFrog lab exploit needed ASLR disabled."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in CISA KEV per AEGIS data (2026-12-18). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: 0.08466 (95.2nd percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in 8.2.3 (OSV); workaround: deny XACKDEL via ACL. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Redis 8.2.0-8.2.2",
+      "Code execution on cache/data tier, especially internet-exposed instances without authentication (JFrog)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Redis 8.2.x to 8.2.3 or later; block XACKDEL by ACL where upgrade is delayed; ensure no Redis instance is internet-exposed without authentication.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-jhjx-x4cf-4vm8 not opened this run."
+    ],
+    [
+      "Release date",
+      "Fix released with 8.2.3 (2025)."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not scheduled."
+    ]
+  ],
+  "limitations": "The Redis GitHub advisory itself was not opened; versions come from OSV. JFrog's blog text mentions 8.3.2, which conflicts with 8.2.3 in OSV and Tenable.",
+  "judgment": "Confirmed: EPSS rose and a fix exists; no exploitation or KEV listing. This is a hygiene item for exposed Redis 8.2 instances.",
+  "sources": [
+    {
+      "title": "Redis GHSA-jhjx-x4cf-4vm8 (not opened by this run; listed for reference)",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-jhjx-x4cf-4vm8"
+    },
+    {
+      "title": "OSV: CVE-2025-62507",
+      "url": "https://osv.dev/vulnerability/CVE-2025-62507"
+    },
+    {
+      "title": "JFrog: Exploiting remote code execution in Redis",
+      "url": "https://jfrog.com/blog/exploiting-remote-code-execution-in-redis/"
+    },
+    {
+      "title": "Tenable: CVE-2025-62507 (secondary)",
+      "url": "https://www.tenable.com/cve/CVE-2025-62507"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "9bb7e4416274"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:10Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

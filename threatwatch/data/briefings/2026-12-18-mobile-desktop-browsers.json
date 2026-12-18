@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "Chrome 158 critical ANGLE/FedCM flaws gain PoC references; EPSS rises for 2025 Chrome and Firefox bugs - Threat Intelligence Update",
+  "headline": "AEGIS flagged public PoC references for Chrome CVE-2026-141692, CVE-2026-141884 and CVE-2026-141885 (fixed in Chrome 158.0.8127.107) and EPSS rises for several 2025 Chrome and Firefox flaws; none is reported exploited in the wild, and Chrome 159 (2026-12-15) is the current stable release.",
+  "summary": "The three Chrome 158 flaws (two Critical ANGLE memory-corruption bugs and a High FedCM use-after-free, all able to reach code outside the sandbox per their descriptions) have Chromium issue links tagged as exploit references by NVD; no in-the-wild exploitation has been reported. Chrome 159.0.8154.107/.108, released 2026-12-15, is the current stable channel and its post makes no in-the-wild statement. Older signals: EPSS rose for Firefox CVE-2025-4918/4919 (fixed in Firefox 138.0.4, MFSA 2025-36) and Chrome CVE-2025-5063, 5959 and 6191, and a PoC reference appeared for Chrome CVE-2025-4609 (fixed 136.0.7103.113). Ten GCP bulletin events were also routed to this watch by AEGIS; they concern PHP and VMware and are covered in the Cloud platforms briefing.",
+  "changes": [
+    "2026-12-18 00:17 UTC: AEGIS events b45513ce9952, d94872a725e8, 400703e6aa6d, public PoC references for CVE-2026-141692, 141884, 141885 (Chromium issue links tagged Exploit by NVD).",
+    "2026-12-18 12:06 UTC: AEGIS event 1df0219b8084, PoC reference for CVE-2025-4609 (GitHub, unvetted); events 6509edf41df8, 30b083396f03, 77c4f01d69c7, 2648226da0ad, 749fd3f8ec42 for EPSS rises (EPSS 2026-12-17).",
+    "2026-12-15: Google released Chrome 159.0.8154.107/.108 with security fixes and no in-the-wild statement (Chrome Releases).",
+    "2026-12-17/18: AEGIS routed GCP-2026-070/072/079/085/091 bulletin events here (mapping issue; see Cloud platforms briefing)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-141692, 141884, 141885 CVSS 3.1 9.6 (Chrome CNA; AEGIS lastModified 2026-12-17). CVE-2025-4918 9.8, CVE-2025-4919 8.8 (Mozilla); CVE-2025-5063/5959/6191 8.8; CVE-2025-4609 9.6 (CVE records via AEGIS)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, user interaction required (visit a crafted page)."
+    ],
+    [
+      "Potential impact",
+      "Code execution, including outside the sandbox for the three Chrome 158 CVEs (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for any of these CVEs in sources read."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Chrome 158 CVEs: Chromium issue links tagged Exploit (typically reproduction cases). CVE-2025-4609: GitHub PoC (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None in CISA KEV per AEGIS data (2026-12-18). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2025-4918 0.09593 (95.7th pct); CVE-2025-5959 0.13423 (96.6th); CVE-2025-6191 0.11658 (96.2nd); CVE-2026-141885 0.00485 (43.4th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 158.0.8127.107 or later fixes the 2026 CVEs; Chrome 159.0.8154.107/.108 is current (Google). Firefox 138.0.4 fixes CVE-2025-4918/4919 (Mozilla). Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome and Chromium-based browsers below 158.0.8127.107",
+      "Drive-by code execution on user endpoints (CVE descriptions)."
+    ],
+    [
+      "Mozilla Firefox below 138.0.4",
+      "Drive-by code execution (MFSA 2025-36)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm managed Chrome is on 159.0.8154.107/.108 and Edge/other Chromium browsers on matching builds; force relaunch.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Find and update any Firefox installs older than 138.0.4.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No change to Chrome 158/159 posts seen."
+    ],
+    [
+      "Release date",
+      "Chrome 158 2026-12-01; Chrome 159 2026-12-15."
+    ],
+    [
+      "New CVEs",
+      "Chrome 159 fixes new CVE-2026-153xxx issues."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for in-the-wild flags on Chrome releases."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Next Chrome stable update (date not confirmed)."
+    ]
+  ],
+  "limitations": "The Chrome 158 release post could not be opened; its date and severities come from secondary reporting. AEGIS routed unrelated GCP bulletin events to this watch.",
+  "judgment": "Confirmed: no exploitation or KEV listing for any CVE here, and fixes exist. The new signals are PoC references and EPSS rises, which justify checking browser update compliance but not emergency action.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, 2026-12-15 (Chrome 159)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, 2026-12-01 (Chrome 158) (not opened by this run; listed for reference)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+    },
+    {
+      "title": "Mozilla MFSA 2025-36",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2025-36/"
+    },
+    {
+      "title": "Malwarebytes: 21 critical vulnerabilities in the latest Chrome update (secondary)",
+      "url": "https://www.malwarebytes.com/blog/news/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update"
+    },
+    {
+      "title": "Tenable: CVE-2025-4609 (secondary)",
+      "url": "https://www.tenable.com/cve/CVE-2025-4609"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "1df0219b8084",
+    "6509edf41df8",
+    "30b083396f03",
+    "77c4f01d69c7",
+    "2648226da0ad",
+    "749fd3f8ec42",
+    "b45513ce9952",
+    "d94872a725e8",
+    "400703e6aa6d",
+    "157fe19ce4f2",
+    "1aabfbd1fc93",
+    "02c803c15ec8",
+    "b496ff80872a",
+    "eb7a345feaa8",
+    "84bfd4fddbd3",
+    "cec39491933d",
+    "3260de5e0c66",
+    "fb948db2b325",
+    "7ce8f1bd4a7d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

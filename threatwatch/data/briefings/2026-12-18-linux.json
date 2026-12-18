@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "PoC references for disputed PLY CVE-2025-56005 and 389 Directory Server CVE-2026-115422 - Threat Intelligence Update",
+  "headline": "AEGIS flagged public PoC references for 389 Directory Server VLV access-control bypass CVE-2026-115422 (fixed in Red Hat errata) and for PLY pickle deserialization CVE-2025-56005, whose EPSS rose to 0.18807; Red Hat rates CVE-2025-56005 Important (7.8, local) and the CVE is disputed. Neither is reported exploited.",
+  "summary": "CVE-2026-115422 lets a client permitted to issue VLV requests infer protected attribute values from the contentCount in VLV responses. Red Hat scores it 9.8; SUSE scores it 8.1. Fixed 389-ds-base packages are in Red Hat advisories RHSA-2026:105341, 105344, 105345 and 105698 (per SUSE, secondary). Debian has fixed it only in sid. CVE-2025-56005 affects only code that passes an untrusted file to PLY's undocumented yacc() picklefile parameter; Red Hat rates it Important 7.8 (AV:L), OSV and Tenable mark it disputed, and the PLY repository was archived in December 2025 with no fix. AEGIS maps it to Red Hat's Fence Agents Remediation Operator, which Red Hat's page does not confirm.",
+  "changes": [
+    "2026-12-18 12:06 UTC: AEGIS event 17d4baba0a12, public PoC reference for CVE-2026-115422 (GitHub sweetpotatohack/CVE-2026-115422, unvetted).",
+    "2026-12-18 12:06 UTC: AEGIS events 14d2b628f406 and 2da630e2e80c, PoC reference (GitHub lab, unvetted) and EPSS 0.18807 (97.4th pct, EPSS 2026-12-17) for CVE-2025-56005."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-115422 CVSS 3.1 9.8 (Red Hat CNA; AEGIS lastModified 2026-12-04); SUSE 8.1. CVE-2025-56005 9.8 in the CVE record (AEGIS), Red Hat 7.8 Important AV:L (Red Hat page, copy dated 2026-11-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "389-ds: network, needs a client allowed to issue VLV requests. PLY: attacker must supply or modify the pickle file passed to yacc() (Red Hat)."
+    ],
+    [
+      "Potential impact",
+      "389-ds: disclosure of protected directory attributes. PLY: code execution in the application using picklefile."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; CISA-ADP SSVC exploitation 'none' for CVE-2026-115422 (stack.watch, secondary)."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Both have GitHub references (unvetted). The CVE-2025-56005 PoC is reported by a third party to fail (OSV)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither in CISA KEV per AEGIS data (2026-12-18). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2025-56005 0.18807 (97.4th pct); CVE-2026-115422 0.01272 (71.4th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "389-ds-base fixed in RHSA-2026:105341/105344/105345/105698 (per SUSE, secondary) and Rocky/Alma rebuilds. PLY: no fix; Red Hat mitigation is not to use picklefile or to keep the file non-writable by untrusted users. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "389 Directory Server / Red Hat Directory Server (389-ds-base)",
+      "Leak of protected LDAP attributes such as password-related or personal data (CVE description)."
+    ],
+    [
+      "Python applications using PLY yacc() with picklefile",
+      "Code execution if an attacker can write the pickle file (Red Hat)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply the 389-ds-base errata on RHEL 8/9/10 and rebuilds; restrict VLV control use to trusted clients.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Search code for yacc(picklefile=...) and remove it or protect the file path.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Red Hat CVE pages; no change seen this run."
+    ],
+    [
+      "Release date",
+      "389-ds errata from 2026-11-30."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "SUSE fixes pending; Debian stable still vulnerable (Debian tracker)."
+    ],
+    [
+      "CVSS changes",
+      "Red Hat 7.8 vs CVE record 9.8 for CVE-2025-56005."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable."
+    ]
+  ],
+  "limitations": "Red Hat's CVE-2026-115422 page and Rocky errata could not be opened; fixed packages come from SUSE's page citing Red Hat. The AEGIS product mapping for CVE-2025-56005 is not confirmed by Red Hat.",
+  "judgment": "Confirmed: new PoC references and an EPSS rise, with no exploitation reports and no KEV listing. CVE-2025-56005 is disputed and narrow in practice. 389-ds patching is the actionable item.",
+  "sources": [
+    {
+      "title": "Red Hat: CVE-2025-56005",
+      "url": "https://access.redhat.com/security/cve/cve-2025-56005"
+    },
+    {
+      "title": "Red Hat: CVE-2026-115422 (not opened by this run; listed for reference)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-115422"
+    },
+    {
+      "title": "SUSE: CVE-2026-115422 (secondary)",
+      "url": "https://www.suse.com/security/cve/CVE-2026-115422/"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-115422",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-115422"
+    },
+    {
+      "title": "OSV: CVE-2025-56005 (disputed)",
+      "url": "https://osv.dev/vulnerability/CVE-2025-56005"
+    },
+    {
+      "title": "oss-security: PLY CVE-2025-56005 (2026-01-23)",
+      "url": "https://openwall.com/lists/oss-security/2026/01/23/4"
+    },
+    {
+      "title": "stack.watch: CVE-2026-115422 (secondary)",
+      "url": "https://stack.watch/vuln/CVE-2026-115422/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "14d2b628f406",
+    "17d4baba0a12",
+    "2da630e2e80c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

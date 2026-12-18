@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "HIGH",
+  "title": "AEGIS ingests Google Cloud bulletins GCP-2026-070 to 091 for PHP2Shell and VMware flaws, several on CISA KEV - Threat Intelligence Update",
+  "headline": "AEGIS newly ingested five Google Cloud security bulletins (2026-10-21 to 2026-11-25) covering PHP2Shell CVE-2026-109618/109619 and Broadcom VMware CVE-2026-111497, CVE-2026-123890 and CVE-2026-123903 to 123916; several of these CVEs are on CISA KEV, and the CVE-2026-123903 due date is today, 2026-12-18.",
+  "summary": "The bulletins are not new, but they were first raised by AEGIS on 2026-12-17/18. GCP-2026-070/072 (PHP2Shell, Critical) say Google Cloud is not vulnerable but customer PHP workloads may be and should be redeployed with updated dependencies; GCP-2026-072 lists PHP 8.2.35, 8.3.36, 8.4.27 and 8.5.12 as fixed. GCP-2026-079 (SDDC Manager Brotli, VMSA-2026-0008) affects the VMware solution on Google Cloud with VCF 9.1.x, not Google Cloud VMware Engine. GCP-2026-085 (vCenter, VMSA-2026-0009) has no workarounds, and GCP-2026-091 (VMSA-2026-0011, 14 CVEs) points to the GCVE and VMware solution bulletins for remediation.",
+  "changes": [
+    "2026-12-17 23:57 and 2026-12-18 00:17 UTC: AEGIS events for GCP-2026-070, 072, 079, 085, 091 (534e6dcf6f5e, ec72a424b4c6, a70b16ca156d, 2c7615390471, 4054cfc71131 and duplicates 7b378b8a7aed, 385865f6cfda, 5fe7d11940d7, d090dea01d84, e3fbdda42619).",
+    "Bulletin dates per Google feed: GCP-2026-070 2026-10-21 (updated 10-28), 072 2026-10-24, 079 2026-11-05, 085 2026-11-19, 091 2026-11-25."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-109618/109619 CVSS 4.0 9.2 (PHP; AEGIS lastModified 2026-12-08). CVE-2026-111497 9.2 (AEGIS lastModified 2026-12-09). CVE-2026-123890 9.8 (AEGIS lastModified 2026-11-21). CVE-2026-123903 9.8 (AEGIS lastModified 2026-12-16); 123910/123911 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network-reachable flaws in customer PHP workloads and in customer-managed VMware vCenter/ESXi/SDDC Manager (bulletins)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution in PHP workloads and VMware management planes (bulletins; CVE records)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited per CISA KEV for CVE-2026-109618/109619, 111497, 123890 and 123903 (AEGIS KEV data)."
+    ],
+    [
+      "Successful compromise",
+      "No Google Cloud platform compromise stated; Google says Cloud itself is not vulnerable to PHP2Shell (GCP-2026-070)."
+    ],
+    [
+      "Public PoC / exploit",
+      "PHP2Shell: Metasploit module (AEGIS record). VMware: per AEGIS records."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "KEV: 109618/109619 added 2026-10-26; 111497 2026-10-27; 123890 2026-11-20; 123903 2026-12-15, due 2026-12-18 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2026-109618 0.99999; CVE-2026-111497 0.99998; CVE-2026-123903 0.85561 (99.7th pct); CVE-2026-123890 0.13788."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP 8.2.35/8.3.36/8.4.27/8.5.12 or later (GCP-2026-072); VMware fixes per Broadcom VMSA-2026-0008/0009/0011 and GCVE bulletins (not opened). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Customer PHP workloads on Google Cloud (incl. Apigee Drupal-based portals run by customers)",
+      "Remote code execution in customer applications (GCP-2026-070/072)."
+    ],
+    [
+      "VMware solution on Google Cloud / GCVE vCenter and ESXi",
+      "Takeover of the virtualization management plane (GCP-2026-079/085/091)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm customer-managed vCenter instances are remediated for CVE-2026-123903 (KEV due today) and CVE-2026-123890.",
+      "Immediately; KEV due 2026-12-18"
+    ],
+    [
+      "P2",
+      "Redeploy PHP workloads on updated PHP images (now prefer the 17 Dec 2026 releases).",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Apply Broadcom workarounds from VMSA-2026-0008 for SDDC Manager on VCF 9.1.x.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GCP feed; newest bulletin GCP-2026-099 (2026-12-16, Vertex AI, patched server-side)."
+    ],
+    [
+      "Release date",
+      "Bulletins 2026-10-21 to 2026-11-25."
+    ],
+    [
+      "New CVEs",
+      "None in these bulletins."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Covered in Virtualization and Web runtimes watches."
+    ],
+    [
+      "KEV additions",
+      "None new for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable."
+    ]
+  ],
+  "limitations": "This is mostly a catch-up of older bulletins newly ingested by AEGIS. The Broadcom and GCVE bulletins were not opened. KEV statuses come from AEGIS data, not the CISA page.",
+  "judgment": "Confirmed: the bulletins exist with the stated dates and actions, and AEGIS KEV data shows several of their CVEs exploited. Nothing here indicates a new Google Cloud platform issue; the risk is to customer-managed PHP and VMware workloads, with CVE-2026-123903 due today.",
+  "sources": [
+    {
+      "title": "Google Cloud security bulletins feed (GCP-2026-070, 072, 079, 085, 091)",
+      "url": "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "7b378b8a7aed",
+    "385865f6cfda",
+    "5fe7d11940d7",
+    "d090dea01d84",
+    "e3fbdda42619",
+    "534e6dcf6f5e",
+    "ec72a424b4c6",
+    "a70b16ca156d",
+    "2c7615390471",
+    "4054cfc71131"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:10Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

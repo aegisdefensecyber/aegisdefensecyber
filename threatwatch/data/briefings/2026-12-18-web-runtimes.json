@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "HIGH",
+  "title": "Node.js 26 JSON.parse RCE CVE-2026-143945 and PHP 17 Dec critical fixes gain public PoCs - Threat Intelligence Update",
+  "headline": "Node.js rates CVE-2026-143945, a V8 JSON.parse memory-corruption flaw in Node 26, Critical and says a working RCE exploit was reproduced against 26.15.0 (fixed in 26.15.1); PoC references also appeared for four critical PHP flaws fixed on 2026-12-17. None is reported exploited in the wild or on KEV.",
+  "summary": "Node.js (post updated 2026-12-17) says malformed deeply nested input to JSON.parse corrupts memory even inside try/catch; Node 26 up to 26.15.0 and 27 alpha are affected, Node 22 and 24 are not, and the fixes are 26.15.1 and 27.0.0-alpha.0.4.0. The reproduced exploit needed an endpoint that echoes parsed JSON and failed behind nginx. PHP's 17 December release fixed 15 issues including CVE-2026-128988 (shell escaping bypass with legacy charsets), CVE-2026-150630 and CVE-2026-151113 (mod_php memory corruption) and CVE-2026-151070 (mysqlnd gb18030 SQL escaping bypass); secondary reporting gives fixed versions 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. Apache HTTP Server CVE-2024-38474 (KEV, due 2026-12-19) EPSS also rose.",
+  "changes": [
+    "2026-12-17: Node.js published the CVE-2026-143945 advisory with fixes 26.15.1 and 27.0.0-alpha.0.4.0 (Node.js); AEGIS event 30c1065902ca (PoC reference, GitHub badrelhouari/cve-2026-143945, unvetted) at 2026-12-18 12:06 UTC.",
+    "2026-12-17: PHP security release; AEGIS events ecb5df88dbfa, 6c00aa7dd83f, ee92e8766643, 659b5fbaf8f7 (PoC references for CVE-2026-128988, 150630, 151070, 151113, unvetted) at 2026-12-18 00:17 UTC.",
+    "2026-12-18 00:17 UTC: AEGIS event c0e7305de5a4, EPSS for Apache HTTP Server CVE-2024-38474 0.04115 (91.3rd pct); KEV since 2026-12-16."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-143945 CVSS 3.0 9.8 (CNA per AEGIS; Node.js page rates Critical without a score; AEGIS lastModified 2026-12-18). PHP: CVSS 4.0 9.2 (128988, 150630, 151113) and 9.3 (151070) (PHP CNA; AEGIS lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Node: network, unauthenticated if the app parses untrusted JSON. PHP: network; CVE-2026-151113 and 150630 need PHP as an Apache module; 128988 needs a legacy multibyte locale; 151070 needs a gb18030 MySQL connection."
+    ],
+    [
+      "Potential impact",
+      "Node: crash or code execution (Node.js). PHP: command injection, SQL injection, memory corruption and possible RCE (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None in the wild reported for Node or PHP (Node.js; threataft, secondary)."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Node: project reproduced a working RCE exploit; public GitHub reference (unvetted). PHP: GitHub PoCs and labs for all four (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None of the Node or PHP CVEs in KEV (AEGIS data 2026-12-18). CVE-2024-38474 in KEV, due 2026-12-19. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS yet for CVE-2026-143945 or the four PHP CVEs (EPSS 2026-12-17). CVE-2024-38474 0.04115."
+    ],
+    [
+      "Patch availability / priority",
+      "Node 26.15.1 / 27.0.0-alpha.0.4.0 (Node.js). PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 (threataft, secondary; php.net not opened). Apache httpd 2.4.60+ for CVE-2024-38474. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Node.js 26.x up to 26.15.0",
+      "Remote crash or code execution in APIs that parse untrusted JSON (Node.js)."
+    ],
+    [
+      "PHP 8.2-8.6 below the 17 Dec releases, especially mod_php",
+      "Remote code, command or SQL injection in web applications (CVE descriptions)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Node.js 26 services to 26.15.1; prioritise internet-facing APIs.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Upgrade PHP to the 17 December 2026 releases; prioritise Apache mod_php hosts.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Confirm Apache HTTP Server is 2.4.60 or later (CVE-2024-38474 KEV).",
+      "By 2026-12-19 (KEV due date)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Node.js advisory last updated 2026-12-17; PHP advisories not opened."
+    ],
+    [
+      "Release date",
+      "Node 2026-12-17; PHP 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "None beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "Node 22/24 stated not affected."
+    ],
+    [
+      "CVSS changes",
+      "Node page gives no CVSS; CVE record 9.8."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for in-the-wild exploitation of Node and mod_php flaws."
+    ],
+    [
+      "KEV additions",
+      "None new."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Next scheduled PHP releases (date not confirmed)."
+    ]
+  ],
+  "limitations": "php.net and the PHP GitHub advisories could not be opened; PHP fixed versions come from secondary reporting and should be checked against php.net.",
+  "judgment": "Confirmed: Node.js reproduced a working RCE exploit and fixed it in 26.15.1; PHP fixed critical issues on 2026-12-17 and public PoCs exist. Not reported: exploitation in the wild. Public exploit material makes fast patching prudent.",
+  "sources": [
+    {
+      "title": "Node.js: December 2026 JSON.parse vulnerability",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "title": "PHP php-src security advisories (not opened by this run; listed for reference)",
+      "url": "https://github.com/php/php-src/security/advisories"
+    },
+    {
+      "title": "threataft: PHP five critical flaws, mod_php RCE (2026-12-18, secondary)",
+      "url": "https://threataft.com/articles/php-five-critical-flaws-mod-php-rce-december-2026"
+    },
+    {
+      "title": "Apache HTTP Server 2.4 vulnerabilities (not opened by this run; listed for reference)",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "30c1065902ca",
+    "ecb5df88dbfa",
+    "6c00aa7dd83f",
+    "ee92e8766643",
+    "659b5fbaf8f7",
+    "c0e7305de5a4"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

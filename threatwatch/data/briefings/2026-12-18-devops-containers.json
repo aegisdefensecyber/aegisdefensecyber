@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ELEVATED",
+  "title": "Docker Compose CVE-2025-62725 EPSS rises to 0.187; Argo CD CVE-2024-37152 (KEV) EPSS also up - Threat Intelligence Update",
+  "headline": "EPSS for Docker Compose OCI-artifact path traversal CVE-2025-62725 (fixed in 2.40.2) rose to 0.18745 (97.4th percentile) and for Argo CD CVE-2024-37152 to 0.18624; the Argo CD flaw has been on CISA KEV since 2026-12-16 (due 2026-12-19), the Compose flaw is not.",
+  "summary": "CVE-2025-62725 lets a malicious remote OCI compose artifact write files outside Compose's cache directory, even through read-only commands such as config or ps; GHSA-gv8h-7v7w-r22q lists affected 2.34.0 to before 2.40.2 and fixed 2.40.2. A Feedly label calling it exploited rests on one blog and is unverified. Argo CD CVE-2024-37152 (unauthenticated /api/v1/settings exposure, fixed in 2.11.3, 2.10.12, 2.9.17) was covered on 2026-12-17; today's change is only its EPSS rise.",
+  "changes": [
+    "2026-12-18 12:06 UTC: AEGIS event e4e8f3c2c1ec, EPSS for CVE-2025-62725 0.18745 (97.4th pct), EPSS 2026-12-17.",
+    "2026-12-18 00:17 UTC: AEGIS event 693a125b838c, EPSS for CVE-2024-37152 0.18624 (97.4th pct); KEV since 2026-12-16."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-62725 CVSS 4.0 8.9 (Docker CNA per AEGIS). CVE-2024-37152 CVSS 3.1 7.5 (NVD; AEGIS lastModified 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Compose: user must resolve an attacker-controlled remote OCI artifact. Argo CD: network, unauthenticated."
+    ],
+    [
+      "Potential impact",
+      "Compose: arbitrary file write on the host running Compose. Argo CD: disclosure of settings (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "Compose: none confirmed; CISA-ADP SSVC 'none' (CIRCL mirror). Argo CD: exploited per CISA KEV."
+    ],
+    [
+      "Successful compromise",
+      "None publicly reported for either."
+    ],
+    [
+      "Public PoC / exploit",
+      "Compose: reference in a GitHub research report (Pierf22/docker-security-report, unvetted). Argo CD: none known to AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2024-37152 added 2026-12-16, due 2026-12-19 (AEGIS KEV data). CVE-2025-62725 not in KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2025-62725 0.18745 (97.4th pct); CVE-2024-37152 0.18624 (97.4th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "Compose 2.40.2 (GHSA via CIRCL). Argo CD 2.11.3/2.10.12/2.9.17 or later (CVE record). Priority: elevated; Argo CD per KEV date."
+    ]
+  ],
+  "affected": [
+    [
+      "Docker Compose 2.34.0 to 2.40.1",
+      "File overwrite on developer machines and CI runners using remote OCI compose files."
+    ],
+    [
+      "Argo CD below 2.11.3/2.10.12/2.9.17",
+      "Unauthenticated exposure of deployment settings."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm Argo CD is on a fixed release (KEV due date).",
+      "By 2026-12-19 (KEV due date)"
+    ],
+    [
+      "P2",
+      "Update Docker Compose and Docker Desktop to Compose 2.40.2 or later on developer hosts and CI runners; avoid untrusted remote OCI compose artifacts.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA pages unchanged as far as seen."
+    ],
+    [
+      "Release date",
+      "Compose 2.40.2 (2025)."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for verified exploitation of CVE-2025-62725."
+    ],
+    [
+      "KEV additions",
+      "None new."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not scheduled."
+    ]
+  ],
+  "limitations": "The docker/compose GitHub advisory was read via the CIRCL mirror, not GitHub directly.",
+  "judgment": "Confirmed: Argo CD CVE-2024-37152 is KEV-listed and due tomorrow; Compose CVE-2025-62725 has only a probability rise and a research PoC, with no confirmed exploitation.",
+  "sources": [
+    {
+      "title": "GHSA-gv8h-7v7w-r22q via CIRCL (docker/compose)",
+      "url": "https://cve.circl.lu/vuln/GHSA-gv8h-7v7w-r22q"
+    },
+    {
+      "title": "Argo CD GHSA-87p9-x75h-p4j2 (not opened by this run; listed for reference)",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+    },
+    {
+      "title": "Feedly: CVE-2025-62725 (secondary)",
+      "url": "https://feedly.com/cve/CVE-2025-62725"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "e4e8f3c2c1ec",
+    "693a125b838c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:10Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

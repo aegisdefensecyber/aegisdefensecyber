@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "EMERGENCY",
+  "title": "Ping Identity PingAM CVE-2026-133146 privilege escalation on CISA KEV, due 2026-12-20 - Threat Intelligence Update",
+  "headline": "CISA added PingAM CVE-2026-133146 (CVSS 4.0 9.5) to KEV on 2026-12-17 with a due date of 2026-12-20; it lets an attacker register a username that collides with a reserved identity in unhardened self-hosted deployments that expose self-service registration in the top-level realm.",
+  "summary": "The CVE was published on 2026-12-17 and AEGIS raised a new-critical alert and a KEV alert at 2026-12-18 00:17 UTC. Per the CVE record (via OpenCVE) affected releases span PingAM 7.0.0 to 8.1.1, including standalone PingAM with PingIDM and ForgeOps deployments, and the CVSS vector carries E:A (attacked). Ping's advisory SECADV202609 requires a support login and was not read, so fixed versions and hardening steps are not stated here. SecurityWeek reports CISA gave no exploitation details or actor.",
+  "changes": [
+    "2026-12-17: CVE-2026-133146 published (CVE record via OpenCVE); AEGIS event 5813ff59527a (new critical CVE) at 2026-12-18 00:17 UTC.",
+    "2026-12-17: CISA KEV added CVE-2026-133146, due 2026-12-20; AEGIS event fa8b069b184f at 2026-12-18 00:17 UTC (AEGIS KEV data; OpenCVE)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-133146, CVSS 4.0 9.5 Critical (Ping Identity CNA; AEGIS lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication, attack requirements present: self-service registration journeys exposed in the top-level realm of a default, unhardened self-hosted deployment."
+    ],
+    [
+      "Potential impact",
+      "Temporary, unintended elevated access by registering a username that collides with a reserved identity (CVE record)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploitation per CISA KEV; CVSS vector marks E:A. No vendor exploitation statement read."
+    ],
+    [
+      "Successful compromise",
+      "Not publicly confirmed for any organization; KEV listing confirms exploitation, not specific victims."
+    ],
+    [
+      "Public PoC / exploit",
+      "None known to AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-17, due 2026-12-20 (AEGIS KEV data; OpenCVE; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (EPSS 2026-12-17)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed versions not stated in any source read; Ping advisory SECADV202609 not opened. Priority: emergency for exposed self-hosted PingAM."
+    ]
+  ],
+  "affected": [
+    [
+      "Ping Identity PingAM 7.0.0-8.1.1 self-hosted, incl. ForgeOps and PingAM with PingIDM",
+      "Privilege escalation in the authentication layer that guards downstream applications (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify self-hosted PingAM instances and whether self-service registration is exposed in the top-level realm; disable or restrict it until Ping's fix or hardening is applied.",
+      "Within 24 hours; KEV due 2026-12-20"
+    ],
+    [
+      "P1",
+      "Obtain SECADV202609 from the Ping support portal and apply the stated fix or hardening.",
+      "By 2026-12-20 (KEV due date)"
+    ],
+    [
+      "P2",
+      "Review recently registered accounts for names resembling reserved or administrative identities.",
+      "Within 48 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SECADV202609 not read; check for revisions."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "Affected ranges per CVE record: 7.0.0-7.0.2, 7.1.0-7.1.4, 7.2.0-7.2.2, 7.3.0-7.3.3, 7.4.0-7.4.2, 7.5.0-7.5.3, 8.0.0-8.0.2, 8.1.0-8.1.1."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for attack details from CISA, Ping or researchers."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-17."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable."
+    ]
+  ],
+  "limitations": "Ping's advisory requires a login and was not read; the CISA alert was not opened. Affected versions come from the CVE record as shown by OpenCVE. No fixed version is stated in this briefing.",
+  "judgment": "Confirmed: AEGIS KEV data lists CVE-2026-133146 as exploited with a 2026-12-20 due date. Not confirmed: who is exploiting it, how widely, and which releases fix it. Exposure depends on configuration, so checking whether registration is exposed is the fastest risk reduction.",
+  "sources": [
+    {
+      "title": "Ping Identity SECADV202609 PingAM self-service registration (not opened by this run; listed for reference)",
+      "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-133146 record with CISA KEV entry (secondary)",
+      "url": "https://app.opencve.io/cve/CVE-2026-133146"
+    },
+    {
+      "title": "CISA: Adds three known exploited vulnerabilities to catalog, 2026-12-17 (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "SecurityWeek: Critical Ping Identity vulnerability exploited in attacks (2026-12-18, secondary)",
+      "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "fa8b069b184f",
+    "5813ff59527a"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

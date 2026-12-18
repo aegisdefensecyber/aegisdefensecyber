@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "industrial-automation",
+  "watchName": "Industrial automation & engineering",
+  "priority": "HIGH",
+  "title": "Siemens SSA-135195 flags exploited Microsoft IIS/.NET flaws in industrial products; IoT2050 CVE-2026-58115 EPSS rises - Threat Intelligence Update",
+  "headline": "Siemens published SSA-135195 (Critical) on Microsoft IIS and .NET vulnerabilities CVE-2026-105519, CVE-2026-142748 and CVE-2026-145705 in its industrial products, all three on CISA KEV; EPSS also rose to 0.09673 for SIMATIC IoT2050 Node-RED flaw CVE-2026-58115 (fixed in Industrial OS V4.3.4-1).",
+  "summary": "The three Microsoft CVEs are exploited per CISA KEV (added 2026-12-09, 2026-12-10 and 2026-12-16) and have public exploit code, including a Metasploit module for .NET CVE-2026-142748. AEGIS raised SSA-135195 as a new Siemens advisory, severity Critical; the advisory page could not be opened by this run, so affected Siemens products and remediation are not stated here. Separately, Siemens SSA-834709 (V1.2, 2026-11-10) says SIMATIC IoT2050 devices with Node-RED installed lack authentication on the Node-RED HTTP interface (CVSS 10.0); Industrial OS V4.3.4-1 fixes it, the Example Image has no fix, and Siemens makes no exploitation statement.",
+  "changes": [
+    "2026-12-17 23:57 and 2026-12-18 00:17 UTC: AEGIS events c9a249bd30b9, 8fb39e89b7e0, ca9ba5ce8e40, 1faf396205d9 for Siemens SSA-135195 (CVE-2026-105519, 142748, 145705; severity Critical).",
+    "2026-12-18 00:17 UTC: AEGIS event 9b7ef03b247c, EPSS for CVE-2026-58115 0.09673 (95.7th pct), EPSS 2026-12-17."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-105519 8.1, CVE-2026-142748 9.8, CVE-2026-145705 7.5 (Microsoft; AEGIS lastModified 2026-12-17). CVE-2026-58115 CVSS 3.1 and 4.0 10.0 (Siemens SSA-834709)."
+    ],
+    [
+      "Attack vector / authentication",
+      "All network, unauthenticated (CVSS vectors)."
+    ],
+    [
+      "Potential impact",
+      "IIS/.NET: remote code execution or information disclosure on Windows hosts within Siemens products. IoT2050: arbitrary code execution via malicious Node-RED flows (Siemens)."
+    ],
+    [
+      "Exploitation attempts",
+      "Microsoft CVEs exploited per CISA KEV; Microsoft advisory exploited flag recorded for CVE-2026-105519 and 142748 (AEGIS data). IoT2050: no exploitation statement (Siemens)."
+    ],
+    [
+      "Successful compromise",
+      "No compromise of Siemens industrial systems reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes for the IIS/.NET CVEs, including Metasploit for CVE-2026-142748 (AEGIS record). IoT2050: detection-only scanner (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-142748 added 2026-12-09; 105519 2026-12-10; 145705 2026-12-16, due 2026-12-19 (AEGIS KEV data). CVE-2026-58115 not in KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: CVE-2026-142748 0.99797; CVE-2026-105519 0.98573; CVE-2026-145705 0.74583; CVE-2026-58115 0.09673."
+    ],
+    [
+      "Patch availability / priority",
+      "Siemens product remediation for SSA-135195 not stated (advisory not opened); Microsoft December 2026 updates fix the CVEs on Windows. IoT2050: Industrial OS V4.3.4-1; Example Image no fix (Siemens). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Siemens industrial products running Microsoft IIS/.NET (per SSA-135195; product list not verified)",
+      "Remote code execution on engineering or HMI servers in OT networks."
+    ],
+    [
+      "SIMATIC IoT2050 with Node-RED installed",
+      "Unauthenticated code execution on edge gateways (Siemens SSA-834709)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Read SSA-135195 and apply Siemens-approved Microsoft updates or mitigations to affected Siemens systems; isolate any IIS exposed beyond the OT zone.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Update IoT2050 to Industrial OS V4.3.4-1 or later; uninstall or harden Node-RED on Example Image devices.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SSA-135195 not read; SSA-834709 V1.2 (2026-11-10)."
+    ],
+    [
+      "Release date",
+      "SSA-135195 first seen by AEGIS 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "Not verified for SSA-135195."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for OT-specific exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None new."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Siemens ProductCERT Patch Tuesday, 2027-01-12."
+    ]
+  ],
+  "limitations": "SSA-135195 could not be opened; Siemens affected products and remediation are not stated. KEV and exploitation status of the Microsoft CVEs come from AEGIS data.",
+  "judgment": "Confirmed: the three Microsoft CVEs named in SSA-135195 are exploited per CISA KEV and AEGIS shows Siemens rated the advisory Critical. Not verified: which Siemens products are affected and Siemens' remediation. IoT2050 has only an EPSS rise, with a vendor fix available.",
+  "sources": [
+    {
+      "title": "Siemens SSA-135195: Multiple IIS vulnerabilities in Siemens industrial products (not opened by this run; listed for reference)",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-135195.html"
+    },
+    {
+      "title": "Siemens SSA-834709: SIMATIC IoT2050 Node-RED",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-834709.html"
+    },
+    {
+      "title": "MSRC CVE-2026-142748 (not opened by this run; listed for reference)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "title": "Dark Reading: Critical Microsoft NemesIIS flaw under active exploitation (secondary)",
+      "url": "https://darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "9b7ef03b247c",
+    "ca9ba5ce8e40",
+    "1faf396205d9",
+    "c9a249bd30b9",
+    "8fb39e89b7e0"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

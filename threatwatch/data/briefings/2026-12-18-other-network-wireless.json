@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "EMERGENCY",
+  "title": "Barracuda ESG command injection CVE-2026-151754 exploited, on CISA KEV, due 2026-12-20 - Threat Intelligence Update",
+  "headline": "Barracuda says CVE-2026-151754, an unauthenticated OS command injection in Email Security Gateway builds before 9.4.0.033, was exploited on a limited number of appliances, giving attackers root, persistent files and deleted logs. CISA added it to KEV on 2026-12-17, due 2026-12-20.",
+  "summary": "Barracuda's advisory (published 2026-12-16) marks exploitation observed and states that patch BNSF-40690 (9.2.x to 9.4.x) was pushed automatically to appliances with automatic patching on; 9.1.x and earlier get no patch and must upgrade to 9.4.0.033. The patch stops further exploitation but does not remove files or changes already made, and Barracuda notes this issue is separate from November's CVE-2026-116606 and CVE-2026-111560. No actor or start date has been published.",
+  "changes": [
+    "2026-12-16: Barracuda published the CVE-2026-151754 advisory, CVSS 9.2, exploitation observed (Barracuda).",
+    "2026-12-17: CISA KEV added CVE-2026-151754, due 2026-12-20; AEGIS event f32bb4f17568 at 2026-12-18 00:17 UTC (AEGIS KEV data; OpenCVE)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151754, CVSS 4.0 9.2 Critical (Mandiant CNA and Barracuda; AEGIS lastModified 2026-12-18). OpenCVE also shows NVD CVSS 3.1 9.8 (secondary)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication; crafted mail metadata must appear in a log processed by a mail-log web endpoint (CVE record; Barracuda: web interface access needed)."
+    ],
+    [
+      "Potential impact",
+      "OS command execution with web-service privileges; in observed activity root access, persistent malicious files and log removal (Barracuda)."
+    ],
+    [
+      "Exploitation attempts",
+      "Barracuda: 'We have identified exploitation activity affecting a limited number of ESG appliances.'"
+    ],
+    [
+      "Successful compromise",
+      "Confirmed by Barracuda for a limited number of appliances. No count, victims or actor published."
+    ],
+    [
+      "Public PoC / exploit",
+      "None known to AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-17, due 2026-12-20 (AEGIS KEV data; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-17: 0.01145 (68.4th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Patch BNSF-40690 for 9.2.x, 9.3.x, 9.4.x; 9.1.x and earlier upgrade to 9.4.0.033 (Barracuda). Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Barracuda Email Security Gateway (builds before 9.4.0.033)",
+      "Mail gateway takeover, interception of mail flow and a foothold that survives patching (Barracuda)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every ESG appliance shows BNSF-40690 or firmware 9.4.0.033; patch manually where automatic patching is off.",
+      "Immediately; KEV due 2026-12-20"
+    ],
+    [
+      "P1",
+      "Hunt for persistence and gaps in logs on each appliance; contact Barracuda Support if suspicious files are found.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Restrict access to the ESG web interface to management networks.",
+      "Within 48 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Published and updated 2026-12-16."
+    ],
+    [
+      "Release date",
+      "2026-12-16."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None since publication."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for Mandiant/Google campaign reporting, actor attribution and IoCs."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-17."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not applicable; Barracuda patches out of band."
+    ]
+  ],
+  "limitations": "The CISA alert and Mandiant MNDT-2026-0059 were not opened. No IoCs or actor are public in the sources read.",
+  "judgment": "Confirmed: Barracuda states exploitation with root access and persistence, and AEGIS KEV data lists the CVE with a 2026-12-20 due date. Not known: scale, actor and start date. Patching does not clean an already compromised appliance, so checks are as urgent as the patch.",
+  "sources": [
+    {
+      "title": "Barracuda: CVE-2026-151754 ESG advisory (vendor)",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "CISA: Adds three known exploited vulnerabilities to catalog, 2026-12-17 (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "OpenCVE: CVE-2026-151754 record with CISA KEV entry (secondary)",
+      "url": "https://app.opencve.io/cve/CVE-2026-151754"
+    },
+    {
+      "title": "CSA research note: Barracuda ESG CVE-2026-151754 (secondary)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-barracuda-esg-cve-2026-151754-log-injectio/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "f32bb4f17568"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-18T12:55:11Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
