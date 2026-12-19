@@ -1,5 +1,5 @@
 {
-  "note": "Feeds read by scripts/build_incidents.py. kind: news | government | vendor | aggregator (news search: each headline ends with its outlet, e.g. '- Reuters'). feed_verified becomes true after a scheduled run reads the feed (see index.json -> feeds). Items are treated as untrusted input and stored only as 'reported' leads.",
+  "note": "Feeds read by scripts/build_incidents.py. kind: news | government | vendor | aggregator | community (news search: each headline ends with its outlet, e.g. '- Reuters'). community: Reddit subreddit feeds; posts are user-written, so they stay 'reported' (or 'claimed') leads and are never marked confirmed. feed_verified becomes true after a scheduled run reads the feed (see index.json -> feeds). Items are treated as untrusted input and stored only as 'reported' leads.",
   "feeds": [
     {
       "id": "therecord",
@@ -167,6 +167,27 @@
       "name": "SentinelOne Labs",
       "url": "https://www.sentinelone.com/labs/feed/",
       "kind": "vendor",
+      "feed_verified": false
+    },
+    {
+      "id": "reddit-netsec",
+      "name": "Reddit r/netsec",
+      "url": "https://www.reddit.com/r/netsec/new/.rss",
+      "kind": "community",
+      "feed_verified": false
+    },
+    {
+      "id": "reddit-cybersecurity",
+      "name": "Reddit r/cybersecurity",
+      "url": "https://www.reddit.com/r/cybersecurity/new/.rss",
+      "kind": "community",
+      "feed_verified": false
+    },
+    {
+      "id": "reddit-blueteamsec",
+      "name": "Reddit r/blueteamsec",
+      "url": "https://www.reddit.com/r/blueteamsec/new/.rss",
+      "kind": "community",
       "feed_verified": false
     },
     {
