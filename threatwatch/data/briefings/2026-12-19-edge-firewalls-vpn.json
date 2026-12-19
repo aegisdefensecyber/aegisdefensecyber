@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "SonicWall SMA 1000 auth bypass CVE-2026-152654 with suspected exploitation attempts; NGINX Rift PoC flagged - Threat Intelligence Update",
+  "headline": "AEGIS recorded an exploitation signal on 2026-12-19 for SonicWall SMA 1000 management API authentication bypass CVE-2026-152654 (CVSS 9.8); secondary reports say SonicWall is aware of suspected exploitation attempts but has not confirmed compromise. Reported fix: 12.4.3-04052. Not on CISA KEV.",
+  "summary": "CVE-2026-152654 lets an unauthenticated attacker who can reach the SMA 1000 management console REST API read the configuration, change security settings and, where SSH is reachable, potentially take over the OS (CVE record). Ostorlab and Pasquale Pillitteri, citing SNWLID-2026-0024 (2026-12-17), report affected 12.4.x builds up to 12.4.3-03670, a fix in 12.4.3-04052 and SonicWall's statement that it is 'aware of suspected exploitation attempts'. AEGIS also flagged a public PoC reference for NGINX CVE-2026-42945 ('Rift', heap overflow in ngx_http_rewrite_module), patched in May 2026; heise reported VulnCheck observed exploitation in May. Its EPSS is 0.69816.",
+  "changes": [
+    "2026-12-17: SonicWall published SNWLID-2026-0024 for CVE-2026-152654 (secondary sources; advisory page returned no content).",
+    "2026-12-19 12:08 UTC: AEGIS event 2aa3924571e1, exploitation evidence for CVE-2026-152654 from the SonicWall advisory as tracked by AEGIS (source link CERT-FR CERTFR-2026-ALE-024, not opened).",
+    "2026-12-19 12:08 UTC: AEGIS event d73f829e2d65, public exploit reference for NGINX CVE-2026-42945 (GitHub PoCs, unvetted; Depthfirst disclosure repo)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-152654 CVSS 9.8 Critical (SonicWall, per AEGIS record lastModified 2026-12-18; CWE-288). CVE-2026-42945 CVSS 4.0 9.2 (F5; AEGIS lastModified 2026-10-26)."
+    ],
+    [
+      "Attack vector / authentication",
+      "SMA 1000: network, unauthenticated, requires reach to the management interface (TCP 8443 per Ostorlab). NGINX: network, unauthenticated, configuration-dependent; code execution needs ASLR disabled or bypassed."
+    ],
+    [
+      "Potential impact",
+      "SMA 1000: configuration disclosure and tampering, possible OS takeover where SSH is reachable. NGINX: worker crash; code execution in limited conditions (CVE record)."
+    ],
+    [
+      "Exploitation attempts",
+      "SMA 1000: SonicWall 'aware of suspected exploitation attempts' (Ostorlab, secondary). NGINX: heise reported VulnCheck observed in-the-wild exploitation (May 2026, secondary)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for either; SonicWall reportedly does not confirm impact on customer systems."
+    ],
+    [
+      "Public PoC / exploit",
+      "SMA 1000: none known. NGINX: yes, several GitHub PoCs and Depthfirst technical details (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither on CISA KEV per AEGIS data 2026-12-19. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-152654 0.00361 (31.7th percentile); CVE-2026-42945 0.69816 (99.4th) (AEGIS EPSS 2026-12-18)."
+    ],
+    [
+      "Patch availability / priority",
+      "SMA 1000: 12.4.3-04052 and later (secondary; vendor page not read). NGINX: Open Source 1.31.0/1.30.1, Plus R36 P4/R32 P6/37.0.0 (SecurityWeek, heise; F5 K000160932 not read). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "SonicWall SMA 1000 remote access appliances (12.4.x)",
+      "Takeover of the remote-access gateway and its stored credentials and configuration (CVE record; Ostorlab)."
+    ],
+    [
+      "NGINX Open Source and NGINX Plus using rewrite with unnamed PCRE captures",
+      "Denial of service of web front ends; possible code execution (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Restrict SMA 1000 management (TCP 8443) and SSH to trusted admin networks now; upgrade to 12.4.3-04052 or later.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Review SMA 1000 config changes, admin sessions and SSH logins since 2026-12-10.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Confirm NGINX instances are on fixed releases; check rewrite rules for the vulnerable pattern.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SNWLID-2026-0024 (2026-12-17); not read first-hand."
+    ],
+    [
+      "Release date",
+      "SMA 1000 fix 12.4.3-04052 (secondary)."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None reported."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for SonicWall confirming exploitation or a KEV listing."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The SonicWall advisory page returned no content and the CERT-FR alert could not be opened, so affected and fixed versions and the exploitation wording come from Ostorlab and Pillitteri. AEGIS labels the signal 'exploited', but available sources describe suspected attempts only. The NGINX Ingress Controller is named by AEGIS product matching, not by the sources read.",
+  "judgment": "Confirmed: CVE-2026-152654 is a critical unauthenticated auth bypass in SMA 1000 12.4.x. Reported, not verified: SonicWall's awareness of suspected exploitation attempts and the 12.4.3-04052 fix. No confirmed compromise and no KEV listing; the NGINX item is an older, already-patched flaw with high EPSS.",
+  "sources": [
+    {
+      "title": "SonicWall SNWLID-2026-0024 (page returned no content to this run; listed for reference)",
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    },
+    {
+      "title": "Ostorlab: SonicWall SMA 1000 auth bypass, suspected exploit attempts (2026-12-18, secondary)",
+      "url": "https://blog.ostorlab.co/sonicwall-sma-1000-auth-bypass-cve-2026-152654.html"
+    },
+    {
+      "title": "Pasquale Pillitteri: SonicWall SMA 1000 CVE-2026-152654, attacks suspected (2026-12-18, secondary)",
+      "url": "https://pasqualepillitteri.it/en/news/43925/sonicwall-sma-1000-cve-2026-152654-flaw-attacks-suspected"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-024 (not opened by this run; AEGIS source link)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+    },
+    {
+      "title": "SecurityWeek: PoC code published for critical NGINX vulnerability (May 2026, secondary)",
+      "url": "https://www.securityweek.com/poc-code-published-for-critical-nginx-vulnerability/amp/"
+    },
+    {
+      "title": "heise: NGINX vulnerability is being attacked (secondary)",
+      "url": "https://heise.de/-11298348"
+    },
+    {
+      "title": "SonicWall Capture Labs: NGINX Rift rewrite module RCE (2026-06-04)",
+      "url": "https://www.sonicwall.com/blog/nginx-rift-rewrite-module-remote-code-execution"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "2aa3924571e1",
+    "d73f829e2d65"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-19T12:51:12Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

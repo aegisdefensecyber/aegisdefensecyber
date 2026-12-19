@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "HIGH",
+  "title": "Oracle24Shell: EPSS for Oracle Database XML DB pre-auth RCE CVE-2026-127507 rises to 6.5% as public exploits circulate - Threat Intelligence Update",
+  "headline": "EPSS for Oracle Database CVE-2026-127507 (XML Database, unauthenticated, CVSS 9.8), fixed in Oracle's 15 December Critical Security Patch Update, rose to 0.06483 (94.1st percentile). Public exploit code and scanning are reported; no exploitation in the wild is reported and it is not on CISA KEV.",
+  "summary": "Oracle's December 2026 CSPU (2026-12-15) lists CVE-2026-127507 in XML Database, remotely exploitable without authentication, affecting 19.3-19.32, 21.3-21.24 and 23.4.0-23.26.3. Researchers (Xint, via Censys, Datadog, Precursor) say it is reachable through the ordinary Oracle Net listener on TCP 1521 if the attacker knows the database name, giving commands as the oracle OS user. Datadog reproduced it and reported on 2026-12-17 no exploitation in the wild; Lupovis saw probing that did not go past the vulnerability check. Censys counted about 38,800 internet-exposed Oracle Net listeners on 2026-12-16.",
+  "changes": [
+    "2026-12-15: Oracle released the December 2026 Critical Security Patch Update fixing CVE-2026-127507 (Oracle advisory).",
+    "2026-12-16: Xint write-up and third-party GitHub exploits for Oracle Database Free 23.26.3 published (Censys; Precursor, secondary).",
+    "2026-12-19 00:21 UTC: AEGIS event 40995d32f45e, EPSS rose to 0.06483 (AEGIS EPSS 2026-12-18; 1.50% on 2026-12-17 per Precursor)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127507, CVSS 3.1 9.8 (Oracle advisory 2026-12-15; AEGIS lastModified 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication; Oracle lists HTTPS, researchers describe the Oracle Net listener (TCP 1521) with knowledge of the database name."
+    ],
+    [
+      "Potential impact",
+      "Takeover of XML Database; command execution as the oracle OS user (Oracle; Datadog)."
+    ],
+    [
+      "Exploitation attempts",
+      "Scanning and probing reported; none past the check stage (Lupovis via Datadog and Precursor)."
+    ],
+    [
+      "Successful compromise",
+      "Not reported. 'Datadog Security Research has not observed exploitation in the wild' as of 2026-12-17."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: several GitHub exploits for Database Free 23.26.3 on Linux x86-64 (unvetted); NCSC-NL cannot verify they work (via Precursor)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS data 2026-12-19; Precursor 2026-12-19). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.06483, 94.1st percentile (AEGIS EPSS 2026-12-18)."
+    ],
+    [
+      "Patch availability / priority",
+      "December 2026 CSPU (patch document CPU465); researchers cite 19.33 and 23.26.4, but Oracle's text does not name them for this CVE and Censys warns they still carry CVE-2026-127506. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Oracle Database Server 19c, 21c and 23ai with reachable listeners",
+      "Unauthenticated remote command execution on database hosts holding business-critical data (Oracle; Censys; Datadog)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Restrict TCP 1521 to trusted application and admin hosts; remove unused XDB dispatchers.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Apply the December 2026 CSPU to 19c, 21c and 23ai and verify with opatch lsinventory.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Add detection for ORA-07445 qmh_error and dead shared server log entries (Datadog).",
+      "Within 1 week (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CSPU December 2026 Rev 1 (2026-12-15)."
+    ],
+    [
+      "Release date",
+      "2026-12-15."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-127506 in the same update."
+    ],
+    [
+      "Affected-version changes",
+      "Oracle per-CVE row narrower than its product table; watch for revision."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Watch for confirmed in-the-wild exploitation."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Oracle CSPUs third Tuesday monthly; next 2027-01-19."
+    ]
+  ],
+  "limitations": "Only part of Oracle's advisory and Precursor's live blog were read verbatim. Exploit code was not reviewed. The listener path and database-name precondition rest on Xint's research, not Oracle's text.",
+  "judgment": "Confirmed: Oracle rates CVE-2026-127507 9.8, unauthenticated, and has patched it. Reported: public exploit code and scanning; no confirmed exploitation and no KEV listing. Exposure of listeners and rising EPSS justify urgent network restriction and patching.",
+  "sources": [
+    {
+      "title": "Oracle Critical Security Patch Update Advisory - December 2026",
+      "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+    },
+    {
+      "title": "Oracle Security Blog: December 2026 Critical Security Patch Update released (2026-12-15)",
+      "url": "https://blogs.oracle.com/security/december-2026-critical-security-patch-update-released"
+    },
+    {
+      "title": "Datadog Security Labs: Oracle24Shell pre-authentication RCE (2026-12-18)",
+      "url": "https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/"
+    },
+    {
+      "title": "Censys advisory: CVE-2026-127507 (2026-12-16)",
+      "url": "https://censys.com/advisory/cve-2026-127507/"
+    },
+    {
+      "title": "Precursor Security: Oracle24Shell live updates (updated 2026-12-19, secondary)",
+      "url": "https://www.precursorsecurity.com/blog/oracle24shell-critical-oracle-database-rce-vulnerability"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "40995d32f45e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-19T12:51:12Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

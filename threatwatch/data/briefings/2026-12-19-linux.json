@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "PoC references for FreeIPA ipaNTHash pass-the-hash CVE-2026-108122 and form-data CVE-2025-7783 - Threat Intelligence Update",
+  "headline": "AEGIS flagged public PoC references for FreeIPA CVE-2026-108122 (all-zero ipaNTHash enabling Samba NTLM pass-the-hash, Red Hat CVSS 9.8) and for Node.js form-data CVE-2025-7783 (insufficiently random multipart boundaries). Neither is reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-108122: when NT hash generation is disabled, FreeIPA writes an all-zero ipaNTHash on the next password change, which the Samba passdb backend accepts, letting a remote attacker who knows a username authenticate by NTLM pass-the-hash; on AD-trust servers this can reach privileged accounts and trust configuration (CVE record). Severity differs: Red Hat 9.8 (AEGIS record), Amazon Linux 8.1 Important. The PoC repository was created 2026-12-18 and is unvetted. CVE-2025-7783 affects form-data before 2.5.4, 3.0.0-3.0.3 and 4.0.0-4.0.3 (CVE record), surfaced through a SUSE advisory.",
+  "changes": [
+    "2026-12-19 00:21 UTC: AEGIS event 944d2edcc538, public PoC reference for CVE-2026-108122 (GitHub sweetpotatohack/CVE-2026-108122, created 2026-12-18, unvetted).",
+    "2026-12-19 12:08 UTC: AEGIS event f8d5e0b993aa, public PoC reference for CVE-2025-7783 (GitHub benweissmann/CVE-2025-7783-poc, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-108122 CVSS 3.1 9.8 (Red Hat; AEGIS lastModified 2026-12-03); Amazon Linux rates 8.1 (AC:H). CVE-2025-7783 CVSS 4.0 9.4 (CNA; AEGIS record)."
+    ],
+    [
+      "Attack vector / authentication",
+      "FreeIPA: network, no password; attacker needs a valid username and an account whose hash was zeroed. form-data: network, high complexity; depends on predicting boundaries."
+    ],
+    [
+      "Potential impact",
+      "FreeIPA: account impersonation via Samba, including privileged accounts on AD-trust servers. form-data: HTTP parameter pollution in requests built by Node.js apps."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes, GitHub references for both (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS data 2026-12-19). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-108122 0.0102 (65.1st percentile); CVE-2025-7783 0.01888 (80.7th) (AEGIS EPSS 2026-12-18)."
+    ],
+    [
+      "Patch availability / priority",
+      "FreeIPA: fixed packages not stated in sources read (Debian unfixed, client-only; Amazon Linux 2 pending). form-data: per CVE record, versions before 2.5.4, 3.0.0-3.0.3, 4.0.0-4.0.3 affected; GHSA not read. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "FreeIPA servers with Samba/AD trust integration and NT hash generation disabled",
+      "Password-less impersonation of users, including privileged accounts, across a trusted AD forest (CVE record)."
+    ],
+    [
+      "Node.js applications bundling vulnerable form-data",
+      "Request manipulation against back-end services (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Identify FreeIPA servers with Samba/AD trust and NT hash generation disabled; apply Red Hat updates when available and review accounts with all-zero ipaNTHash.",
+      "Within 1 week (recommended target)"
+    ],
+    [
+      "P3",
+      "Update form-data in Node.js dependencies to a release outside the affected ranges.",
+      "Next release cycle (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Red Hat CVE page not read; watch for RHSA."
+    ],
+    [
+      "Release date",
+      "CVE-2026-108122 published 2026-11-30."
+    ],
+    [
+      "New CVEs",
+      "10 new critical Linux CVEs (medium event 9e4a5447285d, not briefed)."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "Vendor scores differ (9.8 vs 8.1)."
+    ],
+    [
+      "Exploitation intelligence",
+      "None."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The Red Hat page and the form-data GitHub advisory could not be read; no fixed package versions were verified. PoC repositories were not reviewed.",
+  "judgment": "Confirmed: both CVEs have public PoC references in AEGIS data. Not reported: any exploitation or KEV listing. The FreeIPA flaw matters mainly to sites with Samba and AD trust; form-data is a dependency update.",
+  "sources": [
+    {
+      "title": "Red Hat CVE-2026-108122 (not opened by this run; listed for reference)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-108122"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-108122",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-108122"
+    },
+    {
+      "title": "Amazon Linux Security Center: CVE-2026-108122",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-108122.html"
+    },
+    {
+      "title": "form-data GHSA-fjxv-7rqg-78g4 (not opened by this run; listed for reference)",
+      "url": "https://github.com/form-data/form-data/security/advisories/GHSA-fjxv-7rqg-78g4"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "944d2edcc538",
+    "f8d5e0b993aa"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-19T12:51:12Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

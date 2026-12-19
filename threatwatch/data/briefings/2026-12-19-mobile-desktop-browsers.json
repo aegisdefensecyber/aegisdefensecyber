@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "PoC references for older Chrome sandbox-escape CVEs and EPSS rises for 2025-2026 Chrome and Firefox flaws - Threat Intelligence Update",
+  "headline": "AEGIS flagged PoC references for Chrome CVE-2026-11112, 11114, 11119, 11120 (fixed in 149.0.7827.53, June 2026) and CVE-2026-141691 (fixed in 158.0.8127.107), and EPSS rises for seven older Chrome and Firefox CVEs. None is reported exploited in the wild or on KEV; Chrome 159.0.8154.112 (2026-12-17) is current stable.",
+  "summary": "All flagged CVEs are already fixed in releases older than current Chrome stable 159.0.8154.112/.113 (Google, 2026-12-17) and current Firefox. The four June CVEs require a compromised renderer; one PoC reference (CVE-2026-11112, described as XXE via SVG upload) does not match the CVE and is likely mislabelled. CVE-2026-141691 (ANGLE use-after-free, Android, Critical) references a Chromium issue rather than public code. EPSS rose most for CVE-2026-0628 (0.24303) and CVE-2025-7656 (0.11214). The Google Chrome Releases blog shows no in-the-wild statement for these CVEs.",
+  "changes": [
+    "2026-12-19 00:21 UTC: AEGIS events 105bea1c571e (PoC reference CVE-2026-141691) and EPSS rises 0653f60d9e68, ea601f4172de, 8c56f3a7e1c1, 4398e09fb9da, e00bdf87852f, 31d5bd8caee9 (AEGIS EPSS 2026-12-18).",
+    "2026-12-19 12:08 UTC: AEGIS events 6dd51be10173, 2349f60c6888, c92582324939, d03c00696b62 (PoC references CVE-2026-11112/11114/11119/11120) and f4e060a615c7 (EPSS CVE-2026-10886 0.05856).",
+    "2026-12-17: Chrome stable 159.0.8154.112/.113 released (Google Chrome Releases)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CNA CVSS 3.1 9.6 for CVE-2026-11112/11114/11119/11120/10886/141691; 8.8-9.8 for the EPSS-flagged CVEs (AEGIS records; CVE-2026-141691 lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, user interaction (visiting a page or installing an extension); the June sandbox escapes also need a compromised renderer."
+    ],
+    [
+      "Potential impact",
+      "Sandbox escape or code execution on unpatched browsers (CVE records)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; no in-the-wild statement on Google's release posts read."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub references for the June CVEs (unvetted; CVE-2026-11112 reference appears mismatched); CVE-2026-141691 only a Chromium issue reference."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS data 2026-12-19). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-0628 0.24303 (98.0th), CVE-2025-7656 0.11214 (96.2nd), CVE-2026-0907 0.08815, CVE-2025-6424 0.08726, CVE-2026-10886 0.05856, CVE-2025-6436 0.04669, CVE-2025-9132 0.03697 (AEGIS EPSS 2026-12-18)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Chrome 149.0.7827.53 (June CVEs), 158.0.8127.107 (CVE-2026-141691) and earlier releases per CVE records; Firefox 140 for CVE-2025-6424/6436 (CVE records). Priority: routine patch compliance, elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Chrome and Firefox installations that are months behind on updates",
+      "Code execution or sandbox escape from malicious web content or extensions (CVE records)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm managed Chrome is at 159.0.8154.112 or later and Firefox at a current release; find stragglers.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Review extension allowlists (CVE-2026-0628 and CVE-2026-11112 involve extensions).",
+      "Within 2 weeks (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Chrome stable 2026-12-17."
+    ],
+    [
+      "Release date",
+      "Chrome 159.0.8154.112 on 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-155242 (Critical, FileAPI) fixed 2026-12-17."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "No in-the-wild statement from Google."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Chrome weekly stable updates."
+    ]
+  ],
+  "limitations": "Mozilla advisory MFSA2025-51 could not be opened; Firefox fixed versions come from CVE records. The Chrome Releases archive copy read was retrieved 2026-12-18. PoC repositories were not reviewed.",
+  "judgment": "Confirmed: all flagged CVEs have fixes in releases older than the current Chrome and Firefox. Not reported: exploitation or KEV listings. Risk is limited to unpatched browsers.",
+  "sources": [
+    {
+      "title": "Google Chrome Releases: Stable Channel Update for Desktop (2026-12-17)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
+    },
+    {
+      "title": "Google Chrome Releases 2026 archive",
+      "url": "https://chromereleases.googleblog.com/2026/"
+    },
+    {
+      "title": "Malwarebytes: 21 critical vulnerabilities in the latest Chrome update (2026-12-02, secondary)",
+      "url": "https://www.malwarebytes.com/blog/news/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update"
+    },
+    {
+      "title": "Mozilla MFSA2025-51 (not opened by this run; listed for reference)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2025-51/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "105bea1c571e",
+    "0653f60d9e68",
+    "ea601f4172de",
+    "8c56f3a7e1c1",
+    "4398e09fb9da",
+    "e00bdf87852f",
+    "31d5bd8caee9",
+    "6dd51be10173",
+    "2349f60c6888",
+    "c92582324939",
+    "d03c00696b62",
+    "f4e060a615c7"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-19T12:51:12Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "EMERGENCY",
+  "title": "Acronis Backup plugin for cPanel and WHM CVE-2026-152070 and CVE-2026-152079 exploited, on CISA KEV - Threat Intelligence Update",
+  "headline": "CISA added two Acronis Backup plugin for cPanel and WHM (Linux) local privilege-escalation flaws, CVE-2026-152070 and CVE-2026-152079, to KEV on 2026-12-18 (due 2027-01-01); Acronis reportedly says both were exploited in limited, targeted attacks and fixes them in build 1.9.3.1039.",
+  "summary": "Both CVEs (CVSS 3.0 8.8, AV:L/PR:L) let a low-privileged local user gain elevated privileges: CVE-2026-152070 through improper authorization in system log collection, CVE-2026-152079 through OS command injection. The CVE records say builds before 1.9.3.1039 are affected. SecurityOnline quotes Acronis: exploitation 'has been detected in the wild in limited, targeted attacks'. On shared hosting, any customer account or compromised site on the server could be the starting point (CloudNews). This is the plugin's latest exploited issue after earlier 2026 incidents.",
+  "changes": [
+    "2026-12-17: CVE-2026-152070 and CVE-2026-152079 published by Acronis with advisories SEC-12765 and SEC-12778 (AEGIS records; secondary reporting).",
+    "2026-12-18: CISA KEV added both, due 2027-01-01; AEGIS events b03fae32b8c8 and 98fc799f44df at 2026-12-19 00:21 UTC (AEGIS KEV data; Security Affairs)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-152070 (CWE-863) and CVE-2026-152079 (CWE-78), both CVSS 3.0 8.8 AV:L/AC:L/PR:L/UI:N/S:C (Acronis CNA; AEGIS lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; attacker needs a low-privileged account or code execution on the host."
+    ],
+    [
+      "Potential impact",
+      "Privilege escalation on cPanel/WHM servers, giving control of hosted sites, data and backups (CVE records; CloudNews)."
+    ],
+    [
+      "Exploitation attempts",
+      "Acronis: 'detected in the wild in limited, targeted attacks' (quoted by SecurityOnline; Acronis pages not opened)."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per CISA KEV; no victim counts or threat actors published (Security Affairs)."
+    ],
+    [
+      "Public PoC / exploit",
+      "None recorded by AEGIS as of 2026-12-19."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-18, due 2027-01-01 (AEGIS KEV data; CISA page not opened). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-152079 0.00818 (59.0th percentile); CVE-2026-152070 0.0014 (3.4th) (AEGIS EPSS 2026-12-18)."
+    ],
+    [
+      "Patch availability / priority",
+      "Build 1.9.3.1039 (CVE records: affected before 1.9.3.1039). SecurityOnline reports 1.9.4 hosts should downgrade to 1.9.3.1039 (unverified). Priority: emergency for hosting providers."
+    ]
+  ],
+  "affected": [
+    [
+      "Shared and managed hosting servers running Acronis Backup plugin for cPanel and WHM (Linux)",
+      "Root compromise of multi-tenant hosting servers and their backups from a single compromised account (CloudNews; SecurityOnline)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Inventory cPanel/WHM servers with the Acronis plugin and update to build 1.9.3.1039 (or downgrade 1.9.4 per Acronis guidance).",
+      "Within 72 hours (recommended); KEV due 2027-01-01"
+    ],
+    [
+      "P2",
+      "Review affected hosts for unexpected root activity, new SUID files or cron jobs, and log-collection abuse since early December.",
+      "Within 1 week (recommended target)"
+    ],
+    [
+      "P3",
+      "Limit shell access for hosting accounts to reduce local-attack surface.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SEC-12765 and SEC-12778 (2026-12-17); not read first-hand."
+    ],
+    [
+      "Release date",
+      "Build 1.9.3.1039 (by 2026-12-17)."
+    ],
+    [
+      "New CVEs",
+      "Four further plugin CVEs (152072, 152074, 152075, 152078) reported fixed, not exploited (SecurityOnline)."
+    ],
+    [
+      "Affected-version changes",
+      "Watch for a fixed 1.9.4 build."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "No actor or IOC published."
+    ],
+    [
+      "KEV additions",
+      "Both added 2026-12-18."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Acronis advisories and the CISA alert were not opened; exploitation wording and fix guidance come from SecurityOnline, CloudNews and Security Affairs. KEV dates come from AEGIS KEV data.",
+  "judgment": "Confirmed: both CVEs are on CISA KEV (AEGIS KEV data), and the CVE records name build 1.9.3.1039 as the first unaffected build. Reported: Acronis's statement of limited, targeted attacks. The flaws are local, so risk is highest on shared hosting where many accounts share one server.",
+  "sources": [
+    {
+      "title": "Acronis SEC-12778 (CVE-2026-152079) (not opened by this run; listed for reference)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    },
+    {
+      "title": "Acronis SEC-12765 (CVE-2026-152070) (not opened by this run; listed for reference)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+    },
+    {
+      "title": "CISA: Adds 10 known exploited vulnerabilities to catalog, 2026-12-18 (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Security Affairs: U.S. CISA adds Acronis and Mitel flaws to its KEV catalog (2026-12-19, secondary)",
+      "url": "https://securityaffairs.com/205952/security/u-s-cisa-adds-acronis-and-mitel-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "SecurityOnline: Acronis cPanel plugin flaws CVE-2026-152070 exploited (2026-12-18, secondary)",
+      "url": "https://securityonline.info/acronis-cpanel-plugin-flaws-cve-2026-152070-exploited/"
+    },
+    {
+      "title": "CloudNews: Acronis Backup for cPanel, two exploited flaws, fix 1.9.3.1039 (2026-12-19, secondary)",
+      "url": "https://cloudnews.tech/acronis-backup-cpanel-cve-2026-152079-cve-2026-152070-exploited-hosting/"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "b03fae32b8c8",
+    "98fc799f44df"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-19T12:51:12Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
