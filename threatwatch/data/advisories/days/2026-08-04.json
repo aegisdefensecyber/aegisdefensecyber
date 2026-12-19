@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-04",
-  "count": 127,
+  "count": 133,
   "items": [
     {
       "id": "openSUSE-SU-2026:11442-1",
@@ -360,9 +360,15 @@
       "vendor": "Ossfuzz",
       "title": "Heap-buffer-overflow in Assimp::MD5::MD5MeshParser::MD5MeshParser",
       "released": "2026-08-04T00:18:00Z",
-      "updated": "2026-11-11T14:36:14Z",
+      "updated": "2026-12-18T14:21:46Z",
       "products": [
         "OSS-Fuzz: assimp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in assimp e3dbffc62ab870f92e592501fae63c416edd05ba",
+          "u": null
+        }
       ],
       "seen": "2026-11-26"
     },
@@ -485,6 +491,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-15"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42169",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap-buffer-overflow vulnerability exists in the APNG (Animated PNG) file loader of GIMP. This flaw occurs when the `fcTL` width exceeds the `IHDR` width, leading to pixel data being written past the end of a heap all…",
+      "released": "2026-08-04T04:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42169"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gimp"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:49871",
@@ -1574,6 +1596,42 @@
       "seen": "2026-12-10"
     },
     {
+      "id": "RHSA-2026:48676",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.20.32 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48676",
+      "released": "2026-08-04T12:04:02Z",
+      "updated": "2026-12-16T17:56:19Z",
+      "cves": [
+        "CVE-2026-16242",
+        "CVE-2026-34986",
+        "CVE-2026-49978"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.4,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.20"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.20 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48676"
+        },
+        {
+          "t": "Until an update that configures Konnectivity agent authentication is applied, restrict network access to the Konnectivity cluster (agent) endpoint so that only…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:50050",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1652,6 +1710,40 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:50079",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50079",
+      "released": "2026-08-04T13:03:38Z",
+      "updated": "2026-12-16T05:52:35Z",
+      "cves": [
+        "CVE-2026-69152",
+        "CVE-2026-69153"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50079"
+        },
+        {
+          "t": "To mitigate this vulnerability, do not pass untrusted input to the expand() function.",
+          "u": null
+        },
+        {
+          "t": "Pass map: false when invoking PostCSS to disable source map auto-loading. This prevents the path traversal from being triggered, though it removes source map s…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:50065",
@@ -2194,6 +2286,40 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2026:48670",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.21.27 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48670",
+      "released": "2026-08-04T15:33:40Z",
+      "updated": "2026-12-16T17:56:17Z",
+      "cves": [
+        "CVE-2026-16242",
+        "CVE-2026-42033",
+        "CVE-2026-42039",
+        "CVE-2026-42043",
+        "CVE-2026-49978"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.4,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.21"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.21 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48670"
+        },
+        {
+          "t": "Until an update that configures Konnectivity agent authentication is applied, restrict network access to the Konnectivity cluster (agent) endpoint so that only…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "openSUSE-SU-2026:21526-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -2501,6 +2627,41 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "RHSA-2026:50290",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:50290",
+      "released": "2026-08-04T16:49:56Z",
+      "updated": "2026-12-16T05:52:36Z",
+      "cves": [
+        "CVE-2026-14257",
+        "CVE-2026-69152",
+        "CVE-2026-69153"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:50290"
+        },
+        {
+          "t": "Do not pass untrusted or user-controlled input to brace-expansion's expand() function or to libraries that use it for glob pattern matching (such as minimatch …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, do not pass untrusted input to the expand() function.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:50108",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -2666,6 +2827,24 @@
       "sev": "MEDIUM",
       "products": [
         "Ubuntu: open62541"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "CVE-2026-18790",
+      "src": "cvelistv5",
+      "vendor": "Systerel",
+      "title": "Systerel S2OPC DeleteMonitoredItemsRequest state_machine.c out-of-bounds",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-18790",
+      "released": "2026-08-04T17:30:09Z",
+      "updated": "2026-12-14T10:20:25Z",
+      "cves": [
+        "CVE-2026-18790"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.8,
+      "products": [
+        "Systerel S2OPC"
       ],
       "seen": "2026-12-18"
     },

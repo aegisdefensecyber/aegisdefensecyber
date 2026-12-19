@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-29",
-  "count": 147,
+  "count": 158,
   "items": [
     {
       "id": "openSUSE-SU-2026:11405-1",
@@ -138,6 +138,38 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "SUSE-SU-2026:22977-1",
+      "src": "csaf_suse",
+      "vendor": "SUSE",
+      "title": "Security update for samba",
+      "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202622977-1/",
+      "released": "2026-07-29T04:55:06Z",
+      "updated": "2026-12-15T17:26:00Z",
+      "cves": [
+        "CVE-2026-15779",
+        "CVE-2026-58216",
+        "CVE-2026-58218",
+        "CVE-2026-58221",
+        "CVE-2026-58222",
+        "CVE-2026-58224",
+        "CVE-2026-6949"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "SUSE Linux Enterprise",
+        "SUSE Linux Micro 6.2"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "openSUSE-SU-2026:21475-1",
@@ -1401,6 +1433,54 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "UBUNTU-CVE-2026-33267",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper Input Validation vulnerability in Apache Traffic Server. This issue affects Apache Traffic Server: from 9.2.0 through 9.2.14, from 10.1.0 through 10.1.3. Users are recommended to upgrade to version 9.2.15 or 10…",
+      "released": "2026-07-29T08:16:00Z",
+      "updated": "2026-11-24T10:24:06Z",
+      "cves": [
+        "CVE-2026-33267"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: trafficserver"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-33930",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Apache Traffic Server copies the client Host header into a fixed-size stack buffer without a bound during redirect handling, so an over-long Host header overflows the stack when redirect following is enabled. This issue…",
+      "released": "2026-07-29T08:16:00Z",
+      "updated": "2026-11-24T10:24:07Z",
+      "cves": [
+        "CVE-2026-33930"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: trafficserver"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-41920",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper Access Control vulnerability in Apache Traffic Server. This issue affects Apache Traffic Server: from 9.0.0 through 9.1.14, from 10.0.0 through 10.1.3. Users are recommended to upgrade to version 9.1.15 or 10.1…",
+      "released": "2026-07-29T08:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-41920"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: trafficserver"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "openSUSE-SU-2026:21492-1",
       "src": "csaf_opensuse",
       "vendor": "SUSE",
@@ -2622,7 +2702,7 @@
       "title": "Red Hat Security Advisory: multicluster engine for Kubernetes v2.9.6 security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:47953",
       "released": "2026-07-29T14:48:37Z",
-      "updated": "2026-09-29T18:46:37Z",
+      "updated": "2026-12-16T17:56:13Z",
       "cves": [
         "CVE-2026-16242",
         "CVE-2026-17107"
@@ -2651,13 +2731,59 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:47189",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat build of Quarkus 3.27.4.SP3 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:47189",
+      "released": "2026-07-29T14:54:22Z",
+      "updated": "2026-12-16T01:16:54Z",
+      "cves": [
+        "CVE-2026-15075",
+        "CVE-2026-15076",
+        "CVE-2026-16308",
+        "CVE-2026-55831",
+        "CVE-2026-55833",
+        "CVE-2026-55851",
+        "CVE-2026-56745",
+        "CVE-2026-56746",
+        "CVE-2026-56819",
+        "CVE-2026-59898",
+        "CVE-2026-59899",
+        "CVE-2026-59900",
+        "CVE-2026-59921"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat build of Quarkus",
+        "Red Hat build of Quarkus 3.27.4.SP3"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:47189"
+        },
+        {
+          "t": "To mitigate this issue, configure applications utilizing Vert.x HttpClient to strictly validate and restrict the URLs to which HTTP requests can be redirected.…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:47974",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
       "title": "Red Hat Security Advisory: multicluster engine for Kubernetes v2.11.4 security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:47974",
       "released": "2026-07-29T14:57:02Z",
-      "updated": "2026-09-29T18:46:38Z",
+      "updated": "2026-12-16T17:56:13Z",
       "cves": [
         "CVE-2026-16242",
         "CVE-2026-17107"
@@ -3084,6 +3210,80 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "RHSA-2026:48032",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: nodejs-nodemon security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48032",
+      "released": "2026-07-29T17:38:46Z",
+      "updated": "2026-12-16T22:02:22Z",
+      "cves": [
+        "CVE-2026-13149"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48032"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, mak…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:48085",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Quay 3.18.0",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48085",
+      "released": "2026-07-29T17:45:57Z",
+      "updated": "2026-12-16T05:52:29Z",
+      "cves": [
+        "CVE-2026-4427",
+        "CVE-2026-27459",
+        "CVE-2026-27962",
+        "CVE-2026-29063",
+        "CVE-2026-29074",
+        "CVE-2026-32590",
+        "CVE-2026-32591",
+        "CVE-2026-34986",
+        "CVE-2026-42039",
+        "CVE-2026-48526",
+        "CVE-2026-73086"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "Red Hat Quay",
+        "Red Hat Quay 3.18"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48085"
+        },
+        {
+          "t": "To mitigate this flaw, ensure the callback provided to the set_cookie_generate_callback function strictly limits the returned cookie string or byte sequence to…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:48095",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -3117,6 +3317,78 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:48034",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: nodejs24 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48034",
+      "released": "2026-07-29T18:09:07Z",
+      "updated": "2026-12-16T22:02:23Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-59873",
+        "CVE-2026-59874"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48034"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, mak…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:48033",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: nodejs22 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48033",
+      "released": "2026-07-29T18:09:47Z",
+      "updated": "2026-12-16T22:02:22Z",
+      "cves": [
+        "CVE-2026-13149",
+        "CVE-2026-59873",
+        "CVE-2026-59874"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48033"
+        },
+        {
+          "t": "There is no practical mitigation for this vulnerability. The brace-expansion package is typically a transitive dependency pulled in via minimatch and glob, mak…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:47982",
@@ -3156,6 +3428,56 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:48124",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat OpenShift Dev Spaces 3.29.1 Release.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48124",
+      "released": "2026-07-29T18:37:45Z",
+      "updated": "2026-12-16T22:02:23Z",
+      "cves": [
+        "CVE-2026-6734",
+        "CVE-2026-9697",
+        "CVE-2026-12143",
+        "CVE-2026-12151",
+        "CVE-2026-13149",
+        "CVE-2026-13676",
+        "CVE-2026-33245",
+        "CVE-2026-42342",
+        "CVE-2026-44249",
+        "CVE-2026-44990",
+        "CVE-2026-45149",
+        "CVE-2026-48043",
+        "CVE-2026-50193",
+        "CVE-2026-54512",
+        "CVE-2026-59869",
+        "CVE-2026-59873",
+        "CVE-2026-59874"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat OpenShift Dev Spaces",
+        "Red Hat OpenShift Dev Spaces 3.29"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48124"
+        },
+        {
+          "t": "The single most impactful mitigation is applying network egress controls to restrict which external destinations affected applications can reach. Because the v…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "USN-8624-1",
@@ -3447,6 +3769,43 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "RHSA-2026:48241",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:48241",
+      "released": "2026-07-29T21:40:48Z",
+      "updated": "2026-12-16T05:52:30Z",
+      "cves": [
+        "CVE-2026-67213",
+        "CVE-2026-67214",
+        "CVE-2026-67312",
+        "CVE-2026-67320",
+        "CVE-2026-67321"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:48241"
+        },
+        {
+          "t": "To mitigate this issue, ensure application code validates the size parameter passed to customAlphabet or customRandom, rejecting or sanitizing zero-value input…",
+          "u": null
+        },
+        {
+          "t": "Sanitize all user-supplied integer inputs before passing them to `nanoid` or `customAlphabet` functions in the `nanoid/non-secure` module, ensuring the size pa…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:48246",
@@ -3887,7 +4246,7 @@
       "title": "Red Hat Security Advisory: multicluster engine for Kubernetes v2.17.1 security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:48284",
       "released": "2026-07-29T22:22:22Z",
-      "updated": "2026-09-29T18:46:39Z",
+      "updated": "2026-12-16T17:56:17Z",
       "cves": [
         "CVE-2026-16242",
         "CVE-2026-17107"

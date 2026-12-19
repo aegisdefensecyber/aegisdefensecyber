@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-04-09",
-  "count": 213,
+  "count": 233,
   "items": [
     {
       "id": "openSUSE-SU-2026:10511-1",
@@ -2404,6 +2404,54 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34177",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Canonical LXD versions 4.12 through 6.7 contain an incomplete denylist in isVMLowLevelOptionForbidden (lxd/project/limits/permissions.go), which omits raw.apparmor and raw.qemu.conf from the set of keys blocked under th…",
+      "released": "2026-04-09T10:16:00Z",
+      "updated": "2026-11-24T10:24:07Z",
+      "cves": [
+        "CVE-2026-34177"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: incus"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34178",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Canonical LXD before 6.8, the backup import path validates project restrictions against backup/index.yaml in the supplied tar archive but creates the instance from backup/container/backup.yaml, a separate file in the…",
+      "released": "2026-04-09T10:16:00Z",
+      "updated": "2026-11-24T10:24:07Z",
+      "cves": [
+        "CVE-2026-34178"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: incus"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34179",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Canonical LXD versions 4.12 through 6.7, the doCertificateUpdate function in lxd/certificates.go does not validate the Type field when handling PUT/PATCH requests to /1.0/certificates/{fingerprint} for restricted TLS…",
+      "released": "2026-04-09T10:16:00Z",
+      "updated": "2026-11-24T10:24:07Z",
+      "cves": [
+        "CVE-2026-34179"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: incus"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "SUSE-SU-2026:21067-1",
@@ -5491,6 +5539,48 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:7329",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: A Subscription Management tool for finding and reporting Red Hat product usage",
+      "url": "https://access.redhat.com/errata/RHSA-2026:7329",
+      "released": "2026-04-09T15:14:31Z",
+      "updated": "2026-12-16T06:08:48Z",
+      "cves": [
+        "CVE-2021-23337",
+        "CVE-2025-9820",
+        "CVE-2025-14831",
+        "CVE-2025-15366",
+        "CVE-2025-15367",
+        "CVE-2026-1299",
+        "CVE-2026-4111",
+        "CVE-2026-4519",
+        "CVE-2026-29063"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Discovery",
+        "Red Hat Discovery 2"
+      ],
+      "fix": [
+        {
+          "t": "The containers required to run Discovery can be installed through discovery-installer RPM. See the official documentation for more details.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:7329"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that no data passed to the imaplib module contains newline or carriage return characters.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "UBUNTU-CVE-2025-62718",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5520,6 +5610,38 @@
         }
       ],
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34757",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "LIBPNG is a reference library for use in applications that read, create, and manipulate PNG (Portable Network Graphics) raster image files. From 1.0.9 to before 1.6.57, passing a pointer obtained from png_get_PLTE, png_…",
+      "url": "https://ubuntu.com/security/notices/USN-8251-1",
+      "released": "2026-04-09T15:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34757"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpng",
+        "Ubuntu: libpng1.6"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libpng 1.2.50-1ubuntu2.14.04.3+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libpng 1.2.54-1ubuntu1.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in libpng1.6 1.6.20-2ubuntu0.1~esm4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "AZL-85478",
@@ -5830,6 +5952,22 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2026-39983",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "basic-ftp is an FTP client for Node.js. Prior to 5.2.1, basic-ftp allows FTP command injection via CRLF sequences (\\r\\n) in file path parameters passed to high-level path APIs such as cd(), remove(), rename(), uploadFro…",
+      "released": "2026-04-09T18:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-39983"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-proxy-agents"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:7342",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -5928,6 +6066,166 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-34941",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. Prior to 24.0.7, 36.0.7, 42.0.2, and 43.0.1, Wasmtime contains a vulnerability where when transcoding a UTF-16 string to the latin1+utf16 component-model encoding it would incorrec…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34941"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34942",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. Prior to 24.0.7, 36.0.7, 42.0.2, and 43.0.1, Wasmtime's implementation of transcoding strings into the Component Model's utf16 or latin1+utf16 encodings improperly verified the ali…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34942"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34943",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. Prior to 24.0.7, 36.0.7, 42.0.2, and 43.0.1, Wasmtime contains a possible panic which can happen when a flags-typed component model value is lifted with the Val type. If bits are s…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34943"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34944",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. Prior to 24.0.7, 36.0.7, 42.0.2, and 43.0.1, On x86-64 platforms with SSE3 disabled Wasmtime's compilation of the f64x2.splat WebAssembly instruction with Cranelift may load 8 more…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34944"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34945",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. From 25.0.0 to before 36.0.7, 42.0.2, and 43.0.1, Wasmtime's Winch compiler contains a bug where a 64-bit table, part of the memory64 proposal of WebAssembly, incorrectly translate…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34945"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34946",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. From 25.0.0 to before 36.0.7, 42.0.2, and 43.0.1, Wasmtime's Winch compiler contains a vulnerability where the compilation of the table.fill instruction can result in a host panic.…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34946"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34983",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. In 43.0.0, cloning a wasmtime::Linker is unsound and can result in use-after-free bugs. This bug is not controllable by guest Wasm programs. It can only be triggered by a specific …",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34983"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34988",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. From 28.0.0 to before 36.0.7, 42.0.2, and 43.0.1, Wasmtime's implementation of its pooling allocator contains a bug where in certain configurations the contents of linear memory ca…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34988"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-35186",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. From 25.0.0 to before 36.0.7, 42.0.2, and 43.0.1, Wasmtime's Winch compiler backend contains a bug where translating the table.grow operator causes the result to be incorrectly typ…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-35186"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-35195",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Wasmtime is a runtime for WebAssembly. Prior to 24.0.7, 36.0.7, 42.0.2, and 43.0.1, Wasmtime's implementation of transcoding strings between components contains a bug where the return value of a guest component's reallo…",
+      "released": "2026-04-09T19:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-35195"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-wasmtime"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:7349",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -6007,6 +6305,109 @@
         },
         {
           "t": "Fixed in tomcat11 11.0.27~us1-0ubuntu1~26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-32990",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper Input Validation vulnerability in Apache Tomcat due to an incomplete fix of CVE-2025-66614. This issue affects Apache Tomcat: from 11.0.15 through 11.0.19, from 10.1.50 through 10.1.52, from 9.0.113 through 9.0…",
+      "url": "https://ubuntu.com/security/notices/USN-9186-1",
+      "released": "2026-04-09T20:16:00Z",
+      "updated": "2026-11-24T10:24:05Z",
+      "cves": [
+        "CVE-2026-32990"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tomcat11"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tomcat11 11.0.27~us1-0ubuntu1~26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34483",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper Encoding or Escaping of Output vulnerability in the JsonAccessLogValve component of Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.20, from 10.1.0-M1 through 10.1.53, from 9.0.40 t…",
+      "url": "https://ubuntu.com/security/notices/USN-9186-1",
+      "released": "2026-04-09T20:16:00Z",
+      "updated": "2026-11-24T10:24:07Z",
+      "cves": [
+        "CVE-2026-34483"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tomcat10",
+        "Ubuntu: tomcat11",
+        "Ubuntu: tomcat9"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tomcat10 10.1.61~us1-0ubuntu1~24.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in tomcat10 10.1.61~us1-0ubuntu1~26.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in tomcat11 11.0.27~us1-0ubuntu1~26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-34500",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CLIENT_CERT authentication does not fail as expected for some scenarios when soft fail is disabled and FFM is used in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M14 through 11.0.20, from 10.1.22 throug…",
+      "url": "https://ubuntu.com/security/notices/USN-9186-1",
+      "released": "2026-04-09T20:16:00Z",
+      "updated": "2026-11-24T10:24:08Z",
+      "cves": [
+        "CVE-2026-34500"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: tomcat10",
+        "Ubuntu: tomcat11",
+        "Ubuntu: tomcat9"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in tomcat11 11.0.27~us1-0ubuntu1~26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39977",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "flatpak-builder is a tool to build flatpaks from source. From 1.4.5 to before 1.4.8, the license-files manifest key takes an array of paths to user defined licence files relative to the source directory of the module. T…",
+      "released": "2026-04-09T20:16:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-39977"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: flatpak-builder"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in flatpak-builder 1.4.8-1",
           "u": null
         }
       ],

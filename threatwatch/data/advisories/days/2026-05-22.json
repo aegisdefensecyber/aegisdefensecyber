@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-05-22",
-  "count": 354,
+  "count": 369,
   "items": [
     {
       "id": "openSUSE-SU-2026:10841-1",
@@ -153,6 +153,207 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39830",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A malicious SSH peer could send unsolicited global request responses to fill an internal buffer, blocking the connection's read loop. The blocked goroutine could not be released by calling Close(), resulting in a resour…",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:09Z",
+      "cves": [
+        "CVE-2026-39830"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20151201.0.7b85b09-2ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in google-guest-agent 20240716.00-0ubuntu1~16.04.0+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39831",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Verify() method for FIDO/U2F security key types (sk-ecdsa-sha2-nistp256@openssh.com, sk-ssh-ed25519@openssh.com) did not check the User Presence flag. Signatures generated without physical touch were accepted, allow…",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:09Z",
+      "cves": [
+        "CVE-2026-39831"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in google-guest-agent 20240716.00-0ubuntu1~16.04.0+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in google-guest-agent 20241011.01-0ubuntu1~18.04.0+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in google-guest-agent 20250116.00-0ubuntu1~20.04.0+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39832",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When adding a key to a remote agent constraint extensions such as restrict-destination-v00@openssh.com were not serialized in the request. Destination restrictions were silently stripped when forwarding keys, allowing u…",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:09Z",
+      "cves": [
+        "CVE-2026-39832"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20200221.2aa609c-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20211202.5770296-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-go.crypto 1:0.19.0-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39833",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The in-memory keyring returned by NewKeyring() silently accepted keys with the ConfirmBeforeUse constraint but never enforced it. The key would sign without any confirmation prompt, with no indication to the caller that…",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:09Z",
+      "cves": [
+        "CVE-2026-39833"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20151201.0.7b85b09-2ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 3.0.3-0ubuntu1~18.04.2+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39834",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When writing data larger than 4GB in a single Write call on an SSH channel, an integer overflow in the internal payload size calculation caused the write loop to spin indefinitely, sending empty packets without making p…",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:09Z",
+      "cves": [
+        "CVE-2026-39834"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20151201.0.7b85b09-2ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in google-guest-agent 20240716.00-0ubuntu1~16.04.0+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42508",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Previously, a revoked 'SignatureKey' belonging to a CA was not correctly checked for revocation. Now, both the 'key' and 'key.SignatureKey' are checked for @revoked.",
+      "url": "https://ubuntu.com/security/notices/USN-8447-1",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-11-24T10:24:15Z",
+      "cves": [
+        "CVE-2026-42508"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in lxd 2.0.11-0ubuntu1~16.04.4+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in lxd 3.0.3-0ubuntu1~18.04.2+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-go.crypto 1:0.0~git20170629.0.5ef0053-2ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "AZL-111599",
@@ -3401,6 +3602,38 @@
       "updated": "2026-11-24T10:22:39Z",
       "cves": [
         "CVE-2026-27136"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-golang-x-net-dev"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42502",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Parsing arbitrary HTML which is then rendered using Render can result in an unexpected HTML tree. This can be leveraged to execute XSS attacks in applications that attempt to sanitize input HTML before rendering.",
+      "released": "2026-05-22T16:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42502"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-golang-x-net-dev"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42506",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Parsing arbitrary HTML which is then rendered using Render can result in an unexpected HTML tree. This can be leveraged to execute XSS attacks in applications that attempt to sanitize input HTML before rendering.",
+      "released": "2026-05-22T16:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42506"
       ],
       "sev": "MEDIUM",
       "products": [
@@ -7051,6 +7284,22 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-42627",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Arm ArmNN through 2026-03-27, an integer overflow in TensorShape::GetNumElements() in armnn/Tensor.cpp allows a crafted TFLite model file to bypass buffer size validation and trigger a heap-based buffer over-read dur…",
+      "released": "2026-05-22T18:16:00Z",
+      "updated": "2026-11-24T10:24:15Z",
+      "cves": [
+        "CVE-2026-42627"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: armnn"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "USN-8281-2",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -7117,6 +7366,22 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40295",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Devise is an authentication solution for Rails based on Warden. In versions 5.0.3 and below, when the Timeoutable module is enabled in Devise, the FailureApp#redirect_url method returns request.referrer — the HTTP Refer…",
+      "released": "2026-05-22T20:16:00Z",
+      "updated": "2026-11-24T10:24:11Z",
+      "cves": [
+        "CVE-2026-40295"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-devise"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "AZL-111581",
@@ -7342,6 +7607,49 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40864",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "JupyterHub is software that allows users to create a multi-user server for Jupyter notebooks. In versions 4.1.0 through 5.4.4, XSRF protection (updated in 4.1.0) inappropriately treated requests with Sec-Fetch-Mode: no-…",
+      "released": "2026-05-22T21:16:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-40864"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jupyterhub"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-41069",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libheif is a HEIF and AVIF file format decoder and encoder. In versions 1.21.2 and prior, a malformed HEIF sequence file can trigger an out-of-bounds read in core sequence parsing logic, causing DoS. A malformed file ca…",
+      "url": "https://ubuntu.com/security/notices/USN-8454-1",
+      "released": "2026-05-22T21:16:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-41069"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libheif"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libheif 1.20.2-1ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in libheif 1.21.2-3ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "CVE-2026-40412",
@@ -7578,6 +7886,65 @@
         "Microsoft Microsoft Global Secure Access (GSA)"
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-41071",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libheif is a HEIF and AVIF file format decoder and encoder. In versions 1.21.2 and prior, a crafted HEIF sequence file where the saiz box declares more samples than actually exist in the track's chunk table causes a hea…",
+      "url": "https://ubuntu.com/security/notices/USN-8454-1",
+      "released": "2026-05-22T22:16:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-41071"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libheif"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libheif 1.20.2-1ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in libheif 1.21.2-3ubuntu0.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-41148",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mermaid is a JavaScript tool that uses Markdown-inspired text to create and modify diagrams and charts. Versions 10.9.5 and prior, in addition to 11.0.0-alpha.1 through 11.12.0 are vulnerable to CSS injection through im…",
+      "released": "2026-05-22T23:16:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-41148"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-mermaid"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-41149",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mermaid is a JavaScript tool that uses Markdown-inspired text to create and modify diagrams and charts. Versions 10.9.5 and earlier, as well as 11.0.0-alpha.1 through 11.14.0, are vulnerable to HTML injection under the …",
+      "released": "2026-05-22T23:16:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-41149"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-mermaid"
+      ],
+      "seen": "2026-12-18"
     }
   ]
 }

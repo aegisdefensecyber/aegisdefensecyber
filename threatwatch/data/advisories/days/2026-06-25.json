@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-25",
-  "count": 258,
+  "count": 281,
   "items": [
     {
       "id": "openSUSE-SU-2026:11115-1",
@@ -605,6 +605,38 @@
         "Ubuntu: gpac"
       ],
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39951",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior have a Stored SQL Injection vulnerability through graph_name_regexp in the Reports feature. This issue has been fixed in vers…",
+      "released": "2026-06-25T00:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-39951"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40079",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior are vulnerable to Command Injection due to lack of sanitization in the escape_command() function. The escape_command() functi…",
+      "released": "2026-06-25T00:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40079"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "ICSA-26-260-06",
@@ -3760,6 +3792,24 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2026-42005",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker can send a web request that causes unlimited memory allocation in the internal web server, leading to a denial of service. The internal web server is disabled by default.",
+      "released": "2026-06-25T12:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42005"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist",
+        "Ubuntu: pdns",
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "RHSA-2026:29904",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -4162,6 +4212,118 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-33612",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A malicious authoritative server can send a crafted zone via the ZoneToCache function that leads to cache poisoning.",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:06Z",
+      "cves": [
+        "CVE-2026-33612"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40011",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker sending a large number of crafted DNS queries might be able to trigger a dynamic block being inserted with a value causing invalid output to be produced in the prometheus endpoint. The prometheus endpoint wi…",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40011"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40208",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to delay the processing of DoH3 queries by sending DoH3 GET queries with an invalid DATA frame.",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:11Z",
+      "cves": [
+        "CVE-2026-40208"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40209",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker might be able to cause outgoing TCP connections to backend to be stuck until a timeout occurs instead of being released immediately, by sending IXFR queries. This could be used to cause a denial of service i…",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:11Z",
+      "cves": [
+        "CVE-2026-40209"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40210",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read might happen when SetMacAddrAction is used, potentially resulting in uninitialized memory being sent over the network or a crash.",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:11Z",
+      "cves": [
+        "CVE-2026-40210"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40211",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker can send crafted DNS over HTTP/3 queries, triggering an exception that prevents some buffer from being freed right away. The buffer will be freed at the end of the QUIC connection, but on some setups it migh…",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:11Z",
+      "cves": [
+        "CVE-2026-40211"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42004",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker can send a crafted EDNS OPT record that will be ignored by DNSdist’s filtering rules, but will be rewritten as a valid OPT record when EDNS Client Subnet is inserted, causing the backend to see the EDNS opti…",
+      "released": "2026-06-25T13:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42004"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnsdist"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
       "id": "USN-8472-1",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -4357,6 +4519,86 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40012",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "ECS zero scoped answers are stored in the packet cache while they should not. This impacts only configurations that have ECS enabled;",
+      "released": "2026-06-25T14:16:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40012"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42387",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A malicious authoritative server can send a crafted zone via the ZoneToCache function that leads to a crash of the Recursor due to insuffcient input validation.",
+      "released": "2026-06-25T14:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42387"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42388",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Incomplete validation of the SOA record present in a catalog zone might lead to a crash.",
+      "released": "2026-06-25T14:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42388"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42389",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "This fix provides extra hardening for the 5.4.x branch by doing extra validation of incoming answers from authoritative servers.",
+      "released": "2026-06-25T14:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42389"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42390",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An invalid zone might pass ZONEMD validation while it should not. This is only relevant if ZoneToCache is configured with ZONEMD validation.",
+      "released": "2026-06-25T14:16:00Z",
+      "updated": "2026-11-24T10:24:14Z",
+      "cves": [
+        "CVE-2026-42390"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pdns-recursor"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "USN-8476-1",
@@ -5224,6 +5466,41 @@
       "seen": "2026-12-11"
     },
     {
+      "id": "RHSA-2026:30076",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Quay 3.12.19",
+      "url": "https://access.redhat.com/errata/RHSA-2026:30076",
+      "released": "2026-06-25T18:18:45Z",
+      "updated": "2026-12-16T05:48:30Z",
+      "cves": [
+        "CVE-2026-6322",
+        "CVE-2026-9277",
+        "CVE-2026-10143",
+        "CVE-2026-44432",
+        "CVE-2026-44496",
+        "CVE-2026-48526"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Quay",
+        "Red Hat Quay 3.12"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:30076"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
+    },
+    {
       "id": "GHSA-3fxj-6jh8-hvhx",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -5512,6 +5789,48 @@
       ],
       "reviewed": true,
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:30004",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: gnutls security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:30004",
+      "released": "2026-06-25T18:37:57Z",
+      "updated": "2026-12-16T17:55:59Z",
+      "cves": [
+        "CVE-2026-3833",
+        "CVE-2026-5260",
+        "CVE-2026-5419",
+        "CVE-2026-33845",
+        "CVE-2026-33846",
+        "CVE-2026-42009",
+        "CVE-2026-42010",
+        "CVE-2026-42011",
+        "CVE-2026-42012",
+        "CVE-2026-42013",
+        "CVE-2026-42014",
+        "CVE-2026-42015"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:30004"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-18"
     },
     {
       "id": "GO-2026-5180",
@@ -6382,6 +6701,30 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "GHSA-v2wp-frmc-5q3v",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Lemur: ACME SSRF + creator-equality IDOR lead to AWS IAM/PKI compromise",
+      "url": "https://github.com/advisories/GHSA-v2wp-frmc-5q3v",
+      "released": "2026-06-25T22:07:19Z",
+      "updated": "2026-11-16T15:35:54Z",
+      "cves": [
+        "CVE-2026-55166"
+      ],
+      "sev": "CRITICAL",
+      "products": [
+        "PyPI: lemur"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in lemur 1.9.2",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-18"
+    },
+    {
       "id": "GHSA-78mq-xcr3-xm33",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -6902,6 +7245,86 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40080",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior are vulnerable to Open Redirect through a substring check rather than a host check at str_contains($referer, CACTI_PATH_URL).…",
+      "released": "2026-06-25T23:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40080"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40082",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior have missing session_regenerate_id() after login, leading to Session Fixation. session_regenerate_id() is NOT called after su…",
+      "released": "2026-06-25T23:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40082"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40083",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior have SQL Injection through unsanitized unserialize+implode in managers.php. At line 756 of managers.php, the application assi…",
+      "released": "2026-06-25T23:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40083"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40084",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior are vulnerable to Path Traversal through the Report format_file Parameter, causing arbitrary file read. This vulnerability oc…",
+      "released": "2026-06-25T23:17:00Z",
+      "updated": "2026-11-24T10:24:10Z",
+      "cves": [
+        "CVE-2026-40084"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-40941",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Cacti is an open source performance and fault management framework. Versions 1.2.30 and prior have a package import signature validation bypass allows which allows self-signed packages. This issue has been fixed in vers…",
+      "released": "2026-06-25T23:17:00Z",
+      "updated": "2026-11-24T10:24:12Z",
+      "cves": [
+        "CVE-2026-40941"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cacti"
+      ],
+      "seen": "2026-12-18"
     },
     {
       "id": "RHSA-2026:30129",
