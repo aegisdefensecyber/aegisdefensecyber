@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-26",
-  "count": 551,
+  "count": 589,
   "items": [
     {
       "id": "ELA-1863-1",
@@ -3074,6 +3074,46 @@
         }
       ],
       "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:89739",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssh security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89739",
+      "released": "2026-10-26T03:26:26Z",
+      "updated": "2026-12-17T14:15:52Z",
+      "cves": [
+        "CVE-2026-55653",
+        "CVE-2026-55655",
+        "CVE-2026-59995",
+        "CVE-2026-59996",
+        "CVE-2026-59999",
+        "CVE-2026-60002"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.7,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89739"
+        },
+        {
+          "t": "To mitigate this issue, OpenSSH clients operating in FIPS mode should avoid negotiating the `diffie-hellman-group-exchange-sha256` key exchange algorithm. This…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable X11 forwarding on OpenSSH clients when it is not required. This can be achieved by avoiding the use of `-X` or `-Y` options whe…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
     },
     {
       "id": "RHSA-2026:89756",
@@ -6688,6 +6728,46 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "RHSA-2026:89907",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Update Infrastructure 5.3 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:89907",
+      "released": "2026-10-26T10:49:22Z",
+      "updated": "2026-12-17T17:14:15Z",
+      "cves": [
+        "CVE-2026-19953",
+        "CVE-2026-59997",
+        "CVE-2026-59998",
+        "CVE-2026-60000",
+        "CVE-2026-77214",
+        "CVE-2026-102633",
+        "CVE-2026-114406"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Update Infrastructure",
+        "Red Hat Update Infrastructure 5"
+      ],
+      "fix": [
+        {
+          "t": "The container images provided by this release, apart from the installer, should be deployed using rhui-installer utility. See the official documentation for mo…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:89907"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, ensure that all security-relevant command-line arguments for the `internal-sftp` server are positioned within the first nine arguments.…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
+    },
+    {
       "id": "BREW-legit-CVE-2026-114145",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -8706,7 +8786,7 @@
       "title": "golang: net/url: Memory exhaustion in query parameter parsing in net/url",
       "url": "https://access.redhat.com/errata/RHSA-2026:90329",
       "released": "2026-10-26T15:01:12Z",
-      "updated": "2026-12-18T23:50:43Z",
+      "updated": "2026-12-19T11:41:50Z",
       "cves": [
         "CVE-2025-61726",
         "CVE-2026-25679",
@@ -8814,7 +8894,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:90332",
       "released": "2026-10-26T15:02:31Z",
-      "updated": "2026-12-18T11:41:16Z",
+      "updated": "2026-12-19T11:41:51Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-33818",
@@ -8915,7 +8995,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:90330",
       "released": "2026-10-26T15:06:10Z",
-      "updated": "2026-12-18T23:50:43Z",
+      "updated": "2026-12-19T11:41:50Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56852",
@@ -9427,7 +9507,7 @@
       "title": "Red Hat Security Advisory: python-tornado security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:90283",
       "released": "2026-10-26T15:51:58Z",
-      "updated": "2026-12-03T16:47:49Z",
+      "updated": "2026-12-17T07:15:18Z",
       "cves": [
         "CVE-2026-49853",
         "CVE-2026-49855",
@@ -10618,6 +10698,137 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "CVE-2026-113897",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "This issue was addressed by removing the vulnerable code. This issue is fixed in Safari 27.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. A remote attacker may be able to break out of Web Content sa…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-113897",
+      "released": "2026-10-26T20:33:12Z",
+      "updated": "2026-12-14T21:21:31Z",
+      "cves": [
+        "CVE-2026-113897"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 10,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112697",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112697",
+      "released": "2026-10-26T20:33:18Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112697"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112615",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112615",
+      "released": "2026-10-26T20:33:40Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112615"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112654",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112654",
+      "released": "2026-10-26T20:33:48Z",
+      "updated": "2026-12-14T21:21:27Z",
+      "cves": [
+        "CVE-2026-112654"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112623",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112623",
+      "released": "2026-10-26T20:33:54Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112623"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112571",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A memory initialization issue was addressed with improved memory handling. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2,…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112571",
+      "released": "2026-10-26T20:34:25Z",
+      "updated": "2026-12-14T21:21:22Z",
+      "cves": [
+        "CVE-2026-112571"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
       "id": "SUSE-SU-2026:24552-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -10647,6 +10858,129 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "CVE-2026-86985",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "This issue was addressed with improved input validation. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2. Processing maliciously crafted web …",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-86985",
+      "released": "2026-10-26T20:34:41Z",
+      "updated": "2026-12-14T21:22:07Z",
+      "cves": [
+        "CVE-2026-86985"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112566",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A null pointer dereference was addressed with improved validation. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Tahoe 26.7.2, tvOS 27.2, visionOS 27.2, wat…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112566",
+      "released": "2026-10-26T20:34:45Z",
+      "updated": "2026-12-14T21:21:22Z",
+      "cves": [
+        "CVE-2026-112566"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.6,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112655",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112655",
+      "released": "2026-10-26T20:35:14Z",
+      "updated": "2026-12-14T21:21:28Z",
+      "cves": [
+        "CVE-2026-112655"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-113906",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A null pointer dereference was addressed with improved validation. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2. An attacker in physical proximity may be able to cause a denial-of-servic…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-113906",
+      "released": "2026-10-26T20:35:27Z",
+      "updated": "2026-12-14T21:21:32Z",
+      "cves": [
+        "CVE-2026-113906"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple iOS and iPadOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112680",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing maliciousl…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112680",
+      "released": "2026-10-26T20:35:41Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112680"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112507",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 27.2 and iPadOS 27.2. An app may be able to cause unexpected system termination or write kernel memory.",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112507",
+      "released": "2026-10-26T20:35:53Z",
+      "updated": "2026-12-14T21:21:21Z",
+      "cves": [
+        "CVE-2026-112507"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Apple iOS and iPadOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
       "id": "CVE-2026-112672",
       "src": "cvelistv5",
       "vendor": "Apple",
@@ -10663,6 +10997,28 @@
         "Apple macOS"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "CVE-2026-112561",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, tvOS 27…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112561",
+      "released": "2026-10-26T20:36:12Z",
+      "updated": "2026-12-14T21:21:22Z",
+      "cves": [
+        "CVE-2026-112561"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "openSUSE-SU-2026:22172-1",
@@ -10691,6 +11047,27 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "CVE-2026-112653",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112653",
+      "released": "2026-10-26T20:37:18Z",
+      "updated": "2026-12-14T21:21:27Z",
+      "cves": [
+        "CVE-2026-112653"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
       "id": "CVE-2026-112487",
       "src": "cvelistv5",
       "vendor": "Apple",
@@ -10708,6 +11085,195 @@
         "Apple macOS"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "CVE-2026-112669",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A race condition was addressed with improved state handling. This issue is fixed in Safari 27.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, watchOS 27.2. Processing maliciously crafted web content may …",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112669",
+      "released": "2026-10-26T20:37:44Z",
+      "updated": "2026-12-14T21:21:28Z",
+      "cves": [
+        "CVE-2026-112669"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112686",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A race condition was addressed with improved locking. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS 27.2. Processin…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112686",
+      "released": "2026-10-26T20:37:45Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112686"
+      ],
+      "sev": "LOW",
+      "cvss": 3.1,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112444",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "This issue was addressed with improved checks. This issue is fixed in macOS Golden Gate 27.2, macOS Tahoe 26.7.2. An app may be able to bypass Gatekeeper checks.",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112444",
+      "released": "2026-10-26T20:37:51Z",
+      "updated": "2026-12-14T21:21:20Z",
+      "cves": [
+        "CVE-2026-112444"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.4,
+      "products": [
+        "Apple macOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112628",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "This issue was addressed with improved data access restriction. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, visionOS 2…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112628",
+      "released": "2026-10-26T20:37:55Z",
+      "updated": "2026-12-14T21:21:26Z",
+      "cves": [
+        "CVE-2026-112628"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112599",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS 27.2. Processing maliciously …",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112599",
+      "released": "2026-10-26T20:38:01Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112599"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112673",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A type confusion issue was addressed with improved state handling. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing maliciousl…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112673",
+      "released": "2026-10-26T20:38:34Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112673"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112488",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A buffer overflow issue was addressed with improved memory handling. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Tahoe 26.7.2, visionOS 27.2. Processing a…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112488",
+      "released": "2026-10-26T20:38:50Z",
+      "updated": "2026-12-14T21:21:21Z",
+      "cves": [
+        "CVE-2026-112488"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112666",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, watchOS 27.2. Processing maliciously crafted web con…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112666",
+      "released": "2026-10-26T20:39:08Z",
+      "updated": "2026-12-14T21:21:28Z",
+      "cves": [
+        "CVE-2026-112666"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112627",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, visionO…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112627",
+      "released": "2026-10-26T20:39:25Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112627"
+      ],
+      "sev": "LOW",
+      "cvss": 3.3,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "SUSE-SU-2026:24464-1",
@@ -10735,6 +11301,239 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "CVE-2026-112611",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2. Processing a maliciously…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112611",
+      "released": "2026-10-26T20:39:44Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112611"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.1,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112693",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112693",
+      "released": "2026-10-26T20:40:07Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112693"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112610",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2. Processing a maliciously…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112610",
+      "released": "2026-10-26T20:40:35Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112610"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-86974",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A type confusion issue was addressed with improved checks. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing maliciously crafte…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-86974",
+      "released": "2026-10-26T20:40:47Z",
+      "updated": "2026-12-14T21:22:07Z",
+      "cves": [
+        "CVE-2026-86974"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112651",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112651",
+      "released": "2026-10-26T20:40:49Z",
+      "updated": "2026-12-14T21:21:27Z",
+      "cves": [
+        "CVE-2026-112651"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112626",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112626",
+      "released": "2026-10-26T20:40:58Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112626"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112640",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112640",
+      "released": "2026-10-26T20:41:58Z",
+      "updated": "2026-12-14T21:21:26Z",
+      "cves": [
+        "CVE-2026-112640"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.6,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112695",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112695",
+      "released": "2026-10-26T20:42:17Z",
+      "updated": "2026-12-14T21:21:29Z",
+      "cves": [
+        "CVE-2026-112695"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-86986",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing malicio…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-86986",
+      "released": "2026-10-26T20:42:35Z",
+      "updated": "2026-12-14T21:22:07Z",
+      "cves": [
+        "CVE-2026-86986"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112637",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS 27.2. Processing maliciously …",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112637",
+      "released": "2026-10-26T20:42:48Z",
+      "updated": "2026-12-14T21:21:26Z",
+      "cves": [
+        "CVE-2026-112637"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-112699",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. Processing maliciousl…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112699",
+      "released": "2026-10-26T20:42:59Z",
+      "updated": "2026-12-14T21:21:30Z",
+      "cves": [
+        "CVE-2026-112699"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "RHSA-2026:89111",
@@ -10817,6 +11616,49 @@
         }
       ],
       "seen": "2026-12-07"
+    },
+    {
+      "id": "CVE-2026-112616",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "An authorization issue was addressed with improved access control. This issue is fixed in iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, visionOS 27.2. An app may be able to access sensitive user data.",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-112616",
+      "released": "2026-10-26T20:44:22Z",
+      "updated": "2026-12-14T21:21:25Z",
+      "cves": [
+        "CVE-2026-112616"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple visionOS"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "CVE-2026-113904",
+      "src": "cvelistv5",
+      "vendor": "Apple",
+      "title": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.2, iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, tvOS 27.2, visionOS 27.2, watchOS…",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-113904",
+      "released": "2026-10-26T20:44:23Z",
+      "updated": "2026-12-14T21:21:31Z",
+      "cves": [
+        "CVE-2026-113904"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 4.3,
+      "products": [
+        "Apple Safari",
+        "Apple iOS and iPadOS",
+        "Apple macOS",
+        "Apple tvOS",
+        "Apple visionOS",
+        "Apple watchOS"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "RHSA-2026:90462",

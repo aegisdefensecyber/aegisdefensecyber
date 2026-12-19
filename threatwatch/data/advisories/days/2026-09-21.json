@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-21",
-  "count": 263,
+  "count": 267,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1207",
@@ -1775,7 +1775,7 @@
       "title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhaustion formatting a POD document whose =over nesting drives the margin to the output width",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-82560.json",
       "released": "2026-09-21T01:01:31Z",
-      "updated": "2026-12-07T01:21:02Z",
+      "updated": "2026-12-19T01:10:55Z",
       "cves": [
         "CVE-2026-82560"
       ],
@@ -1790,6 +1790,10 @@
       "fix": [
         {
           "t": "0:5.38.2-517.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "1:6.0.2-526.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
         }
       ],
@@ -2293,7 +2297,7 @@
       "title": "In Mbed TLS 3.6.x before 3.6.7 and 4.1.x before 4.1.2, the TLS 1.3 client accepts HelloRetryRequest selecting an unadvertised group.",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-25832.json",
       "released": "2026-09-21T01:03:26Z",
-      "updated": "2026-12-01T01:30:52Z",
+      "updated": "2026-12-19T01:14:29Z",
       "cves": [
         "CVE-2026-25832"
       ],
@@ -3934,6 +3938,45 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "RHSA-2026:69129",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssh security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69129",
+      "released": "2026-09-21T07:38:47Z",
+      "updated": "2026-12-17T14:15:37Z",
+      "cves": [
+        "CVE-2026-59995",
+        "CVE-2026-59999",
+        "CVE-2026-73281",
+        "CVE-2026-73282",
+        "CVE-2026-73283"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69129"
+        },
+        {
+          "t": "To mitigate this issue, avoid using the `sftp server:/path .` command when connecting to untrusted or potentially malicious SFTP servers. Exercise caution and …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, if `DisableForwarding=yes` is set in `/etc/ssh/sshd_config` to prevent all forwarding, ensure that `PermitTunnel` is explicitly set to …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
+    },
+    {
       "id": "RHSA-2026:69248",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -4042,6 +4085,23 @@
       ],
       "lang": "en",
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-47321",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The CompressionFilter class uses ZLib to deflate and inflate data sent and received. When we inflate incoming data, the filter does not control the resulting size, and create a buffer no matter what. Some compressed dat…",
+      "released": "2026-09-21T08:16:00Z",
+      "updated": "2026-11-24T10:27:45Z",
+      "cves": [
+        "CVE-2026-47321"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mina",
+        "Ubuntu: mina2"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "RHSA-2026:69255",
@@ -4529,7 +4589,7 @@
       "title": "Red Hat Security Advisory: tomcat update",
       "url": "https://access.redhat.com/errata/RHSA-2026:69259",
       "released": "2026-09-21T11:10:56Z",
-      "updated": "2026-11-26T21:43:03Z",
+      "updated": "2026-12-17T07:14:58Z",
       "cves": [
         "CVE-2026-32990",
         "CVE-2026-41293",
@@ -6239,6 +6299,43 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:69266",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssh security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69266",
+      "released": "2026-09-21T13:28:03Z",
+      "updated": "2026-12-17T14:15:38Z",
+      "cves": [
+        "CVE-2026-59995",
+        "CVE-2026-59999",
+        "CVE-2026-73282"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)",
+        "Red Hat Enterprise Linux BaseOS (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69266"
+        },
+        {
+          "t": "To mitigate this issue, avoid using the `sftp server:/path .` command when connecting to untrusted or potentially malicious SFTP servers. Exercise caution and …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, if `DisableForwarding=yes` is set in `/etc/ssh/sshd_config` to prevent all forwarding, ensure that `PermitTunnel` is explicitly set to …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
+    },
+    {
       "id": "CVE-2026-94401",
       "src": "gna-1",
       "vendor": "MISP",
@@ -6690,6 +6787,45 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:69130",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssh security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:69130",
+      "released": "2026-09-21T14:52:55Z",
+      "updated": "2026-12-17T14:15:37Z",
+      "cves": [
+        "CVE-2026-59995",
+        "CVE-2026-59999",
+        "CVE-2026-73281",
+        "CVE-2026-73282",
+        "CVE-2026-73283"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux BaseOS (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:69130"
+        },
+        {
+          "t": "To mitigate this issue, avoid using the `sftp server:/path .` command when connecting to untrusted or potentially malicious SFTP servers. Exercise caution and …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, if `DisableForwarding=yes` is set in `/etc/ssh/sshd_config` to prevent all forwarding, ensure that `PermitTunnel` is explicitly set to …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
     },
     {
       "id": "PYSEC-2026-3988",
@@ -7183,7 +7319,7 @@
       "title": "Quarkus-smallrye-fault-tolerance: quarkus-smallrye-fault-tolerance: memory leak in @applyguard leads to denial of service",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-94449",
       "released": "2026-09-21T17:01:48Z",
-      "updated": "2026-11-26T15:11:10Z",
+      "updated": "2026-12-15T12:09:37Z",
       "cves": [
         "CVE-2026-94449"
       ],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-07",
-  "count": 727,
+  "count": 730,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1267",
@@ -7781,6 +7781,46 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:76993",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssh security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:76993",
+      "released": "2026-10-07T02:20:23Z",
+      "updated": "2026-12-17T14:15:39Z",
+      "cves": [
+        "CVE-2026-55653",
+        "CVE-2026-55655",
+        "CVE-2026-59995",
+        "CVE-2026-59996",
+        "CVE-2026-59999",
+        "CVE-2026-60002"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.7,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:76993"
+        },
+        {
+          "t": "To mitigate this issue, OpenSSH clients operating in FIPS mode should avoid negotiating the `diffie-hellman-group-exchange-sha256` key exchange algorithm. This…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable X11 forwarding on OpenSSH clients when it is not required. This can be achieved by avoiding the use of `-X` or `-Y` options whe…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
+    },
+    {
       "id": "CVE-2026-106061",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -12978,6 +13018,24 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "CVE-2026-33586",
+      "src": "cvelistv5",
+      "vendor": "OVHcloud",
+      "title": "Authenticated SMTP Sender Address Forgery",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-33586",
+      "released": "2026-10-07T15:00:14Z",
+      "updated": "2026-12-15T11:16:04Z",
+      "cves": [
+        "CVE-2026-33586"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.3,
+      "products": [
+        "OVHcloud OVHcloud"
+      ],
+      "seen": "2026-12-19"
+    },
+    {
       "id": "RHSA-2026:77656",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -17619,6 +17677,30 @@
       ],
       "reviewed": true,
       "seen": "2026-12-06"
+    },
+    {
+      "id": "GHSA-fq3v-74gv-27gm",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Excelize: Unbounded attribute is loaded with no MaxColumns check and expanded per-column by flatCols(), so any column mutator hangs or OOMs the process",
+      "url": "https://github.com/advisories/GHSA-fq3v-74gv-27gm",
+      "released": "2026-10-07T20:22:49Z",
+      "updated": "2026-11-17T23:58:23Z",
+      "cves": [
+        "CVE-2026-107223"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Go: github.com/xuri/excelize/v2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in github.com/xuri/excelize/v2 2.11.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-19"
     },
     {
       "id": "GHSA-rxcj-4pj5-74gr",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-03",
-  "count": 590,
+  "count": 592,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1109",
@@ -1276,7 +1276,7 @@
       "title": "In MbedTLS 3.3.0 before 3.6.4, mbedtls_lms_verify may accept invalid signatures if hash computation fails and internal errors go unchecked, enabling LMS (Leighton-Micali Signature) forgery in a fault scenario. Specifica…",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-49600.json",
       "released": "2026-09-03T01:07:01Z",
-      "updated": "2026-12-01T01:21:20Z",
+      "updated": "2026-12-19T01:06:18Z",
       "cves": [
         "CVE-2025-49600"
       ],
@@ -1284,8 +1284,8 @@
       "cvss": 4.9,
       "products": [
         "Azure Linux",
-        "qemu",
         "uboot-tools",
+        "qemu",
         "azl3 qemu 0:10.1.0-1.azl3"
       ],
       "lang": "en",
@@ -1298,13 +1298,14 @@
       "title": "Mbed TLS before 3.6.4 has a PEM parsing one-byte heap-based buffer underflow, in mbedtls_pem_read_buffer and two mbedtls_pk_parse functions, via untrusted PEM input.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-52497.json",
       "released": "2026-09-03T01:08:18Z",
-      "updated": "2026-11-16T22:29:29Z",
+      "updated": "2026-12-19T01:06:22Z",
       "cves": [
         "CVE-2025-52497"
       ],
       "products": [
         "Azure Linux",
         "azl3 qemu 0:10.1.0-1.azl3",
+        "azl4 uboot-tools 1:2025.10-4.azl4",
         "azl4 librist 0:0.2.7-13.azl4",
         "azl4 qemu 2:10.1.5-2.azl4",
         "azl4 uboot-tools 1:2025.10-1.azl4"
@@ -10901,6 +10902,52 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:62515",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat build of Quarkus 3.27.5.SP1 release and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:62515",
+      "released": "2026-09-03T12:16:43Z",
+      "updated": "2026-12-17T07:29:30Z",
+      "cves": [
+        "CVE-2026-12894",
+        "CVE-2026-17615",
+        "CVE-2026-18710",
+        "CVE-2026-19625",
+        "CVE-2026-19651",
+        "CVE-2026-59903",
+        "CVE-2026-62243",
+        "CVE-2026-64607",
+        "CVE-2026-66257",
+        "CVE-2026-66273",
+        "CVE-2026-66274",
+        "CVE-2026-71290",
+        "CVE-2026-76763"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat build of Quarkus",
+        "Red Hat build of Quarkus 3.27.5.SP1"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:62515"
+        },
+        {
+          "t": "Applications utilizing the Quarkus Qute template engine should ensure that untrusted input is not directly incorporated into template content. Restricting acce…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid exposing RESTEasy endpoints that return Source or StreamSource types. Alternatively, implement a custom MessageBodyWriter for Sou…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
+    },
+    {
       "id": "CVE-2026-71219",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -13350,6 +13397,49 @@
       ],
       "reviewed": true,
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:63302",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Build of Apache Camel 4.18 for Quarkus 3.33 update is now available (RHBQ 3.33.3.SP1)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:63302",
+      "released": "2026-09-03T18:34:09Z",
+      "updated": "2026-12-17T07:29:30Z",
+      "cves": [
+        "CVE-2026-12894",
+        "CVE-2026-17615",
+        "CVE-2026-18710",
+        "CVE-2026-59903",
+        "CVE-2026-62243",
+        "CVE-2026-64607",
+        "CVE-2026-66257",
+        "CVE-2026-66273",
+        "CVE-2026-66274",
+        "CVE-2026-71290"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Build of Apache Camel",
+        "Red Hat Build of Apache Camel 3.33.3.SP1"
+      ],
+      "fix": [
+        {
+          "t": "Before applying the update, back up your existing installation, including all applications, configuration files, databases and database settings, and so on. Th…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:63302"
+        },
+        {
+          "t": "Applications utilizing the Quarkus Qute template engine should ensure that untrusted input is not directly incorporated into template content. Restricting acce…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid exposing RESTEasy endpoints that return Source or StreamSource types. Alternatively, implement a custom MessageBodyWriter for Sou…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-19"
     },
     {
       "id": "GHSA-2h9g-j24r-h63g",
