@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "Canonical LXD CVE-2026-153034 (root on host, CVSS 9.9) and lxc client completion flaws enter EPSS top 10% - Threat Intelligence Update",
+  "headline": "Three Canonical LXD flaws disclosed 2026-12-18 entered the EPSS top 10%: CVE-2026-153034 lets a user with container-creation rights run commands as root on the host (CVSS 9.9, fixed in 4.0.18, 5.0.14, 5.21.12, 6.10.4), and CVE-2026-135362/135366 affect lxc shell completion. None is reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-153034 is an OS command injection in LXD's xtables firewall rule teardown: an authenticated user with container creation permissions can get root on the host through a crafted instance interface host name (Canonical CVE record). CVE-2026-135362 (Fish) and CVE-2026-135366 (PowerShell) are command injections in lxc client completion that need the user to have added an attacker-run public image server as a remote. AEGIS shows no public PoC; the alerts are EPSS rises only.",
+  "changes": [
+    "2026-12-20 00:15 UTC: AEGIS event 48f1188a5b8e, EPSS for CVE-2026-153034 0.04538, 92.0th percentile (AEGIS EPSS 2026-12-19).",
+    "2026-12-20 00:15 UTC: AEGIS events 2325bc3948e2 and d13d7649bbbf, EPSS for CVE-2026-135362 and CVE-2026-135366 0.0377, 90.5th percentile.",
+    "2026-12-18: Canonical disclosed the LXD flaws and released fixes (CVE records published 2026-12-18; SecurityOnline)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-153034 CVSS 3.1 9.9 (Canonical; AEGIS lastModified 2026-12-18). CVE-2026-135362 and CVE-2026-135366 CVSS 4.0 7.5 (Canonical; AEGIS lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-153034: network, authenticated user with container creation permissions. CVE-2026-135362/135366: user must configure an attacker-operated public image server as a remote and use Fish or PowerShell completion of the lxc client."
+    ],
+    [
+      "Potential impact",
+      "CVE-2026-153034: arbitrary commands as root on the LXD host (container escape to host). CVE-2026-135362/135366: commands with the client user's privileges."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported (SecurityOnline: 'Actively exploited: None confirmed', attributed to Canonical; Canonical advisory not opened)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "None in AEGIS data for these three CVEs (AEGIS PoC count 0)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV: not in AEGIS data (catalog 2026-12-20 00:15 UTC) and not among the CISA additions of 2026-12-16 or 2026-12-17 (SecurityAffairs reporting). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-153034 0.04538 (92.0th pct); CVE-2026-135362 0.0377 (90.5th); CVE-2026-135366 0.0377 (90.5th). AEGIS EPSS 2026-12-19."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2026-153034 fixed in LXD 4.0.18, 5.0.14, 5.21.12 and 6.10.4 (Canonical CVE record via mirror; SecurityOnline agrees). Fixed versions for CVE-2026-135362/135366 not verified by this run. Priority: elevated; high for multi-tenant hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "Multi-tenant or shared LXD hosts (including LXD clusters) where users can create instances",
+      "Container-to-host root compromise (CVE record)."
+    ],
+    [
+      "Admin workstations using the lxc client with untrusted image remotes",
+      "Command execution as the admin user (CVE records)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Update LXD to 4.0.18, 5.0.14, 5.21.12 or 6.10.4 (per track); prioritise hosts where untrusted or less-trusted users can create instances.",
+      "Within 1 week (recommended target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Until patched, limit instance-creation rights and restricted-project access on shared LXD hosts.",
+      "Immediately (recommended)"
+    ],
+    [
+      "P3",
+      "Remove untrusted image-server remotes from lxc clients and update the client; avoid Fish/PowerShell completion against untrusted remotes.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Canonical advisory not opened; watch for revisions and USN notices."
+    ],
+    [
+      "Release date",
+      "2026-12-18."
+    ],
+    [
+      "New CVEs",
+      "Several other LXD CVEs were disclosed together (SecurityOnline reports eight at CVSS 9.9); not individually briefed."
+    ],
+    [
+      "Affected-version changes",
+      "None observed."
+    ],
+    [
+      "CVSS changes",
+      "None observed."
+    ],
+    [
+      "Exploitation intelligence",
+      "None."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs as of 2026-12-20."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Canonical's discourse advisory and GitHub advisories could not be opened; CVE-2026-153034 fixed versions come from Canonical's CVE record via a mirror and secondary reporting, and fixed versions for CVE-2026-135362/135366 were not verified. EPSS is a probability, not evidence of exploitation.",
+  "judgment": "Confirmed: Canonical rates CVE-2026-153034 9.9 and fixes it in 4.0.18, 5.0.14, 5.21.12 and 6.10.4. Not reported: exploitation, public PoC or KEV listing. The risk is highest where less-trusted users can create containers.",
+  "sources": [
+    {
+      "title": "Canonical LXD advisory: fixes available for multiple vulnerabilities (not opened by this run; listed for reference)",
+      "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+      "title": "Canonical GHSA-9423-rjr5-j2vw, CVE-2026-153034 (not opened by this run; listed for reference)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-9423-rjr5-j2vw"
+    },
+    {
+      "title": "CVE-2026-153034 CVE record mirror (ThreatInt)",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-153034"
+    },
+    {
+      "title": "SecurityOnline: Canonical LXD vulnerabilities fixed in 6.10.4 (secondary)",
+      "url": "https://securityonline.info/canonical-lxd-vulnerabilities-6-10-4-cve-2026-153034/"
+    },
+    {
+      "title": "SecurityAffairs: CISA adds 22 KEVs (2026-12-16)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "48f1188a5b8e",
+    "2325bc3948e2",
+    "d13d7649bbbf"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-20T12:50:47Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

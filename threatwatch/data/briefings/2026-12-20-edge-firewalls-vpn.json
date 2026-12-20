@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ELEVATED",
+  "title": "Public PoC reference listed for F5 NGINX HTTP/2 proxy heap overflow CVE-2026-42055 - Threat Intelligence Update",
+  "headline": "AEGIS listed a public PoC reference for NGINX CVE-2026-42055 (heap overflow in HTTP/2 proxying and gRPC modules, F5 advisory K000161584, June 2026). F5 did not flag it as exploited and it is not on CISA KEV; exploitation needs a non-default configuration.",
+  "summary": "CVE-2026-42055 affects NGINX Plus, NGINX Open Source and products built on them (Ingress Controller, Gateway Fabric, App Protect, Instance Manager) when proxy_http_version 2 or grpc_pass is used with ignore_invalid_headers off and large_client_header_buffers above 2 MB. A remote, unauthenticated attacker can crash workers, and run code if ASLR is disabled or bypassed (CVE record). The GitHub repository AEGIS counts is labelled 'Draft' and was last updated 2026-06-19; it was not reviewed.",
+  "changes": [
+    "2026-12-20 00:15 UTC: AEGIS event 14e32d7a193c, public PoC reference for CVE-2026-42055 (GitHub HORKimhab/CVE-2026-42055, 'Draft', updated 2026-06-19, unvetted)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVSS 4.0 9.2 (F5; AEGIS lastModified 2026-09-14); CVSS 3.1 8.1 per Singapore CSA and Vulners mirror of K000161584."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, high complexity; requires ignore_invalid_headers off and large_client_header_buffers over 2 MB with HTTP/2 or gRPC proxying."
+    ],
+    [
+      "Potential impact",
+      "Worker crash and restart; code execution where ASLR is disabled or bypassed (CVE record)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported. BleepingComputer (2026-06-18): F5 did not flag the issues as exploited."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub reference labelled 'Draft' (unvetted, not reviewed); Vulners aggregates exploit entries."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV: not in AEGIS data (catalog 2026-12-20 00:15 UTC) and not among the CISA additions of 2026-12-16 or 2026-12-17 (SecurityAffairs reporting). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.05448 (93.1st percentile) (AEGIS EPSS 2026-12-19)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed versions not verified: the F5 advisory could not be opened and the sources read do not state them. Mitigation per Singapore CSA: remove 'ignore_invalid_headers off' and keep large_client_header_buffers below 2 MB. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "NGINX Plus / Open Source reverse proxies and Kubernetes ingress (NGINX Ingress Controller, Gateway Fabric) using HTTP/2 or gRPC upstreams",
+      "Service disruption; possible code execution on the proxy (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Check NGINX configs for ignore_invalid_headers off and large_client_header_buffers over 2 MB; correct them where found.",
+      "Within 72 hours (recommended target, not a CISA deadline)"
+    ],
+    [
+      "P2",
+      "Update NGINX and NGINX-based products to the fixed releases listed in F5 K000161584.",
+      "Within 2 weeks (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "F5 K000161584 last modified 2026-09-17 per Vulners mirror; not opened directly."
+    ],
+    [
+      "Release date",
+      "2026-06-17."
+    ],
+    [
+      "New CVEs",
+      "None in this event."
+    ],
+    [
+      "Affected-version changes",
+      "Singapore CSA lists Open Source 1.31.1 and 1.30.0-1.30.2; Vulners lists 1.31.1-1.31.2. Discrepancy unresolved."
+    ],
+    [
+      "CVSS changes",
+      "None observed."
+    ],
+    [
+      "Exploitation intelligence",
+      "None."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs as of 2026-12-20."
+    ],
+    [
+      "Next scheduled vendor release",
+      "F5 quarterly security notification; date not checked."
+    ]
+  ],
+  "limitations": "F5's own advisory could not be opened; details come from the CVE record, a Vulners mirror, Singapore CSA and BleepingComputer. Fixed versions are not stated here for that reason. The PoC repository was not reviewed.",
+  "judgment": "Confirmed: a public PoC reference exists in AEGIS data and F5 rates the flaw critical (CVSS 4.0). Not reported: exploitation or KEV listing. Exposure depends on a non-default configuration, so checking configs is the fastest risk reduction.",
+  "sources": [
+    {
+      "title": "F5 K000161584: NGINX ngx_http_proxy_v2_module and ngx_http_grpc_module vulnerability CVE-2026-42055 (not opened directly; read via Vulners mirror below)",
+      "url": "https://my.f5.com/manage/s/article/K000161584"
+    },
+    {
+      "title": "Vulners mirror of F5 K000161584",
+      "url": "https://vulners.com/f5/F5:K000161584"
+    },
+    {
+      "title": "Singapore CSA AL-2026-080: High-Severity Vulnerabilities in NGINX",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-080/"
+    },
+    {
+      "title": "BleepingComputer: F5 issues out-of-band patches for critical NGINX vulnerabilities",
+      "url": "https://bleepingcomputer.com/news/security/f5-issues-out-of-band-patches-for-critical-nginx-vulnerabilities"
+    },
+    {
+      "title": "SecurityAffairs: CISA adds 22 KEVs (2026-12-16; F5 entry is CVE-2026-41225, not this CVE)",
+      "url": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "14e32d7a193c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-20T12:50:47Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

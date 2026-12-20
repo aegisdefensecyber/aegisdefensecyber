@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ELEVATED",
+  "title": "DrayTek Vigor2960 authenticated command injection CVE-2026-155183 enters EPSS top 10%; device reported end of support - Threat Intelligence Update",
+  "headline": "EPSS for DrayTek Vigor2960 CVE-2026-155183 (authenticated command injection via mac_addr in mainfunction.cgi, public exploit per VulDB) rose to the 90.4th percentile. The CVE record says firmware 1.5.1.7 fixes it; it is not reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-155183 affects Vigor2960 1.5.1.0 through 1.5.1.6 and requires high privileges (CVSS PR:H). VulDB states the exploit is public; a researcher repository documents it. DrayTek has published no advisory for it; its quoted response is that 1.5.1.6 is not the latest version. Secondary reporting says DrayTek told the researcher in August 2026 that Vigor2960 is end of support, and lists later firmware 1.5.1.8 and 1.5.1.9. Older Vigor2960 flaws have been exploited in the past, so exposed management interfaces matter.",
+  "changes": [
+    "2026-12-20 00:15 UTC: AEGIS event f12038cb7047, EPSS for CVE-2026-155183 0.03718, 90.4th percentile (AEGIS EPSS 2026-12-19).",
+    "2026-12-18: CVE-2026-155183 published by VulDB (AEGIS record lastModified 2026-12-18)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVSS 4.0 8.5 (VulDB CNA; AEGIS lastModified 2026-12-18). The CVE mirror read also shows CVSS 3.1 9.1; all vectors require high privileges."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; authenticated administrator (PR:H)."
+    ],
+    [
+      "Potential impact",
+      "OS command execution on the router."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; none reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes per VulDB ('The exploit has been made available to the public'); researcher repository yikesoftware/DrayTek_Vigor2960_Security_Analysis (not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV: not in AEGIS data (catalog 2026-12-20 00:15 UTC) and not among the CISA additions of 2026-12-16 or 2026-12-17 (SecurityAffairs reporting). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.03718 (90.4th percentile) (AEGIS EPSS 2026-12-19)."
+    ],
+    [
+      "Patch availability / priority",
+      "Firmware 1.5.1.7 per the CVE record; no DrayTek advisory. Device reported end of support (secondary). Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "DrayTek Vigor2960 VPN routers with reachable web management",
+      "Router takeover by anyone holding or stealing admin credentials (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Update Vigor2960 to the latest DrayTek firmware (1.5.1.7 or later) and restrict web management to trusted networks.",
+      "Within 1 week (recommended target, not a CISA deadline)"
+    ],
+    [
+      "P3",
+      "Plan replacement of Vigor2960 units, reported end of support.",
+      "Next budget cycle (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No DrayTek advisory for this CVE."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-18."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-155182 (Vigor2960 cvmupload injection, authenticated) published the same day."
+    ],
+    [
+      "Affected-version changes",
+      "None observed."
+    ],
+    [
+      "CVSS changes",
+      "None observed."
+    ],
+    [
+      "Exploitation intelligence",
+      "None."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs as of 2026-12-20."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The DrayTek firmware page, VulDB and the researcher repository could not be opened; facts come from a CVE record mirror and a secondary blog. End-of-support status is secondary reporting.",
+  "judgment": "Confirmed: public exploit per VulDB and a fix in firmware 1.5.1.7 per the CVE record. Not reported: exploitation or KEV listing. Admin credentials are required, which limits the risk to devices with exposed or weakly protected management.",
+  "sources": [
+    {
+      "title": "CVE-2026-155183 CVE record mirror (ThreatInt)",
+      "url": "https://cve.threatint.com/CVE/CVE-2026-155183"
+    },
+    {
+      "title": "DrayTek Vigor2960 firmware 1.5.1.7 (not opened by this run; listed for reference)",
+      "url": "https://fw.draytek.com.tw/Vigor2960/Firmware/v1.5.1.7/"
+    },
+    {
+      "title": "VulDB CVE-2026-155183 (not opened by this run; listed for reference)",
+      "url": "https://vuldb.com/vuln/460688"
+    },
+    {
+      "title": "OrcaRouter: CVE-2026-155182 Vigor2960 (secondary; EoS and firmware notes)",
+      "url": "https://www.orcarouter.ai/blog/cve-2026-155182-vigor2960"
+    },
+    {
+      "title": "AEGIS ThreatWatch validation page (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html"
+    }
+  ],
+  "alertIds": [
+    "f12038cb7047"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-20T12:50:47Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
