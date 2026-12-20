@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-28",
-  "count": 51,
+  "count": 55,
   "items": [
     {
       "id": "openSUSE-SU-2026:11139-1",
@@ -233,6 +233,115 @@
         "libssh2 libssh2"
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-58050",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libssh2 through 1.11.1 reads an attacker-controlled 32-bit attribute count from a publickey-subsystem response and uses it in the allocation num_attrs * sizeof(libssh2_publickey_attribute) without bounds checking, so on…",
+      "url": "https://ubuntu.com/security/notices/USN-8532-1",
+      "released": "2026-06-28T02:16:00Z",
+      "updated": "2026-11-24T10:29:50Z",
+      "cves": [
+        "CVE-2026-58050"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libssh2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libssh2 1.4.3-2ubuntu0.2+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in libssh2 1.5.0-2ubuntu0.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in libssh2 1.8.0-1ubuntu0.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-58051",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libssh2 through 1.11.1 grows its publickey list with SSH2_REALLOC but does not zero-initialize new entries before parsing populates them, so a parse failure reaching the cleanup path leaves libssh2_publickey_list_free o…",
+      "url": "https://ubuntu.com/security/notices/USN-8532-1",
+      "released": "2026-06-28T02:16:00Z",
+      "updated": "2026-11-24T10:29:50Z",
+      "cves": [
+        "CVE-2026-58051"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libssh2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libssh2 1.4.3-2ubuntu0.2+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in libssh2 1.5.0-2ubuntu0.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in libssh2 1.8.0-1ubuntu0.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-58055",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nghttp2's nghttpx proxy through 1.69.0 forwards an HTTP/1.1 Upgrade request that also carries a Content-Length header and body onto reusable keep-alive backend connections, re-adding the Upgrade and Connection headers w…",
+      "url": "https://ubuntu.com/security/notices/USN-8495-1",
+      "released": "2026-06-28T02:16:00Z",
+      "updated": "2026-11-24T10:29:50Z",
+      "cves": [
+        "CVE-2026-58055"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nghttp2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in nghttp2 1.43.0-1ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in nghttp2 1.59.0-1ubuntu0.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in nghttp2 1.64.0-1.1ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-58058",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nmap through 7.99 does not keep the IPv6 extension-header walk within the captured packet in ipv6_get_data_primitive (libnetutil/netutil.cc), so the pointer advances past the buffer and the remaining-length computation …",
+      "released": "2026-06-28T02:16:00Z",
+      "updated": "2026-11-24T10:29:50Z",
+      "cves": [
+        "CVE-2026-58058"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nmap"
+      ],
+      "seen": "2026-12-19"
     },
     {
       "id": "AZL-91385",
