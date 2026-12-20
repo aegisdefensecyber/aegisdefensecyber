@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-12",
-  "count": 278,
+  "count": 287,
   "items": [
     {
       "id": "CERTFR-2026-ALE-012",
@@ -1646,7 +1646,7 @@
       "title": "Red Hat Security Advisory: compat-openssl10 security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:80510",
       "released": "2026-10-12T03:08:30Z",
-      "updated": "2026-12-10T08:25:07Z",
+      "updated": "2026-12-18T10:01:38Z",
       "cves": [
         "CVE-2026-84782"
       ],
@@ -1802,6 +1802,45 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "RHSA-2026:80512",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: curl security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:80512",
+      "released": "2026-10-12T03:21:56Z",
+      "updated": "2026-12-18T05:04:27Z",
+      "cves": [
+        "CVE-2026-5545",
+        "CVE-2026-6253",
+        "CVE-2026-6429",
+        "CVE-2026-7168",
+        "CVE-2026-10536"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:80512"
+        },
+        {
+          "t": "To mitigate this issue, applications using libcurl can disable connection reuse. This can be achieved by setting one of the following libcurl options: CURLOPT_…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, avoid configuring curl or libcurl to use proxies that require credentials. This prevents the scenario where credentials for a first pro…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RHSA-2026:80566",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -1870,6 +1909,51 @@
       ],
       "lang": "en",
       "seen": "2026-12-15"
+    },
+    {
+      "id": "RHSA-2026:80572",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:80572",
+      "released": "2026-10-12T04:04:32Z",
+      "updated": "2026-12-18T05:10:41Z",
+      "cves": [
+        "CVE-2026-35190",
+        "CVE-2026-84786",
+        "CVE-2026-88822",
+        "CVE-2026-88823",
+        "CVE-2026-95690",
+        "CVE-2026-95691",
+        "CVE-2026-95692",
+        "CVE-2026-107493",
+        "CVE-2026-107494",
+        "CVE-2026-107496",
+        "CVE-2026-121481",
+        "CVE-2026-121482",
+        "CVE-2026-124709"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:80572"
+        },
+        {
+          "t": "Do not enable SSL_CERT_FLAG_SUITEB_128_LOS via SSL_CTX_set_cert_flags() unless required. Keep TLS servers on default certificate-flag settings. Restrict TLS li…",
+          "u": null
+        },
+        {
+          "t": "Disable DANE/TLSA validation in TLS clients unless explicitly required. Do not enable DANE against untrusted DNS or certificate inputs. Restrict affected clien…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:80507",
@@ -2429,6 +2513,91 @@
         "Ubuntu: znuny"
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78355",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A path traversal vulnerability in the OTRS SendSupportBundle functionality allows an authenticated administrator to reference file paths outside the intended directory. This may allow files accessible to the OTRS applic…",
+      "released": "2026-10-12T07:16:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78355"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: otrs2",
+        "Ubuntu: znuny"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78356",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The OTRS Agent Frontend configuration endpoint can be accessed without authentication. This allows unauthenticated remote users to retrieve internal application configuration that is intended for use by the authenticate…",
+      "released": "2026-10-12T07:16:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78356"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: otrs2",
+        "Ubuntu: znuny"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78357",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Previously issued authentication tokens are not immediately invalidated when an OTRS agent or customer user account is deactivated or its password is changed. As a result, an existing JWT may remain valid until its regu…",
+      "released": "2026-10-12T07:16:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78357"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: otrs2",
+        "Ubuntu: znuny"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78358",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Several administrative actions do not sufficiently validate whether a request was intentionally initiated by the authenticated user. In particular, the DBUpdateLogCleanUp action can be triggered through a GET request wi…",
+      "released": "2026-10-12T07:16:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78358"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: otrs2",
+        "Ubuntu: znuny"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78359",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OTRS does not sufficiently enforce the uniqueness of customer user identities across multiple configured CustomerUser backends. When multiple backends, such as a database and LDAP, are configured, the uniqueness check f…",
+      "released": "2026-10-12T07:16:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78359"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: otrs2",
+        "Ubuntu: znuny"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "SUSE-SU-2026:4614-1",
@@ -5158,7 +5327,7 @@
       "title": "Red Hat Security Advisory: goose security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:80764",
       "released": "2026-10-12T13:06:45Z",
-      "updated": "2026-12-11T10:12:40Z",
+      "updated": "2026-12-18T10:05:23Z",
       "cves": [
         "CVE-2026-63127",
         "CVE-2026-63128",
@@ -5195,7 +5364,7 @@
       "title": "Red Hat Security Advisory: goose security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:80765",
       "released": "2026-10-12T13:06:56Z",
-      "updated": "2026-12-11T10:12:41Z",
+      "updated": "2026-12-18T10:05:24Z",
       "cves": [
         "CVE-2026-63127",
         "CVE-2026-63128",
@@ -5299,6 +5468,60 @@
         "hexpm hex_core"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:81110",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Quay 3.18.1",
+      "url": "https://access.redhat.com/errata/RHSA-2026:81110",
+      "released": "2026-10-12T13:18:49Z",
+      "updated": "2026-12-18T07:21:27Z",
+      "cves": [
+        "CVE-2026-15792",
+        "CVE-2026-16221",
+        "CVE-2026-18255",
+        "CVE-2026-44705",
+        "CVE-2026-49477",
+        "CVE-2026-49825",
+        "CVE-2026-54058",
+        "CVE-2026-54770",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-59197",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59204",
+        "CVE-2026-59205",
+        "CVE-2026-59886",
+        "CVE-2026-67214",
+        "CVE-2026-67313",
+        "CVE-2026-67314",
+        "CVE-2026-67320",
+        "CVE-2026-67321"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "Red Hat Quay",
+        "Red Hat Quay 3.18"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:81110"
+        },
+        {
+          "t": "Avoid building container images using BuildKit frontends from untrusted sources. A BuildKit frontend is typically specified using a \"# syntax\" directive at the…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:81110",
@@ -6784,6 +7007,51 @@
         "hexpm hex"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "RHSA-2026:81364",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:81364",
+      "released": "2026-10-12T15:34:56Z",
+      "updated": "2026-12-18T05:10:41Z",
+      "cves": [
+        "CVE-2026-35190",
+        "CVE-2026-84786",
+        "CVE-2026-88822",
+        "CVE-2026-88823",
+        "CVE-2026-95690",
+        "CVE-2026-95691",
+        "CVE-2026-95692",
+        "CVE-2026-107493",
+        "CVE-2026-107494",
+        "CVE-2026-107496",
+        "CVE-2026-121481",
+        "CVE-2026-121482",
+        "CVE-2026-124709"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:81364"
+        },
+        {
+          "t": "Do not enable SSL_CERT_FLAG_SUITEB_128_LOS via SSL_CTX_set_cert_flags() unless required. Keep TLS servers on default certificate-flag settings. Restrict TLS li…",
+          "u": null
+        },
+        {
+          "t": "Disable DANE/TLSA validation in TLS clients unless explicitly required. Do not enable DANE against untrusted DNS or certificate inputs. Restrict affected clien…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:81365",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-15",
-  "count": 866,
+  "count": 871,
   "items": [
     {
       "id": "ELA-1845-1",
@@ -13066,6 +13066,54 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "UBUNTU-CVE-2026-76182",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Eclipse Jetty, `TryPathsHandler` and `TryFilesFilter` can be configured to forward requests to template URIs such as `index?p=$path`, where `$path` is the request path in context. However, URI paths may contain chara…",
+      "released": "2026-10-15T09:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-76182"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jetty"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-76184",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In Eclipse Jetty, HttpClient may receive a redirect of the form: ``` /secure/../evil ``` If an attacker is able to control the redirects, then HttpClient matches authentication credentials against `/secure` rather than …",
+      "released": "2026-10-15T09:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-76184"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jetty"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77711",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When Jetty's `HttpClient` make a request to a server through a forward proxy, the server may reply with a 407 (Proxy Authentication Required). The client mistakenly interprets the 407 as coming from the proxy, so it re-…",
+      "released": "2026-10-15T09:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-77711"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: jetty"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RHSA-2026:83525",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -17312,7 +17360,7 @@
       "title": "Red Hat Security Advisory: RHTAS 1.4.4 - Red Hat Trusted Artifact Signer Release",
       "url": "https://access.redhat.com/errata/RHSA-2026:83603",
       "released": "2026-10-15T14:32:46Z",
-      "updated": "2026-12-11T10:12:58Z",
+      "updated": "2026-12-18T10:05:24Z",
       "cves": [
         "CVE-2026-18140",
         "CVE-2026-93599"
@@ -17335,6 +17383,71 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:83612",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat build of Debezium 3.6.3 release",
+      "url": "https://access.redhat.com/errata/RHSA-2026:83612",
+      "released": "2026-10-15T14:45:59Z",
+      "updated": "2026-12-18T08:00:02Z",
+      "cves": [
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-18710",
+        "CVE-2026-19611",
+        "CVE-2026-55223",
+        "CVE-2026-59296",
+        "CVE-2026-62243",
+        "CVE-2026-64607",
+        "CVE-2026-68494",
+        "CVE-2026-71290",
+        "CVE-2026-73508",
+        "CVE-2026-75595",
+        "CVE-2026-79993",
+        "CVE-2026-85228",
+        "CVE-2026-93488",
+        "CVE-2026-93491",
+        "CVE-2026-93492",
+        "CVE-2026-93558",
+        "CVE-2026-93562",
+        "CVE-2026-93564",
+        "CVE-2026-93565",
+        "CVE-2026-93566",
+        "CVE-2026-93567",
+        "CVE-2026-93568",
+        "CVE-2026-93569",
+        "CVE-2026-93573",
+        "CVE-2026-93574",
+        "CVE-2026-93579",
+        "CVE-2026-100655",
+        "CVE-2026-100656",
+        "CVE-2026-100666",
+        "CVE-2026-142457"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "Red Hat Integration",
+        "Red Hat Build of Debezium 3.6"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:83612"
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:83612",
@@ -18078,6 +18191,22 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78850",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue in Matomo v.5.11.2 allows a remote attacker to obtain sensitive information via the SiteContentDetector / SitesManager component. NOTE: the Supplier disputes the relevance of this report because the site admini…",
+      "released": "2026-10-15T17:17:00Z",
+      "updated": "2026-11-24T10:37:34Z",
+      "cves": [
+        "CVE-2026-78850"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: matomo"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "USN-8933-1",
@@ -20788,7 +20917,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108426",
       "released": "2026-10-15T20:57:16Z",
-      "updated": "2026-11-23T21:44:51Z",
+      "updated": "2026-12-15T23:02:00Z",
       "cves": [
         "CVE-2026-108426"
       ],
@@ -20808,7 +20937,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108427",
       "released": "2026-10-15T20:57:17Z",
-      "updated": "2026-11-23T21:44:52Z",
+      "updated": "2026-12-15T23:02:00Z",
       "cves": [
         "CVE-2026-108427"
       ],
@@ -20828,7 +20957,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108428",
       "released": "2026-10-15T20:57:18Z",
-      "updated": "2026-11-23T21:44:52Z",
+      "updated": "2026-12-15T23:02:01Z",
       "cves": [
         "CVE-2026-108428"
       ],
@@ -20848,7 +20977,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108429",
       "released": "2026-10-15T20:57:18Z",
-      "updated": "2026-11-23T21:44:53Z",
+      "updated": "2026-12-15T23:02:01Z",
       "cves": [
         "CVE-2026-108429"
       ],
@@ -20868,7 +20997,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108430",
       "released": "2026-10-15T20:57:18Z",
-      "updated": "2026-11-23T21:44:53Z",
+      "updated": "2026-12-15T23:02:02Z",
       "cves": [
         "CVE-2026-108430"
       ],
@@ -20891,7 +21020,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108431",
       "released": "2026-10-15T20:57:19Z",
-      "updated": "2026-11-23T21:44:54Z",
+      "updated": "2026-12-15T23:02:02Z",
       "cves": [
         "CVE-2026-108431"
       ],
@@ -20914,7 +21043,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108432",
       "released": "2026-10-15T20:57:19Z",
-      "updated": "2026-11-23T21:44:54Z",
+      "updated": "2026-12-15T23:02:02Z",
       "cves": [
         "CVE-2026-108432"
       ],
@@ -20937,7 +21066,7 @@
       "title": "Microsoft Office Word Security Feature Bypass Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108433",
       "released": "2026-10-15T20:57:20Z",
-      "updated": "2026-11-23T21:44:55Z",
+      "updated": "2026-12-15T23:02:03Z",
       "cves": [
         "CVE-2026-108433"
       ],
@@ -20960,7 +21089,7 @@
       "title": "Microsoft Office Word Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108434",
       "released": "2026-10-15T20:57:20Z",
-      "updated": "2026-11-23T21:44:55Z",
+      "updated": "2026-12-15T23:02:03Z",
       "cves": [
         "CVE-2026-108434"
       ],
@@ -20983,7 +21112,7 @@
       "title": "Microsoft Office Word Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108435",
       "released": "2026-10-15T20:57:21Z",
-      "updated": "2026-11-23T21:44:55Z",
+      "updated": "2026-12-15T23:02:04Z",
       "cves": [
         "CVE-2026-108435"
       ],
@@ -21006,7 +21135,7 @@
       "title": "Microsoft Office Word Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108436",
       "released": "2026-10-15T20:57:21Z",
-      "updated": "2026-11-23T21:44:56Z",
+      "updated": "2026-12-15T23:02:05Z",
       "cves": [
         "CVE-2026-108436"
       ],
@@ -21029,7 +21158,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108437",
       "released": "2026-10-15T20:57:22Z",
-      "updated": "2026-11-23T21:44:56Z",
+      "updated": "2026-12-15T23:02:05Z",
       "cves": [
         "CVE-2026-108437"
       ],
@@ -21049,7 +21178,7 @@
       "title": "Microsoft Office Word Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108438",
       "released": "2026-10-15T20:57:22Z",
-      "updated": "2026-11-23T21:44:57Z",
+      "updated": "2026-12-15T23:02:05Z",
       "cves": [
         "CVE-2026-108438"
       ],
@@ -21070,7 +21199,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108439",
       "released": "2026-10-15T20:57:23Z",
-      "updated": "2026-11-23T21:44:57Z",
+      "updated": "2026-12-15T23:02:06Z",
       "cves": [
         "CVE-2026-108439"
       ],
@@ -21093,7 +21222,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108440",
       "released": "2026-10-15T20:57:23Z",
-      "updated": "2026-11-23T21:44:58Z",
+      "updated": "2026-12-15T23:02:06Z",
       "cves": [
         "CVE-2026-108440"
       ],
@@ -21116,7 +21245,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108441",
       "released": "2026-10-15T20:57:24Z",
-      "updated": "2026-11-23T21:44:58Z",
+      "updated": "2026-12-15T23:02:07Z",
       "cves": [
         "CVE-2026-108441"
       ],
@@ -21139,7 +21268,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108442",
       "released": "2026-10-15T20:57:24Z",
-      "updated": "2026-11-23T21:44:58Z",
+      "updated": "2026-12-15T23:02:08Z",
       "cves": [
         "CVE-2026-108442"
       ],
@@ -21162,7 +21291,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108443",
       "released": "2026-10-15T20:57:25Z",
-      "updated": "2026-11-23T21:44:59Z",
+      "updated": "2026-12-15T23:02:08Z",
       "cves": [
         "CVE-2026-108443"
       ],
@@ -21185,7 +21314,7 @@
       "title": "Microsoft Office Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108444",
       "released": "2026-10-15T20:57:25Z",
-      "updated": "2026-11-23T21:44:59Z",
+      "updated": "2026-12-15T23:02:08Z",
       "cves": [
         "CVE-2026-108444"
       ],
@@ -21208,7 +21337,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108445",
       "released": "2026-10-15T20:57:26Z",
-      "updated": "2026-11-23T21:45:00Z",
+      "updated": "2026-12-15T23:02:09Z",
       "cves": [
         "CVE-2026-108445"
       ],
@@ -21231,7 +21360,7 @@
       "title": "Microsoft Office Excel Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108446",
       "released": "2026-10-15T20:57:27Z",
-      "updated": "2026-11-23T21:45:00Z",
+      "updated": "2026-12-15T23:02:09Z",
       "cves": [
         "CVE-2026-108446"
       ],
@@ -21254,7 +21383,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108447",
       "released": "2026-10-15T20:57:27Z",
-      "updated": "2026-11-23T21:45:01Z",
+      "updated": "2026-12-15T23:02:10Z",
       "cves": [
         "CVE-2026-108447"
       ],
@@ -21274,7 +21403,7 @@
       "title": "Microsoft Office Outlook Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108448",
       "released": "2026-10-15T20:57:27Z",
-      "updated": "2026-11-23T21:45:01Z",
+      "updated": "2026-12-15T23:02:10Z",
       "cves": [
         "CVE-2026-108448"
       ],
@@ -21297,7 +21426,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108449",
       "released": "2026-10-15T20:57:28Z",
-      "updated": "2026-11-23T21:45:02Z",
+      "updated": "2026-12-15T23:02:11Z",
       "cves": [
         "CVE-2026-108449"
       ],
@@ -21320,7 +21449,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108450",
       "released": "2026-10-15T20:57:29Z",
-      "updated": "2026-11-23T21:45:02Z",
+      "updated": "2026-12-15T23:02:11Z",
       "cves": [
         "CVE-2026-108450"
       ],
@@ -21340,7 +21469,7 @@
       "title": "Microsoft Office Word Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108451",
       "released": "2026-10-15T20:57:29Z",
-      "updated": "2026-11-23T21:45:02Z",
+      "updated": "2026-12-15T23:02:12Z",
       "cves": [
         "CVE-2026-108451"
       ],
@@ -21360,7 +21489,7 @@
       "title": "Microsoft Office SharePoint Remote Code Execution Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108452",
       "released": "2026-10-15T20:57:30Z",
-      "updated": "2026-11-23T21:45:03Z",
+      "updated": "2026-12-15T23:02:12Z",
       "cves": [
         "CVE-2026-108452"
       ],
@@ -21378,7 +21507,7 @@
       "title": "Microsoft Office PowerPoint Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108453",
       "released": "2026-10-15T20:57:30Z",
-      "updated": "2026-11-23T21:45:03Z",
+      "updated": "2026-12-15T23:02:13Z",
       "cves": [
         "CVE-2026-108453"
       ],
@@ -21401,7 +21530,7 @@
       "title": "Microsoft Office PowerPoint Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108454",
       "released": "2026-10-15T20:57:31Z",
-      "updated": "2026-11-23T21:45:04Z",
+      "updated": "2026-12-15T23:02:14Z",
       "cves": [
         "CVE-2026-108454"
       ],
@@ -21424,7 +21553,7 @@
       "title": "Microsoft Office PowerPoint Information Disclosure Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-108455",
       "released": "2026-10-15T20:57:31Z",
-      "updated": "2026-11-23T21:45:04Z",
+      "updated": "2026-12-15T23:02:14Z",
       "cves": [
         "CVE-2026-108455"
       ],
@@ -21447,7 +21576,7 @@
       "title": "ASP.NET Core Denial of Service Vulnerability",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-109468",
       "released": "2026-10-15T20:57:33Z",
-      "updated": "2026-11-23T21:45:08Z",
+      "updated": "2026-12-15T23:02:19Z",
       "cves": [
         "CVE-2026-109468"
       ],

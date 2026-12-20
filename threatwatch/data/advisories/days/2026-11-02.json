@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-02",
-  "count": 383,
+  "count": 392,
   "items": [
     {
       "id": "ELA-1878-1",
@@ -2038,6 +2038,41 @@
     },
     {
       "id": "RHSA-2026:93444",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: jackson-annotations, jackson-core, jackson-databind, jackson-jaxrs-providers, and jackson-modules-base security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93444",
+      "released": "2026-11-02T02:39:20Z",
+      "updated": "2026-12-18T08:00:18Z",
+      "cves": [
+        "CVE-2026-68497",
+        "CVE-2026-91777"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93444"
+        },
+        {
+          "t": "Upgrade jackson-databind to 2.18.10, 2.21.6, 2.22.2, or later fixed releases as applicable. Until updated, restrict untrusted JSON input size and complexity.",
+          "u": null
+        },
+        {
+          "t": "Upgrade to a patched version. Refer to the advisory for the patched versions: https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-cxp5-3px4-…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:93444",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "com.fasterxml.jackson.core/jackson-databind: tools.jackson.core/jackson-databind: jackson-databind: CPU Denial of Service via unbounded numeric parsing",
@@ -2768,6 +2803,50 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:93461",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: util-linux security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93461",
+      "released": "2026-11-02T05:15:07Z",
+      "updated": "2026-12-18T05:04:28Z",
+      "cves": [
+        "CVE-2026-13595",
+        "CVE-2026-27456",
+        "CVE-2026-53612",
+        "CVE-2026-53613",
+        "CVE-2026-53614",
+        "CVE-2026-53615",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78410"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.9,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93461"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this flaw, remove the 'user' option from any loop mounts in the /etc/fstab file or ensure the the source path points to a root-owned directory wher…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:93459",
@@ -6964,6 +7043,40 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2026:93593",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93593",
+      "released": "2026-11-02T09:58:47Z",
+      "updated": "2026-12-18T05:04:28Z",
+      "cves": [
+        "CVE-2026-117610",
+        "CVE-2026-118370"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93593"
+        },
+        {
+          "t": "Avoid enabling external entity / DTD processing for untrusted XML; prefer parsers configured without external entity resolution. Do not expose stream-chunked X…",
+          "u": null
+        },
+        {
+          "t": "Reject oversized or attribute-dense untrusted XML before parsing; multi-gigabyte documents with huge attribute counts are required to hit the overflow. Apply p…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "ROOT-APP-PYPI-CVE-2026-119286",
       "src": "osv_root",
       "vendor": "Root",
@@ -7464,7 +7577,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:93598",
       "released": "2026-11-02T10:28:25Z",
-      "updated": "2026-12-19T23:41:55Z",
+      "updated": "2026-12-20T11:42:32Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-25679",
@@ -8029,6 +8142,40 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:93607",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93607",
+      "released": "2026-11-02T10:47:44Z",
+      "updated": "2026-12-18T05:10:42Z",
+      "cves": [
+        "CVE-2026-116566",
+        "CVE-2026-119170"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93607"
+        },
+        {
+          "t": "Reject or sanitize null bytes in host and port values before calling socket.getaddrinfo(), or upgrade to CPython 3.16.0+ or a build carrying the backported fix…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RHSA-2026:93596",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -8060,6 +8207,35 @@
         }
       ],
       "seen": "2026-12-06"
+    },
+    {
+      "id": "RHSA-2026:93609",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93609",
+      "released": "2026-11-02T10:55:58Z",
+      "updated": "2026-12-18T05:10:42Z",
+      "cves": [
+        "CVE-2026-116566"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93609"
+        },
+        {
+          "t": "Reject or sanitize null bytes in host and port values before calling socket.getaddrinfo(), or upgrade to CPython 3.16.0+ or a build carrying the backported fix…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:93608",
@@ -8285,6 +8461,69 @@
       ],
       "lang": "en",
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:93613",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93613",
+      "released": "2026-11-02T11:14:38Z",
+      "updated": "2026-12-18T05:10:42Z",
+      "cves": [
+        "CVE-2026-116566",
+        "CVE-2026-119170"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.9,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93613"
+        },
+        {
+          "t": "Reject or sanitize null bytes in host and port values before calling socket.getaddrinfo(), or upgrade to CPython 3.16.0+ or a build carrying the backported fix…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:93615",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93615",
+      "released": "2026-11-02T11:16:19Z",
+      "updated": "2026-12-18T05:10:43Z",
+      "cves": [
+        "CVE-2026-116566"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.3,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93615"
+        },
+        {
+          "t": "Reject or sanitize null bytes in host and port values before calling socket.getaddrinfo(), or upgrade to CPython 3.16.0+ or a build carrying the backported fix…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "ROOT-APP-NPM-AIKIDO-2026-104277",
@@ -8784,7 +9023,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:93692",
       "released": "2026-11-02T12:27:22Z",
-      "updated": "2026-12-19T23:41:52Z",
+      "updated": "2026-12-20T11:42:32Z",
       "cves": [
         "CVE-2026-33818"
       ],
@@ -8809,7 +9048,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:93696",
       "released": "2026-11-02T12:28:24Z",
-      "updated": "2026-12-19T23:41:52Z",
+      "updated": "2026-12-20T11:42:33Z",
       "cves": [
         "CVE-2026-33818"
       ],
@@ -8889,7 +9128,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:93738",
       "released": "2026-11-02T12:38:30Z",
-      "updated": "2026-12-19T23:41:53Z",
+      "updated": "2026-12-20T11:42:33Z",
       "cves": [
         "CVE-2026-33818"
       ],
@@ -8939,6 +9178,32 @@
         }
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:93761",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Virtualization v4.22 Images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93761",
+      "released": "2026-11-02T12:47:58Z",
+      "updated": "2026-12-18T05:00:47Z",
+      "cves": [
+        "CVE-2026-84375"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Container Native Virtualization",
+        "Red Hat Container Native Virtualization 4.22"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93761"
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:93668",
@@ -9987,13 +10252,43 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "RHSA-2026:93958",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Virtualization v4.17 Images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:93958",
+      "released": "2026-11-02T15:48:23Z",
+      "updated": "2026-12-18T05:00:25Z",
+      "cves": [
+        "CVE-2026-17527"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.7,
+      "products": [
+        "Red Hat Container Native Virtualization",
+        "Red Hat Container Native Virtualization 4.17"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:93958"
+        },
+        {
+          "t": "Until a fix is available, cluster administrators should avoid granting cdi.kubevirt.io:view (or the built-in Kubernetes view role, which aggregates it) via clu…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RHSA-2026:93959",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:93959",
       "released": "2026-11-02T15:49:44Z",
-      "updated": "2026-12-19T23:41:56Z",
+      "updated": "2026-12-20T11:42:35Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56858",
@@ -10051,7 +10346,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:93972",
       "released": "2026-11-02T16:00:27Z",
-      "updated": "2026-12-19T23:41:53Z",
+      "updated": "2026-12-20T11:42:35Z",
       "cves": [
         "CVE-2026-33818"
       ],
@@ -11524,7 +11819,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:94063",
       "released": "2026-11-02T20:07:21Z",
-      "updated": "2026-12-19T23:41:54Z",
+      "updated": "2026-12-20T11:42:36Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",

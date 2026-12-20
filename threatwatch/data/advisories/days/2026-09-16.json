@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-16",
-  "count": 648,
+  "count": 675,
   "items": [
     {
       "id": "ELA-1824-1",
@@ -4216,6 +4216,85 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2026-77860",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In NLnetLabs Unbound 1.20.0 up to and including 1.26.0, a vulnerability on the 'serve-expired' code path can cause a double decrement on the 'wait-limit' counter per client IP essentially bypassing one of the counter me…",
+      "released": "2026-09-16T09:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-77860"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77955",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In NLnet Labs Unbound 1.13.2 up to and including 1.26.1, a vulnerability in ZONEMD configured zones (zonemd-check: yes) which are located below (but not at) a trust anchor allow for an attack window where (tampered with…",
+      "released": "2026-09-16T09:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-77955"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78227",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "NLnet Labs Unbound 1.22.0 up to and including 1.26.1, has a use-after-free vulnerability when compiled for DNS-over-QUIC support with '--with-libngtcp2'. Each DoQ stream owns an output buffer that holds the DNS response…",
+      "released": "2026-09-16T09:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78227"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-80225",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In NLnetLabs Unbound up to and including 1.26.0, a degradation of service vulnerability is present in the TCP/DoT reading procedure where there is no limit on consecutive reads. A malicious actor that can stream and sus…",
+      "url": "https://ubuntu.com/security/notices/USN-8946-1",
+      "released": "2026-09-16T09:17:00Z",
+      "updated": "2026-11-24T10:37:35Z",
+      "cves": [
+        "CVE-2026-80225"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unbound 1.9.4-2ubuntu1.11+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.13.1-1ubuntu5.17",
+          "u": null
+        },
+        {
+          "t": "Fixed in unbound 1.19.2-1ubuntu3.12",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "AZL-101703",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -5181,6 +5260,22 @@
         "Ubuntu: zookeeper"
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-79993",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The `deleteContainer` opcode (0x14/20) is processed without verifying the caller's ACL permissions, allowing any authenticated client to delete specific znodes in the data tree regardless of the ACL restrictions on the …",
+      "released": "2026-09-16T10:16:00Z",
+      "updated": "2026-11-24T10:37:35Z",
+      "cves": [
+        "CVE-2026-79993"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zookeeper"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "AZL-101334",
@@ -10857,6 +10952,80 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:68132",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:68132",
+      "released": "2026-09-16T14:09:13Z",
+      "updated": "2026-12-18T05:10:40Z",
+      "cves": [
+        "CVE-2026-3276",
+        "CVE-2026-8328",
+        "CVE-2026-9669",
+        "CVE-2026-82049"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.1,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:68132"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Applications processing untrusted BZ2 compressed data should avoid reusing `bz2.BZ2Decompressor` objects after a decompression error. Instead, a new `bz2.BZ2De…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:68135",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:68135",
+      "released": "2026-09-16T14:12:33Z",
+      "updated": "2026-12-18T05:10:40Z",
+      "cves": [
+        "CVE-2026-3276",
+        "CVE-2026-7210",
+        "CVE-2026-8328",
+        "CVE-2026-9669",
+        "CVE-2026-12003",
+        "CVE-2026-82049"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:68135"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Applications processing untrusted BZ2 compressed data should avoid reusing `bz2.BZ2Decompressor` objects after a decompression error. Instead, a new `bz2.BZ2De…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "UBUNTU-CVE-2026-19941",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -10888,6 +11057,68 @@
         }
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77692",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An attacker can cause `named` to abort by sending a crafted DNS-over-HTTPS request with a cryptographically invalid SIG(0) record, and then closing the transport connection prematurely. This issue affects BIND 9 version…",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T14:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-77692"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.20.24-1ubuntu3.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.20.24-1ubuntu0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78301",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A malformed zone may contain an NS or DNAME node above its origin, which `named` treats as a zone cut. If an attacker inserts a malformed zone into a BIND authoritative server (e.g., via zone transfer), queries for name…",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T14:17:00Z",
+      "updated": "2026-11-24T10:37:33Z",
+      "cves": [
+        "CVE-2026-78301"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "AZL-103356",
@@ -11155,6 +11386,44 @@
       ],
       "lang": "en",
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:68154",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:68154",
+      "released": "2026-09-16T14:32:15Z",
+      "updated": "2026-12-18T05:10:40Z",
+      "cves": [
+        "CVE-2026-3276",
+        "CVE-2026-7210",
+        "CVE-2026-8328",
+        "CVE-2026-9669",
+        "CVE-2026-12003",
+        "CVE-2026-82049"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:68154"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Applications processing untrusted BZ2 compressed data should avoid reusing `bz2.BZ2Decompressor` objects after a decompression error. Instead, a new `bz2.BZ2De…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "USN-8736-2",
@@ -11611,6 +11880,310 @@
         }
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-75029",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In a query response, an attacker may send `named` multiple copies of a record that should only exist once (such as an SOA record). If the RDATA is the same on all the copies, the record is appended to the in-memory RDAT…",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:31Z",
+      "cves": [
+        "CVE-2026-75029"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-76163",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "If BIND is loaded with a \"`named.conf`\" file that contains no global \"`options`\" block, an attacker can send a query of QTYPE TKEY which may cause an assertion failure and subsequent unexpected program exit. This issue …",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:31Z",
+      "cves": [
+        "CVE-2026-76163"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.20.24-1ubuntu3.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.20.24-1ubuntu0.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-76825",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RestrictedPython is a tool that helps define a subset of the Python language for accepting program input in a trusted environment. Prior to 8.4, RestrictedPython could allow a sandbox escape when a custom import policy …",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-76825"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: restrictedpython"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77119",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A validly signed NSEC3 from an unrelated sibling zone may be accepted as an insecurity proof, downgrading a secure delegation and letting a forged unsigned answer through. This issue affects BIND 9 versions 9.11.0 throu…",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77119"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77403",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, Connection.openTune in connection.go accepts a server-advertised FrameMax below the AMQP frameMinSize value of 4096 bytes because the connection negotiatio…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77403"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77404",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, URI.String in uri.go concatenates CertFile, KeyFile, CACertFile, and ServerName values directly into an AMQPS query string instead of encoding them as URL …",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77404"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77405",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, tlsConfigFromURI in uri.go creates tls.Config values without setting MinVersion to tls.VersionTLS12. Builds using a Go runtime whose default permits TLS 1.…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77405"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77406",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, Channel.Qos in channel.go accepts negative prefetchCount and prefetchSize integers and casts them directly to uint16 and uint32 fields in the basic.qos met…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77406"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77407",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, PlainAuth values defined in auth.go retain passwords as exported plaintext fields in Connection.Config.SASL after a successful PLAIN authentication handsha…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77407"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, the writeShortstr function in write.go casts the byte length of AMQP shortstr property values to uint8 without first rejecting values longer than 255 bytes…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, Channel.dispatch in channel.go, confirms.confirm in confirms.go, and Connection.dispatch0 in connection.go synchronously send publisher confirmations, flow…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, Channel.recvContent in channel.go preallocates the message body slice with the uint64 ch.header.Size value supplied by an AMQP content header without cappi…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77411",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, readLongstr in read.go returns an empty string and a nil error when a declared AMQP longstr length exceeds 0x7FFFFFFF instead of returning ErrSyntax. The f…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77411"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77412",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "RabbitMQ amqp091-go is a Go AMQP 0.9.1 client. Prior to 1.13.0, readField in read.go reads the length of an AMQP byte-array field with type tag x into a signed int32 and passes the value directly to make when allocating…",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:32Z",
+      "cves": [
+        "CVE-2026-77412"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-rabbitmq-amqp091-go"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-80274",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "If a BIND resolver sends a query for a DNSSEC-signed authoritative zone, and the authoritative server replies with a valid wildcard answer and signed NSEC3 proof, followed by an unsigned NSEC at the same owner name, it …",
+      "url": "https://ubuntu.com/security/notices/USN-8929-1",
+      "released": "2026-09-16T15:17:00Z",
+      "updated": "2026-11-24T10:37:35Z",
+      "cves": [
+        "CVE-2026-80274"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: bind9",
+        "Ubuntu: bind9-libs",
+        "Ubuntu: isc-dhcp"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in bind9 1:9.9.5.dfsg-3ubuntu0.19+esm15",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.10.3.dfsg.P4-8ubuntu1.19+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in bind9 1:9.11.3+dfsg-1ubuntu1.19+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "AZL-103119",
@@ -13687,6 +14260,44 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:68309",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:68309",
+      "released": "2026-09-16T16:01:47Z",
+      "updated": "2026-12-18T05:10:40Z",
+      "cves": [
+        "CVE-2026-3276",
+        "CVE-2026-7210",
+        "CVE-2026-8328",
+        "CVE-2026-9669",
+        "CVE-2026-12003",
+        "CVE-2026-82049"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:68309"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Applications processing untrusted BZ2 compressed data should avoid reusing `bz2.BZ2Decompressor` objects after a decompression error. Instead, a new `bz2.BZ2De…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "UBUNTU-CVE-2026-19607",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -15379,6 +15990,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-75516",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The RabbitMQ Java client library allows Java and JVM-based applications to connect to and interact with RabbitMQ nodes. Prior to 5.34.0, AMQConnection.start() applies Math.min(maxInboundMessageBodySize, frameMax) after …",
+      "released": "2026-09-16T19:17:00Z",
+      "updated": "2026-11-24T10:37:31Z",
+      "cves": [
+        "CVE-2026-75516"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rabbitmq-java-client"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "AZL-120660",
