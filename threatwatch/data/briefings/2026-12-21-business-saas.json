@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "business-saas",
+  "watchName": "Business applications & SaaS",
+  "priority": "EMERGENCY",
+  "title": "KEV-listed SAP NetWeaver SAML bypass CVE-2026-120017: new 'exploit' reference is a defensive lab, not attack code - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public exploit reference for exploited SAP NetWeaver AS ABAP SAML 2.0 authentication bypass CVE-2026-120017 (CVSS 10.0, KEV since 2026-12-16, due 2026-12-19). The repository is described as a defensive eBPF shield lab, not an exploit; the emergency stands because of KEV, not this signal.",
+  "summary": "CVE-2026-120017 lets an unauthenticated attacker bypass SAML assertion checks and impersonate any user, including privileged accounts, on SAP NetWeaver AS ABAP (AEGIS record lastModified 2026-12-17). CISA's KEV due date (2026-12-19) has passed. The new GitHub repository (helixml/sap-saml-ebpf-shield, updated 2026-12-20) describes itself as an 'observation, containment and telemetry' lab, so it is a mitigation aid rather than published attack code. The AEGIS 2026-12-17 briefing covers SAP Note 3849308 and Onapsis's report of automated forged-SAML logons.",
+  "changes": [
+    "2026-12-21 12:07 UTC: AEGIS 'public exploit available' event; the only reference is a defensive eBPF lab repository updated 2026-12-20 (AEGIS pocs data).",
+    "2026-12-19: CISA KEV due date passed (AEGIS KEV data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-120017, CVSS 3.1 10.0 AV:N/AC:L/PR:N/UI:N/S:C (SAP CNA; AEGIS lastModified 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, on systems with SAML 2.0 configured."
+    ],
+    [
+      "Potential impact",
+      "Impersonation of any user including privileged accounts; full system compromise (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited per CISA KEV; Onapsis reported automated attacks (AEGIS 2026-12-17 briefing; not re-read)."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by KEV listing; scale and victims not published."
+    ],
+    [
+      "Public PoC / exploit",
+      "No public attack code identified; the flagged repository is described as a defensive lab."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-16, due 2026-12-19 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01303, 72.1st percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "SAP Note 3849308 per the 2026-12-17 briefing (Onapsis, secondary). Fixed support-package levels not stated in sources read by this run. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "SAP NetWeaver AS ABAP / ABAP Platform with SAML 2.0 single sign-on",
+      "Unauthenticated takeover of privileged SAP accounts and business data (CVE description)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm SAP Note 3849308 is implemented on every SAML-enabled ABAP system; KEV due date has passed.",
+      "Immediately (KEV due 2026-12-19)"
+    ],
+    [
+      "P1",
+      "Review security audit logs for SAML logons as SAP*, DDIC or other privileged users since early December.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Limit internet exposure of SAP ABAP SAML endpoints.",
+      "Within 1 week (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SAP Note 3849308 not readable (login)."
+    ],
+    [
+      "Release date",
+      "SAP Security Patch Day, November 2026."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reporting found by this run."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-16."
+    ],
+    [
+      "Next scheduled vendor release",
+      "SAP Security Patch Day, second Tuesday of January 2027 (SAP's usual schedule; not confirmed by this run)."
+    ]
+  ],
+  "limitations": "SAP, Onapsis, CISA and GitHub pages could not be opened in this unattended run; facts on the note number and attack reporting come from the AEGIS 2026-12-17 briefing. The repository's nature comes from its description in AEGIS data.",
+  "judgment": "Confirmed: CVE-2026-120017 is on CISA KEV with a passed due date. The new 'exploit' signal is a defensive lab and does not raise risk by itself. Unpatched SAML-enabled ABAP systems remain an emergency.",
+  "sources": [
+    {
+      "title": "SAP Security Patch Day / Note 3849308 (login required; not opened by this run)",
+      "url": "https://url.sap/sapsecuritypatchday"
+    },
+    {
+      "title": "Onapsis: CVE-2026-120017 SAML 2.0 auth bypass in SAP NetWeaver AS ABAP (not opened by this run; read by AEGIS 2026-12-17 briefing)",
+      "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+    },
+    {
+      "title": "CISA: Adds 22 known exploited vulnerabilities to catalog, 2026-12-16 (not opened by this run)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "GitHub: helixml sap-saml-ebpf-shield (not opened; defensive lab per description)",
+      "url": "https://github.com/helixml/sap-saml-ebpf-shield"
+    },
+    {
+      "title": "AEGIS briefing 2026-12-17 business-saas (prior AEGIS briefing)",
+      "url": "https://aegisdefensecyber.com/threatwatch/data/briefings/2026-12-17-business-saas.json"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-120017 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-120017"
+    }
+  ],
+  "alertIds": [
+    "f5de0a0ec9d9"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

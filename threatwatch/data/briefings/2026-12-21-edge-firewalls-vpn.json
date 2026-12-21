@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "SonicWall SMA 1000 CVE-2026-152654: analysis repository flagged as PoC; vendor still reports suspected, unconfirmed exploitation - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public exploit reference for SonicWall SMA 1000 management API authentication bypass CVE-2026-152654 (CVSS 9.8); the repository describes itself as analysis and detection. SonicWall says it is aware of suspected exploitation but customer impact remains unconfirmed; fix is 12.4.3-04052. Not on CISA KEV.",
+  "summary": "SonicWall's product notice (SNWLID-2026-0024, published and last updated 2026-12-17) lists SMA 1000 (6210, 7210, 8200v and all hypervisors) on 12.4.3-03670 and older as affected, 12.4.3-04052 as fixed, and 12.5.0 as not affected. It states: 'suspected exploitation of this vulnerability; however, any exploitation of affecting customers remains unconfirmed.' The GitHub repository 0x45dd/CVE-2026-152654 (updated 2026-12-19) is described as analysis and detection. An unauthenticated attacker who can reach the management interface can read and change the configuration, and may take over the appliance where SSH is reachable (CVE record).",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS 'public exploit available' event for CVE-2026-152654; reference is an analysis and detection repository updated 2026-12-19 (AEGIS pocs data).",
+    "2026-12-20: AEGIS record lastModified; EPSS 0.01925 (81.1st percentile, AEGIS EPSS 2026-12-20)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-152654, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (AEGIS record lastModified 2026-12-20; SonicWall rates 9.8 Critical)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via the management console REST API."
+    ],
+    [
+      "Potential impact",
+      "Read and change appliance configuration; possible appliance takeover where SSH is reachable (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "SonicWall: aware of 'suspected exploitation' (product notice); The Hacker News and BleepingComputer quote 'suspected exploitation attempts'."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed: SonicWall says exploitation affecting customers 'remains unconfirmed'."
+    ],
+    [
+      "Public PoC / exploit",
+      "One analysis and detection repository (unvetted, not reviewed); no weaponised exploit identified."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01925, 81.1st percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "12.4.3-04052 (platform-hotfix) and higher; 12.5.0 not affected (SonicWall). Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "SonicWall SMA 1000 (6210, 7210, 8200v, hypervisors) on 12.4.3-03670 and older",
+      "Unauthenticated takeover of the remote-access gateway and its configuration (SonicWall notice)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade SMA 1000 to 12.4.3-04052 or later, or 12.5.0.",
+      "Within 72 hours (recommended target; not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Block internet access to the SMA management interface and SSH.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Review appliance configuration and admin accounts for unexpected changes since 2026-12-01.",
+      "Within 1 week (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SNWLID-2026-0024 published and last updated 2026-12-17."
+    ],
+    [
+      "Release date",
+      "Fix 12.4.3-04052 available by 2026-12-17."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Suspected, unconfirmed exploitation (SonicWall)."
+    ],
+    [
+      "KEV additions",
+      "Not listed; watch for addition."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The SonicWall PSIRT page and the GitHub repository could not be opened; the SonicWall product notice was read from a stored copy retrieved 2026-12-20. Repository nature comes from its AEGIS description.",
+  "judgment": "Confirmed: critical unauthenticated auth bypass with a vendor fix (12.4.3-04052). Reported by SonicWall: suspected exploitation, unconfirmed for customers. The new 'PoC' signal is an analysis repository and does not change the risk; patching and removing management exposure remain urgent.",
+  "sources": [
+    {
+      "title": "SonicWall product notice: SMA 1000 Series 12.4.3 firmware affected (SNWLID-2026-0024, 2026-12-17)",
+      "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE"
+    },
+    {
+      "title": "The Hacker News: SonicWall warns of suspected exploitation (2026-12-18, secondary)",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    },
+    {
+      "title": "BleepingComputer: SonicWall warns of critical SMA1000 flaw targeted in attacks (2026-12-18, secondary)",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+    },
+    {
+      "title": "GitHub: 0x45dd CVE-2026-152654 analysis and detection (not opened; unvetted)",
+      "url": "https://github.com/0x45dd/CVE-2026-152654"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-152654 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-152654"
+    }
+  ],
+  "alertIds": [
+    "55d65186d425"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "EMERGENCY",
+  "title": "KEV-listed PingAM CVE-2026-133146: new reference is a detection-only scanner; KEV due date passed - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public exploit reference for PingAM self-service registration flaw CVE-2026-133146 (CVSS 4.0 9.5, on CISA KEV since 2026-12-17, due 2026-12-20). The repository describes itself as detection-only triage, not an exploit; the emergency stands because of KEV.",
+  "summary": "CVE-2026-133146 affects default, unhardened self-hosted PingAM (including PingIDM-managed and ForgeOps deployments) that expose self-service registration in the top-level realm: an attacker can register a username colliding with a reserved identity to gain elevated access (AEGIS record lastModified 2026-12-18). The flagged repository foxcornlab/pingam-scanner (updated 2026-12-20) grades version and top-level-realm preconditions and is described as detection-only. The KEV due date passed on 2026-12-20. See the AEGIS 2026-12-18 briefing for prior detail.",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS 'public exploit available' event; reference is a detection-only scanner (AEGIS pocs data).",
+    "2026-12-20: CISA KEV due date passed (AEGIS KEV data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-133146, CVSS 4.0 9.5 AV:N/AC:L/AT:P/PR:N/UI:N (Ping Identity CNA; AEGIS lastModified 2026-12-18)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, where self-service registration is exposed in the top-level realm."
+    ],
+    [
+      "Potential impact",
+      "Privilege escalation via a reserved-identity collision (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited per CISA KEV (AEGIS KEV data)."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by KEV; scale not published."
+    ],
+    [
+      "Public PoC / exploit",
+      "No public attack code identified; the flagged repository is described as detection-only."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-17, due 2026-12-20 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.02714, 86.8th percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed versions not stated in sources read (Ping advisory SECADV202609 requires login). Priority: emergency; harden registration now."
+    ]
+  ],
+  "affected": [
+    [
+      "Self-hosted PingAM, PingIDM-managed and ForgeOps deployments with top-level-realm self-service registration",
+      "Attacker-created accounts with elevated identity privileges (CVE description)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Disable or move self-service registration out of the top-level realm; apply Ping's SECADV202609 guidance.",
+      "Immediately (KEV due 2026-12-20)"
+    ],
+    [
+      "P1",
+      "Review identities registered since November for collisions with reserved or admin names.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SECADV202609 not readable (login)."
+    ],
+    [
+      "Release date",
+      "Not stated in sources read."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "No new reporting found by this run."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-17."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Ping Identity's advisory requires login and CISA and GitHub pages could not be opened in this unattended run. Repository nature comes from its AEGIS description.",
+  "judgment": "Confirmed: CVE-2026-133146 is on CISA KEV with a passed due date. The new signal is a detection tool, not an exploit, and does not by itself raise risk. Exposed self-service registration remains an emergency.",
+  "sources": [
+    {
+      "title": "Ping Identity SECADV202609 (login required; not opened by this run)",
+      "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
+      "title": "CISA: Adds three known exploited vulnerabilities to catalog, 2026-12-17 (not opened by this run)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "GitHub: foxcornlab pingam-scanner (not opened; detection-only per description)",
+      "url": "https://github.com/foxcornlab/pingam-scanner"
+    },
+    {
+      "title": "AEGIS briefing 2026-12-18 identity-federation (prior AEGIS briefing)",
+      "url": "https://aegisdefensecyber.com/threatwatch/data/briefings/2026-12-18-identity-federation.json"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-133146 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133146"
+    }
+  ],
+  "alertIds": [
+    "f69ae30fa429"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

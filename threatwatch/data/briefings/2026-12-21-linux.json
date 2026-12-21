@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "LXD CVE-2026-34178 and CVE-2026-34179 flagged with public exploit references; reference is Canonical's own advisory - Threat Intelligence Update",
+  "headline": "AEGIS flagged 'public exploit code' for Canonical LXD CVE-2026-34178 (crafted backup import bypasses project restrictions, host compromise) and CVE-2026-34179 (restricted certificate user to cluster admin), both CVSS 9.1 from April 2026. The only reference behind the alert is Canonical's own GitHub security advisory, not a standalone exploit. Neither is reported exploited or on CISA KEV.",
+  "summary": "Both flaws need an authenticated attacker with elevated rights (CVSS PR:H): CVE-2026-34178 needs instance-creation permission in a restricted project and lets a crafted backup archive set security.privileged=true or raw.lxc, giving full host compromise; CVE-2026-34179 lets a restricted TLS certificate user change its own certificate type and become cluster admin (AEGIS CVE records, lastModified 2026-10-26). The CVE text says LXD before 6.8 is affected and the NVD-tagged exploit reference is the vendor GHSA, so this alert reflects a reference tag, not new attack code. Risk is limited to multi-tenant LXD deployments that rely on project restrictions or restricted certificates.",
+  "changes": [
+    "2026-12-21 12:07 UTC: AEGIS 'public exploit available' events for CVE-2026-34178 and CVE-2026-34179; the reference is Canonical's GHSA advisory tagged as an exploit reference in NVD (AEGIS record pocs.nvdTagged).",
+    "2026-12-20 (AEGIS EPSS date): CVE-2026-34178 EPSS 0.00483 (43.2nd percentile); CVE-2026-34179 0.00306 (24.8th percentile)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-34178 (CWE-20) and CVE-2026-34179, both CVSS 3.1 9.1 AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H (Canonical CNA; AEGIS records lastModified 2026-10-26). Ubuntu rates CVE-2026-34178 priority Medium."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, but authenticated with high privileges: instance-creation rights in a restricted project (34178) or a restricted TLS client certificate (34179)."
+    ],
+    [
+      "Potential impact",
+      "Escape from project restrictions to full host compromise (34178); escalation to LXD cluster admin (34179) (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported by sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed; no reports."
+    ],
+    [
+      "Public PoC / exploit",
+      "The AEGIS exploit reference is Canonical's own advisory (NVD-tagged), not a standalone exploit; the GitLab advisory summarises the technique (clean index.yaml, privileged backup.yaml). No independent PoC repository is recorded by AEGIS."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-34178 0.00483 (43.2nd percentile); CVE-2026-34179 0.00306 (24.8th percentile) (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE text: LXD before 6.8 affected (AEGIS ranges: 4.12-5.0.6, 5.21.0-5.21.4, 6.0-6.7). Fixed releases on the 5.0 and 5.21 LTS tracks were not confirmed by this run: not stated in sources read. Ubuntu lists Incus packages in 24.04, 26.04 and 26.10 as vulnerable. Priority: elevated for multi-tenant hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "Multi-tenant LXD hosts and clusters using restricted projects or restricted TLS certificates",
+      "A tenant or delegated user gaining root on the host or cluster-admin control (CVE descriptions)."
+    ],
+    [
+      "Incus on Ubuntu 24.04, 26.04, 26.10 (CVE-2026-34178)",
+      "Same backup-import restriction bypass; Ubuntu lists these packages as vulnerable (Ubuntu CVE page)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade LXD to 6.8 or later where possible; for 5.0/5.21 LTS, check Canonical's GHSA for the fixed point release before relying on an update.",
+      "Within 2 weeks (recommended target)"
+    ],
+    [
+      "P2",
+      "Until patched, restrict backup import and certificate management to trusted administrators in restricted projects.",
+      "Within 1 week (recommended target)"
+    ],
+    [
+      "P3",
+      "Review LXD audit logs for unexpected backup imports and certificate type changes.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-q96j-3fmm-7fv4 and GHSA-c3h3-89qf-jqm5 not read by this run."
+    ],
+    [
+      "Release date",
+      "CVEs published 2026-04-09."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "Confirm fixed 5.0.x and 5.21.x releases."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "GitHub advisory and pull-request pages could not be fetched (fetch permission not granted in this unattended run), so fixed versions per LTS track are unverified; CVE-2026-34179's Ubuntu page was also not read. The 6.8 boundary comes from the CVE description. AEGIS's 'public exploit' label rests on an NVD exploit tag on the vendor advisory.",
+  "judgment": "Confirmed: two CVSS 9.1 LXD privilege flaws exist and LXD before 6.8 is affected per the CVE text. Not confirmed: any standalone exploit, attempts or compromise; the alert's exploit reference is the vendor advisory itself. Treat as a scheduled patch for multi-tenant LXD, not an emergency.",
+  "sources": [
+    {
+      "title": "Canonical LXD GHSA-q96j-3fmm-7fv4, CVE-2026-34178 (not opened by this run; fetch not permitted; listed for reference)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-q96j-3fmm-7fv4"
+    },
+    {
+      "title": "Canonical LXD GHSA-c3h3-89qf-jqm5, CVE-2026-34179 (not opened by this run; listed for reference)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-c3h3-89qf-jqm5"
+    },
+    {
+      "title": "Ubuntu security: CVE-2026-34178 (updated 2026-04-24)",
+      "url": "https://ubuntu.com/security/CVE-2026-34178"
+    },
+    {
+      "title": "GitLab Advisory Database: CVE-2026-34178 LXD crafted backup project restriction bypass (secondary)",
+      "url": "https://advisories.gitlab.com/golang/github.com/canonical/lxd/CVE-2026-34178/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-34178 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-34178"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-34179 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-34179"
+    }
+  ],
+  "alertIds": [
+    "ebe288217570",
+    "e9d3532eec6c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ELEVATED",
+  "title": "Public PoC reference for MariaDB JSON_SCHEMA_VALID CVE-2026-32710 (CVSS 9.9) flagged - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public PoC for MariaDB CVE-2026-32710, a heap overflow in JSON_SCHEMA_VALID() that an authenticated user can use to crash the server and, under lab-only conditions, possibly run code. It is fixed in 11.4.10, 11.8.6 and 12.2.2 and is not reported exploited or on CISA KEV.",
+  "summary": "The CVE record (AEGIS, lastModified 2026-06-17) says an authenticated user can crash MariaDB 11.4 before 11.4.10 and 11.8 before 11.8.6, and that turning the crash into code execution needs tight memory-layout control 'generally only attainable in a lab environment'. The listed GitHub repository (dinosn, updated 2026-05-06) describes a heap OOB write to persistent privilege escalation, 'lab-assisted'. heise reports no ongoing attacks. Main risk: denial of service by any database account holder on unpatched 11.4/11.8/12.x servers.",
+  "changes": [
+    "2026-12-21 12:07 UTC: AEGIS 'public exploit available' event for CVE-2026-32710 (repository last updated 2026-05-06, AEGIS pocs data).",
+    "AEGIS EPSS 2026-12-20: 0.00978 (63.9th percentile)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-32710, CVSS 3.1 9.9 AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H (NVD; AEGIS lastModified 2026-06-17). Ubuntu shows the CNA vector with AC:H."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; any authenticated database user who can call JSON_SCHEMA_VALID()."
+    ],
+    [
+      "Potential impact",
+      "Server crash (DoS); code execution only under tightly controlled memory conditions (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported ('no reports of ongoing attacks', heise)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub repository claiming lab-assisted privilege escalation (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00978, 63.9th percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "MariaDB 11.4.10, 11.8.6, 12.2.2 (CVE text via Ubuntu; heise). Ubuntu packages listed as needs evaluation. Priority: elevated where untrusted users have SQL accounts."
+    ]
+  ],
+  "affected": [
+    [
+      "MariaDB 11.4, 11.8 and 12.x servers with shared or application accounts",
+      "Database outage from a crafted query by any authenticated user (CVE description)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade MariaDB 11.4 to 11.4.10+, 11.8 to 11.8.6+, 12.x to 12.2.2+.",
+      "Within 2 weeks (recommended target)"
+    ],
+    [
+      "P3",
+      "Review which accounts can run arbitrary SQL; restrict untrusted access.",
+      "Within 30 days (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-4rj5-2227-9wgc not read by this run."
+    ],
+    [
+      "Release date",
+      "Fixes released by March 2026 (CVE published 2026-03-20)."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "MariaDB's GitHub advisory, Jira issue MDEV-38356 and the PoC repository could not be opened in this unattended run; fixed versions come from the CVE text on Ubuntu's page and heise. heise article date not shown.",
+  "judgment": "Confirmed: the flaw and its fixed releases (11.4.10, 11.8.6, 12.2.2). Not confirmed: exploitation; the PoC is described as lab-assisted. Patch on the normal cycle, faster on servers shared with untrusted users.",
+  "sources": [
+    {
+      "title": "MariaDB GHSA-4rj5-2227-9wgc (not opened by this run; listed for reference)",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-4rj5-2227-9wgc"
+    },
+    {
+      "title": "Ubuntu security: CVE-2026-32710 (updated 2026-04-02)",
+      "url": "https://ubuntu.com/security/CVE-2026-32710"
+    },
+    {
+      "title": "heise: MariaDB database vulnerable (secondary)",
+      "url": "https://heise.de/-11224282"
+    },
+    {
+      "title": "GitHub: dinosn CVE-2026-32710 (not opened; unvetted)",
+      "url": "https://github.com/dinosn/CVE-2026-32710"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-32710 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-32710"
+    }
+  ],
+  "alertIds": [
+    "a7823d805251"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

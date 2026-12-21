@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ELEVATED",
+  "title": "Docker Engine AuthZ plugin bypass CVE-2026-34040 enters EPSS top 4% - Threat Intelligence Update",
+  "headline": "EPSS for Docker Engine CVE-2026-34040 (authorization-plugin bypass via oversized request bodies, fixed in 29.3.1, April 2026) rose to 0.11031 (96.1st percentile). A public PoC repository exists; it is not reported exploited or on CISA KEV, and only matters where AuthZ plugins are used.",
+  "summary": "The Hacker News (2026-04-07) reports that a padded request over 1MB is forwarded to an AuthZ plugin without its body, so the plugin can approve, for example, a privileged container with host filesystem access; it stems from an incomplete fix for CVE-2024-41110. Fixed in Docker Engine 29.3.1 (CVE text; GitLab advisory). Deployments without AuthZ plugins are not exposed by this flaw. AEGIS lists one PoC repository (updated 2026-06-07, unvetted).",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS EPSS event, EPSS 11.0% (top 4%) (AEGIS alerts).",
+    "AEGIS EPSS 2026-12-20: 0.11031, 96.1st percentile."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-34040, CVSS 3.1 7.8 AV:L/AC:L/PR:L (NVD; AEGIS lastModified 2026-06-17). GitLab shows 8.8 with S:C."
+    ],
+    [
+      "Attack vector / authentication",
+      "Requires access to the Docker API as a user whose requests an AuthZ plugin is meant to restrict."
+    ],
+    [
+      "Potential impact",
+      "Bypass of AuthZ policy, e.g. creating privileged containers with host access (The Hacker News)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub repository (unvetted, not reviewed); researchers describe the attack as a single padded HTTP request (The Hacker News)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.11031, 96.1st percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "Docker Engine 29.3.1 and later (CVE text; GitLab advisory). Priority: elevated where AuthZ plugins enforce policy."
+    ]
+  ],
+  "affected": [
+    [
+      "Docker Engine hosts using authorization plugins (e.g. multi-user CI runners, shared build hosts)",
+      "Users escaping AuthZ policy to gain host-level control (The Hacker News)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Docker Engine to 29.3.1 or later on hosts that use AuthZ plugins.",
+      "Within 2 weeks (recommended target)"
+    ],
+    [
+      "P3",
+      "Do not rely on AuthZ plugins as the only boundary for Docker API access.",
+      "Next review (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-x744-4wpc-v9h2 not read by this run."
+    ],
+    [
+      "Release date",
+      "29.3.1 released by 2026-03-31."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Moby's GitHub advisory and the PoC repository could not be opened in this unattended run; details come from The Hacker News and the GitLab advisory database. EPSS is a probability, not evidence of exploitation.",
+  "judgment": "Confirmed: AuthZ bypass fixed in Docker Engine 29.3.1. Not confirmed: exploitation. The EPSS rise warrants checking hosts that use AuthZ plugins; others are not exposed by this flaw.",
+  "sources": [
+    {
+      "title": "Moby GHSA-x744-4wpc-v9h2 (not opened by this run; listed for reference)",
+      "url": "https://github.com/moby/moby/security/advisories/GHSA-x744-4wpc-v9h2"
+    },
+    {
+      "title": "The Hacker News: Docker CVE-2026-34040 lets attackers bypass authorization (2026-04-07, secondary)",
+      "url": "https://thehackernews.com/2026/04/docker-cve-2026-34040-lets-attackers.html"
+    },
+    {
+      "title": "GitLab Advisory Database: CVE-2026-34040 (secondary)",
+      "url": "https://advisories.gitlab.com/golang/github.com/docker/docker/CVE-2026-34040/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-34040 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-34040"
+    }
+  ],
+  "alertIds": [
+    "7455b624e077"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

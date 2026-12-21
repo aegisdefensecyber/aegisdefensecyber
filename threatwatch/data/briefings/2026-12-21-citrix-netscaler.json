@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "HIGH",
+  "title": "KEV-listed NetScaler CVE-2026-8452 enters EPSS top 10% as new exploit tooling appears - Threat Intelligence Update",
+  "headline": "EPSS for NetScaler ADC/Gateway memory overflow CVE-2026-8452 (exploited, on CISA KEV since 2026-08-26) rose to 0.03579 (90th percentile), and AEGIS lists a new GitHub exploit tool for it dated 2026-12-20. Fixed builds 14.1-72.61, 13.1-63.18 and FIPS/NDcPP 13.1.37.272 have been available since 2026-06-30.",
+  "summary": "CVE-2026-8452 affects NetScaler ADC and Gateway configured as Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server (Citrix CTX696604, CVSS 4.0 8.8). Citrix's bulletin (last revised 2026-07-20) makes no exploitation statement; CISA added it to KEV on 2026-08-26 after third parties reported attacks following watchTowr's 2026-08-14 write-up and PoC (Help Net Security). AEGIS lists five public repositories, including watchTowr's and a new 'CitrixBleed exploit tool' (updated 2026-12-20, unvetted). No new campaign reporting was found.",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS EPSS event, CVE-2026-8452 EPSS 3.6% (top 10%) (AEGIS alerts).",
+    "2026-12-20: GitHub repository maxprog-svg/CitrixBleedCVE-2026-8452-2025-5777 updated (AEGIS pocs data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-8452, CVSS 4.0 8.8 (Citrix CTX696604; AEGIS lastModified 2026-08-27)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, against Gateway or AAA virtual servers."
+    ],
+    [
+      "Potential impact",
+      "Memory overflow leading to unpredictable behaviour and DoS (Citrix); watchTowr's repository is titled PreAuth RCE (secondary, unvetted)."
+    ],
+    [
+      "Exploitation attempts",
+      "Reported by third parties since August 2026 (Help Net Security)."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by CISA KEV; Citrix's bulletin has not stated exploitation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: watchTowr (2026-08-14), BishopFox detection check, fingerprinting tool, and a new exploit tool (2026-12-20); unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-08-26, due 2026-08-29 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.03579, 90.0th percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "14.1-72.61+, 13.1-63.18+, 14.1-FIPS 14.1-72.61, 13.1-FIPS/NDcPP 13.1.37.272 (Citrix). Priority: high; overdue if unpatched."
+    ]
+  ],
+  "affected": [
+    [
+      "NetScaler ADC and Gateway configured as Gateway or AAA virtual server",
+      "Outage or compromise of remote-access gateways (Citrix CTX696604; KEV)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm all NetScaler appliances run fixed builds per CTX696604; KEV due date has passed.",
+      "Immediately (KEV due 2026-08-29)"
+    ],
+    [
+      "P2",
+      "Review gateway logs for crashes and anomalous pre-auth requests since August 2026.",
+      "Within 1 week (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CTX696604 last revised 2026-07-20."
+    ],
+    [
+      "Release date",
+      "Fixed builds released 2026-06-30."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "New public exploit tool; no new campaign reports found."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-08-26."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Citrix bulletin read from a stored copy retrieved 2026-12-21; the GitHub repositories were not opened, so their claims come from AEGIS descriptions. EPSS is a probability, not evidence of exploitation.",
+  "judgment": "Confirmed: the flaw is on CISA KEV and fixed builds exist since June 2026. New: higher EPSS and another public exploit tool, which raise the cost of any remaining unpatched appliance. Citrix itself has not stated exploitation.",
+  "sources": [
+    {
+      "title": "Citrix CTX696604: NetScaler ADC and NetScaler Gateway security bulletin (last revised 2026-07-20)",
+      "url": "https://support.citrix.com/external/article/CTX696604/netscaler-adc-and-netscaler-gateway-secu.html"
+    },
+    {
+      "title": "Help Net Security: Previously patched NetScaler flaw exploited in the wild (2026-08-27, secondary)",
+      "url": "https://www.helpnetsecurity.com/2026/08/27/netscaler-adc-gateway-cve-2026-8452/"
+    },
+    {
+      "title": "GitHub: watchTowr CVE-2026-8452 (not opened; unvetted)",
+      "url": "https://github.com/watchtowrlabs/watchTowr-vs-Citrix-Netscaler-PreAuth-RCE-CVE-2026-8452"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8452 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8452"
+    }
+  ],
+  "alertIds": [
+    "4b4b064aa3b2"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

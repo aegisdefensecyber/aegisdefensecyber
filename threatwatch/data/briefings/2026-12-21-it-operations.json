@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "it-operations",
+  "watchName": "IT operations & observability",
+  "priority": "ELEVATED",
+  "title": "Zabbix API blind SQL injection CVE-2026-23921 enters EPSS top 7%; public PoC exists - Threat Intelligence Update",
+  "headline": "EPSS for Zabbix CVE-2026-23921 (blind SQL injection via the API sortfield parameter, CVSS 4.0 8.7, fixed March 2026 in 7.0.22, 7.2.15 and 7.4.6) rose to 0.04921 (92.5th percentile). A public PoC repository exists; the flaw is not reported exploited or on CISA KEV.",
+  "summary": "Zabbix ZBX-27640 says a low-privilege user with API access can run arbitrary SQL selects through sortfield and exfiltrate data with time-based techniques, potentially leading to session ID disclosure and administrator takeover. Affected: 7.0.0-7.0.21, 7.2.0-7.2.14, 7.4.0-7.4.5; fixed in 7.0.22, 7.2.15, 7.4.6. Zabbix makes no exploitation statement. AEGIS lists a PoC repository (qucklecrabik, updated 2026-09-22) and two analysis repositories. Tenable's scanner plugin also names 6.0.44 for the 6.0 branch, which ZBX-27640 does not list.",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS EPSS event, EPSS 4.9% (top 7%) (AEGIS alerts).",
+    "AEGIS EPSS 2026-12-20: 0.04921, 92.5th percentile."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-23921, CVSS 4.0 8.7 AV:N/AC:L/AT:N/PR:L/UI:N (Zabbix ZBX-27640; AEGIS record)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; needs a Zabbix account with API access."
+    ],
+    [
+      "Potential impact",
+      "Database read, session ID disclosure, administrator account takeover (Zabbix)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: one PoC repository and two analysis repositories (unvetted, not reviewed); Tenable marks 'Exploits are available'."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.04921, 92.5th percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "7.0.22, 7.2.15, 7.4.6 (Zabbix). 6.0 branch: not stated by the vendor in ZBX-27640. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Zabbix servers/frontends 7.0, 7.2, 7.4 with non-admin API users",
+      "Monitoring-platform takeover, which often holds credentials and remote-command access across the estate (Zabbix ZBX-27640)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Zabbix to 7.0.22, 7.2.15 or 7.4.6 or later.",
+      "Within 2 weeks (recommended target)"
+    ],
+    [
+      "P2",
+      "Review which users have API access; remove it where not needed.",
+      "Within 1 week (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "ZBX-27640 resolved 2026-03-24, updated 2026-04-09."
+    ],
+    [
+      "Release date",
+      "Fixes released March 2026."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "Clarify 6.0 branch status."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "ZBX-27640 was read from a stored copy retrieved 2026-10-27. PoC repositories were not opened. The 6.0.44 reference comes from a Tenable scanner plugin whose title and description disagree. EPSS is a probability, not evidence of exploitation.",
+  "judgment": "Confirmed: authenticated blind SQL injection with vendor fixes since March 2026 and a public PoC. Not confirmed: exploitation. Rising EPSS makes lagging Zabbix 7.x installs worth patching soon.",
+  "sources": [
+    {
+      "title": "Zabbix ZBX-27640: Blind, read-only SQL injection in Zabbix API via sortfield (CVE-2026-23921)",
+      "url": "https://support.zabbix.com/browse/ZBX-27640"
+    },
+    {
+      "title": "Tenable WAS plugin 115514: Zabbix multiple vulnerabilities (secondary)",
+      "url": "https://www.tenable.com/plugins/was/115514"
+    },
+    {
+      "title": "GitHub: qucklecrabik CVE-2026-23921 PoC (not opened; unvetted)",
+      "url": "https://github.com/qucklecrabik/CVE-2026-23921"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-23921 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-23921"
+    }
+  ],
+  "alertIds": [
+    "b98b72a8f27c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

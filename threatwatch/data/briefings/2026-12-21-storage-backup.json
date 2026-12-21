@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "storage-backup",
+  "watchName": "Storage, NAS & backup",
+  "priority": "EMERGENCY",
+  "title": "Public PoC listed for KEV-listed Acronis Backup plugin for cPanel and WHM CVE-2026-152070 - Threat Intelligence Update",
+  "headline": "A public proof-of-concept repository for the exploited Acronis Backup plugin for cPanel and WHM (Linux) privilege-escalation flaws CVE-2026-152070 and CVE-2026-152079 was listed on 2026-12-20. Both have been on CISA KEV since 2026-12-18 (due 2027-01-01); the CVE records say builds before 1.9.3.1039 are affected.",
+  "summary": "CVE-2026-152070 is a local privilege escalation through improper authorization in the plugin's system log collection (CVSS 3.0 8.8, AV:L/PR:L; AEGIS record lastModified 2026-12-20). AEGIS now lists a GitHub repository described as 'local privilege escalation PoCs' for both CVEs (updated 2026-12-20, unvetted). Exploitation was already confirmed by the KEV listing; a public PoC lowers the bar further for anyone with a low-privileged account on a shared hosting server. The AEGIS 2026-12-19 briefing covers the vendor fix and exploitation reporting.",
+  "changes": [
+    "2026-12-20: GitHub repository Christbowel/CVE-2026-152070-152079-POC updated (AEGIS pocs data).",
+    "2026-12-21 12:07 UTC: AEGIS 'public exploit available' event for CVE-2026-152070.",
+    "2026-12-20: AEGIS record lastModified; EPSS 0.00801 (58.5th percentile, AEGIS EPSS 2026-12-20), up from 0.0014 reported on 2026-12-19."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-152070, CVSS 3.0 8.8 AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H (Acronis CNA; AEGIS lastModified 2026-12-20)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; needs a low-privileged account or code execution on the cPanel/WHM host."
+    ],
+    [
+      "Potential impact",
+      "Root on shared hosting servers, with access to all hosted sites and backups."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited per CISA KEV (AEGIS KEV data); details were reported by secondary sources in the 2026-12-19 briefing."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed exploitation per KEV; no victim counts published in sources available."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: one GitHub repository of LPE PoCs for 152070 and 152079 (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-18, due 2027-01-01 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00801, 58.5th percentile (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "Build 1.9.3.1039 per the CVE record ('before build 1.9.3.1039' affected). Priority: emergency for hosting providers."
+    ]
+  ],
+  "affected": [
+    [
+      "Shared and managed hosting servers running the Acronis Backup plugin for cPanel and WHM (Linux)",
+      "Any hosting account or compromised site becoming root on a multi-tenant server (CVE record; AEGIS 2026-12-19 briefing)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every cPanel/WHM server runs plugin build 1.9.3.1039 or later as named in the CVE record.",
+      "Within 24 hours (recommended); KEV due 2027-01-01"
+    ],
+    [
+      "P1",
+      "Hunt for unexpected root activity, new SUID binaries or cron jobs, and log-collection abuse on unpatched hosts.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Limit shell access for hosting accounts.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SEC-12765 not re-read by this run."
+    ],
+    [
+      "Release date",
+      "Fix build 1.9.3.1039 (by 2026-12-17 per earlier reporting)."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "New public PoC; no new campaign reporting found."
+    ],
+    [
+      "KEV additions",
+      "Both CVEs added 2026-12-18."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Acronis advisory, CISA alert and the PoC repository could not be opened in this unattended run (fetch permission not granted); PoC description comes from AEGIS data. Fixed build comes from the CVE description in the AEGIS record.",
+  "judgment": "Confirmed: CVE-2026-152070 is on CISA KEV and the CVE record names build 1.9.3.1039 as the boundary. New: a public LPE PoC is listed (unvetted). Patch now and check hosts that lagged, because the PoC widens the pool of attackers.",
+  "sources": [
+    {
+      "title": "Acronis SEC-12765 (CVE-2026-152070) (not opened by this run; listed for reference)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+    },
+    {
+      "title": "CISA: Adds 10 known exploited vulnerabilities to catalog, 2026-12-18 (not opened by this run; listed for reference)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "GitHub: Christbowel CVE-2026-152070/152079 PoC (not opened; unvetted)",
+      "url": "https://github.com/Christbowel/CVE-2026-152070-152079-POC"
+    },
+    {
+      "title": "AEGIS briefing 2026-12-19 storage-backup (prior AEGIS briefing)",
+      "url": "https://aegisdefensecyber.com/threatwatch/data/briefings/2026-12-19-storage-backup.json"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-152070 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-152070"
+    }
+  ],
+  "alertIds": [
+    "f47497dbe230"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ELEVATED",
+  "title": "Firefox 148 JIT/Wasm flaws gain public PoC references; Chrome 145 CVE-2026-2313/2314/2315 enter EPSS top 8% - Threat Intelligence Update",
+  "headline": "AEGIS listed public PoC repositories for Firefox CVE-2026-2763, 2764, 2766 and 2796 (all fixed in Firefox 148, Feb 2026) and Chrome-on-Android CVE-2026-13934, and EPSS for Chrome CVE-2026-2313/2314/2315 (fixed in 145.0.7632.45) rose into the top 8%. None is reported exploited in the wild or on CISA KEV.",
+  "summary": "All of these are older, already-patched browser flaws. Mozilla's MFSA 2026-13 rates the four Firefox bugs high (JavaScript engine and WebAssembly JIT use-after-free/miscompilation) and fixes them in Firefox 148; ESR 140.8 fixes 2763/2764/2766 and ESR 115.33 fixes 2763/2764; CVE-2026-2796 appears in neither ESR advisory. One PoC repository describes a full CVE-2026-2796 chain to content-process code execution. Chrome 145.0.7632.45 (Feb 2026) fixed the three high-severity Chrome bugs; reporting says Google mentioned no in-the-wild exploitation. Exposure is limited to browsers that missed updates since February.",
+  "changes": [
+    "2026-12-20 15:52 UTC: AEGIS PoC events for Chrome CVE-2026-13934 and Firefox CVE-2026-2763, 2764, 2766; EPSS jump events for Chrome CVE-2026-2313, 2314, 2315 (AEGIS alerts).",
+    "2026-12-21 12:07 UTC: AEGIS PoC event for Firefox CVE-2026-2796 (AEGIS alerts). The listed repositories date from March to August 2026 (AEGIS pocs data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Firefox CVE-2026-2763/2764/2766/2796: CVSS 3.1 9.8 (CVE List CNA record per AEGIS), Mozilla impact high. Chrome CVE-2026-2313/2314/2315: CVSS 8.8, Chromium high. CVE-2026-13934: 9.6, Chromium medium (AEGIS records, 2026-12-21)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Remote, unauthenticated; victim must load a malicious page. CVE-2026-13934 also needs a compromised renderer (sandbox escape) on Chrome for Android."
+    ],
+    [
+      "Potential impact",
+      "Code execution in the browser content process (Firefox JIT/Wasm bugs); heap corruption in Chrome; sandbox escape on Android Chrome (CVE descriptions)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; Mozilla's advisory makes no in-the-wild statement and SecurityWeek reports Google made none for Chrome 145."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "GitHub repositories (unvetted, not reviewed): CVE-2026-2796 chain (Wasm type confusion to RCE), 'but with wasm' variants for 2764/2766, a 2763 PoC, and an undescribed 13934 repo (AEGIS pocs data). No public PoC recorded for 2313/2314/2315."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS, 2026-12-21). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-2315 0.09094 (95.5th percentile); 2314 0.04624 (92.1st); 2313 0.04508 (92.0th); 2796 0.01031 (65.5th); 2763/2764/2766 0.00726 (55.9th); 13934 0.0041 (37.1st) (AEGIS EPSS 2026-12-20)."
+    ],
+    [
+      "Patch availability / priority",
+      "Firefox 148, ESR 140.8, ESR 115.33 (2763/2764 only) per Mozilla; Chrome 145.0.7632.45/.46 (SecurityWeek); Chrome for Android 150.0.7871.47 for 13934 (CVE text). Priority: verify update compliance."
+    ]
+  ],
+  "affected": [
+    [
+      "Firefox, Firefox ESR and Thunderbird not updated since Feb 2026",
+      "Drive-by code execution on user endpoints from malicious web content (Mozilla MFSA 2026-13)."
+    ],
+    [
+      "Chrome desktop before 145 and Chrome for Android before 150.0.7871.47",
+      "Heap corruption and sandbox escape via crafted pages (CVE records)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm managed Firefox is at least 148 or ESR 140.8 (ESR 115 at 115.33 or later), and Chrome at least 145.0.7632.45; Chrome for Android at least 150.0.7871.47.",
+      "Within 1 week (recommended target)"
+    ],
+    [
+      "P2",
+      "Find and update or remove stale browser installs flagged by endpoint inventory.",
+      "Within 2 weeks (recommended target)"
+    ],
+    [
+      "P3",
+      "Keep browser auto-update enforced by policy.",
+      "Ongoing"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MFSA 2026-13/14/15 (2026-02-24), no revision seen."
+    ],
+    [
+      "Release date",
+      "Firefox 148 and Chrome 145 shipped Feb 2026."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "No in-the-wild reports."
+    ],
+    [
+      "KEV additions",
+      "None for these CVEs."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The PoC repositories were not opened (fetch not permitted), so their claims come from AEGIS repository descriptions. Google's Chrome release blog and the NVD page for CVE-2026-13934 were not read; Chrome details come from SecurityWeek and SecurityOnline. CVSS 9.8 for Firefox is the CNA record shown by AEGIS. EPSS is a probability, not evidence of exploitation.",
+  "judgment": "Confirmed: Mozilla fixed the Firefox flaws in Firefox 148 and ESR releases, and Chrome 145 fixed the Chrome flaws, in February 2026. Not confirmed: any exploitation; the PoC repositories are unvetted. The action is update hygiene for lagging browsers.",
+  "sources": [
+    {
+      "title": "Mozilla MFSA 2026-13: Security vulnerabilities fixed in Firefox 148 (2026-02-24)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-13/"
+    },
+    {
+      "title": "Mozilla MFSA 2026-14: Firefox ESR 115.33 (2026-02-24)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-14/"
+    },
+    {
+      "title": "Mozilla MFSA 2026-15: Firefox ESR 140.8 (2026-02-24)",
+      "url": "https://www.mozilla.org/security/advisories/mfsa2026-15/"
+    },
+    {
+      "title": "SecurityWeek: Chrome 145 patches 11 vulnerabilities (2026-02-13, secondary)",
+      "url": "https://www.securityweek.com/chrome-145-patches-11-vulnerabilities/"
+    },
+    {
+      "title": "SecurityOnline: Chrome 145 patches 3 high-severity flaws (2026-02-12, secondary)",
+      "url": "https://securityonline.info/chrome-145-patches-3-high-severity-flaws-in-css-codecs/"
+    },
+    {
+      "title": "GitHub: SneakyNachos CVE-2026-2796 PoC (not opened; unvetted)",
+      "url": "https://github.com/SneakyNachos/CVE-2026-2796-escape-wasm-by-using-wasm"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-2796 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-2796"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-2315 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-2315"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-13934 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-13934"
+    }
+  ],
+  "alertIds": [
+    "7718f0932519",
+    "a4625f25b049",
+    "720c7e49a76f",
+    "86980fedda92",
+    "4f7d8e56239d",
+    "1010243c2994",
+    "2ba7ae64d984",
+    "82b4edf5560e"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-21T12:53:00Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
