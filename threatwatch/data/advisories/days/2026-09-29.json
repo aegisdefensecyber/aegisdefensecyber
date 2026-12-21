@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-29",
-  "count": 1429,
+  "count": 1436,
   "items": [
     {
       "id": "ELA-1834-1",
@@ -1032,6 +1032,32 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-35191",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: The OpenSSL QUIC server, when configured to not preform address validation, can be forced to count incoming packets multiple times in its unvalidated credit computation, leading to a violation of the RFC …",
+      "url": "https://ubuntu.com/security/notices/USN-8847-1",
+      "released": "2026-09-29T00:00:00Z",
+      "updated": "2026-11-24T18:34:39Z",
+      "cves": [
+        "CVE-2026-35191"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "UBUNTU-CVE-2026-46675",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1063,6 +1089,84 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-54875",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: A non-constant-time optimized implementation of scalar point multiplication is used for SM2 private key operations on ARM64 and RISC-V platforms. Impact summary: An attacker able to measure the time taken…",
+      "url": "https://ubuntu.com/security/notices/USN-8847-1",
+      "released": "2026-09-29T00:00:00Z",
+      "updated": "2026-11-24T18:39:29Z",
+      "cves": [
+        "CVE-2026-54875"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-72897",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: A TLS server that calls SSL_set_SSL_CTX() to switch a connection to a different SSL_CTX part way through a handshake may access memory beyond the end of an internal array if the replacement context knows …",
+      "url": "https://ubuntu.com/security/notices/USN-8847-1",
+      "released": "2026-09-29T00:00:00Z",
+      "updated": "2026-11-24T18:44:43Z",
+      "cves": [
+        "CVE-2026-72897"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-75804",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: OpenSSL QUIC stack does not enforce connection level flow control for streams. Remote peers may send more bytes as long as they fit within the stream flow control limits. Impact summary: A malicious remot…",
+      "url": "https://ubuntu.com/security/notices/USN-8847-1",
+      "released": "2026-09-29T00:00:00Z",
+      "updated": "2026-11-24T18:46:13Z",
+      "cves": [
+        "CVE-2026-75804"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "UBUNTU-CVE-2026-84783",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -1077,6 +1181,32 @@
         "Ubuntu: nodejs"
       ],
       "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-84784",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: A malicious remote peer may flood the local QUIC stack with NEW_CONNECTION_ID frames by avoiding a limit check on how many connection IDs the remote QUIC stack can use. Impact summary: The local QUIC stac…",
+      "url": "https://ubuntu.com/security/notices/USN-8847-1",
+      "released": "2026-09-29T00:00:00Z",
+      "updated": "2026-11-24T18:47:48Z",
+      "cves": [
+        "CVE-2026-84784"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "UBUNTU-CVE-2026-88841",
@@ -30488,6 +30618,58 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-42772",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: The QUIC stream reassembly algorithm performance deteriorates progressively as packets are arriving out of order. The worst case has a quadratic complexity proportional to the number of stream frames kept…",
+      "url": "https://ubuntu.com/security/notices/USN-8861-1",
+      "released": "2026-09-29T16:17:00Z",
+      "updated": "2026-11-24T18:34:44Z",
+      "cves": [
+        "CVE-2026-42772"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-54873",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Issue summary: QUIC process may keep memory for QUIC packet buffer for much longer period than necessary. Impact summary: Remote peer can exploit this vulnerability by sending maliciously crafted packets, making the loc…",
+      "url": "https://ubuntu.com/security/notices/USN-8861-1",
+      "released": "2026-09-29T16:17:00Z",
+      "updated": "2026-11-24T18:39:29Z",
+      "cves": [
+        "CVE-2026-54873"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: edk2",
+        "Ubuntu: edk2-hwe",
+        "Ubuntu: nodejs",
+        "Ubuntu: openssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openssl 3.5.5-1ubuntu3.7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "UBUNTU-CVE-2026-97711",

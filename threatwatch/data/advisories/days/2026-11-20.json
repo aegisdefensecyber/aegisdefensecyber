@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-20",
-  "count": 6774,
+  "count": 6789,
   "items": [
     {
       "id": "ELA-1895-1",
@@ -15681,6 +15681,102 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126540",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via quadratic bigint loop in os2ip. Every INTEGER or ENUMERATED longer than four content octets reaches os2ip, which iterates over each content octet with…",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126540"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126568",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow memory exhaustion via unbounded MSG_PEEK buffer doubling in asn_recv. asn_recv peeks the socket in a loop, doubling the buffer size on each pass until a tag and length c…",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126568"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126576",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via unchecked exponent length in binary REAL decoding. Binary REAL decoding never bounds-checks the exponent length against the available content. For a m…",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126576"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126682",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via exponent-notation string in INTEGER encoding. The encoder routes any value with abs >= 2**31 to i2osp without validating that it is an integer. A stri…",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126682"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126819",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow memory exhaustion via zero-length BIT STRING content. A BIT STRING with zero content octets passes -1 to substr as the length. Perl reads a negative length as an offset …",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126819"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126956",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Convert::ASN1 versions before 0.37 for Perl allow memory exhaustion via unlimited recursion depth in constructed-form string decoding. Any constructed-form string element causes the decoder to recurse on the element's c…",
+      "released": "2026-11-20T01:17:00Z",
+      "updated": "2026-11-25T17:45:47Z",
+      "cves": [
+        "CVE-2026-126956"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libconvert-asn1-perl"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "CVE-2026-133224",
@@ -142678,6 +142774,49 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "RHSA-2026:100660",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:100660",
+      "released": "2026-11-20T08:27:56Z",
+      "updated": "2026-12-19T06:21:07Z",
+      "cves": [
+        "CVE-2024-49952",
+        "CVE-2026-64048",
+        "CVE-2026-64507",
+        "CVE-2026-64508",
+        "CVE-2026-68140",
+        "CVE-2026-72129",
+        "CVE-2026-80951"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.4)",
+        "Red Hat Enterprise Linux Real Time E4S (v.9.4)",
+        "Red Hat Enterprise Linux Real Time for NFV E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:100660"
+        },
+        {
+          "t": "1. This flaw can be mitigated by preventing the affected netfilter (nf_tables) kernel module from being loaded. For instructions on how to blacklist a kernel m…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:100655",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -143037,6 +143176,65 @@
         "Brainstorm Force Presto Player"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:100647",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:100647",
+      "released": "2026-11-20T08:34:06Z",
+      "updated": "2026-12-19T06:21:03Z",
+      "cves": [
+        "CVE-2024-57849",
+        "CVE-2025-71066",
+        "CVE-2026-43051",
+        "CVE-2026-43206",
+        "CVE-2026-52912",
+        "CVE-2026-53136",
+        "CVE-2026-53329",
+        "CVE-2026-53374",
+        "CVE-2026-63829",
+        "CVE-2026-63884",
+        "CVE-2026-63992",
+        "CVE-2026-63994",
+        "CVE-2026-64007",
+        "CVE-2026-64219",
+        "CVE-2026-68140",
+        "CVE-2026-68432",
+        "CVE-2026-68476",
+        "CVE-2026-72052",
+        "CVE-2026-72255",
+        "CVE-2026-74556",
+        "CVE-2026-74569",
+        "CVE-2026-74669",
+        "CVE-2026-80714",
+        "CVE-2026-89481",
+        "CVE-2026-97417"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS E4S (v.8.8)",
+        "Red Hat Enterprise Linux BaseOS TUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:100647"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "CVE-2026-131733",
@@ -143658,7 +143856,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:100640",
       "released": "2026-11-20T08:45:44Z",
-      "updated": "2026-12-18T11:41:32Z",
+      "updated": "2026-12-21T09:05:59Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-97031",
@@ -143681,6 +143879,48 @@
         }
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:100652",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:100652",
+      "released": "2026-11-20T08:46:01Z",
+      "updated": "2026-12-19T06:21:07Z",
+      "cves": [
+        "CVE-2026-63974",
+        "CVE-2026-68140",
+        "CVE-2026-72129",
+        "CVE-2026-74510",
+        "CVE-2026-80951"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.6)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.6)",
+        "Red Hat Enterprise Linux Real Time EUS (v.9.6)",
+        "Red Hat Enterprise Linux Real Time for NFV EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:100652"
+        },
+        {
+          "t": "To mitigate this issue, disable the Bluetooth service if it is not required. To disable the Bluetooth service: `sudo systemctl stop bluetooth` `sudo systemctl …",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "CVE-2026-129840",
@@ -143725,7 +143965,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:100639",
       "released": "2026-11-20T08:46:57Z",
-      "updated": "2026-12-18T11:41:31Z",
+      "updated": "2026-12-21T09:05:56Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -143793,7 +144033,7 @@
       "title": "net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service",
       "url": "https://access.redhat.com/errata/RHSA-2026:100688",
       "released": "2026-11-20T08:47:04Z",
-      "updated": "2026-12-18T11:41:32Z",
+      "updated": "2026-12-21T09:06:02Z",
       "cves": [
         "CVE-2026-56853",
         "CVE-2026-78667",
@@ -144001,7 +144241,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:100554",
       "released": "2026-11-20T08:47:46Z",
-      "updated": "2026-12-18T11:41:31Z",
+      "updated": "2026-12-21T09:05:38Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -144243,6 +144483,61 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "RHSA-2026:100685",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: curl security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:100685",
+      "released": "2026-11-20T08:54:48Z",
+      "updated": "2026-12-19T06:14:27Z",
+      "cves": [
+        "CVE-2025-14017",
+        "CVE-2025-14819",
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-3784",
+        "CVE-2026-5545",
+        "CVE-2026-6253",
+        "CVE-2026-6429",
+        "CVE-2026-7168",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8926",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9079",
+        "CVE-2026-9547",
+        "CVE-2026-10536",
+        "CVE-2026-11856",
+        "CVE-2026-12064",
+        "CVE-2026-92392"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:100685"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:100638",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -144279,6 +144574,54 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "RHSA-2026:100686",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: curl security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:100686",
+      "released": "2026-11-20T08:57:03Z",
+      "updated": "2026-12-19T06:14:31Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-3784",
+        "CVE-2026-5545",
+        "CVE-2026-6253",
+        "CVE-2026-6429",
+        "CVE-2026-7168",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux BaseOS (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:100686"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "CVE-2026-133622",
@@ -148821,6 +149164,22 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-106024",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mongoose Embedded Web Server / Networking Library before 7.24 contains a WebSocket fragmentation validation vulnerability that allows remote attackers to spoof message metadata by sending a single CONTINUATION frame wit…",
+      "released": "2026-11-20T14:17:00Z",
+      "updated": "2026-11-25T17:45:22Z",
+      "cves": [
+        "CVE-2026-106024"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongoose"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "DHI-2hdg-g4fm-mnzb-xjk3",
       "src": "osv_dhi",
       "vendor": "Dhi",
@@ -150497,6 +150856,22 @@
         "Sunnet CTMS"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126054",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A Path Traversal vulnerability in workspace directory handling and Git integration in Google Cloud Dataform, BigQuery Studio and Colab Enterprise on Google Cloud Platform allows an authenticated remote attacker to read …",
+      "released": "2026-11-20T15:17:00Z",
+      "updated": "2026-11-25T17:45:46Z",
+      "cves": [
+        "CVE-2026-126054"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: git"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "USN-9176-2",
@@ -169101,6 +169476,22 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-58406",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. In 0.9-rc4 and earlier on NetBSD architectures such as x86_64 where char is signed and the ctype guard-page ch…",
+      "released": "2026-11-20T18:18:00Z",
+      "updated": "2026-11-25T17:30:17Z",
+      "cves": [
+        "CVE-2026-58406"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: avahi"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "AZL-116027",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -170851,6 +171242,22 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-77327",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MapServer is a system for developing web-based GIS applications. Prior to 8.6.5, MapServer's MySQL JOIN implementation in src/mapjoin.c copies the source layer attribute selected by JOIN ... FROM into joininfo->target a…",
+      "released": "2026-11-20T19:18:00Z",
+      "updated": "2026-11-25T17:35:23Z",
+      "cves": [
+        "CVE-2026-77327"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mapserver"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-115916",

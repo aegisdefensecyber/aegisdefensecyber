@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-12",
-  "count": 1586,
+  "count": 1612,
   "items": [
     {
       "id": "ELA-1885-1",
@@ -2465,6 +2465,37 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-119618",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Concurrent Execution using Shared Resource with Improper Synchronization vulnerability in Apache HTTP Server's mod_http2 in assign_headers() can lead to RCE. This issue affects Apache HTTP Server: from 2.4.55 through 2.…",
+      "url": "https://ubuntu.com/security/notices/USN-9090-1",
+      "released": "2026-11-12T00:00:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-119618"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: apache2"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in apache2 2.4.41-4ubuntu3.23+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in apache2 2.4.52-1ubuntu4.27",
+          "u": null
+        },
+        {
+          "t": "Fixed in apache2 2.4.58-1ubuntu8.19",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "UBUNTU-CVE-2026-126082",
@@ -6998,7 +7029,7 @@
       "title": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session…",
       "url": "https://scout.docker.com/v/DHI-wd7b-36js-s4zm-ns3v",
       "released": "2026-11-12T00:58:48Z",
-      "updated": "2026-12-16T05:54:59Z",
+      "updated": "2026-12-18T01:54:46Z",
       "cves": [
         "CVE-2026-27205"
       ],
@@ -7301,6 +7332,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126673",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Data::Dump::Streamer versions before 3.00 for Perl allow code injection via unescaped Regexp patterns in _dump_qr. A Regexp's pattern is written into a qr literal without escaping \"$\" or \"@\", so \"@{[ ... ]}\" and \"${\\ ..…",
+      "released": "2026-11-12T01:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126673"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libdata-dump-streamer-perl"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "RHSA-2026:99170",
@@ -12066,6 +12113,63 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "RHSA-2026:99135",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: USB: serial: io_ti: fix heap overflow in get_manuf_info()",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99135",
+      "released": "2026-11-12T03:05:29Z",
+      "updated": "2026-12-21T08:53:29Z",
+      "cves": [
+        "CVE-2026-53196",
+        "CVE-2026-68140",
+        "CVE-2026-68162",
+        "CVE-2026-68451",
+        "CVE-2026-68452",
+        "CVE-2026-72221",
+        "CVE-2026-72222",
+        "CVE-2026-74385",
+        "CVE-2026-74586",
+        "CVE-2026-74588",
+        "CVE-2026-74752",
+        "CVE-2026-80553",
+        "CVE-2026-80571",
+        "CVE-2026-80584",
+        "CVE-2026-80586",
+        "CVE-2026-80792",
+        "CVE-2026-80981",
+        "CVE-2026-89479",
+        "CVE-2026-89633",
+        "CVE-2026-89956",
+        "CVE-2026-90207",
+        "CVE-2026-98116",
+        "CVE-2026-98318",
+        "CVE-2026-98442",
+        "CVE-2026-98741",
+        "CVE-2026-99032",
+        "CVE-2026-99152",
+        "CVE-2026-99153",
+        "CVE-2026-99999"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99135"
+        },
+        {
+          "t": "To mitigate this issue, prevent module io_ti from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to prevent it from loading automatically.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability. The …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:99228",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -13420,6 +13524,48 @@
         "openEuler iSulad"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:99148",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: Revert \"wireguard: device: enable threaded NAPI\"",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99148",
+      "released": "2026-11-12T03:54:28Z",
+      "updated": "2026-12-21T08:53:30Z",
+      "cves": [
+        "CVE-2026-52945",
+        "CVE-2026-53075",
+        "CVE-2026-68398",
+        "CVE-2026-74631",
+        "CVE-2026-80842",
+        "CVE-2026-80863",
+        "CVE-2026-80864",
+        "CVE-2026-80951",
+        "CVE-2026-89956",
+        "CVE-2026-90207",
+        "CVE-2026-98116",
+        "CVE-2026-98318",
+        "CVE-2026-99152",
+        "CVE-2026-99153"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99148"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "If PPP over L2TP functionality is not required, prevent the 'pppol2tp' kernel module from loading to mitigate this vulnerability. Create a file named `/etc/modprobe.d/disable-pppol2tp.conf` with the following content: ``` install pppol2tp …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "DHI-bytb-fumu-dckr-fuvn",
@@ -21339,7 +21485,7 @@
       "title": "net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames",
       "url": "https://access.redhat.com/errata/RHSA-2026:99613",
       "released": "2026-11-12T11:52:15Z",
-      "updated": "2026-12-06T22:22:56Z",
+      "updated": "2026-12-21T08:49:22Z",
       "cves": [
         "CVE-2026-78669",
         "CVE-2026-94440",
@@ -24310,6 +24456,36 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:99117",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: crun security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99117",
+      "released": "2026-11-12T14:25:45Z",
+      "updated": "2026-12-19T06:20:47Z",
+      "cves": [
+        "CVE-2026-47766"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99117"
+        },
+        {
+          "t": "Explicitly configure a dedicated \"/dev\" mount point inside the container bundle specification, or restrict untrusted users from deploying custom, unvetted OCI …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "SUSE-SU-2026:24788-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -26605,6 +26781,37 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:99662",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: xfsprogs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99662",
+      "released": "2026-11-12T16:15:46Z",
+      "updated": "2026-12-19T06:21:05Z",
+      "cves": [
+        "CVE-2026-108472"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.8)",
+        "Red Hat Enterprise Linux BaseOS EUS (v.9.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99662"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "ROOT-APP-NPM-CVE-2026-118665",
       "src": "osv_root",
       "vendor": "Root",
@@ -27231,6 +27438,37 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:99661",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: xfsprogs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99661",
+      "released": "2026-11-12T16:57:19Z",
+      "updated": "2026-12-19T06:21:05Z",
+      "cves": [
+        "CVE-2026-108472"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)",
+        "Red Hat Enterprise Linux BaseOS (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99661"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "rosoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/",
       "src": "msft_security_blog",
       "vendor": "Microsoft",
@@ -27409,6 +27647,86 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-126189",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 4.0.1, Soup Sieve repeatedly searches descendant subtrees for each candidate evaluated by :has() and repeatedly reevaluates a pare…",
+      "released": "2026-11-12T17:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126189"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: soupsieve"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126190",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 4.0, Soup Sieve repeatedly walks the same ancestors while matching descendant combinators, and each additional descendant combinat…",
+      "released": "2026-11-12T17:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126190"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: soupsieve"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126191",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 3.0, the CSS_ESCAPES and IDENTIFIER regular-expression subpatterns can backtrack exponentially on runs of ambiguous digit escapes …",
+      "released": "2026-11-12T17:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126191"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: soupsieve"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126192",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 2.10, matching a developer-authored selector that places the general sibling combinator inside :has() repeatedly scans each candid…",
+      "released": "2026-11-12T17:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126192"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: soupsieve"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126193",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Soup Sieve is a CSS selector library for Beautiful Soup. From 0.4 until 3.0, deeply nested CSS pseudo-class selectors can cause recursive parsing to exceed Python’s recursion limit and raise RecursionError . Application…",
+      "released": "2026-11-12T17:17:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126193"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: soupsieve"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:99643",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -27438,6 +27756,37 @@
       ],
       "lang": "en",
       "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:99659",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: xfsprogs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99659",
+      "released": "2026-11-12T17:17:13Z",
+      "updated": "2026-12-19T06:21:02Z",
+      "cves": [
+        "CVE-2026-108472"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.10.2)",
+        "Red Hat Enterprise Linux BaseOS EUS (v.10.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99659"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-113908",
@@ -27664,6 +28013,37 @@
         "Progress Software Telerik UI for ASP.NET MVC"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:99660",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: xfsprogs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99660",
+      "released": "2026-11-12T17:18:49Z",
+      "updated": "2026-12-19T06:21:05Z",
+      "cves": [
+        "CVE-2026-108472"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux BaseOS (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99660"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "CVE-2026-71363",
@@ -33078,7 +33458,7 @@
       "title": "Red Hat Security Advisory: dnsmasq security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:99723",
       "released": "2026-11-12T18:44:38Z",
-      "updated": "2026-12-12T12:54:55Z",
+      "updated": "2026-12-19T06:21:01Z",
       "cves": [
         "CVE-2026-2291",
         "CVE-2026-4892",
@@ -33577,7 +33957,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:99758",
       "released": "2026-11-12T19:13:43Z",
-      "updated": "2026-12-18T11:41:33Z",
+      "updated": "2026-12-21T08:49:22Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -33623,6 +34003,55 @@
       ],
       "reviewed": true,
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-120033",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In FRRouting, bgpd does not correctly close a BGP session when the Send Hold Timer (RFC 9687) expires, i.e. when a neighbor has stopped accepting data from the router for twice the hold time. The connection is closed, b…",
+      "released": "2026-11-12T19:16:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-120033"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: frr",
+        "Ubuntu: quagga"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121619",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Symfony FrameworkBundle framework.trusted_proxies option and the HttpFoundation Request::setTrustedProxies() method trust remote clients as reverse proxies when the private_ranges shortcut is used, allowing remote a…",
+      "released": "2026-11-12T19:16:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121619"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: symfony"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126204",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "express-rate-limit is a basic rate-limiting middleware for Express. From 8.6.0 until 8.7.2, the built-in MemoryStore returns a Client whose mutable resetTime object is retained by middleware using skipFailedRequests or …",
+      "released": "2026-11-12T19:16:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126204"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-express-rate-limit"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-113978",
@@ -35188,6 +35617,36 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:99817",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: xfsprogs security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:99817",
+      "released": "2026-11-12T20:42:46Z",
+      "updated": "2026-12-19T06:21:06Z",
+      "cves": [
+        "CVE-2026-108472"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:99817"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:99716",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -36235,6 +36694,134 @@
         "honojs hono"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126347",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Tornado is a Python web framework and asynchronous networking library. In versions through 6.6.0, applications using tornado.web.RedirectHandler with URL templates that allow attacker-controlled substitutions to influen…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126347"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-tornado"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126348",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.0.0 until 2.9.1, the pure-Ruby Addressable::IDNA.to_unicode implementation decodes invalid Punycode …",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126348"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126349",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.0.0 until 2.9.1, Addressable::IDNA.to_unicode can decode Punycode labels that contain bidirectional …",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126349"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126350",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.3.0 until 2.9.1, URI template expressions using the explode modifier with the slash, dot, semicolon,…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126350"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126351",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. Prior to 2.9.1, Addressable::URI.normalize_path repeatedly scans and rewrites paths while removing only one…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126351"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126352",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.3.0 until 2.9.1, URI templates with several variables in one expression or several adjacent expressi…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126352"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126353",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.3.0 until 2.9.1, URI template expressions containing several exploded variables generate ambiguous r…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126353"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-126354",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.2.5 until 2.9.1, Addressable::URI.normalize_path can resolve a path containing leading parent segmen…",
+      "released": "2026-11-12T22:19:00Z",
+      "updated": "2026-11-24T10:51:31Z",
+      "cves": [
+        "CVE-2026-126354"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ruby-addressable"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-113923",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-03",
-  "count": 722,
+  "count": 781,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1443",
@@ -1272,6 +1272,22 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-120830",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in libslirp in icmp_forward_error(). When building an ICMP error response, the length of the quoted original IPv4 packet was taken from the IP header without clamping it to the actual buffer length. A t…",
+      "released": "2026-11-03T00:17:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-120830"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libslirp"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-112679",
@@ -6939,6 +6955,57 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:94115",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: bind security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94115",
+      "released": "2026-11-03T01:25:02Z",
+      "updated": "2026-12-19T06:14:23Z",
+      "cves": [
+        "CVE-2026-3039",
+        "CVE-2026-5946",
+        "CVE-2026-10723",
+        "CVE-2026-11331",
+        "CVE-2026-11622",
+        "CVE-2026-11721",
+        "CVE-2026-13204",
+        "CVE-2026-13321",
+        "CVE-2026-19630",
+        "CVE-2026-19666",
+        "CVE-2026-19667",
+        "CVE-2026-80274",
+        "CVE-2026-81563",
+        "CVE-2026-81736",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94115"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict resolver access to trusted networks and avoid using wildcard CNAME entries within Response Policy Zones (RPZ). 1. Edit `/etc/n…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
       "id": "CVE-2026-120831",
       "src": "cvelistv5",
       "vendor": "Red Hat",
@@ -6960,6 +7027,22 @@
         "Red Hat Red Hat OpenShift Container Platform 4"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-120831",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in libslirp in if_output(). When moving a session from the fast queue to the batch queue, the code unlinked and reinserted an arbitrary packet via ifm->m_nextpkt instead of the session queue head, corru…",
+      "released": "2026-11-03T02:16:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-120831"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libslirp"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-112682",
@@ -7077,6 +7160,48 @@
     },
     {
       "id": "RHSA-2026:94277",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: bind9.16 security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94277",
+      "released": "2026-11-03T03:54:39Z",
+      "updated": "2026-12-19T06:20:45Z",
+      "cves": [
+        "CVE-2026-5946",
+        "CVE-2026-19630",
+        "CVE-2026-19666",
+        "CVE-2026-19667",
+        "CVE-2026-80274",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.6)",
+        "Red Hat Enterprise Linux AppStream EUS EXTENSION (v.8.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94277"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable the `dns64` feature in the BIND resolver configuration if it is not required. This can be done by removing or commenting out th…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:94277",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "bind: BIND: Denial of Service via specially crafted DNS messages",
@@ -7110,6 +7235,57 @@
         }
       ],
       "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:94278",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: bind9.18 security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94278",
+      "released": "2026-11-03T03:58:39Z",
+      "updated": "2026-12-19T06:20:48Z",
+      "cves": [
+        "CVE-2026-3039",
+        "CVE-2026-5946",
+        "CVE-2026-10723",
+        "CVE-2026-11331",
+        "CVE-2026-11622",
+        "CVE-2026-11721",
+        "CVE-2026-13204",
+        "CVE-2026-13321",
+        "CVE-2026-19630",
+        "CVE-2026-19666",
+        "CVE-2026-19667",
+        "CVE-2026-80274",
+        "CVE-2026-81563",
+        "CVE-2026-81736",
+        "CVE-2026-94300",
+        "CVE-2026-96888",
+        "CVE-2026-97313"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.6,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)",
+        "Red Hat CodeReady Linux Builder EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94278"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, restrict resolver access to trusted networks and avoid using wildcard CNAME entries within Response Policy Zones (RPZ). 1. Edit `/etc/n…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "RHSA-2026:94278",
@@ -7206,6 +7382,23 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-120971",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in RESTEasy's default exception mapper. When an unhandled exception other than a WebApplicationException is not handled by an application exception mapper, RESTEasy returns the exception's localized mes…",
+      "released": "2026-11-03T05:18:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-120971"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: resteasy",
+        "Ubuntu: resteasy3.0"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "ROOT-APP-NPM-CVE-2026-24842",
@@ -10029,6 +10222,22 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-119843",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in GStreamer's gst-plugins-good package. The FLV media demuxer does not properly validate buffer sizes and data availability when processing enhanced audio and video tags in malformed or truncated FLV s…",
+      "released": "2026-11-03T10:17:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-119843"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gst-plugins-good1.0"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "openSUSE-SU-2026:22216-1",
@@ -15766,6 +15975,51 @@
     },
     {
       "id": "RHSA-2026:94477",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94477",
+      "released": "2026-11-03T12:29:05Z",
+      "updated": "2026-12-19T06:20:46Z",
+      "cves": [
+        "CVE-2025-71066",
+        "CVE-2026-43051",
+        "CVE-2026-46259",
+        "CVE-2026-53062",
+        "CVE-2026-53073",
+        "CVE-2026-64007",
+        "CVE-2026-64534",
+        "CVE-2026-74556",
+        "CVE-2026-89481",
+        "CVE-2026-98432",
+        "CVE-2026-99284"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)",
+        "Red Hat Enterprise Linux BaseOS E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94477"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "If NVMe over TCP target functionality is not required, the vulnerable code path can be avoided by not loading or by blacklisting the nvmet-tcp kernel module. F…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:94477",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "kernel: net/sched: ets: Always remove class from active list before deleting in ets_qdisc_change",
@@ -15856,6 +16110,51 @@
         "Linux Linux"
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:94508",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94508",
+      "released": "2026-11-03T12:39:00Z",
+      "updated": "2026-12-19T06:20:42Z",
+      "cves": [
+        "CVE-2025-39797",
+        "CVE-2025-71066",
+        "CVE-2026-63974",
+        "CVE-2026-64534",
+        "CVE-2026-74556",
+        "CVE-2026-89481",
+        "CVE-2026-98432",
+        "CVE-2026-99284"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)",
+        "Red Hat Enterprise Linux BaseOS EUS (v. 10.0)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder EUS (v. 10.0)",
+        "Red Hat Enterprise Linux Real Time for NFV EUS (v. 10.0)",
+        "Red Hat Enterprise Linux Real Time EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94508"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, disable the Bluetooth service if it is not required. To disable the Bluetooth service: `sudo systemctl stop bluetooth` `sudo systemctl …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "RHSA-2026:94508",
@@ -16458,6 +16757,27 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-120572",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Incorrect boundary conditions in the Layout: Block and Inline component. This vulnerability was fixed in Firefox 159.0.1 and Thunderbird 160.",
+      "released": "2026-11-03T14:17:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-120572"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mozjs102",
+        "Ubuntu: mozjs115",
+        "Ubuntu: mozjs38",
+        "Ubuntu: mozjs52",
+        "Ubuntu: mozjs68",
+        "Ubuntu: mozjs78"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "RHSA-2026:94569",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -16704,6 +17024,51 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "RHSA-2026:94558",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: kernel-rt security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:94558",
+      "released": "2026-11-03T14:34:55Z",
+      "updated": "2026-12-19T06:20:46Z",
+      "cves": [
+        "CVE-2025-71066",
+        "CVE-2026-43051",
+        "CVE-2026-46259",
+        "CVE-2026-53062",
+        "CVE-2026-53073",
+        "CVE-2026-64007",
+        "CVE-2026-64534",
+        "CVE-2026-74556",
+        "CVE-2026-89481",
+        "CVE-2026-98432",
+        "CVE-2026-99284"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux Real Time E4S (v.9.2)",
+        "Red Hat Enterprise Linux Real Time for NFV E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system m…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:94558"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "If NVMe over TCP target functionality is not required, the vulnerable code path can be avoided by not loading or by blacklisting the nvmet-tcp kernel module. F…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-21"
     },
     {
       "id": "RHSA-2026:94558",
@@ -17176,6 +17541,1009 @@
       "seen": "2026-12-02"
     },
     {
+      "id": "UBUNTU-CVE-2026-121386",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability in WinPR's winpr_read_png_from_buffer() and winpr_convert_from_jpeg(), which lack libpng/libjpeg error handling. A malicious RDP server or MITM can offer …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121386"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121387",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP 2.0.0 before 3.32.2 contains an out-of-bounds read vulnerability in freerdp_dsp_decode_gsm610 that allows malicious RDP servers to read past audio buffers by sending truncated GSM610 frames. Attackers can negoti…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121387"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121388",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.0.0 before 3.32.2 contains an uncontrolled resource allocation vulnerability that allows malicious RDP servers to force large client allocations through the DRDYNVC DATA_FIRST Length field. Attackers can …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121388"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121389",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.27.0 before 3.32.2 contains a denial of service vulnerability in rdpdr_dump_packet that allows malicious RDP servers to abort clients by sending malformed RDPDR device-list announcements. Attackers can de…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121389"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121390",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP 3.0.0 before 3.32.2 built with WITH_AAD=ON contains a reachable assertion because its ARM gateway response parser accepts a missing or non-string redirectedServerCert field and passes a null buffer to the certif…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121390"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121391",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.0.0 before 3.32.2 contains a file descriptor leak in parallel_process_irp_create that fails to close previous descriptors on repeated IRP_MJ_CREATE requests. A hostile RDP server with parallel-device redi…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121391"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121392",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains an improper certificate validation vulnerability in tls_verify_certificate() that accepts Common Name fallback despite non-matching SAN entries and matches IP literals against DNS strings.…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121392"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121393",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.0.0 before 3.32.2 contains a denial of service vulnerability that allows malicious RDP servers to abort clients built with verbose WinPR assertions by sending crafted RemoteFX region rectangles. Attackers…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121393"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121394",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.11.0 before 3.32.2 contains an assertion failure in the RemoteFX RLGR decoder that allows malicious servers to terminate clients. Attackers controlling an RDP server can send a RemoteFX tileset with RLGR …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121394"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121395",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.17.0 before 3.32.2 contains an assertion failure in the RemoteFX differential decoder when verbose WinPR assertions are enabled. A malicious RDP server can send a crafted RemoteFX tile with adjacent LL3 c…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121395"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121396",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP clients from 3.0.0 before 3.32.2 built with verbose WinPR assertions contain a reachable assertion in rts_read_auth_verifier triggered by malformed RTS padding. Attackers controlling an RD Gateway can send a cra…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121396"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121397",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a heap buffer over-read vulnerability in save_png_to_buffer() that allows malicious RDP servers to leak client memory by sending 16 bpp DIB clipboard data. Attackers can offer a CF_DIB BI_…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121397"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121398",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a cross-thread use-after-free vulnerability in the freerdp-proxy dyn-channel-dump module during session teardown. A malicious RDP target can send dynamic channel data while the front clien…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121398"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121399",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a memory allocation vulnerability in rdg_receive_packet that allows a malicious RD Gateway to force a 2 GiB client allocation before tunnel authentication. Attackers can send an eight-byte…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121399"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121400",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial-of-service vulnerability in rdg_process_control_packet that allows a malicious RD Gateway to exhaust client CPU by sending an incomplete keepalive control packet. Attackers comple…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121400"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121401",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability where rdg_process_packet dispatches a PKT_TYPE_EXTENDED_AUTH_MSG without verifying negotiated mode or auth context. A malicious or compromised RD Gateway …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121401"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121402",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a NULL pointer dereference vulnerability that allows malicious RDP servers to crash xfreerdp clients by sending a zero-width RDPGFX ResetGraphics PDU. The failed resize in gdi_resize_ex le…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121402"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121403",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability where a malformed drive DEVICE_IOREQUEST with a truncated IRP_MJ_CREATE body silently kills the drive worker. A malicious RDP server can send such an IRP …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121403"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121404",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability in the shadow server that allows authenticated RDP clients to spin server threads by sending zero-length drdynvc DATA PDUs. Attackers can send empty DATA …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121404"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121405",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 fails to cap the OutputBufferLength in serial device-control IRP requests, allowing malicious servers to trigger excessive memory allocation. Attackers running a server with serial redirection can …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121405"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121406",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 allows a client assertion abort because rdpgfx_on_data_received rejects only negative zgfx_decompress status and passes the resulting null output pointer to Stream_StaticConstInit. A malicious RDP …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121406"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121407",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability in the shadow server's remdesk_server_thread that allows authenticated clients to crash the process via an inverted PDU length check. Attackers can send a…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121407"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a use-after-free in the urbdrc USB redirection channel because FindChannelById returns a channel pointer without a reference and the control-channel close path does not take the device man…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability that allows malicious servers or unauthenticated peers to abort clients or proxies via oversized X.224 routing tokens. Attackers can send an oversized Loa…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 contains a denial of service vulnerability in the RDPGFX ALPHA WIRETOSURFACE_2 handler that fails to validate zero surface dimensions. A malicious RDP server can send a crafted WIRETOSURFACE_2 PDU …",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121411",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP before 3.32.2 fails to bound server-supplied target dimensions and output origin in RDPGFX MAPSURFACETOSCALEDOUTPUT PDUs, allowing malicious RDP servers to abort X11 clients. Attackers can map a surface to overs…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121411"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121412",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FreeRDP from 3.0.0 before 3.32.2 contains an uncontrolled resource consumption vulnerability in the proxy that lets connected clients retain heap memory via intercepted DVC message reassembly. Attackers can declare a la…",
+      "url": "https://ubuntu.com/security/notices/USN-9007-1",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121412"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freerdp",
+        "Ubuntu: freerdp2",
+        "Ubuntu: freerdp3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.24.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.10.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in freerdp3 3.32.2+dfsg-0ubuntu0.26.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121424",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nodemailer from 3.0.0 before 10.1.4 contains an address parsing vulnerability in addressparser that allows remote attackers to redirect recipients by ending nested RFC 5322 comments at the first closing parenthesis. Att…",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121424"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-nodemailer"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121425",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nodemailer from 3.0.0 before 10.1.4 contains a parsing flaw in addressparser that ends an RFC 5322 group at a semicolon inside quoted display names or comments. Attackers can submit crafted group addresses that conforma…",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121425"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-nodemailer"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121426",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nodemailer from 3.0.0 before 10.1.4 contains an address parsing vulnerability in addressparser that ends an angle-addr at a '>' inside a quoted local part, comment or domain literal. Attackers can submit addresses that …",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121426"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-nodemailer"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121437",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mistune from 3.3.0 before 3.3.4 contains a denial of service vulnerability that allows remote attackers to exhaust CPU through quadratic-time emphasis delimiter processing. Attackers can submit small markdown documents …",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121437"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistune"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121438",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mistune before 3.3.3 contains a denial of service vulnerability in InlineParser.parse_link that allows attackers to cause quadratic CPU growth by supplying balanced nested brackets. Attackers can submit crafted Markdown…",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121438"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistune"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121505",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read in the NTS-KE client response parser (nts_client_process_response_core) in NTPsec before 1.2.4 allows a malicious NTS-KE server to read the client's stack memory, including pointers that defeat ASL…",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121505"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ntpsec"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121506",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read and write in NTS client extension field parsing (extens_client_recv) in NTPsec before 1.2.5 allows a remote attacker who can send NTP server-mode replies to an NTS client to corrupt heap memory and…",
+      "released": "2026-11-03T15:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121506"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ntpsec"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "CVE-2026-121562",
       "src": "cvelistv5",
       "vendor": "CTFd",
@@ -17582,6 +18950,70 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121548",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Jarun nnn through 5.3 contains an OS command injection vulnerability in plugins/togglex that allows attackers to execute commands via crafted filenames. Attackers can place files whose names contain a double quote and s…",
+      "released": "2026-11-03T16:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121548"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nnn"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121549",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nnn through 5.3 contains an insecure temporary file vulnerability in the pdfread and nuke plugins that allows local attackers to overwrite files by exploiting predictable paths in /tmp. Attackers can pre-create a symlin…",
+      "released": "2026-11-03T16:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121549"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nnn"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121550",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "nnn through 5.3 contains an insecure file handling vulnerability that allows local attackers to redirect writes because main() accepts an existing NNN_FIFO path without verifying it is a FIFO. Attackers can pre-create t…",
+      "released": "2026-11-03T16:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121550"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: nnn"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121559",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GLPI 10.0.0 before 10.0.28 and 11.0.0 before 11.0.10 contains a privilege escalation vulnerability that allows authenticated users to obtain elevated profiles by cloning accounts. A user with the Technician profile can …",
+      "released": "2026-11-03T16:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121559"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: glpi"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-112646",
@@ -19228,6 +20660,86 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-119672",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MongoDB Database Tools mongofiles uses a database-stored GridFS filename as the output destination for get_id when --local is not specified. A user who can modify the file metadata can set the stored filename to '-', ca…",
+      "released": "2026-11-03T17:18:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-119672"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-tools"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-119674",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MongoDB Database Tools mongorestore incorrectly URL-decodes an original collection name read from metadata when the corresponding dump filename has been truncated. A database user who can create and populate a suitably …",
+      "released": "2026-11-03T17:18:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-119674"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-tools"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-119675",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MongoDB Database Tools mongorestore inconsistently handles the system.buckets. prefix when validating collection names in an untrusted dump. A specially crafted collection name can bypass special-collection guards and o…",
+      "released": "2026-11-03T17:18:00Z",
+      "updated": "2026-11-24T10:51:25Z",
+      "cves": [
+        "CVE-2026-119675"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-tools"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121261",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability has been found in phpMyAdmin ShapeFile up to 4.0.1. Impacted is the function ShapeRecord::loadFromFile of the component SHP File Handler. Such manipulation leads to infinite loop. The attack can be execu…",
+      "released": "2026-11-03T17:18:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121261"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: phpmyadmin"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121604",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wlroots before 0.20.2 contains an out-of-bounds read vulnerability in read_surface_class() in xwayland/xwm.c that allows local X11 clients to leak compositor heap memory. Attackers can set a WM_CLASS property with a NUL…",
+      "released": "2026-11-03T17:18:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121604"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wlroots"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
       "id": "GHSA-j97h-3f8r-mrjr",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -20036,6 +21548,70 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121263",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was determined in phpMyAdmin MoTranslator up to 6.0.1. The impacted element is the function Loader::getTranslator of the file motranslator-master/src/Loader.php. Executing a manipulation of the argument …",
+      "released": "2026-11-03T18:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121263"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: phpmyadmin"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121625",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GNU Gatekeeper (gnugk) before 5.16 contains an out-of-bounds read vulnerability in ParseRTCP() in ProxyChannel.cxx that allows remote RTP peers to read heap memory past received packets. Attackers can send RTCP SDES ite…",
+      "released": "2026-11-03T18:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121625"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gnugk"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121626",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GNU Gatekeeper (gnugk) before 5.16 contains an out-of-bounds read vulnerability in H46024Socket::ReceivedProbePacket() that allows remote attackers to cause a heap over-read by sending short probe packets. Attackers can…",
+      "released": "2026-11-03T18:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121626"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gnugk"
+      ],
+      "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121627",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "buku 5.0 through 5.1.1 contains a stored cross-site scripting vulnerability in the bukuserver bookmark list that allows attackers to execute script via an unescaped bookmark URL in BookmarkModelView._list_entry(). Attac…",
+      "released": "2026-11-03T18:17:00Z",
+      "updated": "2026-11-24T10:51:26Z",
+      "cves": [
+        "CVE-2026-121627"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: buku"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "UBUNTU-CVE-2026-63418",
@@ -23781,6 +25357,22 @@
       ],
       "lang": "de",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-121727",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Kore before 4.3.0 contains an integer underflow vulnerability in HTTP request body handling that allows unauthenticated attackers to bypass http_body_max by sending more body bytes than declared. Attackers can send over…",
+      "released": "2026-11-03T23:17:00Z",
+      "updated": "2026-11-24T10:51:27Z",
+      "cves": [
+        "CVE-2026-121727"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: kore"
+      ],
+      "seen": "2026-12-21"
     },
     {
       "id": "AZL-112726",
