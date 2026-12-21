@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-19",
-  "count": 700,
+  "count": 705,
   "items": [
     {
       "id": "ELA-1947-1",
@@ -7685,13 +7685,14 @@
       "title": "YAML::Tiny versions before 1.77 for Perl take quadratic time to load a value containing a long run of whitespace",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-147192.json",
       "released": "2026-12-19T01:06:50Z",
-      "updated": "2026-12-19T01:06:50Z",
+      "updated": "2026-12-20T01:05:13Z",
       "cves": [
         "CVE-2026-147192"
       ],
       "products": [
         "Azure Linux",
-        "azl4 perl-YAML-Tiny 0:1.76-6.azl4"
+        "azl4 perl-YAML-Tiny 0:1.76-6.azl4",
+        "azl3 perl-YAML-Tiny 0:1.74-2.azl3"
       ],
       "lang": "en",
       "seen": "2026-12-19"
@@ -11220,12 +11221,18 @@
       "title": "FFmpeg 8.1 before 8.1.1 contains a heap out-of-bounds read vulnerability caused by missing zero reference count…",
       "url": "https://scout.docker.com/v/DHI-gmsv-uzm7-bdyw-z7v2",
       "released": "2026-12-19T02:52:59Z",
-      "updated": "2026-12-19T02:52:59Z",
+      "updated": "2026-12-20T19:10:52Z",
       "cves": [
         "CVE-2026-154748"
       ],
       "products": [
         "Docker Hardened Images: ffmpeg"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:7.1.5-0+deb13u1+dhi0",
+          "u": null
+        }
       ],
       "seen": "2026-12-19"
     },
@@ -11415,7 +11422,7 @@
       "title": "Important: kernel security, bug fix, and enhancement update",
       "url": "https://errata.rockylinux.org/RLSA-2026:117766",
       "released": "2026-12-19T06:11:30Z",
-      "updated": "2026-12-20T06:17:00Z",
+      "updated": "2026-12-20T18:15:59Z",
       "cves": [
         "CVE-2026-138814",
         "CVE-2026-139361",
@@ -11505,7 +11512,7 @@
       "title": "Important: shadow-utils security update",
       "url": "https://errata.rockylinux.org/RLSA-2026:118837",
       "released": "2026-12-19T06:11:31Z",
-      "updated": "2026-12-20T06:17:00Z",
+      "updated": "2026-12-20T18:16:00Z",
       "cves": [
         "CVE-2026-150246"
       ],
@@ -11540,12 +11547,9 @@
       "title": "Vim is an open source, command line text editor. Prior to 9.2.1544, the netrw plugin interpolates directory paths into…",
       "url": "https://scout.docker.com/v/DHI-b5jd-4flv-tiu6-hyhu",
       "released": "2026-12-19T09:25:46Z",
-      "updated": "2026-12-19T09:25:46Z",
+      "updated": "2026-12-20T14:35:12Z",
       "cves": [
         "CVE-2026-155337"
-      ],
-      "products": [
-        "Docker Hardened Images: vim"
       ],
       "seen": "2026-12-20"
     },
@@ -11610,6 +11614,75 @@
       ],
       "products": [
         "Docker Hardened Images: ffmpeg"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "DHI-zppk-pcfv-m2we-k4zc",
+      "src": "osv_dhi",
+      "vendor": "Dhi",
+      "title": "Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name…",
+      "url": "https://scout.docker.com/v/DHI-zppk-pcfv-m2we-k4zc",
+      "released": "2026-12-19T09:25:46Z",
+      "updated": "2026-12-20T16:55:25Z",
+      "cves": [
+        "CVE-2026-92292"
+      ],
+      "products": [
+        "Docker Hardened Images: libnet-ssleay-perl",
+        "Docker Hardened Images: perl-net-ssleay"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RUSTSEC-2026-0695",
+      "src": "osv_rustsec",
+      "vendor": "Rustsec",
+      "title": "`issuer-node` was removed from crates.io for malicious code",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0695.html",
+      "released": "2026-12-19T12:00:00Z",
+      "updated": "2026-12-20T20:39:34Z",
+      "products": [
+        "crates.io: issuer-node"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RUSTSEC-2026-0696",
+      "src": "osv_rustsec",
+      "vendor": "Rustsec",
+      "title": "`numkeys-node` was removed from crates.io for malicious code",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0696.html",
+      "released": "2026-12-19T12:00:00Z",
+      "updated": "2026-12-20T20:39:34Z",
+      "products": [
+        "crates.io: numkeys-node"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RUSTSEC-2026-0697",
+      "src": "osv_rustsec",
+      "vendor": "Rustsec",
+      "title": "`numkeys-cli` was removed from crates.io for malicious code",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0697.html",
+      "released": "2026-12-19T12:00:00Z",
+      "updated": "2026-12-20T20:39:34Z",
+      "products": [
+        "crates.io: numkeys-cli"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RUSTSEC-2026-0698",
+      "src": "osv_rustsec",
+      "vendor": "Rustsec",
+      "title": "`tessera-tool` was removed from crates.io for malicious code",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0698.html",
+      "released": "2026-12-19T12:00:00Z",
+      "updated": "2026-12-20T22:22:42Z",
+      "products": [
+        "crates.io: tessera-tool"
       ],
       "seen": "2026-12-20"
     },

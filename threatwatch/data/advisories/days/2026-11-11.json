@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-11",
-  "count": 4064,
+  "count": 4081,
   "items": [
     {
       "id": "ELA-1884-1",
@@ -17532,7 +17532,7 @@
       "title": "Rustls before 0.23.46 and 0.24.0-dev.1 before 0.24.0-dev.2 Secret Exposure via Debug",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-123609.json",
       "released": "2026-11-11T01:05:20Z",
-      "updated": "2026-12-01T01:20:19Z",
+      "updated": "2026-12-20T01:01:33Z",
       "cves": [
         "CVE-2026-123609"
       ],
@@ -17540,13 +17540,17 @@
       "cvss": 4.0,
       "products": [
         "Azure Linux",
+        "kata-containers",
+        "rpm-ostree",
         "rust",
         "rust-rustls",
-        "kata-containers",
-        "kata-containers-cc",
-        "azl4 fido-device-onboard 0:0.5.5-13.azl4"
+        "kata-containers-cc"
       ],
       "fix": [
+        {
+          "t": "0:4.1.0.kata2-3.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "0:0.23.46-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -17562,7 +17566,7 @@
       "title": "rustls before 0.23.46 Key Exchange Downgrade via Unauthenticated ServerHello",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-123611.json",
       "released": "2026-11-11T01:05:43Z",
-      "updated": "2026-12-01T01:20:37Z",
+      "updated": "2026-12-20T01:01:38Z",
       "cves": [
         "CVE-2026-123611"
       ],
@@ -17570,13 +17574,17 @@
       "cvss": 3.7,
       "products": [
         "Azure Linux",
-        "rust",
-        "rust-afterburn",
-        "rust-rustls",
         "kata-containers",
-        "kata-containers-cc"
+        "fido-device-onboard",
+        "rpm-ostree",
+        "rust",
+        "rust-afterburn"
       ],
       "fix": [
+        {
+          "t": "0:4.1.0.kata2-3.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "0:0.23.46-2.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -17592,7 +17600,7 @@
       "title": "Rustls 0.23.13 before 0.23.45 TLS 1.3 Handshake Encryption Level Bypass",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-123613.json",
       "released": "2026-11-11T01:05:55Z",
-      "updated": "2026-11-16T22:52:01Z",
+      "updated": "2026-12-20T01:01:43Z",
       "cves": [
         "CVE-2026-123613"
       ],
@@ -17600,11 +17608,17 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
+        "kata-containers",
         "fido-device-onboard",
         "rpm-ostree",
         "rust",
-        "kata-containers",
         "kata-containers-cc"
+      ],
+      "fix": [
+        {
+          "t": "0:4.1.0.kata2-3.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -18260,7 +18274,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:98108",
       "released": "2026-11-11T01:45:45Z",
-      "updated": "2026-12-20T11:42:59Z",
+      "updated": "2026-12-20T23:41:35Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-32281",
@@ -20531,6 +20545,258 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-97033",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package that uses cgo could cause arbitrary code execution at build time through several compiler and linker flags permitted in \"#cgo\" directives. Specifically, \"--sysroot\" in GCC and Clang relocate…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97033"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97034",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When using GCC, building a malicious package that uses cgo could cause arbitrary command execution at link time via untrusted GCC spec files (\"specs\" or \"*.spec\"). When linking with \"-fopenmp\", \"-fopenacc\", or \"-fsaniti…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97034"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97035",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When using Clang or GCC, building a malicious package that uses cgo could cause unexpected code execution at build time or write files to arbitrary directories via \"-gen-*\" or \"-gnat*\" flags in \"#cgo\" directives. The \"-…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97035"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97036",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "On Darwin, building a malicious package that uses cgo could cause arbitrary code execution when using the Apple linker due to passing \"-l to_library \" in a \"#cgo LDFLAGS\" directive. The Apple linker recombines the separ…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97036"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97037",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package that uses cgo could cause arbitrary code execution at link time by passing linker script files to the host linker via \"#cgo LDFLAGS\". Split \"-Wl,\" flags that consume a following argument (su…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97037"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97038",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package containing \".syso\" files or cgo linker inputs could inject arbitrary linker flags or execute arbitrary code at link time. Linker input files—including \".syso\" files, direct object or library…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97038"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97039",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package that uses \"#cgo pkg-config:\" directives could load untrusted pkg-config \".pc\" files or inject unvalidated compiler and linker flags. The pkg-config flag allowlist previously permitted \"--wit…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97039"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97040",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a package containing a crafted \".syso\" file could bypass cgo flag validation and inject arbitrary linker flags when linking. When loading \".syso\" entries from a package archive, the linker only checked for reco…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97040"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97041",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package containing \"//go:cgo_*\" compiler directives could inject arbitrary flags into the external linker invocation on ELF platforms. The compiler and linker did not reject commas in \"//go:cgo_impo…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97041"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97042",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package that uses \"//go:cgo_import_dynamic\" or links against a crafted PE object on Windows could pass unsafe library arguments to the external linker. The compiler only checked the first character …",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97042"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97043",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious package that uses cgo could bypass \"#cgo LDFLAGS\" validation and cause unexpected code execution at build time, or cause the go command to panic, via crafted quoting in \"//go:cgo_ldflag\" directives.…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97043"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-97054",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without synchronization, which might race with another header being set explicitly in the server handler. As a…",
+      "released": "2026-11-11T05:19:00Z",
+      "updated": "2026-11-24T10:44:15Z",
+      "cves": [
+        "CVE-2026-97054"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "CVE-2026-116081",
       "src": "cvelistv5",
       "vendor": "Fenrir Inc.",
@@ -22193,7 +22459,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98403",
       "released": "2026-11-11T07:57:06Z",
-      "updated": "2026-12-20T11:43:00Z",
+      "updated": "2026-12-20T23:41:35Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-97031"
@@ -22233,6 +22499,190 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:98414",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Base Images 3.5.7 (CUDA 13.0)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98414",
+      "released": "2026-11-11T08:05:33Z",
+      "updated": "2026-12-18T22:40:56Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856",
+        "CVE-2026-13732",
+        "CVE-2026-64832",
+        "CVE-2026-64833",
+        "CVE-2026-70628",
+        "CVE-2026-75142",
+        "CVE-2026-75144",
+        "CVE-2026-75146",
+        "CVE-2026-88806"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:98414",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98414"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:98415",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Base Images 3.0.9 (ROCm)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98415",
+      "released": "2026-11-11T08:07:22Z",
+      "updated": "2026-12-18T22:40:56Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856",
+        "CVE-2026-13732",
+        "CVE-2026-88806"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 3.0"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:98415",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98415"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:98417",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Base Images 3.0.9 (TPU)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98417",
+      "released": "2026-11-11T08:08:44Z",
+      "updated": "2026-12-18T22:40:56Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856",
+        "CVE-2026-13732",
+        "CVE-2026-88806"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 3.0"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:98417",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98417"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:98416",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Base Images 3.4.8 (ROCm 7.1)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98416",
+      "released": "2026-11-11T08:08:48Z",
+      "updated": "2026-12-18T22:40:56Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856",
+        "CVE-2026-13732",
+        "CVE-2026-43871",
+        "CVE-2026-55969",
+        "CVE-2026-88806"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 3.4"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:98416",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98416"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RHBA-2026:98405",
       "src": "direct_csaf",
       "vendor": "Red Hat",
@@ -22257,6 +22707,56 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "RHSA-2026:98419",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Base Images 3.5.7 (Neuron)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:98419",
+      "released": "2026-11-11T08:10:16Z",
+      "updated": "2026-12-18T22:40:57Z",
+      "cves": [
+        "CVE-2026-1965",
+        "CVE-2026-3783",
+        "CVE-2026-8286",
+        "CVE-2026-8458",
+        "CVE-2026-8924",
+        "CVE-2026-8927",
+        "CVE-2026-8932",
+        "CVE-2026-9547",
+        "CVE-2026-11856",
+        "CVE-2026-13732",
+        "CVE-2026-64832",
+        "CVE-2026-64833",
+        "CVE-2026-70628",
+        "CVE-2026-75142",
+        "CVE-2026-75144",
+        "CVE-2026-75146",
+        "CVE-2026-88806"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:98419",
+          "u": "https://access.redhat.com/errata/RHSA-2026:98419"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To prevent the leakage of OAuth2 bearer tokens, ensure that `.netrc` files are carefully managed. Avoid configuring `.netrc` entries for untrusted or unknown h…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "NCSC-2026-0478",
@@ -22866,7 +23366,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98086",
       "released": "2026-11-11T08:26:52Z",
-      "updated": "2026-12-20T11:42:58Z",
+      "updated": "2026-12-20T23:41:35Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -23479,7 +23979,7 @@
       "title": "grafana: Grafana: Denial of Service via unbounded memory growth in OAuth login route",
       "url": "https://access.redhat.com/errata/RHSA-2026:98056",
       "released": "2026-11-11T08:51:37Z",
-      "updated": "2026-12-20T11:42:58Z",
+      "updated": "2026-12-20T23:41:34Z",
       "cves": [
         "CVE-2026-8609",
         "CVE-2026-15815",
@@ -25091,7 +25591,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98579",
       "released": "2026-11-11T11:28:43Z",
-      "updated": "2026-12-20T11:43:03Z",
+      "updated": "2026-12-20T23:41:40Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -25536,7 +26036,7 @@
       "title": "github.com/moby/go-archive: moby/go-archive: Arbitrary file write via link following in tar extraction",
       "url": "https://access.redhat.com/errata/RHSA-2026:98554",
       "released": "2026-11-11T11:36:49Z",
-      "updated": "2026-12-20T11:43:02Z",
+      "updated": "2026-12-20T23:41:39Z",
       "cves": [
         "CVE-2026-17106",
         "CVE-2026-33818",
@@ -25689,7 +26189,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98610",
       "released": "2026-11-11T11:40:15Z",
-      "updated": "2026-12-20T11:43:04Z",
+      "updated": "2026-12-20T23:41:41Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -25949,7 +26449,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98556",
       "released": "2026-11-11T11:43:18Z",
-      "updated": "2026-12-20T11:43:07Z",
+      "updated": "2026-12-20T23:41:40Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -26414,7 +26914,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98448",
       "released": "2026-11-11T11:48:05Z",
-      "updated": "2026-12-20T11:43:00Z",
+      "updated": "2026-12-20T23:41:40Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -26520,7 +27020,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98450",
       "released": "2026-11-11T11:51:19Z",
-      "updated": "2026-12-20T11:43:01Z",
+      "updated": "2026-12-20T23:41:37Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -26695,7 +27195,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98479",
       "released": "2026-11-11T11:54:18Z",
-      "updated": "2026-12-20T11:43:02Z",
+      "updated": "2026-12-20T23:41:38Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -29024,7 +29524,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98502",
       "released": "2026-11-11T12:12:45Z",
-      "updated": "2026-12-20T11:43:02Z",
+      "updated": "2026-12-20T23:41:38Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -29573,7 +30073,7 @@
       "title": "grafana: Grafana: Denial of Service via unbounded memory growth in OAuth login route",
       "url": "https://access.redhat.com/errata/RHSA-2026:98454",
       "released": "2026-11-11T12:22:39Z",
-      "updated": "2026-12-20T11:43:01Z",
+      "updated": "2026-12-20T23:41:38Z",
       "cves": [
         "CVE-2026-8609",
         "CVE-2026-15815",
@@ -34231,7 +34731,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:98794",
       "released": "2026-11-11T12:40:00Z",
-      "updated": "2026-12-20T11:43:04Z",
+      "updated": "2026-12-20T23:41:42Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-27145",
@@ -34643,7 +35143,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98555",
       "released": "2026-11-11T12:46:01Z",
-      "updated": "2026-12-20T11:43:03Z",
+      "updated": "2026-12-20T23:41:40Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -35267,7 +35767,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98449",
       "released": "2026-11-11T12:56:31Z",
-      "updated": "2026-12-20T11:43:00Z",
+      "updated": "2026-12-20T23:41:38Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -35601,7 +36101,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98447",
       "released": "2026-11-11T13:03:29Z",
-      "updated": "2026-12-20T11:43:02Z",
+      "updated": "2026-12-20T23:41:36Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-42499",
@@ -36257,7 +36757,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:98593",
       "released": "2026-11-11T13:36:26Z",
-      "updated": "2026-12-20T11:43:03Z",
+      "updated": "2026-12-20T23:41:40Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-56853",
@@ -36658,7 +37158,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:98617",
       "released": "2026-11-11T13:48:45Z",
-      "updated": "2026-12-20T11:43:04Z",
+      "updated": "2026-12-20T23:41:41Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-33818",
@@ -39619,17 +40119,12 @@
       "title": "The protojson.Unmarshal function can enter an infinite loop when unmarshaling certain forms of invalid JSON. This…",
       "url": "https://scout.docker.com/v/DHI-nyf6-337y-pitg-a25n",
       "released": "2026-11-11T15:36:30Z",
-      "updated": "2026-12-19T06:33:31Z",
+      "updated": "2026-12-20T20:33:49Z",
       "cves": [
         "CVE-2024-24786"
       ],
       "products": [
-        "Docker Hardened Images: harbor-registry-2.13",
-        "Docker Hardened Images: harbor-registry-2.13-dev",
-        "Docker Hardened Images: harbor-registry-2.14",
-        "Docker Hardened Images: harbor-registry-2.14-dev",
-        "Docker Hardened Images: harbor-registry-2.15",
-        "Docker Hardened Images: harbor-registry-2.15-dev"
+        "Docker Hardened Images: osv-cve-riddled"
       ],
       "seen": "2026-11-27"
     },
@@ -43234,7 +43729,7 @@
       "title": "github.com/moby/buildkit: BuildKit: Denial of Service via malicious client request",
       "url": "https://access.redhat.com/errata/RHSA-2026:99023",
       "released": "2026-11-11T15:42:14Z",
-      "updated": "2026-12-20T11:43:04Z",
+      "updated": "2026-12-20T23:41:42Z",
       "cves": [
         "CVE-2026-15792",
         "CVE-2026-32283",
@@ -51252,7 +51747,7 @@
       "title": "The DataRow.Decode function fails to properly validate field lengths. A malicious or compromised PostgreSQL server can…",
       "url": "https://scout.docker.com/v/DHI-fjy6-5lwu-xfgo-i7dx",
       "released": "2026-11-11T16:07:25Z",
-      "updated": "2026-12-19T09:11:49Z",
+      "updated": "2026-12-20T19:43:23Z",
       "cves": [
         "CVE-2026-32286"
       ],
@@ -51383,7 +51878,7 @@
       "title": "pgx is a PostgreSQL driver and toolkit for Go. Prior to version 5.9.2, SQL injection can occur when the non-default…",
       "url": "https://scout.docker.com/v/DHI-pzgr-rf35-kl35-gdsp",
       "released": "2026-11-11T16:07:25Z",
-      "updated": "2026-12-19T09:11:49Z",
+      "updated": "2026-12-20T20:30:08Z",
       "cves": [
         "CVE-2026-41889"
       ],
@@ -55472,7 +55967,7 @@
       "title": "GitPython before 3.1.60 fails to properly validate the git directory location, allowing attackers to impersonate the…",
       "url": "https://scout.docker.com/v/DHI-a35k-ubrm-kvpw-rvrj",
       "released": "2026-11-11T16:49:06Z",
-      "updated": "2026-12-15T23:55:08Z",
+      "updated": "2026-12-20T19:50:59Z",
       "cves": [
         "CVE-2026-87817"
       ],
@@ -55492,7 +55987,7 @@
           "u": null
         },
         {
-          "t": "Fixed in datascience-notebook 2026.07.28-2",
+          "t": "Fixed in datahub-ingestion 1.6.0.2-0",
           "u": null
         }
       ],
@@ -55505,7 +56000,7 @@
       "title": "GitPython before 3.1.60 contains a regular expression denial of service vulnerability in Actor.name_email_regex that…",
       "url": "https://scout.docker.com/v/DHI-woah-mtpr-tc5v-zf6z",
       "released": "2026-11-11T16:49:06Z",
-      "updated": "2026-12-15T23:55:08Z",
+      "updated": "2026-12-20T19:51:09Z",
       "cves": [
         "CVE-2026-87819"
       ],
@@ -55525,7 +56020,7 @@
           "u": null
         },
         {
-          "t": "Fixed in datascience-notebook 2026.07.28-2",
+          "t": "Fixed in datahub-ingestion 1.6.0.2-0",
           "u": null
         }
       ],
@@ -56255,7 +56750,7 @@
       "title": "The miekg Go DNS package before 1.1.25, as used in CoreDNS before 1.6.6 and other products, improperly generates random…",
       "url": "https://scout.docker.com/v/DHI-6oim-bane-vnr2-ck4c",
       "released": "2026-11-11T16:54:20Z",
-      "updated": "2026-12-19T02:22:06Z",
+      "updated": "2026-12-20T20:25:31Z",
       "cves": [
         "CVE-2019-19794"
       ],
@@ -56266,6 +56761,20 @@
         "Docker Hardened Images: harbor-registry-2.14-dev",
         "Docker Hardened Images: harbor-registry-2.15",
         "Docker Hardened Images: harbor-registry-2.15-dev"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in harbor-registry-2.13-dev 2.13.5-r9",
+          "u": null
+        },
+        {
+          "t": "Fixed in harbor-registry-2.13-dev 2.13.5-r9",
+          "u": null
+        },
+        {
+          "t": "Fixed in harbor-registry-2.13 2.13.5-r9",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -59501,7 +60010,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 0.15 until 1.9.1, the documented…",
       "url": "https://scout.docker.com/v/DHI-6zit-edgx-5njg-ftpx",
       "released": "2026-11-11T17:06:40Z",
-      "updated": "2026-12-19T19:34:51Z",
+      "updated": "2026-12-20T15:35:30Z",
       "cves": [
         "CVE-2026-116672"
       ],
@@ -59536,7 +60045,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0…",
       "url": "https://scout.docker.com/v/DHI-fr7p-t3o3-ux3y-sic6",
       "released": "2026-11-11T17:06:40Z",
-      "updated": "2026-12-20T06:30:39Z",
+      "updated": "2026-12-20T12:35:25Z",
       "cves": [
         "CVE-2026-114619"
       ],
@@ -59571,7 +60080,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 0.13 until 1.8.0…",
       "url": "https://scout.docker.com/v/DHI-scpe-xxhr-jjs6-yu4m",
       "released": "2026-11-11T17:06:40Z",
-      "updated": "2026-12-20T06:51:30Z",
+      "updated": "2026-12-20T12:14:02Z",
       "cves": [
         "CVE-2026-114614"
       ],
@@ -59606,7 +60115,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, Authlib's RFC 9101…",
       "url": "https://scout.docker.com/v/DHI-27zs-vurb-q3oc-eog4",
       "released": "2026-11-11T17:07:03Z",
-      "updated": "2026-12-20T06:30:52Z",
+      "updated": "2026-12-20T12:34:31Z",
       "cves": [
         "CVE-2026-114620"
       ],
@@ -59641,7 +60150,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 1.3.1 until 1.9.0, OctKey.import_key()…",
       "url": "https://scout.docker.com/v/DHI-5dyf-ab2f-35vr-haom",
       "released": "2026-11-11T17:07:03Z",
-      "updated": "2026-12-20T06:16:45Z",
+      "updated": "2026-12-20T12:10:43Z",
       "cves": [
         "CVE-2026-114615"
       ],
@@ -59676,7 +60185,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, OpenIDMixin.parse_id_token()…",
       "url": "https://scout.docker.com/v/DHI-ouuz-jslu-v4wa-cffp",
       "released": "2026-11-11T17:07:03Z",
-      "updated": "2026-12-20T06:30:29Z",
+      "updated": "2026-12-20T12:19:48Z",
       "cves": [
         "CVE-2026-114617"
       ],
@@ -59711,7 +60220,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.1, Authlib's…",
       "url": "https://scout.docker.com/v/DHI-zoh7-e7wy-z7hx-ccug",
       "released": "2026-11-11T17:07:03Z",
-      "updated": "2026-12-20T06:16:48Z",
+      "updated": "2026-12-20T12:14:38Z",
       "cves": [
         "CVE-2026-114616"
       ],
@@ -59786,7 +60295,7 @@
       "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, the default RFC 7523…",
       "url": "https://scout.docker.com/v/DHI-6tqm-2fn3-bi7a-zocl",
       "released": "2026-11-11T17:07:21Z",
-      "updated": "2026-12-20T06:30:35Z",
+      "updated": "2026-12-20T12:31:28Z",
       "cves": [
         "CVE-2026-114618"
       ],
@@ -61022,7 +61531,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. From 0.136.0 until 0.149.0, three openapi3filter decoder paths…",
       "url": "https://scout.docker.com/v/DHI-3guk-lx6f-rzfx-mzvp",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:31:38Z",
+      "updated": "2026-12-20T21:35:41Z",
       "cves": [
         "CVE-2026-100353"
       ],
@@ -61043,7 +61552,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.145.0, openapi3filter.ValidationHandler uses the…",
       "url": "https://scout.docker.com/v/DHI-ooxb-bojd-4r3w-bmte",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:39:40Z",
       "cves": [
         "CVE-2026-100347"
       ],
@@ -61055,6 +61564,20 @@
         "Docker Hardened Images: grafana-13",
         "Docker Hardened Images: grafana-13-dev"
       ],
+      "fix": [
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite 0.107.0-r1",
+          "u": null
+        }
+      ],
       "seen": "2026-11-27"
     },
     {
@@ -61064,7 +61587,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.146.0, openapi3filter.ValidateResponse passes a nil…",
       "url": "https://scout.docker.com/v/DHI-ow4j-vrxv-fz3x-kgcc",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:35:37Z",
       "cves": [
         "CVE-2026-100349"
       ],
@@ -61085,7 +61608,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. From 0.144.0 until 0.147.0, openapi3filter.ValidationHandler…",
       "url": "https://scout.docker.com/v/DHI-q66e-2eeu-6wgp-5rx2",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:49:37Z",
       "cves": [
         "CVE-2026-100351"
       ],
@@ -61106,7 +61629,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.148.0, the OpenAPI 3.1 validation path passes YAML…",
       "url": "https://scout.docker.com/v/DHI-rbb7-u6zz-4abu-ojcv",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:37:34Z",
       "cves": [
         "CVE-2026-100352"
       ],
@@ -61118,6 +61641,20 @@
         "Docker Hardened Images: grafana-12.4",
         "Docker Hardened Images: grafana-12.4-dev"
       ],
+      "fix": [
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite 0.107.0-r1",
+          "u": null
+        }
+      ],
       "seen": "2026-11-27"
     },
     {
@@ -61127,7 +61664,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.145.0, openapi3.Loader can dereference a nil…",
       "url": "https://scout.docker.com/v/DHI-tora-vyp2-k3rr-ra2n",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:41:52Z",
       "cves": [
         "CVE-2026-100348"
       ],
@@ -61139,6 +61676,20 @@
         "Docker Hardened Images: grafana-13",
         "Docker Hardened Images: grafana-13-dev"
       ],
+      "fix": [
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite 0.107.0-r1",
+          "u": null
+        }
+      ],
       "seen": "2026-11-27"
     },
     {
@@ -61148,7 +61699,7 @@
       "title": "kin-openapi is a Go project for handling OpenAPI files. Prior to 0.149.0, runtime request, response, and direct schema…",
       "url": "https://scout.docker.com/v/DHI-w76a-vahn-a6g6-vgta",
       "released": "2026-11-11T17:21:50Z",
-      "updated": "2026-12-19T09:32:08Z",
+      "updated": "2026-12-20T21:53:44Z",
       "cves": [
         "CVE-2026-100354"
       ],
@@ -61159,6 +61710,20 @@
         "Docker Hardened Images: gitea-fips-dev",
         "Docker Hardened Images: grafana-12.4",
         "Docker Hardened Images: grafana-12.4-dev"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite-dev 0.107.0-r1",
+          "u": null
+        },
+        {
+          "t": "Fixed in hatchet-lite 0.107.0-r1",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -61269,7 +61834,7 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-h7ve-l2sp-loy7-ac2i",
       "released": "2026-11-11T17:24:30Z",
-      "updated": "2026-12-19T10:04:48Z",
+      "updated": "2026-12-20T15:17:00Z",
       "products": [
         "Docker Hardened Images: build-fips",
         "Docker Hardened Images: build-fips-dev",
@@ -67643,7 +68208,7 @@
       "title": "joserfc is a Python library that provides an implementation of several JSON Object Signing and Encryption (JOSE)…",
       "url": "https://scout.docker.com/v/DHI-fn6p-r4xl-b22d-qvlu",
       "released": "2026-11-11T18:47:00Z",
-      "updated": "2026-12-20T03:24:21Z",
+      "updated": "2026-12-20T15:59:43Z",
       "cves": [
         "CVE-2026-119283"
       ],
@@ -67732,7 +68297,7 @@
       "title": "joserfc is a Python library that provides an implementation of several JSON Object Signing and Encryption (JOSE)…",
       "url": "https://scout.docker.com/v/DHI-t2ku-xecy-7s74-5r52",
       "released": "2026-11-11T18:47:00Z",
-      "updated": "2026-12-20T03:24:25Z",
+      "updated": "2026-12-20T15:59:47Z",
       "cves": [
         "CVE-2026-119284"
       ],
@@ -69222,7 +69787,7 @@
       "title": "sqlparse is a non-validating SQL parser module for Python. Prior to 0.6.0, TokenList construction and string conversion…",
       "url": "https://scout.docker.com/v/DHI-b7v2-xhme-xdqx-ugio",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-16T10:31:34Z",
+      "updated": "2026-12-20T18:10:00Z",
       "cves": [
         "CVE-2026-54284"
       ],
@@ -69234,6 +69799,10 @@
       "fix": [
         {
           "t": "Fixed in airflow 3.3.1-2",
+          "u": null
+        },
+        {
+          "t": "Fixed in datahub-ingestion 1.6.0.1-3",
           "u": null
         }
       ],
@@ -69487,7 +70056,7 @@
       "title": "sqlparse is a non-validating SQL parser module for Python. Prior to 0.6.0, group_comments in…",
       "url": "https://scout.docker.com/v/DHI-hhmd-knzw-quwn-lmab",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-16T10:32:26Z",
+      "updated": "2026-12-20T18:47:02Z",
       "cves": [
         "CVE-2026-71491"
       ],
@@ -69499,6 +70068,10 @@
       "fix": [
         {
           "t": "Fixed in airflow 3.3.1-2",
+          "u": null
+        },
+        {
+          "t": "Fixed in datahub-ingestion 1.6.0.1-3",
           "u": null
         }
       ],
@@ -69696,7 +70269,7 @@
       "title": "sqlparse is a non-validating SQL parser module for Python. Prior to 0.6.0, sqlparse/filters/output.py fails to escape…",
       "url": "https://scout.docker.com/v/DHI-nzuj-v5br-jjbn-y3vk",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-16T10:33:24Z",
+      "updated": "2026-12-20T18:29:31Z",
       "cves": [
         "CVE-2026-59894"
       ],
@@ -69708,6 +70281,10 @@
       "fix": [
         {
           "t": "Fixed in airflow 3.3.1-2",
+          "u": null
+        },
+        {
+          "t": "Fixed in datahub-ingestion 1.6.0.1-3",
           "u": null
         }
       ],
@@ -70097,7 +70674,7 @@
       "title": "sqlparse is a non-validating SQL parser module for Python. Prior to 0.6.0, sqlparse.format(sql, reindent=True) and…",
       "url": "https://scout.docker.com/v/DHI-zd3f-hruw-r7n7-nbpw",
       "released": "2026-11-11T18:53:03Z",
-      "updated": "2026-12-16T10:35:49Z",
+      "updated": "2026-12-20T19:29:33Z",
       "cves": [
         "CVE-2026-84305"
       ],
@@ -70109,6 +70686,10 @@
       "fix": [
         {
           "t": "Fixed in airflow 3.3.1-2",
+          "u": null
+        },
+        {
+          "t": "Fixed in datahub-ingestion 1.6.0.1-3",
           "u": null
         }
       ],
@@ -77664,7 +78245,7 @@
       "title": "Prior to Apache Commons Net 3.9.0, Net's FTP client trusts the host from PASV response by default. A malicious server…",
       "url": "https://scout.docker.com/v/DHI-rlm3-jdon-laiw-rifq",
       "released": "2026-11-11T19:18:39Z",
-      "updated": "2026-12-15T05:03:27Z",
+      "updated": "2026-12-20T19:31:00Z",
       "cves": [
         "CVE-2021-37533"
       ],
@@ -77675,6 +78256,20 @@
         "Docker Hardened Images: druid-37-fips",
         "Docker Hardened Images: janusgraph-1.0",
         "Docker Hardened Images: janusgraph-1.1"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in druid-36-fips 36.0.0-38",
+          "u": null
+        },
+        {
+          "t": "Fixed in druid-36 36.0.0-38",
+          "u": null
+        },
+        {
+          "t": "Fixed in druid-37-fips 37.0.0-38",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -82235,7 +82830,7 @@
       "title": "Use of hard coded credentials in GoHarbor Harbor version 2.15.0 and below, allows attackers to use the default password…",
       "url": "https://scout.docker.com/v/DHI-2wfu-mpuc-tz25-6f4i",
       "released": "2026-11-11T19:46:17Z",
-      "updated": "2026-12-19T09:11:49Z",
+      "updated": "2026-12-20T18:30:51Z",
       "cves": [
         "CVE-2026-4404"
       ],
@@ -88706,7 +89301,7 @@
       "title": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.0, distribution can restore…",
       "url": "https://scout.docker.com/v/DHI-aiuc-yaaa-gsaj-cq7f",
       "released": "2026-11-11T21:53:20Z",
-      "updated": "2026-12-19T09:10:33Z",
+      "updated": "2026-12-20T20:09:31Z",
       "cves": [
         "CVE-2026-35172"
       ],
@@ -88727,7 +89322,7 @@
       "title": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.1, tag deletion via the…",
       "url": "https://scout.docker.com/v/DHI-bohu-gl6f-kmfs-ga2a",
       "released": "2026-11-11T21:53:20Z",
-      "updated": "2026-12-19T09:10:33Z",
+      "updated": "2026-12-20T20:19:52Z",
       "cves": [
         "CVE-2026-41888"
       ],
@@ -88748,7 +89343,7 @@
       "title": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.0, in pull-through cache…",
       "url": "https://scout.docker.com/v/DHI-uyay-gkee-rrko-cmil",
       "released": "2026-11-11T21:53:20Z",
-      "updated": "2026-12-19T09:10:45Z",
+      "updated": "2026-12-20T20:30:04Z",
       "cves": [
         "CVE-2026-33540"
       ],

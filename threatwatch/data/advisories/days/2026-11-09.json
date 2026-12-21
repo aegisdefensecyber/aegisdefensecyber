@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-09",
-  "count": 689,
+  "count": 699,
   "items": [
     {
       "id": "ELA-1882-1",
@@ -1745,7 +1745,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:96076",
       "released": "2026-11-09T01:45:39Z",
-      "updated": "2026-12-20T11:42:59Z",
+      "updated": "2026-12-20T23:41:32Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-32280",
@@ -2057,6 +2057,42 @@
       ],
       "lang": "en",
       "seen": "2026-12-01"
+    },
+    {
+      "id": "RHSA-2026:95377",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.20.46 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:95377",
+      "released": "2026-11-09T02:14:31Z",
+      "updated": "2026-12-18T22:40:53Z",
+      "cves": [
+        "CVE-2026-98432",
+        "CVE-2026-99284",
+        "CVE-2026-111497"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.20"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.20 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:95377"
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-20"
     },
     {
       "id": "RHSA-2026:96079",
@@ -22601,6 +22637,150 @@
       "seen": "2026-12-20"
     },
     {
+      "id": "UBUNTU-CVE-2026-84410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In apport before 2.37.0, an improper privilege management vulnerability allows an unprivileged local attacker to gain root privileges on systems where automatic crash reporting is enabled. The automatic crash report pro…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:39:25Z",
+      "cves": [
+        "CVE-2026-84410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: apport"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-86692",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In apport before 2.37.0, a path traversal vulnerability allows an attacker who can supply a crafted crash report to cause unintended file creation or overwrite outside the intended extraction directory when the report i…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:39:27Z",
+      "cves": [
+        "CVE-2026-86692"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: apport"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90585",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Renesas RA SCI UART driver's receive-error ISR, uart_ra_sci_eri_isr() in drivers/serial/uart_renesas_ra_sci.c, acknowledged the error condition only when a Zephyr interrupt-driven callback had already been registere…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90585"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90586",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The Xtensa MMU userspace port never initialized the per-thread page-table pointer thread->arch.ptables during thread setup, while arch_mem_domain_thread_add() in arch/xtensa/core/ptables.c uses a non-NULL value of that …",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90586"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90587",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "usbh_device_init() in subsys/usb/host/usbh_device.c rejects a device whose device descriptor advertises bNumConfigurations == 0, but it only logs the error and jumps to the cleanup label without setting the return code.…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90587"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90588",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The HTTP client's debug helper print_header_field() in subsys/net/lib/http/http_client.c formatted an http_parser data-callback slice with a %s conversion: snprintk(output, len + 1, \"%s\", str). The parser hands its call…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90588"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90589",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When CONFIG_THREAD_STACK_MEM_MAPPED is enabled, each thread stack is mapped into the kernel virtual address space with a guard page on either side, and the mapping is released during abort cleanup. k_thread_abort_cleanu…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90589"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90590",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The NXP ENET QoS Ethernet driver in drivers/ethernet/eth_nxp_enet_qos serialises transmission with a binary semaphore, data->tx.tx_sem, taken in eth_nxp_enet_qos_tx() and returned only by the transmit-completion interru…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90590"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90591",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The NXP ENET-QOS Ethernet driver's receive work handler eth_nxp_enet_qos_rx() in drivers/ethernet/eth_nxp_enet_qos hands each processed descriptor back to the DMA by writing desc->read.control = rx_desc_refresh_flags, w…",
+      "released": "2026-11-09T22:18:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90591"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: zephyr"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "AZL-113368",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -22870,7 +23050,7 @@
       "title": "golang.org/x/net/html: golang.org/x/net/html: Arbitrary code execution via Cross-Site Scripting",
       "url": "https://access.redhat.com/errata/RHSA-2026:96629",
       "released": "2026-11-09T22:26:19Z",
-      "updated": "2026-12-20T11:42:56Z",
+      "updated": "2026-12-20T23:41:32Z",
       "cves": [
         "CVE-2026-25681",
         "CVE-2026-27136",

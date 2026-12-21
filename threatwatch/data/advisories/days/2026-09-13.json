@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-13",
-  "count": 200,
+  "count": 207,
   "items": [
     {
       "id": "OSV-2026-1267",
@@ -20,6 +20,22 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90648",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wasm2c in WebAssembly wabt through 1.0.41 allows sandbox escape in some situations that primarily involve 32-bit platforms, aka a \"table flip\" attack. It does not check the return value of calloc() in wasm_rt_allocate_f…",
+      "released": "2026-09-13T00:17:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90648"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wabt"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "msrc_CVE-2026-89611",
@@ -652,13 +668,21 @@
       "title": "nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-89708.json",
       "released": "2026-09-13T01:03:39Z",
-      "updated": "2026-11-05T14:46:00Z",
+      "updated": "2026-12-19T14:01:19Z",
       "cves": [
         "CVE-2026-89708"
       ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
       "products": [
         "Azure Linux",
         "kernel"
+      ],
+      "fix": [
+        {
+          "t": "0:6.6.165.1-1.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -4031,6 +4055,22 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-90773",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "procs through 0.14.12 fails to sanitize escape sequences in process command lines before displaying them in the Command column. Local attackers can execute processes with malicious ANSI or OSC escape sequences in their …",
+      "released": "2026-09-13T11:17:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90773"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-procs"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "RUSTSEC-2026-0283",
       "src": "osv_rustsec",
       "vendor": "Rustsec",
@@ -4042,6 +4082,22 @@
         "crates.io: clear_on_drop"
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90776",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Nodemailer versions 9.1.0 through 10.0.4 contain a quadratic time complexity vulnerability in the addressparser component when parsing email addresses with RFC 5322 comments. Attackers can craft malicious email headers …",
+      "released": "2026-09-13T12:17:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90776"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: node-nodemailer"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "CVE-2026-90782",
@@ -4158,6 +4214,22 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2026-90573",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was identified in GPAC up to f1219cde. The impacted element is the function gf_sg_mfurl_del of the file scenegraph/vrml_tools.c of the component MP4Box. The manipulation leads to null pointer dereference…",
+      "released": "2026-09-13T18:16:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90573"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
       "id": "UBUNTU-CVE-2025-45480",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -4172,6 +4244,54 @@
         "Ubuntu: floodlight"
       ],
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90576",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A security vulnerability has been detected in GPAC up to f1219cde. Affected is the function gf_node_list_add_child of the file scenegraph/base_scenegraph.c of the component MP4Box. Such manipulation leads to null pointe…",
+      "released": "2026-09-13T19:16:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90576"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90577",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was detected in GPAC up to f1219cde. Affected by this vulnerability is the function gf_node_get_field of the file scenegraph/base_scenegraph.c of the component MP4Box. Performing a manipulation results i…",
+      "released": "2026-09-13T19:16:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90577"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-90578",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw has been found in GPAC up to f1219cde. Affected by this issue is the function gf_list_count of the file utils/list.c of the component MP4Box. Executing a manipulation can lead to use after free. The attack is res…",
+      "released": "2026-09-13T19:16:00Z",
+      "updated": "2026-11-24T10:42:53Z",
+      "cves": [
+        "CVE-2026-90578"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gpac"
+      ],
+      "seen": "2026-12-20"
     },
     {
       "id": "WID-SEC-W-2026-3321",
