@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-16",
-  "count": 157,
+  "count": 162,
   "items": [
     {
       "id": "openSUSE-SU-2026:11287-1",
@@ -4623,6 +4623,55 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "RHSA-2026:41064",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Advanced Cluster Management for Kubernetes v2.11.10 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:41064",
+      "released": "2026-07-16T18:54:24Z",
+      "updated": "2026-12-21T14:34:54Z",
+      "cves": [
+        "CVE-2025-9288",
+        "CVE-2025-13465",
+        "CVE-2026-21721",
+        "CVE-2026-22029",
+        "CVE-2026-25639",
+        "CVE-2026-42508",
+        "CVE-2026-44486",
+        "CVE-2026-44487",
+        "CVE-2026-44488",
+        "CVE-2026-44492",
+        "CVE-2026-44494",
+        "CVE-2026-44495",
+        "CVE-2026-44496",
+        "CVE-2026-44990",
+        "CVE-2026-46384",
+        "CVE-2026-46385"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Red Hat Advanced Cluster Management for Kubernetes",
+        "Red Hat Advanced Cluster Management for Kubernetes 2.11"
+      ],
+      "fix": [
+        {
+          "t": "Before you apply this update, make sure all previously released errata that are relevant to your system are applied. For details on how to apply this update, r…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:41064"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, implement strict input validation before passing any property paths to the _.unset and _.omit functions to block attempts to access the…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "UBUNTU-CVE-2026-46338",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5064,6 +5113,37 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2026-13713",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "YAML::Syck versions before 1.47 for Perl allow a use-after-free and double-free via an anchor node freed while still on the parser value stack. In the bundled libsyck, when an anchor name is redefined or removed, syck_h…",
+      "url": "https://ubuntu.com/security/notices/USN-9249-1",
+      "released": "2026-07-16T22:16:00Z",
+      "updated": "2026-12-01T22:22:29Z",
+      "cves": [
+        "CVE-2026-13713"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyaml-syck-perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.16.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.18.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.31-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-109520",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -5094,6 +5174,99 @@
         "Azure Linux: perl-YAML-Syck"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-57075",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "YAML::Syck versions before 1.47 for Perl allow an out-of-bounds read via a signed-char lookup-table index in syck_base64dec. The base64 decoder in the bundled libsyck indexes the 256-entry static table b64_xtable with a…",
+      "url": "https://ubuntu.com/security/notices/USN-9249-1",
+      "released": "2026-07-16T22:17:00Z",
+      "updated": "2026-12-01T22:28:08Z",
+      "cves": [
+        "CVE-2026-57075"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyaml-syck-perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.16.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.18.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.31-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-57076",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "YAML::Syck versions before 1.47 for Perl allow a heap use-after-free via an anchor name reused as an anchors-table key in syck_hdlr_add_anchor. In the bundled libsyck an anchor name allocated by syck_strndup is stored b…",
+      "url": "https://ubuntu.com/security/notices/USN-9249-1",
+      "released": "2026-07-16T22:17:00Z",
+      "updated": "2026-12-01T22:28:08Z",
+      "cves": [
+        "CVE-2026-57076"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyaml-syck-perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.16.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.18.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.31-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-57077",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "YAML::Syck versions before 1.47 for Perl allow an out-of-bounds read via an unbounded newline scan in newline_len. In the bundled libsyck newline_len and is_newline dereference the scan pointer, and the following byte f…",
+      "url": "https://ubuntu.com/security/notices/USN-9249-1",
+      "released": "2026-07-16T22:17:00Z",
+      "updated": "2026-12-01T22:28:08Z",
+      "cves": [
+        "CVE-2026-57077"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyaml-syck-perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.16.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.29-1ubuntu0.18.04.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in libyaml-syck-perl 1.31-1ubuntu0.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-109502",

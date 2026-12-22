@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-23",
-  "count": 2743,
+  "count": 2770,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1599",
@@ -283,46 +283,6 @@
       ],
       "lang": "fr",
       "seen": "2026-11-26"
-    },
-    {
-      "id": "RHSA-2026:102253",
-      "src": "direct_csaf",
-      "vendor": "SUSE",
-      "title": "CVE-2025-71116",
-      "url": "https://www.suse.com/security/cve/CVE-2025-71116/",
-      "released": "2026-11-23T00:00:00Z",
-      "updated": "2026-12-01T16:07:15Z",
-      "cves": [
-        "CVE-2025-71116",
-        "CVE-2026-22984",
-        "CVE-2026-22990",
-        "CVE-2026-23136",
-        "CVE-2026-53360",
-        "CVE-2026-64032",
-        "CVE-2026-72367",
-        "CVE-2026-81015",
-        "CVE-2026-89899",
-        "CVE-2026-93054",
-        "CVE-2026-98373",
-        "CVE-2026-98403",
-        "CVE-2026-98490",
-        "CVE-2026-98858",
-        "CVE-2026-99463",
-        "CVE-2026-99477",
-        "CVE-2026-99580",
-        "CVE-2026-99592",
-        "CVE-2026-99648",
-        "CVE-2026-99661"
-      ],
-      "sev": "HIGH",
-      "cvss": 8.8,
-      "fix": [
-        {
-          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
-          "u": null
-        }
-      ],
-      "seen": "2026-12-02"
     },
     {
       "id": "ALSA-2026:102089",
@@ -2569,6 +2529,22 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2026-134732",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw has been found in Open Asset Import Library Assimp up to 6.0.5. This affects the function ASEImporter::InternReadFile of the file code/AssetLib/ASE/ASELoader.cpp of the component ASE File Importer. This manipulat…",
+      "released": "2026-11-23T00:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134732"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: assimp"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "CVE-2026-134779",
       "src": "cvelistv5",
       "vendor": "Open Asset Import Library",
@@ -2700,6 +2676,62 @@
       ],
       "lang": "en",
       "seen": "2026-12-19"
+    },
+    {
+      "id": "RHSA-2026:102090",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: l2tp: pppol2tp: hold reference to session in pppol2tp_ioctl()",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102090",
+      "released": "2026-11-23T00:51:46Z",
+      "updated": "2026-12-22T03:31:55Z",
+      "cves": [
+        "CVE-2026-53262",
+        "CVE-2026-64549",
+        "CVE-2026-68148",
+        "CVE-2026-68470",
+        "CVE-2026-72003",
+        "CVE-2026-72084",
+        "CVE-2026-72298",
+        "CVE-2026-74446",
+        "CVE-2026-74637",
+        "CVE-2026-80663",
+        "CVE-2026-89450",
+        "CVE-2026-89559",
+        "CVE-2026-90057",
+        "CVE-2026-90255",
+        "CVE-2026-90347",
+        "CVE-2026-90429",
+        "CVE-2026-93283",
+        "CVE-2026-97422",
+        "CVE-2026-97425",
+        "CVE-2026-97427",
+        "CVE-2026-97494",
+        "CVE-2026-97495",
+        "CVE-2026-97496",
+        "CVE-2026-97497",
+        "CVE-2026-97528",
+        "CVE-2026-98232",
+        "CVE-2026-98281",
+        "CVE-2026-99064"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102090"
+        },
+        {
+          "t": "To mitigate this issue, prevent the `l2tp_ppp` kernel module from loading automatically: 1. Create a configuration file in `/etc/modprobe.d/` to disable loading of the module: ``` # echo \"install l2tp_ppp /bin/true\" > /etc/modprobe.d/l2tp_…",
+          "u": null
+        },
+        {
+          "t": "Systems can reduce exposure to this issue by avoiding legacy v1 fscrypt encryption policies that set the FSCRYPT_POLICY_FLAG_DIRECT_KEY flag: v2 encryption policies are not affected because their per-mode key structures are maintained per …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "CVE-2026-134781",
@@ -2881,6 +2913,54 @@
         "Open Asset Import Library Assimp"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-134779",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A weakness has been identified in Open Asset Import Library Assimp up to 6.0.6. The affected element is the function Assimp::ColladaLoader::CreateAnimation of the file code/AssetLib/Collada/ColladaLoader.cpp of the comp…",
+      "released": "2026-11-23T01:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134779"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: assimp"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-134780",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A security vulnerability has been detected in Open Asset Import Library Assimp up to 6.0.6. The impacted element is the function Assimp::JoinVerticesProcess::ProcessMesh of the file code/PostProcessing/JoinVerticesProce…",
+      "released": "2026-11-23T01:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134780"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: assimp"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-134781",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was detected in Open Asset Import Library Assimp up to 6.0.5. This affects the function Assimp::PretransformVertices::BuildMeshRefCountArray of the file PretransformVertices.cpp. Performing a manipulatio…",
+      "released": "2026-11-23T01:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134781"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: assimp"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:102156",
@@ -3214,6 +3294,22 @@
         "Xuxueli xxl-job"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-134782",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw has been found in Open Asset Import Library Assimp up to 6.0.6. This impacts the function Assimp::ColladaLoader::CreateMesh of the file code/AssetLib/Collada/ColladaLoader.cpp. Executing a manipulation can lead t…",
+      "released": "2026-11-23T02:16:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134782"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: assimp"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:102157",
@@ -45675,7 +45771,7 @@
       "title": "Red Hat Security Advisory: openssh security, bug fix, and enhancement update",
       "url": "https://access.redhat.com/errata/RHSA-2026:102195",
       "released": "2026-11-23T04:12:41Z",
-      "updated": "2026-12-16T10:41:15Z",
+      "updated": "2026-12-21T14:35:55Z",
       "cves": [
         "CVE-2026-106552",
         "CVE-2026-106553",
@@ -45910,7 +46006,7 @@
       "title": "Red Hat Security Advisory: openssh security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:102190",
       "released": "2026-11-23T04:45:41Z",
-      "updated": "2026-12-16T10:41:13Z",
+      "updated": "2026-12-21T14:36:01Z",
       "cves": [
         "CVE-2026-106552",
         "CVE-2026-106553",
@@ -46171,13 +46267,78 @@
       "seen": "2026-12-21"
     },
     {
+      "id": "RHSA-2026:102168",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: crypto: ecc - Fix carry overflow in vli multiplication",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102168",
+      "released": "2026-11-23T05:06:16Z",
+      "updated": "2026-12-22T03:32:09Z",
+      "cves": [
+        "CVE-2026-64313",
+        "CVE-2026-64458",
+        "CVE-2026-64491",
+        "CVE-2026-64549",
+        "CVE-2026-68148",
+        "CVE-2026-72053",
+        "CVE-2026-72084",
+        "CVE-2026-72220",
+        "CVE-2026-72242",
+        "CVE-2026-72499",
+        "CVE-2026-72500",
+        "CVE-2026-74316",
+        "CVE-2026-74637",
+        "CVE-2026-89545",
+        "CVE-2026-89700",
+        "CVE-2026-89708",
+        "CVE-2026-89713",
+        "CVE-2026-90102",
+        "CVE-2026-90255",
+        "CVE-2026-90347",
+        "CVE-2026-92495",
+        "CVE-2026-93221",
+        "CVE-2026-93224",
+        "CVE-2026-93250",
+        "CVE-2026-93283",
+        "CVE-2026-93800",
+        "CVE-2026-93813",
+        "CVE-2026-97415",
+        "CVE-2026-97528",
+        "CVE-2026-98232",
+        "CVE-2026-98281",
+        "CVE-2026-98549",
+        "CVE-2026-99064",
+        "CVE-2026-99167",
+        "CVE-2026-99227",
+        "CVE-2026-99288",
+        "CVE-2026-121876"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102168"
+        },
+        {
+          "t": "Systems can reduce exposure to this issue by avoiding legacy v1 fscrypt encryption policies that set the FSCRYPT_POLICY_FLAG_DIRECT_KEY flag: v2 encryption policies are not affected because their per-mode key structures are maintained per …",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "RHSA-2026:102191",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
       "title": "Red Hat Security Advisory: openssh security, bug fix, and enhancement update",
       "url": "https://access.redhat.com/errata/RHSA-2026:102191",
       "released": "2026-11-23T05:09:46Z",
-      "updated": "2026-12-16T10:41:14Z",
+      "updated": "2026-12-21T14:36:05Z",
       "cves": [
         "CVE-2026-106552",
         "CVE-2026-106553",
@@ -46208,6 +46369,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-134856",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A vulnerability was identified in Snes9x up to 1.63. The impacted element is the function S9xUnfreezeFromStream of the file snapshot.cpp of the component Save-State Screenshot Restoration. The manipulation leads to out-…",
+      "released": "2026-11-23T05:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-134856"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libretro-snes9x"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:102188",
@@ -46334,6 +46511,63 @@
       ],
       "lang": "en",
       "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:102167",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: udp: Fix wildcard bind conflict check when using hash2",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102167",
+      "released": "2026-11-23T05:42:36Z",
+      "updated": "2026-12-22T03:32:01Z",
+      "cves": [
+        "CVE-2026-31503",
+        "CVE-2026-64313",
+        "CVE-2026-72053",
+        "CVE-2026-72084",
+        "CVE-2026-72499",
+        "CVE-2026-72500",
+        "CVE-2026-74394",
+        "CVE-2026-74446",
+        "CVE-2026-89965",
+        "CVE-2026-90057",
+        "CVE-2026-90294",
+        "CVE-2026-90413",
+        "CVE-2026-90414",
+        "CVE-2026-92495",
+        "CVE-2026-97422",
+        "CVE-2026-97425",
+        "CVE-2026-97427",
+        "CVE-2026-97493",
+        "CVE-2026-97494",
+        "CVE-2026-97495",
+        "CVE-2026-97496",
+        "CVE-2026-97497",
+        "CVE-2026-97524",
+        "CVE-2026-98122",
+        "CVE-2026-98281",
+        "CVE-2026-98374",
+        "CVE-2026-98549",
+        "CVE-2026-99227",
+        "CVE-2026-99288"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102167"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "ROOT-OS-DEBIAN-13-CVE-2018-20796",
@@ -47426,7 +47660,7 @@
       "title": "undici: undici: Denial of Service via unrequested WebSocket subprotocol",
       "url": "https://access.redhat.com/errata/RHSA-2026:102223",
       "released": "2026-11-23T07:44:51Z",
-      "updated": "2026-12-18T11:41:33Z",
+      "updated": "2026-12-22T03:32:44Z",
       "cves": [
         "CVE-2026-19534",
         "CVE-2026-37004",
@@ -49980,6 +50214,38 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "RHSA-2026:102250",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: fence-agents security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102250",
+      "released": "2026-11-23T10:06:24Z",
+      "updated": "2026-12-21T14:36:15Z",
+      "cves": [
+        "CVE-2026-144304"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)",
+        "Red Hat Enterprise Linux High Availability E4S (v.9.2)",
+        "Red Hat Enterprise Linux Resilient Storage E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102250"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "CVE-2026-123886",
       "src": "cvelistv5",
       "vendor": "Spring",
@@ -50523,7 +50789,7 @@
       "title": "net/http: golang.org/x/net/http2: golang: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion",
       "url": "https://access.redhat.com/errata/RHSA-2026:102266",
       "released": "2026-11-23T10:37:06Z",
-      "updated": "2026-12-18T11:41:33Z",
+      "updated": "2026-12-22T03:32:44Z",
       "cves": [
         "CVE-2026-78659",
         "CVE-2026-78667",
@@ -51042,6 +51308,54 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "RHSA-2026:102253",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: libceph: make decode_pool() more resilient against corrupted osdmaps",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102253",
+      "released": "2026-11-23T11:14:46Z",
+      "updated": "2026-12-22T03:32:02Z",
+      "cves": [
+        "CVE-2025-71116",
+        "CVE-2026-22984",
+        "CVE-2026-22990",
+        "CVE-2026-23136",
+        "CVE-2026-53360",
+        "CVE-2026-64032",
+        "CVE-2026-72367",
+        "CVE-2026-81015",
+        "CVE-2026-89899",
+        "CVE-2026-93054",
+        "CVE-2026-98373",
+        "CVE-2026-98403",
+        "CVE-2026-98490",
+        "CVE-2026-98858",
+        "CVE-2026-99463",
+        "CVE-2026-99477",
+        "CVE-2026-99580",
+        "CVE-2026-99592",
+        "CVE-2026-99648",
+        "CVE-2026-99661"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102253"
+        },
+        {
+          "t": "To mitigate this issue and if Ceph not being used, then prevent module libceph from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to prevent it from loading automatically.",
+          "u": null
+        },
+        {
+          "t": "If Ceph not being used, then possible to disable it. To mitigate this issue, prevent module libceph from being loaded. Please see https://access.redhat.com/solutions/41278 for how to blacklist a kernel module to prevent it from loading aut…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-02"
+    },
+    {
       "id": "CVE-2026-134890",
       "src": "cvelistv5",
       "title": "osCommerce Order Placement OrderAbstract.php save_products sql injection",
@@ -51120,6 +51434,25 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135055",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in the GLib DMA-BUF path of WebKitGTK. The UIProcess trusted fds.size() as the DMA-BUF plane count when handling AcceleratedBackingStore::DidCreateDMABufBuffer and copied offsets and strides without ver…",
+      "released": "2026-11-23T11:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135055"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: qtwebkit-opensource-src",
+        "Ubuntu: qtwebkit-source",
+        "Ubuntu: webkit2gtk",
+        "Ubuntu: webkitgtk"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "CVE-2026-134891",
@@ -53225,7 +53558,7 @@
       "title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:102292",
       "released": "2026-11-23T13:44:28Z",
-      "updated": "2026-12-18T11:41:33Z",
+      "updated": "2026-12-22T03:32:44Z",
       "cves": [
         "CVE-2026-78660",
         "CVE-2026-78667",
@@ -54765,6 +55098,40 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "UBUNTU-CVE-2026-135168",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "msgpack-c C++ library cpp-3.0.0 through cpp-9.0.0, when built with MSGPACK_USE_X3_PARSE, contains an out-of-bounds heap read in x3_parse.hpp due to assuming contiguous input. Attackers can supply msgpack str, bin or ext…",
+      "released": "2026-11-23T15:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135168"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: msgpack-c",
+        "Ubuntu: msgpack-cxx"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135169",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "msgpack-c C++ library cpp-3.0.0 through cpp-9.0.0 contains a use-after-free vulnerability in the Boost.X3 parser in include/msgpack/v2/x3_parse.hpp when built with MSGPACK_USE_X3_PARSE in reference mode. Attackers can s…",
+      "released": "2026-11-23T15:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135169"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: msgpack-c",
+        "Ubuntu: msgpack-cxx"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "JLSEC-2026-1390",
       "src": "osv_julia",
       "vendor": "Julia",
@@ -55180,7 +55547,7 @@
       "title": "github.com/moby/go-archive: moby/go-archive: Arbitrary file write via link following in tar extraction",
       "url": "https://access.redhat.com/errata/RHSA-2026:102296",
       "released": "2026-11-23T15:32:20Z",
-      "updated": "2026-12-18T11:41:34Z",
+      "updated": "2026-12-22T03:32:46Z",
       "cves": [
         "CVE-2026-17106",
         "CVE-2026-19730",
@@ -57082,6 +57449,31 @@
         "Red Hat Red Hat Single Sign-On 7"
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:102584",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102584",
+      "released": "2026-11-23T15:57:56Z",
+      "updated": "2026-12-22T03:32:53Z",
+      "cves": [
+        "CVE-2026-78667"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For more about Ansible Automation Portal Operator, see References links",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102584"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "CVE-2026-101220",
@@ -59596,6 +59988,54 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2026-135294",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "LibreCAD through 2.2.1.6 contains a heap-based out-of-bounds write vulnerability in RS_FilterDXF1::readFileInBuffer() caused by unvalidated truncation of the 64-bit file size. Attackers can persuade users to open a craf…",
+      "released": "2026-11-23T17:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135294"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: librecad"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135295",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FontForge through 20251009 contains a heap out-of-bounds write vulnerability in PcfReadEncodingsNames() that allows attackers to corrupt memory via negative glyph indices from truncated PCF encodings tables. Attackers c…",
+      "released": "2026-11-23T17:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135295"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fontforge"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135296",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "LibreCAD through 2.2.1.6 contains an out-of-bounds access vulnerability in picPunto::processFilePic() of the PIC import plugin that allows attackers to read past QStringList bounds via coordinate tokens lacking commas. …",
+      "released": "2026-11-23T17:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135296"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: librecad"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-117425",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -60794,6 +61234,119 @@
         "ONLYOFFICE onlyoffice-humhub"
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135433",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FLTK through 1.4.5 contains a heap buffer overflow vulnerability in Fl_BMP_Image::load_bmp_() that allows attackers to corrupt heap memory by supplying crafted BMP or ICO files. Attackers can specify very large image di…",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135433"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fltk1.3",
+        "Ubuntu: fltk1.4"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135440",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains a heap use-after-free vulnerability in the Vorbis setup header parser that allows attackers to trigger reads of freed memory via crafted files. Attackers can supply a crafted Ogg/Vorbi…",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135440"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135441",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains an uninitialized pointer dereference vulnerability because the File_Mpeg4_Descriptors constructor leaves the IsCmaf pointer holding stale heap contents. Attackers can supply a crafted …",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135441"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135442",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains an out-of-bounds read vulnerability in the MPEG-4 Visual parser that allows attackers to read global memory via an uninitialized frame_rate_code index into Mpegv_frame_rate. Attackers …",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135442"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135443",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains an out-of-bounds read vulnerability in the VC-1 parser that uses uninitialized AspectRatio, profile and colordiff_format members as unchecked table indices. Attackers can supply a craf…",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135443"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135444",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains an out-of-bounds read vulnerability in File_Mpegv::Streams_Fill() that allows attackers to read adjacent memory via an uninitialized chroma_format index. Attackers can craft media file…",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135444"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135445",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MediaInfoLib before 26.10 contains a divide-by-zero vulnerability in TimeCode::FromString() that allows attackers to crash applications by supplying hour-unit timestamps with fewer than three fractional digits. Attacker…",
+      "released": "2026-11-23T18:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135445"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libmediainfo"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-115981",
@@ -64819,6 +65372,23 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-134056",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds write issue exists in padded block cipher decryption in AWS-LC. It affects applications that decrypt CBC or ECB ciphertext with PKCS7 padding over multiple calls into the minimum documented output buffe…",
+      "released": "2026-11-23T20:17:00Z",
+      "updated": "2026-11-25T17:45:52Z",
+      "cves": [
+        "CVE-2026-134056"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: rust-aws-lc-rs",
+        "Ubuntu: rust-aws-lc-sys"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-116255",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -67336,7 +67906,7 @@
       "title": "Extractor.Extract checks archive entry paths lexically against the destination chroot and then creates files…",
       "url": "https://scout.docker.com/v/DHI-injj-nl6g-uvgv-iknz",
       "released": "2026-11-23T21:01:35Z",
-      "updated": "2026-12-20T15:30:01Z",
+      "updated": "2026-12-21T16:08:33Z",
       "products": [
         "Docker Hardened Images: gitlab-runner-18",
         "Docker Hardened Images: gitlab-runner-18-dev",
@@ -67667,6 +68237,22 @@
         "Azure Linux: rubygem-elasticsearch"
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135472",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "open62541 1.5.0 through 1.5.10 contains a use-after-free and double free vulnerability in the lookupRefType() function in src/util/ua_util.c that allows attackers to corrupt the heap of the server process by supplying a…",
+      "released": "2026-11-23T21:17:00Z",
+      "updated": "2026-11-25T17:45:53Z",
+      "cves": [
+        "CVE-2026-135472"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: open62541"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-116020",
@@ -68973,6 +69559,23 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2026-132615",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The ggml-rpc server suffers from an uninitialized heap memory disclosure vulnerability where the alloc_buffer function provides new clients with buffers containing stale data from previously freed allocations. This allo…",
+      "released": "2026-11-23T22:20:00Z",
+      "updated": "2026-11-28T04:10:31Z",
+      "cves": [
+        "CVE-2026-132615"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ggml",
+        "Ubuntu: llama.cpp"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-116126",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -70056,7 +70659,7 @@
       "title": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4771",
       "released": "2026-11-23T23:00:00Z",
-      "updated": "2026-12-13T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-107494",
         "CVE-2026-121482",

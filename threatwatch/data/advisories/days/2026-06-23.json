@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-23",
-  "count": 231,
+  "count": 238,
   "items": [
     {
       "id": "openSUSE-SU-2026:11104-1",
@@ -2229,6 +2229,33 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-56376",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "ImageMagick before 7.1.2-15 and 6.9.13-40 contains a heap use-after-free in the meta coder: when memory allocation fails, a single byte is written to a stale pointer. Remote attackers can trigger it by processing specia…",
+      "url": "https://ubuntu.com/security/notices/USN-9314-1",
+      "released": "2026-06-23T13:16:00Z",
+      "updated": "2026-12-01T22:28:07Z",
+      "cves": [
+        "CVE-2026-56376"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: imagemagick"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in imagemagick 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5+esm17",
+          "u": null
+        },
+        {
+          "t": "Fixed in imagemagick 8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "UBUNTU-CVE-2026-56379",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -4311,6 +4338,37 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-56968",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "GNU SASL before 2.2.4 lacks sanitization of a short challenge in _gsasl_ntlm_client_step in the NTLM client, which could result in memory disclosure via a crafted server.",
+      "url": "https://ubuntu.com/security/notices/USN-9240-1",
+      "released": "2026-06-23T17:17:00Z",
+      "updated": "2026-12-01T22:28:08Z",
+      "cves": [
+        "CVE-2026-56968"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: gsasl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gsasl 1.8.0-2ubuntu2+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in gsasl 1.8.0-8ubuntu2+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in gsasl 1.8.0-8ubuntu3+esm3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-90213",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -4625,6 +4683,49 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-45135",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Caddy is an extensible server platform that uses TLS by default. From 2.7.0 until 2.11.3, the FastCGI transport's splitPos() in modules/caddyhttp/reverseproxy/fastcgi/fastcgi.go misuses golang.org/x/text/search with sea…",
+      "released": "2026-06-23T18:17:00Z",
+      "updated": "2026-12-01T22:25:45Z",
+      "cves": [
+        "CVE-2026-45135"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: caddy"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-45692",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Caddy is an extensible server platform that uses TLS by default. From 2.4.0 until 2.11.3, the authorization layer and the /config traversal layer do not agree on what object the path refers to. In this case, a path auth…",
+      "url": "https://ubuntu.com/security/notices/USN-9260-1",
+      "released": "2026-06-23T18:17:00Z",
+      "updated": "2026-12-01T22:25:46Z",
+      "cves": [
+        "CVE-2026-45692"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: caddy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in caddy 2.6.2-6ubuntu0.24.04.3+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in caddy 2.6.2-14ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-109698",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -4661,6 +4762,76 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52844",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Caddy is an extensible server platform that uses TLS by default. Prior to 2.11.4, on Windows, Caddy path matchers treat /private\\secret.txt as outside /private/*, but file_server later resolves the same request path as …",
+      "released": "2026-06-23T18:18:00Z",
+      "updated": "2026-12-01T22:27:01Z",
+      "cves": [
+        "CVE-2026-52844"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: caddy"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52845",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Caddy is an extensible server platform that uses TLS by default. Prior to 2.11.4, forward_auth copy_headers deletes the exact client-supplied identity header before copying the trusted value from the auth gateway. But w…",
+      "url": "https://ubuntu.com/security/notices/USN-9260-1",
+      "released": "2026-06-23T18:18:00Z",
+      "updated": "2026-12-01T22:27:01Z",
+      "cves": [
+        "CVE-2026-52845"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: caddy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in caddy 2.6.2-6ubuntu0.24.04.3+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in caddy 2.6.2-14ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52846",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Caddy is an extensible server platform that uses TLS by default. Prior to 2.11.4, Caddy’s stripHTML template function cannot reliably remove all HTML tags from input strings. Certain malformed HTML, such as img src=x on…",
+      "url": "https://ubuntu.com/security/notices/USN-9260-1",
+      "released": "2026-06-23T18:18:00Z",
+      "updated": "2026-12-01T22:27:01Z",
+      "cves": [
+        "CVE-2026-52846"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: caddy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in caddy 2.6.2-6ubuntu0.24.04.3+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in caddy 2.6.2-14ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "UBUNTU-CVE-2026-57053",
@@ -5765,7 +5936,7 @@
       "title": "dnsmasq: Schwachstelle ermöglicht Offenlegung von Informationen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2042",
       "released": "2026-06-23T22:00:00Z",
-      "updated": "2026-12-16T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-12969"
       ],
@@ -5920,7 +6091,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2056",
       "released": "2026-06-23T22:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-52912",
         "CVE-2026-52913",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-24",
-  "count": 1700,
+  "count": 1712,
   "items": [
     {
       "id": "ELA-1902-1",
@@ -3041,7 +3041,7 @@
       "title": "podman: Arbitrary file write when importing OCI archive",
       "url": "https://access.redhat.com/errata/RHSA-2026:102708",
       "released": "2026-11-24T01:10:56Z",
-      "updated": "2026-12-03T23:46:09Z",
+      "updated": "2026-12-22T03:32:54Z",
       "cves": [
         "CVE-2025-11395",
         "CVE-2026-27145",
@@ -3088,6 +3088,22 @@
         }
       ],
       "seen": "2026-12-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135690",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CivetWeb through 1.16 built with USE_HTTP2 and enable_http2 contains a heap out-of-bounds read vulnerability in hpack_decode() in src/http2.inl. Unauthenticated remote attackers can send a crafted HEADERS frame ending w…",
+      "released": "2026-11-24T01:17:00Z",
+      "updated": "2026-11-25T17:45:54Z",
+      "cves": [
+        "CVE-2026-135690"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: civetweb"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-116240",
@@ -3174,6 +3190,67 @@
       ],
       "lang": "en",
       "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:102710",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "kernel: Kernel: Denial of Service in network socket error handling",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102710",
+      "released": "2026-11-24T01:23:13Z",
+      "updated": "2026-12-22T03:31:56Z",
+      "cves": [
+        "CVE-2026-22977",
+        "CVE-2026-64313",
+        "CVE-2026-64375",
+        "CVE-2026-64458",
+        "CVE-2026-64491",
+        "CVE-2026-64549",
+        "CVE-2026-68148",
+        "CVE-2026-68470",
+        "CVE-2026-72084",
+        "CVE-2026-74446",
+        "CVE-2026-74574",
+        "CVE-2026-74637",
+        "CVE-2026-80663",
+        "CVE-2026-89450",
+        "CVE-2026-89965",
+        "CVE-2026-90057",
+        "CVE-2026-90315",
+        "CVE-2026-90429",
+        "CVE-2026-97422",
+        "CVE-2026-97425",
+        "CVE-2026-97427",
+        "CVE-2026-97493",
+        "CVE-2026-97494",
+        "CVE-2026-97495",
+        "CVE-2026-97496",
+        "CVE-2026-97497",
+        "CVE-2026-97528",
+        "CVE-2026-98232",
+        "CVE-2026-98281",
+        "CVE-2026-98323",
+        "CVE-2026-98442",
+        "CVE-2026-99064",
+        "CVE-2026-99227"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258 The system must be rebooted for this update to take effect. Red Hat recommends treating all …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102710"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "Systems can reduce exposure to this issue by avoiding legacy v1 fscrypt encryption policies that set the FSCRYPT_POLICY_FLAG_DIRECT_KEY flag: v2 encryption policies are not affected because their per-mode key structures are maintained per …",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "DHI-cv72-d3pc-z2nf-u26e",
@@ -11294,7 +11371,7 @@
       "vendor": "Ubuntu",
       "title": "Since the fix for CVE-2025-64500, Request::getPathInfo() strips the script name from the start of the URL. It does so even when the script name is only the start of a longer path segment. With SCRIPT_NAME set to /index.…",
       "released": "2026-11-24T09:17:00Z",
-      "updated": "2026-11-24T09:17:00Z",
+      "updated": "2026-11-28T04:10:34Z",
       "cves": [
         "CVE-2026-135801"
       ],
@@ -11310,7 +11387,7 @@
       "vendor": "Ubuntu",
       "title": "When Request::getBaseUrl() does not find the script name at the start of the request URI, it looks for it further into the path. This supports web servers that rewrite every URL to a front controller in a subdirectory. …",
       "released": "2026-11-24T09:17:00Z",
-      "updated": "2026-11-24T09:17:00Z",
+      "updated": "2026-11-28T04:10:34Z",
       "cves": [
         "CVE-2026-135802"
       ],
@@ -11326,7 +11403,7 @@
       "vendor": "Ubuntu",
       "title": "Most methods of Symfony\\Component\\Filesystem\\Path rely on Path::split(), which takes everything before the first :// as the root of a path. It doesn't check that this prefix is a URI scheme, so the .. segments in that p…",
       "released": "2026-11-24T09:17:00Z",
-      "updated": "2026-11-24T09:17:00Z",
+      "updated": "2026-11-28T04:10:34Z",
       "cves": [
         "CVE-2026-135803"
       ],
@@ -11342,7 +11419,7 @@
       "vendor": "Ubuntu",
       "title": "The fix for CVE-2026-45756 lowers pcre.backtrack_limit to 10000 around each preg_match() call of the match() and search() filter functions. That limit applies to one starting position, not to one call. PCRE resets its c…",
       "released": "2026-11-24T09:17:00Z",
-      "updated": "2026-11-24T09:17:00Z",
+      "updated": "2026-11-28T04:10:34Z",
       "cves": [
         "CVE-2026-135804"
       ],
@@ -12616,7 +12693,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:102902",
       "released": "2026-11-24T10:41:56Z",
-      "updated": "2026-12-03T23:46:11Z",
+      "updated": "2026-12-22T03:32:55Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-31133",
@@ -12730,7 +12807,7 @@
       "title": "podman: Arbitrary file write when importing OCI archive",
       "url": "https://access.redhat.com/errata/RHSA-2026:102514",
       "released": "2026-11-24T10:44:46Z",
-      "updated": "2026-12-03T23:46:07Z",
+      "updated": "2026-12-22T03:32:49Z",
       "cves": [
         "CVE-2025-11395",
         "CVE-2026-27145",
@@ -13535,7 +13612,7 @@
       "title": "crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries",
       "url": "https://access.redhat.com/errata/RHSA-2026:102529",
       "released": "2026-11-24T11:15:24Z",
-      "updated": "2026-12-03T23:46:09Z",
+      "updated": "2026-12-22T03:32:53Z",
       "cves": [
         "CVE-2026-27145",
         "CVE-2026-32281",
@@ -15146,10 +15223,11 @@
       "title": "net: golang: Go net package: Denial of Service via long CNAME response in LookupCNAME",
       "url": "https://access.redhat.com/errata/RHSA-2026:102905",
       "released": "2026-11-24T12:08:43Z",
-      "updated": "2026-12-03T23:46:13Z",
+      "updated": "2026-12-22T03:32:57Z",
       "cves": [
         "CVE-2026-33811",
         "CVE-2026-33818",
+        "CVE-2026-39829",
         "CVE-2026-39831",
         "CVE-2026-39835",
         "CVE-2026-46597",
@@ -16038,7 +16116,7 @@
       "title": "net: golang: Go net package: Denial of Service via long CNAME response in LookupCNAME",
       "url": "https://access.redhat.com/errata/RHSA-2026:102526",
       "released": "2026-11-24T12:41:18Z",
-      "updated": "2026-12-03T23:46:12Z",
+      "updated": "2026-12-22T03:32:49Z",
       "cves": [
         "CVE-2026-33811",
         "CVE-2026-33818",
@@ -16080,7 +16158,7 @@
       "title": "buildah: Buildah: Container escape via improper bind mount validation",
       "url": "https://access.redhat.com/errata/RHSA-2026:102524",
       "released": "2026-11-24T12:41:40Z",
-      "updated": "2026-12-03T23:46:11Z",
+      "updated": "2026-12-22T03:32:48Z",
       "cves": [
         "CVE-2024-1753",
         "CVE-2025-11395",
@@ -16194,6 +16272,99 @@
         "VeronaLabs WP Statistics"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2026:102947",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Update Infrastructure 5.4 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:102947",
+      "released": "2026-11-24T12:53:35Z",
+      "updated": "2026-12-21T14:39:52Z",
+      "cves": [
+        "CVE-2026-3784",
+        "CVE-2026-5545",
+        "CVE-2026-6253",
+        "CVE-2026-6429",
+        "CVE-2026-6554",
+        "CVE-2026-7168",
+        "CVE-2026-8674",
+        "CVE-2026-8932",
+        "CVE-2026-12345",
+        "CVE-2026-13595",
+        "CVE-2026-15176",
+        "CVE-2026-19445",
+        "CVE-2026-19553",
+        "CVE-2026-34743",
+        "CVE-2026-35189",
+        "CVE-2026-35191",
+        "CVE-2026-42772",
+        "CVE-2026-43961",
+        "CVE-2026-53613",
+        "CVE-2026-53615",
+        "CVE-2026-54872",
+        "CVE-2026-54873",
+        "CVE-2026-54875",
+        "CVE-2026-71199",
+        "CVE-2026-71200",
+        "CVE-2026-72897",
+        "CVE-2026-75804",
+        "CVE-2026-75805",
+        "CVE-2026-75806",
+        "CVE-2026-77696",
+        "CVE-2026-78367",
+        "CVE-2026-84784",
+        "CVE-2026-84837",
+        "CVE-2026-86805",
+        "CVE-2026-89092",
+        "CVE-2026-95619",
+        "CVE-2026-95818",
+        "CVE-2026-97205",
+        "CVE-2026-97687",
+        "CVE-2026-97689",
+        "CVE-2026-102010",
+        "CVE-2026-103995",
+        "CVE-2026-106552",
+        "CVE-2026-106553",
+        "CVE-2026-106582",
+        "CVE-2026-106583",
+        "CVE-2026-106585",
+        "CVE-2026-107364",
+        "CVE-2026-107708",
+        "CVE-2026-107778",
+        "CVE-2026-107884",
+        "CVE-2026-111423",
+        "CVE-2026-112314",
+        "CVE-2026-112315",
+        "CVE-2026-112316",
+        "CVE-2026-112317",
+        "CVE-2026-112318",
+        "CVE-2026-112319",
+        "CVE-2026-112320",
+        "CVE-2026-112321"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.1,
+      "products": [
+        "Red Hat Update Infrastructure",
+        "Red Hat Update Infrastructure 5"
+      ],
+      "fix": [
+        {
+          "t": "The container images provided by this release, apart from the installer, should be deployed using rhui-installer utility. See the official documentation for mo…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:102947"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, applications using libcurl can disable connection reuse. This can be achieved by setting one of the following libcurl options: CURLOPT_…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:102947",
@@ -16380,7 +16551,7 @@
       "title": "Friendica through 2026.05-1 Impersonation via APContact::compactProfile() Key Overwrite",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-136123",
       "released": "2026-11-24T13:00:05Z",
-      "updated": "2026-11-24T16:36:21Z",
+      "updated": "2026-12-17T21:54:19Z",
       "cves": [
         "CVE-2026-136123"
       ],
@@ -23667,7 +23838,7 @@
       "title": "Red Hat Security Advisory: python-botocore security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:103245",
       "released": "2026-11-24T15:47:55Z",
-      "updated": "2026-12-16T06:32:49Z",
+      "updated": "2026-12-21T14:36:12Z",
       "sev": "HIGH",
       "products": [
         "Red Hat Enterprise Linux",
@@ -24920,6 +25091,99 @@
         "pion dtls"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "RHSA-2026:103315",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Inference 3.5.4 (CPU)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103315",
+      "released": "2026-11-24T16:45:12Z",
+      "updated": "2026-12-21T14:35:33Z",
+      "cves": [
+        "CVE-2023-40403",
+        "CVE-2025-63757",
+        "CVE-2025-67899",
+        "CVE-2026-3276",
+        "CVE-2026-4360",
+        "CVE-2026-6385",
+        "CVE-2026-7210",
+        "CVE-2026-8461",
+        "CVE-2026-8643",
+        "CVE-2026-9540",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-11972",
+        "CVE-2026-12491",
+        "CVE-2026-12706",
+        "CVE-2026-13573",
+        "CVE-2026-15679",
+        "CVE-2026-17572",
+        "CVE-2026-17573",
+        "CVE-2026-17574",
+        "CVE-2026-18393",
+        "CVE-2026-19023",
+        "CVE-2026-19024",
+        "CVE-2026-19025",
+        "CVE-2026-19026",
+        "CVE-2026-19027",
+        "CVE-2026-19028",
+        "CVE-2026-26197",
+        "CVE-2026-26199",
+        "CVE-2026-26200",
+        "CVE-2026-30997",
+        "CVE-2026-30998",
+        "CVE-2026-30999",
+        "CVE-2026-34734",
+        "CVE-2026-37237",
+        "CVE-2026-38343",
+        "CVE-2026-38344",
+        "CVE-2026-38345",
+        "CVE-2026-38346",
+        "CVE-2026-38347",
+        "CVE-2026-38348",
+        "CVE-2026-38349",
+        "CVE-2026-38350",
+        "CVE-2026-40962",
+        "CVE-2026-42371",
+        "CVE-2026-43871",
+        "CVE-2026-44927",
+        "CVE-2026-44928",
+        "CVE-2026-45736",
+        "CVE-2026-47155",
+        "CVE-2026-47265",
+        "CVE-2026-48145",
+        "CVE-2026-48522",
+        "CVE-2026-48524",
+        "CVE-2026-48525",
+        "CVE-2026-48586",
+        "CVE-2026-48779",
+        "CVE-2026-48817",
+        "CVE-2026-50269",
+        "CVE-2026-52296"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat AI Inference Server",
+        "Red Hat AI Inference Server 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:103315",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103315"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, users should avoid processing untrusted or specially crafted media files with applications that utilize FFmpeg. Limiting the exposure o…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "https://cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1202",
@@ -28715,6 +28979,64 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "RHSA-2026:103383",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "fickling: fickling: Arbitrary code execution via safety check bypass",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103383",
+      "released": "2026-11-24T17:56:58Z",
+      "updated": "2026-12-22T03:32:59Z",
+      "cves": [
+        "CVE-2026-16760",
+        "CVE-2026-49825",
+        "CVE-2026-53613",
+        "CVE-2026-56851",
+        "CVE-2026-57845",
+        "CVE-2026-66007",
+        "CVE-2026-69112",
+        "CVE-2026-69243",
+        "CVE-2026-69244",
+        "CVE-2026-69247",
+        "CVE-2026-71211",
+        "CVE-2026-78659",
+        "CVE-2026-78660",
+        "CVE-2026-78661",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-89032",
+        "CVE-2026-93348",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-102266",
+        "CVE-2026-102831",
+        "CVE-2026-112900",
+        "CVE-2026-112902",
+        "CVE-2026-112940",
+        "CVE-2026-116591",
+        "CVE-2026-116690",
+        "CVE-2026-116692",
+        "CVE-2026-118669",
+        "CVE-2026-118938"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "fix": [
+        {
+          "t": "For Red Hat OpenShift AI 3.5.4 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this errata update: https://docs.redhat.com/en/docume…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103383"
+        },
+        {
+          "t": "Review /etc/fstab and remove the user or users mount option from any entry where unprivileged user mounting is not strictly required. This eliminates the prerequisite for exploitation. For entries that must retain user mount capability, en…",
+          "u": null
+        },
+        {
+          "t": "--- CME Mitigation Guidance (2026-11-02) --- Disclaimer: The following mitigation solutions are provided as a courtesy, pending the application of an official patch. This content was generated utilizing AI tools in conjunction with data fr…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "SUSE-SU-2026:5432-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -29254,6 +29576,36 @@
       "seen": "2026-12-04"
     },
     {
+      "id": "RHSA-2026:103274",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103274",
+      "released": "2026-11-24T18:31:31Z",
+      "updated": "2026-12-21T14:36:15Z",
+      "cves": [
+        "CVE-2026-116591"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103274"
+        },
+        {
+          "t": "Reject or filter untrusted Zstandard-compressed payloads at ingress proxies, or restrict decompression endpoints to authenticated, trusted clients. No direct c…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "CVE-2026-134066",
       "src": "cvelistv5",
       "vendor": "AWS",
@@ -29607,6 +29959,36 @@
         "Adobe Adobe Experience Manager 6.5 LTS"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:103289",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103289",
+      "released": "2026-11-24T18:38:26Z",
+      "updated": "2026-12-21T14:36:18Z",
+      "cves": [
+        "CVE-2026-116591"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103289"
+        },
+        {
+          "t": "Reject or filter untrusted Zstandard-compressed payloads at ingress proxies, or restrict decompression endpoints to authenticated, trusted clients. No direct c…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "CVE-2026-122455",
@@ -32250,6 +32632,36 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "RHSA-2026:103291",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103291",
+      "released": "2026-11-24T18:49:12Z",
+      "updated": "2026-12-21T14:36:13Z",
+      "cves": [
+        "CVE-2026-116591"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103291"
+        },
+        {
+          "t": "Reject or filter untrusted Zstandard-compressed payloads at ingress proxies, or restrict decompression endpoints to authenticated, trusted clients. No direct c…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "CVE-2026-130171",
       "src": "cvelistv5",
       "vendor": "Significant-Gravitas",
@@ -32590,6 +33002,36 @@
         }
       ],
       "seen": "2026-11-30"
+    },
+    {
+      "id": "RHSA-2026:103287",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103287",
+      "released": "2026-11-24T19:17:21Z",
+      "updated": "2026-12-21T14:36:18Z",
+      "cves": [
+        "CVE-2026-116591"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103287"
+        },
+        {
+          "t": "Reject or filter untrusted Zstandard-compressed payloads at ingress proxies, or restrict decompression endpoints to authenticated, trusted clients. No direct c…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "UBUNTU-CVE-2026-136404",
@@ -33373,7 +33815,7 @@
       "title": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML…",
       "url": "https://scout.docker.com/v/DHI-p63q-3v75-2dp4-zywz",
       "released": "2026-11-24T19:35:15Z",
-      "updated": "2026-12-20T22:37:51Z",
+      "updated": "2026-12-21T17:20:16Z",
       "cves": [
         "CVE-2026-97045"
       ],
@@ -34505,13 +34947,106 @@
       "seen": "2026-12-21"
     },
     {
+      "id": "RHSA-2026:103421",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Inference 3.5.4 (CUDA)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103421",
+      "released": "2026-11-24T20:19:59Z",
+      "updated": "2026-12-21T14:35:34Z",
+      "cves": [
+        "CVE-2023-40403",
+        "CVE-2025-63757",
+        "CVE-2025-67899",
+        "CVE-2026-3276",
+        "CVE-2026-4360",
+        "CVE-2026-6385",
+        "CVE-2026-7210",
+        "CVE-2026-8461",
+        "CVE-2026-8643",
+        "CVE-2026-9540",
+        "CVE-2026-11972",
+        "CVE-2026-12491",
+        "CVE-2026-12706",
+        "CVE-2026-13573",
+        "CVE-2026-15679",
+        "CVE-2026-17572",
+        "CVE-2026-17573",
+        "CVE-2026-17574",
+        "CVE-2026-18393",
+        "CVE-2026-19023",
+        "CVE-2026-19024",
+        "CVE-2026-19025",
+        "CVE-2026-19026",
+        "CVE-2026-19027",
+        "CVE-2026-19028",
+        "CVE-2026-26197",
+        "CVE-2026-26199",
+        "CVE-2026-26200",
+        "CVE-2026-30997",
+        "CVE-2026-30998",
+        "CVE-2026-30999",
+        "CVE-2026-34734",
+        "CVE-2026-37237",
+        "CVE-2026-38343",
+        "CVE-2026-38344",
+        "CVE-2026-38345",
+        "CVE-2026-38346",
+        "CVE-2026-38347",
+        "CVE-2026-38348",
+        "CVE-2026-38349",
+        "CVE-2026-38350",
+        "CVE-2026-40962",
+        "CVE-2026-42371",
+        "CVE-2026-43871",
+        "CVE-2026-44927",
+        "CVE-2026-44928",
+        "CVE-2026-45736",
+        "CVE-2026-47265",
+        "CVE-2026-48145",
+        "CVE-2026-48522",
+        "CVE-2026-48524",
+        "CVE-2026-48525",
+        "CVE-2026-48586",
+        "CVE-2026-48779",
+        "CVE-2026-48817",
+        "CVE-2026-50269",
+        "CVE-2026-52296",
+        "CVE-2026-53537",
+        "CVE-2026-53540",
+        "CVE-2026-54232"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat AI Inference Server",
+        "Red Hat AI Inference Server 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:103421",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103421"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, users should avoid processing untrusted or specially crafted media files with applications that utilize FFmpeg. Limiting the exposure o…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "RHSA-2026:103422",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
       "title": "Red Hat Security Advisory: Red Hat AI Inference Model Optimization Tools 3.5.4 (CUDA)",
       "url": "https://access.redhat.com/errata/RHSA-2026:103422",
       "released": "2026-11-24T20:20:54Z",
-      "updated": "2026-12-18T10:05:41Z",
+      "updated": "2026-12-21T14:35:34Z",
       "cves": [
         "CVE-2023-40403",
         "CVE-2025-63757",
@@ -34596,6 +35131,99 @@
       ],
       "lang": "en",
       "seen": "2026-12-20"
+    },
+    {
+      "id": "RHSA-2026:103423",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Inference 3.5.4 (Spyre)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103423",
+      "released": "2026-11-24T20:21:46Z",
+      "updated": "2026-12-21T14:35:35Z",
+      "cves": [
+        "CVE-2023-40403",
+        "CVE-2025-63757",
+        "CVE-2025-67899",
+        "CVE-2026-3276",
+        "CVE-2026-4360",
+        "CVE-2026-6385",
+        "CVE-2026-7210",
+        "CVE-2026-8643",
+        "CVE-2026-9540",
+        "CVE-2026-11972",
+        "CVE-2026-12491",
+        "CVE-2026-12706",
+        "CVE-2026-13573",
+        "CVE-2026-15679",
+        "CVE-2026-17572",
+        "CVE-2026-17573",
+        "CVE-2026-17574",
+        "CVE-2026-18393",
+        "CVE-2026-19023",
+        "CVE-2026-19024",
+        "CVE-2026-19025",
+        "CVE-2026-19026",
+        "CVE-2026-19027",
+        "CVE-2026-19028",
+        "CVE-2026-26197",
+        "CVE-2026-26199",
+        "CVE-2026-26200",
+        "CVE-2026-30997",
+        "CVE-2026-30998",
+        "CVE-2026-30999",
+        "CVE-2026-34734",
+        "CVE-2026-37237",
+        "CVE-2026-38343",
+        "CVE-2026-38344",
+        "CVE-2026-38345",
+        "CVE-2026-38346",
+        "CVE-2026-38347",
+        "CVE-2026-38348",
+        "CVE-2026-38349",
+        "CVE-2026-38350",
+        "CVE-2026-40962",
+        "CVE-2026-42371",
+        "CVE-2026-43871",
+        "CVE-2026-44927",
+        "CVE-2026-44928",
+        "CVE-2026-45736",
+        "CVE-2026-47265",
+        "CVE-2026-48145",
+        "CVE-2026-48522",
+        "CVE-2026-48524",
+        "CVE-2026-48525",
+        "CVE-2026-48586",
+        "CVE-2026-48779",
+        "CVE-2026-48817",
+        "CVE-2026-50269",
+        "CVE-2026-52296",
+        "CVE-2026-53537",
+        "CVE-2026-53538",
+        "CVE-2026-53540",
+        "CVE-2026-54233"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat AI Inference Server",
+        "Red Hat AI Inference Server 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:103423",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103423"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, users should avoid processing untrusted or specially crafted media files with applications that utilize FFmpeg. Limiting the exposure o…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "CVE-2026-121725",
@@ -35470,6 +36098,89 @@
         "beenuar AiSOC"
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:103434",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat AI Inference 3.5.4 (ROCm)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103434",
+      "released": "2026-11-24T22:06:32Z",
+      "updated": "2026-12-21T14:39:52Z",
+      "cves": [
+        "CVE-2025-3000",
+        "CVE-2025-47273",
+        "CVE-2025-69872",
+        "CVE-2026-19445",
+        "CVE-2026-19553",
+        "CVE-2026-59890",
+        "CVE-2026-69112",
+        "CVE-2026-69147",
+        "CVE-2026-71486",
+        "CVE-2026-73555",
+        "CVE-2026-73556",
+        "CVE-2026-73557",
+        "CVE-2026-73558",
+        "CVE-2026-73559",
+        "CVE-2026-73560",
+        "CVE-2026-88047",
+        "CVE-2026-88048",
+        "CVE-2026-88049",
+        "CVE-2026-88051",
+        "CVE-2026-88052",
+        "CVE-2026-88053",
+        "CVE-2026-88807",
+        "CVE-2026-94624",
+        "CVE-2026-97687",
+        "CVE-2026-97689",
+        "CVE-2026-105752",
+        "CVE-2026-105753",
+        "CVE-2026-105754",
+        "CVE-2026-105755",
+        "CVE-2026-105756",
+        "CVE-2026-105757",
+        "CVE-2026-105758",
+        "CVE-2026-105760",
+        "CVE-2026-114050",
+        "CVE-2026-114053",
+        "CVE-2026-114055",
+        "CVE-2026-114605",
+        "CVE-2026-115911",
+        "CVE-2026-115912",
+        "CVE-2026-115913",
+        "CVE-2026-115914",
+        "CVE-2026-115915",
+        "CVE-2026-115916",
+        "CVE-2026-115917",
+        "CVE-2026-115918",
+        "CVE-2026-119194",
+        "CVE-2026-119195",
+        "CVE-2026-119196",
+        "CVE-2026-119197",
+        "CVE-2026-126360"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.4,
+      "products": [
+        "Red Hat AI Inference Server",
+        "Red Hat AI Inference Server 3.5"
+      ],
+      "fix": [
+        {
+          "t": "For more information visit https://access.redhat.com/errata/RHSA-2026:103434",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103434"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Restrict Python TLS servers that use SSLContext.sni_callback to trusted clients. Keep a strong reference to every SSLContext that registers an SNI callback for…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:103286",
@@ -37147,7 +37858,7 @@
       "title": "Red Hat Enterprise Linux (gdm, openscap, cockpit-appstream, pyasn1): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4774",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-119194",
         "CVE-2026-119195",
@@ -37372,7 +38083,7 @@
       "title": "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4781",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2022-2226",
         "CVE-2026-117902",
@@ -37530,7 +38241,7 @@
       "title": "Keycloak: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4783",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-11-24T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-135768",
         "CVE-2026-136451"
@@ -37656,14 +38367,15 @@
       "title": "rsyslog: Schwachstelle ermöglicht Offenlegung von Informationen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4787",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-14T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-132145"
       ],
       "sev": "MEDIUM",
       "products": [
         "rsyslog",
-        "SUSE Linux"
+        "SUSE Linux",
+        "SUSE openSUSE"
       ],
       "lang": "de",
       "seen": "2026-11-26"

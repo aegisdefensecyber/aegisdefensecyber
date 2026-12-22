@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-25",
-  "count": 371,
+  "count": 381,
   "items": [
     {
       "id": "openSUSE-SU-2026:11592-1",
@@ -1067,6 +1067,33 @@
         }
       ],
       "seen": "2026-12-10"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-59183",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. In versions 3.1.0 through 3.2.10, 3.3.0 through 3.3.12, and 3.4.0 through 3.4.13, an int32_…",
+      "url": "https://ubuntu.com/security/notices/USN-9301-1",
+      "released": "2026-08-25T01:16:00Z",
+      "updated": "2026-12-01T22:28:09Z",
+      "cves": [
+        "CVE-2026-59183"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 3.1.5-5.1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.13-2ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-97620",
@@ -3083,13 +3110,50 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "RHSA-2026:57361",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.22.11 packages and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:57361",
+      "released": "2026-08-25T10:35:44Z",
+      "updated": "2026-12-21T14:34:56Z",
+      "cves": [
+        "CVE-2026-15809",
+        "CVE-2026-39822",
+        "CVE-2026-42504"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.8,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Ironic content for Red Hat OpenShift Container Platform 4.22",
+        "Red Hat OpenShift Container Platform 4.22"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.22 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:57361"
+        },
+        {
+          "t": "Restrict access to users who can create or modify container workloads through appropriate RBAC permissions, apply security controls such as Security Context Co…",
+          "u": null
+        },
+        {
+          "t": "There is no mitigation for this issue other than updating the Go toolchain to Go 1.25.12 or Go 1.26.5. Programs compiled with Go >= 1.24 that do not use the os…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
       "id": "RHSA-2026:57456",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
       "title": "Red Hat Security Advisory: OpenShift Container Platform 4.21.30 packages and security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:57456",
       "released": "2026-08-25T10:49:10Z",
-      "updated": "2026-12-15T23:37:02Z",
+      "updated": "2026-12-21T14:34:57Z",
       "cves": [
         "CVE-2026-42504"
       ],
@@ -7441,6 +7505,22 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-59187",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. OpenEXR versions 3.3.0 through 3.3.12 and 3.4.0 through 3.4.13 are vulnerable to a heap out…",
+      "released": "2026-08-25T17:17:00Z",
+      "updated": "2026-12-01T22:28:09Z",
+      "cves": [
+        "CVE-2026-59187"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-109529",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -7621,6 +7701,37 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:59546",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: ignition security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:59546",
+      "released": "2026-08-25T17:52:01Z",
+      "updated": "2026-12-21T14:50:54Z",
+      "cves": [
+        "CVE-2026-33810",
+        "CVE-2026-39821"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:59546"
+        },
+        {
+          "t": "Upgrade to a fixed golang.org/x/net release that includes the idna correction, via updated golang or dependent package rebuilds.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:59546",
@@ -8037,6 +8148,60 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-59983",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. OpenEXR versions before 3.2.11, 3.3.0 through 3.3.12, and 3.4.0 through 3.4.13 are vulnerab…",
+      "url": "https://ubuntu.com/security/notices/USN-9301-1",
+      "released": "2026-08-25T18:17:00Z",
+      "updated": "2026-12-01T22:28:10Z",
+      "cves": [
+        "CVE-2026-59983"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 3.1.5-5.1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.13-2ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-59984",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. OpenEXR versions 3.1.0 through 3.2.10, 3.3.0 through 3.3.12, and 3.4.0 through 3.4.13 are v…",
+      "url": "https://ubuntu.com/security/notices/USN-9301-1",
+      "released": "2026-08-25T18:17:00Z",
+      "updated": "2026-12-01T22:28:10Z",
+      "cves": [
+        "CVE-2026-59984"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 3.1.5-5.1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.13-2ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-97628",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -8218,6 +8383,36 @@
       ],
       "reviewed": true,
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:59549",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: ignition security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:59549",
+      "released": "2026-08-25T18:36:11Z",
+      "updated": "2026-12-21T14:35:08Z",
+      "cves": [
+        "CVE-2026-39821"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:59549"
+        },
+        {
+          "t": "Upgrade to a fixed golang.org/x/net release that includes the idna correction, via updated golang or dependent package rebuilds.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
     },
     {
       "id": "RHSA-2026:59556",
@@ -8526,6 +8721,33 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2026-59985",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. OpenEXR versions 3.2.0 through 3.2.10, 3.3.0 through 3.3.12, and 3.4.0 through 3.4.13 are v…",
+      "url": "https://ubuntu.com/security/notices/USN-9301-1",
+      "released": "2026-08-25T19:16:00Z",
+      "updated": "2026-12-01T22:28:10Z",
+      "cves": [
+        "CVE-2026-59985"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 3.1.5-5.1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.13-2ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "AZL-97634",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -8817,6 +9039,53 @@
         "Azure Linux: OpenEXR"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-68513",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. Versions 3.3.0 through 3.3.12 and 3.4.0 through 3.4.13 contain a heap buffer overflow in Py…",
+      "released": "2026-08-25T20:17:00Z",
+      "updated": "2026-12-01T22:30:46Z",
+      "cves": [
+        "CVE-2026-68513"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-68515",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OpenEXR is the reference implementation and specification for the EXR image format, widely used in the motion picture industry. In versions before 3.2.11, 3.3.0 through 3.3.12, and 3.4.0 through 3.4.13, exrmultiview can…",
+      "url": "https://ubuntu.com/security/notices/USN-9301-1",
+      "released": "2026-08-25T20:17:00Z",
+      "updated": "2026-12-01T22:30:46Z",
+      "cves": [
+        "CVE-2026-68515"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openexr"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in openexr 2.5.7-1ubuntu0.1~esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.5-5.1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in openexr 3.1.13-2ubuntu0.26.04.1~esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-97646",
@@ -9636,7 +9905,7 @@
       "title": "Apache Tomcat: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3007",
       "released": "2026-08-25T22:00:00Z",
-      "updated": "2026-12-16T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-65182",
         "CVE-2026-65183",
@@ -9668,7 +9937,7 @@
       "title": "GNU libc: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3014",
       "released": "2026-08-25T22:00:00Z",
-      "updated": "2026-12-16T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-19499",
         "CVE-2026-19542",
@@ -9716,7 +9985,7 @@
       "title": "GNU Emacs TRAMP: Schwachstelle ermöglicht Codeausführung",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3020",
       "released": "2026-08-25T22:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-20T23:00:00Z",
       "cves": [
         "CVE-2026-79992"
       ],
