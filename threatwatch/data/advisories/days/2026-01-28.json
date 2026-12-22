@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-01-28",
-  "count": 91,
+  "count": 96,
   "items": [
     {
       "id": "openSUSE-SU-2026:10106-1",
@@ -523,6 +523,62 @@
       "seen": "2026-12-16"
     },
     {
+      "id": "RHSA-2026:1475",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: openssl security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:1475",
+      "released": "2026-01-28T09:21:36Z",
+      "updated": "2026-12-22T10:01:09Z",
+      "cves": [
+        "CVE-2025-9230"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.6,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux BaseOS AUS (v.8.4)",
+        "Red Hat Enterprise Linux BaseOS EUS EXTENSION (v.8.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:1475"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "RHSA-2026:1475",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "openssl: Out-of-bounds read & write in RFC 3211 KEK Unwrap",
+      "url": "https://access.redhat.com/errata/RHSA-2026:1475",
+      "released": "2026-01-28T09:21:36Z",
+      "updated": "2026-12-22T17:48:14Z",
+      "cves": [
+        "CVE-2025-9230"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.6,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:1475"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "SUSE-SU-2026:0309-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -926,7 +982,7 @@
       "title": "Red Hat Security Advisory: RHUI 4.11.3 security update - python-urllib3",
       "url": "https://access.redhat.com/errata/RHSA-2026:1485",
       "released": "2026-01-28T11:24:11Z",
-      "updated": "2026-12-19T06:05:12Z",
+      "updated": "2026-12-22T10:07:24Z",
       "cves": [
         "CVE-2025-66418",
         "CVE-2025-66471",
@@ -2140,7 +2196,7 @@
       "title": "Red Hat Security Advisory: satellite/foreman-mcp-server-rhel9 container image available as a Technology Preview",
       "url": "https://access.redhat.com/errata/RHSA-2026:1504",
       "released": "2026-01-28T17:00:30Z",
-      "updated": "2026-12-18T22:31:50Z",
+      "updated": "2026-12-22T10:07:24Z",
       "cves": [
         "CVE-2025-66418",
         "CVE-2025-66471",
@@ -2483,6 +2539,48 @@
       "seen": "2026-11-30"
     },
     {
+      "id": "UBUNTU-CVE-2025-61726",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The net/url package does not set a limit on the number of query parameters in a query. While the maximum size of query parameters in URLs is generally limited by the maximum request header size, the net/http.Request.Par…",
+      "released": "2026-01-28T20:16:00Z",
+      "updated": "2026-12-03T16:30:26Z",
+      "cves": [
+        "CVE-2025-61726"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-61728",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "archive/zip uses a super-linear file name indexing algorithm that is invoked the first time a file in an archive is opened. This can lead to a denial of service when consuming a maliciously constructed ZIP archive.",
+      "released": "2026-01-28T20:16:00Z",
+      "updated": "2026-12-03T16:30:26Z",
+      "cves": [
+        "CVE-2025-61728"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-22"
+    },
+    {
       "id": "UBUNTU-CVE-2025-61730",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -2502,6 +2600,27 @@
         "Ubuntu: golang-1.18"
       ],
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-61731",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Building a malicious file with cmd/go can cause can cause a write to an attacker-controlled file with partial control of the file content. The \"#cgo pkg-config:\" directive in a Go source file provides command-line argum…",
+      "released": "2026-01-28T20:16:00Z",
+      "updated": "2026-12-03T16:30:26Z",
+      "cves": [
+        "CVE-2025-61731"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.18"
+      ],
+      "seen": "2026-12-22"
     },
     {
       "id": "AZL-75719",
