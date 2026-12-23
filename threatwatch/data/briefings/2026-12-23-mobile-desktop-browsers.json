@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "EMERGENCY",
+  "title": "Exploited iOS/iPadOS CVE-2026-145459 added to CISA KEV; Chrome 158/159 'exploit' flags are tracker references - Threat Intelligence Update",
+  "headline": "CISA added Apple iOS/iPadOS CVE-2026-145459 (crafted SQLite database during backup, possible code execution) to KEV on 2026-12-22, due 2026-12-25; Apple reports possible exploitation against targeted individuals and the CVE record names iOS/iPadOS 27.3.1 as fixed. The 15 Chrome 'public exploit' flags point to Google's release notes and bug tracker, not exploit code.",
+  "summary": "CVE-2026-145459 is the material change: KEV listed, with Apple's CNA text describing a report of exploitation in an extremely sophisticated attack against specific targeted individuals on versions before iOS 27.3. The GitHub repository behind the AEGIS 'exploit' event is a fix backport. The Chrome events (fixed in 158.0.8127.107 and, for two Android WebView/Device flaws, 159.0.8154.58) were triggered by NVD 'Exploit' tags on the Chrome Releases post and Chromium issue links; none is reported exploited or on KEV. Repeated Google Cloud bulletin events matched this watch on the vendor name Google and are covered in the cloud-platforms briefing.",
+  "changes": [
+    "2026-12-21: CVE-2026-145459 published; AEGIS record lastModified 2026-12-23.",
+    "2026-12-22: CISA KEV adds CVE-2026-145459, due 2026-12-25 (AEGIS KEV data; event 2026-12-23 00:18 UTC). CERT-FR CERTFR-2026-AVI-1748 references Apple bulletin 150281 (AEGIS advisory data).",
+    "2026-12-23 12:06 UTC: AEGIS public-exploit event for CVE-2026-145459 (repository is a fix backport).",
+    "2026-12-22 00:11 UTC: AEGIS public-exploit events for 15 Chrome CVEs (141753, 141755, 141778, 141785, 141796, 141809, 141841, 141844, 141874, 141887, 141889, 141898, 141908, 147875, 147891), all NVD-tagged vendor references; EPSS 0.0044 to 0.0086 (39th to 60th percentile, 2026-12-22).",
+    "2026-12-22 12:13 UTC: analysis/detection repository listed for Apple CVE-2022-32793 (KEV since 2026-12-16; fixed in iOS 15.6/macOS 12.5 in 2022)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-145459, CVSS 3.1 7.0 AV:L/AC:H/PR:N/UI:R (CISA-ADP score via NVD; AEGIS record lastModified 2026-12-23). SQL injection in SQLite database processing during backup (CWE-89)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; a maliciously crafted SQLite database must be processed by the device. No authentication; user interaction required per the vector."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution on iPhone and iPad (Apple CNA text in the CVE record)."
+    ],
+    [
+      "Exploitation attempts",
+      "Apple's CNA text says Apple is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions before iOS 27.3."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by the CISA KEV listing; no victim details published in sources available to this run."
+    ],
+    [
+      "Public PoC / exploit",
+      "No. The one repository AEGIS lists (iCrazeiOS/MobileBackupFix, updated 2026-12-23) describes itself as a backport of the fix to older iOS versions, not an exploit."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-22, due 2026-12-25 (AEGIS KEV data). ENISA EUVD also flags it exploited. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00355, 30.9th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "iOS 27.3.1 and iPadOS 27.3.1 per the Apple CNA text in the CVE record. Priority: emergency for managed iOS fleets."
+    ]
+  ],
+  "affected": [
+    [
+      "Corporate and BYOD iPhones and iPads below iOS/iPadOS 27.3.1",
+      "Device takeover of targeted users such as executives and administrators (Apple CNA text; KEV)."
+    ],
+    [
+      "Chrome below 158.0.8127.107 (desktop and Android) and Android Chrome/WebView below 159.0.8154.58",
+      "Code execution outside the sandbox via a crafted page (Chrome CNA text); no exploitation reported."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Enforce iOS/iPadOS 27.3.1 through MDM and restrict unpatched devices from corporate resources.",
+      "Within 48 hours (recommended); KEV due 2026-12-25"
+    ],
+    [
+      "P2",
+      "Confirm managed Chrome is at 158.0.8127.107 or later and Android Chrome at 159.0.8154.58 or later.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Remove any devices still on pre-2022 Apple builds affected by CVE-2022-32793.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Apple 150281 and Chrome Releases posts not re-read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "iOS/iPadOS 27.3.1; Chrome 158.0.8127.107 and 159.0.8154.58 (dates not confirmed by this run)."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV and Apple CNA statement for CVE-2026-145459; none for the Chrome CVEs."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-145459 added 2026-12-22."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. Whether Apple's advisory page carries additional exploited CVEs was not checked.",
+  "judgment": "Confirmed: CVE-2026-145459 is on CISA KEV and Apple reports possible exploitation in targeted attacks; the CVE record names 27.3.1 as the fix. Not confirmed: any public exploit, and no Chrome CVE in this batch is reported exploited. Patch iOS fleets first.",
+  "sources": [
+    {
+      "title": "Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1 (150281) (not opened by this run; cited in the AEGIS record)",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (AEGIS KEV data, catalog version 2026.12.22; not opened by this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, December 2026 (not opened; cited in AEGIS records)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+    },
+    {
+      "title": "Chrome Releases: Stable Channel Update, Chrome 159 (not opened; cited in AEGIS records)",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1748 Apple (AEGIS advisory data; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1748/"
+    },
+    {
+      "title": "SecurityOnline: Apple iOS zero-day CVE-2026-145459 exploited (search result only; secondary, not opened)",
+      "url": "https://securityonline.info/apple-ios-zero-day-cve-2026-145459-exploited/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145459 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145459"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141809 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141809"
+    },
+    {
+      "title": "AEGIS validate: CVE-2022-32793 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2022-32793"
+    }
+  ],
+  "alertIds": [
+    "76b87354845d",
+    "4a72e8915662",
+    "7a0366af5dc2",
+    "670f3a442325",
+    "6a3b91f68f48",
+    "ba91d7fbc8d3",
+    "fc446b42b53f",
+    "e2ef3a9509da",
+    "501352cdb2c4",
+    "803d8bfd07ae",
+    "afc19599da72",
+    "a7df2a63a911",
+    "ae2689f271e8",
+    "8d4c32305b03",
+    "20c3c75d07fd",
+    "e6f4dabdd4e9",
+    "ae30b1b95576",
+    "b8a9e8277455"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

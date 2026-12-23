@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "ROUTINE",
+  "title": "SharePoint Server CVE-2026-124096 'exploit' flag is a read-only version checker - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public exploit reference for SharePoint Server CVE-2026-124096 (CVSS 9.8, December 2026 update), but the repository describes itself as free read-only version checks for KB5002953, not an exploit. It is not on CISA KEV and no exploitation is reported.",
+  "summary": "The CVE record (NVD, published 2026-12-08, lastModified 2026-12-21) describes a heap-based buffer overflow attributed to the Windows Search Component that allows an unauthenticated network attacker to execute code, while NVD and the checker associate it with SharePoint Server (KB5002953). That mismatch was not resolved by this run because the MSRC entry could not be opened. The new signal does not change risk; patch status for the December 2026 update is the action.",
+  "changes": [
+    "2026-12-21: GitHub repository raikoit/CVE-2026-124096-sharepoint-check updated (on-server PowerShell and remote version check; AEGIS pocs data).",
+    "2026-12-22 00:11 UTC: AEGIS public-exploit event for CVE-2026-124096."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-124096, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (NVD; AEGIS lastModified 2026-12-21)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated (NVD vector)."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on the affected server."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "No exploit; a read-only checker only."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0077, 57.5th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "December 2026 Microsoft update (KB5002953 per the checker's description; MSRC entry not opened). Priority: routine patching, sooner for internet-facing SharePoint."
+    ]
+  ],
+  "affected": [
+    [
+      "On-premises SharePoint Server",
+      "Unauthenticated code execution if the December 2026 update is missing (NVD)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm internet-facing SharePoint servers have the December 2026 security update.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC CVE-2026-124096 not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "December 2026 Patch Tuesday."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reporting found in AEGIS data."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft monthly security release, second Tuesday of January 2027."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. The component named in the CVE description (Windows Search) and the product (SharePoint Server) disagree; not resolved.",
+  "judgment": "Confirmed: a critical CVE fixed in December 2026 and a public version checker. Not confirmed: any exploit or exploitation. No change to priority.",
+  "sources": [
+    {
+      "title": "MSRC: CVE-2026-124096 (cited in AEGIS record; not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124096"
+    },
+    {
+      "title": "GitHub raikoit/CVE-2026-124096-sharepoint-check (AEGIS pocs data; not opened)",
+      "url": "https://github.com/raikoit/CVE-2026-124096-sharepoint-check"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-124096 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-124096"
+    }
+  ],
+  "alertIds": [
+    "9c3ee1defe46"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

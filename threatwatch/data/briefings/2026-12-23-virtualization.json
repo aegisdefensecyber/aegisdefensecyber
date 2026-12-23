@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "ELEVATED",
+  "title": "Public PoCs for Proxmox VE root-level flaws CVE-2026-158251 and CVE-2026-157312 (authenticated) - Threat Intelligence Update",
+  "headline": "AEGIS listed lab PoC/exploit repositories for two new Proxmox VE flaws (CVSS 4.0 9.4): SDN subnet command injection CVE-2026-158251 (needs PVESDNAdmin, fixed in libpve-network-api-perl 1.6.16) and spiceterm heap overflow CVE-2026-157312 (needs VM.Console, fixed in spiceterm 3.4.3), both giving root on the host. Neither is reported exploited or on CISA KEV.",
+  "summary": "Both CVEs were published 2026-12-22 by VulnCheck as CNA. CVE-2026-158251 lets an SDN administrator inject shell metacharacters into subnet identifiers that reach ifupdown2 route or SNAT lines, running commands as root on every cluster node. CVE-2026-157312 lets a user with VM.Console permission overflow the spiceterm heap with crafted terminal dimensions over SPICE and run commands as root on the host. The fixed package versions come from the CNA text. AEGIS also raised PoC events for older Incus CVE-2026-48751 (fixed in Incus 7.2.0) and Windows-only RabbitMQ CVE-2026-57211 (fixed in 4.1.11/4.2.6; the 'exploit' reference is RabbitMQ's own advisory).",
+  "changes": [
+    "2026-12-22: CVE-2026-157312 and CVE-2026-158251 published (AEGIS records; lastModified 2026-12-22).",
+    "2026-12-22 and 2026-12-23: GitHub repositories googlesky/CVE-2026-157312 and googlesky/CVE-2026-158251 (lab, PoC, exploit, per their descriptions) listed; a read-only checker for 157312 also exists (AEGIS pocs data; events 2026-12-23 00:18 and 12:06 UTC).",
+    "2026-12-22 12:13 UTC: PoC event for Incus CVE-2026-48751 (repository dated 2026-11-24); 2026-12-23 00:18 UTC: event for RabbitMQ CVE-2026-57211 (vendor advisory tagged Exploit)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-158251 CVSS 4.0 9.4 PR:H; CVE-2026-157312 CVSS 4.0 9.4 PR:L (VulnCheck CNA; AEGIS lastModified 2026-12-22). Incus CVE-2026-48751 CVSS 3.1 9.9."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, authenticated: PVESDNAdmin role (158251) or VM.Console permission (157312)."
+    ],
+    [
+      "Potential impact",
+      "Root command execution on the Proxmox host or every cluster node, breaking tenant isolation."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: lab PoC/exploit repositories for both Proxmox CVEs (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No EPSS yet for either Proxmox CVE (AEGIS EPSS 2026-12-22). Incus CVE-2026-48751 0.01175, 69.2nd percentile."
+    ],
+    [
+      "Patch availability / priority",
+      "libpve-network-api-perl 1.6.16 and spiceterm 3.4.3 per the CNA text. Priority: elevated; high for multi-tenant clusters that delegate console or SDN rights."
+    ]
+  ],
+  "affected": [
+    [
+      "Proxmox VE clusters that delegate VM console access or SDN administration to tenants or junior admins",
+      "A delegated user becoming root on the hypervisor (CNA text)."
+    ],
+    [
+      "Incus hosts below 7.2.0 with restricted projects",
+      "Command execution on the server via snapshot lowlevel hooks (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Update Proxmox VE nodes so libpve-network-api-perl is 1.6.16 or later and spiceterm 3.4.3 or later.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Until patched, review who holds PVESDNAdmin and VM.Console and remove unneeded grants.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Upgrade Incus to 7.2.0 or later where restricted projects are used.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Proxmox security advisory forum post not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVEs published 2026-12-22; package release dates not confirmed."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-157312 and CVE-2026-158251 (2026-12-22)."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Lab PoCs only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists.",
+  "judgment": "Confirmed from CNA text: both Proxmox flaws give root on the host to an authenticated user with specific rights, and fixed package versions exist. Reported but unvetted: public lab exploits. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Proxmox VE security advisories forum post (CVE-2026-158251) (cited in AEGIS record; not opened)",
+      "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811"
+    },
+    {
+      "title": "Researcher advisory: Proxmox VE hypervisor takeover from console (CVE-2026-157312) (cited in AEGIS record; not opened)",
+      "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/"
+    },
+    {
+      "title": "GitHub googlesky/CVE-2026-158251 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/googlesky/CVE-2026-158251"
+    },
+    {
+      "title": "GitHub googlesky/CVE-2026-157312 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/googlesky/CVE-2026-157312"
+    },
+    {
+      "title": "Incus GHSA-48q5-w887-33wv (CVE-2026-48751) (not opened)",
+      "url": "https://github.com/lxc/incus/security/advisories/GHSA-48q5-w887-33wv"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-158251 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-158251"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-157312 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-157312"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-48751 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-48751"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-57211 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-57211"
+    }
+  ],
+  "alertIds": [
+    "11442efeda9f",
+    "747f90deef07",
+    "b2be5e00f27d",
+    "03dd639641e3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

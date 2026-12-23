@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ELEVATED",
+  "title": "D-Link DCS-933L camera command injection CVE-2026-156354 enters EPSS top 9%; exploit published per VulDB - Threat Intelligence Update",
+  "headline": "EPSS for unauthenticated OS command injection CVE-2026-156354 in D-Link DCS-933L firmware 1.14.11 (landap_change_idpassword in lanconfig, CVSS 4.0 9.3) reached 0.04195 (91.5th percentile). The VulDB CNA record says the exploit has been published; no vendor fix is referenced and it is not reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-156354 was published 2026-12-22 by VulDB, with a researcher write-up on GitHub as the exploit reference. The record cites only D-Link's home page, not an advisory, so no fix is known to this run. The DCS-933L is an older consumer/SOHO camera; whether D-Link considers it end-of-life was not confirmed.",
+  "changes": [
+    "2026-12-22: CVE-2026-156354 published (AEGIS record lastModified 2026-12-22).",
+    "2026-12-23 00:18 UTC: AEGIS EPSS-jump event; EPSS 0.04195, 91.5th percentile (AEGIS EPSS 2026-12-22)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-156354, CVSS 4.0 9.3 AV:N/AC:L/PR:N/UI:N, E:P (VulDB CNA; AEGIS lastModified 2026-12-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated per the CNA vector."
+    ],
+    [
+      "Potential impact",
+      "Command execution on the camera; foothold on the network and video exposure."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes per the CNA text ('The exploit has been published'); researcher write-up on GitHub (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.04195, 91.5th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "Not stated by the vendor in sources available to this run. Priority: elevated; replace or isolate."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link DCS-933L cameras on firmware 1.14.11 in offices or branch sites",
+      "Camera takeover and use as a pivot or botnet node (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Find any DCS-933L cameras; remove internet exposure and isolate them on a restricted VLAN.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Plan replacement if D-Link confirms no fix or end-of-life status.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No D-Link advisory referenced in the CVE record."
+    ],
+    [
+      "Release date",
+      "Not stated by the vendor."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-156354 (2026-12-22)."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise and published exploit per VulDB; no exploitation reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. End-of-life status and any D-Link response are unverified.",
+  "judgment": "Confirmed from the CNA record: an unauthenticated command injection with a published exploit and no referenced fix. Not confirmed: exploitation or vendor position. Isolate or replace affected cameras.",
+  "sources": [
+    {
+      "title": "VulDB CVE-2026-156354 (CNA record; not opened)",
+      "url": "https://vuldb.com/cve/CVE-2026-156354"
+    },
+    {
+      "title": "Researcher write-up: D-Link DCS-933L landap_change_idpassword command injection (cited in AEGIS record; not opened, unvetted)",
+      "url": "https://github.com/Zimo-666/cves/tree/main/d-link-dcs-933l/01-landap-change-idpassword-command-injection"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-156354 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-156354"
+    }
+  ],
+  "alertIds": [
+    "08ded6c16292"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

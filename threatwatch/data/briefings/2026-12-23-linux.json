@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "Cockpit unauthenticated RCE CVE-2026-4631 enters EPSS top 2%; Red Hat critical kpatch updates include KEV-listed CVE-2026-52910 - Threat Intelligence Update",
+  "headline": "EPSS for Cockpit remote-login command injection CVE-2026-4631 (unauthenticated code execution, public exploits since April 2026) rose to 0.22094 (97.8th percentile) on 2026-12-22. Red Hat also issued critical kpatch live-patch advisories (2026-12-18) covering KEV-listed kernel flaw CVE-2026-52910 and remote IPv6 conntrack flaw CVE-2026-139281.",
+  "summary": "CVE-2026-4631 lets an attacker who can reach the Cockpit web service inject SSH options or shell commands through the remote-login hostname or username before authentication (CNA text). Public exploit code has existed since April 2026 (GitHub; Exploit-DB 52572, unverified, 2026-05-21) and a community nuclei detection template exists; the EPSS jump signals rising expected exploitation, not confirmed attacks. It is not on CISA KEV. Separately, Red Hat RHSA-2026:118765 (RHEL 8), RHSA-2026:118891 (RHEL 10), RHSA-2026:118890 (kernel 5.14.0-741) and related kpatch errata are rated Critical (CVSS 9.1 per feed) and fix CVE-2026-52910 (bpf reuseport use-after-free, local, KEV since 2026-12-09) and CVE-2026-139281 (nf_conntrack IPv6, network, CVSS 9.1); Red Hat's feed text says the remote vector can be mitigated by disabling IPv6.",
+  "changes": [
+    "2026-12-22 12:13 UTC: AEGIS EPSS-jump and public-exploit events for CVE-2026-4631; EPSS 0.22094, 97.8th percentile (AEGIS EPSS 2026-12-22).",
+    "2026-12-18: Red Hat RHSA-2026:118765 (kpatch, RHEL 8 BaseOS; CVE-2026-52910, 52912, 72255, 139281), RHSA-2026:118891 (kpatch, RHEL 10) and RHSA-2026:118890 (kpatch for kernel 5.14.0-741) released, rated Critical (AEGIS advisory feed; AEGIS events 2026-12-21 23:56 and 2026-12-22 00:11 UTC).",
+    "2026-12-18: RHSA-2026:115935 (OpenShift 4.16.79) also matched this watch; see the devops-containers briefing."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-4631, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (CVE List record; NVD record not in AEGIS). Kernel: CVE-2026-139281 CVSS 3.1 9.1 AV:N; CVE-2026-52910 CVSS 7.8 AV:L."
+    ],
+    [
+      "Attack vector / authentication",
+      "Cockpit: network, unauthenticated, single HTTP request to the login endpoint. CVE-2026-139281: network (IPv6). CVE-2026-52910: local, low privileges."
+    ],
+    [
+      "Potential impact",
+      "Code execution on the Cockpit host; kernel code execution or privilege escalation for the kernel flaws."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-4631 in AEGIS data. CVE-2026-52910 exploited per CISA KEV."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for CVE-2026-4631. Confirmed exploitation for CVE-2026-52910 via KEV only; no victim details."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-4631: yes, GitHub repositories (from 2026-04-18) and Exploit-DB 52572 (unverified). Unvetted. CVE-2026-139281: 5 references in AEGIS data (not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-4631 not on CISA KEV. CVE-2026-52910 on KEV since 2026-12-09 (due 2026-12-12). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-4631 0.22094, 97.8th percentile; CVE-2026-139281 0.01625, 77.5th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "Red Hat errata RHSA-2026:7381 to 7384 are referenced for Cockpit in the CVE record; a community template names Cockpit 360 as fixed and Debian lists 360-1 in forky (AEGIS data). Kernel: apply the kpatch or kernel errata. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Servers exposing the Cockpit web console (RHEL, Fedora, Debian and others), especially if reachable from untrusted networks",
+      "Unauthenticated remote code execution on the host (CNA text)."
+    ],
+    [
+      "RHEL 8, 9 and 10 hosts relying on live patching",
+      "Kernel compromise via KEV-listed CVE-2026-52910 and remote IPv6 flaw CVE-2026-139281 until kpatch or kernel updates are applied (Red Hat feed data)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Find every Cockpit instance (port 9090 by default); remove internet exposure and update Cockpit via the vendor errata.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Apply the RHSA-2026:118765/118890/118891 kpatch updates or reboot into a fixed kernel; CVE-2026-52910 is KEV-listed.",
+      "Within 72 hours (recommended); KEV due date 2026-12-12 already passed"
+    ],
+    [
+      "P2",
+      "Where kernel updates are delayed and IPv6 is unused, consider Red Hat's IPv6-disable mitigation for CVE-2026-139281.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Hunt Cockpit and sshd logs for login requests with unusual hostnames or SSH options.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Red Hat CVE page and errata not re-read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "kpatch errata 2026-12-18 (Red Hat feed)."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise only for CVE-2026-4631; KEV for CVE-2026-52910."
+    ],
+    [
+      "KEV additions",
+      "None new; CVE-2026-52910 listed 2026-12-09."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. The fixed Cockpit version per Red Hat was not confirmed from Red Hat's page. The AEGIS 2026-12-13 linux briefing already noted the CVE-2026-4631 PoC listing.",
+  "judgment": "Confirmed: public exploit code for CVE-2026-4631 has existed for months, and its EPSS is now in the top 2%; CVE-2026-52910 is on KEV and fixed in the new Red Hat kpatch errata. Not confirmed: any exploitation of Cockpit. The EPSS jump is a probability signal, so treat exposed Cockpit consoles as the priority.",
+  "sources": [
+    {
+      "title": "Red Hat: CVE-2026-4631 (Cockpit) (not opened by this run; cited in AEGIS record)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-4631"
+    },
+    {
+      "title": "Red Hat RHSA-2026:118765 kpatch security update (AEGIS advisory feed; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:118765"
+    },
+    {
+      "title": "Red Hat RHSA-2026:118891 kpatch security update (AEGIS advisory feed; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:118891"
+    },
+    {
+      "title": "Exploit-DB 52572: Cockpit 359 Unauthenticated Command Injection (AEGIS pocs data; not opened, unverified)",
+      "url": "https://www.exploit-db.com/exploits/52572"
+    },
+    {
+      "title": "CISA KEV catalog (AEGIS KEV data for CVE-2026-52910; not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-4631 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-4631"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-52910 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-52910"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-139281 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-139281"
+    }
+  ],
+  "alertIds": [
+    "fe0bf217d7c5",
+    "09acafb6fb63",
+    "717b116292d5",
+    "2ac9f595b559",
+    "fd947abc109d",
+    "ca6adba642b0",
+    "687474cf5f2f",
+    "1583a06b360e",
+    "66c1a2c70aa4",
+    "ccbe84bcd310",
+    "b5c6367489f9"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

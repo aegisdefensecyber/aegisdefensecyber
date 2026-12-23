@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "ROUTINE",
+  "title": "Google Cloud bulletins GCP-2026-072, 079, 085 and 091 re-flagged after a feed update; no new CVEs - Threat Intelligence Update",
+  "headline": "AEGIS raised 'new advisory' events again for Google Cloud bulletins GCP-2026-072 (PHP2Shell), 079 (Brotli), 085 and 091 (VMware vCenter) after Google's feed showed them updated on 2026-12-21. The CVEs are unchanged and were covered in the AEGIS 2026-12-18 briefing; all are already on CISA KEV.",
+  "summary": "The bulletins map to PHP CVE-2026-109618/109619 (KEV since 2026-10-26), Brotli CVE-2026-111497 (KEV since 2026-10-27), vCenter CVE-2026-123890 (KEV since 2026-11-20) and vCenter CVE-2026-123903 to 123916 (CVE-2026-123903 KEV since 2026-12-15). AEGIS records show the bulletins with a 2026-12-21 date; what Google changed in that update was not confirmed by this run. Earlier guidance stands: customer PHP workloads should be redeployed with fixed PHP, and VMware solution on Google Cloud and GCVE customers should follow the VMware remediation.",
+  "changes": [
+    "2026-12-21: Google Cloud bulletin feed date for GCP-2026-072, 079, 085 and 091 (AEGIS record vendor-advisory data).",
+    "2026-12-22 11:57 UTC and 2026-12-23 00:18 UTC: duplicate AEGIS 'new advisory' events for the four bulletins."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "PHP CVE-2026-109618/109619 CVSS 4.0 9.2; Brotli CVE-2026-111497 CVSS 4.0 9.2; vCenter CVE-2026-123890 and 123903 CVSS 3.1 9.8 (AEGIS records)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated for all listed CVEs (record vectors)."
+    ],
+    [
+      "Potential impact",
+      "Code execution in PHP workloads; authentication bypass in vCenter."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploited per CISA KEV for all listed primary CVEs."
+    ],
+    [
+      "Successful compromise",
+      "Confirmed via KEV; no new reporting since 2026-12-18."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes for all (AEGIS pocs data, unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "All on CISA KEV (dates above). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-109618 0.99999; CVE-2026-123903 0.86046, 99.7th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "As in the 2026-12-18 briefing: fixed PHP 8.2.35, 8.3.36, 8.4.27, 8.5.12 per GCP-2026-072; VMware fixes per Broadcom. Priority: no change."
+    ]
+  ],
+  "affected": [
+    [
+      "Customer PHP workloads on Google Cloud and VMware environments hosted on Google Cloud",
+      "See the AEGIS 2026-12-18 cloud-platforms briefing."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "No new action; confirm the remediation from the 2026-12-18 briefing was completed.",
+      "Next review (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Bulletins updated 2026-12-21 per feed; content of the update not read (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Original bulletins 2026-10-21 to 2026-11-25."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reporting found in AEGIS data."
+    ],
+    [
+      "KEV additions",
+      "None new."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. What changed in the 2026-12-21 bulletin update is unknown.",
+  "judgment": "Confirmed: no new CVEs; the bulletins were re-dated in Google's feed. The underlying KEV-listed flaws remain urgent wherever unpatched, but this event adds no new risk.",
+  "sources": [
+    {
+      "title": "Google Cloud security bulletins (GCP-2026-072, 079, 085, 091) (not opened by this run)",
+      "url": "https://docs.cloud.google.com/support/bulletins/index#gcp-2026-072"
+    },
+    {
+      "title": "AEGIS briefing 2026-12-18 cloud-platforms (prior AEGIS briefing)",
+      "url": "https://aegisdefensecyber.com/threatwatch/data/briefings/2026-12-18-cloud-platforms.json"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-109618 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-109618"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-123903 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-123903"
+    }
+  ],
+  "alertIds": [
+    "c0f80c6dc0ef",
+    "a09004dcd93a",
+    "ae04d1f22ba3",
+    "5ac6bbf3f2d7",
+    "7f191493c2b2",
+    "0f77b421cb23",
+    "e7bfe9ba8aec",
+    "1c42bc3c4760"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:58Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "HIGH",
+  "title": "PHP mod_php use-after-free CVE-2026-151113 enters EPSS top 8% with public PoCs; Tomcat CVE-2026-138046 PoC listed - Threat Intelligence Update",
+  "headline": "EPSS for unauthenticated PHP apache2handler use-after-free CVE-2026-151113 (crash, possible code execution; fixed in 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1) rose to 0.0436 (91.7th percentile), and three public PoC repositories exist. A PoC repository was also listed for Apache Tomcat WebDAV constraint bypass CVE-2026-138046 (fixed in 11.0.30, 10.1.63, 9.0.125). None is reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-151113 affects PHP running as an Apache module when a local ErrorDocument 400 is handled by PHP: a chunked multipart request with malformed framing to any PHP script can trigger a nested shutdown that frees memory still in use (PHP CNA text). PHP-FPM and PHP-CGI are not affected. CVE-2026-138046 lets WebDAV PUT/DELETE/PROPPATCH requests with a trailing slash bypass exact-path and extension constraints (Apache CNA text). Other events were older or weaker: Solr CVE-2026-44825 (default credentials, EPSS 90.9th percentile, workaround: delete or reset template users), Camel CVE-2026-78329 and Ranger CVE-2026-28672 (reproducer repositories from August), an IoTDB MCP Server event whose repository appears unrelated, and Node.js CVE-2025-55131 (EPSS 90.1st percentile).",
+  "changes": [
+    "2026-12-23 00:18 UTC: EPSS jump for CVE-2026-151113 to 0.0436 (91.7th percentile, AEGIS EPSS 2026-12-22); PoC repositories dated 2026-12-17 and 2026-12-20 (AEGIS pocs data). AEGIS briefing 2026-12-18 first noted PoC references for this flaw.",
+    "2026-12-23 00:18 UTC: PoC event for Tomcat CVE-2026-138046 (repository Xeyalm/CVE-2026-138046 updated 2026-12-22; contents unvetted).",
+    "2026-12-22 00:11 UTC: PoC events for IoTDB MCP Server CVE-2026-154815, Ranger CVE-2026-28672, Solr CVE-2026-44825, Camel CVE-2026-78329; EPSS jumps for Solr CVE-2026-44825 (0.03922, 90.9th) and Node.js CVE-2025-55131 (0.03628, 90.1st)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151113 CVSS 4.0 9.2 AV:N/AC:H/PR:N (PHP CNA; AEGIS lastModified 2026-12-18). CVE-2026-138046 CVSS 3.1 9.8 (CISA-ADP via NVD; lastModified 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Both network, unauthenticated. PHP requires mod_php with a PHP-handled ErrorDocument 400; Tomcat requires WebDAV with write methods enabled."
+    ],
+    [
+      "Potential impact",
+      "PHP: worker crash and possible remote code execution. Tomcat: unauthorized file upload or deletion that could lead to code execution."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "PHP: three repositories (a crash PoC lab, a harmless precondition check, a PoC), unvetted. Tomcat: one repository, contents unvetted."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-151113 0.0436, 91.7th percentile; CVE-2026-138046 0.01001, 64.7th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 and Tomcat 11.0.30, 10.1.63, 9.0.125 per the CNA text in the CVE records. Priority: high for mod_php servers."
+    ]
+  ],
+  "affected": [
+    [
+      "Apache httpd servers running PHP as mod_php (common on shared hosting and legacy LAMP stacks)",
+      "Remote crash or code execution on public websites (PHP CNA text)."
+    ],
+    [
+      "Tomcat deployments with WebDAV write enabled",
+      "Bypass of path and extension upload restrictions (Apache CNA text)."
+    ],
+    [
+      "Solr clusters bootstrapped with bin/solr auth enable",
+      "Full admin access via default template users (CVE record)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade PHP to the fixed release for your branch on mod_php servers, or move to PHP-FPM; at minimum stop PHP from handling ErrorDocument 400.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade Tomcat to 11.0.30, 10.1.63 or 9.0.125, or disable WebDAV write methods.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Delete or reset Solr template users (superadmin, admin, search, index).",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "PHP GHSA-6mvj-rw88-vq2q and Apache announcements not re-read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "PHP fixes 2026-12-17 (AEGIS 2026-12-18 briefing); Tomcat fix date not confirmed."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rises and PoC listings only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. Repository contents were not reviewed; the IoTDB event's repository looks unrelated by its description.",
+  "judgment": "Confirmed from CNA text: CVE-2026-151113 is unauthenticated and fixed in named PHP releases; public PoC code exists and EPSS is in the top 8%. Not confirmed: exploitation in the wild for any CVE in this batch. Prioritise mod_php servers.",
+  "sources": [
+    {
+      "title": "PHP GHSA-6mvj-rw88-vq2q (CVE-2026-151113) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+    },
+    {
+      "title": "Apache Tomcat announcement for CVE-2026-138046 (cited in AEGIS record; not opened)",
+      "url": "https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw"
+    },
+    {
+      "title": "Apache Solr announcement for CVE-2026-44825 (cited in AEGIS record; not opened)",
+      "url": "https://lists.apache.org/thread/5xg6xr99glocp3zsg9ht2zlbwlrst7ch"
+    },
+    {
+      "title": "Apache Camel CVE-2026-78329 advisory (cited in AEGIS record; not opened)",
+      "url": "https://camel.apache.org/security/CVE-2026-78329.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151113 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151113"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138046 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138046"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-44825 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-44825"
+    }
+  ],
+  "alertIds": [
+    "fd6bcc2d9387",
+    "83525cd339d7",
+    "19c1fe40c85f",
+    "38379fc26584",
+    "a2a49f3d1111",
+    "1ed3b75588a7",
+    "2b7c5dd623cb",
+    "7fe08988adf0"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:53:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

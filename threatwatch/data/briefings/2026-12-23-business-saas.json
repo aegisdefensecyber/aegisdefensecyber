@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "business-saas",
+  "watchName": "Business applications & SaaS",
+  "priority": "EMERGENCY",
+  "title": "Exploited ServiceNow AI Platform sandbox escape CVE-2026-138442 added to CISA KEV - Threat Intelligence Update",
+  "headline": "CISA added unauthenticated ServiceNow AI Platform sandbox escape CVE-2026-138442 (CVSS 4.0 9.3) to KEV on 2026-12-22, due 2026-12-25. ServiceNow says it detected limited exploitation before remediation, patched hosted instances and provided the update to partners and self-hosted customers.",
+  "summary": "ServiceNow's CNA text in the CVE record (published 2026-12-17) says the flaw could let an unauthenticated user bypass script sandbox restrictions and execute arbitrary code on the instance, that ServiceNow detected limited exploitation before remediation and that affected customers were notified directly. The KEV listing on 2026-12-22 confirms exploitation. Hosted instances were updated by ServiceNow; the remaining risk sits with self-hosted and partner-hosted instances. AEGIS lists no public exploit.",
+  "changes": [
+    "2026-12-17: CVE-2026-138442 published by ServiceNow PSIRT (AEGIS record); CERT-Bund WID-SEC-2026-5413 rated it critical (AEGIS advisory data).",
+    "2026-12-22: CISA KEV adds CVE-2026-138442, due 2026-12-25 (AEGIS KEV data; AEGIS event 2026-12-23 00:18 UTC).",
+    "2026-12-22: EPSS 0.01582 (76.9th percentile, AEGIS EPSS 2026-12-22)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-138442, CVSS 4.0 9.3 AV:N/AC:L/PR:N/UI:N (ServiceNow PSIRT; AEGIS record lastModified 2026-12-23). Script sandbox escape in the ServiceNow AI Platform."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; unauthenticated (ServiceNow CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution on the affected instance, with access to the workflows and data it holds."
+    ],
+    [
+      "Exploitation attempts",
+      "ServiceNow's CNA text says it detected limited exploitation before remediation and notified affected customers directly."
+    ],
+    [
+      "Successful compromise",
+      "Vendor-confirmed limited exploitation; CISA KEV listed. No victim count published in sources available."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data (0 references)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-12-22, due 2026-12-25 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01582, 76.9th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "ServiceNow says hosted instances were updated and the update was provided to partners and self-hosted customers. Fixed patch numbers not stated in sources available to this run; NVD lists Australia, Brazil, Yokohama and Zurich families. Priority: emergency for self-hosted and partner-hosted instances."
+    ]
+  ],
+  "affected": [
+    [
+      "Self-hosted or partner-hosted ServiceNow AI Platform (NVD lists Australia, Brazil, Yokohama and Zurich families)",
+      "Unauthenticated code execution on the ITSM, HR and workflow platform, exposing tickets, credentials stored in integrations and connected systems (ServiceNow CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm with ServiceNow or your hosting partner that every instance (production and sub-production) has the CVE-2026-138442 fix.",
+      "Within 24 hours (recommended); KEV due 2026-12-25"
+    ],
+    [
+      "P1",
+      "Check whether ServiceNow sent a direct exploitation notice for your instances.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Review instance logs for unauthenticated script execution, new admin accounts and unexpected scheduled jobs or MID Server activity; rotate integration credentials if anything is found.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "KB3241765 not re-read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Hosted instances patched before publication on 2026-12-17 per ServiceNow CNA text."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor reports limited exploitation; no public PoC in AEGIS data."
+    ],
+    [
+      "KEV additions",
+      "Added 2026-12-22."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. Fixed patch and hotfix levels are not stated in sources available to this run. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: ServiceNow detected limited exploitation and CISA lists the flaw on KEV. Not confirmed: patch levels for self-hosted families and any public exploit. Hosted customers are reported patched by the vendor; self-hosted and partner-hosted customers should verify now.",
+  "sources": [
+    {
+      "title": "ServiceNow KB3241765 (CVE-2026-138442) (not opened by this run; cited in the AEGIS record)",
+      "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (AEGIS KEV data, catalog version 2026.12.22; not opened by this run)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CERT-Bund WID-SEC-2026-5413 ServiceNow AI Platform (AEGIS advisory data; not opened)",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5413"
+    },
+    {
+      "title": "CSA research note: ServiceNow CVE-2026-138442 (search result only; secondary, not opened)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-servicenow-cve-2026-138442-sandbox-escape/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138442 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138442"
+    }
+  ],
+  "alertIds": [
+    "34d8db0c1e33"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:58Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

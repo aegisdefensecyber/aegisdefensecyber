@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "power-building",
+  "watchName": "Power, utilities & building systems",
+  "priority": "ROUTINE",
+  "title": "ABB Relion 630 series jQuery advisory 2NGA003221 rated Low - Threat Intelligence Update",
+  "headline": "ABB published advisory 2NGA003221 (2026-12-21) for four old jQuery flaws (CVE-2020-11023, CVE-2020-11022, CVE-2019-11358, CVE-2015-9251) in RE_630 series protection relays (REF630, REG630, REM630, RET630). ABB rates it Low (CVSS 3.7); AEGIS raised it as a high-level event, but nothing indicates exploitation of the relays.",
+  "summary": "The advisory covers client-side jQuery cross-site scripting and prototype-pollution issues in the relays' web interface. AEGIS feed data shows the advisory text emphasises mitigating factors; the remediation text could not be read because the PDF was not opened. These relays sit in substations and should not be reachable from untrusted networks.",
+  "changes": [
+    "2026-12-21: ABB 2NGA003221 released (AEGIS advisory feed, severity LOW, CVSS 3.7).",
+    "2026-12-22 11:57 UTC and 2026-12-23 00:18 UTC: AEGIS advisory events (duplicates)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Advisory CVSS 3.7, Low (ABB via AEGIS feed). CVEs are 2015 to 2020 jQuery flaws."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, via the relay web interface; typically needs user interaction (XSS)."
+    ],
+    [
+      "Potential impact",
+      "Script execution in an engineer's browser session on the relay web UI."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for these relays."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Generic jQuery PoCs exist; none specific to Relion 630 in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2020-11023 (generic jQuery) has been on CISA KEV since 2025-01-23 (AEGIS KEV data); that listing is not specific to ABB products. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "Not material for this advisory."
+    ],
+    [
+      "Patch availability / priority",
+      "Not stated in sources available to this run; see ABB 2NGA003221. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Utilities and industrial sites using ABB REF630, REG630, REM630 or RET630 relays",
+      "Limited; web-UI script injection against operators (ABB advisory summary)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm relay web interfaces are reachable only from the protection engineering network and apply ABB's recommended actions from 2NGA003221.",
+      "Next maintenance window (recommended)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "2NGA003221 PDF not read (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "2026-12-21."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reporting found in AEGIS data."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists.",
+  "judgment": "Confirmed: a Low-rated ABB advisory for old jQuery flaws in Relion 630 relays. No exploitation of the relays is reported. Routine hardening only.",
+  "sources": [
+    {
+      "title": "ABB 2NGA003221 Relion 630 series jQuery vulnerabilities (AEGIS advisory feed; not opened)",
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA003221&LanguageCode=en&DocumentPartId=pdf&Action=Launch"
+    },
+    {
+      "title": "AEGIS validate: CVE-2020-11023 (AEGIS record and KEV data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2020-11023"
+    }
+  ],
+  "alertIds": [
+    "0024035bbe36",
+    "575c44811393",
+    "1bfdab4074f2",
+    "8c80211f613b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:59Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ELEVATED",
+  "title": "OpenShift 4.16.79 critical update includes KEV-listed kernel CVE-2026-52910; GitLab-tagged ExifTool CVE-2026-151084 gains lab PoC - Threat Intelligence Update",
+  "headline": "Red Hat rated OpenShift Container Platform 4.16.79 (RHSA-2026:115935, 2026-12-18) Critical; its 30 CVEs include KEV-listed kernel flaw CVE-2026-52910. AEGIS also listed a lab reproduction for ExifTool code-execution flaw CVE-2026-151084 (fixed in 13.68), which a national CERT advisory associated with GitLab CE/EE.",
+  "summary": "RHSA-2026:115935 (released 2026-12-18, updated 2026-12-22 per the AEGIS feed) carries a 9.8 top CVSS and 30 CVEs, including CVE-2026-52910 (bpf reuseport use-after-free, on CISA KEV since 2026-12-09) and remote kernel flaw CVE-2026-139281. CVE-2026-151084 is in Image::ExifTool 13.20 to 13.67, which evaluates Perl code from JSON in image metadata when copying tags (CNA text, CVSS 9.8 CISA-ADP). The AEGIS GitLab attribution comes from a national CERT advisory; whether a given GitLab release ships a vulnerable ExifTool was not confirmed by this run. The listed repository (al4n4n/achilles-heel) is a multi-CVE research collection with lab reproductions and detection rules.",
+  "changes": [
+    "2026-12-18: RHSA-2026:115935 OpenShift 4.16.79 released, rated Critical (AEGIS advisory feed; events 2026-12-21 23:56 and 2026-12-22 00:11 UTC).",
+    "2026-12-23: GitHub repository al4n4n/achilles-heel updated with CVE-2026-151084 (AEGIS pocs data; event 2026-12-23 12:06 UTC).",
+    "2026-12-22: EPSS for CVE-2026-151084 0.01194, 69.7th percentile (AEGIS EPSS 2026-12-22); AEGIS record lastModified 2026-12-17."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151084 CVSS 3.1 9.8 (CISA-ADP via NVD; AEGIS lastModified 2026-12-17). RHSA-2026:115935 top CVSS 9.8, includes CVE-2026-52910 (7.8) and CVE-2026-139281 (9.1)."
+    ],
+    [
+      "Attack vector / authentication",
+      "ExifTool: a crafted JPEG processed with tag copying (for example -tagsFromFile); no authentication where images are user-supplied. Kernel: local (52910) and network IPv6 (139281)."
+    ],
+    [
+      "Potential impact",
+      "Code execution in the process running ExifTool (for example image-upload pipelines); node compromise for the kernel flaws."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-151084. CVE-2026-52910 exploited per KEV."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for CVE-2026-151084; KEV-only confirmation for CVE-2026-52910."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-151084: lab reproduction in a research repository (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-151084 not on KEV. CVE-2026-52910 on KEV since 2026-12-09. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "CVE-2026-151084 0.01194, 69.7th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "ExifTool 13.68 per the CVE record (openEuler ships 13.68-1). OpenShift: upgrade to 4.16.79. GitLab fixed release not stated in sources available to this run."
+    ]
+  ],
+  "affected": [
+    [
+      "OpenShift Container Platform 4.16 clusters",
+      "Node compromise through kernel flaws including KEV-listed CVE-2026-52910 (Red Hat feed)."
+    ],
+    [
+      "Self-managed services that run ExifTool 13.20 to 13.67 on uploaded images",
+      "Code execution from a crafted image (CNA text); GitLab exposure not confirmed by this run."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade OpenShift 4.16 clusters to 4.16.79 or later.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Inventory ExifTool versions in image pipelines and containers; upgrade to 13.68 or later.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Check GitLab's own security release notes for an ExifTool update before assuming exposure.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "RHSA-2026:115935 and GitLab release notes not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "OpenShift 4.16.79 on 2026-12-18 (Red Hat feed); ExifTool 13.68 date not confirmed."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "None for CVE-2026-151084."
+    ],
+    [
+      "KEV additions",
+      "None new."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. The GitLab product association comes from a national CERT feed and was not verified against GitLab's advisories.",
+  "judgment": "Confirmed: OpenShift 4.16.79 fixes a KEV-listed kernel flaw, and ExifTool 13.68 fixes CVE-2026-151084 per the CVE record. Not confirmed: GitLab exposure, a weaponized exploit, or any exploitation of the ExifTool flaw. Elevated, not emergency.",
+  "sources": [
+    {
+      "title": "Red Hat RHSA-2026:115935 OpenShift Container Platform 4.16.79 (AEGIS advisory feed; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115935"
+    },
+    {
+      "title": "Image-ExifTool 13.68 changes (metacpan; cited in AEGIS record, not opened)",
+      "url": "https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes"
+    },
+    {
+      "title": "GitHub al4n4n/achilles-heel (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/al4n4n/achilles-heel"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151084 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151084"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-52910 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-52910"
+    }
+  ],
+  "alertIds": [
+    "0f9240aaa2ba",
+    "d5339aacc014",
+    "eade6d4bdacd"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:58Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

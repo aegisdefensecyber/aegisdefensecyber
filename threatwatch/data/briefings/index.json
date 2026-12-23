@@ -2,6 +2,136 @@
   "schemaVersion": 1,
   "briefings": [
     {
+      "file": "2026-12-23-windows-microsoft.json",
+      "date": "2026-12-23",
+      "watch": "windows-microsoft",
+      "title": "SharePoint Server CVE-2026-124096 'exploit' flag is a read-only version checker - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS flagged a public exploit reference for SharePoint Server CVE-2026-124096 (CVSS 9.8, December 2026 update), but the repository describes itself as free read-only version checks for KB5002953, not an exploit. It is not on CISA KEV and no exploitation is reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-web-runtimes.json",
+      "date": "2026-12-23",
+      "watch": "web-runtimes",
+      "title": "PHP mod_php use-after-free CVE-2026-151113 enters EPSS top 8% with public PoCs; Tomcat CVE-2026-138046 PoC listed - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "EPSS for unauthenticated PHP apache2handler use-after-free CVE-2026-151113 (crash, possible code execution; fixed in 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1) rose to 0.0436 (91.7th percentile), and three public PoC repositories exist. A PoC repository was also listed for Apache Tomcat WebDAV constraint bypass CVE-2026-138046 (fixed in 11.0.30, 10.1.63, 9.0.125). None is reported exploited or on CISA KEV.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-virtualization.json",
+      "date": "2026-12-23",
+      "watch": "virtualization",
+      "title": "Public PoCs for Proxmox VE root-level flaws CVE-2026-158251 and CVE-2026-157312 (authenticated) - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "AEGIS listed lab PoC/exploit repositories for two new Proxmox VE flaws (CVSS 4.0 9.4): SDN subnet command injection CVE-2026-158251 (needs PVESDNAdmin, fixed in libpve-network-api-perl 1.6.16) and spiceterm heap overflow CVE-2026-157312 (needs VM.Console, fixed in spiceterm 3.4.3), both giving root on the host. Neither is reported exploited or on CISA KEV.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-power-building.json",
+      "date": "2026-12-23",
+      "watch": "power-building",
+      "title": "ABB Relion 630 series jQuery advisory 2NGA003221 rated Low - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "ABB published advisory 2NGA003221 (2026-12-21) for four old jQuery flaws (CVE-2020-11023, CVE-2020-11022, CVE-2019-11358, CVE-2015-9251) in RE_630 series protection relays (REF630, REG630, REM630, RET630). ABB rates it Low (CVSS 3.7); AEGIS raised it as a high-level event, but nothing indicates exploitation of the relays.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-other-network-wireless.json",
+      "date": "2026-12-23",
+      "watch": "other-network-wireless",
+      "title": "D-Link DCS-933L camera command injection CVE-2026-156354 enters EPSS top 9%; exploit published per VulDB - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "EPSS for unauthenticated OS command injection CVE-2026-156354 in D-Link DCS-933L firmware 1.14.11 (landap_change_idpassword in lanconfig, CVSS 4.0 9.3) reached 0.04195 (91.5th percentile). The VulDB CNA record says the exploit has been published; no vendor fix is referenced and it is not reported exploited or on CISA KEV.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-mobile-desktop-browsers.json",
+      "date": "2026-12-23",
+      "watch": "mobile-desktop-browsers",
+      "title": "Exploited iOS/iPadOS CVE-2026-145459 added to CISA KEV; Chrome 158/159 'exploit' flags are tracker references - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Apple iOS/iPadOS CVE-2026-145459 (crafted SQLite database during backup, possible code execution) to KEV on 2026-12-22, due 2026-12-25; Apple reports possible exploitation against targeted individuals and the CVE record names iOS/iPadOS 27.3.1 as fixed. The 15 Chrome 'public exploit' flags point to Google's release notes and bug tracker, not exploit code.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-linux.json",
+      "date": "2026-12-23",
+      "watch": "linux",
+      "title": "Cockpit unauthenticated RCE CVE-2026-4631 enters EPSS top 2%; Red Hat critical kpatch updates include KEV-listed CVE-2026-52910 - Threat Intelligence Update",
+      "priority": "HIGH",
+      "headline": "EPSS for Cockpit remote-login command injection CVE-2026-4631 (unauthenticated code execution, public exploits since April 2026) rose to 0.22094 (97.8th percentile) on 2026-12-22. Red Hat also issued critical kpatch live-patch advisories (2026-12-18) covering KEV-listed kernel flaw CVE-2026-52910 and remote IPv6 conntrack flaw CVE-2026-139281.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-edge-firewalls-vpn.json",
+      "date": "2026-12-23",
+      "watch": "edge-firewalls-vpn",
+      "title": "NGINX HTTP/3 QPACK use-after-free CVE-2026-42530 enters EPSS top 7%; F5 NGINX Ingress and Gateway products affected - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "EPSS for NGINX ngx_http_v3_module use-after-free CVE-2026-42530 (CVSS 4.0 9.2, June 2026) rose to 0.05127 (92.8th percentile), and AEGIS now lists scanner and PoC repositories from June. It needs HTTP/3 (QUIC) enabled; code execution needs ASLR disabled or bypassed. Not reported exploited or on CISA KEV.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-devops-containers.json",
+      "date": "2026-12-23",
+      "watch": "devops-containers",
+      "title": "OpenShift 4.16.79 critical update includes KEV-listed kernel CVE-2026-52910; GitLab-tagged ExifTool CVE-2026-151084 gains lab PoC - Threat Intelligence Update",
+      "priority": "ELEVATED",
+      "headline": "Red Hat rated OpenShift Container Platform 4.16.79 (RHSA-2026:115935, 2026-12-18) Critical; its 30 CVEs include KEV-listed kernel flaw CVE-2026-52910. AEGIS also listed a lab reproduction for ExifTool code-execution flaw CVE-2026-151084 (fixed in 13.68), which a national CERT advisory associated with GitLab CE/EE.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-confirmed-exploitation.json",
+      "date": "2026-12-23",
+      "watch": "confirmed-exploitation",
+      "title": "CISA adds exploited Apple iOS CVE-2026-145459 and ServiceNow AI Platform CVE-2026-138442 to KEV - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added Apple iOS/iPadOS CVE-2026-145459 (targeted attacks, fixed in 27.3.1) and unauthenticated ServiceNow AI Platform sandbox escape CVE-2026-138442 (vendor-detected limited exploitation) to KEV on 2026-12-22, both due 2026-12-25. Other new AEGIS 'exploit' signals in this watch are fix backports or analysis repositories.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-cloud-platforms.json",
+      "date": "2026-12-23",
+      "watch": "cloud-platforms",
+      "title": "Google Cloud bulletins GCP-2026-072, 079, 085 and 091 re-flagged after a feed update; no new CVEs - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "AEGIS raised 'new advisory' events again for Google Cloud bulletins GCP-2026-072 (PHP2Shell), 079 (Brotli), 085 and 091 (VMware vCenter) after Google's feed showed them updated on 2026-12-21. The CVEs are unchanged and were covered in the AEGIS 2026-12-18 briefing; all are already on CISA KEV.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-chips-gpus.json",
+      "date": "2026-12-23",
+      "watch": "chips-gpus",
+      "title": "Broadcom vendor match: RabbitMQ CVE-2026-57211 'exploit' flag is the vendor's own advisory - Threat Intelligence Update",
+      "priority": "ROUTINE",
+      "headline": "This watch matched Broadcom as a vendor: AEGIS flagged a public exploit reference for Windows-only RabbitMQ management plugin flaw CVE-2026-57211 (CVSS 10.0, fixed in 4.1.11 and 4.2.6). The reference is RabbitMQ's own GitHub advisory tagged 'Exploit' by NVD. No chip or GPU product is involved and no exploitation is reported.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
+      "file": "2026-12-23-business-saas.json",
+      "date": "2026-12-23",
+      "watch": "business-saas",
+      "title": "Exploited ServiceNow AI Platform sandbox escape CVE-2026-138442 added to CISA KEV - Threat Intelligence Update",
+      "priority": "EMERGENCY",
+      "headline": "CISA added unauthenticated ServiceNow AI Platform sandbox escape CVE-2026-138442 (CVSS 4.0 9.3) to KEV on 2026-12-22, due 2026-12-25. ServiceNow says it detected limited exploitation before remediation, patched hosted instances and provided the update to partners and self-hosted customers.",
+      "review": "automated",
+      "corrected": false
+    },
+    {
       "file": "2026-12-21-virtualization.json",
       "date": "2026-12-21",
       "watch": "virtualization",

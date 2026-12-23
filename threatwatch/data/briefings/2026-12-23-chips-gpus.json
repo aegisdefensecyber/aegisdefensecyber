@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "chips-gpus",
+  "watchName": "Processors, GPUs & chipsets",
+  "priority": "ROUTINE",
+  "title": "Broadcom vendor match: RabbitMQ CVE-2026-57211 'exploit' flag is the vendor's own advisory - Threat Intelligence Update",
+  "headline": "This watch matched Broadcom as a vendor: AEGIS flagged a public exploit reference for Windows-only RabbitMQ management plugin flaw CVE-2026-57211 (CVSS 10.0, fixed in 4.1.11 and 4.2.6). The reference is RabbitMQ's own GitHub advisory tagged 'Exploit' by NVD. No chip or GPU product is involved and no exploitation is reported.",
+  "summary": "CVE-2026-57211 (published 2026-07-10) lets URL-encoded backslashes reach erl_prim_loader before path validation when multiple management extension plugins are enabled on Windows, causing outbound DNS and SMB requests to attacker-controlled UNC paths (CNA text). The AEGIS event came from NVD 'Exploit' tags on the vendor advisory, not a new repository. It is not on CISA KEV. The virtualization briefing of the same date also lists it.",
+  "changes": [
+    "2026-12-23 00:18 UTC: AEGIS public-exploit event for CVE-2026-57211 (NVD-tagged vendor advisory; AEGIS record lastModified 2026-10-25)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-57211, CVSS 3.1 10.0 (NVD; AEGIS lastModified 2026-10-25)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, Windows only, with multiple management extension plugins enabled."
+    ],
+    [
+      "Potential impact",
+      "Outbound SMB/DNS to attacker hosts, risking NTLM credential capture."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Only the vendor advisory, NVD-tagged as Exploit; no standalone exploit listed."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00429, 38.8th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "RabbitMQ 4.1.11 and 4.2.6 per the CVE record. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "RabbitMQ on Windows with the management UI exposed and several management extension plugins",
+      "NTLM hash leakage to attacker-controlled servers (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Upgrade Windows RabbitMQ brokers to 4.1.11 or 4.2.6 or later and block outbound SMB at the perimeter.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-7v84-m3g5-vxq6 not re-read by this run."
+    ],
+    [
+      "Release date",
+      "Fixed releases 4.1.11 and 4.2.6 (dates not confirmed)."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reporting found in AEGIS data."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists.",
+  "judgment": "Confirmed: the flaw and its fixed versions per the CVE record. The 'exploit' signal is a tagging artefact, not new attack code. No action beyond routine patching.",
+  "sources": [
+    {
+      "title": "RabbitMQ GHSA-7v84-m3g5-vxq6 (CVE-2026-57211) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-7v84-m3g5-vxq6"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-57211 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-57211"
+    }
+  ],
+  "alertIds": [
+    "53a665594139"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:58Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

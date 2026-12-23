@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "ELEVATED",
+  "title": "NGINX HTTP/3 QPACK use-after-free CVE-2026-42530 enters EPSS top 7%; F5 NGINX Ingress and Gateway products affected - Threat Intelligence Update",
+  "headline": "EPSS for NGINX ngx_http_v3_module use-after-free CVE-2026-42530 (CVSS 4.0 9.2, June 2026) rose to 0.05127 (92.8th percentile), and AEGIS now lists scanner and PoC repositories from June. It needs HTTP/3 (QUIC) enabled; code execution needs ASLR disabled or bypassed. Not reported exploited or on CISA KEV.",
+  "summary": "F5's CNA text says a remote unauthenticated attacker, with conditions beyond their control, can use a crafted HTTP/3 session to reopen a QPACK encoder stream, causing a worker use-after-free and restart, with code execution possible where ASLR is disabled or bypassed. NVD lists NGINX Open Source 1.31.0 to 1.31.1, NGINX Ingress Controller 3.5.0 to 3.7.2, 4.0.x and 5.0.0 to 5.5.0, NGINX Gateway Fabric and NGINX Instance Manager as affected; fixed versions were not confirmed from F5's advisory by this run. The matching AEGIS events were triggered by F5 NGINX Ingress Controller.",
+  "changes": [
+    "2026-12-22 00:11 UTC: AEGIS EPSS-jump and public-exploit events for CVE-2026-42530; EPSS 0.05127, 92.8th percentile (AEGIS EPSS 2026-12-22).",
+    "2026-06-19: GitHub repositories (one described as a scanner PoC) were created; AEGIS first raised them now (AEGIS pocs data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-42530, CVSS 4.0 9.2 AV:N/AC:H/PR:N/UI:N (F5 SIRT; AEGIS lastModified 2026-10-26)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, HTTP/3 (QUIC) must be enabled; high attack complexity."
+    ],
+    [
+      "Potential impact",
+      "Worker crash (denial of service); code execution only with ASLR disabled or bypassed (F5 CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: several repositories from 2026-06-19, at least one a scanner (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.05127, 92.8th percentile (AEGIS EPSS 2026-12-22)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed versions not stated in sources available to this run; NVD ranges imply NGINX Open Source 1.31.2, Ingress Controller 5.5.1 and Gateway Fabric 2.6.4 as first unaffected. Confirm in F5 K000161616. Priority: elevated where HTTP/3 is on."
+    ]
+  ],
+  "affected": [
+    [
+      "NGINX Open Source 1.31.0 to 1.31.1 and F5 NGINX Ingress Controller / Gateway Fabric with HTTP/3 enabled",
+      "Edge or Kubernetes ingress outage and, in weak configurations, code execution (F5 CNA text; NVD)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Find NGINX and NGINX Ingress/Gateway instances with HTTP/3 (listen ... quic) enabled and upgrade to the fixed release named in F5 K000161616.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "If upgrades are delayed, disable HTTP/3 on exposed listeners.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "F5 K000161616 not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-06-17."
+    ],
+    [
+      "New CVEs",
+      "None identified by this run."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was not permitted in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page or repository was opened. Vendor facts come from the CNA text in AEGIS CVE records and AEGIS advisory-feed data; search-result titles were used only to confirm that reporting exists. Fixed versions are inferred from NVD affected ranges, not from F5's advisory.",
+  "judgment": "Confirmed: the flaw, its HTTP/3 precondition and public scanner/PoC code from June. Not confirmed: exploitation or a reliable code-execution exploit. The EPSS rise warrants checking HTTP/3 exposure, not emergency action.",
+  "sources": [
+    {
+      "title": "F5 K000161616 (CVE-2026-42530) (cited in AEGIS record; not opened)",
+      "url": "https://my.f5.com/manage/s/article/K000161616"
+    },
+    {
+      "title": "Red Hat CVE-2026-42530 (third-party advisory in AEGIS record; not opened)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-42530"
+    },
+    {
+      "title": "GitHub v4ltonn/CVE-2026-42530 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/v4ltonn/CVE-2026-42530"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42530 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42530"
+    }
+  ],
+  "alertIds": [
+    "3048f21654c3",
+    "e7541b46cf78"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-23T12:52:58Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
