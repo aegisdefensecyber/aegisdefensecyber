@@ -1,0 +1,180 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-23T23:38:30Z",
+  "last_verified": "2026-12-23T23:38:30Z",
+  "last_substantive_update": "2026-12-23T23:38:30Z",
+  "update_history": [
+    {
+      "date": "2026-12-23T23:38:30Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0174",
+  "title": "Ivanti suspends its entire cloud ITSM service after an AI-driven attacker reaches a database of customer credentials and breaks into Microsoft 365 tenants",
+  "location": "Global (Ivanti cloud ITSM customers; activity first seen in Ivanti's Washington data centre region)",
+  "regions": [
+    "Global",
+    "North America"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "AI",
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-21",
+  "trend": "Escalating",
+  "summary": "Ivanti suspended all of its commercial cloud IT service management (ITSM) environments on 21 December 2026 after attackers gained access to a database of credentials that customers had shared with the platform. Ivanti said suspicious activity began on 17 December in its Washington data centre region and spread to more environments by 20 December, with logins traced to Hong Kong, China and Singapore. On 22 December it told all commercial ITSM customers to treat shared credentials as compromised and said hundreds of customers had reported exploitation attempts, with harvested credentials used in a limited number of customer environments. Microsoft tracks the follow-on activity as Storm-3429 and says the attacker used valid client secrets to sign in to Ivanti application integrations in customers' Entra ID tenants, searched mailboxes for terms such as 'password' and 'VPN', and used an agentic offensive framework to automate the activity. Ivanti says it does not believe a zero-day was used and has given no restoration date.",
+  "impact_assessment": "Assessment: compromise of a SaaS provider's credential store turns one breach into access across many downstream Microsoft 365 and Azure tenants, and automated tooling shortens the time defenders have to rotate secrets. Organisations that integrated Ivanti cloud ITSM should assume exposure until credentials are rotated and sign-in logs reviewed. The incident adds to a run of AI-assisted intrusions reported this month and to sustained targeting of Ivanti products.",
+  "priority_rationale": "HIGH: a supply-chain compromise of a widely used enterprise SaaS platform with confirmed downstream tenant access and a full service shutdown.",
+  "confirmed_facts": [
+    {
+      "text": "Ivanti suspended its cloud ITSM service after attackers accessed a database of credentials customers had shared with the platform.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Ivanti first detected suspicious activity on 17 December 2026 in its Washington (WAZ) data centre region, and later saw suspicious logins from Hong Kong, China and Singapore.",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "text": "Ivanti told commercial ITSM customers to consider credentials shared with the platform compromised and said hundreds of customers reported exploitation attempts.",
+      "sources": [
+        0,
+        3
+      ]
+    },
+    {
+      "text": "Microsoft tracks the follow-on campaign against customers' Entra ID tenants as Storm-3429.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Ivanti said it does not believe a zero-day vulnerability was used.",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Ivanti has given no date for restoring the service.",
+      "sources": [
+        0,
+        3
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The threat actor used an agentic offensive framework to automate the activity, held valid client secrets, searched mailboxes for terms such as 'password', 'secret' and 'VPN', and in some tenants obtained storage account keys.",
+      "sources": [
+        3
+      ],
+      "attributed_to": "Microsoft Threat Intelligence"
+    },
+    {
+      "text": "The attacker used Artex and other agentic offensive frameworks.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Microsoft Threat Intelligence, as reported by Cybersecurity Dive"
+    },
+    {
+      "text": "As of 21 December the attacker had tried to break into 42 customer environments using credentials stolen from Ivanti ITSM Cloud.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "Arctic Wolf"
+    },
+    {
+      "text": "In one investigation the attacker ran 11 mailbox searches and read 53 messages, and 11 of the IP addresses Ivanti published appeared in customer environments.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Expel"
+    },
+    {
+      "text": "A small group of customers may have had data affected.",
+      "sources": [
+        0,
+        2
+      ],
+      "attributed_to": "Ivanti"
+    }
+  ],
+  "unknowns": [
+    "How the attacker first reached Ivanti's credential database",
+    "How many customer tenants were successfully accessed and what data was taken",
+    "Who is behind Storm-3429"
+  ],
+  "reassessment_triggers": [
+    "Ivanti root-cause disclosure or service restoration",
+    "Confirmed data theft from downstream customers, especially government or critical infrastructure",
+    "A CISA or other government advisory on the incident"
+  ],
+  "monitoring_actions": [
+    "Track Ivanti's security advisory and status page",
+    "Monitor Microsoft Threat Intelligence updates on Storm-3429",
+    "Watch for CISA guidance and customer breach notifications"
+  ],
+  "sources": [
+    {
+      "publisher": "CyberScoop",
+      "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+      "published": "2026-12-22",
+      "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
+      "type": "news",
+      "accessed": "2026-12-23",
+      "region": "North America"
+    },
+    {
+      "publisher": "Cybersecurity Dive",
+      "title": "Ivanti suspends ITSM cloud services after AI-enabled attacker steals credentials",
+      "published": "2026-12-22",
+      "url": "https://www.cybersecuritydive.com/news/ivanti-suspends-itsm-cloud-services-ai-attacker-steals-creden/886566/",
+      "type": "news",
+      "accessed": "2026-12-23",
+      "region": "North America"
+    },
+    {
+      "publisher": "The Hacker News",
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "published": "2026-12-21",
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "type": "news",
+      "accessed": "2026-12-23",
+      "region": "Asia-Pacific"
+    },
+    {
+      "publisher": "Help Net Security",
+      "title": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
+      "published": "2026-12-23",
+      "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/",
+      "type": "news",
+      "accessed": "2026-12-23",
+      "region": "Europe"
+    }
+  ]
+}
