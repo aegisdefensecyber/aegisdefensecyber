@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-08",
-  "count": 1286,
+  "count": 1294,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1280",
@@ -807,6 +807,22 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-107315",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "pgjdbc, the PostgreSQL JDBC Driver, versions 42.7.4 through 42.7.13 pads a value that is shorter than its declared length with bytes left in its send buffer instead of zeros, and the server stores those bytes as part of…",
+      "released": "2026-10-08T00:16:00Z",
+      "updated": "2026-12-04T01:09:49Z",
+      "cves": [
+        "CVE-2026-107315"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libpgjava"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "BELL-CVE-2025-55480",
@@ -22526,6 +22542,22 @@
       "seen": "2026-12-20"
     },
     {
+      "id": "UBUNTU-CVE-2026-93860",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In OpenStack Mistral through 23.0.0, the /v2/maintenance API controller clears the request context and calls the maintenance service directly without any policy enforcement. Any holder of a valid Mistral token, regardle…",
+      "released": "2026-10-08T18:18:00Z",
+      "updated": "2026-12-03T16:47:37Z",
+      "cves": [
+        "CVE-2026-93860"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistral"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-93861",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -22881,6 +22913,70 @@
         "MongoDB GO Driver"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-106428",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read in SCRAM authentication response parsing in the MongoDB C Driver can read one byte beyond a fixed-size buffer when processing a malformed server-final message. A server or network intermediary able…",
+      "released": "2026-10-08T19:16:00Z",
+      "updated": "2026-12-03T16:53:38Z",
+      "cves": [
+        "CVE-2026-106428"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-106431",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An off-by-one error in the BSON bulk document writer in the MongoDB C Driver can write one zero byte immediately past a heap allocation when a document ends at a specific buffer boundary. An actor who can influence the …",
+      "released": "2026-10-08T19:16:00Z",
+      "updated": "2026-12-03T16:53:38Z",
+      "cves": [
+        "CVE-2026-106431"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-106437",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The BSON buffer-reservation API in the MongoDB C Driver can record a length smaller than the five-byte BSON minimum. Later append or comparison operations can underflow unsigned length calculations and read or write out…",
+      "released": "2026-10-08T19:16:00Z",
+      "updated": "2026-12-03T16:53:38Z",
+      "cves": [
+        "CVE-2026-106437"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-106438",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An incorrect calculation in Decimal128 string parsing in the MongoDB C Driver can accept certain over-precision inputs containing leading zeros instead of rejecting them. This produces a value different from the supplie…",
+      "released": "2026-10-08T19:16:00Z",
+      "updated": "2026-12-03T16:53:38Z",
+      "cves": [
+        "CVE-2026-106438"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "AZL-107057",
@@ -23973,6 +24069,30 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "GHSA-53v6-4h7p-p4gj",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "music-metadata: Uncontrolled memory allocation in APEv2 parser",
+      "url": "https://github.com/advisories/GHSA-53v6-4h7p-p4gj",
+      "released": "2026-10-08T19:43:22Z",
+      "updated": "2026-12-01T14:49:53Z",
+      "cves": [
+        "CVE-2026-107387"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "npm: music-metadata"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in music-metadata 11.16.0",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-23"
+    },
+    {
       "id": "GHSA-f94x-6692-553q",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -24567,7 +24687,7 @@
       "title": "ffmpeg: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3820",
       "released": "2026-10-08T22:00:00Z",
-      "updated": "2026-12-06T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-107660",
         "CVE-2026-107675",
@@ -24582,7 +24702,8 @@
       "sev": "MEDIUM",
       "products": [
         "Debian Linux",
-        "Open Source ffmpeg"
+        "Open Source ffmpeg",
+        "SUSE Linux"
       ],
       "lang": "de",
       "seen": "2026-12-08"
@@ -24594,7 +24715,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3822",
       "released": "2026-10-08T22:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-98375",
         "CVE-2026-98376",
@@ -26130,6 +26251,27 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-56857",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "On Windows, when the target of Root.Mkdir or Root.MkdirAll is a junction pointing to an empty location, the operation can create a directory at the junction target even when that target is located outside the root. This…",
+      "released": "2026-10-08T23:17:00Z",
+      "updated": "2026-12-03T16:37:57Z",
+      "cves": [
+        "CVE-2026-56857"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16",
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.20",
+        "Ubuntu: golang-1.21",
+        "Ubuntu: golang-1.23"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-56866",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-22",
-  "count": 892,
+  "count": 915,
   "items": [
     {
       "id": "ELA-1856-1",
@@ -8381,7 +8381,7 @@
       "title": "Stapled OCSP response accepted without binding to the checked certificate",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-58062.json",
       "released": "2026-10-22T01:15:48Z",
-      "updated": "2026-12-05T01:18:20Z",
+      "updated": "2026-12-23T01:07:35Z",
       "cves": [
         "CVE-2026-58062"
       ],
@@ -8390,6 +8390,12 @@
       "products": [
         "Azure Linux",
         "bouncycastle"
+      ],
+      "fix": [
+        {
+          "t": "0:1.77-9.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -8693,6 +8699,37 @@
         "WWBN AVideo"
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-110354",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "HAProxy 3 before 3.4.6 allows a remote unauthenticated attacker to cause a denial of service (persistent worker-thread CPU exhaustion) via an HTTP/1.1 chunked request. Although the H1 multiplexer drains the request befo…",
+      "url": "https://ubuntu.com/security/notices/USN-8972-1",
+      "released": "2026-10-22T03:16:00Z",
+      "updated": "2026-12-05T06:07:39Z",
+      "cves": [
+        "CVE-2026-110354"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 2.4.30-0ubuntu0.22.04.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in haproxy 2.8.30-0ubuntu0.24.04.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in haproxy 3.4.2-1ubuntu4.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "AZL-111017",
@@ -10917,6 +10954,38 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "RHSA-2026:87732",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87732",
+      "released": "2026-10-22T06:26:12Z",
+      "updated": "2026-12-23T11:51:53Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87732"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "ROOT-APP-GOBINARY-CVE-2026-45022",
       "src": "osv_root",
       "vendor": "Root",
@@ -11104,6 +11173,39 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:87911",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87911",
+      "released": "2026-10-22T07:12:24Z",
+      "updated": "2026-12-23T11:51:54Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87911"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "ROOT-APP-GOBINARY-CVE-2026-33815",
@@ -11495,6 +11597,708 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:88150",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.15 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88150",
+      "released": "2026-10-22T08:45:27Z",
+      "updated": "2026-12-22T23:37:06Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.15"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-15 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88150"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88149",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.13 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88149",
+      "released": "2026-10-22T08:45:28Z",
+      "updated": "2026-12-22T23:37:06Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.13"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-13 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88149"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88152",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.12 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88152",
+      "released": "2026-10-22T08:45:30Z",
+      "updated": "2026-12-22T23:37:09Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.12"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-12 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88152"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88151",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.14 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88151",
+      "released": "2026-10-22T08:45:33Z",
+      "updated": "2026-12-22T23:37:09Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.14"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-14 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88151"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88153",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.18 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88153",
+      "released": "2026-10-22T08:46:32Z",
+      "updated": "2026-12-22T23:37:14Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.18"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-18 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88153"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88154",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.22 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88154",
+      "released": "2026-10-22T08:48:14Z",
+      "updated": "2026-12-22T23:37:10Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.22"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-22 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88154"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88155",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.21 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88155",
+      "released": "2026-10-22T08:48:26Z",
+      "updated": "2026-12-22T23:37:13Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.21"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-21 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88155"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88156",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.16 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88156",
+      "released": "2026-10-22T08:48:40Z",
+      "updated": "2026-12-22T23:37:13Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.16"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-16 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88156"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:88157",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.20 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88157",
+      "released": "2026-10-22T08:48:42Z",
+      "updated": "2026-12-22T23:37:13Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.20"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-20 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88157"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
       "id": "BREW-apm-CVE-2026-111063",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -11671,6 +12475,84 @@
       "seen": "2026-12-08"
     },
     {
+      "id": "RHSA-2026:88158",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.19 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88158",
+      "released": "2026-10-22T08:49:27Z",
+      "updated": "2026-12-22T23:37:14Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.19"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-19 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88158"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
       "id": "BREW-charm-tools-CVE-2026-113716",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -11781,6 +12663,84 @@
         "Homebrew: charm-tools"
       ],
       "seen": "2026-12-08"
+    },
+    {
+      "id": "RHSA-2026:88159",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Release of Red Hat OpenShift Developer Tools - Openshift Jenkins 4.17 security update.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88159",
+      "released": "2026-10-22T08:49:45Z",
+      "updated": "2026-12-22T23:37:14Z",
+      "cves": [
+        "CVE-2024-38827",
+        "CVE-2026-10050",
+        "CVE-2026-10051",
+        "CVE-2026-12185",
+        "CVE-2026-12611",
+        "CVE-2026-12860",
+        "CVE-2026-14682",
+        "CVE-2026-18660",
+        "CVE-2026-19203",
+        "CVE-2026-47886",
+        "CVE-2026-47888",
+        "CVE-2026-58059",
+        "CVE-2026-58062",
+        "CVE-2026-59282",
+        "CVE-2026-59283",
+        "CVE-2026-59649",
+        "CVE-2026-59651",
+        "CVE-2026-68497",
+        "CVE-2026-68498",
+        "CVE-2026-71888",
+        "CVE-2026-71889",
+        "CVE-2026-75140",
+        "CVE-2026-78254",
+        "CVE-2026-84645",
+        "CVE-2026-84647",
+        "CVE-2026-84648",
+        "CVE-2026-84649",
+        "CVE-2026-84650",
+        "CVE-2026-84651",
+        "CVE-2026-84652",
+        "CVE-2026-84653",
+        "CVE-2026-84654",
+        "CVE-2026-84655",
+        "CVE-2026-87795",
+        "CVE-2026-87824",
+        "CVE-2026-87825",
+        "CVE-2026-87877",
+        "CVE-2026-89046",
+        "CVE-2026-89407",
+        "CVE-2026-89425",
+        "CVE-2026-90560",
+        "CVE-2026-90852",
+        "CVE-2026-91777",
+        "CVE-2026-92123",
+        "CVE-2026-92125"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "OpenShift Developer Tools and Services",
+        "OpenShift Developer Tools and Services 4.17"
+      ],
+      "fix": [
+        {
+          "t": "It is recommended that existing users of Red Hat OpenShift Developer Tools - OpenShift Jenkins 4-17 upgrade to the latest.",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88159"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, ensure that all user passwords configured for HTTP Digest authentication in affected Eclipse Jetty deployments exclusively use …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "BREW-sickchill-CVE-2026-113716",
@@ -14947,6 +15907,23 @@
       "seen": "2026-12-10"
     },
     {
+      "id": "UBUNTU-CVE-2026-115327",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libyang through 6.4.13 contains an uninitialized pointer free vulnerability in lydxml_env_netconf_rpc() in src/parser_xml.c when parsing NETCONF rpc action envelopes. Peers with a NETCONF session can send an action elem…",
+      "released": "2026-10-22T11:17:00Z",
+      "updated": "2026-12-03T16:53:49Z",
+      "cves": [
+        "CVE-2026-115327"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyang",
+        "Ubuntu: libyang2"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "AZL-112121",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -15071,6 +16048,39 @@
         }
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "RHSA-2026:88188",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88188",
+      "released": "2026-10-22T11:46:54Z",
+      "updated": "2026-12-23T11:51:54Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88188"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-12",
@@ -19450,6 +20460,39 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "RHSA-2026:88262",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "podman: Arbitrary file write when importing OCI archive",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88262",
+      "released": "2026-10-22T14:58:20Z",
+      "updated": "2026-12-23T11:51:55Z",
+      "cves": [
+        "CVE-2025-11395",
+        "CVE-2026-78660",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88262"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.",
+          "u": null
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1 clients. Where this topology is required, restrict upstream connections to trus…",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "SUSE-SU-2026:4867-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -19493,6 +20536,38 @@
       ],
       "lang": "en",
       "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:88280",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88280",
+      "released": "2026-10-22T15:09:55Z",
+      "updated": "2026-12-23T11:51:55Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88280"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "AZL-110999",
@@ -19622,6 +20697,39 @@
       ],
       "reviewed": true,
       "seen": "2026-12-15"
+    },
+    {
+      "id": "RHSA-2026:88317",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88317",
+      "released": "2026-10-22T15:35:26Z",
+      "updated": "2026-12-23T11:51:55Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88317"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "USN-8953-1",
@@ -20724,6 +21832,38 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "RHSA-2026:88332",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88332",
+      "released": "2026-10-22T16:29:51Z",
+      "updated": "2026-12-23T11:51:56Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88332"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "GHSA-98hj-9722-w3j8",
       "src": "github",
       "vendor": "Open source (GitHub)",
@@ -20791,7 +21931,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88339",
       "released": "2026-10-22T16:35:33Z",
-      "updated": "2026-12-20T23:41:13Z",
+      "updated": "2026-12-23T11:51:56Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -21537,6 +22677,37 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "RHSA-2026:88336",
+      "src": "direct_csaf",
+      "vendor": "Red Hat",
+      "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88336",
+      "released": "2026-10-22T17:06:20Z",
+      "updated": "2026-12-23T11:51:56Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88336"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "VA-26-296-01",
       "src": "csaf_cisa",
       "vendor": "Agent Zero",
@@ -21596,7 +22767,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88340",
       "released": "2026-10-22T17:14:30Z",
-      "updated": "2026-12-20T23:41:13Z",
+      "updated": "2026-12-23T11:51:56Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -21923,7 +23094,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88394",
       "released": "2026-10-22T18:38:23Z",
-      "updated": "2026-12-20T23:41:13Z",
+      "updated": "2026-12-23T11:51:57Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -21972,7 +23143,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:88397",
       "released": "2026-10-22T18:41:26Z",
-      "updated": "2026-12-18T11:41:09Z",
+      "updated": "2026-12-23T11:51:58Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -22004,7 +23175,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88395",
       "released": "2026-10-22T18:43:36Z",
-      "updated": "2026-12-20T23:41:13Z",
+      "updated": "2026-12-23T11:51:57Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -22053,7 +23224,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:88396",
       "released": "2026-10-22T18:48:12Z",
-      "updated": "2026-12-18T11:41:09Z",
+      "updated": "2026-12-23T11:52:02Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -22131,6 +23302,22 @@
         "lepture mistune"
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114645",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A 32-bit integer wraparound in the MongoDB C Driver's Windows-only Kerberos/SSPI authentication code can cause an undersized heap buffer to be allocated when an excessively long credential value is supplied in the clien…",
+      "released": "2026-10-22T19:17:00Z",
+      "updated": "2026-12-03T16:53:48Z",
+      "cves": [
+        "CVE-2026-114645"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "AZL-111044",
@@ -23142,6 +24329,22 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-115221",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in FreeIPA. An improper authorization check allows an authenticated host to retrieve and revoke digital certificates assigned to other users or services. This issue occurs because FreeIPA verifies owner…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-03T16:53:49Z",
+      "cves": [
+        "CVE-2026-115221"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freeipa"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "PYSEC-2026-4355",

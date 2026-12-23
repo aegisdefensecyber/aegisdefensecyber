@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-29",
-  "count": 218,
+  "count": 223,
   "items": [
     {
       "id": "openSUSE-SU-2026:11405-1",
@@ -1443,6 +1443,50 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "RHSA-2026:47737",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Advanced Cluster Management for Kubernetes v2.13.10 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:47737",
+      "released": "2026-07-29T07:47:11Z",
+      "updated": "2026-12-22T23:35:17Z",
+      "cves": [
+        "CVE-2026-27136",
+        "CVE-2026-27145",
+        "CVE-2026-39821",
+        "CVE-2026-42508",
+        "CVE-2026-44740",
+        "CVE-2026-44990",
+        "CVE-2026-45447",
+        "CVE-2026-46595",
+        "CVE-2026-50151",
+        "CVE-2026-53488",
+        "CVE-2026-59869"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Advanced Cluster Management for Kubernetes",
+        "Red Hat Advanced Cluster Management for Kubernetes 2.13"
+      ],
+      "fix": [
+        {
+          "t": "Before you apply this update, make sure all previously released errata that are relevant to your system are applied. For details on how to apply this update, r…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:47737"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "A flaw was found in the Go standard library crypto/x509 package. When verifying a TLS certificate hostname, VerifyHostname processed each DNS Subject Alternati…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:47620",
@@ -3441,6 +3485,57 @@
       "seen": "2026-12-22"
     },
     {
+      "id": "UBUNTU-CVE-2026-67215",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "cJSON through 1.7.19 is vulnerable to uncontrolled recursion leading to stack exhaustion when an untrusted RFC 6902 JSON Patch is applied via cJSONUtils_ApplyPatches() or cJSONUtils_ApplyPatchesCaseSensitive(). A patch …",
+      "released": "2026-07-29T14:16:00Z",
+      "updated": "2026-12-03T16:39:49Z",
+      "cves": [
+        "CVE-2026-67215"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cjson"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-67216",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "cJSON through 1.7.19 contains an inefficient algorithmic complexity flaw in cJSON_Compare(). When comparing objects, the function recurses into each shared subtree twice, once in each direction, with no depth guard, mak…",
+      "released": "2026-07-29T14:16:00Z",
+      "updated": "2026-12-03T16:39:49Z",
+      "cves": [
+        "CVE-2026-67216"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cjson",
+        "Ubuntu: iperf3",
+        "Ubuntu: mapcache",
+        "Ubuntu: sail-ocaml"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-67217",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "cJSON through 1.7.19 applies RFC 6902 JSON Patch operations non-atomically in apply_patch() in cJSON_Utils.c. For a replace operation that is missing its value member, or a move operation whose destination path cannot b…",
+      "released": "2026-07-29T14:16:00Z",
+      "updated": "2026-12-03T16:39:49Z",
+      "cves": [
+        "CVE-2026-67217"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cjson"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "AZL-94434",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -4023,6 +4118,30 @@
       ],
       "reviewed": true,
       "seen": "2026-12-17"
+    },
+    {
+      "id": "GHSA-xgr6-pqjv-3pf8",
+      "src": "github",
+      "vendor": "Open source (GitHub)",
+      "title": "Easy!Appointments has unauthenticated customer PII disclosure on booking reschedule page",
+      "url": "https://github.com/advisories/GHSA-xgr6-pqjv-3pf8",
+      "released": "2026-07-29T16:28:23Z",
+      "updated": "2026-12-01T15:14:50Z",
+      "cves": [
+        "CVE-2026-52837"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Packagist: alextselegidis/easyappointments"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in alextselegidis/easyappointments 1.6.1",
+          "u": null
+        }
+      ],
+      "reviewed": true,
+      "seen": "2026-12-23"
     },
     {
       "id": "GHSA-8hm4-r66f-29wr",
@@ -5308,7 +5427,7 @@
       "title": "Node.js: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2585",
       "released": "2026-07-29T22:00:00Z",
-      "updated": "2026-11-26T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-48934",
         "CVE-2026-56846",
@@ -5327,10 +5446,10 @@
       "products": [
         "Debian Linux",
         "App Connect Enterprise",
+        "IBM App Connect Enterprise",
         "IBM Concert",
         "Node.js",
-        "Oracle Linux",
-        "RESF Rocky Linux"
+        "Oracle Linux"
       ],
       "lang": "de",
       "seen": "2026-11-26"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-05-26",
-  "count": 194,
+  "count": 201,
   "items": [
     {
       "id": "CERTFR-2026-AVI-0644",
@@ -615,6 +615,37 @@
         }
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-9538",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header. _read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is deriv…",
+      "url": "https://ubuntu.com/security/notices/USN-8684-1",
+      "released": "2026-05-26T02:16:00Z",
+      "updated": "2026-12-05T05:39:02Z",
+      "cves": [
+        "CVE-2026-9538"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl 5.18.2-2ubuntu1.7+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.22.1-9ubuntu0.9+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.26.1-6ubuntu0.7+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "AZL-89133",
@@ -3045,6 +3076,45 @@
     },
     {
       "id": "RHSA-2026:20034",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.21.17 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:20034",
+      "released": "2026-05-26T09:07:54Z",
+      "updated": "2026-12-23T03:59:48Z",
+      "cves": [
+        "CVE-2025-58183",
+        "CVE-2026-29063",
+        "CVE-2026-33186",
+        "CVE-2026-34986",
+        "CVE-2026-35469",
+        "CVE-2026-41674"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.21"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.21 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:20034"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, implement infrastructure-level normalization to ensure all incoming HTTP/2 `:path` headers are properly formatted with a leading slash …",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:20034",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "golang: archive/tar: Unbounded allocation when parsing GNU sparse map",
@@ -5392,6 +5462,22 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-48695",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "FastNetMon Community Edition through 1.2.9 contains an OS command injection vulnerability in the MikroTik router integration plugin. The _log() function in src/mikrotik_plugin/fastnetmon_mikrotik.php (lines 107-108) con…",
+      "released": "2026-05-26T18:16:00Z",
+      "updated": "2026-12-05T05:45:02Z",
+      "cves": [
+        "CVE-2026-48695"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: fastnetmon"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-9567",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5821,6 +5907,23 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2026-44708",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mistune is a Python Markdown parser with renderers and plugins. Prior to 3.2.1, the mistune math plugin renders inline math ($...$) and block math ($$...$$) by concatenating the raw user-supplied content directly into t…",
+      "released": "2026-05-26T21:16:00Z",
+      "updated": "2026-12-03T16:35:20Z",
+      "cves": [
+        "CVE-2026-44708"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistune",
+        "Ubuntu: mistune0"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-44836",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -5851,6 +5954,40 @@
         "Ubuntu: ruby-view-component"
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-44896",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mistune is a Python Markdown parser with renderers and plugins. In 3.2.0 and earlier, in src/mistune/directives/image.py, the render_figure() function concatenates figclass and figwidth options directly into HTML attrib…",
+      "released": "2026-05-26T21:16:00Z",
+      "updated": "2026-12-03T16:35:20Z",
+      "cves": [
+        "CVE-2026-44896"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistune",
+        "Ubuntu: mistune0"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-44897",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Mistune is a Python Markdown parser with renderers and plugins. Prior to 3.2.1, HTMLRenderer.heading() builds the opening tag by string-concatenating the id attribute value directly into the HTML — with no call to escap…",
+      "released": "2026-05-26T21:16:00Z",
+      "updated": "2026-12-03T16:35:20Z",
+      "cves": [
+        "CVE-2026-44897"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mistune",
+        "Ubuntu: mistune0"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-44898",
@@ -6007,6 +6144,37 @@
         "Ubuntu: rust-smallbitvec"
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-48710",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Starlette is a lightweight ASGI framework/toolkit. Prior to version 1.0.1, the HTTP `Host` request header was not validated before being used to reconstruct `request.url`. Because the routing algorithm relies on the raw…",
+      "url": "https://ubuntu.com/security/notices/USN-9512-1",
+      "released": "2026-05-26T22:16:00Z",
+      "updated": "2026-12-05T05:45:02Z",
+      "cves": [
+        "CVE-2026-48710"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: starlette"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in starlette 0.18.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in starlette 0.31.1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in starlette 0.50.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:21182",

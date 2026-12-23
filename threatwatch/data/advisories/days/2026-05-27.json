@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-05-27",
-  "count": 416,
+  "count": 423,
   "items": [
     {
       "id": "openSUSE-SU-2026:10863-1",
@@ -1571,6 +1571,94 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-48959",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "IO::Uncompress::Unzip versions before 2.220 for Perl allow CPU exhaustion via per-byte read loop in fastForward. fastForward() compares length $offset (the digit count of the offset, 1 to 19) against the chunk size $c i…",
+      "url": "https://ubuntu.com/security/notices/USN-8684-1",
+      "released": "2026-05-27T04:16:00Z",
+      "updated": "2026-12-05T05:45:03Z",
+      "cves": [
+        "CVE-2026-48959"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libio-compress-perl",
+        "Ubuntu: perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl 5.18.2-2ubuntu1.7+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.22.1-9ubuntu0.9+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.26.1-6ubuntu0.7+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-48961",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "IO::Compress versions from 2.207 before 2.220 for Perl ship a zipdetails CLI tool that crashes with undefined subroutine on Info-ZIP Unix Extra Field with 8-byte UID or GID. When decode_ux() in bin/zipdetails handles an…",
+      "url": "https://ubuntu.com/security/notices/USN-9471-1",
+      "released": "2026-05-27T04:16:00Z",
+      "updated": "2026-12-05T05:45:03Z",
+      "cves": [
+        "CVE-2026-48961"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libio-compress-perl",
+        "Ubuntu: perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl 5.40.1-7ubuntu0.5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-48962",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "IO::Compress versions before 2.220 for Perl can execute arbitrary code in File::GlobMapper via an attacker-controlled output glob. _parseOutputGlob() wraps the caller-supplied output glob string in double quotes and sto…",
+      "url": "https://ubuntu.com/security/notices/USN-8684-1",
+      "released": "2026-05-27T04:16:00Z",
+      "updated": "2026-12-05T05:45:03Z",
+      "cves": [
+        "CVE-2026-48962"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libio-compress-perl",
+        "Ubuntu: perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in perl 5.18.2-2ubuntu1.7+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.22.1-9ubuntu0.9+esm6",
+          "u": null
+        },
+        {
+          "t": "Fixed in perl 5.26.1-6ubuntu0.7+esm6",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "AZL-89283",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -2548,6 +2636,47 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:20042",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.19.32 security and extras update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:20042",
+      "released": "2026-05-27T08:55:59Z",
+      "updated": "2026-12-23T03:59:49Z",
+      "cves": [
+        "CVE-2025-13465",
+        "CVE-2025-15284",
+        "CVE-2025-58183",
+        "CVE-2026-4800",
+        "CVE-2026-22029",
+        "CVE-2026-29063",
+        "CVE-2026-33186",
+        "CVE-2026-35469"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.1,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.19"
+      ],
+      "fix": [
+        {
+          "t": "See the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade your cluster and fully apply this…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:20042"
+        },
+        {
+          "t": "To mitigate this issue, implement strict input validation before passing any property paths to the _.unset and _.omit functions to block attempts to access the…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:20042",
@@ -10813,6 +10942,29 @@
       "seen": "2026-11-29"
     },
     {
+      "id": "UBUNTU-CVE-2026-44378",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Botan is a C++ cryptography library. Prior to 3.12.0, certain patterns of indefinite length encodings in BER data could cause quadratic behavior in the parser, resulting in a denial of service. Such BER encodings were a…",
+      "url": "https://ubuntu.com/security/notices/USN-9417-1",
+      "released": "2026-05-27T18:16:00Z",
+      "updated": "2026-12-03T16:35:19Z",
+      "cves": [
+        "CVE-2026-44378"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: botan3"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in botan3 3.10.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "AZL-88802",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -10958,6 +11110,37 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-45104",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MapServer is a system for developing web-based GIS applications. From 6.4.0 to before 8.6.3, msSLDParseUserStyle always calls _SLDApplyRuleValues(psRule, psLayer, 1); for any carrying — it assumes msSLDParseRule added o…",
+      "url": "https://ubuntu.com/security/notices/USN-9495-1",
+      "released": "2026-05-27T20:16:00Z",
+      "updated": "2026-12-05T05:43:24Z",
+      "cves": [
+        "CVE-2026-45104"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mapserver"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mapserver 7.0.0-9ubuntu3.1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mapserver 7.0.7-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mapserver 7.4.3-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-9759",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -11099,6 +11282,23 @@
       "seen": "2026-12-14"
     },
     {
+      "id": "UBUNTU-CVE-2026-44660",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "UltraJSON is a fast JSON encoder and decoder written in pure C with bindings for Python 3.7+. Prior to 5.12.1, when ujson.dump() writes to a file-like object and the write operation raises an exception, the serialized J…",
+      "released": "2026-05-27T21:16:00Z",
+      "updated": "2026-12-03T16:35:19Z",
+      "cves": [
+        "CVE-2026-44660"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: pandas",
+        "Ubuntu: ujson"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "RHSA-2026:21433",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -11165,7 +11365,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1700",
       "released": "2026-05-27T22:00:00Z",
-      "updated": "2026-12-21T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2025-37780",
         "CVE-2025-71303",

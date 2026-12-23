@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-25",
-  "count": 1248,
+  "count": 1260,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1615",
@@ -3640,6 +3640,23 @@
         "Hitachi Cosminexus Component Container"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135813",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in Red Hat Enterprise Linux's qemu-kvm virtualization software. A privileged user inside a guest virtual machine could use this flaw to make the host QEMU process copy parts of its own memory into the g…",
+      "released": "2026-11-25T03:17:00Z",
+      "updated": "2026-12-04T01:10:18Z",
+      "cves": [
+        "CVE-2026-135813"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: qemu",
+        "Ubuntu: qemu-hwe"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-136615",
@@ -14631,6 +14648,36 @@
     },
     {
       "id": "RHSA-2026:103499",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103499",
+      "released": "2026-11-25T13:23:55Z",
+      "updated": "2026-12-23T06:20:24Z",
+      "cves": [
+        "CVE-2026-78660"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103499"
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "RHSA-2026:103499",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang.org/x/net/http2: net/http: HTTP response smuggling via malformed HTTP/2 framing headers",
@@ -15955,6 +16002,42 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "RHSA-2026:103498",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103498",
+      "released": "2026-11-25T14:37:27Z",
+      "updated": "2026-12-23T06:20:24Z",
+      "cves": [
+        "CVE-2026-78660",
+        "CVE-2026-102589",
+        "CVE-2026-106475"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103498"
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue without patching, implement either of the following operational or configuration controls: 1. Configure each independent Grafana instanc…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
       "id": "RHSA-2026:103501",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -17146,6 +17229,74 @@
       "seen": "2026-12-22"
     },
     {
+      "id": "UBUNTU-CVE-2026-136905",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CESNET libyang through 6.4.13 contains an incomplete cleanup vulnerability in ly_out_reset() in src/out.c that tests a stale errno ESPIPE value after a successful seek. Applications reusing one output handler for differ…",
+      "released": "2026-11-25T15:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136905"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyang",
+        "Ubuntu: libyang2"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-136906",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libyang through 6.4.13 contains a file descriptor leak in ly_in_new_filepath() and ly_in_filepath() in src/in.c that fails to close descriptors when file mapping fails. Attackers who can supply files parsed through lyd_…",
+      "released": "2026-11-25T15:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136906"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyang",
+        "Ubuntu: libyang2"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-136907",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "CESNET libyang through 6.4.13 contains a return of wrong status code vulnerability in ly_in_filepath() in src/in.c that reports success when a new file cannot be opened or mapped. Attackers who make an application switc…",
+      "released": "2026-11-25T15:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136907"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyang",
+        "Ubuntu: libyang2"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-136908",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libyang through 6.4.13 contains a release of invalid pointer vulnerability in ly_in_memory() and ly_in_memory_chunk() in src/in.c that return the current read position instead of the previous start address. Attackers su…",
+      "released": "2026-11-25T15:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136908"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libyang",
+        "Ubuntu: libyang2"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-136909",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -17176,6 +17327,36 @@
         "Ubuntu: poco"
       ],
       "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-136911",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Boost.JSON 1.75.0 through 1.92.0 contains a denial of service vulnerability in monotonic_resource::release() because it does not reset next_size_ when returning blocks upstream. Attackers can send repeated JSON document…",
+      "url": "https://ubuntu.com/security/notices/USN-9346-1",
+      "released": "2026-11-25T15:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136911"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: boost1.83",
+        "Ubuntu: boost1.88",
+        "Ubuntu: boost1.90",
+        "Ubuntu: boost1.92"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in boost1.83 1.83.0-2.1ubuntu3.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in boost1.83 1.83.0-5ubuntu5.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-136918",
@@ -19122,6 +19303,38 @@
       "seen": "2026-12-22"
     },
     {
+      "id": "UBUNTU-CVE-2026-135134",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A NULL pointer dereference and invalid memory release in the server discovery component of the MongoDB C Driver may allow an unauthenticated party that controls a server endpoint, or that can alter unencrypted network t…",
+      "released": "2026-11-25T17:17:00Z",
+      "updated": "2026-12-03T16:54:09Z",
+      "cves": [
+        "CVE-2026-135134"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135222",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MongoDB C Driver contains an incorrect authorization weakness in the credential-selection logic used by its AWS authentication mechanism. A process-wide credential cache can take precedence over the credentials supplied…",
+      "released": "2026-11-25T17:17:00Z",
+      "updated": "2026-12-03T16:54:09Z",
+      "cves": [
+        "CVE-2026-135222"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-135223",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -19136,6 +19349,22 @@
         "Ubuntu: libmongocrypt"
       ],
       "seen": "2026-12-22"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-135224",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The MongoDB C Driver does not confirm that the party signing a supplied certificate revocation status response is authorized to answer for the certificate being checked. An unauthenticated party that operates the TLS en…",
+      "released": "2026-11-25T17:17:00Z",
+      "updated": "2026-12-03T16:54:09Z",
+      "cves": [
+        "CVE-2026-135224"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mongo-c-driver"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-136329",
@@ -25862,6 +26091,23 @@
       "seen": "2026-12-22"
     },
     {
+      "id": "UBUNTU-CVE-2026-137080",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libical 4.0.0 before 4.0.7 contains an infinite loop vulnerability in icalrecur_iterator_set_range() that allows attackers to cause denial of service by supplying crafted recurrence rules. Attackers can provide a calend…",
+      "released": "2026-11-25T20:18:00Z",
+      "updated": "2026-12-04T01:10:18Z",
+      "cves": [
+        "CVE-2026-137080"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libical",
+        "Ubuntu: libical3"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-137081",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -28077,7 +28323,7 @@
       "title": "Red Hat Satellite (python3.12, openvox-agent: ruby): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4817",
       "released": "2026-11-25T23:00:00Z",
-      "updated": "2026-12-21T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2019-25781",
         "CVE-2026-111064",
@@ -28198,7 +28444,7 @@
       "title": "Camunda: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit den Rechten des Dienstes",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4821",
       "released": "2026-11-25T23:00:00Z",
-      "updated": "2026-11-25T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-77230"
       ],

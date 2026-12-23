@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-05",
-  "count": 600,
+  "count": 605,
   "items": [
     {
       "id": "ELA-1881-1",
@@ -3194,7 +3194,7 @@
       "title": "libmspack through 0.11alpha Uninitialized Memory Disclosure via MS-ZIP Decompressor Window",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-119602.json",
       "released": "2026-11-05T01:03:52Z",
-      "updated": "2026-11-16T22:35:25Z",
+      "updated": "2026-12-23T01:04:15Z",
       "cves": [
         "CVE-2026-119602"
       ],
@@ -3206,6 +3206,16 @@
         "libmspack",
         "azl4 clamav 0:1.4.6-5.azl4",
         "azl4 libmspack 0:0.10.1-0.15.alpha.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:1.5.5-2.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
+        {
+          "t": "0:0.11alpha-3.azl3:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -8207,7 +8217,7 @@
       "title": "Red Hat Security Advisory: dogtag-pki security update",
       "url": "https://access.redhat.com/errata/RHSA-2026:95466",
       "released": "2026-11-05T08:12:57Z",
-      "updated": "2026-12-16T06:32:31Z",
+      "updated": "2026-12-22T23:37:17Z",
       "cves": [
         "CVE-2026-89058",
         "CVE-2026-89059",
@@ -9688,7 +9698,7 @@
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
       "url": "https://access.redhat.com/errata/RHSA-2026:95519",
       "released": "2026-11-05T12:32:05Z",
-      "updated": "2026-12-21T08:49:16Z",
+      "updated": "2026-12-23T11:52:20Z",
       "cves": [
         "CVE-2026-78667",
         "CVE-2026-78669",
@@ -10192,6 +10202,41 @@
         "Red Hat Red Hat build of Keycloak 26.6"
       ],
       "seen": "2026-12-03"
+    },
+    {
+      "id": "RHSA-2026:95518",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: delve security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:95518",
+      "released": "2026-11-05T13:37:40Z",
+      "updated": "2026-12-23T00:44:38Z",
+      "cves": [
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:95518"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:95518",
@@ -11202,6 +11247,26 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-102523",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MariaDB server is a community developed fork of MySQL server. From 10.11.1 until 10.11.19, 11.4.13, 11.8.9, 12.3.3, and 13.0.2, ALTER TABLE ... CONVERT ... PARTITION does not apply filename encoding to user-specified pa…",
+      "released": "2026-11-05T16:17:00Z",
+      "updated": "2026-12-05T06:07:34Z",
+      "cves": [
+        "CVE-2026-102523"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mariadb",
+        "Ubuntu: mariadb-10.0",
+        "Ubuntu: mariadb-10.1",
+        "Ubuntu: mariadb-10.3",
+        "Ubuntu: mariadb-10.6"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-122328",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -11250,6 +11315,37 @@
         "Ubuntu: c-blosc2"
       ],
       "seen": "2026-12-21"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-123095",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "mpv 0.29.0 before 0.42.0 contains a playlist injection vulnerability in the bundled ytdl_hook script that allows remote attackers to add unchecked entries by embedding newlines in playlist URLs. Attackers controlling a …",
+      "url": "https://ubuntu.com/security/notices/USN-9455-1",
+      "released": "2026-11-05T16:17:00Z",
+      "updated": "2026-12-03T16:53:58Z",
+      "cves": [
+        "CVE-2026-123095"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: mpv"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in mpv 0.14.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mpv 0.27.2-1ubuntu1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in mpv 0.32.0-1ubuntu1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-123125",
@@ -13202,6 +13298,37 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "RHSA-2026:95686",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Lightspeed (formerly Insights) for Runtimes security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:95686",
+      "released": "2026-11-05T20:03:40Z",
+      "updated": "2026-12-22T23:37:18Z",
+      "cves": [
+        "CVE-2026-89407",
+        "CVE-2026-89425"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Lightspeed (formerly Insights) for Runtimes",
+        "Red Hat Lightspeed (formerly Insights) for Runtimes 1.0"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:95686"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
       "id": "CVE-2026-119434",
       "src": "cvelistv5",
       "vendor": "silviucpp",
@@ -13235,6 +13362,36 @@
         "Ubuntu: libreoffice"
       ],
       "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:95638",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: go-toolset:rhel8 security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:95638",
+      "released": "2026-11-05T20:20:40Z",
+      "updated": "2026-12-23T00:44:43Z",
+      "cves": [
+        "CVE-2026-111943"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:95638"
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:95638",

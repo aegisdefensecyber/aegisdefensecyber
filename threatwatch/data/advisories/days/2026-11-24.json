@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-24",
-  "count": 1712,
+  "count": 1715,
   "items": [
     {
       "id": "ELA-1902-1",
@@ -2901,7 +2901,7 @@
       "title": "Red Hat Security Advisory: Red Hat Build Of Apicurio Registry OpenShift images",
       "url": "https://access.redhat.com/errata/RHSA-2026:102699",
       "released": "2026-11-24T00:52:49Z",
-      "updated": "2026-12-18T07:55:46Z",
+      "updated": "2026-12-22T23:36:56Z",
       "cves": [
         "CVE-2026-17615",
         "CVE-2026-19625",
@@ -14143,9 +14143,12 @@
       "title": "FluidSynth through 2.6.1 contains an out-of-bounds write vulnerability that allows attackers to corrupt heap and stack…",
       "url": "https://scout.docker.com/v/DHI-vz72-mwok-6itg-tpge",
       "released": "2026-11-24T11:42:24Z",
-      "updated": "2026-11-27T11:08:20Z",
+      "updated": "2026-12-23T04:14:02Z",
       "cves": [
         "CVE-2026-111123"
+      ],
+      "products": [
+        "Docker Hardened Images: fluidsynth"
       ],
       "seen": "2026-11-26"
     },
@@ -14288,12 +14291,18 @@
       "title": "A flaw was found in QEMU's NBD server. A remote attacker can crash qemu-nbd, qemu-storage-daemon, or qemu-system by…",
       "url": "https://scout.docker.com/v/DHI-kjla-6ib5-s6vq-ouun",
       "released": "2026-11-24T11:45:53Z",
-      "updated": "2026-12-08T21:56:31Z",
+      "updated": "2026-12-23T07:51:29Z",
       "cves": [
         "CVE-2026-125683"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi8",
+          "u": null
+        }
       ],
       "seen": "2026-11-27"
     },
@@ -16932,6 +16941,37 @@
       "seen": "2026-12-06"
     },
     {
+      "id": "UBUNTU-CVE-2026-136126",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "c-icap-server through 0.5.15 and 0.6.5 contains an out-of-bounds write in process_encapsulated() that allows unauthenticated attackers to corrupt heap memory by sending six Encapsulated entities. Attackers can send a si…",
+      "url": "https://ubuntu.com/security/notices/USN-9408-1",
+      "released": "2026-11-24T13:17:00Z",
+      "updated": "2026-12-03T16:54:11Z",
+      "cves": [
+        "CVE-2026-136126"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: c-icap"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in c-icap 1:0.4.2-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in c-icap 1:0.4.4-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in c-icap 1:0.5.3-3ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "RHSA-2026:102588",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -17422,7 +17462,7 @@
       "title": "Red Hat Security Advisory: kernel security, bug fix, and enhancement update",
       "url": "https://access.redhat.com/errata/RHSA-2026:102590",
       "released": "2026-11-24T13:31:13Z",
-      "updated": "2026-12-16T06:33:16Z",
+      "updated": "2026-12-22T23:35:29Z",
       "cves": [
         "CVE-2026-64458",
         "CVE-2026-64541",
@@ -17432,6 +17472,7 @@
         "CVE-2026-93054",
         "CVE-2026-98108",
         "CVE-2026-98373",
+        "CVE-2026-98454",
         "CVE-2026-98490",
         "CVE-2026-99661"
       ],
@@ -26395,6 +26436,23 @@
       "seen": "2026-12-21"
     },
     {
+      "id": "UBUNTU-CVE-2026-136199",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "libical before 4.0.7 contains a denial of service vulnerability because icalparser_clean() does not reset the parser nesting level when reusing an icalparser. Attackers can submit a single malformed calendar with unclos…",
+      "released": "2026-11-24T17:18:00Z",
+      "updated": "2026-12-04T01:10:18Z",
+      "cves": [
+        "CVE-2026-136199"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libical",
+        "Ubuntu: libical3"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "AZL-116489",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -28118,7 +28176,7 @@
       "title": "Out-of-bounds write in padded block cipher decryption in AWS-LC",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-134056.json",
       "released": "2026-11-24T17:38:40Z",
-      "updated": "2026-12-20T01:02:13Z",
+      "updated": "2026-12-22T14:02:57Z",
       "cves": [
         "CVE-2026-134056"
       ],
@@ -28868,13 +28926,14 @@
       "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs bug fix and enhancement update",
       "url": "https://access.redhat.com/errata/RHSA-2026:103379",
       "released": "2026-11-24T17:52:53Z",
-      "updated": "2026-12-18T05:23:02Z",
+      "updated": "2026-12-23T06:20:11Z",
       "cves": [
         "CVE-2026-95517",
         "CVE-2026-106012",
         "CVE-2026-116561",
         "CVE-2026-116600",
         "CVE-2026-116830",
+        "CVE-2026-117517",
         "CVE-2026-118028",
         "CVE-2026-118233",
         "CVE-2026-118436",
@@ -33587,7 +33646,7 @@
       "title": "Parsing an invalid SVCB or HTTPS RR can panic when the size of a parameter value overflows the message buffer.",
       "url": "https://scout.docker.com/v/DHI-4ufx-xsxp-zcw5-lkam",
       "released": "2026-11-24T19:30:35Z",
-      "updated": "2026-12-22T16:16:22Z",
+      "updated": "2026-12-23T06:15:32Z",
       "cves": [
         "CVE-2026-46600"
       ],
@@ -33657,7 +33716,7 @@
       "title": "gRPC-Go is the Go language implementation of gRPC. Prior to 1.83.1, internal/transport/transport.go stores each…",
       "url": "https://scout.docker.com/v/DHI-ayse-ncy4-casj-s6bw",
       "released": "2026-11-24T19:31:07Z",
-      "updated": "2026-12-20T19:07:31Z",
+      "updated": "2026-12-23T10:44:01Z",
       "cves": [
         "CVE-2026-84304"
       ],
@@ -33727,7 +33786,7 @@
       "title": "The Nickname profile can panic with an out-of-bounds slice error when transforming crafted input into a short…",
       "url": "https://scout.docker.com/v/DHI-oe5z-3nrp-qm4r-ra2a",
       "released": "2026-11-24T19:31:07Z",
-      "updated": "2026-12-22T14:06:41Z",
+      "updated": "2026-12-23T06:39:51Z",
       "cves": [
         "CVE-2026-56851"
       ],
@@ -33850,7 +33909,7 @@
       "title": "gRPC-Go is the Go language implementation of gRPC. Prior to 1.83.1, the xDS RBAC HTTP filter in…",
       "url": "https://scout.docker.com/v/DHI-xuwv-dhta-hya2-m377",
       "released": "2026-11-24T19:35:42Z",
-      "updated": "2026-12-22T14:45:01Z",
+      "updated": "2026-12-23T10:34:29Z",
       "cves": [
         "CVE-2026-84303"
       ],
@@ -34033,7 +34092,7 @@
       "title": "Previously, DecodeElement would reset the depth counter causing it to never fire; this could lead to stack exhaustion.",
       "url": "https://scout.docker.com/v/DHI-evvs-y32t-jvmx-3gdp",
       "released": "2026-11-24T19:38:30Z",
-      "updated": "2026-12-22T16:29:49Z",
+      "updated": "2026-12-23T06:52:39Z",
       "cves": [
         "CVE-2026-56859"
       ],
@@ -34068,7 +34127,7 @@
       "title": "Handshake messages, such as KeyUpdate, are always considered as state-advancing, regardless of whether a handshake has…",
       "url": "https://scout.docker.com/v/DHI-fkme-nj32-atjg-xvyy",
       "released": "2026-11-24T19:38:30Z",
-      "updated": "2026-12-22T12:07:41Z",
+      "updated": "2026-12-23T06:53:47Z",
       "cves": [
         "CVE-2026-56862"
       ],
@@ -34208,7 +34267,7 @@
       "title": "On Unix systems, opening a file in an os.Root improperly follows symlinks to locations outside of the Root when the…",
       "url": "https://scout.docker.com/v/DHI-rbv4-xwqd-w5vq-7wcu",
       "released": "2026-11-24T19:38:30Z",
-      "updated": "2026-12-20T22:10:01Z",
+      "updated": "2026-12-23T05:52:52Z",
       "cves": [
         "CVE-2026-39822"
       ],
@@ -34217,8 +34276,8 @@
         "Docker Hardened Images: alertmanager-dev",
         "Docker Hardened Images: alertmanager-fips",
         "Docker Hardened Images: alertmanager-fips-dev",
-        "Docker Hardened Images: aws-iam-authenticator",
-        "Docker Hardened Images: aws-iam-authenticator-dev"
+        "Docker Hardened Images: aws-node-termination-handler",
+        "Docker Hardened Images: aws-node-termination-handler-dev"
       ],
       "fix": [
         {
@@ -34313,7 +34372,7 @@
       "title": "Previously, resolving relative paths containing parent directory ('..') segments performed string conversions and…",
       "url": "https://scout.docker.com/v/DHI-wdrz-zaqg-ftiz-xhps",
       "released": "2026-11-24T19:38:30Z",
-      "updated": "2026-12-22T16:24:20Z",
+      "updated": "2026-12-23T06:10:50Z",
       "cves": [
         "CVE-2026-56860"
       ],
@@ -34348,7 +34407,7 @@
       "title": "When a server is configured to support unencrypted HTTP/2, it reads a few bytes from each new connection to see if they…",
       "url": "https://scout.docker.com/v/DHI-45sl-cfwx-s2ks-6z36",
       "released": "2026-11-24T19:45:01Z",
-      "updated": "2026-12-22T16:16:22Z",
+      "updated": "2026-12-23T06:49:31Z",
       "cves": [
         "CVE-2026-56853"
       ],
@@ -34471,7 +34530,7 @@
       "title": "Multiple security vulnerabilities have been identified and addressed in grpc-go affecting the xDS RBAC authorization…",
       "url": "https://scout.docker.com/v/DHI-cgy7-kmtm-2dcy-oulm",
       "released": "2026-11-24T19:45:21Z",
-      "updated": "2026-12-20T15:09:41Z",
+      "updated": "2026-12-23T04:50:13Z",
       "products": [
         "Docker Hardened Images: alertmanager",
         "Docker Hardened Images: alertmanager-dev",
@@ -34608,7 +34667,7 @@
       "title": "For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without…",
       "url": "https://scout.docker.com/v/DHI-ohsx-vqtr-whrx-5djz",
       "released": "2026-11-24T19:45:53Z",
-      "updated": "2026-12-19T05:27:40Z",
+      "updated": "2026-12-23T05:21:47Z",
       "cves": [
         "CVE-2026-97054"
       ],
@@ -34643,7 +34702,7 @@
       "title": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From version 1.0.0-RC1 until version 1.47.0, baggage.Parse…",
       "url": "https://scout.docker.com/v/DHI-sgf4-bliq-423h-4t54",
       "released": "2026-11-24T19:48:28Z",
-      "updated": "2026-12-20T22:43:47Z",
+      "updated": "2026-12-23T11:30:23Z",
       "cves": [
         "CVE-2026-128086"
       ],
@@ -34678,7 +34737,7 @@
       "title": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace…",
       "url": "https://scout.docker.com/v/DHI-goa7-xzav-6j2h-sdkn",
       "released": "2026-11-24T19:48:50Z",
-      "updated": "2026-12-20T22:44:14Z",
+      "updated": "2026-12-23T11:49:34Z",
       "cves": [
         "CVE-2026-128085"
       ],
@@ -34754,6 +34813,43 @@
         "karanhudia borg-ui"
       ],
       "seen": "2026-12-04"
+    },
+    {
+      "id": "RHSA-2026:103384",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:103384",
+      "released": "2026-11-24T19:53:50Z",
+      "updated": "2026-12-23T06:20:23Z",
+      "cves": [
+        "CVE-2026-78660",
+        "CVE-2026-102589",
+        "CVE-2026-106475",
+        "CVE-2026-111000"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:103384"
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue without patching, implement either of the following operational or configuration controls: 1. Configure each independent Grafana instanc…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
     },
     {
       "id": "RHSA-2026:103378",
@@ -37872,7 +37968,7 @@
       "title": "Red Hat Enterprise Linux (gdm, openscap, cockpit-appstream, pyasn1): Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4774",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-20T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-119194",
         "CVE-2026-119195",
@@ -38097,7 +38193,7 @@
       "title": "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4781",
       "released": "2026-11-24T23:00:00Z",
-      "updated": "2026-12-21T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2022-2226",
         "CVE-2026-117902",

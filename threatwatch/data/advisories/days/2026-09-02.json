@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-02",
-  "count": 581,
+  "count": 587,
   "items": [
     {
       "id": "CERTFR-2026-ALE-009",
@@ -3990,6 +3990,22 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53683",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "reset_password.html parses query string parameters and uses the 'url' parameter as a redirection target (window.location = url) after password reset, optionally delayed by a 'delay' parameter. No validation or allowlist…",
+      "released": "2026-09-02T09:16:00Z",
+      "updated": "2026-12-03T16:37:53Z",
+      "cves": [
+        "CVE-2026-53683"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: freeipa"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "SUSE-SU-2026:23538-1",
@@ -10538,7 +10554,7 @@
       "title": "Tiptap: mergeAttributes() turns an own __proto__ key into inherited executable DOM attributes",
       "url": "https://github.com/advisories/GHSA-cp6q-959q-f8rh",
       "released": "2026-09-02T14:44:39Z",
-      "updated": "2026-09-02T14:44:39Z",
+      "updated": "2026-12-01T14:20:40Z",
       "sev": "MEDIUM",
       "products": [
         "npm: @tiptap/core"
@@ -10546,6 +10562,10 @@
       "fix": [
         {
           "t": "Fixed in @tiptap/core 3.30.4",
+          "u": null
+        },
+        {
+          "t": "Fixed in @tiptap/core 2.27.3",
           "u": null
         }
       ],
@@ -12084,6 +12104,61 @@
         "Ubuntu: libnginx-mod-js"
       ],
       "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78408",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup …",
+      "url": "https://ubuntu.com/security/notices/USN-9444-1",
+      "released": "2026-09-02T16:17:00Z",
+      "updated": "2026-12-03T16:43:12Z",
+      "cves": [
+        "CVE-2026-78408"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: util-linux"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in util-linux 2.41.3-3ubuntu2.4",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78409",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or …",
+      "released": "2026-09-02T16:17:00Z",
+      "updated": "2026-12-03T16:43:12Z",
+      "cves": [
+        "CVE-2026-78409"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: util-linux"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78410",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writabl…",
+      "released": "2026-09-02T16:17:00Z",
+      "updated": "2026-12-03T16:43:12Z",
+      "cves": [
+        "CVE-2026-78410"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: util-linux"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-78689",
@@ -13979,6 +14054,48 @@
       "seen": "2026-12-01"
     },
     {
+      "id": "UBUNTU-CVE-2026-56855",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Previously, after a channel has been established, a malicious peer could send crafted messages that would deadlock the entire connection. Now, we handle all RFC 4254 channel messages; global requests are handled explici…",
+      "released": "2026-09-02T20:17:00Z",
+      "updated": "2026-12-03T16:37:57Z",
+      "cves": [
+        "CVE-2026-56855"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.20",
+        "Ubuntu: golang-1.21",
+        "Ubuntu: golang-1.23",
+        "Ubuntu: golang-1.24",
+        "Ubuntu: golang-1.25"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-78662",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Previously, a channel registered in the mux's chanList is not usable until it is established. A malicious peer was able flood the channel's incomingRequests, deadlocking the entire connection. Now, we add an atomic esta…",
+      "released": "2026-09-02T20:17:00Z",
+      "updated": "2026-12-03T16:43:12Z",
+      "cves": [
+        "CVE-2026-78662"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-1.17",
+        "Ubuntu: golang-1.20",
+        "Ubuntu: golang-1.21",
+        "Ubuntu: golang-1.23",
+        "Ubuntu: golang-1.24",
+        "Ubuntu: golang-1.25"
+      ],
+      "seen": "2026-12-23"
+    },
+    {
       "id": "UBUNTU-CVE-2026-84292",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -14935,7 +15052,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3152",
       "released": "2026-09-02T22:00:00Z",
-      "updated": "2026-12-17T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-80726",
         "CVE-2026-80727",

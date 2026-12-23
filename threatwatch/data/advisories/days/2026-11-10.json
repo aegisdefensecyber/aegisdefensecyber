@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-10",
-  "count": 3182,
+  "count": 3185,
   "items": [
     {
       "id": "ELA-1883-1",
@@ -5102,17 +5102,17 @@
       "title": "ssl.get_server_certificate(addr, ca_certs=...) verifies the chain but never the identity",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-19552.json",
       "released": "2026-11-10T01:01:59Z",
-      "updated": "2026-11-16T22:46:40Z",
+      "updated": "2026-12-22T01:08:31Z",
       "cves": [
         "CVE-2026-19552"
       ],
       "products": [
         "Azure Linux",
-        "tensorflow",
+        "python3-docs",
         "python3",
-        "python-py",
-        "azl4 python3-docs 0:3.14.10-2.azl4",
-        "azl4 python3.14 0:3.14.10-6.azl4"
+        "azl3 tensorflow 0:2.16.1-11.azl3",
+        "azl4 python3.14 0:3.14.10-6.azl4",
+        "azl3 python-py 0:1.11.0-1.azl3"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -5394,7 +5394,7 @@
       "title": "The ECDSA implementation of the Elliptic package generates incorrect signatures if an interim value of 'k' (as computed…",
       "url": "https://scout.docker.com/v/DHI-fmon-rliy-uvtm-b4qm",
       "released": "2026-11-10T01:23:08Z",
-      "updated": "2026-12-22T04:40:54Z",
+      "updated": "2026-12-23T06:54:25Z",
       "cves": [
         "CVE-2025-14505"
       ],
@@ -6266,7 +6266,7 @@
       "title": "Astral ended maintenance of `astral-tokio-tar` on November 3, 2026.",
       "url": "https://scout.docker.com/v/DHI-7hgh-mbvp-6vhz-445v",
       "released": "2026-11-10T03:11:17Z",
-      "updated": "2026-12-19T22:17:56Z",
+      "updated": "2026-12-23T09:54:31Z",
       "products": [
         "Docker Hardened Images: build",
         "Docker Hardened Images: build-dev",
@@ -7920,7 +7920,7 @@
       "title": "## Summary",
       "url": "https://scout.docker.com/v/DHI-vflr-fgb6-lr2l-caor",
       "released": "2026-11-10T04:44:20Z",
-      "updated": "2026-12-19T22:17:56Z",
+      "updated": "2026-12-23T06:57:48Z",
       "products": [
         "Docker Hardened Images: amazon-efs-utils-3",
         "Docker Hardened Images: amazon-efs-utils-3-fips",
@@ -11415,6 +11415,43 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "msrc_CVE-2026-105537",
+      "src": "direct_csaf",
+      "vendor": "Microsoft",
+      "title": "Mailslot File System Information Disclosure Vulnerability",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537",
+      "released": "2026-11-10T08:00:00Z",
+      "updated": "2026-12-22T08:00:00Z",
+      "cves": [
+        "CVE-2026-105537"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
+      "products": [
+        "Windows 11 Version 26H2 for x64-based Systems <10.0.26300.9974",
+        "Windows 11 Version 26H2 for ARM64-based Systems <10.0.26300.9974",
+        "Windows 11 Version 26H1 for ARM64-based Systems <10.0.28000.3501",
+        "Windows 11 version 26H1 for x64-based Systems <10.0.28000.3501",
+        "Windows 11 Version 25H2 for x64-based Systems <10.0.26200.9974",
+        "Windows 11 Version 25H2 for ARM64-based Systems <10.0.26200.9974"
+      ],
+      "fix": [
+        {
+          "t": "10.0.14393.9688:Security Update:https://support.microsoft.com/help/5131291",
+          "u": "https://support.microsoft.com/help/5131291"
+        },
+        {
+          "t": "10.0.17763.9487:Security Update:https://support.microsoft.com/help/5131085",
+          "u": "https://support.microsoft.com/help/5131085"
+        },
+        {
+          "t": "10.0.19044.7846:Security Update:https://support.microsoft.com/help/5131096",
+          "u": "https://support.microsoft.com/help/5131096"
+        }
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "msrc_CVE-2026-105584",
@@ -17190,7 +17227,7 @@
       "title": "A flaw was found in dnsmasq. After a reduction of internal domain-name buffer sizes, the DNSSEC validator can write a…",
       "url": "https://scout.docker.com/v/DHI-73iw-zft2-2obe-vnnj",
       "released": "2026-11-10T10:41:48Z",
-      "updated": "2026-11-30T23:19:51Z",
+      "updated": "2026-12-23T04:15:59Z",
       "cves": [
         "CVE-2026-93011"
       ],
@@ -17883,6 +17920,22 @@
         "Docker Hardened Images: janusgraph-1.2"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-125672",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in cockpit-storaged. A Tang keyserver address read from a clevis token in a LUKS header is concatenated into curl's argument vector without a \"--\" separator. An address beginning with \"-\" is parsed by c…",
+      "released": "2026-11-10T11:16:00Z",
+      "updated": "2026-12-03T16:54:02Z",
+      "cves": [
+        "CVE-2026-125672"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: cockpit"
+      ],
+      "seen": "2026-12-23"
     },
     {
       "id": "UBUNTU-CVE-2026-125704",
@@ -19167,7 +19220,7 @@
       "title": "Uncontrolled Recursion vulnerability in Apache Thrift Node.js bindings",
       "url": "https://scout.docker.com/v/DHI-pb6s-lque-nter-srj5",
       "released": "2026-11-10T12:12:39Z",
-      "updated": "2026-12-20T04:48:32Z",
+      "updated": "2026-12-23T06:56:41Z",
       "cves": [
         "CVE-2026-41636"
       ],
@@ -19931,7 +19984,7 @@
       "title": "Origin Validation Error, Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'), Improper…",
       "url": "https://scout.docker.com/v/DHI-c7up-oezu-b65d-tp2s",
       "released": "2026-11-10T13:18:30Z",
-      "updated": "2026-12-20T04:48:32Z",
+      "updated": "2026-12-23T06:57:00Z",
       "cves": [
         "CVE-2026-43870"
       ],
@@ -20030,7 +20083,7 @@
       "title": "Permission Model bypass with fs.realpathSync",
       "url": "https://scout.docker.com/v/DHI-6qrv-kj24-q7if-3rmk",
       "released": "2026-11-10T13:27:55Z",
-      "updated": "2026-12-19T13:23:35Z",
+      "updated": "2026-12-23T09:38:08Z",
       "cves": [
         "CVE-2026-106073"
       ],
@@ -20916,7 +20969,7 @@
       "title": "dns.resolve truncates names containing NUL char",
       "url": "https://scout.docker.com/v/DHI-3umc-7mkk-7xop-yfeo",
       "released": "2026-11-10T13:30:05Z",
-      "updated": "2026-12-19T13:23:35Z",
+      "updated": "2026-12-23T09:38:08Z",
       "cves": [
         "CVE-2026-105482"
       ],
@@ -20986,7 +21039,7 @@
       "title": "Keep-alive socket process a response that was written before the request was sent",
       "url": "https://scout.docker.com/v/DHI-ggu3-wa2p-d6tx-jdfg",
       "released": "2026-11-10T13:34:22Z",
-      "updated": "2026-12-19T13:24:13Z",
+      "updated": "2026-12-23T09:39:43Z",
       "cves": [
         "CVE-2026-105481"
       ],
@@ -21138,7 +21191,7 @@
       "title": "Permission Model filesystem over-grant via wildcard radix lookup",
       "url": "https://scout.docker.com/v/DHI-e2uf-ja2r-ofiw-kg5v",
       "released": "2026-11-10T13:38:36Z",
-      "updated": "2026-12-19T13:24:13Z",
+      "updated": "2026-12-23T09:39:09Z",
       "cves": [
         "CVE-2026-106071"
       ],
@@ -21313,7 +21366,7 @@
       "title": "crypto.randomUUID() and randomInt() entropy caches are saved into user-land startup snapshots and SEAs, so every…",
       "url": "https://scout.docker.com/v/DHI-uvtb-dhbs-xxt5-fvp3",
       "released": "2026-11-10T13:41:51Z",
-      "updated": "2026-12-19T13:26:21Z",
+      "updated": "2026-12-23T09:43:20Z",
       "cves": [
         "CVE-2026-106074"
       ],
@@ -25249,7 +25302,7 @@
       "title": "CarrierWave is a framework to upload files from Ruby applications. In versions prior to 2.2.7 and 3.1.3, the…",
       "url": "https://scout.docker.com/v/DHI-2oui-gugh-6m7h-of2s",
       "released": "2026-11-10T14:42:37Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:58:35Z",
       "cves": [
         "CVE-2026-44587"
       ],
@@ -25292,7 +25345,7 @@
       "title": "CarrierWave is a solution for file uploads for Rails, Sinatra and other Ruby web frameworks. CarrierWave has a…",
       "url": "https://scout.docker.com/v/DHI-krzx-3vxs-ewgx-amkw",
       "released": "2026-11-10T14:45:46Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:58:35Z",
       "cves": [
         "CVE-2023-49090"
       ],
@@ -25309,7 +25362,7 @@
       "title": "CarrierWave is a solution for file uploads for Rails, Sinatra and other Ruby web frameworks. The vulnerability…",
       "url": "https://scout.docker.com/v/DHI-iqnk-o726-4aub-kk2m",
       "released": "2026-11-10T14:47:56Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:58:35Z",
       "cves": [
         "CVE-2024-29034"
       ],
@@ -25346,7 +25399,7 @@
       "title": "css_parser is a Ruby CSS parser. From 2.2.0 until 3.0.0, CssParser::Parser#read_remote_file in…",
       "url": "https://scout.docker.com/v/DHI-exeu-ld64-4it4-hgst",
       "released": "2026-11-10T14:51:02Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:58:35Z",
       "cves": [
         "CVE-2026-53727"
       ],
@@ -25670,7 +25723,7 @@
       "title": "rubyzip versions before 3.4.0 contain a path traversal vulnerability in Zip::Entry#extract that fails to properly…",
       "url": "https://scout.docker.com/v/DHI-63r3-i3xq-kvmi-gizl",
       "released": "2026-11-10T14:58:41Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:58:35Z",
       "cves": [
         "CVE-2026-85396"
       ],
@@ -25716,7 +25769,7 @@
       "title": "The package `github.com/gomarkdown/markdown` is a Go library for parsing Markdown text and rendering as HTML. Prior to…",
       "url": "https://scout.docker.com/v/DHI-wifg-jr74-epbx-sfzl",
       "released": "2026-11-10T15:00:54Z",
-      "updated": "2026-12-19T04:25:37Z",
+      "updated": "2026-12-23T04:56:17Z",
       "cves": [
         "CVE-2023-42821"
       ],
@@ -25729,6 +25782,14 @@
         "Docker Hardened Images: temporalio-admin-tools-1.28-fips"
       ],
       "fix": [
+        {
+          "t": "Fixed in snyk 1.1305.2-r0",
+          "u": null
+        },
+        {
+          "t": "Fixed in snyk 1.1305.2-r0",
+          "u": null
+        },
         {
           "t": "Fixed in gotenberg-9 9.13.0-0",
           "u": null
@@ -27571,12 +27632,9 @@
       "title": "The QMP migrate command in QEMU version 4.0.0 and earlier is vulnerable to OS command injection, which allows the…",
       "url": "https://scout.docker.com/v/DHI-mucl-alvq-4tv5-5ujl",
       "released": "2026-11-10T15:36:31Z",
-      "updated": "2026-12-14T01:57:10Z",
+      "updated": "2026-12-23T08:17:32Z",
       "cves": [
         "CVE-2019-12928"
-      ],
-      "products": [
-        "Docker Hardened Images: qemu"
       ],
       "seen": "2026-11-26"
     },
@@ -27690,7 +27748,7 @@
       "title": "The QMP guest_exec command in QEMU 4.0.0 and earlier is prone to OS command injection, which allows the attacker to…",
       "url": "https://scout.docker.com/v/DHI-anyi-gv7o-hegh-nylu",
       "released": "2026-11-10T15:38:47Z",
-      "updated": "2026-12-18T16:57:12Z",
+      "updated": "2026-12-23T08:11:35Z",
       "cves": [
         "CVE-2019-12929"
       ],
@@ -29801,7 +29859,7 @@
       "title": "A vulnerability was found in diff before v3.5.0, the affected versions of this package are vulnerable to Regular…",
       "url": "https://scout.docker.com/v/DHI-we5z-jh4y-e6we-x4zm",
       "released": "2026-11-10T16:38:24Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -29859,7 +29917,7 @@
       "title": "The package handlebars before 4.7.7 are vulnerable to Remote Code Execution (RCE) when selecting certain compiling…",
       "url": "https://scout.docker.com/v/DHI-ge2p-jdcs-bo2f-iiaq",
       "released": "2026-11-10T16:41:44Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2021-23369"
       ],
@@ -29956,7 +30014,7 @@
       "title": "Versions of `handlebars` prior to 3.0.8 or 4.5.3 are vulnerable to prototype pollution. It is possible to add or modify…",
       "url": "https://scout.docker.com/v/DHI-r4da-2ofp-lj5a-nqjt",
       "released": "2026-11-10T16:45:57Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -30011,7 +30069,7 @@
       "title": "Handlebars before 3.0.8 and 4.x before 4.5.3 is vulnerable to Arbitrary Code Execution. The lookup helper fails to…",
       "url": "https://scout.docker.com/v/DHI-vi6t-kq4w-737v-6ab6",
       "released": "2026-11-10T16:47:08Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2019-20920"
       ],
@@ -30082,7 +30140,7 @@
       "title": "The library does not properly escape attribute values making XSS exploits possible.",
       "url": "https://scout.docker.com/v/DHI-uht7-ezbo-xlxw-fdup",
       "released": "2026-11-10T16:50:21Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -30187,7 +30245,7 @@
       "title": "Versions of `handlebars` prior to 4.0.14 are vulnerable to Prototype Pollution. Templates may alter an Objects'…",
       "url": "https://scout.docker.com/v/DHI-txhf-4qsq-6ncv-i53w",
       "released": "2026-11-10T16:54:35Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -30300,7 +30358,7 @@
       "title": "The handlebars package before 4.0.0 for Node.js allows remote attackers to conduct cross-site scripting (XSS) attacks…",
       "url": "https://scout.docker.com/v/DHI-fvwf-vecv-pwdh-bxij",
       "released": "2026-11-10T16:58:50Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2015-8861"
       ],
@@ -30399,7 +30457,7 @@
       "title": "Versions of `handlebars` prior to 3.0.8 or 4.5.3 are vulnerable to Arbitrary Code Execution. The package's lookup…",
       "url": "https://scout.docker.com/v/DHI-4nxv-zjnv-t7au-eohe",
       "released": "2026-11-10T17:00:55Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -30457,7 +30515,7 @@
       "title": "Versions of handlebars prior to 4.3.0 are vulnerable to Prototype Pollution leading to Remote Code Execution. Templates…",
       "url": "https://scout.docker.com/v/DHI-v447-muy7-cf3e-kjbp",
       "released": "2026-11-10T17:05:08Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2019-19919"
       ],
@@ -30568,7 +30626,7 @@
       "title": "The package handlebars before 4.7.7 are vulnerable to Prototype Pollution when selecting certain compiling options to…",
       "url": "https://scout.docker.com/v/DHI-inal-cqem-nykn-grmr",
       "released": "2026-11-10T17:10:29Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2021-23383"
       ],
@@ -30640,7 +30698,7 @@
       "title": "Versions of `handlebars` prior to 3.0.8 or 4.5.2 are vulnerable to Arbitrary Code Execution. The package's lookup…",
       "url": "https://scout.docker.com/v/DHI-2quz-exn7-kzny-mecv",
       "released": "2026-11-10T17:12:49Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -30672,7 +30730,7 @@
       "title": "This affects the package ini before 1.3.6. If an attacker submits a malicious INI file to an application that parses it…",
       "url": "https://scout.docker.com/v/DHI-t6eg-op7u-tqpn-icze",
       "released": "2026-11-10T17:17:02Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2020-7788"
       ],
@@ -30837,7 +30895,7 @@
       "title": "This affects the package json before 10.0.0. It is possible to inject arbritary commands using the parseLookup function.",
       "url": "https://scout.docker.com/v/DHI-tmh5-mmfp-ya5u-yudx",
       "released": "2026-11-10T17:21:11Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2020-7712"
       ],
@@ -30896,13 +30954,12 @@
       "title": "All versions of `markdown` are vulnerable to Regular Expression Denial of Service (ReDoS). The `markdown.toHTML()`…",
       "url": "https://scout.docker.com/v/DHI-ouhf-u56w-6rbo-t4hz",
       "released": "2026-11-10T17:25:39Z",
-      "updated": "2026-12-20T04:47:55Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
         "Docker Hardened Images: gitlab-workhorse",
-        "Docker Hardened Images: gitlab-workhorse-fips",
-        "Docker Hardened Images: kubeflow-codeserver-python-1"
+        "Docker Hardened Images: gitlab-workhorse-fips"
       ],
       "seen": "2026-11-30"
     },
@@ -30935,7 +30992,7 @@
       "title": "Versions of the npm CLI prior to 6.13.4 are vulnerable to an Arbitrary File Overwrite. It fails to prevent existing…",
       "url": "https://scout.docker.com/v/DHI-2hsz-3aun-ssdj-ha6o",
       "released": "2026-11-10T17:28:53Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2019-16777"
       ],
@@ -30994,7 +31051,7 @@
       "title": "Versions of the npm CLI prior to 6.14.6 are vulnerable to an information exposure vulnerability through log files. The…",
       "url": "https://scout.docker.com/v/DHI-b7cm-gbvz-bbdi-iy7u",
       "released": "2026-11-10T17:31:01Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2020-15095"
       ],
@@ -31116,7 +31173,7 @@
       "title": "The CLI in npm before 2.15.1 and 3.x before 3.8.3, as used in Node.js 0.10 before 0.10.44, 0.12 before 0.12.13, 4…",
       "url": "https://scout.docker.com/v/DHI-4nqm-mh2a-d6kz-yjle",
       "released": "2026-11-10T17:34:16Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2016-3956"
       ],
@@ -31196,7 +31253,7 @@
       "title": "Versions of the npm CLI prior to 6.13.3 are vulnerable to an Arbitrary File Write. It is possible for packages to…",
       "url": "https://scout.docker.com/v/DHI-fiyq-ktej-qmxp-w6zz",
       "released": "2026-11-10T17:37:26Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2019-16775"
       ],
@@ -31343,7 +31400,7 @@
       "title": "An issue was discovered in an npm 5.7.0 2018-02-21 pre-release (marked as \"next: 5.7.0\" and therefore automatically…",
       "url": "https://scout.docker.com/v/DHI-i36z-n2zl-izjo-uigm",
       "released": "2026-11-10T17:40:38Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2018-7408"
       ],
@@ -31810,7 +31867,7 @@
       "title": "lib/npm.js in Node Packaged Modules (npm) before 1.3.3 allows local users to overwrite arbitrary files via a symlink…",
       "url": "https://scout.docker.com/v/DHI-ylfx-33lm-moel-5rj3",
       "released": "2026-11-10T17:45:47Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2013-4116"
       ],
@@ -32279,7 +32336,7 @@
       "title": "Versions of the npm CLI prior to 6.13.3 are vulnerable to an Arbitrary File Write. It fails to prevent access to…",
       "url": "https://scout.docker.com/v/DHI-o5y6-cwgg-kcnv-qevx",
       "released": "2026-11-10T17:47:56Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2019-16776"
       ],
@@ -32501,7 +32558,7 @@
       "title": "The primary npm registry has, since late, used HTTP bearer tokens to authenticate requests from the npm command-line…",
       "url": "https://scout.docker.com/v/DHI-ojc3-qfoo-5zhs-k422",
       "released": "2026-11-10T17:53:10Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "products": [
         "Docker Hardened Images: gitlab-rails-18",
         "Docker Hardened Images: gitlab-rails-19",
@@ -32610,7 +32667,7 @@
       "title": "Pug through 3.0.2 allows JavaScript code execution if an application accepts untrusted input for the name option of the…",
       "url": "https://scout.docker.com/v/DHI-5ttj-in33-bgog-idj4",
       "released": "2026-11-10T17:56:18Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2024-36361"
       ],
@@ -32665,7 +32722,7 @@
       "title": "Pug is an npm package which is a high-performance template engine. In pug before version 3.0.1, if a remote attacker…",
       "url": "https://scout.docker.com/v/DHI-h7sd-czag-mlsp-li3n",
       "released": "2026-11-10T18:00:27Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2021-21353"
       ],
@@ -32782,7 +32839,7 @@
       "title": "`yaml` is a YAML parser and serialiser for JavaScript. Parsing a YAML document with a version of `yaml` on the 1.x…",
       "url": "https://scout.docker.com/v/DHI-ms2k-mhxi-hbod-tssg",
       "released": "2026-11-10T18:12:51Z",
-      "updated": "2026-12-22T04:50:40Z",
+      "updated": "2026-12-23T06:59:31Z",
       "cves": [
         "CVE-2026-33532"
       ],
@@ -67631,6 +67688,35 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "RHSA-2026:97938",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat Hardened Images RPMs Security Update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:97938",
+      "released": "2026-11-10T21:58:56Z",
+      "updated": "2026-12-23T07:37:04Z",
+      "cves": [
+        "CVE-2026-102523"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Hardened Images"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://images.redhat.com/",
+          "u": "https://access.redhat.com/errata/RHSA-2026:97938"
+        },
+        {
+          "t": "Limit network access to the MariaDB service to trusted client hosts or localhost, and ensure non-administrative database accounts do not possess table alterati…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-23"
+    },
+    {
       "id": "CVE-2026-67176",
       "src": "cvelistv5",
       "vendor": "Chargemap",
@@ -68921,7 +69007,7 @@
       "title": "CPython: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4460",
       "released": "2026-11-10T23:00:00Z",
-      "updated": "2026-12-20T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-115559",
         "CVE-2026-115791"
@@ -68945,7 +69031,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4461",
       "released": "2026-11-10T23:00:00Z",
-      "updated": "2026-12-20T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-99285",
         "CVE-2026-99288"
@@ -70572,7 +70658,7 @@
       "title": "Mozilla Firefox und Thunderbird: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4515",
       "released": "2026-11-10T23:00:00Z",
-      "updated": "2026-12-21T23:00:00Z",
+      "updated": "2026-12-22T23:00:00Z",
       "cves": [
         "CVE-2026-109736",
         "CVE-2026-124852",
