@@ -4,43 +4,423 @@
   "publishedAt": "2026-12-23T11:56:43Z",
   "window": {
     "start": "2026-12-22T23:57:07Z",
-    "end": "2026-12-23T11:56:43Z",
+    "end": "2026-12-23T23:57:10Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
+    "summary": "CISA added 4 vulnerabilities to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Six Apart, Quantum. 3 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 0,
+      "kevAdded": 4,
       "kevRansomware": 0,
-      "emergency": 0,
-      "urgent": 0,
-      "criticalHigh": 0,
+      "emergency": 3,
+      "urgent": 1,
+      "criticalHigh": 4,
       "materialChanges": 0,
-      "kevTotal": 1863
+      "kevTotal": 1867
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-125615 — Six Apart Movable Type: Six Apart Movable Type OS Command Injection Vulnerability (emergency)",
+      "CVE-2026-156441 — Quantum CatDV: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability (emergency)",
+      "CVE-2026-144980 — Six Apart Movable Type: Six Apart Movable Type Observable Discrepancy Vulnerability (emergency)"
+    ]
   },
   "kevLatest": {
-    "date": "2026-12-22",
-    "dueDate": "2026-12-25",
-    "catalogVersion": "2026.12.22",
-    "released": "2026-12-22T17:44:22.387Z",
+    "date": "2026-12-23",
+    "dueDate": "2026-12-26",
+    "catalogVersion": "2026.12.23",
+    "released": "2026-12-23T17:48:01.4745Z",
     "items": [
       {
-        "cve": "CVE-2026-138442",
-        "vendor": "ServiceNow",
-        "product": "ServiceNow AI Platform"
+        "cve": "CVE-2026-125615",
+        "vendor": "Six Apart",
+        "product": "Movable Type"
       },
       {
-        "cve": "CVE-2026-145459",
-        "vendor": "Apple",
-        "product": "iOS and iPadOS"
+        "cve": "CVE-2026-144980",
+        "vendor": "Six Apart",
+        "product": "Movable Type"
+      },
+      {
+        "cve": "CVE-2026-156441",
+        "vendor": "Quantum",
+        "product": "CatDV"
+      },
+      {
+        "cve": "CVE-2026-156442",
+        "vendor": "Quantum",
+        "product": "CatDV"
       }
     ]
   },
-  "actions": [],
-  "cves": [],
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2026-125615",
+      "priority": "emergency",
+      "title": "Patch or mitigate Six Apart Movable Type (CVE-2026-125615)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Six Apart Movable Type instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-26."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 2,
+      "cve": "CVE-2026-156441",
+      "priority": "emergency",
+      "title": "Patch or mitigate Quantum CatDV (CVE-2026-156441)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.1; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Quantum CatDV instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-26."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 3,
+      "cve": "CVE-2026-144980",
+      "priority": "emergency",
+      "title": "Patch or mitigate Six Apart Movable Type (CVE-2026-144980)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 8.7; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Six Apart Movable Type instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-26."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 4,
+      "cve": "CVE-2026-156442",
+      "priority": "urgent",
+      "title": "Patch or mitigate Quantum CatDV (CVE-2026-156442)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.1 8.1.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Quantum CatDV instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2026-12-26."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+        "https://www.first.org/epss/"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "description": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+      "kev": {
+        "dateAdded": "2026-12-23",
+        "dueDate": "2026-12-26",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 9.3,
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "vultures@jpcert.or.jp"
+      },
+      "epss": {
+        "score": 0.26413,
+        "percentile": 0.98109,
+        "date": "2026-12-23"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-78"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.powercms.jp/news/cve-2026-125615.html"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "description": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+      "kev": {
+        "dateAdded": "2026-12-23",
+        "dueDate": "2026-12-26",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.1",
+        "score": 9.1,
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "cve@mitre.org"
+      },
+      "epss": {
+        "score": 0.00817,
+        "percentile": 0.59096,
+        "date": "2026-12-23"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-306"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.1; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.quantum.com/en/service-support/security-bulletins/"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.squarebox.com/download/ServerReleaseNotes.html"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+      "kev": {
+        "dateAdded": "2026-12-23",
+        "dueDate": "2026-12-26",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 8.7,
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "vultures@jpcert.or.jp"
+      },
+      "epss": {
+        "score": 0.00759,
+        "percentile": 0.5719,
+        "date": "2026-12-23"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-203"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 8.7; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+      "kev": {
+        "dateAdded": "2026-12-23",
+        "dueDate": "2026-12-26",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.1",
+        "score": 8.1,
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "attackVector": "NETWORK",
+        "privileges": "LOW",
+        "userInteraction": "NONE",
+        "source": "nvd@nist.gov"
+      },
+      "epss": {
+        "score": 0.00457,
+        "percentile": 0.41259,
+        "date": "2026-12-23"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-89"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "urgent",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.1 8.1.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.quantum.com/en/service-support/security-bulletins/"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.squarebox.com/download/ServerReleaseNotes.html"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -59,8 +439,14 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [],
-      "urgent": [],
+      "emergency": [
+        "CVE-2026-125615",
+        "CVE-2026-156441",
+        "CVE-2026-144980"
+      ],
+      "urgent": [
+        "CVE-2026-156442"
+      ],
       "routine": [],
       "monitor": []
     },
@@ -71,28 +457,49 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-125615",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-23."
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-23."
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-23."
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-23."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "version": "2026.12.22",
-      "released": "2026-12-22T17:44:22.387Z",
-      "fetchedAt": "2026-12-23T11:56:43Z",
+      "version": "2026.12.23",
+      "released": "2026-12-23T17:48:01.4745Z",
+      "fetchedAt": "2026-12-23T23:57:10Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-23T11:56:43Z",
+      "fetchedAt": "2026-12-23T23:57:10Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-23T11:56:43Z",
-      "status": "no data",
+      "fetchedAt": "2026-12-23T23:57:10Z",
+      "status": "ok",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -107,15 +514,19 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [],
+    "unknownFields": [
+      "Affected versions",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-23T11:56:43Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-23T23:57:10Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -135,7 +546,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-157031 (joeferner redis-commander)**, a critical missing authentication flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-157032 (OpenSignLabs OpenSign)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-125615 (Six Apart Movable Type)**, a critical OS command injection flaw; it is listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23. A fixed release is identified (movable type 2.20). **CVE-2026-156441 (Quantum CatDV)** is another important newly highlighted issue; it is listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23."
           },
           {
             "type": "table",
@@ -146,33 +557,37 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: joeferner redis-commander, OpenSignLabs OpenSign and Proxmox Server Solutions GmbH spiceterm"
+                "7: Six Apart Movable Type, Quantum CatDV, Six Apart Movable Type, Quantum CatDV, cms-sw cmssw, Proxmox Server Solutions GmbH libpve-network-api-perl and 1 more"
               ],
               [
                 "Latest KEV baseline",
-                "1,863 (catalog version 2026.12.22, released 2026-12-22)"
+                "1,867 (catalog version 2026.12.23, released 2026-12-23)"
               ],
               [
                 "New KEV additions",
-                "None verified in reporting window"
+                "CVE-2026-125615 (Six Apart Movable Type), CVE-2026-156441 (Quantum CatDV), CVE-2026-144980 (Six Apart Movable Type) and CVE-2026-156442 (Quantum CatDV)"
+              ],
+              [
+                "New zero-day / in-the-wild reports",
+                "CVE-2026-125615 (Six Apart Movable Type), CVE-2026-156441 (Quantum CatDV), CVE-2026-144980 (Six Apart Movable Type) and CVE-2026-156442 (Quantum CatDV)"
               ],
               [
                 "Emergency candidates",
-                "None newly highlighted"
+                "4 newly highlighted: exposed Six Apart Movable Type, exposed Quantum CatDV, exposed Six Apart Movable Type and exposed Quantum CatDV"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 446 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 685 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for joeferner redis-commander (CVE-2026-157031); (2) apply the vendor fix for OpenSignLabs OpenSign (CVE-2026-157032); (3) apply the vendor fix for Proxmox Server Solutions GmbH spiceterm (CVE-2026-157312); (4) close previously reported Microsoft .NET Framework, Meta Platforms WhatsApp, F5 BIG-IP APM and F5 AI Guardrails and Red Team KEV exposure; (5) examine joeferner redis-commander hosts for unauthorized administrative access and configuration changes."
+            "text": "**Top five actions:** (1) Isolate or patch exposed Six Apart Movable Type (CVE-2026-125615); (2) isolate or patch exposed Quantum CatDV (CVE-2026-156441); (3) isolate or patch exposed Six Apart Movable Type (CVE-2026-144980); (4) close previously reported Microsoft .NET Framework, Meta Platforms WhatsApp, F5 BIG-IP APM and F5 AI Guardrails and Red Team KEV exposure; (5) examine Six Apart Movable Type hosts for unexpected child processes and outbound connections."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **3** need action now, **7** should be reviewed today, **7** had routine vendor security updates and **20** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **3** need action now, **8** should be reviewed today, **6** had routine vendor security updates and **20** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -192,7 +607,7 @@
               [
                 "Mobile, desktop & browsers",
                 "Act now",
-                "CVE-2026-145459 (Apple iOS and iPadOS) added to CISA Known Exploited Vulnerabilities (+9 more)",
+                "CVE-2026-145459 (Apple iOS and iPadOS) added to CISA Known Exploited Vulnerabilities (+5 more)",
                 "Attackers are actively using this flaw. If your organization runs Apple, patch or mitigate it now."
               ],
               [
@@ -202,39 +617,45 @@
                 "Attackers are actively using this flaw. If your organization runs ServiceNow, patch or mitigate it now."
               ],
               [
+                "Campaigns & urgent alerts",
+                "Review today",
+                "Urgent alert: CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+                "A government or vendor security team issued an urgent warning. Read it and confirm whether it applies to you."
+              ],
+              [
                 "Cloud platforms",
                 "Review today",
-                "New advisory: GCP-2026-072 (+8 more)",
+                "New advisory: GCP-2026-072 (+4 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
-                "Linux distributions",
+                "DevOps, containers & artifact repositories",
                 "Review today",
-                "Public exploit code now available for CVE-2026-4631 (Red Hat Enterprise Linux 10) (+66 more)",
+                "Public exploit code now available for CVE-2026-151084 (GitLab GitLab Community Edition (CE) et Gitlab Enterprise Edition (EE)) (+24 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Virtualization & private cloud",
                 "Review today",
-                "Public exploit code now available for CVE-2026-157312 (Proxmox Server Solutions GmbH spiceterm) (+3 more)",
+                "Public exploit code now available for CVE-2026-158251 (Proxmox Server Solutions GmbH libpve-network-api-perl) (+3 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Web servers, proxies, libraries & runtimes",
                 "Review today",
-                "Public exploit code now available for CVE-2026-138046 (Apache Software Foundation Apache Tomcat) (+10 more)",
+                "Public exploit code now available for CVE-2026-138046 (Apache Software Foundation Apache Tomcat) (+6 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Other firewalls, routers & wireless",
                 "Review today",
-                "Exploitation likelihood jumped for CVE-2026-156354 (D-Link DCS-933L) (+2 more)",
+                "Exploitation likelihood jumped for CVE-2026-156354 (D-Link DCS-933L) (+1 more)",
                 "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
               ],
               [
                 "Power, utilities & building systems",
                 "Review today",
-                "New advisory: Relion 630 series jQuery vulnerabilities (+7 more)",
+                "New advisory: Relion 630 series jQuery vulnerabilities (+3 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
@@ -250,27 +671,21 @@
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "DevOps, containers & artifact repositories",
-                "Routine vendor updates",
-                "2 new critical CVEs in DevOps, containers & artifact repositories (+39 more)",
-                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
-              ],
-              [
                 "Identity & federation",
                 "Routine vendor updates",
-                "New advisory: sssd: Idp provider maps Entra ID groups by displayName, allowing tenant members to match privileged local groups (+1 more)",
+                "New advisory: sssd: Idp provider maps Entra ID groups by displayName, allowing tenant members to match privileged local groups",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
-                "Embedded & real-time operating systems",
+                "Linux distributions",
                 "Routine vendor updates",
-                "Advisory revised: kernel: block: zero non-PI portion of auto integrity buffer",
-                "The vendor changed an advisory (affected versions, fixes or exploitation status may have changed). Re-check exposure."
+                "New advisory: Red Hat Security Advisory: kernel-rt security update (+38 more)",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
                 "Endpoint & email security",
                 "Routine vendor updates",
-                "New advisory: SECURITY BULLETIN: TrendAI Vision One Service Gateway December 2026 Security Bulletin (+3 more)",
+                "New advisory: SECURITY BULLETIN: TrendAI Vision One Service Gateway December 2026 Security Bulletin (+1 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
@@ -282,13 +697,13 @@
               [
                 "International & coordinated disclosures",
                 "Routine vendor updates",
-                "New advisory: Vulnérabilité dans PingIdentity PingAM (+68 more)",
+                "New advisory: Adobe Experience Manager: Schwachstelle ermöglicht Codeausführung (+41 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
                 "Other monitored areas (20)",
                 "No significant change",
-                "Campaigns & urgent alerts; Citrix & NetScaler (application delivery, gateway & virtual apps); Enterprise firewalls, VPNs & application delivery; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Cameras, video & access control; DNS, CDN & web security; Industrial automation & engineering; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Self-hosted websites, email & collaboration; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
+                "Citrix & NetScaler (application delivery, gateway & virtual apps); Enterprise firewalls, VPNs & application delivery; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Industrial automation & engineering; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Printers, scanners & office devices; Self-hosted websites, email & collaboration; Servers, workstations & management firmware; Telecom & service-provider equipment; UNIX & BSD",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -307,7 +722,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-157031 - joeferner redis-commander missing authentication (CVSS 9.3).** Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-125615 - Six Apart Movable Type OS command injection (CVSS 9.3).** Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed. Affected releases (NVD): movable type < 2.20; movable type < 8.8.8; movable type >= 9.0.0, < 9.0.12; +5 more. Fixed version (first unaffected release per NVD ranges): movable type 2.20, movable type 8.8.8, movable type 9.0.12, movable type 9.3.2. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -318,15 +733,52 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "1.0% probability / 64th percentile (FIRST EPSS)"
+                "26.4% probability / 98th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
-                "Not listed in latest verified baseline"
+                "Listed 2026-12-23; federal due date 2026-12-26"
               ],
               [
                 "Exploitation",
-                "No malicious exploitation confirmed by tracked sources"
+                "Listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-78 (OS command injection), has 134 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents)"
+              ],
+              [
+                "Public exploit",
+                "Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-156441 - Quantum CatDV missing authentication (CVSS 9.1).** Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user account) and use it to obtain authenticated access to the application, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV. Affected releases (NVD): catdv server < 10.8.1. Fixed version (first unaffected release per NVD ranges): catdv server 10.8.1. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.8% probability / 59th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-23; federal due date 2026-12-26"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23; independently corroborated victim evidence not established"
               ],
               [
                 "Attack precedent",
@@ -338,25 +790,103 @@
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-157032 - OpenSignLabs OpenSign vulnerability (CVSS 9.3).** OpenSign before 3.3.1 contains an improper restriction of excessive authentication attempts vulnerability in the AuthLoginAsMail cloud function that allows unauthenticated attackers to obtain session tokens. Attackers who know a victim's email can request an OTP via SendOTPMailV1 and brute-force the 4-digit code to take over any account, including administrators. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-144980 - Six Apart Movable Type Six Apart Movable Type Observable Discrepancy Vulnerability (CVSS 8.7).** Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information. Affected releases (NVD): movable type < 2.21; movable type < 8.8.9; movable type >= 9.0.0, < 9.0.13; +2 more. Fixed version (first unaffected release per NVD ranges): movable type 2.21, movable type 8.8.9, movable type 9.0.13, movable type 9.3.3. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.8% probability / 57th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-23; federal due date 2026-12-26"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-203, has 1 known-exploited CVE"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
           },
           {
             "type": "p",
-            "text": "EPSS: 0.8% probability / 59th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "**CVE-2026-156442 - Quantum CatDV SQL injection (CVSS 8.1).** Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV. Affected releases (NVD): catdv server < 10.8.1. Fixed version (first unaffected release per NVD ranges): catdv server 10.8.1. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.5% probability / 41st percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-23; federal due date 2026-12-26"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-89 (SQL injection), has 36 known-exploited CVEs (12 used by ransomware), including CVE-2023-34362 (Progress MOVEit Transfer, 872 incidents) and CVE-2026-145459 (Apple iOS and iPadOS, 5 incidents)"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-157312 - Proxmox Server Solutions GmbH spiceterm integer overflow (CVSS 9.4).** Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
+            "text": "**CVE-2026-157272 - cms-sw cmssw OS command injection (CVSS 9.3).** CMSSW through CMSSW_20_0_0_patch2 contains an OS command injection vulnerability in the ECAL CondDB web application's plot.php via the run parameter. Unauthenticated attackers can inject shell metacharacters that reach popen() through get_rootplot_handle() unquoted, executing commands with web server privileges. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-190 (integer overflow), has 22 known-exploited CVEs, including CVE-2022-0185 (Linux Kernel, 1 incident). Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation."
+            "text": "EPSS: 3.6% probability / 89th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-78 (OS command injection), has 134 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-158251 - Proxmox Server Solutions GmbH libpve-network-api-perl OS command injection (CVSS 9.4).** Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN administrators to execute root commands by abusing inconsistent subnet identifier parsing. Attackers holding the PVESDNAdmin role can create a subnet with shell metacharacters interpolated into ifupdown2 route or SNAT lines, executing commands as root on every cluster node. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; high-privileged authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 2.4% probability / 84th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-78 (OS command injection), has 134 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "Also prioritized: CVE-2026-157914 (Lucee, urgent). Details are in the Vulnerability Validation catalog."
           }
         ]
       },
@@ -368,15 +898,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "No new zero-day or in-the-wild exploitation reports beyond CISA KEV were identified for newly prioritized CVEs in tracked sources (Google Project Zero, ENISA EUVD, VulnCheck KEV). No reliable campaign-specific IP addresses, hashes or domains were identified."
+            "text": "CVE-2026-125615 (Six Apart Movable Type): listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-156441 (Quantum CatDV): listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-144980 (Six Apart Movable Type): listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-156442 (Quantum CatDV): listed in CISA KEV on 2026-12-23 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-23. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 2 entries added December 22, 2026: ServiceNow ServiceNow AI Platform and Apple iOS and iPadOS. The federal remediation deadline for those entries is **December 25, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "CISA added 4 vulnerabilities to the KEV catalog in the reporting window: Six Apart Movable Type, Quantum CatDV, Six Apart Movable Type and Quantum CatDV. The federal remediation deadline is **December 26, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for joeferner redis-commander (CVE-2026-157031), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for OpenSignLabs OpenSign (CVE-2026-157032), review the affected service's logs for unusual requests and changes around the disclosure date; for Proxmox Server Solutions GmbH spiceterm (CVE-2026-157312), investigate crashes, restarts or core dumps of the affected component associated with crafted input, while avoiding attribution based solely on a crash."
+            "text": "**Defensive hunting:** for Six Apart Movable Type (CVE-2026-125615), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for Quantum CatDV (CVE-2026-156441), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for Six Apart Movable Type (CVE-2026-144980), review the affected service's logs for unusual requests and changes around the disclosure date; for Quantum CatDV (CVE-2026-156442), review database errors and anomalous queries originating from the application."
           }
         ]
       },
@@ -395,31 +925,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; targeting unknown"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; targeting unknown"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander dependency exposure"
+                "Potential Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV, Six Apart Movable Type and cms-sw cmssw dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; no new sector-specific targeting confirmed"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; targeting unknown"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; targeting unknown"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible OpenSignLabs OpenSign, Proxmox Server Solutions GmbH spiceterm and joeferner redis-commander exposure; targeting unknown"
+                "Possible Proxmox Server Solutions GmbH libpve-network-api-perl, Quantum CatDV and Six Apart Movable Type exposure; targeting unknown"
               ]
             ]
           },
@@ -443,22 +973,34 @@
             ],
             "rows": [
               [
-                "joeferner redis-commander operators",
+                "Six Apart Movable Type operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Quantum CatDV operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Six Apart Movable Type operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Quantum CatDV operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "cms-sw cmssw operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "OpenSignLabs OpenSign operators",
-                "No confirmed malicious exploitation or attribution."
-              ],
-              [
-                "Proxmox Server Solutions GmbH spiceterm operators",
+                "Proxmox Server Solutions GmbH libpve-network-api-perl operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed joeferner redis-commander, OpenSignLabs OpenSign and Proxmox Server Solutions GmbH spiceterm services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Six Apart Movable Type, Quantum CatDV, Six Apart Movable Type and Quantum CatDV services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -478,22 +1020,37 @@
             "rows": [
               [
                 "Emergency",
+                "Six Apart Movable Type (CVE-2026-125615) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Quantum CatDV (CVE-2026-156441) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Six Apart Movable Type (CVE-2026-144980) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Quantum CatDV (CVE-2026-156442) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
                 "Unremediated confirmed-exploited ADOdb, Acronis Backup, Adobe Experience Manager, Apache HTTP Server or Apache Tomcat exposure",
                 "Immediate containment and applicable forensic triage"
               ],
               [
                 "Urgent",
-                "Vulnerable joeferner redis-commander (CVE-2026-157031)",
+                "Vulnerable cms-sw cmssw (CVE-2026-157272)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
                 "Urgent",
-                "Vulnerable OpenSignLabs OpenSign (CVE-2026-157032)",
-                "Apply applicable vendor fix in 24-72 hours"
-              ],
-              [
-                "Urgent",
-                "Vulnerable Proxmox Server Solutions GmbH spiceterm (CVE-2026-157312)",
+                "Vulnerable Proxmox Server Solutions GmbH libpve-network-api-perl (CVE-2026-158251)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -561,11 +1118,11 @@
               ],
               [
                 "Quantum CatDV CVE-2026-156441",
-                "No significant new development established since December 21"
+                "Added to CISA KEV on 2026-12-23; exploitation now reported by ENISA EUVD; fixed-version or patch reference added"
               ],
               [
                 "Quantum CatDV CVE-2026-156442",
-                "No significant new development established since December 21"
+                "Added to CISA KEV on 2026-12-23; exploitation now reported by ENISA EUVD; fixed-version or patch reference added"
               ]
             ]
           }
@@ -574,16 +1131,40 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-157031 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157031"
+        "label": "Six Apart Movable Type vendor advisory",
+        "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
       },
       {
-        "label": "CVE-2026-157032 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157032"
+        "label": "CVE-2026-125615 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
       },
       {
-        "label": "CVE-2026-157312 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157312"
+        "label": "Quantum CatDV vendor advisory",
+        "url": "https://www.quantum.com/en/service-support/security-bulletins/"
+      },
+      {
+        "label": "CVE-2026-156441 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+      },
+      {
+        "label": "Six Apart Movable Type vendor advisory",
+        "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+      },
+      {
+        "label": "CVE-2026-144980 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
+      },
+      {
+        "label": "CVE-2026-156442 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+      },
+      {
+        "label": "CVE-2026-157272 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157272"
+      },
+      {
+        "label": "CVE-2026-158251 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158251"
       },
       {
         "label": "CISA KEV catalog",
@@ -596,11 +1177,15 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 23 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-23T12:06:10Z",
+    "generatedAt": "2026-12-24T00:14:07Z",
     "prioritized": [
-      "CVE-2026-157031",
-      "CVE-2026-157032",
-      "CVE-2026-157312"
+      "CVE-2026-125615",
+      "CVE-2026-156441",
+      "CVE-2026-144980",
+      "CVE-2026-156442",
+      "CVE-2026-157272",
+      "CVE-2026-158251",
+      "CVE-2026-157914"
     ]
   }
 }
