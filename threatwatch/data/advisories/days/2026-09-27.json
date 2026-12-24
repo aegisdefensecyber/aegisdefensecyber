@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-27",
-  "count": 221,
+  "count": 232,
   "items": [
     {
       "id": "CVE-2026-100863",
@@ -362,6 +362,38 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-94418",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Under WOLFSSL_SMALL_CERT_VERIFY, ProcessPeerCertParse() runs the certificate signature check separately from the parse to keep peak memory down, then merges the two results, but it merged the signature result back only …",
+      "released": "2026-09-27T09:16:00Z",
+      "updated": "2026-12-08T13:17:26Z",
+      "cves": [
+        "CVE-2026-94418"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-94419",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Without NO_SESSION_CACHE_REF, wolfSSL_get_session() does not return a session object but a ClientSession reference of the form {row, index, hash(sessionID)} into the process-global SessionCache, and ClientSessionToSessi…",
+      "released": "2026-09-27T09:16:00Z",
+      "updated": "2026-12-08T13:17:26Z",
+      "cves": [
+        "CVE-2026-94419"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "AZL-105182",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -392,6 +424,150 @@
         "Azure Linux: mariadb"
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-15442",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In all builds that make use of (D)TLS, including default builds, there is a series of conditional states during the TLS shutdown which could lead to a heap-use-after free. If an application ended up getting a partial wo…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T12:56:57Z",
+      "cves": [
+        "CVE-2026-15442"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-89102",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In wolfSSL versions 5.7.2 through 5.9.2 there is a client-side implementation flaw in RFC 6961, multiple OCSP response stapling, which can lead to certificate forgery. When a wolfSSL client enables OCSP stapling with th…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:13:12Z",
+      "cves": [
+        "CVE-2026-89102"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-89133",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wolfSSL versions 5.9.2 and earlier contain a flaw in the X.509 certificate validation logic where it fails to properly enforce NameConstraints extensions when there is an unconstrained CA tier between a name-constrained…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:13:12Z",
+      "cves": [
+        "CVE-2026-89133"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-89134",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A certificate with no dNSName SAN but another SAN type present (e.g. registeredID or iPAddress) bypassed the Subject CN dNSName name-constraint check. The CN-as-DNS fallback was gated on cert->subjectCN != NULL && cert-…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:13:12Z",
+      "cves": [
+        "CVE-2026-89134"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-89135",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A failed X509_verify_cert call permanently plants an unverified attacker CA in the shared CertManager, bypassing certificate validation in every type-blind sibling consumer (native TLS, OCSP, CRL, direct CM verify). Thi…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:13:12Z",
+      "cves": [
+        "CVE-2026-89135"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-89136",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When using RPK (Raw Public Key), the client side of a TLS 1.2, 1.3 and DTLS 1.2 connection could accept an unsolicited server_cert_type=RawPublicKey which allowed a malicious or misbehaving server to bypass authenticati…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:13:12Z",
+      "cves": [
+        "CVE-2026-89136"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-93302",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "MatchTrustedPeer ignores the public key used, leading to forged CA clones passing verification. Affected builds are any that enable the macro WOLFSSL_TRUST_PEER_CERT and load CA certificates with wolfSSL_CTX_trust_peer_…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:17:13Z",
+      "cves": [
+        "CVE-2026-93302"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-93304",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A (D)TLS 1.2 client can accept a ChangeCipherSpec message before it has sent its ClientKeyExchange. No master secret has been derived at that point, so the client installs read keys derived from a known (deterministic) …",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:17:13Z",
+      "cves": [
+        "CVE-2026-93304"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-94417",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When an application enables both OCSP and CRL revocation checking on one WOLFSSL_CTX or certificate manager, wolfSSL skips the CRL check for any peer certificate that carries no Authority Information Access OCSP URL, an…",
+      "released": "2026-09-27T10:16:00Z",
+      "updated": "2026-12-08T13:17:26Z",
+      "cves": [
+        "CVE-2026-94417"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "AZL-105197",
@@ -776,7 +952,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3588",
       "released": "2026-09-27T22:00:00Z",
-      "updated": "2026-12-22T23:00:00Z",
+      "updated": "2026-12-23T23:00:00Z",
       "cves": [
         "CVE-2026-100070",
         "CVE-2026-100071",

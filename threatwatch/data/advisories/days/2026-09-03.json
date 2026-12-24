@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-03",
-  "count": 637,
+  "count": 639,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1109",
@@ -1343,7 +1343,7 @@
       "title": "Gdb: gdb: out-of-bounds write in stabs parser read_member_functions() via crafted elf",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-13732.json",
       "released": "2026-09-03T01:08:59Z",
-      "updated": "2026-12-22T17:48:32Z",
+      "updated": "2026-12-24T01:11:19Z",
       "cves": [
         "CVE-2026-13732"
       ],
@@ -1353,6 +1353,12 @@
         "Azure Linux",
         "gdb",
         "crash"
+      ],
+      "fix": [
+        {
+          "t": "0:9.0.1-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -11976,6 +11982,40 @@
       "seen": "2026-12-20"
     },
     {
+      "id": "UBUNTU-CVE-2026-85091",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "zlib 1.2.11 through 1.3.2 contains a heap buffer overflow: after an underlying write() fails, gz_write() returns without resetting strm.next_in, leaving it pointed at the caller's buffer. A later gz* write call then der…",
+      "url": "https://ubuntu.com/security/notices/USN-8954-1",
+      "released": "2026-09-03T13:06:00Z",
+      "updated": "2026-12-08T13:13:09Z",
+      "cves": [
+        "CVE-2026-85091"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: klibc",
+        "Ubuntu: rsync",
+        "Ubuntu: zlib",
+        "Ubuntu: zsync"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in zlib 1:1.2.8.dfsg-1ubuntu1.1+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in zlib 1:1.3.dfsg-3.1ubuntu2.3",
+          "u": null
+        },
+        {
+          "t": "Fixed in zlib 1:1.3.dfsg+really1.3.2-3ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "UBUNTU-CVE-2026-85150",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -14197,6 +14237,37 @@
       ],
       "reviewed": true,
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-84968",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds read in the BSON decoding component of the MongoDB PHP driver may allow an unauthenticated party who supplies specially formed input to have a small amount of adjacent process memory copied into an erro…",
+      "url": "https://ubuntu.com/security/notices/USN-9663-1",
+      "released": "2026-09-03T18:17:00Z",
+      "updated": "2026-12-08T13:13:09Z",
+      "cves": [
+        "CVE-2026-84968"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: php-mongodb"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in php-mongodb 1.6.1-4ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in php-mongodb 1.12.0+1.9.2+1.7.5-4ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in php-mongodb 1.15.0+1.11.1+1.9.2+1.7.5-1ubuntu3+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "GHSA-653q-5476-x79g",

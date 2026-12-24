@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-22",
-  "count": 915,
+  "count": 941,
   "items": [
     {
       "id": "ELA-1856-1",
@@ -8701,6 +8701,37 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "UBUNTU-CVE-2026-110353",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "HAProxy 3.2 before 3.4.6 allows a remote unauthenticated attacker to cause a denial of service (worker-thread CPU exhaustion) via a truncated HTTP/2 PING frame. h2c_handle_ping in src/mux_h2.c does not check for a short…",
+      "url": "https://ubuntu.com/security/notices/USN-8972-1",
+      "released": "2026-10-22T03:16:00Z",
+      "updated": "2026-12-08T13:25:26Z",
+      "cves": [
+        "CVE-2026-110353"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: haproxy"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in haproxy 1.8.8-1ubuntu0.13+esm4",
+          "u": null
+        },
+        {
+          "t": "Fixed in haproxy 2.0.33-0ubuntu0.1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in haproxy 2.4.30-0ubuntu0.22.04.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "UBUNTU-CVE-2026-110354",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -10955,6 +10986,43 @@
     },
     {
       "id": "RHSA-2026:87732",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87732",
+      "released": "2026-10-22T06:26:12Z",
+      "updated": "2026-12-24T03:16:24Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.2)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87732"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:87732",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
@@ -11173,6 +11241,44 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:87911",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87911",
+      "released": "2026-10-22T07:12:24Z",
+      "updated": "2026-12-24T08:10:30Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87911"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:87911",
@@ -15084,6 +15190,22 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2026-106017",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Improper certificate validation in the OpenVPN 3 Core library version 3.4 through 3.11.7 allows attackers to circumvent extended key usage restrictions.",
+      "released": "2026-10-22T10:17:00Z",
+      "updated": "2026-12-08T13:25:21Z",
+      "cves": [
+        "CVE-2026-106017"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: openvpn"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "AZL-111065",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -15717,6 +15839,41 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "RHSA-2026:88187",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Red Hat OpenShift distributed tracing platform (Tempo) 3.11.3 release",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88187",
+      "released": "2026-10-22T11:10:03Z",
+      "updated": "2026-12-24T01:07:40Z",
+      "cves": [
+        "CVE-2026-108859",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat OpenShift distributed tracing",
+        "Red Hat OpenShift distributed tracing 3.11"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, refer to: https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/operators/administrator-ta…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88187"
+        },
+        {
+          "t": "Restrict network exposure of the affected service to trusted clients or place it behind an intermediate reverse proxy or ingress controller that enforces stric…",
+          "u": null
+        },
+        {
+          "t": "See the security bulletin for a detailed mitigation procedure.",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
       "id": "BREW-virtualenvwrapper-CVE-2026-113716",
       "src": "osv_homebrew",
       "vendor": "Homebrew",
@@ -15968,7 +16125,7 @@
       "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
       "url": "https://github.com/vitejs/launch-editor/security/advisories/GHSA-r825-w8mm-5pxw",
       "released": "2026-10-22T11:18:44Z",
-      "updated": "2026-12-17T11:19:57Z",
+      "updated": "2026-12-23T12:17:10Z",
       "cves": [
         "CVE-2026-112944"
       ],
@@ -15990,7 +16147,7 @@
       "title": "Vite: Cross origin script execution through Vite custom middleware",
       "url": "https://github.com/vitejs/vite/security/advisories/GHSA-9jrq-w75r-8gcw",
       "released": "2026-10-22T11:18:44Z",
-      "updated": "2026-12-17T11:19:57Z",
+      "updated": "2026-12-23T12:17:10Z",
       "cves": [
         "CVE-2026-112945"
       ],
@@ -16012,7 +16169,7 @@
       "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
       "url": "https://github.com/vitejs/vite/security/advisories/GHSA-rq7h-c2jc-7f22",
       "released": "2026-10-22T11:18:44Z",
-      "updated": "2026-12-17T11:19:57Z",
+      "updated": "2026-12-23T12:17:10Z",
       "cves": [
         "CVE-2026-112946"
       ],
@@ -16034,7 +16191,7 @@
       "title": "Vite: First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
       "url": "https://github.com/vitejs/vite/security/advisories/GHSA-vfpm-58rq-9qcg",
       "released": "2026-10-22T11:18:44Z",
-      "updated": "2026-12-17T11:19:57Z",
+      "updated": "2026-12-23T12:17:10Z",
       "cves": [
         "CVE-2026-112947"
       ],
@@ -16048,6 +16205,44 @@
         }
       ],
       "seen": "2026-12-09"
+    },
+    {
+      "id": "RHSA-2026:88188",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88188",
+      "released": "2026-10-22T11:46:54Z",
+      "updated": "2026-12-24T08:10:31Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88188"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:88188",
@@ -16345,6 +16540,43 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "RHSA-2026:88189",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88189",
+      "released": "2026-10-22T12:03:45Z",
+      "updated": "2026-12-24T08:10:31Z",
+      "cves": [
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88189"
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
       "id": "NCSC-2026-0449",
       "src": "csaf_ncscnl",
       "vendor": "Oracle",
@@ -16539,7 +16771,7 @@
       "title": "crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption",
       "url": "https://access.redhat.com/errata/RHSA-2026:88199",
       "released": "2026-10-22T12:16:36Z",
-      "updated": "2026-12-20T23:41:13Z",
+      "updated": "2026-12-24T11:48:09Z",
       "cves": [
         "CVE-2025-68121",
         "CVE-2026-32280",
@@ -20461,6 +20693,44 @@
     },
     {
       "id": "RHSA-2026:88262",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: buildah security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88262",
+      "released": "2026-10-22T14:58:20Z",
+      "updated": "2026-12-24T07:27:31Z",
+      "cves": [
+        "CVE-2025-11395",
+        "CVE-2026-78660",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88262"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "Until the applicable security update is installed, avoid using affected Go-based reverse proxies to forward responses from untrusted upstream servers to HTTP/1…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:88262",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "podman: Arbitrary file write when importing OCI archive",
@@ -20536,6 +20806,43 @@
       ],
       "lang": "en",
       "seen": "2026-12-18"
+    },
+    {
+      "id": "RHSA-2026:88280",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: golang-github-openprinting-ipp-usb security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88280",
+      "released": "2026-10-22T15:09:55Z",
+      "updated": "2026-12-24T03:16:26Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88280"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:88280",
@@ -20700,6 +21007,44 @@
     },
     {
       "id": "RHSA-2026:88317",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88317",
+      "released": "2026-10-22T15:35:26Z",
+      "updated": "2026-12-24T08:10:32Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94440",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88317"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:88317",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
@@ -20789,6 +21134,92 @@
       ],
       "lang": "en",
       "seen": "2026-12-13"
+    },
+    {
+      "id": "RHSA-2026:88316",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88316",
+      "released": "2026-10-22T15:43:39Z",
+      "updated": "2026-12-24T01:07:42Z",
+      "cves": [
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88316"
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:82813",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.15.70 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:82813",
+      "released": "2026-10-22T15:45:44Z",
+      "updated": "2026-12-24T07:23:05Z",
+      "cves": [
+        "CVE-2025-65637",
+        "CVE-2026-33814",
+        "CVE-2026-39829",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39832",
+        "CVE-2026-44918",
+        "CVE-2026-44990",
+        "CVE-2026-46597",
+        "CVE-2026-49329",
+        "CVE-2026-59869",
+        "CVE-2026-66138",
+        "CVE-2026-75885",
+        "CVE-2026-75887",
+        "CVE-2026-75888",
+        "CVE-2026-83589",
+        "CVE-2026-93017"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.3,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.15"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.15 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:82813"
+        },
+        {
+          "t": "Mitigation is either unavailable or does not meet Red Hat Product Security standards for usability, deployment, applicability, or stability.",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:82813",
@@ -21833,6 +22264,43 @@
     },
     {
       "id": "RHSA-2026:88332",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88332",
+      "released": "2026-10-22T16:29:51Z",
+      "updated": "2026-12-24T03:16:26Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.9.4)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88332"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:88332",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
@@ -21931,7 +22399,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88339",
       "released": "2026-10-22T16:35:33Z",
-      "updated": "2026-12-23T11:51:56Z",
+      "updated": "2026-12-24T11:48:10Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -22055,7 +22523,7 @@
       "title": "encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal",
       "url": "https://access.redhat.com/errata/RHSA-2026:82810",
       "released": "2026-10-22T16:39:33Z",
-      "updated": "2026-12-20T23:41:09Z",
+      "updated": "2026-12-24T11:48:06Z",
       "cves": [
         "CVE-2026-33818",
         "CVE-2026-39820",
@@ -22678,6 +23146,43 @@
     },
     {
       "id": "RHSA-2026:88336",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: podman security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88336",
+      "released": "2026-10-22T17:06:20Z",
+      "updated": "2026-12-24T03:16:27Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 10)",
+        "Red Hat Enterprise Linux CodeReady Linux Builder (v. 10)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88336"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:88336",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
@@ -22767,7 +23272,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88340",
       "released": "2026-10-22T17:14:30Z",
-      "updated": "2026-12-23T11:51:56Z",
+      "updated": "2026-12-24T11:48:10Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -22827,6 +23332,37 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114605",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "dnspython is a DNS toolkit for Python. Prior to 2.9.0, dns.name.from_wire_parser follows attacker-controlled DNS compression pointer chains without a hop limit. A malicious DNS wire-format message can force excessive po…",
+      "url": "https://ubuntu.com/security/notices/USN-9551-1",
+      "released": "2026-10-22T17:16:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114605"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: dnspython"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in dnspython 1.11.1-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in dnspython 1.12.0-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in dnspython 1.15.0-1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "UBUNTU-CVE-2026-75507",
@@ -22964,6 +23500,42 @@
       "seen": "2026-12-15"
     },
     {
+      "id": "RHSA-2026:88354",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana-pcp security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88354",
+      "released": "2026-10-22T17:45:32Z",
+      "updated": "2026-12-24T01:07:44Z",
+      "cves": [
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream (v. 9)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88354"
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
       "id": "RHSA-2026:88360",
       "src": "csaf_redhat",
       "vendor": "Red Hat",
@@ -23094,7 +23666,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88394",
       "released": "2026-10-22T18:38:23Z",
-      "updated": "2026-12-23T11:51:57Z",
+      "updated": "2026-12-24T11:48:11Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -23138,6 +23710,43 @@
     },
     {
       "id": "RHSA-2026:88397",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88397",
+      "released": "2026-10-22T18:41:26Z",
+      "updated": "2026-12-24T03:16:31Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v. 10.0)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88397"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:88397",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "net/http: golang: golang: Denial of Service via crafted HTTP Range headers",
@@ -23175,7 +23784,7 @@
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:88395",
       "released": "2026-10-22T18:43:36Z",
-      "updated": "2026-12-23T11:51:57Z",
+      "updated": "2026-12-24T11:48:13Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-22866",
@@ -23216,6 +23825,43 @@
         }
       ],
       "seen": "2026-11-27"
+    },
+    {
+      "id": "RHSA-2026:88396",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: grafana security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:88396",
+      "released": "2026-10-22T18:48:12Z",
+      "updated": "2026-12-24T03:16:29Z",
+      "cves": [
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-97031",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream EUS (v.9.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:88396"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "In case you consume HTTP2, upgrade to a patched version of the http module. Verify: ``` go version go list -m golang.org/x/net govulncheck ./... ```",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:88396",
@@ -23614,6 +24260,24 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "CVE-2026-114583",
+      "src": "cvelistv5",
+      "vendor": "Python Software Foundation",
+      "title": "tar filter allows writing outside destination via empty-named symlink",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-114583",
+      "released": "2026-10-22T20:57:36Z",
+      "updated": "2026-12-21T15:50:53Z",
+      "cves": [
+        "CVE-2026-114583"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.9,
+      "products": [
+        "Python Software Foundation CPython"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "PSF-2026-45",
       "src": "osv_psf",
       "vendor": "Psf",
@@ -23662,6 +24326,22 @@
         "Red Hat Red Hat Enterprise Linux 9"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114614",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 0.13 until 1.8.0, authlib.common.security.is_secure_transport() uses a textual prefix comparison for loopback HTTP exemptions, so a URL who…",
+      "released": "2026-10-22T21:17:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114614"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "AZL-110549",
@@ -24135,7 +24815,7 @@
       "title": "Oracle Java SE and GraalVM, und OpenJDK: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4139",
       "released": "2026-10-22T22:00:00Z",
-      "updated": "2026-12-15T23:00:00Z",
+      "updated": "2026-12-23T23:00:00Z",
       "cves": [
         "CVE-2026-91403"
       ],
@@ -24329,6 +25009,102 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114615",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. From 1.3.1 until 1.9.0, OctKey.import_key() checks asymmetric-key markers only at byte zero while Authlib's PEM loaders accept leading whitespac…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114615"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114616",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.1, Authlib's OctKey.import_key() and HMAC signing and verification path accept zero-length key material. If an application's secret…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114616"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114617",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, OpenIDMixin.parse_id_token() reads the nonce_supported decision from the untrusted ID token being validated and sets the expecte…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114617"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114618",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, the default RFC 7523 JWTBearerGrant.get_audiences() returns an empty list, causing JWTBearerGrant.verify_claims() to require onl…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114618"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114619",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, OpenIDImplicitGrant.validate_authorization_request() checks the client-controlled raw request.payload.scope for openid after the…",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114619"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114620",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, Authlib's RFC 9101 JWTAuthenticationRequest passes the unauthenticated, client-controlled request_uri parameter to the abstract …",
+      "released": "2026-10-22T22:18:00Z",
+      "updated": "2026-12-08T13:25:30Z",
+      "cves": [
+        "CVE-2026-114620"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: python-authlib"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "UBUNTU-CVE-2026-115221",

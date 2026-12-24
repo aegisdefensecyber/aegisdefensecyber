@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-05",
-  "count": 183,
+  "count": 188,
   "items": [
     {
       "id": "openSUSE-SU-2026:11452-1",
@@ -656,6 +656,37 @@
       "seen": "2026-11-26"
     },
     {
+      "id": "UBUNTU-CVE-2026-55707",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In OpenStack Neutron before 28.0.2, the subnetpool onboarding API does not verify ownership of the target subnets. An authenticated user can onboard subnets from another project's shared network into their own subnetpoo…",
+      "url": "https://ubuntu.com/security/notices/USN-9638-1",
+      "released": "2026-08-05T06:16:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55707"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: neutron"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in neutron 2:16.4.2-0ubuntu6.4+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in neutron 2:20.5.0-0ubuntu2.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in neutron 2:24.0.0-0ubuntu1.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "UBUNTU-CVE-2026-67588",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -686,6 +717,99 @@
         "Ubuntu: qpid-proton"
       ],
       "seen": "2026-12-20"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-71190",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In OpenStack Swift through 2.38.0, the proxy server Accept header parser contains a regular expression vulnerable to catastrophic backtracking (ReDoS). The \"qdtext\" pattern (?:[^\"]|\\\\.)* allows an unauthenticated remote…",
+      "url": "https://ubuntu.com/security/notices/USN-9693-1",
+      "released": "2026-08-05T06:16:00Z",
+      "updated": "2026-12-08T13:08:29Z",
+      "cves": [
+        "CVE-2026-71190"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: swift"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in swift 2.7.1-0ubuntu2+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.17.1-0ubuntu1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.25.2-0ubuntu1.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-71191",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In OpenStack Swift through 2.38.0, S3API middleware does not enforce that semantic x-amz-* headers are covered by the SigV4 signature on presigned URL requests. An attacker who obtains a presigned PUT URL can inject an …",
+      "url": "https://ubuntu.com/security/notices/USN-9693-1",
+      "released": "2026-08-05T06:16:00Z",
+      "updated": "2026-12-08T13:08:29Z",
+      "cves": [
+        "CVE-2026-71191"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: swift"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in swift 2.25.2-0ubuntu1.1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.29.2-0ubuntu1.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.33.0-0ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-71192",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In OpenStack Swift through 2.38.0, the S3API middleware does not sanitize Swift-native control headers (X-Copy-From, X-Copy-From-Account) from S3 API requests when s3_acl=true. An attacker can inject these headers into …",
+      "url": "https://ubuntu.com/security/notices/USN-9693-1",
+      "released": "2026-08-05T06:16:00Z",
+      "updated": "2026-12-08T13:08:29Z",
+      "cves": [
+        "CVE-2026-71192"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: swift"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in swift 2.25.2-0ubuntu1.1+esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.29.2-0ubuntu1.2",
+          "u": null
+        },
+        {
+          "t": "Fixed in swift 2.33.0-0ubuntu1.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:50653",
@@ -1429,6 +1553,30 @@
       ],
       "lang": "en",
       "seen": "2026-11-26"
+    },
+    {
+      "id": "openSUSE-SU-2026:21532-1",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2026-17543",
+      "url": "https://bugzilla.suse.com/1273075",
+      "released": "2026-08-05T08:53:53Z",
+      "updated": "2026-12-24T10:30:28Z",
+      "cves": [
+        "CVE-2026-17543",
+        "CVE-2026-17544",
+        "CVE-2026-7260",
+        "CVE-2026-9672"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "CVE-2026-10059",
@@ -4778,7 +4926,7 @@
       "title": "Linux Kernel: Mehrere Schwachstellen",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2680",
       "released": "2026-08-05T22:00:00Z",
-      "updated": "2026-12-22T23:00:00Z",
+      "updated": "2026-12-23T23:00:00Z",
       "cves": [
         "CVE-2026-64582",
         "CVE-2026-64583",

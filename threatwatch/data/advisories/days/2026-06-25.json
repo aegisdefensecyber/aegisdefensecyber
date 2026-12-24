@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-25",
-  "count": 399,
+  "count": 431,
   "items": [
     {
       "id": "openSUSE-SU-2026:11115-1",
@@ -8807,6 +8807,147 @@
       "seen": "2026-12-12"
     },
     {
+      "id": "UBUNTU-CVE-2026-11999",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "X.509 trust-chain bypass (path-depth exhaustion) in the OpenSSL compatibility certificate verifier (wolfSSL_X509_verify_cert()). This affects only builds with --enable-opensslextra whose application calls X509_verify_ce…",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T12:56:54Z",
+      "cves": [
+        "CVE-2026-11999"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55961",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wolfSSL_PKCS7_verify() returning success for a degenerate (certs-only) PKCS#7 object that contains no signer. Such an object has empty signerInfos, so the underlying signed-data verification succeeds without authenticat…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55961"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55967",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "AES-GCM encryption/decryption with extremely large cumulative single message sizes (>64 GiB) were not properly rejected by the streaming APIs, allowing counter wrap, keystream reuse, and consequent plaintext recovery.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55967"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.9.1-0.1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6091",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Partial-chain certificate verification may accept chains that terminate at a peer-supplied, untrusted intermediate certificate rather than a trusted anchor. An attacker could present a chain that ends at an intermediate…",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6091"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6094",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Heap buffer overread in wc_PKCS7_DecodeEnvelopedData when parsing crafted PKCS7 EnvelopedData. This could theoretically be triggered by attacker-supplied data delivered via S/MIME or CMS.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6094"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.9.1-0.1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6291",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Bleichenbacher padding oracle in PKCS#7 KTRI decryption. When decrypting PKCS#7 EnvelopedData using RSA PKCS#1 v1.5 key transport, wolfSSL returned distinguishable error codes depending on whether RSA padding validation…",
+      "released": "2026-06-25T18:16:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6291"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "AZL-90267",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -10183,6 +10324,86 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-10097",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wolfSSL's AVX2-optimized ML-KEM implementation (mlkem_cmp_avx2) compares only 1536 of the 1568 ciphertext bytes during the Fujisaki-Okamoto re-encryption check in ML-KEM-1024 decapsulation. Ciphertexts that differ from …",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:52Z",
+      "cves": [
+        "CVE-2026-10097"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-10512",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The X25519 x86_64 assembly implementation fails to clear the most significant bit during the final modular reduction, so the computed result may not be fully reduced modulo the field prime 2^255 - 19. This can leave the…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:52Z",
+      "cves": [
+        "CVE-2026-10512"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-10592",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Certificates with wildcard DNS SANs (e.g. *.example.com) bypassed CA name-constraint checks. A certificate with a wildcard DNS SAN that should be rejected by the issuing CA's permitted/excluded DNS name constraints coul…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:52Z",
+      "cves": [
+        "CVE-2026-10592"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-11310",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "X.509 trust-chain bypass in the OpenSSL compatibility certificate verifier (wolfSSL_X509_verify_cert()). This affects only builds with --enable-opensslextra (OPENSSL_EXTRA) and whose application validates certificates b…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:53Z",
+      "cves": [
+        "CVE-2026-11310"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-12340",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Out-of-bounds heap read during SM2/SM3 certificate signature verification. When parsing a certificate with an SM3wSM2 signature, the Subject Key Identifier computation reads the trailing 65 bytes of the public key witho…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:54Z",
+      "cves": [
+        "CVE-2026-12340"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "UBUNTU-CVE-2026-46601",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -10213,6 +10434,70 @@
         "Ubuntu: golang-golang-x-image"
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55958",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Out-of-bounds write in the Renesas TSIP TLS 1.3 transcript buffer. In tsip_StoreMessage() the capacity check guarding the fixed message bag (MSGBAG_SIZE) sets an error code but fails to return, so execution falls throug…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55958"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55960",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Un-negotiated Raw Public Key (RFC 7250) accepted in place of an X.509 certificate, bypassing chain validation. A raw public key has no chain, so ParseCertRelative() accepts it without performing any trust verification; …",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55960"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55964",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Chain intermediate CA:TRUE without keyCertSign accepted as a signing CA. Intermediate CA certificates are required to have the keyCertSign key usage when a Key Usage extension is present, but chain-supplied temporary CA…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55964"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-7531",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Use-after-free in PQC hybrid key-share handling. This is an incomplete-fix follow-up to CVE-2026-5460 (released in 5.9.1): a malicious TLS 1.3 server sending a truncated PQC hybrid KeyShare can still trigger the error c…",
+      "released": "2026-06-25T20:17:00Z",
+      "updated": "2026-12-08T12:56:49Z",
+      "cves": [
+        "CVE-2026-7531"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "USN-8477-1",
@@ -10326,6 +10611,162 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6412",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Certificate policy and RFC 8446 compliance concerns regarding the continued acceptance of SHA-1/MD5 in certificate processing.",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6412"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6450",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A CRL critical extension bypass exists in ParseCRL_Extensions where critical extensions are not properly enforced, allowing a crafted CRL with an unhandled critical extension to be accepted. This only affects builds wit…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6450"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 3.4.8+dfsg-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 3.13.0+dfsg-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6678",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Integer underflow in wc_PKCS7_DecryptOri when handling crafted Other Recipient Info, leading to incorrect length handling during decryption.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6678"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6679",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap buffer overflow could occur in the DTLS 1.3 ACK serialization path before the connecting peer is authenticated. The buffer overflow was due to an integer truncation when computing the length of the ACK record-num…",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6679"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6681",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The PKCS#7 decode path ignores the caller-supplied output buffer size (outputSz), allowing decoded content to be written past the bounds of the provided buffer. This affects wolfSSL 5.9.0 and earlier and was fixed in th…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6681"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 3.4.8+dfsg-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 3.13.0+dfsg-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6731",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "X.509 name constraint bypass via the Subject Common Name when treated as a DNS-type name. A certificate whose Subject CN violates an issuing CA's DNS name constraints could be accepted.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T21:16:00Z",
+      "updated": "2026-12-08T12:56:48Z",
+      "cves": [
+        "CVE-2026-6731"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 3.4.8+dfsg-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 3.13.0+dfsg-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2026:30115",
@@ -10525,6 +10966,38 @@
       "seen": "2026-11-28"
     },
     {
+      "id": "UBUNTU-CVE-2026-10098",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "OCSP CertID serial-number length-confusion in wolfSSL_OCSP_resp_find_status allows a same-issuer SingleResponse whose serial is a prefix of the target serial to be reported as the revocation status of a different certif…",
+      "released": "2026-06-25T22:16:00Z",
+      "updated": "2026-12-08T12:56:52Z",
+      "cves": [
+        "CVE-2026-10098"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-11703",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Missing SNI/ALPN binding on stateful (session-ID) resumption, which previously skipped the binding check performed for ticket-based resumption. A cached session could be resumed under a different SNI/ALPN than originall…",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:53Z",
+      "cves": [
+        "CVE-2026-11703"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "UBUNTU-CVE-2026-22879",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -10539,6 +11012,236 @@
         "Ubuntu: vtk-dicom"
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-55962",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "TLS 1.3 post-handshake authentication (PHA) issue where a server could accept a client's Finished message without the client having sent a Certificate and CertificateVerify. The post-handshake-auth exemption that allows…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T13:04:45Z",
+      "cves": [
+        "CVE-2026-55962"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.9.1-0.1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6092",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When HAVE_ENCRYPT_THEN_MAC is configured, the implementation could fall back to MAC-then-Encrypt rather than enforcing Encrypt-then-MAC.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6092"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.9.1-0.1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6325",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Out-of-bounds write in SetSuitesHashSigAlgo when processing an oversized signature algorithms list, allowing a write past the bounds of the destination buffer.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6325"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.9.1-0.1ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6329",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "PKCS#12 MAC verification uses an attacker-controlled comparison length, weakening the integrity check on the MAC and allowing a mismatched MAC to be accepted. The PKCS#12 verify path compared the locally computed HMAC a…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6329"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 3.13.0+dfsg-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6330",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The ML-KEM ARM64 NEON ciphertext comparison only compares half of the input, breaking the Fujisaki-Okamoto transform's implicit rejection and weakening IND-CCA2 security on that code path. The constant-time comparison e…",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6330"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-6331",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "HMAC zero-length tag forgery in EVP_DigestVerifyFinal, where a zero-length tag could be accepted as valid during HMAC verification. In the OpenSSL-compatibility HMAC verify path the supplied signature length was only ch…",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:47Z",
+      "cves": [
+        "CVE-2026-6331"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-7511",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "PKCS7_verify signer confusion allows forged signatures, where the signer associated with a signature is not correctly bound, permitting a forged signature to be accepted.",
+      "url": "https://ubuntu.com/security/notices/USN-9712-1",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:49Z",
+      "cves": [
+        "CVE-2026-7511"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in wolfssl 4.3.0+dfsg-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.2.0-2ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in wolfssl 5.6.6-1.3ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-7532",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "iPAddress name constraints bypass when WOLFSSL_IP_ALT_NAME is not defined. IP address name constraints are not enforced in that configuration, allowing a certificate to bypass an issuing CA's IP address constraints.",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:49Z",
+      "cves": [
+        "CVE-2026-7532"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-8720",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "wc_Blake2bHmacFinal and wc_Blake2sHmacFinal discard the message when the key length exceeds the block size, producing a MAC that is independent of the input. When the supplied key is longer than the BLAKE2 block size th…",
+      "released": "2026-06-25T22:17:00Z",
+      "updated": "2026-12-08T12:56:51Z",
+      "cves": [
+        "CVE-2026-8720"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: wolfssl"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "GHSA-vgwf-h737-ff37",
