@@ -1,0 +1,143 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-24T11:39:57Z",
+  "last_verified": "2026-12-24T11:39:57Z",
+  "last_substantive_update": "2026-12-24T11:39:57Z",
+  "update_history": [
+    {
+      "date": "2026-12-24T11:39:57Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0178",
+  "title": "W3C resets every account password after an attacker breaches it through a critical flaw in its Nu HTML Checker and steals password hashes",
+  "location": "Global (World Wide Web Consortium systems; W3C is a US-registered non-profit)",
+  "regions": [
+    "Global",
+    "North America"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [],
+  "priority": "MODERATE",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-20",
+  "trend": "Stable",
+  "summary": "The World Wide Web Consortium (W3C), the body that sets core web standards, reset all account passwords after an attacker broke into its systems through a critical remote code execution flaw in its public Nu HTML Checker validation service. The attacker had access for about 32 hours before W3C cut it off on 20 December 2026, and account password hashes were exposed. The flaw is tracked as GitHub advisory GHSA-h42g-x9f9-rgvr with no CVE assigned, and is fixed in checker version 26.12.22. W3C's validation services are offline. W3C has not said how many accounts or people are affected and has not identified the attacker.",
+  "impact_assessment": "Assessment: the breach exposes credentials and internal records of an organisation whose members include most major technology companies, which could support follow-on phishing or credential-stuffing against member staff. Organisations that self-host the Nu HTML Checker should upgrade or restrict it. The incident is another example of a public-facing utility service used as an entry point.",
+  "priority_rationale": "MODERATE: a confirmed intrusion at a central internet standards body with credential exposure, but no evidence of tampering with published standards.",
+  "confirmed_facts": [
+    {
+      "text": "W3C reset all account passwords after an attacker breached its systems.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "The attacker got in through a critical flaw in the Nu HTML Checker, tracked as GitHub advisory GHSA-h42g-x9f9-rgvr, with no CVE assigned; the fix is in version 26.12.22.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "The attacker had access to W3C systems for about 32 hours.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Account password hashes were exposed in the breach.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "W3C's validation services are offline.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "W3C has not said how many accounts or people are affected.",
+      "sources": [
+        0,
+        1
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The intrusion ran from 19 to 20 December; the attacker used compromised SSH keys and account passwords to reach backup and configuration management systems, and W3C cut off access on 20 December after an alert about an unauthorised access token.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "W3C, as reported by BleepingComputer"
+    },
+    {
+      "text": "Internal member and participant records, staff and board email, internal documents, support tickets, source code and system configurations may have been compromised.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "W3C, as reported by BleepingComputer"
+    },
+    {
+      "text": "The attacker searched stolen mail for payment, banking and cryptocurrency terms.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "W3C, as reported by BleepingComputer"
+    },
+    {
+      "text": "Published W3C specifications were not modified.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "W3C, as reported by BleepingComputer"
+    }
+  ],
+  "unknowns": [
+    "Who carried out the attack",
+    "How many accounts and people are affected",
+    "Whether stolen data or credentials have been used in follow-on attacks"
+  ],
+  "reassessment_triggers": [
+    "W3C's promised full incident report",
+    "Evidence of follow-on attacks on W3C members using stolen data"
+  ],
+  "monitoring_actions": [
+    "Track W3C's incident report and status page",
+    "Check self-hosted Nu HTML Checker instances are on version 26.12.22 or later"
+  ],
+  "sources": [
+    {
+      "publisher": "BleepingComputer",
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "published": "2026-12-23",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "type": "news",
+      "accessed": "2026-12-24",
+      "region": "North America"
+    },
+    {
+      "publisher": "The Hacker News",
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "published": "2026-12-22",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "type": "news",
+      "accessed": "2026-12-24",
+      "region": "Asia-Pacific"
+    }
+  ]
+}
