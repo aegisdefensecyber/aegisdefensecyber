@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "Lab repository listed for 2025 Chrome V8 side-channel CVE-2025-10890 (fixed in 140.0.7339.207) - Threat Intelligence Update",
+  "headline": "AEGIS flagged a new GitHub 'lab' repository (2026-12-24) for Chrome V8 side-channel information leak CVE-2025-10890, fixed in Chrome 140.0.7339.207 in September 2025 per the CVE record. Any supported Chrome is long past that version; it is not reported exploited or on CISA KEV.",
+  "summary": "The CNA text says side-channel information leakage in V8 before Chrome 140.0.7339.207 let a remote attacker leak cross-origin data via a crafted page (Chromium severity High; CVSS 9.1 in the CVE record). The repository SpiralBL0CK/CVE-2025-10890-lab has the description 'CVE-2025-10890 lab' and was not reviewed. Risk is limited to unmanaged or embedded Chromium builds older than September 2025.",
+  "changes": [
+    "2026-12-24: GitHub repository SpiralBL0CK/CVE-2025-10890-lab listed (AEGIS pocs data; event 12:07 UTC)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2025-10890 CVSS 3.1 9.1 (CVE List record, CNA; published 2025-09-24)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; victim visits a crafted page; no authentication."
+    ],
+    [
+      "Potential impact",
+      "Cross-origin data leak (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Lab repository (unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00387, 34.7th percentile (AEGIS EPSS 2026-12-23)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 140.0.7339.207 (CVE record, citing Google's 2025-09-23 release note). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Unmanaged or embedded Chromium builds older than September 2025",
+      "Cross-origin data exposure from crafted pages (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm browser fleet reporting shows no Chrome or Chromium-based builds older than 140.0.7339.207.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Fix released 2025-09-23 per the CVE record reference."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Lab repository only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists.",
+  "judgment": "Confirmed from the CVE record: a 2025 V8 information leak fixed in Chrome 140.0.7339.207. Reported but unvetted: a lab repository. Not reported: exploitation; current Chrome versions are not affected.",
+  "sources": [
+    {
+      "title": "Google Chrome Releases: Stable Channel Update for Desktop (2025-09-23) (cited in AEGIS record; not opened)",
+      "url": "https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop_23.html"
+    },
+    {
+      "title": "Chromium issue 430336833 (cited in AEGIS record; not opened)",
+      "url": "https://issues.chromium.org/issues/430336833"
+    },
+    {
+      "title": "GitHub SpiralBL0CK/CVE-2025-10890-lab (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/SpiralBL0CK/CVE-2025-10890-lab"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-10890 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-10890"
+    }
+  ],
+  "alertIds": [
+    "a393efbc5496"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

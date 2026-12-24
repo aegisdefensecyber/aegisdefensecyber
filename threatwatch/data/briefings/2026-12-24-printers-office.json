@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "printers-office",
+  "watchName": "Printers, scanners & office devices",
+  "priority": "ROUTINE",
+  "title": "EPSS for local HPLIP command injection CVE-2026-8632 enters top 9% - Threat Intelligence Update",
+  "headline": "EPSS for HP Linux Imaging and Printing (HPLIP) CVE-2026-8632, a local OS command injection that may allow privilege escalation or code execution (CVSS 4.0 8.5, local, low privileges), reached 0.0418 (91.5th percentile). No public exploit, exploitation or CISA KEV listing is reported.",
+  "summary": "HP's CNA text (published 2026-05-20) describes a potential OS command injection in HPLIP leading to escalation of privileges and/or arbitrary code execution. The vector requires local access with low privileges. HP bulletin HPSBPI04118 and Ubuntu USN-8483-2 address it; fixed HPLIP versions are not stated in sources available to this run. The EPSS rise is a probability signal only.",
+  "changes": [
+    "2026-12-23 (AEGIS EPSS date): CVE-2026-8632 EPSS 0.04182, 91.5th percentile (event 2026-12-24 00:14 UTC)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-8632 CVSS 4.0 8.5 AV:L/PR:L (HP CNA; published 2026-05-20)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local, low-privileged user."
+    ],
+    [
+      "Potential impact",
+      "Privilege escalation and/or code execution on Linux hosts with HPLIP installed (HP CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.04182, 91.5th percentile (AEGIS EPSS 2026-12-23)."
+    ],
+    [
+      "Patch availability / priority",
+      "HP bulletin HPSBPI04118 and Ubuntu USN-8483-2; fixed version not stated in sources available to this run. Priority: routine; higher on shared multi-user Linux workstations."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux workstations and print servers with HPLIP installed",
+      "Local privilege escalation by a low-privileged user (HP CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply distribution HPLIP updates (for example Ubuntu USN-8483-2) on multi-user Linux hosts; remove HPLIP where unused.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-05-20."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "None; EPSS rise only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists. EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from HP's CNA text: a local command injection in HPLIP with a vendor bulletin. Not reported: public exploit, exploitation or KEV listing. The EPSS rise alone does not change remediation urgency for single-user systems.",
+  "sources": [
+    {
+      "title": "HP security bulletin HPSBPI04118 (HPLIP) (cited in AEGIS record; not opened)",
+      "url": "https://support.hp.com/us-en/document/ish_14942099-14942126-16/hpsbpi04118"
+    },
+    {
+      "title": "Ubuntu USN-8483-2 hplip vulnerabilities (AEGIS advisory feed; not opened)",
+      "url": "https://ubuntu.com/security/notices/USN-8483-2"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8632 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8632"
+    }
+  ],
+  "alertIds": [
+    "cd804f0146ff"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

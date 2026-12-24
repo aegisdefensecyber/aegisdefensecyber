@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "virtualization",
+  "watchName": "Virtualization & private cloud",
+  "priority": "ELEVATED",
+  "title": "LXD CVSS 9.9 host-escape and project-bypass flaws flagged for public exploit references (Canonical advisories) - Threat Intelligence Update",
+  "headline": "AEGIS raised 'public exploit' events for eight LXD flaws from August 2026 (CVSS 9.9, authenticated), including root command execution on the host via crafted image or backup archives (CVE-2026-63294) and NVIDIA config injection (CVE-2026-63298). The exploit references are Canonical's own advisories, not exploit kits, and none is reported exploited or on CISA KEV.",
+  "summary": "The eight CVEs were published 2026-08-12 by Canonical and are not new; the 2026-12-24 00:14 UTC events reflect AEGIS now treating Canonical's GitHub security advisories as exploit references. Three give host-level impact: symlinked metadata.yaml in an image archive (63293, file read/write), symlinked backup.yaml (63294, root command execution) and newline injection in nvidia.* settings (63298, code execution as the LXD daemon). Five let an authenticated user bypass restricted-project controls or storage limits during migration, copy or volume moves. Affected ranges come from NVD CPE data in AEGIS records.",
+  "changes": [
+    "2026-12-24 00:14 UTC: AEGIS public-exploit events for CVE-2026-62420, 63293, 63294, 63296, 63297, 63298, 63299, 63300 (exploit references are Canonical GHSA advisories; AEGIS records lastModified 2026-10-24)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "Eight LXD CVEs (CVE-2026-62420, 63293, 63294, 63296, 63297, 63298, 63299, 63300), each CVSS 3.1 9.9 AV:N/PR:L/S:C (Canonical CNA; published 2026-08-12, AEGIS lastModified 2026-10-24)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, authenticated LXD API user (for example one with instance-creation rights in a restricted project), or a user who supplies a crafted image/backup archive."
+    ],
+    [
+      "Potential impact",
+      "Root command execution or file read/write on the host (63293, 63294, 63298) and bypass of project restrictions and limits (62420, 63296, 63297, 63299, 63300), per the CNA text."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "The 'public exploit' flag comes from Canonical's own GitHub security advisories, which AEGIS records list as exploit references (likely reproduction details); no standalone exploit repository is listed. Not opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-23: highest CVE-2026-63294 0.01213 (70.2nd pct); others 0.0024-0.00478 (15.8th-42.8th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "NVD CPE ranges in AEGIS mark LXD 5.0.x below 5.0.8, 5.1-5.21.x below 5.21.6, 6.x below 6.10 (6.9 for 63297) and 4.0.x below 4.0.12 (63293, 63294, 63298) as affected. Vendor advisory not read. Priority: elevated; high for multi-tenant LXD."
+    ]
+  ],
+  "affected": [
+    [
+      "LXD hosts that let tenants or CI users create instances or import images and backups",
+      "A tenant gaining root on the host or escaping project restrictions (Canonical CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade LXD to the patched release in Canonical's advisories (not read by this run; NVD CPE ranges imply 5.0.8, 5.21.6, 6.10 and 4.0.12 as the first unaffected versions).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Until patched, accept images and backups only from trusted sources and review which users hold instance-creation rights in restricted projects.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVEs published 2026-08-12."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor advisory references only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists.",
+  "judgment": "Confirmed from CNA text: authenticated LXD users can reach host root or bypass project restrictions on unpatched versions. Not confirmed: that any working public exploit exists beyond the vendor's advisory details, or any exploitation.",
+  "sources": [
+    {
+      "title": "Canonical LXD GHSA-fv82-v4fj-mm4m (CVE-2026-63294) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-fv82-v4fj-mm4m"
+    },
+    {
+      "title": "Canonical LXD GHSA-vfh7-q59q-54v2 (CVE-2026-63298) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-vfh7-q59q-54v2"
+    },
+    {
+      "title": "Canonical LXD GHSA-j825-cg34-5fr5 (CVE-2026-63293) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-j825-cg34-5fr5"
+    },
+    {
+      "title": "Canonical LXD GHSA-v9wr-9r7q-fh4g (CVE-2026-62420) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-v9wr-9r7q-fh4g"
+    },
+    {
+      "title": "Canonical LXD GHSA-5g5r-wh97-qcq2 (CVE-2026-63300) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-5g5r-wh97-qcq2"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-63294 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-63294"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-63298 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-63298"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-62420 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-62420"
+    }
+  ],
+  "alertIds": [
+    "0263500737d0",
+    "d50748c109fe",
+    "172105b28f58",
+    "9c19df82fec1",
+    "abf6e93438a3",
+    "383853b99952",
+    "e00ae53e2113",
+    "660f2b0ba92b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

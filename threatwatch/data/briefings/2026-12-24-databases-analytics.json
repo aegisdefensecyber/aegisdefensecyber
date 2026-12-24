@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "HIGH",
+  "title": "PoC for unauthenticated MongoDB Ops Manager takeover CVE-2026-155101; EPSS top 6% for Oracle EBS and Redis flaws - Threat Intelligence Update",
+  "headline": "A PoC repository was listed for MongoDB Ops Manager CVE-2026-155101 (CVSS 4.0 9.3), where an unauthenticated party can reset another local user's password, including the Global Owner, when self-registration is enabled (the default). EPSS also rose for unauthenticated Oracle E-Business Suite CVE-2026-101767 (0.0746) and Redis CVE-2025-32023 (0.0668). None is reported exploited or on CISA KEV.",
+  "summary": "MongoDB's CNA text says a Unicode case-handling mismatch in password reset lets an unauthenticated party take over local accounts, giving full administrative access to Ops Manager; the AEGIS record (lastModified 2026-12-24) cites Ops Manager server 8.0.29 and 9.0.3 release notes and a CERT-FR advisory. Oracle's CNA text for CVE-2026-101767 (October 2026 CPU) describes an easily exploitable unauthenticated HTTP takeover of Application Object Library in EBS 12.2.3-12.2.15; PoC and checker repositories have existed since late October. Redis CVE-2025-32023 is an authenticated hyperloglog out-of-bounds write fixed in 8.0.3, 7.4.5, 7.2.10 and 6.2.19 per its CNA text, with a public CTF exploit since July 2025.",
+  "changes": [
+    "2026-12-22: CVE-2026-155101 published (AEGIS record lastModified 2026-12-24); 2026-12-23 PoC repository Dannners/CVE-2026-155101_POC listed (event 2026-12-24 12:07 UTC).",
+    "2026-12-23 (AEGIS EPSS date): CVE-2026-101767 EPSS 0.07464, 94.8th percentile (event 2026-12-24 00:14 UTC).",
+    "2026-12-23 (AEGIS EPSS date): CVE-2025-32023 EPSS 0.06678, 94.2nd percentile (event 2026-12-24 00:14 UTC)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-155101 CVSS 4.0 9.3 (MongoDB CNA; lastModified 2026-12-24). CVE-2026-101767 CVSS 3.1 9.8 (Oracle; lastModified 2026-12-01). CVE-2025-32023 CVSS 3.1 7.0 (Redis CNA)."
+    ],
+    [
+      "Attack vector / authentication",
+      "155101: network, unauthenticated where self-registration is enabled. 101767: network HTTP, unauthenticated. 32023: authenticated Redis user."
+    ],
+    [
+      "Potential impact",
+      "Full Ops Manager admin access across all organizations and projects (155101); takeover of EBS Application Object Library (101767); possible remote code execution on redis-server (32023)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "155101: repository named PoC, no description (unvetted). 101767: PoC and checker repositories (Oct 2026). 32023: public CTF exploit and an Exploit-DB entry."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-23: 155101 0.00496 (44.1st pct); 101767 0.07464 (94.8th pct); 32023 0.06678 (94.2nd pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "155101: the CVE record cites Ops Manager server 8.0.29 and 9.0.3 release notes (vendor page not read; fixed version not confirmed). 101767: Oracle October 2026 CPU. 32023: 8.0.3, 7.4.5, 7.2.10, 6.2.19 (Redis CNA text). Priority: high for exposed Ops Manager and EBS."
+    ]
+  ],
+  "affected": [
+    [
+      "MongoDB Ops Manager with self-registration enabled",
+      "Unauthenticated takeover of the Global Owner account and all managed deployments (MongoDB CNA text)."
+    ],
+    [
+      "Oracle E-Business Suite 12.2.3-12.2.15",
+      "Unauthenticated takeover of Application Object Library (Oracle CNA text)."
+    ],
+    [
+      "Redis servers exposed to untrusted authenticated users",
+      "Possible code execution via hyperloglog commands (Redis CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade MongoDB Ops Manager to the fixed release in MongoDB's release notes (the CVE record cites the server 8.0.29 and 9.0.3 notes; not read) or disable self-registration until patched.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Confirm the Oracle October 2026 CPU is applied to internet-facing EBS 12.2.x.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade Redis to 8.0.3, 7.4.5, 7.2.10 or 6.2.19 or later, or block hyperloglog commands via ACL.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Ops Manager fix releases not dated by this run; Oracle CPU October 2026."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-155101 (2026-12-22)."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "None; EPSS rises only (probability, not evidence)."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists. EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from CNA text: an unauthenticated account-takeover flaw in MongoDB Ops Manager and an unauthenticated EBS takeover, both with vendor fixes cited. Reported but unvetted: public PoCs. Not reported: exploitation or KEV listing; the EPSS rises are probability signals only.",
+  "sources": [
+    {
+      "title": "MongoDB Ops Manager release notes (server 8.0.29, 9.0.3) (cited in AEGIS record; not opened)",
+      "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-8029"
+    },
+    {
+      "title": "Oracle Critical Patch Update October 2026 (cited in AEGIS record; not opened)",
+      "url": "https://www.oracle.com/security-alerts/cpuoct2026.html"
+    },
+    {
+      "title": "Redis GHSA-rp2m-q4j6-gr43 (CVE-2025-32023) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-rp2m-q4j6-gr43"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1752 (MongoDB Ops Manager) (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1752/"
+    },
+    {
+      "title": "GitHub Dannners/CVE-2026-155101_POC (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Dannners/CVE-2026-155101_POC"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-155101 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-155101"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-101767 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-101767"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-32023 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-32023"
+    }
+  ],
+  "alertIds": [
+    "379f4b97eb15",
+    "7bb07f0c226e",
+    "e413a3b377dd"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

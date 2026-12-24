@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "campaigns-urgent",
+  "watchName": "Campaigns & urgent alerts",
+  "priority": "EMERGENCY",
+  "title": "CISA 2026-12-22 KEV alert (exploited iOS/iPadOS CVE-2026-145459, ServiceNow CVE-2026-138442) logged as urgent alert - Threat Intelligence Update",
+  "headline": "AEGIS logged CISA's 2026-12-22 alert adding two exploited flaws to KEV, due 2026-12-25: Apple iOS/iPadOS CVE-2026-145459 (targeted attacks, fixed in 27.3.1 per Apple's CNA text) and unauthenticated ServiceNow AI Platform sandbox escape CVE-2026-138442 (vendor-detected limited exploitation). Both were covered in the 2026-12-23 confirmed-exploitation briefing; this records the alert for this watch.",
+  "summary": "This watch had no briefing since 2026-12-13. The only new high-level events are two log entries (2026-12-23 23:56 and 2026-12-24 00:14 UTC) for the same CISA alert of 2026-12-22. AEGIS KEV data lists both CVEs as added 2026-12-22 with a 2026-12-25 due date, a day from now. Apple's CNA text reports possible exploitation in an extremely sophisticated attack against specific targeted individuals; ServiceNow's CNA text says it detected limited exploitation before remediation and that hosted instances were updated. The separate four-CVE KEV alert of 2026-12-23 (Movable Type, Quantum CatDV) is briefed today under the confirmed-exploitation watch.",
+  "changes": [
+    "2026-12-22: CISA alert 'CISA Adds Two Known Exploited Vulnerabilities to Catalog' (AEGIS advisory feed; events 2026-12-23 23:56 and 2026-12-24 00:14 UTC).",
+    "2026-12-22: CVE-2026-145459 and CVE-2026-138442 added to KEV, due 2026-12-25 (AEGIS KEV data)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-145459 CVSS 3.1 7.0 (CISA-ADP via NVD); CVE-2026-138442 CVSS 4.0 9.3 (ServiceNow). AEGIS records lastModified 2026-12-23."
+    ],
+    [
+      "Attack vector / authentication",
+      "145459: local, crafted SQLite database processed during backup, user interaction. 138442: network, unauthenticated."
+    ],
+    [
+      "Potential impact",
+      "Code execution on iPhone/iPad (145459); code execution on the ServiceNow instance via script sandbox escape (138442)."
+    ],
+    [
+      "Exploitation attempts",
+      "Apple: report of possible exploitation against targeted individuals. ServiceNow: limited exploitation detected (CNA texts)."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by KEV listing; no victim details in sources available to this run."
+    ],
+    [
+      "Public PoC / exploit",
+      "None for either; the iOS repository AEGIS lists is a fix backport, not an exploit."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Both on CISA KEV, added 2026-12-22, due 2026-12-25. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-23: 145459 0.00574 (49.0th pct); 138442 0.02836 (87.4th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "iOS/iPadOS 27.3.1 (Apple CNA text). ServiceNow fixed patch numbers not stated in sources available to this run. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "Managed iPhone and iPad fleets",
+      "Device compromise of targeted users (Apple CNA text)."
+    ],
+    [
+      "Self-hosted or partner-hosted ServiceNow AI Platform instances",
+      "Unauthenticated code execution on the instance (ServiceNow CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Enforce iOS/iPadOS 27.3.1 or later through MDM and report non-compliant devices.",
+      "By 2026-12-25 (CISA KEV due date for federal agencies)"
+    ],
+    [
+      "P1",
+      "Confirm with ServiceNow or your partner that self-hosted instances carry the KB3241765 fix.",
+      "By 2026-12-25 (CISA KEV due date for federal agencies)"
+    ],
+    [
+      "P2",
+      "Review ServiceNow instance logs for unexpected script execution since early December.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Not confirmed from the vendor by this run."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Vendor statements of exploitation (CNA text); no new reports in AEGIS since 2026-12-23."
+    ],
+    [
+      "KEV additions",
+      "Two on 2026-12-22 (this alert); four more on 2026-12-23 (confirmed-exploitation briefing)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists. This briefing repeats facts already published in the 2026-12-23 confirmed-exploitation briefing.",
+  "judgment": "Confirmed: both CVEs are on CISA KEV with a 2026-12-25 due date, and both vendors' CNA texts acknowledge exploitation. Not confirmed: victim details and ServiceNow patch numbers. No new exploitation facts beyond yesterday's briefing.",
+  "sources": [
+    {
+      "title": "Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1 (cited in AEGIS record; not opened)",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "ServiceNow KB3241765 (CVE-2026-138442) (cited in AEGIS record; not opened)",
+      "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    },
+    {
+      "title": "CISA: CISA Adds Two Known Exploited Vulnerabilities to Catalog (2026-12-22) (AEGIS advisory feed; not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (AEGIS KEV data; not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145459 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145459"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138442 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138442"
+    }
+  ],
+  "alertIds": [
+    "bf0ea1a4ab3f",
+    "4389f0ca59ef"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

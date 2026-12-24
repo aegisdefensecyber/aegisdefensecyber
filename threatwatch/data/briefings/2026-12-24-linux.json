@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ELEVATED",
+  "title": "Alpine PoC for kernel skb_zerocopy flaw CVE-2026-99284; LXD advisories flagged as exploit references - Threat Intelligence Update",
+  "headline": "A GitHub PoC for Linux kernel CVE-2026-99284 (skb_zerocopy shared-frag marker not propagated, affecting ESP in-place decryption; SUSE CVSS 9.8) was listed on 2026-12-23, targeting Alpine kernel 7.2.11. AEGIS also flagged eight August 2026 LXD CVEs (CVSS 9.9, authenticated) and an educational model of ksmbd CVE-2026-72422. None is reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-99284 (published 2026-11-07, AEGIS lastModified 2026-11-23) is a kernel flaw where skb_zerocopy() fails to copy the shared-frag flag, so ESP input can decrypt in place over page-cache-backed data; Red Hat OpenShift and Amazon kernel advisories already reference it. The repository Foresight5247/CVE-2026-99284-alpine-poc describes itself as a PoC for Alpine kernel 7.2.11-0-stable. The ksmbd CVE-2026-72422 repository describes itself as an offline educational model of the race, not an exploit. The LXD events reflect Canonical's own advisories being treated as exploit references (see today's virtualization briefing).",
+  "changes": [
+    "2026-12-23: GitHub repository Foresight5247/CVE-2026-99284-alpine-poc listed (AEGIS pocs data; event 2026-12-24 00:14 UTC).",
+    "2026-11-09 repository, flagged 2026-12-24 12:07 UTC: federiconbaez/cortex9-ksmbd-preauth-info-race-model for CVE-2026-72422 (educational model per its description).",
+    "2026-12-24 00:14 UTC: public-exploit events for eight LXD CVEs (Canonical GHSA references)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-99284 9.8 (SUSE advisory score; no NVD vector; AEGIS lastModified 2026-11-23). CVE-2026-72422 CVSS 3.1 9.8 (kernel CNA; lastModified 2026-08-17). LXD CVEs 9.9."
+    ],
+    [
+      "Attack vector / authentication",
+      "99284: not stated in sources available to this run; the PoC's impact claim was not read. 72422: network, unauthenticated SMB2 NEGOTIATE to ksmbd. LXD: authenticated."
+    ],
+    [
+      "Potential impact",
+      "99284: memory corruption of page-cache data during ESP (IPsec) decryption per the kernel fix text. 72422: slab use-after-free read in ksmbd. LXD: host root or project bypass."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "99284: yes, unvetted Alpine PoC (2026-12-23). 72422: educational model only. LXD: vendor advisory references."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-23: 99284 0.00228 (14.1st pct); 72422 0.00678 (54.1st pct); LXD up to 0.01213 (70.2nd pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "Kernel fixes are in stable trees (git.kernel.org commits in AEGIS records); distribution fixed package versions not confirmed by this run. Priority: elevated for IPsec gateways on Linux; routine for ksmbd unless enabled."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux hosts terminating IPsec (ESP), including Alpine-based appliances and container hosts",
+      "Kernel memory corruption from a published PoC (kernel fix text, PoC description)."
+    ],
+    [
+      "Linux servers running the in-kernel SMB server ksmbd",
+      "Use-after-free reachable by unauthenticated SMB clients (kernel fix text)."
+    ],
+    [
+      "LXD hosts with tenant access",
+      "Host root or project bypass (Canonical CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply your distribution's kernel update that includes the CVE-2026-99284 fix, prioritising IPsec gateways and Alpine hosts.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Confirm ksmbd is disabled where not needed, or patched for CVE-2026-72422.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade LXD to the patched release in Canonical's advisories (not read by this run; NVD CPE ranges imply 5.0.8, 5.21.6, 6.10 and 4.0.12 as the first unaffected versions).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Until patched, accept images and backups only from trusted sources and review which users hold instance-creation rights in restricted projects.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Kernel fixes in stable trees; distribution dates not confirmed."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Unvetted PoC for 99284 only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists. The attack vector of CVE-2026-99284 is not given by a CNA score in AEGIS, and the PoC repository was not read, so its claimed impact is unverified.",
+  "judgment": "Confirmed from kernel fix text: CVE-2026-99284 can corrupt page-cache data during ESP decryption and is fixed upstream. Reported but unvetted: an Alpine PoC. Not reported: exploitation or KEV listing for any CVE in this briefing.",
+  "sources": [
+    {
+      "title": "Debian security tracker CVE-2026-99284 (cited in AEGIS record; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-99284"
+    },
+    {
+      "title": "Linux stable fix commit for CVE-2026-99284 (cited in AEGIS record; not opened)",
+      "url": "https://git.kernel.org/stable/c/1a9c180cd8435917b7516edfb1c9148032c28773"
+    },
+    {
+      "title": "Red Hat RHSA-2026:116565 (references CVE-2026-99284) (cited in AEGIS record; not opened)",
+      "url": "https://access.redhat.com/errata/RHSA-2026:116565"
+    },
+    {
+      "title": "GitHub Foresight5247/CVE-2026-99284-alpine-poc (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Foresight5247/CVE-2026-99284-alpine-poc"
+    },
+    {
+      "title": "Debian security tracker CVE-2026-72422 (cited in AEGIS record; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-72422"
+    },
+    {
+      "title": "GitHub federiconbaez/cortex9-ksmbd-preauth-info-race-model (AEGIS pocs data; not opened)",
+      "url": "https://github.com/federiconbaez/cortex9-ksmbd-preauth-info-race-model"
+    },
+    {
+      "title": "Canonical LXD GHSA-fv82-v4fj-mm4m (CVE-2026-63294) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-fv82-v4fj-mm4m"
+    },
+    {
+      "title": "Canonical LXD GHSA-vfh7-q59q-54v2 (CVE-2026-63298) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-vfh7-q59q-54v2"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-99284 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-99284"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-72422 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-72422"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-63294 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-63294"
+    }
+  ],
+  "alertIds": [
+    "720fba34bca5",
+    "0274804de91d",
+    "2d840b1535f9",
+    "91dcbb0a52b5",
+    "ff6b7d145c5f",
+    "7ed423220e6f",
+    "d321c5d97d57",
+    "2c467f7e93dc",
+    "f1e841761483",
+    "d335968afffe"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

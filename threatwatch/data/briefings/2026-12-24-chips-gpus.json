@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "watch": "chips-gpus",
+  "watchName": "Processors, GPUs & chipsets",
+  "priority": "HIGH",
+  "title": "PoC repository listed for unauthenticated NVIDIA Dynamo deserialization flaw CVE-2026-67467 (CVSS 9.8) - Threat Intelligence Update",
+  "headline": "A GitHub PoC repository appeared on 2026-12-24 for NVIDIA Dynamo for Linux CVE-2026-67467, published 2026-12-22: unauthenticated network deserialization of untrusted data that may lead to code execution (CVSS 9.8, NVIDIA PSIRT). It is not reported exploited or on CISA KEV; the fixed version is not stated in sources available to this run.",
+  "summary": "NVIDIA's CNA text says an unauthenticated network attacker could cause deserialization of untrusted data in NVIDIA Dynamo for Linux (an inference-serving framework), leading to code execution, data tampering, denial of service and information disclosure. The AEGIS record (lastModified 2026-12-22) cites NVIDIA's product-security bulletin 5916 but lists no affected-version ranges. The repository Dannners/CVE-2026-67467_POC has no description; its contents are unverified.",
+  "changes": [
+    "2026-12-22: CVE-2026-67467 published (AEGIS record, lastModified 2026-12-22).",
+    "2026-12-24: GitHub repository Dannners/CVE-2026-67467_POC listed (AEGIS pocs data; event 12:07 UTC)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-67467 CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (NVIDIA PSIRT; AEGIS lastModified 2026-12-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated."
+    ],
+    [
+      "Potential impact",
+      "Code execution, data tampering, denial of service and information disclosure on Dynamo inference hosts (NVIDIA CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "A repository named as a PoC exists (no description; unvetted, not reviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00852, 60.2nd percentile (AEGIS EPSS 2026-12-23)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not stated in sources available to this run (NVIDIA bulletin not read). Priority: high for internet- or cluster-exposed Dynamo endpoints."
+    ]
+  ],
+  "affected": [
+    [
+      "NVIDIA Dynamo inference-serving deployments on Linux",
+      "Unauthenticated code execution on GPU inference hosts and tampering with model serving (NVIDIA CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Identify Dynamo deployments and restrict their network endpoints to trusted clients only.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Apply the fixed Dynamo release named in NVIDIA bulletin 5916.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-22."
+    ],
+    [
+      "New CVEs",
+      "CVE-2026-67467 (2026-12-22)."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Unvetted PoC repository only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Vendor facts come from CNA text, CPE ranges and reference lists in AEGIS CVE records, AEGIS KEV/EPSS/PoC data and AEGIS advisory-feed data; web search result titles were used only to show that reporting exists. Affected and fixed Dynamo versions are unknown to this run.",
+  "judgment": "Confirmed from NVIDIA's CNA text: an unauthenticated network deserialization flaw with possible code execution. Reported but unverified: a public PoC repository with no description. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "NVIDIA product security bulletin 5916 (CVE-2026-67467) (cited in AEGIS record; not opened)",
+      "url": "https://github.com/NVIDIA/product-security/tree/main/2026/5916"
+    },
+    {
+      "title": "NVD CVE-2026-67467 (cited in AEGIS record; not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67467"
+    },
+    {
+      "title": "GitHub Dannners/CVE-2026-67467_POC (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Dannners/CVE-2026-67467_POC"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-67467 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-67467"
+    }
+  ],
+  "alertIds": [
+    "c26bd01d2021"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-24T12:51:20Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
