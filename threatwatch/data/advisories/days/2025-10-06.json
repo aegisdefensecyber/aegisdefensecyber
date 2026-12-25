@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-10-06",
-  "count": 41,
+  "count": 48,
   "items": [
     {
       "id": "openSUSE-SU-2025:15602-1",
@@ -394,6 +394,183 @@
       ],
       "lang": "en",
       "seen": "2026-12-04"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59728",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When calculating the content path in handling of MPEG-DASH manifests, there's an out-of-bounds NUL-byte write one byte past the end of the buffer.When we call xmlNodeGetContent below [0], it returns a buffer precisely a…",
+      "url": "https://ubuntu.com/security/notices/USN-7982-1",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59728"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg",
+        "Ubuntu: libav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:4.2.7-0ubuntu0.1+esm12",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:6.1.1-3ubuntu5+esm7",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59729",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When parsing the header for a DHAV file, there's an integer underflow in offset calculation that leads to reading the duration from before the start of the allocated buffer. If we load a DHAV file that is larger than MA…",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59729"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libav"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59730",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When decoding a frame for a SANM file (ANIM v0 variant), the decoded data can be larger than the buffer allocated for it. Frames encoded with codec 48 can specify their resolution (width x height). A buffer of appropria…",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59730"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libav"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59731",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When decoding an OpenEXR file that uses DWAA or DWAB compression, the specified raw length of run-length-encoded data is not checked when using it to calculate the output data. We read rle_raw_size from the input file a…",
+      "url": "https://ubuntu.com/security/notices/USN-7982-1",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59731"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg",
+        "Ubuntu: libav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:6.1.1-3ubuntu5+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:7.1.1-1ubuntu4.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59732",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When decoding an OpenEXR file that uses DWAA or DWAB compression, there's an implicit assumption that the height and width are divisible by 8. If the height or width of the image is not divisible by 8, the copy loops at…",
+      "url": "https://ubuntu.com/security/notices/USN-7982-1",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59732"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg",
+        "Ubuntu: libav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1+esm11",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:6.1.1-3ubuntu5+esm7",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:7.1.1-1ubuntu4.2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59733",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When decoding an OpenEXR file that uses DWAA or DWAB compression, there's an implicit assumption that all image channels have the same pixel type (and size), and that if there are four channels, the first four are \"B\", …",
+      "url": "https://ubuntu.com/security/notices/USN-7982-1",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:28Z",
+      "cves": [
+        "CVE-2025-59733"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg",
+        "Ubuntu: libav"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in ffmpeg 7:3.4.11-0ubuntu0.1+esm12",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:4.2.7-0ubuntu0.1+esm12",
+          "u": null
+        },
+        {
+          "t": "Fixed in ffmpeg 7:4.4.2-0ubuntu0.22.04.1+esm11",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-59734",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "It is possible to cause an use-after-free write in SANM decoding with a carefully crafted animation using subversion stored_frame. Stored frames can later be referenced by FTCH chunks. For files using subversion stored_…",
+      "released": "2025-10-06T08:15:00Z",
+      "updated": "2026-12-09T01:05:29Z",
+      "cves": [
+        "CVE-2025-59734"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: ffmpeg",
+        "Ubuntu: libav"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "RHSA-2025:17361",

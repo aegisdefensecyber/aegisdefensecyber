@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-07",
-  "count": 167,
+  "count": 175,
   "items": [
     {
       "id": "openSUSE-SU-2026:11197-1",
@@ -1555,6 +1555,84 @@
       "seen": "2026-12-16"
     },
     {
+      "id": "UBUNTU-CVE-2026-11610",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap buffer overflow flaw was found in the SASL I/O layer of 389 Directory Server (389-ds-base). After a successful SASL bind with integrity protection (SSF > 0), an authenticated attacker can send a specially crafted…",
+      "released": "2026-07-07T10:16:00Z",
+      "updated": "2026-12-09T01:06:43Z",
+      "cves": [
+        "CVE-2026-11610"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: 389-ds-base"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-14474",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in SSSD's LDAP sudo provider. When the ldap_sudo_search_base option is not explicitly configured, SSSD searches the entire LDAP directory tree for sudoRole objects. An authenticated attacker with write …",
+      "url": "https://ubuntu.com/security/notices/USN-9725-1",
+      "released": "2026-07-07T10:16:00Z",
+      "updated": "2026-12-08T18:41:01Z",
+      "cves": [
+        "CVE-2026-14474"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: sssd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sssd 1.13.4-1ubuntu1.15+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in sssd 1.16.1-1ubuntu1.8+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in sssd 2.2.3-3ubuntu0.13+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-14476",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A path traversal flaw was found in SSSD's AD GPO provider. The ad_gpo_extract_smb_components() function does not sanitize .. sequences in the gPCFileSysPath LDAP attribute, allowing an attacker with AD GPO management ac…",
+      "url": "https://ubuntu.com/security/notices/USN-9725-1",
+      "released": "2026-07-07T10:16:00Z",
+      "updated": "2026-12-08T18:41:01Z",
+      "cves": [
+        "CVE-2026-14476"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: sssd"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in sssd 1.13.4-1ubuntu1.15+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in sssd 1.16.1-1ubuntu1.8+esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in sssd 2.2.3-3ubuntu0.13+esm2",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
       "id": "AZL-92069",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -2986,6 +3064,57 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "RHSA-2026:36319",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: RHACS 4.9.9 security and bug fix update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:36319",
+      "released": "2026-07-07T15:06:01Z",
+      "updated": "2026-12-24T21:34:06Z",
+      "cves": [
+        "CVE-2026-9165",
+        "CVE-2026-12143",
+        "CVE-2026-25679",
+        "CVE-2026-25681",
+        "CVE-2026-32280",
+        "CVE-2026-32281",
+        "CVE-2026-33811",
+        "CVE-2026-39820",
+        "CVE-2026-39828",
+        "CVE-2026-39829",
+        "CVE-2026-39830",
+        "CVE-2026-39831",
+        "CVE-2026-39832",
+        "CVE-2026-39835",
+        "CVE-2026-42499",
+        "CVE-2026-42502",
+        "CVE-2026-46597",
+        "CVE-2026-53488"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Advanced Cluster Security",
+        "Red Hat Advanced Cluster Security 4.9"
+      ],
+      "fix": [
+        {
+          "t": "If you are using an earlier version of RHACS, you are advised to upgrade to the version of RHACS mentioned in the synopsis and release notes in order to take a…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:36319"
+        },
+        {
+          "t": "There is no complete mitigation other than installing the update once available.",
+          "u": null
+        },
+        {
+          "t": "Applications using the `form-data` library should implement strict input validation and sanitization for all field names and filenames derived from untrusted s…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
       "id": "CVE-2026-56811",
       "src": "cvelistv5",
       "vendor": "phoenixframework",
@@ -3003,6 +3132,22 @@
         "phoenixframework phoenix"
       ],
       "seen": "2026-11-28"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-14940",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A heap-buffer-overflow flaw was found in 389 Directory Server (389-ds-base). When normalizing a Distinguished Name (DN) that contains a legacy-quoted value encoding a multivalued nested Relative Distinguished Name (RDN)…",
+      "released": "2026-07-07T15:16:00Z",
+      "updated": "2026-12-09T01:06:47Z",
+      "cves": [
+        "CVE-2026-14940"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: 389-ds-base"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "UBUNTU-CVE-2026-48588",
@@ -3139,6 +3284,53 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-14935",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A logic vulnerability was found in GStreamer's webrtcbin component. The _check_sdp_crypto() function contains an inverted boolean condition that causes it to accept remote SDP offers or answers that lack the required a=…",
+      "url": "https://ubuntu.com/security/notices/USN-9740-1",
+      "released": "2026-07-07T16:16:00Z",
+      "updated": "2026-12-09T01:06:47Z",
+      "cves": [
+        "CVE-2026-14935"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: gst-plugins-bad1.0"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in gst-plugins-bad1.0 1.14.5-0ubuntu1~18.04.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in gst-plugins-bad1.0 1.16.3-0ubuntu1.1+esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in gst-plugins-bad1.0 1.20.3-0ubuntu1.1+esm5",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-14969",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A flaw was found in 389-ds-base where the LDBM backend attribute encryption uses a hardcoded static initialization vector for AES-CBC and 3DES-CBC operations, allowing an attacker with privileged filesystem access to de…",
+      "released": "2026-07-07T16:16:00Z",
+      "updated": "2026-12-09T01:06:47Z",
+      "cves": [
+        "CVE-2026-14969"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: 389-ds-base"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "AZL-92186",
@@ -4182,6 +4374,33 @@
       ],
       "lang": "en",
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53511",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "calibre is an e-book manager. Prior to 9.10.0, a malicious EPUB, OPF, or PDF file can execute arbitrary Python code when its metadata is read by calibre, including through Add books or Edit books, by embedding a custom …",
+      "url": "https://ubuntu.com/security/notices/USN-9734-1",
+      "released": "2026-07-07T21:17:00Z",
+      "updated": "2026-12-09T01:12:30Z",
+      "cves": [
+        "CVE-2026-53511"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: calibre"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in calibre 7.6.0+ds-1ubuntu0.1~esm1",
+          "u": null
+        },
+        {
+          "t": "Fixed in calibre 9.2.1+ds+~0.10.5-2ubuntu0.1~esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "UBUNTU-CVE-2026-58469",

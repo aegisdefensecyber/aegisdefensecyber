@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-08-18",
-  "count": 619,
+  "count": 622,
   "items": [
     {
       "id": "openSUSE-SU-2026:11535-1",
@@ -9998,7 +9998,7 @@
       "title": "sqlparse: TokenList.__init__ materializes O(subtree) value per group, causing CPU DoS before depth/token caps trigger",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-pwgv-4x5q-6m9f",
       "released": "2026-08-18T09:06:13Z",
-      "updated": "2026-10-07T23:51:54Z",
+      "updated": "2026-12-24T09:04:44Z",
       "cves": [
         "CVE-2026-54284"
       ],
@@ -10020,7 +10020,7 @@
       "title": "sqlparse: Inefficient Regex Handling of Dollar-Quoted SQL Literals Leads to ReDoS (Denial of Service)",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-prg7-hcfm-mfcr",
       "released": "2026-08-18T09:06:13Z",
-      "updated": "2026-10-07T23:51:54Z",
+      "updated": "2026-12-24T09:04:44Z",
       "cves": [
         "CVE-2026-59893"
       ],
@@ -10042,7 +10042,7 @@
       "title": "sqlparse: Generated Python and PHP snippets allow SQL string breakout through unescaped backslashes",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-3496-9g83-7v6x",
       "released": "2026-08-18T09:06:13Z",
-      "updated": "2026-10-07T23:51:54Z",
+      "updated": "2026-12-24T09:04:44Z",
       "cves": [
         "CVE-2026-59894"
       ],
@@ -10064,7 +10064,7 @@
       "title": "sqlparse: Quadratic O(n²) DoS in group_comments",
       "url": "https://github.com/andialbrecht/sqlparse/security/advisories/GHSA-f2ff-p2ww-7p4p",
       "released": "2026-08-18T09:06:13Z",
-      "updated": "2026-10-07T23:51:54Z",
+      "updated": "2026-12-24T09:04:44Z",
       "cves": [
         "CVE-2026-71491"
       ],
@@ -11081,6 +11081,50 @@
     },
     {
       "id": "RHSA-2026:54602",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.21.29 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:54602",
+      "released": "2026-08-18T11:09:05Z",
+      "updated": "2026-12-24T21:34:24Z",
+      "cves": [
+        "CVE-2026-14362",
+        "CVE-2026-33811",
+        "CVE-2026-34986",
+        "CVE-2026-39820",
+        "CVE-2026-42499",
+        "CVE-2026-42965",
+        "CVE-2026-44918",
+        "CVE-2026-46597",
+        "CVE-2026-50236",
+        "CVE-2026-50237",
+        "CVE-2026-59869"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.21"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.21 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:54602"
+        },
+        {
+          "t": "Upgrade github.com/hashicorp/memberlist to version 0.6.0 or later, which fixes the push/pull state handling issue. As a temporary mitigation, restrict network …",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, applications can be configured to use the pure Go DNS resolver instead of the `cgo` DNS resolver. This can be achieved by setting the `…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "RHSA-2026:54602",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "github.com/hashicorp/memberlist: HashiCorp memberlist: Denial of Service via push/pull state handling",
@@ -11117,6 +11161,46 @@
         }
       ],
       "seen": "2026-12-11"
+    },
+    {
+      "id": "RHSA-2026:54583",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.20.34 bug fix and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:54583",
+      "released": "2026-08-18T11:11:01Z",
+      "updated": "2026-12-24T21:34:24Z",
+      "cves": [
+        "CVE-2026-25681",
+        "CVE-2026-39820",
+        "CVE-2026-42499",
+        "CVE-2026-42965",
+        "CVE-2026-44918",
+        "CVE-2026-50236",
+        "CVE-2026-50237"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.7,
+      "products": [
+        "Red Hat OpenShift Container Platform",
+        "Red Hat OpenShift Container Platform 4.20"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.20 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:54583"
+        },
+        {
+          "t": "To mitigate this flaw, applications processing untrusted HTML input must implement strict input sanitization and ensure all output is properly encoded before r…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-24"
     },
     {
       "id": "SUSE-SU-2026:23211-1",
@@ -14356,7 +14440,7 @@
       "title": "Red Hat Security Advisory: Logging for Red Hat OpenShift - 6.5.2",
       "url": "https://access.redhat.com/errata/RHSA-2026:56340",
       "released": "2026-08-18T16:40:44Z",
-      "updated": "2026-12-23T20:22:24Z",
+      "updated": "2026-12-24T21:34:25Z",
       "cves": [
         "CVE-2026-25681",
         "CVE-2026-27136",
@@ -15292,6 +15376,23 @@
       ],
       "lang": "en",
       "seen": "2026-11-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-17106",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The tar extraction routines in moby/go-archive (Unpack, UnpackLayer, Untar/UntarUncompressed, and the ApplyLayer helpers) do not confine filesystem operations to the destination directory. The extractor decides where ea…",
+      "released": "2026-08-18T19:16:00Z",
+      "updated": "2026-12-09T01:06:48Z",
+      "cves": [
+        "CVE-2026-17106"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: docker.io",
+        "Ubuntu: docker.io-app"
+      ],
+      "seen": "2026-12-24"
     },
     {
       "id": "AZL-97004",
