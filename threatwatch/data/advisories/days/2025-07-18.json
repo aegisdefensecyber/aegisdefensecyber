@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-07-18",
-  "count": 47,
+  "count": 49,
   "items": [
     {
       "id": "msrc_CVE-2025-50181",
@@ -1407,6 +1407,47 @@
       "seen": "2026-12-20"
     },
     {
+      "id": "RHSA-2025:11396",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift API for Data Protection (OADP) 1.4.5 security and bug fix update",
+      "url": "https://access.redhat.com/errata/RHSA-2025:11396",
+      "released": "2025-07-18T15:51:18Z",
+      "updated": "2026-12-25T09:58:06Z",
+      "cves": [
+        "CVE-2024-45337",
+        "CVE-2024-45338",
+        "CVE-2025-21613",
+        "CVE-2025-22868",
+        "CVE-2025-22869",
+        "CVE-2025-22871",
+        "CVE-2025-27144",
+        "CVE-2025-30204"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.2,
+      "products": [
+        "OpenShift API for Data Protection",
+        "9Base-OADP-1.4"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2025:11396"
+        },
+        {
+          "t": "In cases where it is not possible to update to the latest version of go-git, it is recommended to enforce validation rules for values passed in the URL field.",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, it is recommended to pre-validate any payloads passed to `go-jose` to check that they do not contain an excessive amount of `.`…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
+    },
+    {
       "id": "SUSE-SU-2025:02383-1",
       "src": "csaf_suse",
       "vendor": "SUSE",
@@ -1688,6 +1729,35 @@
         "Ubuntu: wolfssl"
       ],
       "seen": "2026-12-24"
+    },
+    {
+      "id": "CVE-2025-38349",
+      "src": "direct_csaf",
+      "vendor": "SUSE",
+      "title": "CVE-2025-38349",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2025/cve-2025-38349.json",
+      "released": "2025-07-18T23:22:25Z",
+      "updated": "2026-12-25T01:16:16Z",
+      "cves": [
+        "CVE-2025-38349"
+      ],
+      "sev": "MEDIUM",
+      "cvss": 6.5,
+      "products": [
+        "kernel-default as component of SUSE Linux Enterprise High Availability Extension 15 SP7",
+        "kernel-source as component of SUSE Linux Enterprise High Availability Extension 15 SP7",
+        "kernel-default as component of SUSE Linux Enterprise Live Patching 15 SP6",
+        "kernel-default-livepatch as component of SUSE Linux Enterprise Live Patching 15 SP6",
+        "kernel-default-livepatch-devel as component of SUSE Linux Enterprise Live Patching 15 SP6",
+        "kernel-source as component of SUSE Linux Enterprise Live Patching 15 SP6"
+      ],
+      "fix": [
+        {
+          "t": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-25"
     }
   ]
 }
