@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ROUTINE",
+  "title": "Kernel CVE-2026-80587 and CVE-2026-74727 flagged for PoCs that describe a check script and a backport - Threat Intelligence Update",
+  "headline": "AEGIS raised public-exploit events for two August 2026 Linux kernel flaws scored CVSS 9.8: MPTCP suboption handling (CVE-2026-80587) and an ovpn peer use-after-free race (CVE-2026-74727). By their own descriptions the linked repositories are a host check script and a patch backport, not exploit code. Neither CVE is reported exploited or on CISA KEV.",
+  "summary": "Both CVEs were published in August 2026 and fixed in the stable kernel trees (git.kernel.org commits in the AEGIS records); Debian tracks both (AEGIS advisory feed, 2026-11-19). The 2026-12-25 events come from GitHub repositories: 9technologygroup/cve-2026-80587-check, described as 'Temporary: check a Linux host for CVE-2026-80587 (MPTCP)', and Kosifuchs/ovpn-kernel-backport, described as the upstream OpenVPN kernel fix backported to an Ubuntu kernel with test results. Neither description claims an exploit. The CVSS 9.8 scores come from the kernel CNA record as held by AEGIS; the kernel CNA text itself describes the bugs, not a demonstrated remote attack. EPSS remains low.",
+  "changes": [
+    "2026-12-25 12:06 UTC: AEGIS public-exploit event for CVE-2026-80587 (repository 9technologygroup/cve-2026-80587-check, updated 2026-11-03; AEGIS record lastModified 2026-10-30).",
+    "2026-12-25 00:12 UTC: AEGIS public-exploit event for CVE-2026-74727 (repository Kosifuchs/ovpn-kernel-backport, updated 2026-10-06; AEGIS record lastModified 2026-10-14)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-80587 and CVE-2026-74727, each CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (kernel CNA score in AEGIS records, lastModified 2026-10-30 and 2026-10-14)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated per the CVSS vector. 80587 needs MPTCP in use; 74727 needs the in-kernel ovpn (OpenVPN data channel offload) driver; 74727 is a race in netlink peer handling."
+    ],
+    [
+      "Potential impact",
+      "80587: inconsistent handling of combined MPTCP suboptions (kernel fix text). 74727: use-after-free of a removed VPN peer (kernel fix text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "No exploit identified. The repositories describe a detection check (80587) and a fix backport (74727); neither was opened by this run."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-24: 80587 0.00604 (50.6th percentile); 74727 0.00442 (40.1st percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in stable kernel trees per the commits in AEGIS records; distribution fixed package versions not stated in sources available to this run. Priority: routine, normal kernel patch cycle."
+    ]
+  ],
+  "affected": [
+    [
+      "Linux hosts using MPTCP",
+      "Kernel fault from malformed MPTCP options (kernel fix text)."
+    ],
+    [
+      "Linux hosts using the in-kernel ovpn driver for OpenVPN",
+      "Use-after-free of VPN peers (kernel fix text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Apply your distribution's next kernel update containing the fixes for CVE-2026-80587 and CVE-2026-74727.",
+      "Within 30 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Prioritise hosts with MPTCP enabled or OpenVPN using the kernel ovpn driver.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Vendor advisory not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVEs published 2026-08-22 and 2026-08-26."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploit code identified; repositories are a check script and a backport by description."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. The repository contents and Debian fixed versions are unverified.",
+  "judgment": "Confirmed from kernel fix text: both bugs exist and are fixed upstream. Not confirmed: any working exploit; the flagged repositories describe themselves as a check script and a patch backport. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Debian security tracker CVE-2026-80587 (cited in AEGIS record; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-80587"
+    },
+    {
+      "title": "Debian security tracker CVE-2026-74727 (cited in AEGIS record; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-74727"
+    },
+    {
+      "title": "Linux stable fix commit for CVE-2026-80587 (cited in AEGIS record; not opened)",
+      "url": "https://git.kernel.org/stable/c/099bfcbd0c16ae9b50aba2a1bea033e63f895da7"
+    },
+    {
+      "title": "Linux stable fix commit for CVE-2026-74727 (cited in AEGIS record; not opened)",
+      "url": "https://git.kernel.org/stable/c/33ec10567fe14456063daf549fdf1a4f53448e4c"
+    },
+    {
+      "title": "GitHub 9technologygroup/cve-2026-80587-check (AEGIS pocs data; not opened)",
+      "url": "https://github.com/9technologygroup/cve-2026-80587-check"
+    },
+    {
+      "title": "GitHub Kosifuchs/ovpn-kernel-backport (AEGIS pocs data; not opened)",
+      "url": "https://github.com/Kosifuchs/ovpn-kernel-backport"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80587 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80587"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-74727 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-74727"
+    }
+  ],
+  "alertIds": [
+    "c13106b1f08e",
+    "90658926f26d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:21Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

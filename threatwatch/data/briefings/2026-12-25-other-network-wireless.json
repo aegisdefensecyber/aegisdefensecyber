@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ELEVATED",
+  "title": "EPSS for three D-Link command injection flaws (DIR-819, R95, DMS/DXS-3130) enters top 10% - Threat Intelligence Update",
+  "headline": "AEGIS recorded EPSS jumps on 2026-12-25 for three D-Link OS command injection flaws: unauthenticated root command execution on DIR-819 routers (CVE-2026-158716, 91.6th percentile) and high-privilege injection on R95 (CVE-2026-135789) and DMS-3130/DXS-3130 switches (CVE-2026-138356), both at the 90th percentile. None is reported exploited or on CISA KEV.",
+  "summary": "CVE-2026-158716 (VulnCheck CNA, published 2026-12-23): DIR-819 firmware 1.06B05 through 1.06B06 passes the cmd parameter of /cgi-bin/webupg to popen(), so an unauthenticated attacker on the adjacent network can run commands as root with a forged Referer. D-Link has a support announcement (SAP10489) that was not read; whether DIR-819 is end of life and whether a fix exists is unverified. CVE-2026-135789 (R95 101B06, DHMAPI SOAP handler) and CVE-2026-138356 (DMS-3130 and DXS-3130 1.20.P006, copyfile Lua script) are VulDB-assigned, require high privileges, and VulDB says exploits were disclosed publicly; AEGIS lists no PoC repository for them. EPSS is a probability estimate, not evidence of exploitation.",
+  "changes": [
+    "2026-12-25 00:12 UTC: AEGIS EPSS-jump events: CVE-2026-158716 0.04231 (91.6th pct), CVE-2026-135789 0.03561 (90.0th pct), CVE-2026-138356 0.03561 (90.0th pct) (AEGIS EPSS 2026-12-24).",
+    "2026-12-23: CVE-2026-158716 published (VulnCheck CNA; AEGIS record lastModified 2026-12-23)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-158716 CVSS 4.0 8.7 AV:A/PR:N (VulnCheck, lastModified 2026-12-23); CVE-2026-135789 and CVE-2026-138356 CVSS 4.0 8.5 AV:N/PR:H (VulDB, lastModified 2026-11-24 and 2026-11-30)."
+    ],
+    [
+      "Attack vector / authentication",
+      "158716: adjacent network, unauthenticated. 135789 and 138356: network, high privileges required (CNA vectors)."
+    ],
+    [
+      "Potential impact",
+      "OS command execution on the device, as root for DIR-819 (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "VulDB CNA text says exploits for 135789 and 138356 were disclosed publicly (researcher write-ups referenced); AEGIS lists no PoC repository for any of the three."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-24: 158716 0.04231 (91.6th pct); 135789 0.03561 (90.0th pct); 138356 0.03561 (90.0th pct)."
+    ],
+    [
+      "Patch availability / priority",
+      "No fixed firmware stated by the vendor in sources available to this run; D-Link SAP10489 not read. Priority: elevated for any DIR-819 still in use."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link DIR-819 routers (firmware 1.06B05 to 1.06B06)",
+      "Root compromise from the local network, enabling traffic interception and pivoting (CNA text)."
+    ],
+    [
+      "D-Link DMS-3130 and DXS-3130 switches (1.20.P006)",
+      "Command execution by an attacker holding admin credentials (CNA text)."
+    ],
+    [
+      "D-Link R95 (101B06)",
+      "Command execution by an attacker holding admin credentials (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Identify any DIR-819 devices; replace them or isolate them from untrusted networks and guest Wi-Fi until D-Link's SAP10489 guidance is confirmed.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Restrict management interfaces of DMS/DXS-3130 switches and R95 devices to a management network and rotate admin credentials.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Check D-Link support announcements for firmware fixes or end-of-life notices for all three models.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "D-Link SAP10489 not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVEs published 2026-11-24, 2026-11-30 and 2026-12-23."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise only; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. D-Link's support status, end-of-life status and any fixed firmware are unverified.",
+  "judgment": "Confirmed from CNA text: the three D-Link models have OS command injection flaws, the DIR-819 one unauthenticated as root. Reported: EPSS now in the top 10% for all three. Not reported: exploitation or KEV listing; EPSS is a probability, not evidence.",
+  "sources": [
+    {
+      "title": "D-Link support announcement SAP10489 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10489"
+    },
+    {
+      "title": "VulnCheck advisory: D-Link DIR-819 OS command injection via webupg (cited in AEGIS record; not opened)",
+      "url": "https://www.vulncheck.com/advisories/d-link-dir-819-1-06b05-through-1-06b06-os-command-injection-via-webupg"
+    },
+    {
+      "title": "VulDB 442752: D-Link R95 CVE-2026-135789 (cited in AEGIS record; not opened)",
+      "url": "https://vuldb.com/vuln/442752"
+    },
+    {
+      "title": "VulDB 445159: D-Link DMS-3130 CVE-2026-138356 (cited in AEGIS record; not opened)",
+      "url": "https://vuldb.com/vuln/445159"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-158716 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-158716"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-135789 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-135789"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138356 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138356"
+    }
+  ],
+  "alertIds": [
+    "ae507f4dbab9",
+    "6b0e21955f6f",
+    "c5743ec29ce8"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:15Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

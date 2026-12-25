@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ELEVATED",
+  "title": "Public PoC for OpenSSL CMS AuthEnvelopedData flaw CVE-2026-34182 (CVSS 9.1, fixed June 2026) - Threat Intelligence Update",
+  "headline": "A GitHub PoC was listed on 2026-12-25 for OpenSSL CVE-2026-34182, where CMS AuthEnvelopedData processing accepts non-AEAD ciphers and 1-byte tags, enabling a decryption oracle and integrity bypass (CVSS 3.1 9.1). OpenSSL published fixes on 2026-06-09. No exploitation or KEV listing is reported.",
+  "summary": "Per the OpenSSL CNA text, an on-path attacker who captures one AES-GCM AuthEnvelopedData message can re-emit it with a non-AEAD cipher, and if the application reveals decryption success or failure, use it as an oracle for key-equivalent access to the content-encryption key; shortening the tag to one byte allows brute-force integrity bypass. FIPS modules are not affected. Only applications that decrypt CMS AuthEnvelopedData (for example S/MIME or CMS-based messaging) are exposed; TLS is not described as affected. NVD CPE ranges in the AEGIS record mark 3.0.0 to before 3.0.21, 3.4.0 to before 3.4.6, 3.5.0 to before 3.5.7, 3.6.0 to before 3.6.3 and 4.0.0 as affected. The repository kutumin/CVE-2026-34182-cms-authenvelopeddata-poc describes a PoC for 3.4.x and 3.5.x; it is unvetted and was not opened.",
+  "changes": [
+    "2026-12-25 12:06 UTC: AEGIS public-exploit event from GitHub repository kutumin/CVE-2026-34182-cms-authenvelopeddata-poc (updated 2026-12-25; AEGIS record lastModified 2026-07-23)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-34182, CVSS 3.1 9.1 AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:N (NVD/CNA score in AEGIS record, lastModified 2026-07-23); CWE-354."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, on-path attacker; requires an application that decrypts attacker-supplied CMS AuthEnvelopedData and signals success or failure (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Key-equivalent decryption of a recipient's CMS content key and integrity bypass of CMS messages (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes, unvetted GitHub PoC (2026-12-25) targeting 3.4.x and 3.5.x per its description."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-24: 0.01057 (66.4th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "OpenSSL advisory of 2026-06-09 (not read). NVD CPE ranges imply 3.0.21, 3.4.6, 3.5.7 and 3.6.3 as first unaffected versions; the fixed version for 4.0 is not stated in sources available to this run. Priority: elevated for systems processing CMS or S/MIME."
+    ]
+  ],
+  "affected": [
+    [
+      "Applications and gateways that decrypt CMS AuthEnvelopedData with OpenSSL (S/MIME mail gateways, CMS-based document or message exchange)",
+      "Disclosure of encrypted message content and acceptance of tampered messages (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm OpenSSL packages are at or above the June 2026 fixed releases on systems that decrypt CMS or S/MIME.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Check vendor appliances and statically linked software that embed OpenSSL 3.x for updates containing the 2026-06-09 fix.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "OpenSSL advisory 20260609 not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Fix released 2026-06-09."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Unvetted public PoC only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. Fixed versions come from NVD CPE ranges, not the vendor advisory, and the PoC was not read.",
+  "judgment": "Confirmed from OpenSSL CNA text: a CMS AuthEnvelopedData validation flaw enables an oracle and integrity bypass, fixed in June 2026. Reported but unvetted: a public PoC. Not reported: exploitation or KEV listing. Exposure is limited to CMS decryption, not general TLS use.",
+  "sources": [
+    {
+      "title": "OpenSSL Security Advisory 2026-06-09 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://openssl-library.org/news/secadv/20260609.txt"
+    },
+    {
+      "title": "OpenSSL fix commit 03c1f4d (cited in AEGIS record; not opened)",
+      "url": "https://github.com/openssl/openssl/commit/03c1f4d45fb963aee7d5833390c507cd290182bc"
+    },
+    {
+      "title": "GitHub kutumin/CVE-2026-34182-cms-authenvelopeddata-poc (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/kutumin/CVE-2026-34182-cms-authenvelopeddata-poc"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-34182 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-34182"
+    }
+  ],
+  "alertIds": [
+    "f3f18ae018d5"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:15Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

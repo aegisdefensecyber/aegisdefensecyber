@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "industrial-networks",
+  "watchName": "Industrial networks & edge devices",
+  "priority": "ELEVATED",
+  "title": "Public PoC for Teltonika RUTOS pre-auth command execution CVE-2026-82104 (CVSS 9.4) - Threat Intelligence Update",
+  "headline": "A GitHub PoC was listed on 2026-12-24 for Teltonika CVE-2026-82104, where unauthenticated users can call LUA functions directly and reach OS command execution on RUTOS 7.22 through 7.24.2 and TSWOS 1.9 through 1.10 devices (CVSS 4.0 9.4, adjacent network). No exploitation or KEV listing is reported.",
+  "summary": "Per the Teltonika CNA text (published 2026-10-30), the affected families are RUT, RUTX, RUTM, RUTC, ATRM, TAP, CAP, OXA, DAP, TRB, OTD and EBG on RUTOS 7.22 through 7.24.2, and SWM and TSW switches on TSWOS 1.9 through 1.10. These cellular routers and gateways are common in industrial, retail and remote-site connectivity. The CVSS vector rates the attack as adjacent-network, but devices whose web or API interface is reachable from the internet would be exposed more widely (assessment). The repository Christbowel/CVE-2026-82104-POC (updated 2026-12-24) describes RUTOS /api/bulk pre-auth command execution; it is unvetted and was not opened. Fixed firmware versions are in Teltonika's security centre entry, which this run could not read.",
+  "changes": [
+    "2026-12-25 00:12 UTC: AEGIS public-exploit event from GitHub repository Christbowel/CVE-2026-82104-POC (updated 2026-12-24; AEGIS record lastModified 2026-10-30)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-82104, CVSS 4.0 9.4 AV:A/AC:L/PR:N/UI:N (Teltonika CNA, AEGIS record lastModified 2026-10-30); CWE-306."
+    ],
+    [
+      "Attack vector / authentication",
+      "Adjacent network per the vector, unauthenticated (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "OS command execution on the router or switch (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes, unvetted GitHub PoC (2026-12-24) for pre-auth command execution via /api/bulk per its description."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-24: 0.00494 (44.0th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "CNA text gives affected ranges ending at RUTOS 7.24.2 and TSWOS 1.10; fixed versions not stated by the vendor in sources available to this run. Priority: elevated for remote-site and OT gateways."
+    ]
+  ],
+  "affected": [
+    [
+      "Teltonika RUTOS routers and gateways (RUT, RUTX, RUTM, RUTC, ATRM, TAP, CAP, OXA, DAP, TRB, OTD, EBG) on 7.22 to 7.24.2",
+      "Unauthenticated takeover of remote-site and OT connectivity (CNA text)."
+    ],
+    [
+      "Teltonika SWM and TSW switches on TSWOS 1.9 to 1.10",
+      "Unauthenticated command execution on the switch (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade affected Teltonika devices to the firmware named in Teltonika's security centre entry for CVE-2026-82104 (later than RUTOS 7.24.2 / TSWOS 1.10).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Confirm no Teltonika web or API interface is reachable from the internet or untrusted LAN segments; use RMS or VPN for management.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Teltonika security centre entry not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-10-30."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Unvetted public PoC only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. Fixed firmware versions and the PoC's capability are unverified.",
+  "judgment": "Confirmed from Teltonika CNA text: RUTOS 7.22 to 7.24.2 and TSWOS 1.9 to 1.10 allow unauthenticated LUA calls leading to command execution. Reported but unvetted: a public PoC. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Teltonika security centre CVE-2026-82104 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-82104"
+    },
+    {
+      "title": "GitHub Christbowel/CVE-2026-82104-POC (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Christbowel/CVE-2026-82104-POC"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-82104 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-82104"
+    }
+  ],
+  "alertIds": [
+    "c9d2aa58a438"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

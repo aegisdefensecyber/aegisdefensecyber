@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "August 2026 repository for Chrome on Android Dawn flaw CVE-2026-76036 (fixed in 151.0.7922.169) newly flagged - Threat Intelligence Update",
+  "headline": "AEGIS flagged a GitHub repository, last updated 2026-08-21, for Chrome on Android buffer overflow CVE-2026-76036 in Dawn (WebGPU), which allowed sandbox escape via a crafted page and was fixed in Chrome 151.0.7922.169 per the CVE record. No exploitation or KEV listing is reported.",
+  "summary": "Per the Chrome CNA text, CVE-2026-76036 is a buffer overflow in Dawn in Google Chrome on Android prior to 151.0.7922.169 that let a remote attacker execute code outside the sandbox via a crafted HTML page (Chromium severity Critical, CVSS 3.1 9.6, user interaction required). Google's August 2026 stable channel release is the vendor reference. The repository Hunt-Benito/rendering-code-outside-the-sandbox-cve-2026-76036-dawn-webgpu-buffer-overflow-in-chrome-on-android has no description and was not opened; it predates the alert by four months. Android devices with auto-updating Chrome are long past the fixed version.",
+  "changes": [
+    "2026-12-25 00:12 UTC: AEGIS public-exploit event for CVE-2026-76036 from a GitHub repository updated 2026-08-21 (AEGIS record lastModified 2026-10-22)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-76036, CVSS 3.1 9.6 AV:N/PR:N/UI:R/S:C (NVD in AEGIS record, lastModified 2026-10-22); Chromium severity Critical; CWE-122."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, user must visit a crafted page (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Code execution outside the Chrome sandbox on Android (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Unvetted GitHub repository with no description (August 2026); content unknown."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-24: 0.0081 (58.9th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Chrome on Android 151.0.7922.169 (CVE record). Priority: routine; verify managed Android fleets are current."
+    ]
+  ],
+  "affected": [
+    [
+      "Chrome on Android below 151.0.7922.169 on managed or BYOD devices",
+      "Device compromise from a malicious web page (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm via MDM that Chrome on Android is at 151.0.7922.169 or later; remove devices that cannot update.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Chrome release note not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "Fix released in August 2026."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reports; repository content unknown."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. The repository was not read, so whether it holds working code is unknown.",
+  "judgment": "Confirmed from the CVE record: Chrome on Android below 151.0.7922.169 is affected and fixed in that version. Not confirmed: any working exploit; the repository is undescribed and four months old. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Google Chrome Releases: Stable Channel Update for Desktop, August 2026 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://chromereleases.googleblog.com/2026/08/stable-channel-update-for-desktop_0826575033.html"
+    },
+    {
+      "title": "Debian security tracker CVE-2026-76036 (AEGIS advisory feed; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-76036"
+    },
+    {
+      "title": "GitHub Hunt-Benito repository for CVE-2026-76036 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Hunt-Benito/rendering-code-outside-the-sandbox-cve-2026-76036-dawn-webgpu-buffer-overflow-in-chrome-on-android"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-76036 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-76036"
+    }
+  ],
+  "alertIds": [
+    "410159462e34"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:15Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

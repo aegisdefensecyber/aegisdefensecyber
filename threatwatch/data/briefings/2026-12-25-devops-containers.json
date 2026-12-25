@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "ELEVATED",
+  "title": "Argo CD CVE-2026-159580 secret exfiltration (CVSS 9.0) disclosed with same-day public PoC - Threat Intelligence Update",
+  "headline": "Argo CD 2.8.0 before 2.10.0 does not enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators, letting non-admin users who manage ApplicationSets leak argocd-secret and mint admin tokens (CVE-2026-159580, CVSS 4.0 9.0, published 2026-12-24). A GitHub repository claiming a PoC and exploit appeared on 2026-12-25. No exploitation or KEV listing is reported.",
+  "summary": "VulnCheck, as CNA, published CVE-2026-159580 on 2026-12-24. Per the CNA text, users who can manage ApplicationSets can point pull request generators at attacker-controlled hosts with a tokenRef and receive secrets, including argocd-secret, then mint admin tokens. The affected range is 2.8.0 before 2.10.0, so current supported Argo CD lines are outside it; organisations still on 2.8 or 2.9 are exposed. The repository googlesky/CVE-2026-159580 (updated 2026-12-25) describes a lab, PoC and exploit; it is unvetted and was not opened. No EPSS score is available yet.",
+  "changes": [
+    "2026-12-24 21:18 UTC: CVE-2026-159580 published (VulnCheck CNA; AEGIS record lastModified 2026-12-24).",
+    "2026-12-25 12:06 UTC: AEGIS public-exploit event from GitHub repository googlesky/CVE-2026-159580 (described as lab, PoC and exploit)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-159580, CVSS 4.0 9.0 AV:N/AC:H/AT:P/PR:L/UI:N (VulnCheck CNA, AEGIS record lastModified 2026-12-24); CWE-863."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires an authenticated non-admin user able to manage ApplicationSets (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Leak of Argo CD secrets including argocd-secret and minting of admin tokens, leading to control of Argo CD and the clusters it deploys to (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes, unvetted GitHub repository claiming PoC and exploit (2026-12-25)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "No AEGIS EPSS score yet (CVE published 2026-12-24)."
+    ],
+    [
+      "Patch availability / priority",
+      "CNA text says affected from 2.8.0 before 2.10.0, implying 2.10.0 and later are not affected; the GitHub advisory GHSA-8f76-vwjj-hxgq was not read, so patched releases on the 2.8 and 2.9 lines are not stated by the vendor in sources available to this run. Priority: elevated where 2.8 or 2.9 is still running."
+    ]
+  ],
+  "affected": [
+    [
+      "Argo CD 2.8.x and 2.9.x installations using ApplicationSets with delegated (non-admin) management",
+      "Theft of Argo CD secrets and admin takeover of the GitOps control plane (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Inventory Argo CD versions; upgrade any 2.8.x or 2.9.x instance to a supported release (2.10.0 or later is outside the CNA's affected range).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Until upgraded, restrict who can create or edit ApplicationSets and review pull request generators that use tokenRef against Bitbucket Cloud or Azure DevOps.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "If exposure is suspected, rotate argocd-secret and SCM tokens referenced by ApplicationSets.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-8f76-vwjj-hxgq not read by this run (fetch not permitted)."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-24."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Unvetted public PoC only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists and PoC metadata in AEGIS CVE records and AEGIS KEV/EPSS data; web search returned result titles only, used solely to show that reporting exists. The PoC repository and the GitHub advisory were not read, so patched versions and the exploit's quality are unverified.",
+  "judgment": "Confirmed from CNA text: Argo CD 2.8.0 before 2.10.0 lets ApplicationSet managers exfiltrate secrets and mint admin tokens. Reported but unvetted: a public PoC and exploit. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Argo CD GHSA-8f76-vwjj-hxgq (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-8f76-vwjj-hxgq"
+    },
+    {
+      "title": "VulnCheck advisory: Argo CD secret exfiltration via ApplicationSet pull request generator (cited in AEGIS record; not opened)",
+      "url": "https://www.vulncheck.com/advisories/argo-cd-2.8.0-before-2.10.0-secret-exfiltration-via-applicationset-pull-request-generator"
+    },
+    {
+      "title": "Argo CD fix commit 43fe01a (cited in AEGIS record; not opened)",
+      "url": "https://github.com/argoproj/argo-cd/commit/43fe01a113c35db31c3110c03d5f3be344a43ecb"
+    },
+    {
+      "title": "GitHub googlesky/CVE-2026-159580 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/googlesky/CVE-2026-159580"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-159580 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-159580"
+    }
+  ],
+  "alertIds": [
+    "cc2cbc073f06"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-25T12:50:14Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
