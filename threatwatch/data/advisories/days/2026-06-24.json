@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-24",
-  "count": 387,
+  "count": 388,
   "items": [
     {
       "id": "ALSA-2026:28999",
@@ -777,7 +777,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: batman-adv: fix fragment reassembly length accounting batman-adv keeps a running payload length for queued fragments and uses it to validate a fragment…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:01Z",
+      "updated": "2026-12-21T03:47:27Z",
       "cves": [
         "CVE-2026-52914"
       ],
@@ -813,7 +813,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: sctp: purge outqueue on stale COOKIE-ECHO handling sctp_stream_update() is only invoked when the association is moved into COOKIE_WAIT during associati…",
       "url": "https://ubuntu.com/security/notices/USN-8629-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:03Z",
+      "updated": "2026-12-21T03:47:30Z",
       "cves": [
         "CVE-2026-52924"
       ],
@@ -885,7 +885,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: batman-adv: tp_meter: avoid use of uninit sender vars batadv_tp_recv_ack() and batadv_tp_stop() are only valid for tp_vars in the BATADV_TP_SENDER role…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:05Z",
+      "updated": "2026-12-21T03:47:32Z",
       "cves": [
         "CVE-2026-52931"
       ],
@@ -921,7 +921,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: xfrm: ipcomp: Free destination pages on acomp errors Move the out_free_req label up by a couple of lines so that the allocated dst SG list gets freed o…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:05Z",
+      "updated": "2026-12-21T03:47:32Z",
       "cves": [
         "CVE-2026-52932"
       ],
@@ -1029,7 +1029,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix NULL pointer dereference in bpf_sk_storage_clone and diag paths bpf_selem_unlink_nofail() sets SDATA(selem)->smap to NULL before removing the …",
       "url": "https://ubuntu.com/security/notices/USN-8726-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:06Z",
+      "updated": "2026-12-21T03:47:34Z",
       "cves": [
         "CVE-2026-52938"
       ],
@@ -1065,7 +1065,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: tun: zero the whole vnet header in tun_put_user() tun_put_user() declares an on-stack struct virtio_net_hdr_v1_hash_tunnel without zeroing it. For a no…",
       "url": "https://ubuntu.com/security/notices/USN-8726-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:07Z",
+      "updated": "2026-12-21T03:47:34Z",
       "cves": [
         "CVE-2026-52940"
       ],
@@ -1101,7 +1101,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net/smc: avoid NULL deref of conn->lnk in smc_msg_event tracepoint The smc_msg_event tracepoint class, shared by smc_tx_sendmsg and smc_rx_recvmsg, unc…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-11-24T10:28:07Z",
+      "updated": "2026-12-21T03:47:34Z",
       "cves": [
         "CVE-2026-52941"
       ],
@@ -4636,6 +4636,37 @@
       "seen": "2026-12-17"
     },
     {
+      "id": "UBUNTU-CVE-2026-8926",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When asking curl to use a `.netrc` file to find credentials and at the same time specifying a URL with a username (without a password), like `https://user@example.com/`, curl could wrongly get and use the password for *…",
+      "url": "https://ubuntu.com/security/notices/USN-8487-1",
+      "released": "2026-06-24T14:00:00Z",
+      "updated": "2026-12-18T09:13:22Z",
+      "cves": [
+        "CVE-2026-8926"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: curl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in curl 7.35.0-1ubuntu2.20+esm26",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.47.0-1ubuntu2.19+esm23",
+          "u": null
+        },
+        {
+          "t": "Fixed in curl 7.58.0-2ubuntu3.24+esm16",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-26"
+    },
+    {
       "id": "UBUNTU-CVE-2026-8927",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -4673,7 +4704,7 @@
       "title": "libcurl would reuse a previously created connection even when some mTLS config related option had been changed that should have prohibited reuse. libcurl keeps previously used connections in a connection pool for subseq…",
       "url": "https://ubuntu.com/security/notices/USN-8670-1",
       "released": "2026-06-24T14:00:00Z",
-      "updated": "2026-11-24T10:20:45Z",
+      "updated": "2026-12-18T09:13:22Z",
       "cves": [
         "CVE-2026-8932"
       ],
@@ -6155,7 +6186,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/ttm: Fix ttm_bo_shrink() infinite LRU walk on backup failure Apply the same fix as b2ed01e7ad (\"drm/ttm: Fix ttm_bo_swapout() infinite LRU walk on …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:09Z",
+      "updated": "2026-12-21T03:47:36Z",
       "cves": [
         "CVE-2026-52949"
       ],
@@ -6191,7 +6222,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/xe/dma-buf: fix UAF with retry loop Retry doesn't work here, since bo will be freed on error, leading to UAF. However, now that we do the alloc & i…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:09Z",
+      "updated": "2026-12-21T03:47:36Z",
       "cves": [
         "CVE-2026-52950"
       ],
@@ -6227,7 +6258,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/xe/dma-buf: handle empty bo and UAF races There look to be some nasty races here when triggering the invalidate_mappings hook: 1) We do xe_bo_alloc…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:09Z",
+      "updated": "2026-12-21T03:47:36Z",
       "cves": [
         "CVE-2026-52951"
       ],
@@ -6263,7 +6294,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: iommu: Fix WARN_ON in __iommu_group_set_domain_nofail() due to reset In __iommu_group_set_domain_internal(), concurrent domain attachments are rejected…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:09Z",
+      "updated": "2026-12-21T03:47:36Z",
       "cves": [
         "CVE-2026-52952"
       ],
@@ -6299,7 +6330,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: libceph: Fix potential out-of-bounds access in crush_decode() A message of type CEPH_MSG_OSD_MAP containing a crush map with at least one bucket has tw…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:10Z",
+      "updated": "2026-12-21T03:47:37Z",
       "cves": [
         "CVE-2026-52955"
       ],
@@ -6335,7 +6366,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: libceph: Fix potential out-of-bounds access in osdmap_decode() When decoding osd_state and osd_weight from an incoming osdmap in osdmap_decode(), both …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:11Z",
+      "updated": "2026-12-21T03:47:38Z",
       "cves": [
         "CVE-2026-52958"
       ],
@@ -6371,7 +6402,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: virt: sev-guest: Do not use host-controlled page order in cleanup path When issuing an extended guest request (SVM_VMGEXIT_EXT_GUEST_REQUEST), get_ext_…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:11Z",
+      "updated": "2026-12-21T03:47:38Z",
       "cves": [
         "CVE-2026-52959"
       ],
@@ -6407,7 +6438,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ceph: put folios not suitable for writeback The batch holds references to the folios (see `filemap_get_folios`, `folio_batch_release`), so we need to `…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:11Z",
+      "updated": "2026-12-21T03:47:38Z",
       "cves": [
         "CVE-2026-52960"
       ],
@@ -6443,7 +6474,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ceph: fix BUG_ON in __ceph_build_xattrs_blob() due to stale blob size The generic/642 test-case can reproduce the kernel crash: [40243.605254] --------…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:11Z",
+      "updated": "2026-12-21T03:47:38Z",
       "cves": [
         "CVE-2026-52961"
       ],
@@ -6479,7 +6510,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ALSA: usb-audio: Bound MIDI 2.0 endpoint descriptor scans The USB MIDI 2.0 endpoint parser has the same descriptor walking pattern as the legacy MIDI p…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:12Z",
+      "updated": "2026-12-21T03:47:39Z",
       "cves": [
         "CVE-2026-52964"
       ],
@@ -6515,7 +6546,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/ttm: Fix ttm_bo_swapout() infinite LRU walk on swapout failure When ttm_tt_swapout() fails, the current code calls ttm_resource_add_bulk_move() fol…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:12Z",
+      "updated": "2026-12-21T03:47:39Z",
       "cves": [
         "CVE-2026-52965"
       ],
@@ -6572,7 +6603,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: KVM: Reject wrapped offset in kvm_reset_dirty_gfn() kvm_reset_dirty_gfn() guards the gfn range with if (!memslot || (offset + __fls(mask)) >= memslot->…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:13Z",
+      "updated": "2026-12-21T03:47:40Z",
       "cves": [
         "CVE-2026-52969"
       ],
@@ -6608,7 +6639,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: ena: PHC: Fix potential use-after-free in get_timestamp Move the phc->active check and resp pointer assignment to after acquiring the spinlock. Pr…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:13Z",
+      "updated": "2026-12-21T03:47:40Z",
       "cves": [
         "CVE-2026-52971"
       ],
@@ -6644,7 +6675,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: futex: Drop CLONE_THREAD requirement for private default hash alloc Currently need_futex_hash_allocate_default() depends on strict pthread semantics, a…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:14Z",
+      "updated": "2026-12-21T03:47:41Z",
       "cves": [
         "CVE-2026-52973"
       ],
@@ -6680,7 +6711,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: tls: fix strparser anchor skb leak on offload RX setup failure When tls_set_device_offload_rx() fails at tls_dev_add(), the error path calls tls_s…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:14Z",
+      "updated": "2026-12-21T03:47:41Z",
       "cves": [
         "CVE-2026-52974"
       ],
@@ -6716,7 +6747,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/xe: Fix error cleanup in xe_exec_queue_create_ioctl() Two error handling issues exist in xe_exec_queue_create_ioctl(): 1. When xe_hw_engine_group_a…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:15Z",
+      "updated": "2026-12-21T03:47:41Z",
       "cves": [
         "CVE-2026-52976"
       ],
@@ -6752,7 +6783,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: futex: Prevent lockup in requeue-PI during signal/ timeout wakeup During wait-requeue-pi (task A) and requeue-PI (task B) the following race can happen…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:15Z",
+      "updated": "2026-12-21T03:47:42Z",
       "cves": [
         "CVE-2026-52977"
       ],
@@ -6788,7 +6819,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: psp: require admin permission for dev-set and key-rotate The dev-set and key-rotate netlink operations modify shared device state (PSP version con…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:15Z",
+      "updated": "2026-12-21T03:47:42Z",
       "cves": [
         "CVE-2026-52978"
       ],
@@ -6824,7 +6855,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: psp: check for device unregister when creating assoc psp_assoc_device_get_locked() obtains a psp_dev reference via psp_dev_get_for_sock() (which u…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:15Z",
+      "updated": "2026-12-21T03:47:42Z",
       "cves": [
         "CVE-2026-52979"
       ],
@@ -6860,7 +6891,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: sched/fair: Clear rel_deadline when initializing forked entities A yield-triggered crash can happen when a newly forked sched_entity enters the fair cl…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:15Z",
+      "updated": "2026-12-21T03:47:42Z",
       "cves": [
         "CVE-2026-52980"
       ],
@@ -6896,7 +6927,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: usb: rtl8150: fix use-after-free in rtl8150_start_xmit() syzbot reported a KASAN slab-use-after-free read in rtl8150_start_xmit() when accessing s…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:16Z",
+      "updated": "2026-12-21T03:47:43Z",
       "cves": [
         "CVE-2026-52982"
       ],
@@ -6932,7 +6963,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: airoha: fix BQL imbalance in TX path Fix a possible BQL imbalance in airoha_dev_xmit(), where inflight packets are accounted only for the AIROHA_N…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:16Z",
+      "updated": "2026-12-21T03:47:43Z",
       "cves": [
         "CVE-2026-52983"
       ],
@@ -6968,7 +6999,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nf_conntrack_sip: don't use simple_strtoul Replace unsafe port parsing in epaddr_len(), ct_sip_parse_header_uri(), and ct_sip_parse_request(…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:17Z",
+      "updated": "2026-12-21T03:47:44Z",
       "cves": [
         "CVE-2026-52986"
       ],
@@ -7004,7 +7035,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: avoid double drm_exec_fini() in userq validate When new_addition is true, amdgpu_userq_vm_validate() calls drm_exec_fini(&exec) before iter…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:17Z",
+      "updated": "2026-12-21T03:47:44Z",
       "cves": [
         "CVE-2026-52987"
       ],
@@ -7076,7 +7107,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: nvmet-tcp: propagate nvmet_tcp_build_pdu_iovec() errors to its callers Currently, when nvmet_tcp_build_pdu_iovec() detects an out-of-bounds PDU length …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:17Z",
+      "updated": "2026-12-21T03:47:45Z",
       "cves": [
         "CVE-2026-52989"
       ],
@@ -7112,7 +7143,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: fs/adfs: validate nzones in adfs_validate_bblk() Reject ADFS disc records with a zero zone count during boot block validation, before the disc record i…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:18Z",
+      "updated": "2026-12-21T03:47:45Z",
       "cves": [
         "CVE-2026-52992"
       ],
@@ -7148,7 +7179,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: tipc: fix double-free in tipc_buf_append() tipc_msg_validate() can potentially reallocate the skb it is validating, freeing the old one. In tipc_buf_ap…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:18Z",
+      "updated": "2026-12-21T03:47:46Z",
       "cves": [
         "CVE-2026-52993"
       ],
@@ -7184,7 +7215,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix durable fd leak on ClientGUID mismatch in durable v2 open ksmbd_lookup_fd_cguid() returns a ksmbd_file with its refcount incremented via ksm…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:19Z",
+      "updated": "2026-12-21T03:47:46Z",
       "cves": [
         "CVE-2026-52996"
       ],
@@ -7220,7 +7251,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net/sched: sch_dualpi2: drain both C-queue and L-queue in dualpi2_change() Fix dualpi2_change() to correctly enforce updated limit and memlimit values …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:19Z",
+      "updated": "2026-12-21T03:47:46Z",
       "cves": [
         "CVE-2026-52997"
       ],
@@ -7256,7 +7287,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nfnetlink_osf: fix out-of-bounds read on option matching In nf_osf_match(), the nf_osf_hdr_ctx structure is initialized once and passed by r…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:19Z",
+      "updated": "2026-12-21T03:47:47Z",
       "cves": [
         "CVE-2026-52999"
       ],
@@ -7292,7 +7323,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: conntrack: remove sprintf usage Replace it with scnprintf, the buffer sizes are expected to be large enough to hold the result, no need for …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:20Z",
+      "updated": "2026-12-21T03:47:48Z",
       "cves": [
         "CVE-2026-53002"
       ],
@@ -7328,7 +7359,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ipv6: fix possible UAF in icmpv6_rcv() Caching saddr and daddr before pskb_pull() is problematic since skb->head can change. Remove these temporary var…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:21Z",
+      "updated": "2026-12-21T03:47:49Z",
       "cves": [
         "CVE-2026-53006"
       ],
@@ -7364,7 +7395,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ice: fix potential NULL pointer deref in error path of ice_set_ringparam() ice_set_ringparam nullifies tstamp_ring of temporary tx_rings, without clear…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:21Z",
+      "updated": "2026-12-21T03:47:49Z",
       "cves": [
         "CVE-2026-53007"
       ],
@@ -7400,7 +7431,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ice: fix race condition in TX timestamp ring cleanup Fix a race condition between ice_free_tx_tstamp_ring() and ice_tx_map() that can cause a NULL poin…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:21Z",
+      "updated": "2026-12-21T03:47:49Z",
       "cves": [
         "CVE-2026-53008"
       ],
@@ -7436,7 +7467,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix use-after-free in smb2_open during durable reconnect In smb2_open, the call to ksmbd_put_durable_fd(fp) drops the reference to the durable f…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:22Z",
+      "updated": "2026-12-21T03:47:49Z",
       "cves": [
         "CVE-2026-53010"
       ],
@@ -7472,7 +7503,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: macvlan: fix macvlan_get_size() not reserving space for IFLA_MACVLAN_BC_CUTOFF macvlan_get_size() does not account for IFLA_MACVLAN_BC_CUTOFF, but macv…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:22Z",
+      "updated": "2026-12-21T03:47:50Z",
       "cves": [
         "CVE-2026-53013"
       ],
@@ -7508,7 +7539,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net/sched: act_mirred: fix wrong device for mac_header_xmit check in tcf_blockcast_redir In tcf_blockcast_redir(), when iterating block ports to redire…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:23Z",
+      "updated": "2026-12-21T03:47:50Z",
       "cves": [
         "CVE-2026-53014"
       ],
@@ -7544,7 +7575,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: clk: spacemit: ccu_mix: fix inverted condition in ccu_mix_trigger_fc() Fix inverted condition that skips frequency change trigger, causing kernel panic…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:24Z",
+      "updated": "2026-12-21T03:47:52Z",
       "cves": [
         "CVE-2026-53019"
       ],
@@ -7580,7 +7611,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: um: Fix potential race condition in TLB sync During the TLB sync, we need to traverse and modify the page table, so we should hold the page table lock.…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:24Z",
+      "updated": "2026-12-21T03:47:52Z",
       "cves": [
         "CVE-2026-53020"
       ],
@@ -7616,7 +7647,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: platform/x86: dell-wmi-sysman: bound enumeration string aggregation populate_enum_data() aggregates firmware-provided value-modifier and possible-value…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:24Z",
+      "updated": "2026-12-21T03:47:52Z",
       "cves": [
         "CVE-2026-53022"
       ],
@@ -7652,7 +7683,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: fs/ntfs3: terminate the cached volume label after UTF-8 conversion ntfs_fill_super() loads the on-disk volume label with utf16s_to_utf8s() and stores t…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:25Z",
+      "updated": "2026-12-21T03:47:52Z",
       "cves": [
         "CVE-2026-53023"
       ],
@@ -7688,7 +7719,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: NFSD: fix nfs4_file access extra count in nfsd4_add_rdaccess_to_wrdeleg In nfsd4_add_rdaccess_to_wrdeleg, if fp->fi_fds[O_RDONLY] is already set by ano…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:25Z",
+      "updated": "2026-12-21T03:47:53Z",
       "cves": [
         "CVE-2026-53026"
       ],
@@ -7760,7 +7791,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: usb: typec: Fix error pointer dereference The variable tps->partner is checked for an error pointer and then if it is, it sends an error message but do…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:26Z",
+      "updated": "2026-12-21T03:47:54Z",
       "cves": [
         "CVE-2026-53028"
       ],
@@ -7796,7 +7827,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: fs/ntfs3: prevent uninitialized lcn caused by zero len syzbot reported a uninit-value in ntfs_iomap_begin [1]. Since runs was not touched yet, run_look…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:26Z",
+      "updated": "2026-12-21T03:47:54Z",
       "cves": [
         "CVE-2026-53029"
       ],
@@ -7832,7 +7863,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: i3c: master: renesas: Fix memory leak in renesas_i3c_i3c_xfers() The xfer structure allocated by renesas_i3c_alloc_xfer() was never freed in the renesa…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:26Z",
+      "updated": "2026-12-21T03:47:54Z",
       "cves": [
         "CVE-2026-53030"
       ],
@@ -7868,7 +7899,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Validate node_id in arena_alloc_pages() arena_alloc_pages() accepts a plain int node_id and forwards it through the entire allocation chain withou…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:26Z",
+      "updated": "2026-12-21T03:47:54Z",
       "cves": [
         "CVE-2026-53031"
       ],
@@ -7904,7 +7935,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix NULL deref in map_kptr_match_type for scalar regs Commit ab6c637ad027 (\"bpf: Fix a bpf_kptr_xchg() issue with local kptr\") refactored map_kptr…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:26Z",
+      "updated": "2026-12-21T03:47:54Z",
       "cves": [
         "CVE-2026-53032"
       ],
@@ -7940,7 +7971,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ima_fs: Correctly create securityfs files for unsupported hash algos ima_tpm_chip->allocated_banks[i].crypto_id is initialized to HASH_ALGO__LAST if th…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:28Z",
+      "updated": "2026-12-21T03:47:56Z",
       "cves": [
         "CVE-2026-53038"
       ],
@@ -7976,7 +8007,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: fwctl: Fix class init ordering to avoid NULL pointer dereference on device removal CXL is linked before fwctl in drivers/Makefile. Both use `module_ini…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:29Z",
+      "updated": "2026-12-21T03:47:57Z",
       "cves": [
         "CVE-2026-53042"
       ],
@@ -8012,7 +8043,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ocfs2/dlm: validate qr_numregions in dlm_match_regions() Patch series \"ocfs2/dlm: fix two bugs in dlm_match_regions()\". In dlm_match_regions(), the qr_…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:29Z",
+      "updated": "2026-12-21T03:47:57Z",
       "cves": [
         "CVE-2026-53043"
       ],
@@ -8048,7 +8079,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: soc/tegra: cbb: Fix incorrect ARRAY_SIZE in fabric lookup tables Fix incorrect ARRAY_SIZE usage in fabric lookup tables which could cause out-of-bounds…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:29Z",
+      "updated": "2026-12-21T03:47:57Z",
       "cves": [
         "CVE-2026-53044"
       ],
@@ -8084,7 +8115,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: memory: tegra124-emc: Fix dll_change check The code checking whether the specified memory timing enables DLL in the EMRS register was reversed. DLL is …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:29Z",
+      "updated": "2026-12-21T03:47:57Z",
       "cves": [
         "CVE-2026-53045"
       ],
@@ -8120,7 +8151,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix use-after-free from async crypto on Qualcomm crypto engine ksmbd_crypt_message() sets a NULL completion callback on AEAD requests and does n…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:29Z",
+      "updated": "2026-12-21T03:47:58Z",
       "cves": [
         "CVE-2026-53046"
       ],
@@ -8156,7 +8187,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: gfs2: prevent NULL pointer dereference during unmount When flushing out outstanding glock work during an unmount, gfs2_log_flush() can be called when s…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:30Z",
+      "updated": "2026-12-21T03:47:58Z",
       "cves": [
         "CVE-2026-53048"
       ],
@@ -8192,7 +8223,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: gfs2: add some missing log locking Function gfs2_logd() calls the log flushing functions gfs2_ail1_start(), gfs2_ail1_wait(), and gfs2_ail1_empty() wit…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:30Z",
+      "updated": "2026-12-21T03:47:58Z",
       "cves": [
         "CVE-2026-53049"
       ],
@@ -8228,7 +8259,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: PCI: tegra194: Fix CBB timeout caused by DBI access before core power-on When PERST# is deasserted twice (assert -> deassert -> assert -> deassert), a …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:31Z",
+      "updated": "2026-12-21T03:47:59Z",
       "cves": [
         "CVE-2026-53051"
       ],
@@ -8264,7 +8295,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ASoC: qcom: qdsp6: topology: check widget type before accessing data Check widget type before accessing the private data, as this could a virtual widge…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:31Z",
+      "updated": "2026-12-21T03:47:59Z",
       "cves": [
         "CVE-2026-53052"
       ],
@@ -8300,7 +8331,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/msm: Fix VM_BIND UNMAP locking Wrong argument meant that the objs involved in UNMAP ops were not always getting locked. Since _NO_SHARE objs share …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:31Z",
+      "updated": "2026-12-21T03:47:59Z",
       "cves": [
         "CVE-2026-53054"
       ],
@@ -8336,7 +8367,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: crypto: hisilicon/sec2 - prevent req used-after-free for sec During packet transmission, if the system is under heavy load, the hardware might complete…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:31Z",
+      "updated": "2026-12-21T03:48:00Z",
       "cves": [
         "CVE-2026-53055"
       ],
@@ -8372,7 +8403,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: iommu/riscv: Add IOTINVAL after updating DDT/PDT entries Add riscv_iommu_iodir_iotinval() to perform required TLB and context cache invalidations after…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:32Z",
+      "updated": "2026-12-21T03:48:00Z",
       "cves": [
         "CVE-2026-53057"
       ],
@@ -8408,7 +8439,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/bridge: cadence: cdns-mhdp8546-core: Set the mhdp connector earlier in atomic_enable() In case if we get errors in cdns_mhdp_link_up() or cdns_mhdp…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:32Z",
+      "updated": "2026-12-21T03:48:00Z",
       "cves": [
         "CVE-2026-53058"
       ],
@@ -8444,7 +8475,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: PCI: endpoint: pci-ep-msi: Fix error unwind and prevent double alloc pci_epf_alloc_doorbell() stores the allocated doorbell message array in epf->db_ms…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:34Z",
+      "updated": "2026-12-21T03:48:03Z",
       "cves": [
         "CVE-2026-53067"
       ],
@@ -8480,7 +8511,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net, bpf: fix null-ptr-deref in xdp_master_redirect() for down master syzkaller reported a kernel panic in bond_rr_gen_slave_id() reached via xdp_maste…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:35Z",
+      "updated": "2026-12-21T03:48:03Z",
       "cves": [
         "CVE-2026-53069"
       ],
@@ -8516,7 +8547,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: l2cap: Add missing chan lock in l2cap_ecred_reconf_rsp l2cap_ecred_reconf_rsp() calls l2cap_chan_del() without holding l2cap_chan_lock(). Ev…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:35Z",
+      "updated": "2026-12-21T03:48:04Z",
       "cves": [
         "CVE-2026-53071"
       ],
@@ -8552,7 +8583,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: hci_ldisc: Clear HCI_UART_PROTO_INIT on error When hci_register_dev() fails in hci_uart_register_dev() HCI_UART_PROTO_INIT is not cleared be…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:36Z",
+      "updated": "2026-12-21T03:48:04Z",
       "cves": [
         "CVE-2026-53073"
       ],
@@ -8588,7 +8619,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: reject short IPv4/IPv6 inputs in bpf_prog_test_run_skb bpf_prog_test_run_skb() calls eth_type_trans() first and then uses skb->protocol to initial…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:36Z",
+      "updated": "2026-12-21T03:48:04Z",
       "cves": [
         "CVE-2026-53074"
       ],
@@ -8624,7 +8655,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net_sched: fix skb memory leak in deferred qdisc drops When the network stack cleans up the deferred list via qdisc_run_end(), it operates on the root …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:37Z",
+      "updated": "2026-12-21T03:48:06Z",
       "cves": [
         "CVE-2026-53079"
       ],
@@ -8660,7 +8691,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Enforce regsafe base id consistency for BPF_ADD_CONST scalars When regsafe() compares two scalar registers that both carry BPF_ADD_CONST, check_sc…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:38Z",
+      "updated": "2026-12-21T03:48:06Z",
       "cves": [
         "CVE-2026-53081"
       ],
@@ -8696,7 +8727,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: return VMA snapshot from task_vma iterator Holding the per-VMA lock across the BPF program body creates a lock ordering problem when helpers acqui…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:38Z",
+      "updated": "2026-12-21T03:48:07Z",
       "cves": [
         "CVE-2026-53084"
       ],
@@ -8732,7 +8763,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: fix mm lifecycle in open-coded task_vma iterator The open-coded task_vma iterator reads task->mm locklessly and acquires mmap_read_trylock() but n…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:38Z",
+      "updated": "2026-12-21T03:48:07Z",
       "cves": [
         "CVE-2026-53085"
       ],
@@ -8768,7 +8799,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: bcmgenet: fix leaking free_bds While reclaiming the tx queue we fast forward the write pointer to drop any data in flight. These dropped frames ar…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:39Z",
+      "updated": "2026-12-21T03:48:07Z",
       "cves": [
         "CVE-2026-53087"
       ],
@@ -8804,7 +8835,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: bcmgenet: fix off-by-one in bcmgenet_put_txcb The write_ptr points to the next open tx_cb. We want to return the tx_cb that gets rewinded, so we m…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:39Z",
+      "updated": "2026-12-21T03:48:08Z",
       "cves": [
         "CVE-2026-53088"
       ],
@@ -8876,7 +8907,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix linked reg delta tracking when src_reg == dst_reg Consider the case of rX += rX where src_reg and dst_reg are pointers to the same bpf_reg_sta…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:40Z",
+      "updated": "2026-12-21T03:48:09Z",
       "cves": [
         "CVE-2026-53092"
       ],
@@ -8912,7 +8943,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix stale offload->prog pointer after constant blinding When a dev-bound-only BPF program (BPF_F_XDP_DEV_BOUND_ONLY) undergoes JIT compilation wit…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:40Z",
+      "updated": "2026-12-21T03:48:09Z",
       "cves": [
         "CVE-2026-53094"
       ],
@@ -8948,7 +8979,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix abuse of kprobe_write_ctx via freplace uprobe programs are allowed to modify struct pt_regs. Since the actual program type of uprobe is KPROBE…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:40Z",
+      "updated": "2026-12-21T03:48:09Z",
       "cves": [
         "CVE-2026-53095"
       ],
@@ -8984,7 +9015,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Use RCU-safe iteration in dev_map_redirect_multi() SKB path The DEVMAP_HASH branch in dev_map_redirect_multi() uses hlist_for_each_entry_safe() to…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:41Z",
+      "updated": "2026-12-21T03:48:09Z",
       "cves": [
         "CVE-2026-53096"
       ],
@@ -9020,7 +9051,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: mt76: mt7996: fix use-after-free bugs in mt7996_mac_dump_work() When the mt7996 pci chip is detaching, the mt7996_crash_data is released in mt799…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:41Z",
+      "updated": "2026-12-21T03:48:10Z",
       "cves": [
         "CVE-2026-53097"
       ],
@@ -9056,7 +9087,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: mt76: mt7915: fix use-after-free bugs in mt7915_mac_dump_work() When the mt7915 pci chip is detaching, the mt7915_crash_data is released in mt791…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:41Z",
+      "updated": "2026-12-21T03:48:10Z",
       "cves": [
         "CVE-2026-53098"
       ],
@@ -9092,7 +9123,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Switch CONFIG_CFI_CLANG to CONFIG_CFI This was renamed in commit 23ef9d439769 (\"kcfi: Rename CONFIG_CFI_CLANG to CONFIG_CFI\") as it is now a compi…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:41Z",
+      "updated": "2026-12-21T03:48:10Z",
       "cves": [
         "CVE-2026-53099"
       ],
@@ -9128,7 +9159,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: mt76: fix deadlock in remain-on-channel mt76_remain_on_channel() and mt76_roc_complete() call mt76_set_channel() while already holding dev->mutex…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:42Z",
+      "updated": "2026-12-21T03:48:10Z",
       "cves": [
         "CVE-2026-53100"
       ],
@@ -9164,7 +9195,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: mt76: mt7921: fix potential deadlock in mt7921_roc_abort_sync roc_abort_sync() can deadlock with roc_work(). roc_work() holds dev->mt76.mutex, wh…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:42Z",
+      "updated": "2026-12-21T03:48:10Z",
       "cves": [
         "CVE-2026-53101"
       ],
@@ -9236,7 +9267,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: mt76: mt7925: prevent NULL vif dereference in mt7925_mac_write_txwi Check for a NULL `vif` before accessing `ieee80211_vif_is_mld(vif)` to avoid …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:42Z",
+      "updated": "2026-12-21T03:48:11Z",
       "cves": [
         "CVE-2026-53105"
       ],
@@ -9272,7 +9303,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: s390/bpf: Zero-extend bpf prog return values and kfunc arguments s390x ABI requires callers to zero-extend unsigned arguments and sign-extend signed ar…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:43Z",
+      "updated": "2026-12-21T03:48:12Z",
       "cves": [
         "CVE-2026-53110"
       ],
@@ -9344,7 +9375,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: perf/amd/ibs: Avoid calling perf_allow_kernel() from the IBS NMI handler Calling perf_allow_kernel() from the NMI context is unsafe and could be fatal.…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:44Z",
+      "updated": "2026-12-21T03:48:13Z",
       "cves": [
         "CVE-2026-53114"
       ],
@@ -9380,7 +9411,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: s390/ap: use generic driver_override infrastructure When the AP masks are updated via apmask_store() or aqmask_store(), ap_bus_revise_bindings() is cal…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:45Z",
+      "updated": "2026-12-21T03:48:14Z",
       "cves": [
         "CVE-2026-53116"
       ],
@@ -9416,7 +9447,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: platform/wmi: use generic driver_override infrastructure When a driver is probed through __driver_attach(), the bus' match() callback is called without…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:45Z",
+      "updated": "2026-12-21T03:48:14Z",
       "cves": [
         "CVE-2026-53119"
       ],
@@ -9452,7 +9483,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: amd-pstate: Fix memory leak in amd_pstate_epp_cpu_init() On failure to set the epp, the function amd_pstate_epp_cpu_init() returns with an error code w…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:46Z",
+      "updated": "2026-12-21T03:48:15Z",
       "cves": [
         "CVE-2026-53121"
       ],
@@ -9488,7 +9519,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: md: wake raid456 reshape waiters before suspend During raid456 reshape, direct IO across the reshape position can sleep in raid5_make_request() waiting…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:46Z",
+      "updated": "2026-12-21T03:48:15Z",
       "cves": [
         "CVE-2026-53123"
       ],
@@ -9524,7 +9555,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: ublk: reset per-IO canceled flag on each fetch If a ublk server starts recovering devices but dies before issuing fetch commands for all IOs, cancellat…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:46Z",
+      "updated": "2026-12-21T03:48:15Z",
       "cves": [
         "CVE-2026-53124"
       ],
@@ -9560,7 +9591,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: md: fix array_state=clear sysfs deadlock When \"clear\" is written to array_state, md_attr_store() breaks sysfs active protection so the array can delete…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:46Z",
+      "updated": "2026-12-21T03:48:16Z",
       "cves": [
         "CVE-2026-53125"
       ],
@@ -9596,7 +9627,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: blk-cgroup: fix disk reference leak in blkcg_maybe_throttle_current() Add the missing put_disk() on the error path in blkcg_maybe_throttle_current(). W…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:47Z",
+      "updated": "2026-12-21T03:48:16Z",
       "cves": [
         "CVE-2026-53126"
       ],
@@ -9632,7 +9663,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: block: fix zones_cond memory leak on zone revalidation error paths When blk_revalidate_disk_zones() fails after disk_revalidate_zone_resources() has al…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-11-24T10:28:47Z",
+      "updated": "2026-12-21T03:48:16Z",
       "cves": [
         "CVE-2026-53127"
       ],

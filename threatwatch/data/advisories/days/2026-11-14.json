@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-14",
-  "count": 758,
+  "count": 761,
   "items": [
     {
       "id": "ELA-1888-1",
@@ -263,7 +263,7 @@
       "title": "Vite is a frontend tooling framework for JavaScript. Prior to 8.0.16, 7.3.5, and 6.4.3, the contents of files that are…",
       "url": "https://scout.docker.com/v/DHI-g5i2-k3an-v7tb-aerh",
       "released": "2026-11-14T00:12:42Z",
-      "updated": "2026-12-19T05:17:26Z",
+      "updated": "2026-12-23T03:32:57Z",
       "cves": [
         "CVE-2026-53571"
       ],
@@ -1544,13 +1544,23 @@
       "title": "### Impact",
       "url": "https://scout.docker.com/v/DHI-p7wf-t4jt-7lwx-xe7h",
       "released": "2026-11-14T00:36:35Z",
-      "updated": "2026-12-21T21:59:49Z",
+      "updated": "2026-12-25T01:11:04Z",
       "products": [
         "Docker Hardened Images: directus-12",
         "Docker Hardened Images: homepage",
         "Docker Hardened Images: langfuse-3",
         "Docker Hardened Images: langfuse-4",
         "Docker Hardened Images: supabase-studio"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in homepage 1.13.2-10",
+          "u": null
+        },
+        {
+          "t": "Fixed in homepage 2.6.0-2",
+          "u": null
+        }
       ],
       "seen": "2026-11-28"
     },
@@ -10998,7 +11008,7 @@
       "title": "When a MAX_STREAM_DATA frame named a peer-initiated bidirectional stream that was not open yet…",
       "url": "https://scout.docker.com/v/DHI-e7aw-r4ht-fvzn-4t64",
       "released": "2026-11-14T02:01:31Z",
-      "updated": "2026-12-22T09:50:23Z",
+      "updated": "2026-12-25T01:51:50Z",
       "products": [
         "Docker Hardened Images: build",
         "Docker Hardened Images: build-dev",
@@ -11016,7 +11026,7 @@
       "title": "A client kept the token from a Retry packet without any length limit and put it into the header of every Initial packet…",
       "url": "https://scout.docker.com/v/DHI-hfib-4jwq-35kl-qjdv",
       "released": "2026-11-14T02:01:31Z",
-      "updated": "2026-12-22T09:50:23Z",
+      "updated": "2026-12-25T01:51:50Z",
       "products": [
         "Docker Hardened Images: build-fips",
         "Docker Hardened Images: build-fips-dev",
@@ -11034,7 +11044,7 @@
       "title": "Some targets read one datagram per `recvmsg` call instead of using `recvmmsg`: Apple platforms without the…",
       "url": "https://scout.docker.com/v/DHI-pdms-yg4d-tp6a-jreb",
       "released": "2026-11-14T02:01:31Z",
-      "updated": "2026-12-23T09:54:51Z",
+      "updated": "2026-12-25T01:51:50Z",
       "products": [
         "Docker Hardened Images: build",
         "Docker Hardened Images: build-dev",
@@ -16700,6 +16710,54 @@
         "Ubuntu: libjson-xs-perl"
       ],
       "seen": "2026-12-23"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-129113",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "JSON::XS versions from 4.0_00 before 4.05 for Perl corrupt the incremental buffer length by chopping past its end in incr_skip after a top-level number. The incremental parser scans any run of digits, signs, dots and ex…",
+      "released": "2026-11-14T12:17:00Z",
+      "updated": "2026-12-18T18:04:45Z",
+      "cves": [
+        "CVE-2026-129113"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libjson-xs-perl"
+      ],
+      "seen": "2026-12-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-129114",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "JSON::XS versions from 3.04 before 4.05 for Perl write one byte past a heap buffer when appending a one-byte chunk in incr_parse. The incremental buffer grows to one and a half times the length it must hold, with no roo…",
+      "released": "2026-11-14T12:17:00Z",
+      "updated": "2026-12-18T18:04:45Z",
+      "cves": [
+        "CVE-2026-129114"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libjson-xs-perl"
+      ],
+      "seen": "2026-12-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-129115",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "JSON::XS versions from 3.0 before 4.05 for Perl read freed stack memory when a FREEZE result's serialisation grows the Perl stack under allow_tags in encode_rv. With allow_tags, an object's FREEZE method is called in li…",
+      "released": "2026-11-14T12:17:00Z",
+      "updated": "2026-12-18T18:04:45Z",
+      "cves": [
+        "CVE-2026-129115"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: libjson-xs-perl"
+      ],
+      "seen": "2026-12-26"
     },
     {
       "id": "BREW-snakeviz-CVE-2026-126347",
