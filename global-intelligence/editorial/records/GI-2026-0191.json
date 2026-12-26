@@ -1,0 +1,167 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-26T23:39:22Z",
+  "last_verified": "2026-12-26T23:39:22Z",
+  "last_substantive_update": "2026-12-26T23:39:22Z",
+  "update_history": [
+    {
+      "date": "2026-12-26T23:39:22Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0191",
+  "title": "ScyllaDB says an attacker breached its Scylla Cloud service through an internal build tool, stole stored credentials and took data from clusters of 11 customers",
+  "location": "Global",
+  "regions": [
+    "Global"
+  ],
+  "countries": [
+    "Israel",
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-18",
+  "trend": "Stable",
+  "summary": "Database vendor ScyllaDB disclosed that an attacker broke into its Scylla Cloud managed database platform between 16 and 19 December 2026. The intruder exploited a server-side request forgery flaw in an internet-exposed internal build-monitoring service to obtain a Jenkins administrator token, extracted the credentials stored in Jenkins, and within about 17 hours reached the production control plane and stored database passwords for customer clusters. ScyllaDB says 11 customers were affected and data was exfiltrated from some clusters. The attacker regained access on Saturday 19 December using credentials that had been deleted from Jenkins but not revoked at the services that issued them. The company says the incident is resolved and only Scylla Cloud was affected.",
+  "impact_assessment": "Observed: a managed database provider lost control of build-system secrets and production credentials, giving an attacker read access to customer databases and sessions in customer cloud accounts. Assessment: Scylla Cloud customers should treat database credentials and cross-account cloud roles as compromised and review logs beyond the window ScyllaDB first suggested; the case shows how deleting a secret without revoking it leaves the door open.",
+  "priority_rationale": "HIGH: a supply-chain breach of a cloud database provider with confirmed theft of customer data and a second intrusion after initial containment.",
+  "confirmed_facts": [
+    {
+      "text": "An attacker gained access to ScyllaDB's Scylla Cloud platform between 16 and 19 December 2026.",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "Initial access came through a server-side request forgery flaw in an internet-accessible internal build-monitoring service, which yielded a Jenkins administrator token that was used to extract credentials stored in Jenkins.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "The attacker reached the production control plane about 17 hours after the initial break-in.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "ScyllaDB says 11 customers were affected and that data was exfiltrated from some customer clusters.",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "text": "The attacker regained access on Saturday 19 December using credentials ScyllaDB had deleted from Jenkins but that the issuing services still accepted.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "The attacker accessed credentials and private source code during the intrusion.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "SecurityWeek"
+    },
+    {
+      "text": "The incident was reported to the FBI and the Israeli National Cyber Directorate.",
+      "sources": [
+        3
+      ],
+      "attributed_to": "ScyllaDB, as reported by SC Media citing The Hacker News"
+    },
+    {
+      "text": "The attacker opened sessions in customer AWS accounts through cross-account roles and tampered with test branches and opened a malicious pull request, all stopped or reverted before release.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "NebuSec forensic report, as reported by The Hacker News"
+    },
+    {
+      "text": "The log-review window ScyllaDB asked customers to check closes on 18 December, before the attacker's return on 19 December.",
+      "sources": [
+        1
+      ],
+      "attributed_to": "The Hacker News"
+    },
+    {
+      "text": "No release files were tampered with and only Scylla Cloud was affected.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "ScyllaDB, as reported by SecurityWeek"
+    }
+  ],
+  "unknowns": [
+    "The identity and motive of the attacker",
+    "Which customers were affected and what data was taken"
+  ],
+  "reassessment_triggers": [
+    "Evidence of misuse of stolen customer data or source code",
+    "Disclosures by affected Scylla Cloud customers"
+  ],
+  "monitoring_actions": [
+    "Watch ScyllaDB incident updates and NebuSec follow-ups",
+    "Track claims or leaks of ScyllaDB source code or customer data"
+  ],
+  "sources": [
+    {
+      "publisher": "SecurityWeek",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "published": "2026-12-24",
+      "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "type": "news",
+      "accessed": "2026-12-26",
+      "region": "Global"
+    },
+    {
+      "publisher": "The Hacker News",
+      "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+      "published": "2026-12-23",
+      "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+      "type": "news",
+      "accessed": "2026-12-26",
+      "region": "Global"
+    },
+    {
+      "publisher": "Crypto Briefing",
+      "title": "ScyllaDB attacker returned using deleted Jenkins credentials, NebuSec says",
+      "published": "2026-12-23",
+      "url": "https://cryptobriefing.com/scylladb-attacker-reused-deleted-jenkins-credentials/",
+      "type": "news",
+      "accessed": "2026-12-26",
+      "region": "Global"
+    },
+    {
+      "publisher": "SC Media",
+      "title": "ScyllaDB reports unauthorized access to cloud database service",
+      "published": "2026-12-24",
+      "url": "https://www.scworld.com/brief/scylladb-reports-unauthorized-access-to-cloud-database-service",
+      "type": "news",
+      "accessed": "2026-12-26",
+      "region": "Global",
+      "syndicated_from": "The Hacker News"
+    }
+  ]
+}
