@@ -4,7 +4,7 @@
   "publishedAt": "2026-12-25T11:57:25Z",
   "window": {
     "start": "2026-12-24T23:57:50Z",
-    "end": "2026-12-25T11:57:25Z",
+    "end": "2026-12-25T23:57:48Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
@@ -16,10 +16,12 @@
       "emergency": 0,
       "urgent": 0,
       "criticalHigh": 0,
-      "materialChanges": 0,
+      "materialChanges": 1,
       "kevTotal": 1867
     },
-    "developments": []
+    "developments": [
+      "CVE-2026-125615: EPSS rose from 0.26 to 0.82 (score date 2026-12-25)."
+    ]
   },
   "kevLatest": {
     "date": "2026-12-23",
@@ -81,27 +83,33 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2026-125615",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.26 to 0.82 (score date 2026-12-25)."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "version": "2026.12.23",
       "released": "2026-12-23T17:48:01.4745Z",
-      "fetchedAt": "2026-12-25T11:57:25Z",
+      "fetchedAt": "2026-12-25T23:57:48Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-25T11:57:25Z",
+      "fetchedAt": "2026-12-25T23:57:48Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-25T11:57:25Z",
+      "fetchedAt": "2026-12-25T23:57:48Z",
       "status": "no data",
       "note": "Enrichment can lag publication by days."
     }
@@ -124,8 +132,8 @@
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-25T11:57:25Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-25T23:57:48Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -145,7 +153,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-159159 (pb33f libopenapi-validator)**, a critical authentication bypass flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-159278 (Lookyloo PlaywrightCapture)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2026-159640 (dokploy)**, a critical OS command injection flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-159278 (Lookyloo PlaywrightCapture)** is another important newly highlighted issue; malicious exploitation was not confirmed."
           },
           {
             "type": "table",
@@ -156,7 +164,7 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: pb33f libopenapi-validator, Lookyloo PlaywrightCapture and dokploy"
+                "3: dokploy, Lookyloo PlaywrightCapture and pb33f libopenapi-validator"
               ],
               [
                 "Latest KEV baseline",
@@ -172,17 +180,17 @@
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 170 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 208 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for pb33f libopenapi-validator (CVE-2026-159159); (2) apply the vendor fix for Lookyloo PlaywrightCapture (CVE-2026-159278); (3) apply the vendor fix for dokploy (CVE-2026-159640); (4) close previously reported Vite, Drupal Core, OSGeo GeoServer and OSGeo GeoServer KEV exposure; (5) examine pb33f libopenapi-validator hosts for unauthorized administrative access and configuration changes."
+            "text": "**Top five actions:** (1) Apply the vendor fix for dokploy (CVE-2026-159640); (2) apply the vendor fix for Lookyloo PlaywrightCapture (CVE-2026-159278); (3) apply the vendor fix for pb33f libopenapi-validator (CVE-2026-159159); (4) close previously reported Vite, Drupal Core, OSGeo GeoServer and OSGeo GeoServer KEV exposure; (5) examine dokploy hosts for unexpected file writes and persistence."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **0** need action now, **7** should be reviewed today, **4** had routine vendor security updates and **26** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **0** need action now, **9** should be reviewed today, **2** had routine vendor security updates and **26** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -194,21 +202,39 @@
             ],
             "rows": [
               [
-                "Databases, middleware & analytics",
+                "Confirmed exploitation (CISA KEV)",
                 "Review today",
-                "Public exploit code now available for CVE-2026-155101 (MongoDB Ops Manager)",
+                "Public exploit code now available for CVE-2026-138442 (ServiceNow ServiceNow AI Platform)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "DevOps, containers & artifact repositories",
+                "Review today",
+                "Public exploit code now available for CVE-2026-159580 (argoproj argo-cd) (+19 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Linux distributions",
                 "Review today",
-                "Public exploit code now available for CVE-2026-74727 (Linux Linux) (+11 more)",
+                "Public exploit code now available for CVE-2026-80587 (Linux Linux) (+11 more)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
                 "Mobile, desktop & browsers",
                 "Review today",
-                "Public exploit code now available for CVE-2026-76036 (Google Chrome) (+1 more)",
+                "Public exploit code now available for CVE-2026-76036 (Google Chrome)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Web servers, proxies, libraries & runtimes",
+                "Review today",
+                "Public exploit code now available for CVE-2026-34182 (Openssl Openssl) (+6 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Business applications & SaaS",
+                "Review today",
+                "Public exploit code now available for CVE-2026-138442 (ServiceNow ServiceNow AI Platform)",
                 "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
               ],
               [
@@ -230,39 +256,21 @@
                 "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
               ],
               [
-                "Processors, GPUs & chipsets",
-                "Review today",
-                "Public exploit code now available for CVE-2026-67467 (NVIDIA Dynamo)",
-                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
-              ],
-              [
-                "DevOps, containers & artifact repositories",
-                "Routine vendor updates",
-                "5 new critical CVEs in DevOps, containers & artifact repositories (+19 more)",
-                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
-              ],
-              [
-                "Web servers, proxies, libraries & runtimes",
-                "Routine vendor updates",
-                "2 new critical CVEs in Web servers, proxies, libraries & runtimes (+2 more)",
-                "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
-              ],
-              [
                 "International & coordinated disclosures",
                 "Routine vendor updates",
-                "New advisory: kwetsbaarheden verholpen in IBM Security Verify Access en IBM Verify Identity Access (+13 more)",
+                "New advisory: Multiple Vulnerabilities in Cosminexus (+22 more)",
                 "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
               ],
               [
                 "Servers, workstations & management firmware",
                 "Routine vendor updates",
-                "2 new critical CVEs in Servers, workstations & management firmware",
+                "1 new critical CVE in Servers, workstations & management firmware (+1 more)",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
                 "Other monitored areas (26)",
                 "No significant change",
-                "Campaigns & urgent alerts; Citrix & NetScaler (application delivery, gateway & virtual apps); Cloud platforms; Confirmed exploitation (CISA KEV); Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial automation & engineering; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Self-hosted websites, email & collaboration; Telecom & service-provider equipment; UNIX & BSD",
+                "Campaigns & urgent alerts; Citrix & NetScaler (application delivery, gateway & virtual apps); Cloud platforms; Databases, middleware & analytics; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; Industrial automation & engineering; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Processors, GPUs & chipsets; Self-hosted websites, email & collaboration; Telecom & service-provider equipment; UNIX & BSD",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -281,7 +289,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-159159 - pb33f libopenapi-validator authentication bypass (CVSS 9.3).** libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-159640 - dokploy OS command injection (CVSS 9.4).** Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -292,7 +300,7 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "0.7% probability / 53rd percentile (FIRST EPSS)"
+                "3.1% probability / 88th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
@@ -304,15 +312,15 @@
               ],
               [
                 "Attack precedent",
-                "Its weakness type, CWE-436, has 2 known-exploited CVEs"
+                "Its weakness type, CWE-78 (OS command injection), has 135 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents)"
               ],
               [
                 "Public exploit",
-                "Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified"
+                "Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified"
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation"
               ]
             ]
           },
@@ -322,15 +330,15 @@
           },
           {
             "type": "p",
-            "text": "EPSS: 0.6% probability / 52nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-862 (missing authorization), has 13 known-exploited CVEs (1 used by ransomware). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "EPSS: 0.8% probability / 58th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-862 (missing authorization), has 13 known-exploited CVEs (1 used by ransomware). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           },
           {
             "type": "p",
-            "text": "**CVE-2026-159640 - dokploy OS command injection (CVSS 9.4).** Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; no user interaction required."
+            "text": "**CVE-2026-159159 - pb33f libopenapi-validator authentication bypass (CVSS 9.3).** libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "p",
-            "text": "EPSS: Not verified. CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-78 (OS command injection), has 135 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation."
+            "text": "EPSS: 0.8% probability / 57th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-436, has 2 known-exploited CVEs. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
           }
         ]
       },
@@ -350,7 +358,7 @@
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for pb33f libopenapi-validator (CVE-2026-159159), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for Lookyloo PlaywrightCapture (CVE-2026-159278), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for dokploy (CVE-2026-159640), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs."
+            "text": "**Defensive hunting:** for dokploy (CVE-2026-159640), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for Lookyloo PlaywrightCapture (CVE-2026-159278), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for pb33f libopenapi-validator (CVE-2026-159159), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record."
           }
         ]
       },
@@ -417,7 +425,7 @@
             ],
             "rows": [
               [
-                "pb33f libopenapi-validator operators",
+                "dokploy operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
@@ -425,14 +433,14 @@
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "dokploy operators",
+                "pb33f libopenapi-validator operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed pb33f libopenapi-validator, Lookyloo PlaywrightCapture and dokploy services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed dokploy, Lookyloo PlaywrightCapture and pb33f libopenapi-validator services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -457,7 +465,7 @@
               ],
               [
                 "Urgent",
-                "Vulnerable pb33f libopenapi-validator (CVE-2026-159159)",
+                "Vulnerable dokploy (CVE-2026-159640)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -467,7 +475,7 @@
               ],
               [
                 "Urgent",
-                "Vulnerable dokploy (CVE-2026-159640)",
+                "Vulnerable pb33f libopenapi-validator (CVE-2026-159159)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -548,16 +556,16 @@
     ],
     "references": [
       {
-        "label": "CVE-2026-159159 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159159"
+        "label": "CVE-2026-159640 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159640"
       },
       {
         "label": "CVE-2026-159278 NVD record",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159278"
       },
       {
-        "label": "CVE-2026-159640 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159640"
+        "label": "CVE-2026-159159 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159159"
       },
       {
         "label": "CISA KEV catalog",
@@ -570,11 +578,11 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 25 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-25T12:06:42Z",
+    "generatedAt": "2026-12-26T00:09:58Z",
     "prioritized": [
-      "CVE-2026-159159",
+      "CVE-2026-159640",
       "CVE-2026-159278",
-      "CVE-2026-159640"
+      "CVE-2026-159159"
     ]
   }
 }
