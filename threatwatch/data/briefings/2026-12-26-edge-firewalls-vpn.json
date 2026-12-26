@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "HIGH",
+  "title": "EPSS for Ivanti vTM command injection CVE-2026-142393 jumps to top 4%; pairs with PoC'd auth bypass CVE-2026-141275 - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for Ivanti Virtual Traffic Manager command injection CVE-2026-142393 (admin-authenticated RCE, CVSS 7.2) rose from 0.033 to 0.122 (96.4th percentile) on 2026-12-26. It was disclosed on 2026-12-08 with unauthenticated admin bypass CVE-2026-141275 (CVSS 9.8), which has had a public PoC since 2026-12-13. No exploitation or KEV listing is reported.",
+  "summary": "Per the CNA text, CVE-2026-142393 is OS command injection in Ivanti Virtual Traffic Manager before 22.9R7 that lets a remote attacker with admin privileges run code. On its own it needs admin credentials, but CVE-2026-141275 in the same advisory bypasses administrator authentication without credentials (CVSS 9.8; AEGIS EPSS 0.167, 97.2nd percentile), and an unvetted GitHub PoC for it was listed on 2026-12-13 (covered in the 2026-12-15 briefing). Together they could plausibly give an unauthenticated attacker code execution on exposed management interfaces; this chaining is an AEGIS assessment, not a vendor statement. CERT-FR advisory CERTFR-2026-AVI-1704 (updated 2026-12-23 in the AEGIS feed) lists the Ivanti vTM bulletin. A 2026-12-15 secondary report (Rescana) said Ivanti was not aware of customer exploitation before disclosure and recommended limiting admin access to trusted networks.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-142393 from 0.03348 (89.4th percentile, EPSS file 2026-12-24) to 0.1222 (96.4th percentile, EPSS file 2026-12-25). AEGIS record lastModified 2026-12-10.",
+    "2026-12-23: CERT-FR CERTFR-2026-AVI-1704 updated (AEGIS advisory feed); content of the update not read."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-142393, CVSS 3.1 7.2 AV:N/AC:L/PR:H/UI:N (CNA score in AEGIS record, lastModified 2026-12-10); CWE-78. Related CVE-2026-141275, CVSS 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires administrator privileges (CNA text). CVE-2026-141275 removes that requirement if unpatched."
+    ],
+    [
+      "Potential impact",
+      "Remote code execution on the traffic manager (CNA text), which sits in the path of application traffic."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or in search results reviewed (titles only)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None for CVE-2026-142393 in AEGIS data. Unvetted PoC for companion CVE-2026-141275 since 2026-12-13."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither CVE is on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: CVE-2026-142393 0.1222 (96.4th percentile), up from 0.03348 on 2026-12-24; CVE-2026-141275 0.167 (97.2nd percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "The CNA text names versions before 22.9R7 as affected; the Ivanti advisory was not opened to confirm the fixed release. Priority: high for internet-reachable vTM admin interfaces."
+    ]
+  ],
+  "affected": [
+    [
+      "Ivanti Virtual Traffic Manager (vTM) before 22.9R7 (CNA text)",
+      "Takeover of the load balancer or application delivery tier, exposing traffic and back-end systems."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm no vTM administration interface is reachable from the internet or untrusted networks; restrict it to a dedicated management network.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade vTM to the fixed release named in Ivanti's advisory (the CVE text gives 22.9R7 as first unaffected).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Review vTM admin logins and configuration changes since 2026-12-08 for unexpected activity.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Ivanti advisory for CVE-2026-141275/CVE-2026-142393 not opened; CERT-FR entry updated 2026-12-23."
+    ],
+    [
+      "Release date",
+      "Disclosed 2026-12-08."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise and companion-CVE PoC; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. The fixed version comes from CNA text, and Ivanti's exploitation wording comes from a secondary report.",
+  "judgment": "Confirmed from CNA text: CVE-2026-142393 is admin-authenticated command injection in vTM before 22.9R7, disclosed with an unauthenticated admin bypass. AEGIS data: a sharp EPSS rise and a public PoC for the bypass. Not reported: exploitation or KEV listing. The chain risk is an AEGIS assessment.",
+  "sources": [
+    {
+      "title": "Ivanti Security Advisory: Virtual Traffic Manager CVE-2026-141275, CVE-2026-142393 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1704 (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1704/"
+    },
+    {
+      "title": "Rescana: Ivanti vTM CVE-2026-141275 (secondary; cited in 2026-12-15 briefing; not reopened)",
+      "url": "https://www.rescana.com/post/ivanti-virtual-traffic-manager-cve-2026-141275-flaw-lets-attackers-skip-admin-login-upgrade-now"
+    },
+    {
+      "title": "GitHub ex-cal1bur/CVE-2026-141275 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/ex-cal1bur/CVE-2026-141275"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-142393 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-142393"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141275 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141275"
+    }
+  ],
+  "alertIds": [
+    "10866736ab8c"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

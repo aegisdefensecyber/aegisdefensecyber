@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "Older public exploit references flagged for Chrome sandbox-escape flaws CVE-2026-87528 and CVE-2026-87492 (fixed in 153.0.8010.36) - Threat Intelligence Update",
+  "headline": "AEGIS raised public-exploit events on 2026-12-26 for two September 2026 Chrome flaws (CVSS 9.6) that could allow code execution outside the sandbox via a crafted page, fixed in Chrome 153.0.8010.36 per the CVE records. The exploit references date from September 2026; no exploitation or KEV listing is reported.",
+  "summary": "CVE-2026-87528 is a type confusion in Rust code in Chrome on Windows (Chromium severity Medium) and CVE-2026-87492 is incorrect authorization in DevTools (Chromium severity High); both CNA descriptions say a remote attacker could potentially execute code outside the sandbox via a crafted HTML page in Chrome before 153.0.8010.36. NVD scores both CVSS 3.1 9.6 with user interaction required. The exploit references are not new: NVD tags Chromium issue 539569491 as Exploit for CVE-2026-87528, and GitHub repository valencenavy/IsolatedAnarchy-Public (updated 2026-09-13) describes itself as a public release for CVE-2026-87492. Both CVEs were absent from the previous AEGIS EPSS file, so these events most likely reflect a watch-coverage change rather than new exploit activity. Debian fixed chromium in bookworm 153.0.8010.52-1~deb12u1 (AEGIS feed, 2026-11-19). Browsers on auto-update since September should already be patched.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS public-exploit event for CVE-2026-87492 from GitHub valencenavy/IsolatedAnarchy-Public (repository updated 2026-09-13; AEGIS record lastModified 2026-09-10).",
+    "2026-12-26 12:09 UTC: AEGIS public-exploit event for CVE-2026-87528 from NVD's Exploit tag on Chromium issue 539569491 (AEGIS record lastModified 2026-09-10)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-87528 and CVE-2026-87492, each CVSS 3.1 9.6 AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H (NVD in AEGIS records, lastModified 2026-09-10); CWE-843 and CWE-863."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, no authentication; the user must open a crafted page (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Potential code execution outside the Chrome sandbox (CNA text). CVE-2026-87528 is described for Chrome on Windows."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Exploit references exist (Chromium issue tagged Exploit by NVD; unvetted GitHub repository from 2026-09-13). Neither was opened."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: CVE-2026-87528 0.00449 (40.6th percentile); CVE-2026-87492 0.00451 (40.7th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 153.0.8010.36 and later per the CVE records; Google's September 2026 release note was not opened. Priority: routine; confirm auto-update has applied."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome desktop before 153.0.8010.36 (CVE-2026-87528 on Windows)",
+      "Code execution outside the browser sandbox on user endpoints after visiting a malicious page (CNA text)."
+    ],
+    [
+      "Chromium packages on Linux distributions",
+      "Same flaws until updated; Debian lists fixed chromium packages (AEGIS advisory feed)."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed Chrome and Chromium installs report version 153.0.8010.36 or later, and find any with auto-update disabled.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Update distribution chromium packages on Linux endpoints to vendor-fixed builds.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Google Chrome stable update of September 2026 not opened by this run."
+    ],
+    [
+      "Release date",
+      "Fix released in September 2026 (CVE published 2026-09-09)."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploit references only; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Chrome stable updates are frequent; next date not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. The Chrome release note, Chromium issues and the GitHub repository were not read.",
+  "judgment": "Confirmed from CNA text and NVD data: two Chrome flaws enabling potential sandbox escape were fixed in 153.0.8010.36 in September 2026. Reported but unvetted: exploit references that date from September, likely newly visible through a coverage change. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Chrome Releases: Stable Channel Update for Desktop, September 2026 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0808145027.html"
+    },
+    {
+      "title": "Chromium issue 539569491 (NVD-tagged Exploit; not opened)",
+      "url": "https://issues.chromium.org/issues/539569491"
+    },
+    {
+      "title": "GitHub valencenavy/IsolatedAnarchy-Public (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/valencenavy/IsolatedAnarchy-Public"
+    },
+    {
+      "title": "Debian security tracker CVE-2026-87528 (AEGIS advisory feed; not opened)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-87528"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-87528 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-87528"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-87492 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-87492"
+    }
+  ],
+  "alertIds": [
+    "f0c48255a353",
+    "bfe2467b0cad"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

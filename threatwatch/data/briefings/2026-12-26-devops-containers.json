@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "HIGH",
+  "title": "EPSS for ExifTool Perl code execution CVE-2026-151084 (GitLab-attributed) jumps to top 4% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for Image::ExifTool CVE-2026-151084 (CVSS 9.8), which runs Perl code from JSON in image metadata when tags are copied, rose from 0.012 to 0.113 (96.2nd percentile) on 2026-12-26. Secondary reporting titles say GitLab has shipped patches. No exploitation or KEV listing is reported.",
+  "summary": "Per the CNA text, Image::ExifTool 13.20 to before 13.68 evaluates Perl code from a JSON object in image metadata when copying tags; an attacker who supplies an image or JSON file can run code as the user who copies its tags or reads it with the Struct option (enabled by default for -tagsFromFile). ExifTool 13.68 contains the fix per the CPAN change log cited in the AEGIS record (not opened). AEGIS attributes the flaw to GitLab CE/EE through a national CERT advisory, and search result titles (The Hacker News, Rescana) say GitLab patched it and that signed-in users could run code through image uploads; GitLab's own release post was not found or opened, so affected and fixed GitLab versions are not stated here. Any service that processes uploaded images with ExifTool, not only GitLab, may be exposed. The 2026-12-23 briefing noted a lab PoC in a multi-CVE research collection.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-151084 from 0.01194 (69.8th percentile, 2026-12-24) to 0.11291 (96.2nd, 2026-12-25). AEGIS record lastModified 2026-12-17.",
+    "By 2026-12-26: search result titles report GitLab patch releases for the ExifTool flaw (secondary, titles only)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151084, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (CISA-ADP score in AEGIS record, lastModified 2026-12-17); CWE-95."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network via a supplied image or JSON file; secondary titles describe GitLab exploitation as needing a signed-in user."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary Perl code execution as the process that reads or copies metadata (CNA text), for GitLab the application server."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or in search result titles reviewed."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Lab reproduction in research collection al4n4n/achilles-heel (2026-12-23 briefing); no dedicated PoC in AEGIS data today."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: 0.11291 (96.2nd percentile), up from 0.01194 on 2026-12-24."
+    ],
+    [
+      "Patch availability / priority",
+      "ExifTool 13.68 (CPAN change log cited in record; CNA range ends before 13.68). GitLab fixed versions: not stated by the vendor in sources read. Priority: high for self-managed GitLab and image-processing services."
+    ]
+  ],
+  "affected": [
+    [
+      "Self-managed GitLab CE/EE (per AEGIS CERT attribution and secondary reporting)",
+      "Code execution on the GitLab server by an authenticated user uploading an image, exposing source code and CI secrets."
+    ],
+    [
+      "Applications and pipelines that run ExifTool 13.20 to 13.67 on untrusted files",
+      "Code execution as the processing account (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Apply GitLab's latest security release to self-managed instances after confirming it lists CVE-2026-151084.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade ExifTool (perl-Image-ExifTool) to 13.68 or later wherever it processes untrusted images.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Review GitLab instances for unexpected processes or files created by the application user since 2026-12-13.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GitLab release post not found; CPAN 13.68 change log not opened."
+    ],
+    [
+      "Release date",
+      "ExifTool CVE published 2026-12-13."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. GitLab affected and fixed versions were not confirmed; the GitLab link to this CVE rests on a CERT advisory in AEGIS data and secondary titles.",
+  "judgment": "Confirmed from CNA text: ExifTool before 13.68 can execute Perl code from crafted image metadata. Reported by secondary sources (titles only): GitLab has patched the flaw. AEGIS data: a tenfold EPSS rise. Not reported: exploitation or KEV listing.",
+  "sources": [
+    {
+      "title": "Image-ExifTool 13.68 changes, CPAN (vendor change log; cited in AEGIS record; not opened)",
+      "url": "https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes"
+    },
+    {
+      "title": "The Hacker News: GitLab patches critical ExifTool flaw (search title only; not opened)",
+      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"
+    },
+    {
+      "title": "Rescana: GitLab CVE-2026-151084 ExifTool flaw (search title only; not opened)",
+      "url": "https://www.rescana.com/post/gitlab-cve-2026-151084-exiftool-flaw-lets-signed-in-users-run-code-through-image-uploads-update-now"
+    },
+    {
+      "title": "GitHub al4n4n/achilles-heel (cited in 2026-12-23 briefing; not opened, unvetted)",
+      "url": "https://github.com/al4n4n/achilles-heel"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151084 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151084"
+    }
+  ],
+  "alertIds": [
+    "917b90a651ec"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

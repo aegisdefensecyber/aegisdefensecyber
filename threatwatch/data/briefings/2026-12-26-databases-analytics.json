@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "HIGH",
+  "title": "EPSS for unauthenticated MongoDB Ops Manager takeover CVE-2026-155101 jumps to top 5% as PoCs multiply; Redis RediShell EPSS 0.81 - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for MongoDB Ops Manager CVE-2026-155101, an unauthenticated password-reset takeover of any local account including Global Owner (CVSS 4.0 9.3), rose from 0.005 to 0.088 (95.5th percentile) on 2026-12-26; three unvetted PoC repositories are now listed. Redis CVE-2025-49844 shows EPSS 0.81. No exploitation or KEV listing is reported for either.",
+  "summary": "Per MongoDB's CNA text, a Unicode case-handling mismatch in Ops Manager password reset lets an unauthenticated party set another local user's password, including the Global Owner, on installations with self-registration enabled (the default), giving full administrative access to every organization and project. The AEGIS record cites the Ops Manager 8.0.29 and 9.0.3 release notes; secondary reporting titles also name those versions, but the release notes were not opened, so the fixed versions are not confirmed here. GitHub PoCs: Dannners (2026-12-23), Christbowel (2026-12-24, described as a non-destructive checker and confirmed PoC) and gagaltotal (2026-12-25). Redis CVE-2025-49844 (RediShell, authenticated Lua use-after-free, fixed October 2025 per the 2026-12-13 briefing) re-entered the AEGIS EPSS file at 0.81 (0.718 on 2026-12-12); its public PoCs date from October 2025, so today's PoC event reflects coverage. pgjdbc CVE-2026-42198 (client-side SCRAM CPU exhaustion from a malicious server, fixed in 42.7.11 per CNA text) reached EPSS 0.036.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-155101 from 0.00526 (46.1st percentile, 2026-12-24) to 0.08832 (95.5th, 2026-12-25); PoC count now 3 (latest gagaltotal, updated 2026-12-25). AEGIS record lastModified 2026-12-24.",
+    "2026-12-26 00:10 UTC: AEGIS public-exploit and EPSS events for CVE-2025-49844 (EPSS 0.81164, 99.6th percentile; absent from the 2026-12-24 EPSS file; PoCs from October 2025).",
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-42198 from 0.03391 (89.5th percentile) to 0.03624 (90.2nd). AEGIS record lastModified 2026-11-11."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-155101 CVSS 4.0 9.3 (MongoDB CNA; AEGIS record 2026-12-24). CVE-2025-49844 CVSS 3.1 10.0 (CNA in AEGIS record). CVE-2026-42198 CVSS 3.1 7.5 (GitHub CNA; record 2026-11-11)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Ops Manager: network, unauthenticated, self-registration enabled (default). Redis: network, authenticated user able to run Lua. pgjdbc: client connects to a malicious server (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Ops Manager: full administrative control of managed MongoDB deployments. Redis: possible remote code execution. pgjdbc: client CPU exhaustion (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or in search result titles reviewed."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Ops Manager: three unvetted GitHub PoCs (2026-12-23 to 2026-12-25). Redis: multiple public PoCs since October 2025. pgjdbc: none in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: CVE-2026-155101 0.08832 (95.5th percentile); CVE-2025-49844 0.81164 (99.6th); CVE-2026-42198 0.03624 (90.2nd)."
+    ],
+    [
+      "Patch availability / priority",
+      "Ops Manager: release notes for 8.0.29 and 9.0.3 cited in AEGIS record (not opened). Redis: 6.2.20, 7.2.11, 7.4.6, 8.0.4, 8.2.2 (Redis advisory, via 2026-12-13 briefing). pgjdbc: 42.7.11 (CNA text). Priority: high for Ops Manager."
+    ]
+  ],
+  "affected": [
+    [
+      "MongoDB Ops Manager with self-registration enabled",
+      "Unauthenticated takeover of the management plane and all managed database data (CNA text)."
+    ],
+    [
+      "Redis servers allowing Lua scripting to untrusted users",
+      "Possible code execution on the database host (CNA text)."
+    ],
+    [
+      "Java applications using pgjdbc 42.2.0 to before 42.7.11",
+      "Connection-pool exhaustion if pointed at a malicious server (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Disable Ops Manager self-registration where not needed and restrict the Ops Manager UI to internal networks.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Upgrade Ops Manager to the fixed release in MongoDB's release notes (8.0.29 or 9.0.3 per the cited notes) and review local account password resets since 2026-12-22.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Confirm Redis is on a fixed release or block EVAL/EVALSHA via ACL for untrusted users.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Update pgjdbc to 42.7.11 or later in Java applications.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MongoDB Ops Manager release notes and CERT-FR CERTFR-2026-AVI-1752 not opened."
+    ],
+    [
+      "Release date",
+      "Ops Manager fix published by 2026-12-22 (CVE date)."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Rising EPSS and multiple PoCs for Ops Manager; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. Redis fixed versions are carried from the 2026-12-13 briefing. Ops Manager fixed versions are from references in the AEGIS record and search titles, not confirmed from the vendor page. PoCs were not read.",
+  "judgment": "Confirmed from MongoDB CNA text: an unauthenticated account takeover in Ops Manager with default self-registration. AEGIS data: EPSS rose sharply and three unvetted PoCs appeared within three days, which raises the near-term risk. Not reported: exploitation or KEV listing for Ops Manager or Redis.",
+  "sources": [
+    {
+      "title": "MongoDB Ops Manager release notes, server 8.0.29 (vendor; cited in AEGIS record; not opened)",
+      "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-8029"
+    },
+    {
+      "title": "MongoDB Ops Manager release notes, server 9.0.3 (vendor; cited in AEGIS record; not opened)",
+      "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-903"
+    },
+    {
+      "title": "Redis advisory GHSA-4789-qfc9-5f9q (vendor; read in 2026-12-13 briefing; not reopened)",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-4789-qfc9-5f9q"
+    },
+    {
+      "title": "pgjdbc advisory GHSA-98qh-xjc8-98pq (vendor; cited in AEGIS record; not opened)",
+      "url": "https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-98qh-xjc8-98pq"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1752 (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1752/"
+    },
+    {
+      "title": "BleepingComputer: MongoDB warns of critical flaw enabling admin password resets (search title only; not opened)",
+      "url": "https://bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords"
+    },
+    {
+      "title": "GitHub Christbowel/CVE-2026-155101-POC (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Christbowel/CVE-2026-155101-POC"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-155101 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-155101"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-49844 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-49844"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-42198 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-42198"
+    }
+  ],
+  "alertIds": [
+    "4ac75b734ffa",
+    "bc6bda50a78c",
+    "8ec6c71e4de8",
+    "f7ad62b8e390"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

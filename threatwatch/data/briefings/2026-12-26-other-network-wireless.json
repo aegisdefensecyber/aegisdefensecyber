@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "EMERGENCY",
+  "title": "KEV-listed Barracuda ESG CVE-2026-151754 EPSS rises to top 6%; public root-RCE PoC for end-of-life Sophos UTM CVE-2026-118633 - Threat Intelligence Update",
+  "headline": "Barracuda ESG command injection CVE-2026-151754, exploited and on CISA KEV since 2026-12-17 (due 2026-12-20), rose to AEGIS EPSS 0.073 on 2026-12-26. An unvetted PoC is now listed for Sophos UTM CVE-2026-118633, an unauthenticated root RCE via the email proxy in an end-of-life product. D-Link DIR-868L CVE-2026-156590 also entered the EPSS top 10%.",
+  "summary": "Barracuda ESG remains the priority: the 2026-12-18 briefing recorded Barracuda's advisory marking exploitation observed, patch BNSF-40690 for 9.2.x to 9.4.x, upgrade to 9.4.0.033 for older builds, and that patching does not remove attacker changes. Today's change is an EPSS rise from 0.028 to 0.073. Sophos UTM CVE-2026-118633 (CVSS 4.0 9.2, Sophos CNA): path traversal lets an unauthenticated attacker run code as root after winning a race by sustaining attacks for a few minutes, when the email proxy is used with scanning enabled; all versions are affected, the product is end-of-life and the patch must be installed manually. GitHub jjjeanmax/cve-2026-118633 (updated 2026-12-18) describes an SMTP-proxy exec and reverse-shell PoC. D-Link DIR-868L CVE-2026-156590 (VulDB CNA, CVSS 4.0 9.3) is remote OS command injection in DS-Lite DHCPv6 AFTR scripts in firmware 2.03B01/2.05B02; the CNA says an exploit has been disclosed publicly. No vendor fix is stated for it.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS public-exploit event for CVE-2026-118633 from GitHub jjjeanmax/cve-2026-118633 (updated 2026-12-18; AEGIS record lastModified 2026-11-05).",
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-151754 from 0.02784 (87.2nd percentile, 2026-12-24) to 0.07256 (94.7th, 2026-12-25). AEGIS record lastModified 2026-12-18.",
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-156590 from 0.03322 (89.3rd percentile) to 0.03902 (90.9th). AEGIS record lastModified 2026-12-22."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-151754 CVSS 4.0 9.2 (Mandiant CNA; AEGIS record 2026-12-18). CVE-2026-118633 CVSS 4.0 9.2 (Sophos CNA; record 2026-11-05). CVE-2026-156590 CVSS 4.0 9.3 (VulDB CNA; record 2026-12-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "All three network, unauthenticated (CNA text). Sophos UTM requires the email proxy with scanning enabled and a sustained race; Barracuda requires a crafted log entry to be processed."
+    ],
+    [
+      "Potential impact",
+      "Barracuda: OS commands as the web service. Sophos UTM: root code execution. D-Link: OS command injection on the router (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "Barracuda: exploitation observed per vendor (2026-12-18 briefing) and CISA KEV. Sophos and D-Link: none reported."
+    ],
+    [
+      "Successful compromise",
+      "Barracuda: exploitation confirmed by vendor and KEV; scale and actor not published. Others: not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Sophos UTM: unvetted GitHub PoC (2026-12-18). D-Link: CNA says exploit disclosed publicly (VulDB reference). Barracuda: none in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-151754 on CISA KEV since 2026-12-17, due 2026-12-20 (AEGIS KEV data). Others not on KEV. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: CVE-2026-151754 0.07256 (94.7th percentile); CVE-2026-156590 0.03902 (90.9th); CVE-2026-118633 0.00715 (55.6th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Barracuda: BNSF-40690 or 9.4.0.033 (vendor advisory, read 2026-12-18). Sophos UTM: manual patch per CNA text; advisory not opened. D-Link: not stated by the vendor. Priority: emergency for ESG."
+    ]
+  ],
+  "affected": [
+    [
+      "Barracuda Email Security Gateway builds before 9.4.0.033",
+      "Exploited mail gateway; attacker changes persist after patching (vendor, via 2026-12-18 briefing)."
+    ],
+    [
+      "Sophos UTM (all versions, end-of-life) with email proxy scanning enabled",
+      "Unauthenticated root compromise of the perimeter mail and firewall appliance (CNA text)."
+    ],
+    [
+      "D-Link DIR-868L firmware 2.03B01/2.05B02",
+      "Router takeover via command injection (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every Barracuda ESG has BNSF-40690 or 9.4.0.033, and hunt for compromise per Barracuda and Mandiant guidance; the CISA KEV due date of 2026-12-20 has passed.",
+      "Immediately (KEV due date passed)"
+    ],
+    [
+      "P1",
+      "Apply Sophos' manual patch to any Sophos UTM using the email proxy with scanning, or disable that proxy, and plan replacement of the end-of-life product.",
+      "Within 48 hours (recommended target)"
+    ],
+    [
+      "P3",
+      "Replace or isolate D-Link DIR-868L routers; no vendor fix is stated.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Barracuda CVE-2026-151754 page and Sophos SA-20261028 not reopened in this run."
+    ],
+    [
+      "Release date",
+      "Barracuda 2026-12-16; Sophos 2026-10-28."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Barracuda exploited (vendor and KEV); PoC for Sophos UTM; no new exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-151754 since 2026-12-17; no new KEV additions in this watch."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. Barracuda facts are carried from the 2026-12-18 briefing, which read the vendor advisory. The Sophos advisory, the Sophos PoC and the D-Link references were not read, and D-Link end-of-life status was not checked.",
+  "judgment": "Confirmed: Barracuda ESG CVE-2026-151754 is exploited (vendor advisory and CISA KEV); today only its EPSS rose. Confirmed from CNA text: Sophos UTM CVE-2026-118633 allows unauthenticated root RCE in an end-of-life product, and an unvetted PoC is now public. Not reported: exploitation of the Sophos or D-Link flaws.",
+  "sources": [
+    {
+      "title": "Barracuda: CVE-2026-151754 (vendor advisory; read in 2026-12-18 briefing; not reopened)",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "Sophos SA-20261028 UTM RCE (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://www.sophos.com/en-us/security-advisories/sophos-sa-20261028-utm-rce"
+    },
+    {
+      "title": "CISA KEV catalog entry CVE-2026-151754 (AEGIS KEV data; not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
+    },
+    {
+      "title": "Mandiant MNDT-2026-0059 (cited in AEGIS record; not opened)",
+      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md"
+    },
+    {
+      "title": "GitHub jjjeanmax/cve-2026-118633 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/jjjeanmax/cve-2026-118633"
+    },
+    {
+      "title": "VulDB CVE-2026-156590 (CNA reference; not opened)",
+      "url": "https://vuldb.com/vuln/462552"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-151754 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-151754"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-118633 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-118633"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-156590 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-156590"
+    }
+  ],
+  "alertIds": [
+    "04176f3c162c",
+    "5dc9d0a4e551",
+    "daa1936d1de9"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

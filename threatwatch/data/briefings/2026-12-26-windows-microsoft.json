@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "ELEVATED",
+  "title": "EPSS for SQL Server local privilege escalation CVE-2026-134105 (December 2026 Patch Tuesday) enters top 8% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for SQL Server deserialization flaw CVE-2026-134105 rose from 0.030 to 0.049 (92.6th percentile) on 2026-12-26. It lets an authorized local attacker elevate privileges (CVSS 7.8) in SQL Server 2017 to 2025 and was fixed on 2026-12-08. No exploitation, public PoC or KEV listing is reported.",
+  "summary": "Per Microsoft's CNA text, deserialization of untrusted data in SQL Server allows an authorized attacker to elevate privileges locally. NVD (analyzed, AEGIS record lastModified 2026-12-24) scores it CVSS 3.1 7.8 AV:L/AC:L/PR:L/UI:N and lists affected ranges for SQL Server 2017, 2019, 2022 and 2025 on both GDR and CU branches; the first fixed builds implied by those ranges are 14.0.2160.6 and 14.0.3580.5 (2017), 15.0.2220.5 and 15.0.4520.7 (2019), 16.0.1230.4 and 16.0.4335.5 (2022), and 17.0.1165.4 and 17.0.5075.4 (2025). These come from NVD CPE data; the MSRC page was not opened to confirm builds or KB numbers. The flaw needs an existing low-privilege foothold, so it matters most on shared database servers and where SQL logins are widely issued.",
+  "changes": [
+    "2026-12-26 00:10 UTC: AEGIS EPSS jump for CVE-2026-134105 from 0.03009 (88.2nd percentile, EPSS file 2026-12-24) to 0.04925 (92.6th, 2026-12-25). AEGIS record lastModified 2026-12-24 (NVD analysis)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-134105, CVSS 3.1 7.8 AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (NVD in AEGIS record, lastModified 2026-12-24); CWE-502."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; requires an authorized low-privilege attacker (CNA text, NVD vector)."
+    ],
+    [
+      "Potential impact",
+      "Privilege escalation on the SQL Server host or instance (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-25: 0.04925 (92.6th percentile), up from 0.03009 on 2026-12-24."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in the December 2026 security updates (MSRC entry cited in AEGIS record, not opened); build numbers above are from NVD CPE ranges. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Microsoft SQL Server 2017, 2019, 2022 and 2025 (GDR and CU branches below the builds listed)",
+      "Escalation from a database or host foothold to higher privileges, exposing all hosted data (CNA text)."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply the December 2026 SQL Server security update to all supported instances and confirm build numbers.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Review who holds SQL logins and local access on database servers and remove unneeded accounts.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC CVE-2026-134105 entry not opened by this run."
+    ],
+    [
+      "Release date",
+      "2026-12-08 (Patch Tuesday)."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise only."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft Patch Tuesday, 2027-01-12 (second Tuesday)."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (the permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened. Facts come from CNA text, CPE ranges, reference lists, PoC metadata and advisory-feed data in AEGIS CVE records and AEGIS KEV/EPSS data (EPSS file dated 2026-12-25, fetched 2026-12-26 11:59 UTC). Web search returned result titles only, used solely to show that reporting exists. Fixed builds come from NVD CPE ranges, not the MSRC page; KB numbers and Microsoft's exploitability assessment were not read.",
+  "judgment": "Confirmed from Microsoft CNA text and NVD data: a local, authenticated privilege escalation in SQL Server 2017 to 2025 was fixed on 2026-12-08. AEGIS data shows only a rise in exploitation likelihood. Not reported: exploitation, public PoC or KEV listing.",
+  "sources": [
+    {
+      "title": "MSRC Security Update Guide: CVE-2026-134105 (vendor advisory; cited in AEGIS record; not opened)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134105"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1702 (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1702/"
+    },
+    {
+      "title": "NVD CVE-2026-134105 (CPE data via AEGIS record; not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134105"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-134105 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-134105"
+    }
+  ],
+  "alertIds": [
+    "dbd22154b070"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-26T12:53:05Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
