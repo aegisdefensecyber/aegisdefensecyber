@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-07-01",
-  "count": 303,
+  "count": 306,
   "items": [
     {
       "id": "openSUSE-SU-2026:11164-1",
@@ -2028,6 +2028,37 @@
       "seen": "2026-11-27"
     },
     {
+      "id": "UBUNTU-CVE-2026-14191",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An out-of-bounds heap write exists in the RAR5 recovery-volume (.rev) parser in WinRAR and UnRAR (RecVolumes5::ReadHeader in recvol5.cpp). The RecItems vector is sized only when the first .rev file in a set is processed…",
+      "url": "https://ubuntu.com/security/notices/USN-9805-1",
+      "released": "2026-07-01T04:16:00Z",
+      "updated": "2026-12-15T21:17:03Z",
+      "cves": [
+        "CVE-2026-14191"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unrar-nonfree"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in unrar-nonfree 1:5.3.2-1+deb9u1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in unrar-nonfree 1:5.5.8-1ubuntu0.1~esm2",
+          "u": null
+        },
+        {
+          "t": "Fixed in unrar-nonfree 1:5.6.6-2ubuntu0.1+esm1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-25"
+    },
+    {
       "id": "BELL-CVE-2026-12912",
       "src": "osv_bellsoft",
       "vendor": "Bellsoft",
@@ -3579,6 +3610,45 @@
       ],
       "lang": "en",
       "seen": "2026-12-21"
+    },
+    {
+      "id": "RHSA-2026:28886",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: OpenShift Container Platform 4.14.68 packages and security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:28886",
+      "released": "2026-07-01T11:30:18Z",
+      "updated": "2026-12-25T22:01:16Z",
+      "cves": [
+        "CVE-2025-61726",
+        "CVE-2025-61728",
+        "CVE-2025-61729",
+        "CVE-2025-68121",
+        "CVE-2026-25679",
+        "CVE-2026-32280"
+      ],
+      "sev": "HIGH",
+      "cvss": 7.5,
+      "products": [
+        "Red Hat OpenShift Enterprise",
+        "Red Hat OpenShift Container Platform 4.14"
+      ],
+      "fix": [
+        {
+          "t": "For OpenShift Container Platform 4.14 see the following documentation, which will be updated shortly for this release, for important instructions on how to upg…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:28886"
+        },
+        {
+          "t": "Red Hat has investigated whether a possible mitigation exists for this issue, and has not been able to identify a practical example. Please update the affected…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, implement a timeout in your archive/zip processing logic to abort the operation if it exceeds a few seconds, preventing the app…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
     },
     {
       "id": "SUSE-SU-2026:2719-1",
@@ -5218,6 +5288,80 @@
     },
     {
       "id": "RHSA-2026:34342",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: Cluster Observability Operator 1.5.0",
+      "url": "https://access.redhat.com/errata/RHSA-2026:34342",
+      "released": "2026-07-01T14:36:53Z",
+      "updated": "2026-12-25T22:01:24Z",
+      "cves": [
+        "CVE-2020-7753",
+        "CVE-2021-33623",
+        "CVE-2024-4068",
+        "CVE-2024-45338",
+        "CVE-2024-52011",
+        "CVE-2025-22868",
+        "CVE-2025-22870",
+        "CVE-2025-22872",
+        "CVE-2025-47911",
+        "CVE-2025-58190",
+        "CVE-2026-1526",
+        "CVE-2026-1528",
+        "CVE-2026-2229",
+        "CVE-2026-4800",
+        "CVE-2026-4867",
+        "CVE-2026-6321",
+        "CVE-2026-6322",
+        "CVE-2026-6734",
+        "CVE-2026-9277",
+        "CVE-2026-9697",
+        "CVE-2026-12143",
+        "CVE-2026-12151",
+        "CVE-2026-25680",
+        "CVE-2026-25681",
+        "CVE-2026-29063",
+        "CVE-2026-32141",
+        "CVE-2026-33228",
+        "CVE-2026-33671",
+        "CVE-2026-33814",
+        "CVE-2026-33891",
+        "CVE-2026-33894",
+        "CVE-2026-33895",
+        "CVE-2026-33896",
+        "CVE-2026-33937",
+        "CVE-2026-33938",
+        "CVE-2026-33939",
+        "CVE-2026-33940",
+        "CVE-2026-33941",
+        "CVE-2026-39821",
+        "CVE-2026-42506",
+        "CVE-2026-48779"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Cluster Observability Operator",
+        "Cluster Observability Operator 1.5"
+      ],
+      "fix": [
+        {
+          "t": "Before applying this update, make sure all previously released errata relevant to your system have been applied. For details on how to apply this update, refer…",
+          "u": "https://access.redhat.com/errata/RHSA-2026:34342"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options don't meet the Red Hat Product Security criteria comprising ease of use an…",
+          "u": null
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "RHSA-2026:34342",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "nodejs-trim: Regular Expression Denial of Service (ReDoS) in trim function",
@@ -5798,14 +5942,25 @@
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
       "title": "HTML::Gumbo versions before 0.19 for Perl disclose heap memory via type confusion. Support for the element was added to libgumbo 0.10.0 in 2015, but the walk_tree function in lib/HTML/Gumbo.xs was not updated to support…",
+      "url": "https://ubuntu.com/security/notices/USN-9825-1",
       "released": "2026-07-01T16:16:00Z",
-      "updated": "2026-11-24T10:11:40Z",
+      "updated": "2026-12-17T11:11:45Z",
       "cves": [
         "CVE-2025-15646"
       ],
       "sev": "MEDIUM",
       "products": [
         "Ubuntu: libhtml-gumbo-perl"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in libhtml-gumbo-perl 0.18-2ubuntu0.22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in libhtml-gumbo-perl 0.18-3ubuntu0.1",
+          "u": null
+        }
       ],
       "seen": "2026-12-16"
     },
@@ -6081,7 +6236,7 @@
       "title": "linux, linux-aws, linux-gcp, linux-ibm, linux-oracle, linux-realtime vulnerabilities",
       "url": "https://ubuntu.com/security/notices/USN-8488-1",
       "released": "2026-07-01T16:43:16Z",
-      "updated": "2026-11-24T09:38:45Z",
+      "updated": "2026-12-17T10:49:08Z",
       "cves": [
         "CVE-2025-54505",
         "CVE-2026-31532",

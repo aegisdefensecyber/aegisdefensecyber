@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-05-22",
-  "count": 375,
+  "count": 383,
   "items": [
     {
       "id": "openSUSE-SU-2026:10841-1",
@@ -153,6 +153,63 @@
         }
       ],
       "seen": "2026-11-26"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39827",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An authenticated SSH client that repeatedly opened channels which were rejected by the server caused unbounded memory growth, eventually crashing the server process and affecting all connected users. Rejected channels a…",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39827"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39828",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When an SSH server authentication callback returned PartialSuccessError with non-nil Permissions, those permissions were silently discarded, potentially dropping certificate restrictions such as force-command after a se…",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39828"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39829",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The RSA and DSA public key parsers did not enforce size limits on key parameters. A crafted public key with an excessively large modulus or DSA parameter could cause several minutes of CPU consumption during signature v…",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39829"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
     },
     {
       "id": "UBUNTU-CVE-2026-39830",
@@ -323,6 +380,25 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "UBUNTU-CVE-2026-39835",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "SSH servers which use CertChecker as a public key callback without setting IsUserAuthority or IsHostAuthority could be caused to panic by a client presenting a certificate. CertChecker now returns an error instead of pa…",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39835"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
       "id": "UBUNTU-CVE-2026-42508",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -387,6 +463,44 @@
         }
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-46597",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An incorrectly placed cast from bytes to int allowed for server-side panic in the AES-GCM packet decoder for well-crafted inputs.",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:21:53Z",
+      "cves": [
+        "CVE-2026-46597"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-46598",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "For certain crafted inputs, a 'ed25519.PrivateKey' was created by casting malformed wire bytes, leading to a panic when used.",
+      "released": "2026-05-22T04:16:00Z",
+      "updated": "2026-12-17T11:21:53Z",
+      "cves": [
+        "CVE-2026-46598"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-go.crypto",
+        "Ubuntu: google-guest-agent",
+        "Ubuntu: lxd",
+        "Ubuntu: snapd"
+      ],
+      "seen": "2026-12-25"
     },
     {
       "id": "AZL-111599",
@@ -3641,6 +3755,42 @@
         "Ubuntu: golang-golang-x-net-dev"
       ],
       "seen": "2026-12-18"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39821",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an err…",
+      "url": "https://ubuntu.com/security/notices/USN-8416-1",
+      "released": "2026-05-22T16:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39821"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: adsys",
+        "Ubuntu: containerd",
+        "Ubuntu: golang-1.10",
+        "Ubuntu: golang-1.13",
+        "Ubuntu: golang-1.14",
+        "Ubuntu: golang-1.16"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in golang-golang-x-net-dev 1:0.0+git20170629.c81e7f2+dfsg-2ubuntu0.1~esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-golang-x-net-dev 1:0.0+git20190811.74dc4d7+dfsg-1ubuntu0.1~esm3",
+          "u": null
+        },
+        {
+          "t": "Fixed in golang-1.18 1.18.1-1ubuntu1.3",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-25"
     },
     {
       "id": "UBUNTU-CVE-2026-42502",
@@ -7415,6 +7565,23 @@
         }
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-39824",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "NewNTUnicodeString does not check for string length overflow. When provided with a string that overflows the maximum size of a NTUnicodeString (a 16-bit number of bytes), it returns a truncated string rather than an err…",
+      "released": "2026-05-22T20:16:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-39824"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-golang-x-sys",
+        "Ubuntu: google-guest-agent"
+      ],
+      "seen": "2026-12-25"
     },
     {
       "id": "UBUNTU-CVE-2026-40295",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-10-21",
-  "count": 1329,
+  "count": 1336,
   "items": [
     {
       "id": "ELA-1853-1",
@@ -21385,6 +21385,70 @@
       "seen": "2026-12-13"
     },
     {
+      "id": "UBUNTU-CVE-2026-109125",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In NLnet Labs Unbound up to and including version 1.26.1, an observable cache-level side-channel can be exposed with 'unwanted-reply-threshold > 0' configurations (not a default configuration). If a response-like UDP da…",
+      "released": "2026-10-21T09:17:00Z",
+      "updated": "2026-12-17T11:37:28Z",
+      "cves": [
+        "CVE-2026-109125"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-114236",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "storage/pkg/archive.ApplyLayer and ApplyUncompressedLayer may, when processing corrupt or malicious inputs, leak a file descriptor; unbounded repeated calls can exhaust the process’ file descriptor limit",
+      "released": "2026-10-21T09:17:00Z",
+      "updated": "2026-12-17T11:37:34Z",
+      "cves": [
+        "CVE-2026-114236"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: golang-github-containers-buildah"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-35501",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When NLnet Labs Unbound 1.0.1 up to and including version 1.26.1 is configured with both a root trust anchor and an additional 'trust-anchor:' for an island-of-security zone whose parent is provably insecure under the r…",
+      "released": "2026-10-21T09:17:00Z",
+      "updated": "2026-12-17T11:19:37Z",
+      "cves": [
+        "CVE-2026-35501"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-50106",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "When NLnet Labs Unbound up to and including version 1.26.1 is configured with both a root trust anchor and an additional 'trust-anchor:' for an island-of-security zone whose parent is provably insecure under the root ch…",
+      "released": "2026-10-21T09:17:00Z",
+      "updated": "2026-12-17T11:22:03Z",
+      "cves": [
+        "CVE-2026-50106"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: unbound"
+      ],
+      "seen": "2026-12-25"
+    },
+    {
       "id": "UBUNTU-CVE-2026-96405",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -30571,12 +30635,87 @@
     },
     {
       "id": "RHSA-2026:87246",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: go-toolset:rhel8 security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87246",
+      "released": "2026-10-21T18:36:18Z",
+      "updated": "2026-12-25T22:02:56Z",
+      "cves": [
+        "CVE-2024-45336",
+        "CVE-2025-4673",
+        "CVE-2025-22866",
+        "CVE-2025-22874",
+        "CVE-2025-68121",
+        "CVE-2026-27137",
+        "CVE-2026-27143",
+        "CVE-2026-27144",
+        "CVE-2026-27145",
+        "CVE-2026-32280",
+        "CVE-2026-32281",
+        "CVE-2026-32282",
+        "CVE-2026-32283",
+        "CVE-2026-33810",
+        "CVE-2026-33811",
+        "CVE-2026-33814",
+        "CVE-2026-33818",
+        "CVE-2026-39820",
+        "CVE-2026-39821",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-56866",
+        "CVE-2026-78659",
+        "CVE-2026-78660",
+        "CVE-2026-78663",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94439",
+        "CVE-2026-94440",
+        "CVE-2026-94444",
+        "CVE-2026-94447",
+        "CVE-2026-94448",
+        "CVE-2026-97030",
+        "CVE-2026-97031",
+        "CVE-2026-97032",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream AUS (v.8.6)",
+        "Red Hat Enterprise Linux AppStream EUS EXTENSION (v.8.6)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87246"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, strictly sanitize and enforce bounds checking on any untrusted user input that influences loop counters, iteration limits, or m…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "RHSA-2026:87246",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:87246",
       "released": "2026-10-21T18:36:18Z",
-      "updated": "2026-12-25T11:43:19Z",
+      "updated": "2026-12-25T23:43:41Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-4673",
@@ -30857,12 +30996,87 @@
     },
     {
       "id": "RHSA-2026:87245",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: go-toolset:rhel8 security, bug fix, and enhancement update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87245",
+      "released": "2026-10-21T19:37:47Z",
+      "updated": "2026-12-25T22:02:56Z",
+      "cves": [
+        "CVE-2024-45336",
+        "CVE-2025-4673",
+        "CVE-2025-22866",
+        "CVE-2025-22874",
+        "CVE-2025-68121",
+        "CVE-2026-27137",
+        "CVE-2026-27143",
+        "CVE-2026-27144",
+        "CVE-2026-27145",
+        "CVE-2026-32280",
+        "CVE-2026-32281",
+        "CVE-2026-32282",
+        "CVE-2026-32283",
+        "CVE-2026-33810",
+        "CVE-2026-33811",
+        "CVE-2026-33814",
+        "CVE-2026-33818",
+        "CVE-2026-39820",
+        "CVE-2026-39821",
+        "CVE-2026-42499",
+        "CVE-2026-42504",
+        "CVE-2026-56853",
+        "CVE-2026-56858",
+        "CVE-2026-56859",
+        "CVE-2026-56860",
+        "CVE-2026-56862",
+        "CVE-2026-56866",
+        "CVE-2026-78659",
+        "CVE-2026-78660",
+        "CVE-2026-78663",
+        "CVE-2026-78667",
+        "CVE-2026-78669",
+        "CVE-2026-94439",
+        "CVE-2026-94440",
+        "CVE-2026-94444",
+        "CVE-2026-94447",
+        "CVE-2026-94448",
+        "CVE-2026-97030",
+        "CVE-2026-97031",
+        "CVE-2026-97032",
+        "CVE-2026-111943"
+      ],
+      "sev": "HIGH",
+      "cvss": 8.8,
+      "products": [
+        "Red Hat Enterprise Linux",
+        "Red Hat Enterprise Linux AppStream E4S (v.8.8)",
+        "Red Hat Enterprise Linux AppStream TUS (v.8.8)"
+      ],
+      "fix": [
+        {
+          "t": "For details on how to apply this update, which includes the changes described in this advisory, refer to: https://access.redhat.com/articles/11258",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87245"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this vulnerability, strictly sanitize and enforce bounds checking on any untrusted user input that influences loop counters, iteration limits, or m…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
+    },
+    {
+      "id": "RHSA-2026:87245",
       "src": "direct_csaf",
       "vendor": "Red Hat",
       "title": "golang: net/http: net/http: sensitive headers incorrectly sent after cross-domain redirect",
       "url": "https://access.redhat.com/errata/RHSA-2026:87245",
       "released": "2026-10-21T19:37:47Z",
-      "updated": "2026-12-25T11:43:18Z",
+      "updated": "2026-12-25T23:43:41Z",
       "cves": [
         "CVE-2024-45336",
         "CVE-2025-4673",
@@ -31850,6 +32064,99 @@
       ],
       "lang": "en",
       "seen": "2026-12-12"
+    },
+    {
+      "id": "RHSA-2026:87410",
+      "src": "csaf_redhat",
+      "vendor": "Red Hat",
+      "title": "Red Hat Security Advisory: RHOAI 2.25.12 - Red Hat OpenShift AI",
+      "url": "https://access.redhat.com/errata/RHSA-2026:87410",
+      "released": "2026-10-21T21:07:51Z",
+      "updated": "2026-12-25T22:02:56Z",
+      "cves": [
+        "CVE-2024-12224",
+        "CVE-2025-14920",
+        "CVE-2025-14921",
+        "CVE-2025-14924",
+        "CVE-2025-14925",
+        "CVE-2025-14926",
+        "CVE-2025-14927",
+        "CVE-2025-14928",
+        "CVE-2025-14929",
+        "CVE-2025-14930",
+        "CVE-2025-61726",
+        "CVE-2025-61729",
+        "CVE-2026-5241",
+        "CVE-2026-5497",
+        "CVE-2026-6734",
+        "CVE-2026-8643",
+        "CVE-2026-9697",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-12151",
+        "CVE-2026-12860",
+        "CVE-2026-15143",
+        "CVE-2026-15574",
+        "CVE-2026-15679",
+        "CVE-2026-15925",
+        "CVE-2026-16221",
+        "CVE-2026-18427",
+        "CVE-2026-18446",
+        "CVE-2026-18949",
+        "CVE-2026-19481",
+        "CVE-2026-19484",
+        "CVE-2026-19534",
+        "CVE-2026-25681",
+        "CVE-2026-25960",
+        "CVE-2026-27136",
+        "CVE-2026-28390",
+        "CVE-2026-28684",
+        "CVE-2026-31812",
+        "CVE-2026-32283",
+        "CVE-2026-33186",
+        "CVE-2026-33805",
+        "CVE-2026-33811",
+        "CVE-2026-33814",
+        "CVE-2026-34993",
+        "CVE-2026-39821",
+        "CVE-2026-39852",
+        "CVE-2026-39892",
+        "CVE-2026-40682",
+        "CVE-2026-41178",
+        "CVE-2026-42502",
+        "CVE-2026-42561",
+        "CVE-2026-44431",
+        "CVE-2026-44432",
+        "CVE-2026-44660",
+        "CVE-2026-44705",
+        "CVE-2026-45820",
+        "CVE-2026-47219",
+        "CVE-2026-48526",
+        "CVE-2026-48710",
+        "CVE-2026-48746"
+      ],
+      "sev": "CRITICAL",
+      "cvss": 9.8,
+      "products": [
+        "Red Hat OpenShift AI",
+        "Red Hat OpenShift AI 2.25"
+      ],
+      "fix": [
+        {
+          "t": "For Red Hat OpenShift AI 2.25.12 see the following documentation, which will be updated shortly for this release, for important instructions on how to upgrade …",
+          "u": "https://access.redhat.com/errata/RHSA-2026:87410"
+        },
+        {
+          "t": "Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use a…",
+          "u": null
+        },
+        {
+          "t": "To mitigate this issue, users should avoid processing Perceiver model files from untrusted or unverified sources. Ensure that all Perceiver model files process…",
+          "u": null
+        }
+      ],
+      "lang": "en",
+      "seen": "2026-12-25"
     },
     {
       "id": "RHSA-2026:87410",
