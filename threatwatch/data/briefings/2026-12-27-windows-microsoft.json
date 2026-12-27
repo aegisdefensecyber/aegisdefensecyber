@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "windows-microsoft",
+  "watchName": "Windows & Microsoft enterprise software",
+  "priority": "HIGH",
+  "title": "Public PoC listed for critical Windows Kerberos flaw CVE-2026-132566; EPSS rises for KEV-listed Windows flaws - Threat Intelligence Update",
+  "headline": "An unvetted GitHub PoC was listed on 2026-12-27 for Windows Kerberos out-of-bounds write CVE-2026-132566 (CVSS 9.8, unauthenticated network RCE per Microsoft's CVE text), fixed on 2026-12-08. Its README claims a single-packet domain controller crash, not code execution. EPSS also rose for Kerberos CVE-2026-69676 and several KEV-listed Windows flaws.",
+  "summary": "CVE-2026-132566 is described by Microsoft as an out-of-bounds write in Windows Kerberos that lets an unauthorized attacker execute code over a network (CVSS 9.8, December 2026 security updates, released 2026-12-08). The new repository Dannners/CVE-2026-132566_POC contains a Python script whose README describes a remote denial of service that crashes lsass.exe on a domain controller; the author says the CVE mapping is their own inference. This is unverified, but any working pre-auth crash of domain controllers is operationally serious. EPSS also rose for Kerberos capture-replay CVE-2026-69676 (September 2026, 0.025 to 0.041), Exchange Online CVE-2026-131664 (a Microsoft-operated service), and KEV-listed CVE-2025-62221, CVE-2025-30400, CVE-2021-43226 and CVE-2018-8405/8406. Three Arista NGFW CVEs also appear on this watch through name matching and are covered in the other-network-wireless briefing.",
+  "changes": [
+    "2026-12-27 12:07 UTC: AEGIS first-PoC alert for CVE-2026-132566: GitHub Dannners/CVE-2026-132566_POC (README and poc.py; unvetted). AEGIS record lastModified 2026-12-10; EPSS 0.00996 to 0.02957 (88.0th percentile).",
+    "2026-12-27 00:17 UTC: AEGIS EPSS jumps (file 2026-12-26 vs 2026-12-25): CVE-2025-62221 0.034 to 0.065; CVE-2026-131664 0.010 to 0.042; CVE-2026-69676 0.025 to 0.041; CVE-2018-8405/8406, CVE-2021-43226, CVE-2025-30400 to about 0.036-0.038.",
+    "2026-12-26: MSRC API shows the December 2026 release (initial 2026-12-08) revised on 2026-12-26; content of the revision not read."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-132566 CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (Microsoft CNA, AEGIS record lastModified 2026-12-10); CWE-787. CVE-2026-69676 CVSS 8.8 (PR:L). CVE-2026-131664 CVSS 9.8."
+    ],
+    [
+      "Attack vector / authentication",
+      "CVE-2026-132566: network, no authentication (CVE text). CVE-2026-69676: network, authenticated. KEV-listed items: local."
+    ],
+    [
+      "Potential impact",
+      "Code execution per Microsoft's description; the PoC author claims only a domain controller crash and reboot, which would disrupt authentication domain-wide."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for CVE-2026-132566 or CVE-2026-69676 in AEGIS data or sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-132566: unvetted PoC (Dannners, listed 2026-12-27), claims DoS only. Older public PoCs exist for CVE-2025-62221, CVE-2025-30400 and CVE-2021-43226."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CVE-2026-132566, CVE-2026-69676 and CVE-2026-131664 not on CISA KEV. CVE-2025-62221, CVE-2025-30400, CVE-2021-43226, CVE-2018-8405/8406 are on KEV (2018-2025 additions). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: CVE-2025-62221 0.065 (94.1st pct); CVE-2026-131664 0.042 (91.4th); CVE-2026-69676 0.041 (91.3rd); CVE-2026-132566 0.030 (88.0th)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in the 2026-12-08 security updates (CVE-2026-132566) and 2026-09-08 updates (CVE-2026-69676) per MSRC release data; Exchange Online is service-side (customer action not confirmed). Priority: high for domain controllers."
+    ]
+  ],
+  "affected": [
+    [
+      "Windows Kerberos on supported Windows and Windows Server, December 2026 fixes (Microsoft CVE text; affected builds not read)",
+      "Pre-authentication attack on domain controllers: outage of domain authentication, or code execution if Microsoft's RCE description holds."
+    ],
+    [
+      "Windows endpoints missing KEV fixes CVE-2025-62221, CVE-2025-30400, CVE-2021-43226",
+      "Local privilege escalation used after initial access."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm the December 2026 cumulative update is installed on every domain controller first, then on all other Windows servers.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Watch domain controllers for unexpected lsass.exe crashes or reboots and limit Kerberos (TCP/UDP 88) exposure to trusted networks.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Verify the September 2026 update (CVE-2026-69676) and the KEV-listed Windows fixes are present estate-wide.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "MSRC update-guide pages did not render; MSRC API shows December release revised 2026-12-26 (content not read)."
+    ],
+    [
+      "Release date",
+      "CVE-2026-132566 and CVE-2026-131664: 2026-12-08; CVE-2026-69676: 2026-09-08."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "New unvetted PoC (DoS claim) for CVE-2026-132566; EPSS rises."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Microsoft Patch Tuesday 2027-01-12 (second Tuesday of the month)."
+    ]
+  ],
+  "limitations": "MSRC pages are JavaScript-only, so Microsoft's exploitability assessment, exploited/disclosed flags and affected builds were not read; the December 2026 CVRF document could not be fetched. The PoC README was read but the code was not run or reviewed; its claims are unverified. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: CVE-2026-132566 is a critical unauthenticated Kerberos flaw fixed on 2026-12-08 (Microsoft CVE text, MSRC release data). Reported, unverified: a public PoC that crashes domain controllers. No exploitation or KEV listing is reported for the new Kerberos flaws.",
+  "sources": [
+    {
+      "title": "MSRC Security Update Guide CVE-2026-132566 (vendor advisory; JavaScript-only page, details not rendered)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132566"
+    },
+    {
+      "title": "MSRC Security Update Guide CVE-2026-69676 (vendor advisory; not rendered)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69676"
+    },
+    {
+      "title": "MSRC Security Update Guide CVE-2026-131664 (vendor advisory; not rendered)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-131664"
+    },
+    {
+      "title": "GitHub Dannners/CVE-2026-132566_POC (README read; unvetted)",
+      "url": "https://github.com/Dannners/CVE-2026-132566_POC"
+    },
+    {
+      "title": "Action1: CVE-2026-132566 Windows Kerberos RCE (secondary; metadata read)",
+      "url": "https://www.action1.com/vulnerabilities/cve-2026-132566/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog (via AEGIS KEV data)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-132566 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-132566"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-69676 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-69676"
+    },
+    {
+      "title": "AEGIS validate: CVE-2025-62221 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2025-62221"
+    }
+  ],
+  "alertIds": [
+    "f84385b3ec4d",
+    "3cb8f163d2c7",
+    "9854c6f4a793",
+    "0bdff9de4699",
+    "f493a0262f74",
+    "2c62eeca2e25",
+    "c5736c1d3ca7",
+    "b8b2f1f96b8e",
+    "f863fa64fdaa",
+    "5dd61d7eed60",
+    "6e88fe9b3e1b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

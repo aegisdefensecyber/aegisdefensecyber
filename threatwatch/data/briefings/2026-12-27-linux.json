@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "ROUTINE",
+  "title": "NVD exploit tags flagged for three Canonical LXD root-escalation flaws fixed in 2026 - Threat Intelligence Update",
+  "headline": "AEGIS raised first-PoC alerts on 2026-12-27 for Canonical LXD CVE-2026-28384, CVE-2026-66897 and CVE-2026-66898 (CVSS 9.4-9.9), which let authenticated or restricted users run commands or write files as root on the LXD host. The trigger is NVD 'Exploit' tags on the vendor advisories, not new exploit code; fixes date from March and August 2026.",
+  "summary": "The three Canonical LXD flaws were fixed months ago: CVE-2026-28384 (compression_algorithm command injection by an authenticated unprivileged user, CVSS 4.0 9.4) in snap 5.0.6-e49d9f4 and 5.21.4-1374f39 on 2026-03-11 and in 6.7 (Canonical Discourse post, 2026-03-12); CVE-2026-66897 (template path traversal letting a user with container edit rights or a crafted image overwrite host files as root, CVSS 9.9) and CVE-2026-66898 (backup import path traversal, CVSS 9.9), published August 2026 with GitHub security advisories. The AEGIS 'public exploit' alerts come from NVD 'Exploit' tags on these vendor advisories, not from newly published attack code; the Discourse post read today contains no PoC. Risk applies mainly to multi-tenant LXD hosts that give untrusted users restricted projects or let them launch arbitrary images.",
+  "changes": [
+    "2026-12-27 00:17 and 12:07 UTC: AEGIS first-PoC alerts for CVE-2026-66897, CVE-2026-66898 and CVE-2026-28384, based on NVD-tagged references to Canonical advisories. AEGIS records lastModified 2026-10-24 (66897/66898) and 2026-09-18 (28384).",
+    "2026-11-19: Debian security tracker entries for all three (AEGIS advisory feed)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-28384 CVSS 4.0 9.4 (Canonical CNA, lastModified 2026-09-18); CVE-2026-66897 and CVE-2026-66898 CVSS 3.1 9.9 (Canonical CNA, lastModified 2026-10-24)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network API; authenticated LXD user (restricted project), container edit rights, or a user launching a crafted image/backup (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "Commands as the LXD daemon or root file overwrite on the host: container escape to host compromise."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "No exploit code identified: alerts stem from NVD 'Exploit' tags on vendor advisories. Discourse post has no PoC."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: CVE-2026-28384 0.008 (57.9th pct); CVE-2026-66897 0.006 (50.3rd); CVE-2026-66898 0.004 (39.6th)."
+    ],
+    [
+      "Patch availability / priority",
+      "CVE-2026-28384: snap 5.0.6-e49d9f4, 5.21.4-1374f39, 6.7 (Canonical). CVE-2026-66897/66898: GitHub advisories not opened; fixed versions not confirmed from the vendor. Priority: routine; higher for multi-tenant hosts."
+    ]
+  ],
+  "affected": [
+    [
+      "Canonical LXD 4.12 to 6.6 (CVE-2026-28384, Canonical) and earlier LXD releases per CVE text for CVE-2026-66897/66898",
+      "Host takeover from a tenant or crafted image on shared container hosts."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Run 'snap refresh lxd' on all LXD hosts and confirm the channel is at or above the fixed revisions.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Restrict who can launch images, import backups or edit containers on shared LXD hosts.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Canonical Discourse post (2026-03-12) read; GitHub advisories not opened."
+    ],
+    [
+      "Release date",
+      "Fixes 2026-03-11 (CVE-2026-28384); August 2026 (CVE-2026-66897/66898)."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploit code or exploitation reports; alert based on NVD tags."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The three GitHub security advisories could not be opened (fetch service rate-limited by GitHub), so fixed versions for CVE-2026-66897 and CVE-2026-66898 are not confirmed from the vendor. Pages were read through an automated fetch service; JavaScript-only vendor portals and some GitHub pages could not be rendered and are marked 'not opened'. Web search returned result titles only.",
+  "judgment": "Confirmed: CVE-2026-28384 is fixed in snap 5.0.6-e49d9f4, 5.21.4-1374f39 and 6.7 (Canonical). The 'public exploit' signal is an NVD reference tag, not new attack code. No exploitation or KEV listing is reported.",
+  "sources": [
+    {
+      "title": "Canonical Discourse: LXD authenticated remote code execution fixes available (vendor advisory, 2026-03-12)",
+      "url": "https://discourse.ubuntu.com/t/lxd-authenticated-remote-code-execution-fixes-available/78365"
+    },
+    {
+      "title": "GitHub GHSA-4rmf-rcp8-2r9g (Canonical LXD advisory; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-4rmf-rcp8-2r9g"
+    },
+    {
+      "title": "GitHub GHSA-q39m-8fx9-42fv (Canonical LXD advisory; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-q39m-8fx9-42fv"
+    },
+    {
+      "title": "GitHub GHSA-m857-c7gc-c984 (Canonical LXD advisory; not opened)",
+      "url": "https://github.com/canonical/lxd/security/advisories/GHSA-m857-c7gc-c984"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-28384 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-28384"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-66897 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-66897"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-66898 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-66898"
+    }
+  ],
+  "alertIds": [
+    "43a2ea2bcdc2",
+    "32926b7fc60b",
+    "33cf162b33f3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

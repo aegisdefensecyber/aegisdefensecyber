@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ROUTINE",
+  "title": "EPSS for nodejs-whisper command injection CVE-2026-110644 rises to top 8% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for npm package nodejs-whisper CVE-2026-110644, OS command injection through crafted audio file names (CVSS 4.0 9.3), rose from 0.027 to 0.050 (92.7th percentile) on 2026-12-27. It is fixed in 0.4.0 per the GitHub advisory; no exploitation is reported.",
+  "summary": "GitHub advisory GHSA-2f48-3555-fpx6 (published 2026-10-14) says nodejs-whisper before 0.4.0 passes file paths into an ffmpeg command via shelljs exec() in convertToWavType(), so file names containing command substitution run OS commands with the Node.js process's privileges. Patched in 0.4.0. Exposure exists where an application passes user-supplied file names to the library, for example speech-to-text upload services.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS for CVE-2026-110644 from 0.02693 (86.8th percentile) to 0.05018 (92.7th percentile). AEGIS record lastModified 2026-10-16."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-110644, CVSS 4.0 9.3 AV:N/AC:L/PR:N (VulnCheck CNA, AEGIS record lastModified 2026-10-16); CWE-78."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network where the application accepts attacker-controlled file names; no authentication (CNA scoring)."
+    ],
+    [
+      "Potential impact",
+      "Command execution with the Node.js process's privileges."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Unvetted GitHub PoC googlesky/CVE-2026-110644 (2026-12-02) in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.050 (92.7th percentile), up from 0.027."
+    ],
+    [
+      "Patch availability / priority",
+      "Patched in 0.4.0 (GitHub advisory). Priority: routine; high for apps passing user file names."
+    ]
+  ],
+  "affected": [
+    [
+      "nodejs-whisper before 0.4.0 (GitHub advisory)",
+      "Server compromise of speech-transcription services that accept uploads."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Search dependency inventories for nodejs-whisper and upgrade to 0.4.0 or later.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Sanitise or generate server-side file names before passing uploads to transcription tools.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "GHSA-2f48-3555-fpx6 read (last updated 2026-10-28)."
+    ],
+    [
+      "Release date",
+      "Fixed release 0.4.0; advisory 2026-10-14."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise; one PoC; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The GitHub advisory was read from a stored copy dated 2026-10-29; the 0.4.0 release page and PoC were not opened. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: nodejs-whisper before 0.4.0 is vulnerable and 0.4.0 is patched (GitHub advisory). New today is an EPSS rise; no exploitation or KEV listing is reported.",
+  "sources": [
+    {
+      "title": "GitHub advisory GHSA-2f48-3555-fpx6 nodejs-whisper (vendor/maintainer advisory)",
+      "url": "https://github.com/advisories/GHSA-2f48-3555-fpx6"
+    },
+    {
+      "title": "VulnCheck advisory: nodejs-whisper OS command injection (CNA; not opened)",
+      "url": "https://www.vulncheck.com/advisories/nodejs-whisper-through-0.3.1-os-command-injection-via-converttowavtype"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-110644 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-110644"
+    }
+  ],
+  "alertIds": [
+    "0258f7fe05a6"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

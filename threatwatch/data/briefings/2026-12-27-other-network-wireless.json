@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "HIGH",
+  "title": "EPSS jumps for D-Link R15 and DCS-935L command injection flaws with public exploits; Arista and DrayTek also rise - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for unauthenticated D-Link R15 command injection CVE-2026-138165 (CVSS 4.0 9.3, public exploit) rose from 0.025 to 0.159 (97.1st percentile) on 2026-12-27, and D-Link DCS-935L CVE-2026-133680 from 0.026 to 0.140. Eight more router, firewall and camera flaws on this watch also entered the EPSS top 10%; none is reported exploited or KEV-listed.",
+  "summary": "Eleven EPSS-jump alerts fired at 00:17 UTC on 2026-12-27. D-Link R15 up to 1.22 (CVE-2026-138165) has an unauthenticated OS command injection in the /flupl/nodered upload handler with exploit details public; D-Link DCS-935L 1.10.01 (CVE-2026-133680) has an authenticated command injection; D-Link DIR-868L (CVE-2026-149307, unauthenticated per CVSS) and E15 (CVE-2026-150724, high privileges) also rose. No D-Link advisory or fix is referenced in the AEGIS records. DrayTek Vigor2960 1.5.1.6 has three authenticated command injections (CVE-2026-155966/67/68) resolved in 1.5.1.7 per the CVE text and DrayTek's firmware directory. Arista's advisories read today fix Arista NG Firewall CVE-2026-136812/13/14 in 17.5.1 and DMF Analytics Node CVE-2026-136773 in 8.11.0 and the listed maintenance releases; Arista says it is not aware of malicious exploitation.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS jumps (file 2026-12-26 vs 2026-12-25): CVE-2026-138165 0.02517 to 0.1593; CVE-2026-133680 0.02622 to 0.13987; CVE-2026-136773 0.00576 to 0.0727; CVE-2026-136813 0.005 to 0.059; CVE-2026-136812 to 0.056; CVE-2026-136814 to 0.052; CVE-2026-149307 to 0.046; CVE-2026-155966/67/68 to about 0.036-0.037; CVE-2026-150724 to 0.036.",
+    "2026-12-08 (read today): Arista Security Advisories 0233 (DMF) and 0237 (NGFW), revision 1.0."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-138165 CVSS 4.0 9.3 PR:N; CVE-2026-149307 9.3 PR:N; CVE-2026-133680 8.6 PR:L; CVE-2026-150724 8.5 PR:H (VulDB CNA). DrayTek CVE-2026-155966/67/68 8.5 PR:H. Arista CVE-2026-136812 8.7, 136813 8.6, 136814 7.0, 136773 7.7 (Arista CNA). Records modified 2026-11-20 to 2026-12-22."
+    ],
+    [
+      "Attack vector / authentication",
+      "All network. Unauthenticated: D-Link R15 and DIR-868L. Authenticated: DCS-935L (low), E15, Vigor2960 and Arista NGFW 136813/14 (high), Arista 136812 and DMF 136773 (low)."
+    ],
+    [
+      "Potential impact",
+      "OS command execution on routers, cameras and firewalls (D-Link, DrayTek, Arista 136813); data exposure or tampering in Arista reporting and DMF analytics indexes."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or vendor pages read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. Arista reports no indicators of compromise known."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploit details referenced in the CVE records for all D-Link and DrayTek items (VuLDB marks them public; one unvetted GitHub PoC for CVE-2026-133680). None for Arista."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "None on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: CVE-2026-138165 0.159 (97.1st pct); CVE-2026-133680 0.140 (96.7th); CVE-2026-136773 0.073 (94.7th); Arista NGFW 0.052-0.059; others 0.036-0.046 (90th-92nd)."
+    ],
+    [
+      "Patch availability / priority",
+      "Arista NGFW 17.5.1 and later; DMF 8.11.0, 8.10.1, 8.9.1, 8.8.1, 8.7.3 and later (Arista). DrayTek Vigor2960 1.5.1.7 (CVE text, DrayTek firmware page). D-Link: fixed versions not stated by the vendor in sources read. Priority: high for internet-facing D-Link devices."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link R15 up to 1.22, DIR-868L 2.0x, DCS-935L 1.10.01, E15 1.20 (CVE text)",
+      "Takeover of small-office routers and cameras for botnets, traffic interception or network entry."
+    ],
+    [
+      "DrayTek Vigor2960 1.5.1.6 (CVE text)",
+      "Command execution on the VPN router by an authenticated admin or stolen credentials."
+    ],
+    [
+      "Arista Edge Threat Management NG Firewall 17.5.0 and below; DMF Analytics Node listed versions (Arista)",
+      "Firewall reporting tampering and command execution; tampering with monitoring analytics data."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Find D-Link R15, DIR-868L, DCS-935L and E15 devices; remove internet exposure of their web interfaces and replace devices with no vendor fix.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade Vigor2960 to 1.5.1.7, Arista NG Firewall to 17.5.1 and DMF to a fixed release.",
+      "Within 14 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Rotate admin credentials on these devices and restrict management to trusted networks.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Arista 0233 and 0237 revision 1.0 (2026-12-08) read; no D-Link advisory located; DrayTek firmware page not opened."
+    ],
+    [
+      "Release date",
+      "D-Link CVEs published 2026-11-20 to 2026-12-13; DrayTek 2026-12-20; Arista 2026-12-08."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rises; public exploit details for D-Link and DrayTek; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "Arista pages were truncated by the fetch tool and partly summarised; version lists should be checked against the advisories. No D-Link security bulletin was located, and D-Link support status for these models (some may be end-of-life) is unverified. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from vendor pages: Arista fixes and its statement of no known malicious exploitation. Confirmed from CVE records: public exploit details for the D-Link and DrayTek flaws. Not reported: exploitation or KEV listing. New today is a cluster of EPSS rises led by unauthenticated D-Link R15.",
+  "sources": [
+    {
+      "title": "Arista Security Advisory 0237 (NG Firewall; vendor advisory)",
+      "url": "https://www.arista.com/en/support/advisories-notices/security-advisory/25284-security-advisory-0237"
+    },
+    {
+      "title": "Arista Security Advisory 0233 (DMF; vendor advisory)",
+      "url": "https://www.arista.com/en/support/advisories-notices/security-advisory/25280-security-advisory-0233"
+    },
+    {
+      "title": "DrayTek Vigor2960 firmware 1.5.1.7 (vendor download; not opened)",
+      "url": "https://fw.draytek.com.tw/Vigor2960/Firmware/v1.5.1.7/"
+    },
+    {
+      "title": "VulDB CVE-2026-138165 D-Link R15 (CNA; not opened)",
+      "url": "https://vuldb.com/cve/CVE-2026-138165"
+    },
+    {
+      "title": "VulDB CVE-2026-133680 D-Link DCS-935L (CNA; not opened)",
+      "url": "https://vuldb.com/cve/CVE-2026-133680"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138165 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138165"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-133680 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-133680"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-136773 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-136773"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-155966 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-155966"
+    }
+  ],
+  "alertIds": [
+    "8ae2929b3d98",
+    "96f611bde21f",
+    "a288574d81ed",
+    "7722e4f88d6d",
+    "c30242f44eb3",
+    "e414f946514a",
+    "acb7091335c0",
+    "2192fd451857",
+    "8ce4607eecf6",
+    "8a4712045a2d",
+    "1f8a7c1f7ff1"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "EMERGENCY",
+  "title": "EPSS for KEV-listed Cisco Expressway root RCE CVE-2026-76466 jumps to top 3% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for Cisco Expressway CVE-2026-76466, an unauthenticated root command execution flaw in clustered Expressway-C/E (CVSS 9.8) on CISA KEV since 2026-11-20, rose from 0.027 to 0.189 (97.5th percentile) on 2026-12-27. Fixed in X15.5.20; Cisco lists no workarounds.",
+  "summary": "Cisco's advisory (v1.1, 2026-11-23) says the Expressway database service uses persistent cookies and does not validate client certificates when TLS Verify Mode is enabled for clustering, letting an unauthenticated remote attacker with network access run commands as root. Only devices configured in a cluster are affected. The fix is X15.5.20; X14 and earlier must migrate to a fixed release, and there are no workarounds. CISA added the flaw to KEV on 2026-11-20; Cisco notes it has no direct evidence of active exploitation. Three unvetted GitHub exploits have been listed since November. The new signal is a large EPSS rise, the highest on this watch.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS jump for CVE-2026-76466 from 0.02697 (86.8th percentile, file 2026-12-25) to 0.18933 (97.5th percentile, file 2026-12-26). AEGIS record lastModified 2026-12-21.",
+    "2026-11-23 (read today): Cisco advisory v1.1 records the KEV addition and that Cisco has no direct evidence of active exploitation."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-76466, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (Cisco advisory v1.1; AEGIS record lastModified 2026-12-21); CWE-798."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication; requires network access to the cluster database service of a clustered device (Cisco)."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary commands as root on Expressway-C/E, the edge that brokers external voice and video into the network (Cisco)."
+    ],
+    [
+      "Exploitation attempts",
+      "CISA KEV listing indicates exploitation observed by CISA; F6 press release cited in AEGIS record as exploit reporting (not opened)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed by Cisco: it states no direct evidence of active exploitation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Three unvetted GitHub exploits in AEGIS data (dinosn 2026-11-05, wa6n3r 2026-11-21, cveForge 2026-11-24)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2026-11-20, due 2026-11-23 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.189 (97.5th percentile), up from 0.027 on 2026-12-25."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in X15.5.20 (Cisco); X14 and earlier: migrate to a fixed release; no workarounds. Priority: emergency for clustered Expressway."
+    ]
+  ],
+  "affected": [
+    [
+      "Cisco Expressway-C and Expressway-E, virtual and appliance, configured in a cluster, X15.5.3 and earlier (Cisco)",
+      "Root takeover of the collaboration edge, exposing calls, credentials and a pivot into internal networks."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade clustered Expressway to X15.5.20 or later; migrate X14 and earlier. This is past the CISA KEV due date of 2026-11-23 for federal agencies.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Until patched, restrict access to the cluster database service to cluster peers only.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Review Expressway for unexpected accounts, processes or configuration changes since October 2026.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "v1.1 Final, last updated 2026-11-23 (read today, stored copy 2026-12-26)."
+    ],
+    [
+      "Release date",
+      "Published 2026-10-21."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise; KEV since 2026-11-20; no new exploitation reports found this run."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-76466 on KEV since 2026-11-20; no new additions for this watch."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The Cisco advisory was read from a stored copy fetched 2026-12-26. The F6 report and PoC repositories were not opened. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: CVE-2026-76466 is on CISA KEV and fixed in X15.5.20, with no workaround (Cisco). Cisco itself reports no direct evidence of exploitation. New today is only an EPSS rise to the top 3%, which makes any unpatched clustered Expressway an urgent item.",
+  "sources": [
+    {
+      "title": "Cisco Security Advisory cisco-sa-vcs-static-cred-hr7EWZ8t (vendor advisory, v1.1)",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t"
+    },
+    {
+      "title": "CISA KEV entry CVE-2026-76466 (via AEGIS KEV data)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-76466"
+    },
+    {
+      "title": "F6 press release on CVE-2026-76466 (cited in AEGIS record; not opened)",
+      "url": "https://www.f6.ru/media-center/press-releases/cisco-cve-2026-76466/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-76466 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-76466"
+    }
+  ],
+  "alertIds": [
+    "52838559969d"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

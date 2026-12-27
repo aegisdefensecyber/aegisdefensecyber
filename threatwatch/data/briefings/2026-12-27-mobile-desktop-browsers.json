@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "EPSS for KEV-listed Android binder flaw CVE-2020-0041 (fixed March 2020) re-enters top 10% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for Android kernel binder out-of-bounds write CVE-2020-0041 (local privilege escalation, CVSS 7.8), on CISA KEV since 2021-11-03, rose from 0.032 to 0.036 (90.1st percentile) on 2026-12-27. It was fixed in the March 2020 Android security bulletin.",
+  "summary": "CVE-2020-0041 is a 2020 Android kernel flaw in binder_transaction that allows local escalation of privilege without user interaction; Google fixed it in the 2020-03-01 security bulletin and CISA lists it as known exploited. Public exploits have existed since 2020. The small EPSS change crossed the top-10% threshold. The practical risk is limited to devices that never received 2020 patches.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS for CVE-2020-0041 from 0.03246 (89.1st percentile) to 0.03616 (90.1st percentile). AEGIS record lastModified 2026-12-03."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2020-0041, CVSS 3.1 7.8 AV:L/AC:L/PR:L/UI:N (NVD, AEGIS record lastModified 2026-12-03)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local; low privileges (for example a malicious app); no user interaction."
+    ],
+    [
+      "Potential impact",
+      "Kernel privilege escalation (root) on Android devices."
+    ],
+    [
+      "Exploitation attempts",
+      "Exploitation observed per CISA KEV (added 2021-11-03)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed for any specific organisation."
+    ],
+    [
+      "Public PoC / exploit",
+      "Public exploits since 2020 (bluefrostsecurity, others) in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "CISA KEV added 2021-11-03, due 2022-05-03 (AEGIS KEV data). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.036 (90.1st percentile), up from 0.032."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in the Android 2020-03-01 security patch level (Android bulletin cited in record). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Android devices with a security patch level before 2020-03-01 (Android bulletin cited in AEGIS record)",
+      "Full device compromise from a malicious app on unmanaged legacy devices."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Use MDM to block corporate access from Android devices with a patch level before 2020-03-01.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Android 2020-03-01 bulletin not reopened."
+    ],
+    [
+      "Release date",
+      "Fixed March 2020."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Small EPSS rise; no new exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "CVE-2020-0041 on KEV since 2021-11-03; no new additions for this watch."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Android security bulletins publish on the first Monday of each month."
+    ]
+  ],
+  "limitations": "The Android bulletin was not reopened in this run; facts come from the AEGIS record and KEV data. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: CVE-2020-0041 is KEV-listed and fixed since March 2020. New today is only a small EPSS rise; relevant only to unpatched legacy devices.",
+  "sources": [
+    {
+      "title": "Android Security Bulletin March 2020 (vendor advisory; cited in AEGIS record; not reopened)",
+      "url": "https://source.android.com/security/bulletin/2020-03-01"
+    },
+    {
+      "title": "CISA KEV entry CVE-2020-0041 (via AEGIS KEV data)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-0041"
+    },
+    {
+      "title": "AEGIS validate: CVE-2020-0041 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2020-0041"
+    }
+  ],
+  "alertIds": [
+    "408c69ae9170"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

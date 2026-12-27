@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "servers-firmware",
+  "watchName": "Servers, workstations & management firmware",
+  "priority": "HIGH",
+  "title": "EPSS for HPE Networking Central On-Premises hard-coded credential flaws CVE-2026-137285/137286 (CVSS 10.0) jumps into top 9% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for HPE Networking Central On-Premises CVE-2026-137285, hard-coded credentials allowing unauthenticated SSH login with full admin control (CVSS 10.0), rose from 0.008 to 0.045 (91.9th percentile) on 2026-12-27; companion CVE-2026-137286 also rose. No exploitation or KEV listing is reported.",
+  "summary": "Per HPE's CVE text (published 2026-12-01), hard-coded credentials in HPE Networking Central On-Premises (COP) let an unauthenticated attacker with network access log in over SSH and gain full administrative control (CVE-2026-137285), and a second hard-coded credential lets an unauthenticated remote attacker read or modify sensitive information (CVE-2026-137286). NVD's CPE data marks 2.5.8.0 up to but excluding 2.5.8.13 as affected. HPE bulletin hpesbnw05189 could not be rendered, so the fixed release and any workaround are not confirmed from the vendor. CERT-FR listed the bulletin (CERTFR-2026-AVI-1681). Central On-Premises manages Aruba switches, access points and gateways, so control of it reaches the whole managed network.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS jumps: CVE-2026-137285 0.00773 to 0.04452 (91.9th percentile); CVE-2026-137286 to 0.04196 (91.5th percentile). AEGIS records lastModified 2026-12-21 (NVD analysis)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-137285 CVSS 3.1 10.0 AV:N/AC:L/PR:N/UI:N/S:C; CVE-2026-137286 CVSS 3.1 10.0 (HPE CNA, AEGIS records lastModified 2026-12-21); CWE-798."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network (SSH); no authentication (CVE text)."
+    ],
+    [
+      "Potential impact",
+      "Full administrative control of the Central On-Premises appliance and, through it, configuration of managed Aruba network devices (assessment)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: CVE-2026-137285 0.045 (91.9th pct); CVE-2026-137286 0.042 (91.5th), up from about 0.008."
+    ],
+    [
+      "Patch availability / priority",
+      "HPE bulletin hpesbnw05189 not opened; NVD CPE range marks 2.5.8.0 to before 2.5.8.13 affected; fixed version not confirmed from the vendor. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "HPE Networking Central On-Premises 2.5.8.x before 2.5.8.13 (NVD CPE data)",
+      "Unauthenticated takeover of the network management platform for Aruba campus and branch networks."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Block SSH to Central On-Premises from all but a management jump host.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Apply the fixed release named in HPE bulletin hpesbnw05189 (NVD data suggests 2.5.8.13 or later).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Review SSH login history on the appliance since 2026-12-01.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "HPE hpesbnw05189 not opened (page did not render); CERT-FR CERTFR-2026-AVI-1681 listed in AEGIS feed."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-12-01."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "NVD analysis on 2026-12-21 added CPE range 2.5.8.0 to before 2.5.8.13."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise; no PoC or exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "HPE's bulletin returned an empty page and the CERT-FR page could not be opened; facts come from the AEGIS record (CNA text and NVD CPE data). AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from the CVE records: unauthenticated hard-coded credential flaws with CVSS 10.0 in Central On-Premises. Not confirmed from HPE: fixed release. Not reported: exploitation, PoC or KEV listing. New today is an EPSS rise into the top 9%.",
+  "sources": [
+    {
+      "title": "HPE Security Bulletin hpesbnw05189 (vendor advisory; not opened, page did not render)",
+      "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-AVI-1681 (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1681/"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-137285 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-137285"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-137286 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-137286"
+    }
+  ],
+  "alertIds": [
+    "fae5985ef1a5",
+    "61322ab6847b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:42Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

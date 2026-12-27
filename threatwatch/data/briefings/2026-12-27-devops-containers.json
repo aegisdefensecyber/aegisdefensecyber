@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "devops-containers",
+  "watchName": "DevOps, containers & artifact repositories",
+  "priority": "HIGH",
+  "title": "Scanner published for Forgejo Actions flaw CVE-2026-159194 (reported exploited on Codeberg); Argo CD EPSS rises - Threat Intelligence Update",
+  "headline": "A GitHub scanner for Forgejo CVE-2026-159194 (CVSS 9.9), which lets a signed-in user run an attacker-supplied pull_request_target workflow with access to repository secrets, was listed on 2026-12-27. Forgejo fixed it in 15.0.15 and 17.0.5; reports say it was used against the Forgejo organisation on Codeberg. Argo CD CVE-2026-55797 EPSS also rose.",
+  "summary": "Forgejo's security announcement (opened 2026-12-23) warned of an unpatched vulnerability in Forgejo Actions affecting all instances where the attacker is allowed to run jobs, advised setting [actions] ENABLED=false, and listed fixed releases v15.0.15 and v17.0.5, including a fix that stops non-branch references being used as a pull request base (the pull_request_target issue). The CVE text says it was exploited in the wild in December 2026. Secondary reports (SecurityOnline, Daily Security Review, 2026-12-24) attribute to Codeberg a statement that a Forgejo contributor found and used the exploit against the Forgejo organisation on Codeberg, with no other users affected; the Codeberg post itself was not opened. Separately, Argo CD CVE-2026-55797, command injection in the repo-server via an SSH repository proxy URL (fixed in 3.3.15, 3.4.10, 3.5.4), saw EPSS rise from 0.025 to 0.042.",
+  "changes": [
+    "2026-12-27 12:07 UTC: AEGIS first-PoC alert for CVE-2026-159194: GitHub repository foxcornlab/forgejo-scanner (updated 2026-12-27), described as a scanner; unvetted. AEGIS record lastModified 2026-12-24.",
+    "2026-12-23 (read today): Forgejo security announcement issue 66 lists v15.0.15 and v17.0.5 and the ENABLED=false mitigation.",
+    "2026-12-27 00:17 UTC: AEGIS EPSS jump for Argo CD CVE-2026-55797 from 0.02543 to 0.04181 (91.5th percentile). AEGIS record lastModified 2026-10-09."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-159194, CVSS 3.1 9.9 AV:N/AC:L/PR:L/S:C (MITRE CNA, AEGIS record lastModified 2026-12-24); CWE-843. CVE-2026-55797, CVSS 3.1 8.8 (GitHub CNA, lastModified 2026-10-09)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Forgejo: network; a signed-in user allowed to run Actions jobs, no repository write access needed (Forgejo announcement). Argo CD: user who can create or update a repository or credential template."
+    ],
+    [
+      "Potential impact",
+      "Forgejo: execution of attacker workflows with repository secrets, enabling secret theft and supply-chain tampering. Argo CD: command execution in repo-server and access to its Git, Helm and OCI credentials (CNA text)."
+    ],
+    [
+      "Exploitation attempts",
+      "CVE text says exploited in the wild in December 2026; secondary reports describe use by a Forgejo contributor against the Forgejo organisation on Codeberg (Codeberg post not opened). Forgejo's own announcement read today makes no exploitation statement."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed from a vendor page read in this run; reported (secondary) that unauthorized commits briefly appeared in the Forgejo repository on 2026-12-22."
+    ],
+    [
+      "Public PoC / exploit",
+      "CVE-2026-159194: scanner repository only (unvetted, 2026-12-27). CVE-2026-55797: GitHub repository listed since 2026-11-09 (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Neither on CISA KEV (AEGIS KEV catalog 2026.12.23); secondary reports also say no KEV listing. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: CVE-2026-159194 0.009 (62.0th percentile); CVE-2026-55797 0.042 (91.5th percentile)."
+    ],
+    [
+      "Patch availability / priority",
+      "Forgejo 15.0.15 and 17.0.5 (Forgejo announcement); 16.x is unsupported per secondary reports. Argo CD 3.3.15 (release notes read), 3.4.10 and 3.5.4 (CNA text). Priority: high for Forgejo instances with Actions enabled."
+    ]
+  ],
+  "affected": [
+    [
+      "Forgejo before 15.0.15 and 16.x/17.x before 17.0.5 with Forgejo Actions enabled (Forgejo announcement; version ranges from CVE text)",
+      "Theft of CI secrets and tampering with source or releases via untrusted pull requests."
+    ],
+    [
+      "Argo CD 2.11.0 up to 3.3.15, 3.4.10, 3.5.4 (CNA text)",
+      "Repo-server compromise exposing Git, Helm and OCI credentials used for Kubernetes deployments."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade Forgejo to 15.0.15 or 17.0.5; until then set [actions] ENABLED=false.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Rotate repository and organisation secrets available to pull_request_target workflows and review recent workflow runs and commits since 2026-12-01.",
+      "Within 72 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade Argo CD to 3.3.15, 3.4.10, 3.5.4 or later and limit who can create repositories or credential templates.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Forgejo announcement issue 66 (2026-12-23) read; release notes pages blocked to automated fetch."
+    ],
+    [
+      "Release date",
+      "Forgejo 15.0.15/17.0.5 announced 2026-12-23 (2026-12-24 per secondary reports); Argo CD 3.3.15 released October 2026."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Exploitation reported via CVE text and secondary reports only; scanner published 2026-12-27."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "Forgejo release notes on Codeberg (robots-blocked), the Codeberg Mastodon post and the Belgian CCB warning could not be opened; the exploitation account comes from the CVE text and two secondary articles, one of which showed defacement text. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from Forgejo: an Actions vulnerability affected all instances and is fixed in 15.0.15 and 17.0.5, with a disable-Actions mitigation. Reported but not verified from a primary page: use of the exploit against the Forgejo organisation on Codeberg. New today is a public scanner, which makes discovery of unpatched instances easier.",
+  "sources": [
+    {
+      "title": "Forgejo security announcement: Forgejo v15.0.15 and v17.0.5 (vendor advisory, issue 66)",
+      "url": "https://codeberg.org/forgejo/security-announcements/issues/66"
+    },
+    {
+      "title": "Forgejo Mastodon mitigation post, 2026-12-22 (vendor)",
+      "url": "https://floss.social/@forgejo/117831604053194879"
+    },
+    {
+      "title": "Forgejo 17.0.5 release notes (cited in AEGIS record; not opened)",
+      "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+    },
+    {
+      "title": "CCB Belgium warning on Forgejo exploited in the wild (cited in AEGIS record; not opened)",
+      "url": "https://ccb.belgium.be/advisories/warning-critical-vulnerability-forgejo-exploited-wild-patch-immediately"
+    },
+    {
+      "title": "SecurityOnline: Forgejo zero-day CVE-2026-159194 exploited (secondary, 2026-12-24)",
+      "url": "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+    },
+    {
+      "title": "Daily Security Review: Forgejo patches zero-day used against Codeberg (secondary, 2026-12-24)",
+      "url": "https://dailysecurityreview.com/resources/forgejo-patches-zero-day-cve-2026-159194-used-against-codeberg/"
+    },
+    {
+      "title": "Argo CD v3.3.15 release notes (vendor)",
+      "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.3.15"
+    },
+    {
+      "title": "GitHub foxcornlab/forgejo-scanner (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/foxcornlab/forgejo-scanner"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-159194 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-159194"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-55797 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-55797"
+    }
+  ],
+  "alertIds": [
+    "8e2aa1a4d7b1",
+    "94ccc982b5d3"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

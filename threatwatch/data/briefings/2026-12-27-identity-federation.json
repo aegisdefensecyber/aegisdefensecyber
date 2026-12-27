@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "ROUTINE",
+  "title": "Repository referencing Okta Access Gateway admin command injection CVE-2026-115547 flagged as public PoC - Threat Intelligence Update",
+  "headline": "AEGIS flagged a public exploit reference on 2026-12-27 for Okta Access Gateway CVE-2026-115547 (CVSS 9.1), which lets an authenticated OAG administrator run system commands. The repository is titled as a perimeter-defense capstone project and could not be opened, so it may not be exploit code. EPSS is 0.005.",
+  "summary": "Per Okta's CVE text, an input validation issue in the Okta Access Gateway Admin Console lets an authenticated administrator execute system commands as the OAG service account (published 2026-10-23). The new GitHub repository, CyberProjects341/enterprise-identity-perimeter-defense-oag-capstone (updated 2026-12-27), has a name suggesting a student or defensive project; whether it contains working exploit code is unknown. Exploitation requires admin credentials. Priority is ROUTINE; the main action is to confirm OAG is on a fixed release and admin access is tightly controlled.",
+  "changes": [
+    "2026-12-27 12:07 UTC: AEGIS first-PoC alert for CVE-2026-115547 (GitHub repository updated 2026-12-27; unvetted, not opened). AEGIS record lastModified 2026-10-23."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-115547, CVSS 3.1 9.1 AV:N/AC:L/PR:H/S:C (Okta CNA, AEGIS record lastModified 2026-10-23); CWE-20, CWE-94."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; authenticated OAG administrator (CNA text)."
+    ],
+    [
+      "Potential impact",
+      "System command execution in the context of the OAG service account, on a gateway that fronts on-premises applications."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "One repository flagged 2026-12-27; content not verified (rate-limited fetch)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.005 (46.5th percentile), unchanged."
+    ],
+    [
+      "Patch availability / priority",
+      "Okta advisory not referenced in the AEGIS record and not opened; fixed version not stated in sources read. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Okta Access Gateway (versions not stated in sources read)",
+      "Compromise of the gateway brokering access to on-premises applications, if an admin account is abused."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Confirm OAG is on the latest release per Okta's advisory for CVE-2026-115547 and restrict Admin Console access to named administrators with MFA.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Review OAG admin audit logs for unexpected configuration changes.",
+      "Within 30 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Okta advisory not opened."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-10-23."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Repository flagged; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The flagged repository could not be opened (fetch service rate-limited by GitHub), and Okta's advisory was not located; facts come from the AEGIS record. Pages were read through an automated fetch service; JavaScript-only vendor portals and some GitHub pages could not be rendered and are marked 'not opened'. Web search returned result titles only.",
+  "judgment": "Confirmed from the CVE record: admin-authenticated command injection in OAG. Unverified: whether the new repository is a working exploit; its title suggests a defensive project. No exploitation or KEV listing is reported.",
+  "sources": [
+    {
+      "title": "NVD CVE-2026-115547 (Okta CNA text; no vendor advisory link in record)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115547"
+    },
+    {
+      "title": "GitHub CyberProjects341/enterprise-identity-perimeter-defense-oag-capstone (AEGIS pocs data; not opened)",
+      "url": "https://github.com/CyberProjects341/enterprise-identity-perimeter-defense-oag-capstone"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-115547 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-115547"
+    }
+  ],
+  "alertIds": [
+    "ee21d73ce443"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

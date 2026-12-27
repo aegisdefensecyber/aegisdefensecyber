@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ELEVATED",
+  "title": "IBM Langflow unauthenticated webhook flow execution CVE-2026-8505 enters EPSS top 10% - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for IBM Langflow OSS CVE-2026-8505 (CVSS 9.8), which lets an unauthenticated attacker who knows a flow's UUID run that flow because webhook authentication is off by default, rose from 0.0346 to 0.0373 (90.4th percentile) on 2026-12-27. IBM fixed it in Langflow OSS 1.10.1 on 2026-07-02.",
+  "summary": "IBM's bulletin (2026-07-02) says Langflow OSS 1.0.0 to 1.10.0 bypasses the webhook API key check when WEBHOOK_AUTH_ENABLE is False, the default, so anyone who knows a flow's UUID can execute it, potentially leading to remote code execution. IBM recommends upgrading to 1.10.1 and lists no workarounds. The EPSS change is small but crosses the top-10% alert threshold. Langflow flows often hold API keys for AI and data services.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS for CVE-2026-8505 from 0.03456 (89.7th percentile, file 2026-12-25) to 0.03725 (90.4th percentile, file 2026-12-26). AEGIS record from the CVE List (published 2026-07-17)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-8505, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (IBM bulletin 2026-07-02)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; no authentication, but the attacker must know a flow UUID (IBM)."
+    ],
+    [
+      "Potential impact",
+      "Execution of arbitrary flows as their owner, potentially remote code execution and misuse of connected credentials (IBM)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or IBM bulletin."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.037 (90.4th percentile), up from 0.035."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed in Langflow OSS 1.10.1; no workarounds (IBM). Priority: elevated; high for internet-exposed Langflow."
+    ]
+  ],
+  "affected": [
+    [
+      "IBM Langflow OSS 1.0.0 to 1.10.0 (IBM)",
+      "Unauthenticated execution of AI workflows, exposing connected data sources and API keys."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade Langflow to 1.10.1 or later and set WEBHOOK_AUTH_ENABLE=True.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Remove direct internet exposure of Langflow and rotate API keys stored in flows.",
+      "Within 14 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "IBM bulletin (2026-07-02) read; no revisions since."
+    ],
+    [
+      "Release date",
+      "Fixed 2026-07-02."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "Small EPSS rise; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "The IBM bulletin was read from a stored copy dated 2026-10-24. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: IBM fixed CVE-2026-8505 in Langflow OSS 1.10.1 with no workaround. New today is only a small EPSS rise across the 90th percentile; no exploitation, PoC or KEV listing is reported.",
+  "sources": [
+    {
+      "title": "IBM Security Bulletin: Authentication Bypass in Webhook Endpoints (Langflow, node 7278921; vendor advisory)",
+      "url": "https://www.ibm.com/support/pages/node/7278921"
+    },
+    {
+      "title": "GitHub advisory GHSA-cf6m-vc3m-7cgm (AEGIS advisory feed; not opened)",
+      "url": "https://github.com/advisories/GHSA-cf6m-vc3m-7cgm"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-8505 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-8505"
+    }
+  ],
+  "alertIds": [
+    "0e967cc144d7"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

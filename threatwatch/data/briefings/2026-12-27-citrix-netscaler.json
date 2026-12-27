@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "watch": "citrix-netscaler",
+  "watchName": "Citrix & NetScaler (application delivery, gateway & virtual apps)",
+  "priority": "HIGH",
+  "title": "EPSS for NetScaler SVM authentication flaw CVE-2026-141110 jumps to top 5% with three public PoCs - Threat Intelligence Update",
+  "headline": "AEGIS EPSS for Citrix NetScaler SVM CVE-2026-141110 (CVSS 4.0 9.4, adjacent network, no authentication, CWE-287) rose from 0.010 to 0.088 (95.5th percentile) on 2026-12-27. Three unvetted GitHub PoCs or scanners have been listed since 2026-12-11. Versions before 14.1-73.64 and 13.1-64.43 are affected per the CVE text.",
+  "summary": "CVE-2026-141110 is an authentication flaw in the NetScaler SDX Service VM (SVM), the management plane of SDX appliances, published 2026-12-10 with Citrix bulletin CTX697390. The CVSS 4.0 vector is adjacent-network, no privileges, no user interaction, with high impact on the SVM and subsequent systems, which would mean control over the hosted NetScaler instances. One PoC repository title describes it as an SVM auth bypass. Citrix's bulletin could not be rendered, so exploitation wording and fixed builds are not confirmed from the vendor; the CVE text names versions before 14.1-73.64 and 13.1-64.43. The new signal is a large EPSS rise.",
+  "changes": [
+    "2026-12-27 00:17 UTC: AEGIS EPSS jump for CVE-2026-141110 from 0.00979 (64.1st percentile, file 2026-12-25) to 0.08817 (95.5th percentile, file 2026-12-26). AEGIS record lastModified 2026-12-15."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-141110, CVSS 4.0 9.4 AV:A/AC:L/AT:N/PR:N/UI:N (Citrix CNA, AEGIS record lastModified 2026-12-15); CWE-287."
+    ],
+    [
+      "Attack vector / authentication",
+      "Adjacent network (management network reachability); no authentication (CVSS vector)."
+    ],
+    [
+      "Potential impact",
+      "Takeover of the SDX management VM, and through it the NetScaler instances it hosts (assessment from the CVSS subsequent-system impact)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data or sources read."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed."
+    ],
+    [
+      "Public PoC / exploit",
+      "Three unvetted GitHub repositories in AEGIS data (hashgraph-online 2026-12-11, foxcornlab scanner 2026-12-12, dinosn 2026-12-13)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.23). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "AEGIS EPSS 2026-12-26: 0.088 (95.5th percentile), up from 0.010."
+    ],
+    [
+      "Patch availability / priority",
+      "Versions before 14.1-73.64 and 13.1-64.43 affected (CVE text); Citrix bulletin not opened, so fixed builds not confirmed from the vendor. Priority: high where SVM is reachable beyond a dedicated management network."
+    ]
+  ],
+  "affected": [
+    [
+      "Citrix NetScaler SDX Service VM before 14.1-73.64 and 13.1-64.43 (CVE text)",
+      "Control of the appliance management plane and all hosted ADC/Gateway instances."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm SVM management interfaces are reachable only from a dedicated management network.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Upgrade SVM to the fixed build named in CTX697390 (CVE text indicates 14.1-73.64 or 13.1-64.43 and later).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Review SVM logins and instance configuration changes since 2026-12-10.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CTX697390 not opened (JavaScript-only page)."
+    ],
+    [
+      "Release date",
+      "Published 2026-12-10."
+    ],
+    [
+      "New CVEs",
+      "None in this watch beyond those listed."
+    ],
+    [
+      "Affected-version changes",
+      "None identified by this run."
+    ],
+    [
+      "CVSS changes",
+      "None identified by this run."
+    ],
+    [
+      "Exploitation intelligence",
+      "EPSS rise; three public PoCs; no exploitation reports."
+    ],
+    [
+      "KEV additions",
+      "None in AEGIS KEV data (catalog 2026.12.23, fetched 2026-12-27 11:57 UTC)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor in sources read."
+    ]
+  ],
+  "limitations": "Citrix's support article returned a JavaScript-only page; severity, preconditions and fixed builds come from the AEGIS record (CNA text and CVSS). PoC repositories were not opened. AEGIS EPSS figures: file dated 2026-12-26 (fetched 2026-12-27 11:57 UTC) compared with the file dated 2026-12-25. In this update about 40 CVEs at least doubled to above 0.03, against 5 the day before, so part of the rise may be a model-wide shift; EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed from the CVE record: an unauthenticated, adjacent-network authentication flaw in NetScaler SVM with public PoCs. Not reported: exploitation or KEV listing. New today is an EPSS jump into the top 5%.",
+  "sources": [
+    {
+      "title": "Citrix bulletin CTX697390 (vendor advisory; not opened, page did not render)",
+      "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390"
+    },
+    {
+      "title": "GitHub dinosn/CVE-2026-141110 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/dinosn/CVE-2026-141110"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-141110 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-141110"
+    }
+  ],
+  "alertIds": [
+    "0acf7113ef5b"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-27T12:58:41Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
