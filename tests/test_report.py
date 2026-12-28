@@ -214,3 +214,73 @@ class ExploitationTextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WorldSectionTests(unittest.TestCase):
+    """Section 8: critical/high Global Intelligence events from the last 24 hours."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        (self.dir / "cves").mkdir()
+        (self.dir / "cves" / "index.json").write_text(json.dumps({"fields": FIELDS, "items": []}))
+        self.gi = self.dir / "active-threats.json"
+        self.brief = {"edition": "2026-11-22",
+                      "window": {"start": "2026-11-21T11:50:00+00:00", "end": "2026-11-22T11:50:00+00:00"},
+                      "executive": {"counts": {"kevTotal": 1790}}, "cves": [], "changes": []}
+
+    def ev(self, gid, priority, upd, published=None, **kw):
+        return {"id": gid, "title": kw.get("title", f"Event {gid} [x]"), "priority": priority, "status": "active",
+                "countries": ["Cuba", "United States"], "ai_generated": True,
+                "published_at": published or upd, "last_substantive_update": upd, **kw.get("extra", {})}
+
+    def compose(self, records, demo=False):
+        self.gi.write_text(json.dumps({"demo": demo, "records": records}))
+        rep, _ = R.compose(self.brief, R.Catalog(self.dir, gi_threats=self.gi), {}, None, NOW)
+        return rep
+
+    def test_lists_recent_critical_and_high_only(self):
+        rep = self.compose([
+            self.ev("GI-2026-0001", "HIGH", "2026-11-22T09:00:00Z"),
+            self.ev("GI-2026-0002", "CRITICAL", "2026-11-22T08:00:00Z", published="2026-11-21T20:00:00Z"),
+            self.ev("GI-2026-0003", "MEDIUM", "2026-11-22T09:30:00Z"),
+            self.ev("GI-2026-0004", "CRITICAL", "2026-11-20T09:00:00Z"),           # older than 24 h
+            self.ev("GI-2026-0005", "CRITICAL", "2026-11-22T07:00:00Z", extra={"status": "resolved"}),
+        ])
+        self.assertEqual(R.validate_report(rep), [])
+        self.assertEqual([s["id"] for s in rep["sections"]][-1], "world")
+        sec = next(s for s in rep["sections"] if s["id"] == "world")
+        self.assertEqual(sec["num"], 8)
+        table = next(b for b in sec["blocks"] if b["type"] == "table")
+        ids = [r[1].split("[")[-1].split("]")[0] for r in table["rows"]]
+        self.assertEqual(ids, ["GI-2026-0002", "GI-2026-0001"])               # critical first
+        self.assertTrue(table["rows"][0][3].startswith("Updated "))
+        self.assertTrue(table["rows"][1][3].startswith("New "))
+        self.assertIn(R.GI_ASSESSMENT + "GI-2026-0002", table["rows"][0][1])
+        self.assertIn("Event GI-2026-0002 (x)", table["rows"][0][1])            # brackets neutralised
+        self.assertIn("AI-generated", json.dumps(sec["blocks"]))
+        summary = json.dumps(next(s for s in rep["sections"] if s["id"] == "summary")["blocks"])
+        self.assertIn("Global security events", summary)
+        self.assertIn("2 critical or high events", summary)
+
+    def test_empty_or_missing_or_demo(self):
+        for recs, demo in (([], False), ([self.ev("GI-2026-0001", "CRITICAL", "2026-11-22T09:00:00Z")], True)):
+            rep = self.compose(recs, demo)
+            self.assertEqual(R.validate_report(rep), [])
+            self.assertIn("No critical or high global security events", self.text(rep))
+        self.gi.unlink()
+        rep, _ = R.compose(self.brief, R.Catalog(self.dir, gi_threats=self.gi), {}, None, NOW)
+        self.assertIn("No critical or high global security events", self.text(rep))
+        self.assertNotIn("Global security events", json.dumps(rep["sections"][0]["blocks"]))
+
+    def text(self, rep):
+        return json.dumps(next(s for s in rep["sections"] if s["id"] == "world")["blocks"])
+
+
+class LegacyReportTests(unittest.TestCase):
+    def test_seven_section_reports_still_validate(self):
+        rep = {"title": R.TITLE, "dateLabel": "x", "window": "x", "sourceNote": "x", "references": [], "footer": "x",
+               "sections": [{"id": sid, "num": i + 1, "title": t, "blocks": [{"type": "p", "text": "ok"}]}
+                            for i, (sid, t) in enumerate(R.SECTIONS[:7])]}
+        self.assertEqual(R.validate_report(rep), [])
+        rep["sections"] = rep["sections"][:6]
+        self.assertTrue(R.validate_report(rep))

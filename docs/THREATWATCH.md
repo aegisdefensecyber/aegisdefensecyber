@@ -183,12 +183,13 @@ python scripts/validate_data.py
 python -m http.server 8000   # then open http://localhost:8000/threatwatch/
 ```
 
-## Daily brief document (seven sections, issued 7:00 AM ET)
+## Daily brief document (eight sections, issued 7:00 AM ET)
 
 The brief page renders `brief.report` as a framed document laid out like the reference brief of 2026-11-22:
 1 Executive Intelligence Summary · 2 Critical Vulnerability Intelligence · 3 Active Exploitation and Threat Campaigns ·
 4 Industry and Market Threat Landscape · 5 Threat Actor Intelligence · 6 Enterprise Risk and Remediation Decisions ·
-7 Significant Changes to Previously Reported Issues · Primary Public References.
+7 Significant Changes to Previously Reported Issues · 8 Global Security Events (Global Intelligence) ·
+Primary Public References.
 
 **Automated each morning** (`scripts/tw/report.py`), from the catalog:
 - *Newly prioritized CVEs*: new CISA KEV additions; CVEs newly reported exploited / zero-day by Google Project Zero,
@@ -200,6 +201,13 @@ The brief page renders `brief.report` as a framed document laid out like the ref
   "not established" / "not verified".
 - Section 7 follows every CVE prioritized in the last 14 days (`data/report-state.json`) and reports KEV listing,
   new exploitation reports, new public exploits, NVD scoring, fix references and EPSS moves ≥ 0.10.
+- Section 8 lists up to 8 CRITICAL and HIGH Global Intelligence events (geopolitical, military, cyber, infrastructure,
+  humanitarian) published or substantively updated in the 24 hours before the brief, read from
+  `global-intelligence/data/active-threats.json` (built just before ThreatWatch in each slot). Each row links to the
+  assessment page and says whether the event is new or updated; AI-generated assessments are disclosed. The executive
+  summary adds a one-line pointer to the leading event. Resolved, archived and demo records are left out, and if the
+  file is missing the section says no events were found, so ThreatWatch never depends on Global Intelligence to publish.
+  Reports published before section 8 existed keep their seven sections and still validate.
 
 The publisher composes the report when the brief is published, then **re-composes it after the catalog build** so it
 uses that morning's zero-day, PoC and ATT&CK data.
