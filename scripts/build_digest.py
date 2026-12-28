@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Email copy of the morning ThreatWatch brief.
 
-Renders the day's seven-section brief document as a self-contained, inline-styled
+Renders the day's eight-section brief document as a self-contained, inline-styled
 HTML email page at threatwatch/email/<edition>.html. The page is published with the
 site, and the email service (Zoho Campaigns) fetches it by URL when the morning
 campaign is created (see send_digest.py).

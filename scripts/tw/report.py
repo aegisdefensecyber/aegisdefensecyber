@@ -1,16 +1,18 @@
 """Daily Enterprise Cybersecurity Threat Intelligence Brief — the published document.
 
-The brief page renders `brief["report"]`: a fixed seven-section document (plus primary
-references) laid out like Aegis's reference brief of 2026-11-22.
+The brief page renders `brief["report"]`: a fixed eight-section document (plus primary
+references; section 8 lists Global Intelligence events) laid out like Aegis's reference brief of 2026-11-22.
 
   1. Executive Intelligence Summary         5. Threat Actor Intelligence
   2. Critical Vulnerability Intelligence    6. Enterprise Risk and Remediation Decisions
   3. Active Exploitation and Threat Campaigns  7. Significant Changes to Previously Reported Issues
-  4. Industry and Market Threat Landscape   Primary Public References
+  4. Industry and Market Threat Landscape   8. Global Security Events (Global Intelligence)
+                                            Primary Public References
 
 Every section is generated automatically each morning from the feeds (CISA KEV, NVD, FIRST
 EPSS, Google Project Zero, ENISA EUVD, VulnCheck KEV, Metasploit, Exploit-DB, PoC-in-GitHub,
-MITRE ATT&CK / CTID). The wording is deliberately conservative: anything the feeds cannot
+MITRE ATT&CK / CTID). Section 8 lists critical and high events published or updated in the last
+24 hours in global-intelligence/data/active-threats.json, linking to each assessment. The wording is deliberately conservative: anything the feeds cannot
 establish is stated as "not established" / "not verified", never guessed.
 
 An analyst can replace any section for a given day with reviewed text by adding
@@ -25,7 +27,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -42,12 +44,19 @@ SECTIONS = [
     ("actors", "Threat Actor Intelligence"),
     ("remediation", "Enterprise Risk and Remediation Decisions"),
     ("changes", "Significant Changes to Previously Reported Issues"),
+    ("world", "Global Security Events (Global Intelligence)"),
 ]
 SECTION_IDS = [s for s, _ in SECTIONS]
+LEGACY_SECTION_IDS = SECTION_IDS[:7]   # daily reports published before section 8 (Global Intelligence) was added
 MAX_PRIORITIZED = 6          # CVEs given full write-ups in section 2
 MAX_NEW_CRITICAL = 3         # newly published (not exploited) critical CVEs among them
 TRACK_DAYS = 14              # how long a prioritized CVE is followed in section 7
 MAX_CHANGES = 10
+WORLD_HOURS = 24             # section 8: Global Intelligence events published or updated in this many hours
+MAX_WORLD = 8
+WORLD_PRIORITIES = ("CRITICAL", "HIGH")
+GI_PAGE = "https://aegisdefensecyber.com/global-intelligence/"
+GI_ASSESSMENT = GI_PAGE + "assessment.html?id="
 KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 EPSS_PAGE = "https://www.first.org/epss/"
 P0_PAGE = "https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY"
@@ -545,8 +554,11 @@ def select_items(brief: dict, catalog: "Catalog", tracked_before: set[str], now:
 
 # ------------------------------------------------------------------ catalog access
 class Catalog:
-    def __init__(self, data_dir: Path):
+    def __init__(self, data_dir: Path, gi_threats: Path | None = None):
         self.dir = data_dir / "cves"
+        # Global Intelligence public output (built just before ThreatWatch in each slot)
+        self.gi_threats = gi_threats if gi_threats is not None else \
+            data_dir.parent.parent / "global-intelligence" / "data" / "active-threats.json"
         idx = _read(self.dir / "index.json") or {}
         fields = idx.get("fields") or []
         self._rows = [dict(zip(fields, r)) for r in idx.get("items") or []]
@@ -556,6 +568,13 @@ class Catalog:
 
     def rows(self) -> list[dict]:
         return self._rows
+
+    def world_events(self) -> list[dict]:
+        """Published, non-demo Global Intelligence records (empty if the file is missing or unreadable)."""
+        doc = _read(self.gi_threats) or {}
+        if not isinstance(doc, dict) or doc.get("demo"):
+            return []
+        return [r for r in doc.get("records") or [] if isinstance(r, dict) and not r.get("demo")]
 
     def record(self, cid: str) -> dict | None:
         if cid not in self._cache:
@@ -642,11 +661,12 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
         "actors": _actors(top),
         "remediation": _remediation(top, tracked),
         "changes": _changes(tracked, catalog, brief),
+        "world": _world(catalog, brief_now(brief)),
     }
     ed = (editorial or {}).get("report") or {}
     ed_secs = ed.get("sections") or {}
     sections = []
-    for (sid, title), num in zip(SECTIONS, range(1, 8)):
+    for (sid, title), num in zip(SECTIONS, range(1, len(SECTIONS) + 1)):
         blocks = ed_secs.get(sid) or gen[sid]
         sections.append({"id": sid, "num": num, "title": title, "source": "editorial" if ed_secs.get(sid) else "generated",
                          "blocks": blocks})
@@ -738,7 +758,73 @@ def _summary(brief, items, top, tracked, catalog, w_start, w_end) -> list[dict]:
         rows.insert(3, ["New zero-day / in-the-wild reports", _join([f"{i.cve} ({i.label})" for i in zero[:4]])])
     out.append(_table(["Metric", "Assessment"], rows))
     out.append(_p("**Top five actions:** " + _top_actions(top, tracked)))
+    world = world_selection(catalog, brief_now(brief))
+    crit = [r for r in world if r.get("priority") == "CRITICAL"]
+    if world:
+        out.append(_p(f"**Global security events:** {_n(len(world), 'critical or high event')} published or updated in "
+                      f"Global Intelligence in the last {WORLD_HOURS} hours"
+                      + f", led by {_plain((crit or world)[0]['title'], 160)} ({(crit or world)[0]['id']})"
+                      + ". See section 8."))
     out.extend(watchlist_blocks(catalog))
+    return out
+
+
+def brief_now(brief: dict) -> datetime:
+    """The moment the brief's window ends (falls back to its publication time)."""
+    for t in ((brief.get("window") or {}).get("end"), brief.get("updatedAt"), brief.get("publishedAt")):
+        try:
+            return datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+    return datetime.now(timezone.utc)
+
+
+def _plain(t: str | None, n: int) -> str:
+    """Record text made safe for report markup: no link/bold syntax, trimmed."""
+    t = _clean_text(t).replace("[", "(").replace("]", ")").replace("**", "")
+    return _trim(t, n).rstrip(" ;,:.") if len(t) > n else t
+
+
+def world_selection(catalog: "Catalog", now: datetime) -> list[dict]:
+    """Critical/high Global Intelligence events published or substantively updated in the last WORLD_HOURS."""
+    since = now - timedelta(hours=WORLD_HOURS)
+    out = []
+    for r in catalog.world_events():
+        if r.get("priority") not in WORLD_PRIORITIES or r.get("status") in ("resolved", "archived"):
+            continue
+        try:
+            upd = datetime.fromisoformat(str(r.get("last_substantive_update")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if since <= upd <= now + timedelta(minutes=5) and str(r.get("id", "")).startswith("GI-"):
+            out.append({**r, "_upd": upd})
+    out.sort(key=lambda r: (WORLD_PRIORITIES.index(r["priority"]), -r["_upd"].timestamp(), r["id"]))
+    return out
+
+
+def _world(catalog: "Catalog", now: datetime) -> list[dict]:
+    sel = world_selection(catalog, now)
+    if not sel:
+        return [_p(f"No critical or high global security events were published or updated in Global Intelligence "
+                   f"in the last {WORLD_HOURS} hours. All tracked events: [Global Intelligence]({GI_PAGE})")]
+    rows = []
+    for r in sel[:MAX_WORLD]:
+        upd = r["_upd"].astimezone(ET)
+        new = r.get("published_at") == r.get("last_substantive_update")
+        rows.append([r["priority"].title(),
+                     f"{_plain(r.get('title'), 240)} [{r['id']}]({GI_ASSESSMENT}{r['id']})",
+                     _plain(", ".join(str(c) for c in (r.get("countries") or [])[:4]) or "Global", 80),
+                     f"{'New' if new else 'Updated'} {upd:%b} {upd.day}, {upd:%-I:%M %p} ET"])
+    out = [_p(f"{_n(len(sel), 'critical or high event')} published or substantively updated in AEGIS Global "
+              f"Intelligence in the last {WORLD_HOURS} hours (geopolitical, military, cyber, critical infrastructure "
+              "and humanitarian). Each linked assessment separates confirmed facts from attributed claims and lists "
+              "its sources."),
+           _table(["Priority", "Event", "Countries", "Published / updated"], rows)]
+    if len(sel) > MAX_WORLD:
+        out.append(_p(f"{len(sel) - MAX_WORLD} more on the [Global Intelligence page]({GI_PAGE})."))
+    if any(r.get("ai_generated") for r in sel[:MAX_WORLD]):
+        out.append(_p("These assessments are AI-generated and published after automated quality validation; "
+                      "each assessment page states whether a person reviewed it."))
     return out
 
 
@@ -1147,7 +1233,9 @@ def validate_report(rep: Any, section_ids: list[str] | None = None) -> list[str]
     if errs:
         return errs
     ids = [s.get("id") for s in rep["sections"]]
-    if ids != (section_ids or SECTION_IDS):
+    # editions composed before section 8 existed keep their seven sections
+    allowed = [section_ids] if section_ids else [SECTION_IDS, LEGACY_SECTION_IDS]
+    if ids not in allowed:
         errs.append(f"report sections out of order: {ids}")
     for s in rep["sections"]:
         try:

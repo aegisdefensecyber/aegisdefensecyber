@@ -185,7 +185,7 @@ def main() -> int:
 
 
 def attach_report(brief: dict, editorial: dict | None, now, track: dict | None = None) -> dict:
-    """Compose the seven-section report into brief['report']; returns the new tracking state.
+    """Compose the eight-section report into brief['report']; returns the new tracking state.
 
     `track` is the state the edition is measured against; by default the base state of
     the brief's edition (so intra-day updates compare with yesterday, not with the morning)."""
