@@ -1,0 +1,175 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-28T11:46:00Z",
+  "last_verified": "2026-12-28T11:46:00Z",
+  "last_substantive_update": "2026-12-28T11:46:00Z",
+  "update_history": [
+    {
+      "date": "2026-12-28T11:46:00Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0208",
+  "title": "Halo takes its entire hosted HaloPSA platform offline for about eight hours after a public no-login 'Halo2Shell' exploit chain gives attackers SYSTEM access to servers",
+  "location": "Global (HaloPSA hosted and self-hosted customers; vendor Halo Service Solutions)",
+  "regions": [
+    "Global",
+    "Europe"
+  ],
+  "countries": [
+    "United Kingdom"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-27",
+  "trend": "Stable",
+  "summary": "A proof-of-concept exploit chain dubbed Halo2Shell for HaloPSA, a professional services automation and ticketing platform widely used by managed service providers, was published on GitHub at about 20:35 UTC on 27 December 2026. The chain lets an unauthenticated attacker go from an anonymous request to the ticket creation API to creating an administrator API key and running code on the Windows server as SYSTEM. The researcher rated it 9.8 out of 10 and demonstrated it against version 2.250.112; no CVE had been assigned. Halo took every hosted instance offline at 22:37 UTC while it patched the original flaw and further critical flaws, and reported all hosted instances patched and back online at 06:25 UTC on 28 December, with fix files uploaded for self-hosted customers. Halo says its firewall logs show no evidence of breach, and Huntress has not observed exploitation in its partners' environments. Self-hosted servers remain exposed until patched.",
+  "impact_assessment": "Observed: a vendor-wide shutdown of a hosted MSP platform after a working unauthenticated exploit became public. Assessment: because MSPs use HaloPSA to manage many client environments, unpatched self-hosted servers are an attractive supply-chain entry point; the public exploit and the December wave of AI-assisted attacks make rapid exploitation of unpatched systems likely.",
+  "priority_rationale": "HIGH: public, unauthenticated remote code execution exploit for an MSP platform that forced a global hosted-service shutdown; no confirmed exploitation yet.",
+  "confirmed_facts": [
+    {
+      "text": "The Halo2Shell exploit chain and proof-of-concept code were published on GitHub at about 20:35 UTC on 27 December 2026.",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "The chain lets an unauthenticated request to HaloPSA's ticket creation API lead to an administrator API key and code execution on the Windows server with SYSTEM privileges.",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "The researcher rated the flaw 9.8 out of 10 and demonstrated it against HaloPSA 2.250.112; no CVE had been assigned.",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "text": "Halo took all hosted HaloPSA instances offline at 22:37 UTC on 27 December.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Halo reported all hosted instances patched and back online at 06:25 UTC on 28 December, with fix files uploaded for self-hosted customers but no build number published.",
+      "sources": [
+        1,
+        3
+      ]
+    },
+    {
+      "text": "Huntress said it had not observed exploitation of Halo2Shell in its partners' environments.",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Self-hosted operators were advised to take servers, including test and UAT copies, offline until fixed files are installed, or block POST requests to /api/tickets and /api/kbarticle/vote at a web application firewall.",
+      "sources": [
+        1,
+        2
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "Halo reviewed its WAF logs multiple times and found no evidence of breach.",
+      "sources": [
+        0,
+        3
+      ],
+      "attributed_to": "Halo Service Solutions, via its status page"
+    },
+    {
+      "text": "The researcher who published the exploit is Sean Bales.",
+      "sources": [
+        0,
+        3
+      ],
+      "attributed_to": "TMC Insight and Nvdium"
+    },
+    {
+      "text": "About 56 likely HaloPSA servers with the Huntress agent were identified.",
+      "sources": [
+        0,
+        2
+      ],
+      "attributed_to": "Huntress"
+    }
+  ],
+  "unknowns": [
+    "Full range of affected versions",
+    "Number of internet-exposed self-hosted HaloPSA servers",
+    "Whether any server was compromised before patching"
+  ],
+  "reassessment_triggers": [
+    "Confirmed exploitation in the wild",
+    "CVE assignment or CISA KEV listing",
+    "Reports of MSP client compromises linked to HaloPSA"
+  ],
+  "monitoring_actions": [
+    "Track Halo status page and advisories",
+    "Watch CISA KEV and Huntress updates",
+    "Monitor for ransomware or MSP supply-chain incidents involving HaloPSA"
+  ],
+  "sources": [
+    {
+      "publisher": "TMC Insight",
+      "title": "Public Halo2Shell Exploit Prompts Global HaloPSA Shutdown",
+      "published": "2026-12-28",
+      "url": "https://insight.tmcnet.com/insight/public-halo2shell-exploit-prompts-global-halopsa-shutdown-2b5da8",
+      "type": "news",
+      "accessed": "2026-12-28",
+      "region": "North America"
+    },
+    {
+      "publisher": "Cloud News",
+      "title": "HaloPSA Halo2Shell: timeline and self-hosted steps",
+      "published": "2026-12-28",
+      "url": "https://cloudnews.tech/halopsa-halo2shell-hosted-platform-offline-timeline-self-hosted/",
+      "type": "news",
+      "accessed": "2026-12-28",
+      "region": "Europe"
+    },
+    {
+      "publisher": "ForeThreat",
+      "title": "Public \"Halo2Shell\" exploit chain gives unauthenticated attackers SYSTEM access on HaloPSA servers",
+      "published": "2026-12-28",
+      "url": "https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/",
+      "type": "news",
+      "accessed": "2026-12-28",
+      "region": "North America"
+    },
+    {
+      "publisher": "Nvdium",
+      "title": "HaloPSA no-login exploit is public; hosted service restored",
+      "published": "2026-12-28",
+      "url": "https://nvdium.com/en/articles/318671882",
+      "type": "news",
+      "accessed": "2026-12-28",
+      "region": "Global"
+    }
+  ]
+}
