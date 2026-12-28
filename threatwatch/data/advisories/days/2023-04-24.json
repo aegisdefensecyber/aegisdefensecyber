@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2023-04-24",
-  "count": 27,
+  "count": 33,
   "items": [
     {
       "id": "UBUNTU-CVE-2022-32885",
@@ -107,6 +107,156 @@
         "Ubuntu: openslp-dfsg"
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-31081",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in drivers/media/test-drivers/vidtv/vidtv_bridge.c in the Linux kernel 6.2. There is a NULL pointer dereference in vidtv_mux_stop_thread. In vidtv_stop_streaming, after dvb->mux=NULL occurs, it e…",
+      "released": "2023-04-24T06:15:00Z",
+      "updated": "2026-12-22T06:03:46Z",
+      "cves": [
+        "CVE-2023-31081"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13",
+        "Ubuntu: linux-aws-5.19",
+        "Ubuntu: linux-aws-5.8",
+        "Ubuntu: linux-aws-fips"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-31082",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in drivers/tty/n_gsm.c in the Linux kernel 6.2. There is a sleeping function called from an invalid context in gsmld_write, which will block the kernel. Note: This has been disputed by 3rd partie…",
+      "released": "2023-04-24T06:15:00Z",
+      "updated": "2026-12-22T06:03:46Z",
+      "cves": [
+        "CVE-2023-31082"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-31083",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in drivers/bluetooth/hci_ldisc.c in the Linux kernel 6.2. In hci_uart_tty_ioctl, there is a race condition between HCIUARTSETPROTO and HCIUARTGETPROTO. HCI_UART_PROTO_SET is set before hu->proto …",
+      "url": "https://ubuntu.com/security/notices/USN-6439-1",
+      "released": "2023-04-24T06:15:00Z",
+      "updated": "2026-12-22T06:03:47Z",
+      "cves": [
+        "CVE-2023-31083"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1124.130",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1171.186~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-246.280~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-31084",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in drivers/media/dvb-core/dvb_frontend.c in the Linux kernel 6.2. There is a blocking operation when a task is in !TASK_RUNNING. In dvb_frontend_get_event, wait_event_interruptible is called; the…",
+      "url": "https://ubuntu.com/security/notices/USN-6231-1",
+      "released": "2023-04-24T06:15:00Z",
+      "updated": "2026-12-22T06:03:47Z",
+      "cves": [
+        "CVE-2023-31084"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1122.128",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1169.184~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-244.278~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-31085",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "An issue was discovered in drivers/mtd/ubi/cdev.c in the Linux kernel 6.2. There is a divide-by-zero error in do_div(sz,mtd->erasesize), used indirectly by ctrl_cdev_ioctl, when mtd->erasesize is 0.",
+      "url": "https://ubuntu.com/security/notices/USN-6461-1",
+      "released": "2023-04-24T06:15:00Z",
+      "updated": "2026-12-22T06:03:47Z",
+      "cves": [
+        "CVE-2023-31085"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1125.131",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1172.187~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-248.282~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
     },
     {
       "id": "SUSE-SU-2023:1953-1",
@@ -617,6 +767,27 @@
         "Ubuntu: iotjs"
       ],
       "seen": "2026-12-13"
+    },
+    {
+      "id": "UBUNTU-CVE-2023-2007",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "The specific flaw exists within the DPT I2O Controller driver. The issue results from the lack of proper locking when performing operations on an object. An attacker can leverage this in conjunction with other vulnerabi…",
+      "released": "2023-04-24T23:15:00Z",
+      "updated": "2026-12-22T06:03:03Z",
+      "cves": [
+        "CVE-2023-2007"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-27"
     },
     {
       "id": "SUSE-SU-2023:1973-1",

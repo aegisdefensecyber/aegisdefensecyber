@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2024-02-12",
-  "count": 32,
+  "count": 36,
   "items": [
     {
       "id": "msrc_CVE-2024-24806",
@@ -94,6 +94,99 @@
       "seen": "2026-12-03"
     },
     {
+      "id": "UBUNTU-CVE-2023-52429",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "dm_table_create in drivers/md/dm-table.c in the Linux kernel through 6.7.4 can attempt to (in alloc_targets) allocate more than INT_MAX bytes, and crash, because of a missing check for struct dm_ioctl.target_count.",
+      "url": "https://ubuntu.com/security/notices/USN-6724-1",
+      "released": "2024-02-12T03:15:00Z",
+      "updated": "2026-12-22T06:04:12Z",
+      "cves": [
+        "CVE-2023-52429"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1130.136",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1176.191~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-253.287~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-25739",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "create_empty_lvol in drivers/mtd/ubi/vtbl.c in the Linux kernel through 6.7.4 can attempt to allocate zero bytes, and crash, because of a missing check for ubi->leb_size.",
+      "url": "https://ubuntu.com/security/notices/USN-6816-1",
+      "released": "2024-02-12T03:15:00Z",
+      "updated": "2026-12-22T06:10:46Z",
+      "cves": [
+        "CVE-2024-25739"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws 4.4.0-1134.140",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1179.194~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-lts-xenial 4.4.0-257.291~14.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-25740",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "A memory leak flaw was found in the UBI driver in drivers/mtd/ubi/attach.c in the Linux kernel through 6.7.4 for UBI_IOCATT, because kobj->name is not released.",
+      "released": "2024-02-12T03:15:00Z",
+      "updated": "2026-12-22T06:10:46Z",
+      "cves": [
+        "CVE-2024-25740"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
       "id": "UBUNTU-CVE-2024-25741",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -166,6 +259,42 @@
         "Azure Linux: kernel"
       ],
       "seen": "2026-11-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2024-25744",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel before 6.6.7, an untrusted VMM can trigger int80 syscall handling at any given point. This is related to arch/x86/coco/tdx/tdx.c and arch/x86/mm/mem_encrypt_amd.c.",
+      "url": "https://ubuntu.com/security/notices/USN-6680-1",
+      "released": "2024-02-12T05:15:00Z",
+      "updated": "2026-12-22T06:10:47Z",
+      "cves": [
+        "CVE-2024-25744"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-azure 4.15.0-1179.194~14.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws-hwe 4.15.0-1170.183~16.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 4.15.0-1179.194~16.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-27"
     },
     {
       "id": "RHSA-2024:0772",
