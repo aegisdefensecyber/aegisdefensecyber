@@ -1,6 +1,6 @@
 {
  "demo": false,
- "generated_at": "2026-12-29T04:42:40.883882Z",
+ "generated_at": "2026-12-29T11:40:28.947717Z",
  "records": [
   {
    "id": "GI-2026-0206",
@@ -1184,6 +1184,329 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 6
+  },
+  {
+   "id": "GI-2026-0212",
+   "demo": false,
+   "record_type": "event",
+   "title": "Citrix says an attacker exploited an Apache Axis flaw to break into its Endpoint Management cloud service on 24 December and copy customer data, credentials and keys",
+   "location": "Citrix Endpoint Management cloud service (global)",
+   "regions": [
+    "Global"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-24",
+   "published_at": "2026-12-29T11:40:28Z",
+   "last_verified": "2026-12-29T11:40:28Z",
+   "last_substantive_update": "2026-12-29T11:40:28Z",
+   "trend": "Escalating",
+   "summary": "Citrix says an attacker gained unauthorised access on 24 December 2026 to the production environment of its Citrix Endpoint Management (CEM) cloud service, taking over a cloud server through CVE-2026-90436, a critical unauthenticated flaw in the end-of-life Apache Axis 1.x library, and then reaching service credentials, customer databases and backup data. Customer data was copied. Citrix says it cut off access, rebuilt the service on new servers and notified affected customers directly, and is treating every credential and key stored for affected customers as exposed, including encrypted values. It has not said how many customers are affected or named the attacker. Cloud Software Group separately reports exploitation of the same flaw against unpatched on-premises XenMobile Server instances and has issued fixes in bulletin CTX697472.",
+   "confirmed_facts": [
+    {
+     "text": "An attacker gained unauthorised access to the Citrix Endpoint Management cloud service production environment on 24 December 2026 and copied customer data.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The attacker took over a CEM cloud server by exploiting CVE-2026-90436, a flaw in Apache Axis 1.x, and then reached service credentials, customer databases and backup data.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Citrix is treating all credentials and keys stored for affected customers as exposed, including encrypted values, and has notified affected customers.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Citrix has not disclosed how many customers are affected or named the attacker, and says it has seen no access to other Citrix products.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Citrix bulletin CTX697472 reports exploitation of unpatched on-premises XenMobile Server instances, with fixes in 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 or later.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "CVE-2026-90436 is rated CVSS 9.8 and was added to CISA's Known Exploited Vulnerabilities catalog on 18 November 2026.",
+     "sources": [
+      0,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "Exposed data may include user names, email addresses, mobile numbers, device details including location history, and directory and gateway settings.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Citrix notice as reported by ForeThreat"
+    },
+    {
+     "text": "Public exploit code for CVE-2026-90436 exists.",
+     "sources": [
+      2
+     ],
+     "attributed_to": "Daily CyberSecurity (securityonline.info), citing Rescana"
+    }
+   ],
+   "international_perspectives": [],
+   "ground_realities": [],
+   "regional_consequences": [],
+   "impact_assessment": "Observed: copying of mobile device management data, directory and gateway settings and stored secrets for some CEM cloud customers. Assessment: stolen tokens, certificates and directory credentials could give the attacker a path into customers' Active Directory, Entra ID, VPN and Wi-Fi environments and managed mobile fleets until every secret is rotated; on-premises XenMobile servers left unpatched face active exploitation.",
+   "priority_rationale": "HIGH: a breach of a widely used enterprise device management cloud with exposure of customer credentials and keys, plus active exploitation of the same flaw on on-premises servers.",
+   "unknowns": [
+    "Number of customers affected",
+    "Identity of the attacker",
+    "Whether encrypted secrets were decrypted",
+    "Whether stolen credentials have been used against customers"
+   ],
+   "reassessment_triggers": [
+    "Reports of intrusions into CEM customers using stolen secrets",
+    "A claim of responsibility or data leak",
+    "Disclosure of the number affected"
+   ],
+   "monitoring_actions": [
+    "Rotate all CEM-stored credentials, tokens, certificates and keys",
+    "Patch on-premises XenMobile Server per CTX697472",
+    "Review device enrolments and admin accounts created since 24 December"
+   ],
+   "sources": [
+    {
+     "publisher": "ForeThreat",
+     "title": "Citrix says an attacker copied customer data from its Endpoint Management cloud service through CVE-2026-90436",
+     "published": "2026-12-29",
+     "url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Cyber Security News",
+     "title": "Hackers Breach Citrix Cloud, Steal Customer Data and Expose Access Credentials",
+     "published": "2026-12-29",
+     "url": "https://cybersecuritynews.com/citrix-cloud-breach/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Daily CyberSecurity",
+     "title": "CVE-2026-90436: Citrix XenMobile RCE Actively Exploited, Patch Now",
+     "published": "2026-12-29",
+     "url": "https://securityonline.info/xenmobile-rce-cve-2026-90436/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-29T11:40:28Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-29T11:40:28Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
+  {
+   "id": "GI-2026-0215",
+   "demo": false,
+   "record_type": "event",
+   "title": "Drone attack on the Antigua and Barbuda-flagged MV Ocean Freedom in the Strait of Hormuz kills an Indian seafarer; India condemns the continued attacks on shipping",
+   "location": "Strait of Hormuz",
+   "regions": [
+    "Middle East",
+    "Asia-Pacific"
+   ],
+   "countries": [
+    "India",
+    "United Arab Emirates",
+    "Iran"
+   ],
+   "primary_category": "Geopolitical",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "HIGH",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-28",
+   "published_at": "2026-12-29T11:40:28Z",
+   "last_verified": "2026-12-29T11:40:28Z",
+   "last_substantive_update": "2026-12-29T11:40:28Z",
+   "trend": "Escalating",
+   "summary": "India's Ministry of External Affairs said the Antigua and Barbuda-flagged merchant vessel MV Ocean Freedom was attacked by a drone in the Strait of Hormuz on 28 December 2026. One of its 17 Indian crew, Tudar Bellarmine Fernando, died of his injuries; the other 16 are safe and the vessel was diverted to the UAE. India condemned the attack, calling continued attacks on commercial vessels and seafarers a matter of grave concern and saying they must cease. No party has been named as responsible. The attack came as other tankers were struck off Oman and Iran's Revolutionary Guards said three tankers hit mines, amid the wider US/Israel-Iran war that has seen repeated attacks on Gulf shipping.",
+   "confirmed_facts": [
+    {
+     "text": "The Antigua and Barbuda-flagged MV Ocean Freedom was hit in a drone attack in the Strait of Hormuz.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "One Indian seafarer, Tudar Bellarmine Fernando, died of injuries from the attack; the other 16 Indian crew members are safe.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "India's Ministry of External Affairs condemned the attack and said continued attacks on commercial vessels and seafarers are a matter of grave concern.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The vessel was diverted to the United Arab Emirates after the attack.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The vessel was attacked on 28 December 2026 and later diverted to Khor Fakkan.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "India's Ministry of External Affairs and Shipping Minister Sarbananda Sonowal, as reported by News24"
+    },
+    {
+     "text": "At least 33 commercial vessels have been targeted in West Asia this month and 33 seafarers killed since 1 March.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "International Maritime Organization figures as cited by Onmanorama"
+    }
+   ],
+   "international_perspectives": [
+    {
+     "text": "Such attacks must cease, and safe and unimpeded navigation through international waterways must be restored at the earliest.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "India's Ministry of External Affairs"
+    }
+   ],
+   "ground_realities": [],
+   "regional_consequences": [],
+   "impact_assessment": "Observed: the death of a seafarer and damage to a merchant vessel in the Strait of Hormuz. Assessment: continued lethal attacks on crews raise war-risk premiums and pressure on crewing nations such as India, and further constrain traffic through the strait.",
+   "priority_rationale": "HIGH: a fatal attack on commercial shipping in the Strait of Hormuz during an ongoing campaign against Gulf shipping.",
+   "unknowns": [
+    "Who launched the drone",
+    "Exact time and position of the attack",
+    "Extent of damage to the vessel"
+   ],
+   "reassessment_triggers": [
+    "Attribution of the attack",
+    "Further fatal attacks on crews in the strait",
+    "Changes to Indian seafarer deployment rules for the Gulf"
+   ],
+   "monitoring_actions": [
+    "Watch UKMTO and JMIC advisories for Hormuz",
+    "Track Indian government statements on seafarer safety",
+    "Monitor attacks on vessels off Oman and the UAE"
+   ],
+   "sources": [
+    {
+     "publisher": "Onmanorama",
+     "title": "Indian sailor killed in attack on commercial vessel in Strait of Hormuz",
+     "published": "2026-12-29",
+     "url": "https://www.onmanorama.com/news/india/2026/12/29/indian-seafarer-killed-drone-attack-strait-of-hormuz.html",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "News24",
+     "title": "'Attacks must cease': India condemns drone strike on Strait Of Hormuz vessel that killed Indian seafarer",
+     "published": "2026-12-29",
+     "url": "https://news24online.com/india/attacks-must-cease-india-condemns-drone-strike-on-strait-of-hormuz-vessel-that-killed-indian-seafarer/966937",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "The National",
+     "title": "Iran war latest: Two seafarers confirmed dead after tanker struck off Oman",
+     "published": "2026-12-29",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/29/live-indian-sailor-killed-ship-iran-war/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Middle East",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-29T11:40:28Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-29T11:40:28Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
   },
   {
    "id": "GI-2026-0209",
@@ -21590,6 +21913,436 @@
    "approved": true,
    "review_mode": "editor",
    "independent_sources": 7
+  },
+  {
+   "id": "GI-2026-0213",
+   "demo": false,
+   "record_type": "event",
+   "title": "South Korea's Justice Ministry says hacks of its K-ETA, visa portal and Hi Korea immigration websites leaked records of about 398,000 foreign nationals",
+   "location": "South Korea",
+   "regions": [
+    "Asia-Pacific"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-29",
+   "published_at": "2026-12-29T11:40:28Z",
+   "last_verified": "2026-12-29T11:40:28Z",
+   "last_substantive_update": "2026-12-29T11:40:28Z",
+   "trend": "Escalating",
+   "summary": "South Korea's Ministry of Justice said on 29 December 2026 that personal information of about 398,000 foreign nationals was leaked in attacks this month on three immigration websites: about 12,000 K-ETA electronic travel authorisation applications, about 352,000 Korea Visa Portal records and about 34,000 Hi Korea stay records. Names, dates of birth, nationalities, passport numbers and contact details were exposed, and residency status and stay expiry dates for Hi Korea records. The ministry says K-ETA was attacked on 13 December, the Visa Portal and Hi Korea on 14 December and Hi Korea again on 19 December. It has notified those affected, reported the leak to the Personal Information Protection Commission, asked police to investigate and apologised. It follows a suspected AI-assisted hack of the Korea Customs Service traveller declaration site disclosed on 25 December.",
+   "confirmed_facts": [
+    {
+     "text": "The Ministry of Justice said on 29 December that about 398,000 foreign nationals' personal information was leaked from its immigration websites.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The total comprises about 12,000 K-ETA records, about 352,000 Korea Visa Portal records and about 34,000 Hi Korea records.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "K-ETA was attacked on 13 December, the Visa Portal and Hi Korea on 14 December, and Hi Korea again on 19 December.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Exposed data includes names, dates of birth, nationalities, passport numbers and contact details.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The ministry notified affected people, asked police to investigate and apologised.",
+     "sources": [
+      0,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The 398,000 figure is preliminary and the Personal Information Protection Commission will determine the full extent of the leak.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Ministry of Justice, as reported by The Korea Herald"
+    }
+   ],
+   "international_perspectives": [],
+   "ground_realities": [],
+   "regional_consequences": [],
+   "impact_assessment": "Observed: exposure of passport-linked identity data for about 398,000 foreign nationals. Assessment: passport numbers combined with visa and residency status enable identity fraud and targeted phishing of foreign residents and travellers; repeated breaches of Korean government border systems in December point to a sustained campaign.",
+   "priority_rationale": "MODERATE: a large government breach of passport-linked data with no reported operational disruption.",
+   "unknowns": [
+    "Who carried out the attacks",
+    "How the attackers gained access",
+    "Whether the incidents are linked to the Korea Customs Service hack"
+   ],
+   "reassessment_triggers": [
+    "Attribution to a state or criminal group",
+    "A rise in the number affected",
+    "Misuse or sale of the leaked passport data"
+   ],
+   "monitoring_actions": [
+    "Watch Ministry of Justice and PIPC statements",
+    "Monitor leak forums for Korean immigration data",
+    "Track further breaches of Korean government portals"
+   ],
+   "sources": [
+    {
+     "publisher": "SBS News",
+     "title": "Ministry of Justice Immigration Websites Hacked; Personal Info of 398,000 Foreigners Leaked",
+     "published": "2026-12-29",
+     "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008915195",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "Nearly 400,000 immigration records feared leaked in Korea cyberattacks",
+     "published": "2026-12-29",
+     "url": "https://www.koreaherald.com/article/10983400",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "Korea JoongAng Daily",
+     "title": "Justice Ministry cyberattack leaks data of 398,000 foreigners",
+     "published": "2026-12-29",
+     "url": "https://www.koreajoongangdaily.com/korea/justice-ministry-cyberattack-leaks-data-of-398000-foreigners/13046028",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Asia-Pacific",
+     "state_affiliated": false,
+     "syndicated_from": "Yonhap"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-29T11:40:28Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-29T11:40:28Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
+  {
+   "id": "GI-2026-0214",
+   "demo": false,
+   "record_type": "event",
+   "title": "German industrial automation maker Phoenix Contact shuts down IT systems after a cyberattack with data theft that it says shows signs of ransomware preparation",
+   "location": "Blomberg, Germany (global operations)",
+   "regions": [
+    "Europe"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "primary_category": "Cybersecurity",
+   "secondary_categories": [
+    "Critical Infrastructure"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-26",
+   "published_at": "2026-12-29T11:40:28Z",
+   "last_verified": "2026-12-29T11:40:28Z",
+   "last_substantive_update": "2026-12-29T11:40:28Z",
+   "trend": "Stable",
+   "summary": "Phoenix Contact, a German maker of industrial automation, connectivity and electrical components with about 21,000 employees, said on 28 December 2026 that it was the target of a cyberattack on 26 December. The company says data was stolen and is still assessing what was taken, with no indication so far that critical business data was taken, and that the attack pattern indicates preparations for a ransomware attack. It shut down IT systems as a precaution, disrupting business operations, and expects restrictions to last through the coming week. No group has claimed the attack, and file-encrypting malware and compromise of its industrial products have not been confirmed.",
+   "confirmed_facts": [
+    {
+     "text": "Phoenix Contact said it was the target of a cyberattack, dated 26 December, and that data was stolen.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The company shut down IT systems as a precaution, disrupting business operations, with restrictions expected to last about a week.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Phoenix Contact says the attack pattern indicates preparations for a ransomware attack and that there is no indication so far that critical business data was stolen.",
+     "sources": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "No ransomware group has claimed the attack, and encryption of files or compromise of industrial products has not been confirmed.",
+     "sources": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "External experts are assisting with the investigation.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Phoenix Contact, as reported by SecurityWeek"
+    }
+   ],
+   "international_perspectives": [],
+   "ground_realities": [],
+   "regional_consequences": [],
+   "impact_assessment": "Observed: data theft and a precautionary IT shutdown disrupting operations at a major supplier of industrial automation components. Assessment: prolonged disruption could delay deliveries to manufacturers and utilities; a data leak could expose technical or customer information useful for attacks on industrial users, though no product compromise has been reported.",
+   "priority_rationale": "MODERATE: operational disruption and data theft at a major industrial supplier, with no confirmed impact on its products or customers' operations.",
+   "unknowns": [
+    "What data was stolen",
+    "How the attackers gained access",
+    "Who is responsible",
+    "Whether customers or products are affected"
+   ],
+   "reassessment_triggers": [
+    "A ransomware group claims the attack or leaks data",
+    "Evidence of compromise of Phoenix Contact products or update channels",
+    "Extended production or delivery disruption"
+   ],
+   "monitoring_actions": [
+    "Watch Phoenix Contact statements and PSIRT advisories",
+    "Monitor ransomware leak sites",
+    "Industrial users: verify integrity of firmware and software downloads"
+   ],
+   "sources": [
+    {
+     "publisher": "Phoenix Contact",
+     "title": "IT Security Incident at Phoenix Contact",
+     "published": "2026-12-28",
+     "url": "https://www.phoenixcontact.com/en-us/events-and-news/news/it-security-incident-at-phoenix-contact",
+     "type": "official",
+     "accessed": "2026-12-29",
+     "region": "Europe",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "SecurityWeek",
+     "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+     "published": "2026-12-29",
+     "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "North America",
+     "state_affiliated": false,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "ForeThreat",
+     "title": "Phoenix Contact says cyberattack led to data theft and shutdown of IT systems",
+     "published": "2026-12-29",
+     "url": "https://forethreat.com/news/phoenix-contact-cyberattack-data-theft-dec-2026/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Global",
+     "state_affiliated": false,
+     "syndicated_from": null
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-29T11:40:28Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-29T11:40:28Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 3
+  },
+  {
+   "id": "GI-2026-0216",
+   "demo": false,
+   "record_type": "event",
+   "title": "Gunmen kill at least 21 villagers in Tungar Sakke, Zamfara state, in a revenge attack before a ruling-party rally, as Nigeria heads to 16 January elections",
+   "location": "Tungar Sakke, Bukkuyum district, Zamfara state, Nigeria",
+   "regions": [
+    "Africa"
+   ],
+   "countries": [
+    "Nigeria"
+   ],
+   "primary_category": "Humanitarian",
+   "secondary_categories": [
+    "Geopolitical"
+   ],
+   "priority": "MODERATE",
+   "evidence_status": "Confirmed",
+   "event_date": "2026-12-27",
+   "published_at": "2026-12-29T11:40:28Z",
+   "last_verified": "2026-12-29T11:40:28Z",
+   "last_substantive_update": "2026-12-29T11:40:28Z",
+   "trend": "Escalating",
+   "summary": "Gunmen killed at least 21 people in an hours-long attack on Tungar Sakke village in Bukkuyum district of Nigeria's Zamfara state on Sunday 27 December 2026, according to residents and a traditional chief. A resident said 18 people were shot and three burned alive when a house was set on fire during a naming ceremony. The chief said the attackers took about 50 women, who were abandoned when soldiers, police and vigilantes gave chase. The local government chairman described it as a revenge attack after vigilantes repelled an earlier raid. The attack came a day before Vice President Kashim Shettima campaigned in the state capital Gusau, promising to restore peace, ahead of presidential and parliamentary elections on 16 January.",
+   "confirmed_facts": [
+    {
+     "text": "Gunmen killed at least 21 people in Tungar Sakke village, Bukkuyum district, Zamfara state, on Sunday 27 December.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "A resident said 18 victims were shot dead and three were burned alive in a house.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "A traditional chief said the attackers took about 50 women, who were abandoned after soldiers, police and vigilantes gave chase.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "The Bukkuyum local government chairman said it was a revenge attack after vigilantes repelled an earlier raid.",
+     "sources": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Vice President Kashim Shettima, campaigning in Gusau on 28 December, promised to restore peace; elections are due on 16 January.",
+     "sources": [
+      0,
+      1
+     ]
+    }
+   ],
+   "reported_claims": [
+    {
+     "text": "The assault lasted about five hours and several people, mostly women, were injured.",
+     "sources": [
+      0
+     ],
+     "attributed_to": "Residents speaking to the Associated Press, as reported by Al Jazeera"
+    },
+    {
+     "text": "The attackers set more than two-thirds of the village on fire.",
+     "sources": [
+      1
+     ],
+     "attributed_to": "Bukkuyum local government chairman Bala Muhammad, speaking to AFP"
+    }
+   ],
+   "international_perspectives": [],
+   "ground_realities": [],
+   "regional_consequences": [],
+   "impact_assessment": "Observed: mass killing and attempted mass abduction of civilians in north-western Nigeria. Assessment: retaliatory cycles between bandit groups and vigilantes are likely to continue, and violence in the north-west may disrupt campaigning and voting in the 16 January elections.",
+   "priority_rationale": "MODERATE: a deadly attack in a long-running pattern of banditry in north-west Nigeria, with election-period sensitivity.",
+   "unknowns": [
+    "Which armed group carried out the attack",
+    "Number injured",
+    "Whether security forces have made arrests"
+   ],
+   "reassessment_triggers": [
+    "Further mass-casualty attacks in Zamfara before the election",
+    "Election-related violence or postponement in the north-west"
+   ],
+   "monitoring_actions": [
+    "Track attacks in Zamfara, Sokoto and Niger states",
+    "Watch security deployments for the 16 January elections"
+   ],
+   "sources": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Gunmen kill at least 21 in Nigeria's northwest ahead of election rally",
+     "published": "2026-12-28",
+     "url": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Middle East",
+     "state_affiliated": true,
+     "syndicated_from": null
+    },
+    {
+     "publisher": "African Insider",
+     "title": "'Bandits' kill 21 in Nigeria as government pledges improved security",
+     "published": "2026-12-29",
+     "url": "https://www.africaninsider.com/world/bandits-kill-21-nigeria-government-pledges-improved-security/",
+     "type": "news",
+     "accessed": "2026-12-29",
+     "region": "Africa",
+     "state_affiliated": false,
+     "syndicated_from": "AFP"
+    }
+   ],
+   "update_history": [
+    {
+     "date": "2026-12-29T11:40:28Z",
+     "type": "published",
+     "summary": "Published automatically after passing quality validation."
+    }
+   ],
+   "approved_by": null,
+   "approved_at": null,
+   "ai_generated": true,
+   "automated_validation": {
+    "passed_at": "2026-12-29T11:40:28Z",
+    "checks": "global-intel-v1"
+   },
+   "threatwatch_cves": [],
+   "status": "active",
+   "approved": false,
+   "review_mode": "automated",
+   "independent_sources": 2
   },
   {
    "id": "GI-2026-0210",
