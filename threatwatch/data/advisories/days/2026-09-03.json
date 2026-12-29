@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-09-03",
-  "count": 648,
+  "count": 649,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1109",
@@ -1298,17 +1298,19 @@
       "title": "Mbed TLS before 3.6.4 has a PEM parsing one-byte heap-based buffer underflow, in mbedtls_pem_read_buffer and two mbedtls_pk_parse functions, via untrusted PEM input.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-52497.json",
       "released": "2026-09-03T01:08:18Z",
-      "updated": "2026-12-19T01:06:22Z",
+      "updated": "2026-12-29T01:11:54Z",
       "cves": [
         "CVE-2025-52497"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.8,
       "products": [
         "Azure Linux",
+        "qemu",
         "azl3 qemu 0:10.1.0-1.azl3",
         "azl4 uboot-tools 1:2025.10-4.azl4",
         "azl4 librist 0:0.2.7-13.azl4",
-        "azl4 qemu 2:10.1.5-2.azl4",
-        "azl4 uboot-tools 1:2025.10-1.azl4"
+        "azl4 qemu 2:10.1.5-2.azl4"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -1343,7 +1345,7 @@
       "title": "Gdb: gdb: out-of-bounds write in stabs parser read_member_functions() via crafted elf",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-13732.json",
       "released": "2026-09-03T01:08:59Z",
-      "updated": "2026-12-24T01:11:19Z",
+      "updated": "2026-12-29T01:08:34Z",
       "cves": [
         "CVE-2026-13732"
       ],
@@ -1355,6 +1357,10 @@
         "crash"
       ],
       "fix": [
+        {
+          "t": "0:17.2-9.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        },
         {
           "t": "0:9.0.1-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
           "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
@@ -12032,6 +12038,27 @@
       "seen": "2026-12-23"
     },
     {
+      "id": "UBUNTU-CVE-2026-80726",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "released": "2026-09-03T13:06:00Z",
+      "updated": "2026-12-22T06:49:15Z",
+      "cves": [
+        "CVE-2026-80726"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-29"
+    },
+    {
       "id": "UBUNTU-CVE-2026-80728",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -14264,17 +14291,18 @@
       "title": "OpenList: Authenticated arbitrary file write via Content-Disposition path traversal in SimpleHttp offline-download tool",
       "url": "https://github.com/advisories/GHSA-h6cj-26g5-67fv",
       "released": "2026-09-03T17:37:20Z",
-      "updated": "2026-09-03T17:37:20Z",
+      "updated": "2026-12-18T15:41:57Z",
       "cves": [
         "CVE-2026-75602"
       ],
       "sev": "MEDIUM",
       "products": [
-        "Go: github.com/OpenListTeam/OpenList"
+        "Go: github.com/OpenListTeam/OpenList",
+        "Go: github.com/OpenListTeam/OpenList/v4"
       ],
       "fix": [
         {
-          "t": "Fixed in github.com/OpenListTeam/OpenList 4.2.3",
+          "t": "Fixed in github.com/OpenListTeam/OpenList/v4 4.2.3",
           "u": null
         }
       ],

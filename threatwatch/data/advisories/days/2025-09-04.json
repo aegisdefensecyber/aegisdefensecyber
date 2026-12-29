@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2025-09-04",
-  "count": 286,
+  "count": 288,
   "items": [
     {
       "id": "openSUSE-SU-2025:15520-1",
@@ -3244,12 +3244,15 @@
       "title": "In Trusted Firmware Mbed TLS 2.24.0, a side-channel vulnerability in base64 PEM file decoding allows system-level (administrator) attackers to obtain information about secret RSA keys via a controlled-channel and side-c…",
       "url": "https://msrc.microsoft.com/csaf/vex/2021/msrc_cve-2021-24119.json",
       "released": "2025-09-04T03:20:13Z",
-      "updated": "2026-12-01T01:16:08Z",
+      "updated": "2026-12-29T01:07:54Z",
       "cves": [
         "CVE-2021-24119"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.9,
       "products": [
         "Azure Linux",
+        "qemu",
         "azl3 qemu 0:8.2.0-16.azl3",
         "azl4 fluent-bit 0:4.2.2-4.azl4",
         "azl4 qemu 2:10.1.5-2.azl4"
@@ -4012,7 +4015,7 @@
       "title": "Mbed TLS before 2.28.10 and 3.x before 3.6.3, on the client side, accepts servers that have trusted certificates for arbitrary hostnames unless the TLS client application calls mbedtls_ssl_set_hostname.",
       "url": "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-27809.json",
       "released": "2025-09-04T04:49:10Z",
-      "updated": "2026-12-19T01:06:03Z",
+      "updated": "2026-12-29T01:11:12Z",
       "cves": [
         "CVE-2025-27809"
       ],
@@ -4021,10 +4024,10 @@
       "products": [
         "Azure Linux",
         "uboot-tools",
+        "qemu",
         "cbl2 qemu 0:6.2.0-24.cbl2",
         "azl3 qemu 0:8.2.0-16.azl3",
-        "cbl2 qemu 6.2.0-24",
-        "azl4 fluent-bit 0:4.2.2-4.azl4"
+        "cbl2 qemu 6.2.0-24"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -6167,6 +6170,42 @@
       "seen": "2026-12-28"
     },
     {
+      "id": "UBUNTU-CVE-2025-38697",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: jfs: upper bound check of tree index in dbAllocAG When computing the tree index in dbAllocAG, we never check if we are out of bounds realative to the s…",
+      "url": "https://ubuntu.com/security/notices/USN-7909-1",
+      "released": "2025-09-04T16:15:00Z",
+      "updated": "2026-12-24T03:19:56Z",
+      "cves": [
+        "CVE-2025-38697"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.4 5.4.0-1174.185~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.4 5.4.0-1179.185~18.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-gcp-5.4 5.4.0-1177.187~18.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-29"
+    },
+    {
       "id": "UBUNTU-CVE-2025-38698",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -7177,6 +7216,42 @@
         }
       ],
       "seen": "2026-12-17"
+    },
+    {
+      "id": "UBUNTU-CVE-2025-38728",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: smb3: fix for slab out of bounds on mount to ksmbd With KASAN enabled, it is possible to get a slab out of bounds during mount to ksmbd due to missing …",
+      "url": "https://ubuntu.com/security/notices/USN-8028-1",
+      "released": "2025-09-04T16:15:00Z",
+      "updated": "2026-12-24T03:20:00Z",
+      "cves": [
+        "CVE-2025-38728"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-5.15 5.15.0-1121.128~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-5.15 5.15.0-1127.136~20.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-5.15 5.15.0-1126.135~20.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-29"
     },
     {
       "id": "UBUNTU-CVE-2025-38729",

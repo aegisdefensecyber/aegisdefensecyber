@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-30",
-  "count": 3161,
+  "count": 3163,
   "items": [
     {
       "id": "ASB-A-328182084",
@@ -15822,7 +15822,7 @@
       "title": "Kernel Live Patch Security Notice",
       "url": "https://ubuntu.com/security/notices/LSN-0123-1",
       "released": "2026-11-30T09:32:59Z",
-      "updated": "2026-11-30T09:32:59Z",
+      "updated": "2026-12-24T02:54:51Z",
       "cves": [
         "CVE-2021-3640",
         "CVE-2021-47142",
@@ -15895,7 +15895,7 @@
       ],
       "fix": [
         {
-          "t": "Fixed in linux-aws-hwe 4.15.0-1200.213~16.04.1",
+          "t": "Fixed in linux-aws-hwe 4.15.0-1203.216~16.04.1",
           "u": null
         },
         {
@@ -15903,7 +15903,7 @@
           "u": null
         },
         {
-          "t": "Fixed in linux-azure 4.15.0-1210.225~16.04.1",
+          "t": "Fixed in linux-azure 4.15.0-1216.231~16.04.1",
           "u": null
         }
       ],
@@ -45697,6 +45697,27 @@
       "seen": "2026-12-25"
     },
     {
+      "id": "UBUNTU-CVE-2026-139173",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: sched_ext: Fix queued bypassed tasks stalling when the host loses SCX_CAP_BASE A task already queued on a bypass DSQ stalls when the host loses SCX_CAP…",
+      "released": "2026-11-30T14:18:00Z",
+      "updated": "2026-12-22T07:07:06Z",
+      "cves": [
+        "CVE-2026-139173"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-29"
+    },
+    {
       "id": "AZL-119287",
       "src": "osv_azurelinux",
       "vendor": "Azurelinux",
@@ -49499,6 +49520,27 @@
         "Azure Linux: kernel"
       ],
       "seen": "2026-12-02"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-99848",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: apparmor: fix NULL ctx->peer derefs in unix socket ctx updates aa_unix_file_perm lazily refreshes the AppArmor context cached on a unix socket. Two of …",
+      "released": "2026-11-30T14:20:00Z",
+      "updated": "2026-12-22T07:04:05Z",
+      "cves": [
+        "CVE-2026-99848"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "seen": "2026-12-29"
     },
     {
       "id": "AZL-117301",
@@ -66385,7 +66427,7 @@
       "title": "A deadlock issue was found in the AHCI controller device of QEMU. It occurs on a software reset (ahci_reset_port) while…",
       "url": "https://scout.docker.com/v/DHI-a3mp-c725-6phz-hewq",
       "released": "2026-11-30T23:15:27Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2021-3735"
       ],
@@ -66515,7 +66557,7 @@
       "title": "pci_change_irq_level in hw/pci/pci.c in QEMU before 5.1.1 has a NULL pointer dereference because pci_get_bus() might…",
       "url": "https://scout.docker.com/v/DHI-ggcx-2sw3-jui4-mo46",
       "released": "2026-11-30T23:15:27Z",
-      "updated": "2026-12-25T14:17:58Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2020-25742"
       ],
@@ -66932,7 +66974,7 @@
       "title": "A use-after-free vulnerability was found in QEMU's xHCI USB controller emulation. The timer callback functions process…",
       "url": "https://scout.docker.com/v/DHI-2aoh-3wd2-5wz7-73rv",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2026-17588"
       ],
@@ -66970,12 +67012,18 @@
       "title": "A flaw was found in QEMU's QXL display device. The CREATE_PRIMARY surface creation path does not validate that the…",
       "url": "https://scout.docker.com/v/DHI-4pmj-zko6-ncju-kfxc",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T08:25:15Z",
       "cves": [
         "CVE-2026-16271"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi9",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -67008,12 +67056,18 @@
       "title": "Package updates are available for Amazon Linux 2 that fix the following vulnerabilities:",
       "url": "https://scout.docker.com/v/DHI-7tzv-bbtv-rtqu-oolz",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-26T04:09:38Z",
+      "updated": "2026-12-29T05:48:37Z",
       "cves": [
         "CVE-2026-77913"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi8",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -67090,12 +67144,18 @@
       "title": "A flaw was found in QEMU's virtio-balloon device. When a guest triggers PCIe hot-unplug while the free-page-hint bottom…",
       "url": "https://scout.docker.com/v/DHI-igxx-l2ep-4n4m-zn2l",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T05:48:29Z",
       "cves": [
         "CVE-2026-66899"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi8",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -67106,7 +67166,7 @@
       "title": "A flaw was found in the 9p passthrough filesystem (9pfs) implementation in QEMU. When a local user in the guest writes…",
       "url": "https://scout.docker.com/v/DHI-inti-u6ke-4fvo-r7dd",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2023-1386"
       ],
@@ -67135,12 +67195,18 @@
       "title": "A flaw was found in the QEMU Guest Agent (qga). A local unprivileged user can exploit a vulnerability in the…",
       "url": "https://scout.docker.com/v/DHI-oz5k-pzai-uf5l-3v2d",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T08:41:30Z",
       "cves": [
         "CVE-2026-12080"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi11",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
@@ -67195,7 +67261,7 @@
       "title": "The ahci_commit_buf function in ide/ahci.c in QEMU allows attackers to cause a denial of service (NULL dereference)…",
       "url": "https://scout.docker.com/v/DHI-qtgo-525b-vq3r-g3ts",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2019-12067"
       ],
@@ -67211,7 +67277,7 @@
       "title": "A NULL pointer dereference flaw was found in the megasas-gen2 SCSI host bus adapter emulation of QEMU in versions…",
       "url": "https://scout.docker.com/v/DHI-qtn6-dy7t-2llz-vgqj",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2020-35503"
       ],
@@ -67249,7 +67315,7 @@
       "title": "An off-by-one read/write issue was found in the SDHCI device of QEMU. It occurs when reading/writing the Buffer Data…",
       "url": "https://scout.docker.com/v/DHI-sv7i-ljwz-m4we-lchv",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:28Z",
+      "updated": "2026-12-29T06:17:20Z",
       "cves": [
         "CVE-2022-3872"
       ],
@@ -67265,12 +67331,18 @@
       "title": "A use-after-free vulnerability was found in QEMU's virtio-gpu device. When a blob resource's backing storage is…",
       "url": "https://scout.docker.com/v/DHI-tfdp-6nvg-tyjo-wrzt",
       "released": "2026-11-30T23:16:26Z",
-      "updated": "2026-12-25T14:17:58Z",
+      "updated": "2026-12-29T05:54:23Z",
       "cves": [
         "CVE-2026-66020"
       ],
       "products": [
         "Docker Hardened Images: qemu"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in qemu 1:10.0.13+ds-0+deb13u1+dhi11",
+          "u": null
+        }
       ],
       "seen": "2026-12-01"
     },
