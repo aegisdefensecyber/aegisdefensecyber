@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "watch": "edge-firewalls-vpn",
+  "watchName": "Enterprise firewalls, VPNs & application delivery",
+  "priority": "EMERGENCY",
+  "title": "SonicWall SMA 1000 authentication bypass CVE-2026-152654 added to CISA KEV, due 2026-12-31 - Threat Intelligence Update",
+  "headline": "CISA added SonicWall SMA 1000 management API authentication bypass CVE-2026-152654 (CVSS 9.8, unauthenticated) to KEV on 2026-12-28 with a 2026-12-31 due date, confirming exploitation that SonicWall had described as suspected. SonicWall's fix is 12.4.3-04052 or later; 12.5.0 is not affected.",
+  "summary": "AEGIS KEV data (catalog 2026.12.28, released 2026-12-28 18:50 UTC) lists CVE-2026-152654 as added 2026-12-28, due 2026-12-31; ENISA EUVD also flags it exploited. An unauthenticated attacker who can reach the SMA 1000 management console REST API can read and change the configuration, and may take over the appliance OS where SSH is reachable (CVE description). The 2026-12-21 AEGIS briefing recorded SonicWall's product notice (SNWLID-2026-0024, 2026-12-17): 12.4.3-03670 and older affected, 12.4.3-04052 fixed, 12.5.0 not affected, and 'suspected exploitation' with customer impact unconfirmed. The KEV listing now moves this from suspected to confirmed exploitation. The vendor pages could not be re-read today.",
+  "changes": [
+    "2026-12-28 18:50 UTC: CISA KEV catalog 2026.12.28 adds CVE-2026-152654, due 2026-12-31 (AEGIS KEV data).",
+    "2026-12-29 00:16 UTC: AEGIS critical alert for the KEV addition (alert ff0ba971ea31).",
+    "2026-12-29 05:19 UTC: AEGIS record lastModified (NVD status Undergoing Analysis); EPSS 0.01991, 81.9th percentile (AEGIS EPSS 2026-12-28).",
+    "2026-12-21: previous AEGIS briefing on this CVE recorded vendor-suspected, unconfirmed exploitation and the 12.4.3-04052 fix (SonicWall notice 2026-12-17)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-152654, CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N (CNA, AEGIS record lastModified 2026-12-29); SonicWall rates it 9.8 Critical (product notice, 2026-12-17)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network, unauthenticated, via the SMA 1000 management console REST API; requires reach to the management interface (CVE description)."
+    ],
+    [
+      "Potential impact",
+      "Read and change appliance configuration, including security settings; possible takeover of the underlying OS where SSH is reachable (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "Confirmed exploitation per CISA KEV (added 2026-12-28) and ENISA EUVD exploited flag; CERT-FR alert CERTFR-2026-ALE-024 (2026-12-18) flagged exploited in AEGIS feed data. SonicWall's notice (read 2026-12-20 copy) said 'suspected exploitation'."
+    ],
+    [
+      "Successful compromise",
+      "Exploitation confirmed by KEV; no victim counts or named victims in sources available to this run. SonicWall's 2026-12-17 notice said customer impact was unconfirmed; any later vendor revision was not checked today."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub analysis and detection repository (0x45dd, updated 2026-12-19, unvetted); no weaponised exploit identified in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "On CISA KEV, added 2026-12-28, federal due date 2026-12-31 (AEGIS KEV catalog 2026.12.28). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01991, 81.9th percentile (AEGIS EPSS dated 2026-12-28, fetched 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "SonicWall notice (2026-12-17, read from 2026-12-20 copy): fixed in 12.4.3-04052 and higher; 12.5.0 not affected; 12.4.3-03670 and older affected. Not re-verified today. Priority: emergency."
+    ]
+  ],
+  "affected": [
+    [
+      "SonicWall SMA 1000 (6210, 7210, 8200v and hypervisor editions) on 12.4.3-03670 and older (SonicWall notice, 2026-12-17)",
+      "Unauthenticated takeover of the remote-access gateway and its configuration, giving a foothold into the internal network."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Upgrade every SMA 1000 appliance to 12.4.3-04052 or later, or 12.5.0 (SonicWall notice, 2026-12-17); confirm on the current SonicWall advisory before change approval.",
+      "By 2026-12-31 (CISA KEV federal due date); within 24 hours recommended"
+    ],
+    [
+      "P1",
+      "Remove internet and untrusted-network access to the SMA 1000 management console and SSH; restrict to a management network.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P1",
+      "Hunt for compromise: unexpected configuration changes, new admin accounts, management API requests from unknown sources, and SSH logins on SMA 1000 appliances; rotate credentials stored on exposed appliances.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Inventory all SonicWall SMA 1000 instances including virtual appliances and confirm firmware versions.",
+      "Within 72 hours (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SNWLID-2026-0024 last read as published/updated 2026-12-17 (stored copy 2026-12-20); not re-read today, so any revision acknowledging confirmed exploitation is unchecked."
+    ],
+    [
+      "Release date",
+      "Notice and fix 2026-12-17 (SonicWall)."
+    ],
+    [
+      "New CVEs",
+      "None for SMA 1000 in today's alerts."
+    ],
+    [
+      "Affected-version changes",
+      "NVD CPE data in the AEGIS record marks 12.4.0 up to but excluding 12.4.3-03670, which conflicts with SonicWall's '12.4.3-03670 and older'; follow the vendor."
+    ],
+    [
+      "CVSS changes",
+      "None (9.8)."
+    ],
+    [
+      "Exploitation intelligence",
+      "KEV and EUVD confirm exploitation; secondary reporting titles (Sophos, BleepingComputer) describe active exploitation; not opened."
+    ],
+    [
+      "KEV additions",
+      "CVE-2026-152654 added 2026-12-28 (only addition on this watch)."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened today. Vendor version facts come from SonicWall's product notice as read from a stored copy for the 2026-12-21 AEGIS briefing; KEV, EUVD, EPSS and PoC facts come from AEGIS data. Secondary reports are cited by search-result title only. VulnCheck KEV was not checked.",
+  "judgment": "Confirmed: CVE-2026-152654 is on CISA KEV (added 2026-12-28, due 2026-12-31) and flagged exploited by ENISA EUVD, and SonicWall has a fix (12.4.3-04052). Reported but not verified today: the scale of exploitation and whether SonicWall has updated its notice. Any internet-reachable SMA 1000 management interface on 12.4.3-03670 or older should be treated as potentially compromised until patched and checked.",
+  "sources": [
+    {
+      "title": "SonicWall product notice: SMA 1000 Series 12.4.3 firmware affected (SNWLID-2026-0024, 2026-12-17) (vendor; read from stored copy 2026-12-20, not re-read today)",
+      "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE"
+    },
+    {
+      "title": "SonicWall PSIRT SNWLID-2026-0024 (vendor advisory; not opened)",
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog (AEGIS KEV data, catalog 2026.12.28; not opened)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA: CISA Adds Three Known Exploited Vulnerabilities to Catalog (2026-12-28) (AEGIS advisory feed; not opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CERT-FR CERTFR-2026-ALE-024 SonicWall SMA 1000 alert, flagged exploited (AEGIS advisory feed; not opened)",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+    },
+    {
+      "title": "ENISA EUVD-2026-160273 (CVE-2026-152654 exploited flag) (cited in AEGIS record; not opened)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160273"
+    },
+    {
+      "title": "GitHub 0x45dd/CVE-2026-152654 analysis and detection (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/0x45dd/CVE-2026-152654"
+    },
+    {
+      "title": "BleepingComputer: SonicWall warns of critical SMA1000 flaw targeted in attacks (search result title only; not opened)",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+    },
+    {
+      "title": "Sophos: SonicWall SMA1000 vulnerabilities in active exploitation (search result title only; not opened)",
+      "url": "https://www.sophos.com/en-us/blog/sonicwall-sma1000-vulnerabilities-in-active-exploitation"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-152654 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-152654"
+    }
+  ],
+  "alertIds": [
+    "ff0ba971ea31"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-29T12:50:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

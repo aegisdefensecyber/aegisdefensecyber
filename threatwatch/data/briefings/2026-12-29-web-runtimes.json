@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "watch": "web-runtimes",
+  "watchName": "Web servers, proxies, libraries & runtimes",
+  "priority": "ROUTINE",
+  "title": "AEGIS lists first PoC repository for Node.js v25 permission-model bypass CVE-2026-21636 - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert on 2026-12-29 for Node.js CVE-2026-21636, a permission-model bypass that lets Unix domain socket connections evade --allow-net restrictions on Node.js v25 (NVD CVSS 10.0). The listed repository was last updated in April 2026; no exploitation or KEV listing is reported.",
+  "summary": "The CVE description says that when the Node.js permission model (--permission) is enabled, attacker-controlled inputs such as URLs or socketPath options can connect to arbitrary local Unix domain sockets via net, tls or undici/fetch, even without --allow-net, possibly reaching privileged local services. It affects only users of the permission model on Node.js v25, and network permissions were experimental at the time. The issue was published 2026-01-20 and addressed in Node.js security releases referenced by the AEGIS record. The new signal is a GitHub repository (Pauldechassey/CVE-2026-21636, 0 stars, updated 2026-04-28, no description) now listed in AEGIS PoC data. Exposure is narrow: applications that do not run Node.js v25 with --permission are not affected by this flaw.",
+  "changes": [
+    "2026-12-29 12:11 UTC: AEGIS 'public exploit available' alert for CVE-2026-21636 (alert f07bcae70b27); reference is GitHub Pauldechassey/CVE-2026-21636, updated 2026-04-28 (AEGIS pocs data).",
+    "EPSS 0.01014, 65.1st percentile (AEGIS EPSS dated 2026-12-28). AEGIS record lastModified 2026-06-17 (no record change today)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-21636, CVSS 3.1 10.0 AV:N/AC:L/PR:N/UI:N/S:C (NVD, AEGIS record lastModified 2026-06-17). The Node.js project's own severity rating was not read."
+    ],
+    [
+      "Attack vector / authentication",
+      "Depends on the application passing attacker-controlled URLs or socket paths; no authentication to Node.js itself. Only relevant where --permission is used."
+    ],
+    [
+      "Potential impact",
+      "Bypass of the permission model's network boundary to reach local socket services, possibly privilege escalation, data exposure or local code execution (CVE description)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported in AEGIS data (inTheWild false)."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub repository (0 stars, updated 2026-04-28, unvetted, not opened)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.28). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01014, 65.1st percentile (AEGIS EPSS dated 2026-12-28)."
+    ],
+    [
+      "Patch availability / priority",
+      "Fixed version not confirmed from the Node.js advisory (not read); NVD CPE data marks v25.0.0 up to but excluding 25.3.0 as affected. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Node.js v25 applications run with the experimental permission model (--permission) (CVE description)",
+      "Sandboxed or untrusted code reaching privileged local services through Unix domain sockets."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Identify any workloads that run Node.js v25 with --permission and move them to a current v25 or later security release per the Node.js advisory (NVD CPE marks below 25.3.0 affected).",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Do not rely on the experimental permission model as a security boundary for untrusted code; use OS or container isolation.",
+      "Next maintenance cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Node.js security release page not opened this run."
+    ],
+    [
+      "Release date",
+      "CVE published 2026-01-20 (AEGIS record)."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None identified."
+    ],
+    [
+      "CVSS changes",
+      "None (NVD 10.0)."
+    ],
+    [
+      "Exploitation intelligence",
+      "No exploitation reported."
+    ],
+    [
+      "KEV additions",
+      "None for this watch."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Web page fetching was refused in this unattended run (a permission request went unanswered), so no vendor advisory, CISA page, NVD page or repository was opened today. Facts come from the AEGIS CVE record (NVD text and CPE ranges), AEGIS EPSS and PoC data. The repository's content and quality are unknown, and the Node.js project's own severity and fixed versions were not confirmed.",
+  "judgment": "Confirmed: a GitHub repository named for CVE-2026-21636 is now listed in AEGIS PoC data; the flaw is fixed upstream and is not on KEV. The repository is old and unreviewed, and the flaw affects only the experimental permission model on Node.js v25, so this does not materially change risk for most environments.",
+  "sources": [
+    {
+      "title": "Node.js: security releases referenced for CVE-2026-21636 (vendor advisory cited in AEGIS record; not opened)",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2025-security-releases"
+    },
+    {
+      "title": "NVD CVE-2026-21636 (via AEGIS record; not opened)",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21636"
+    },
+    {
+      "title": "GitHub Pauldechassey/CVE-2026-21636 (AEGIS pocs data; not opened, unvetted)",
+      "url": "https://github.com/Pauldechassey/CVE-2026-21636"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-21636 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-21636"
+    }
+  ],
+  "alertIds": [
+    "f07bcae70b27"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-29T12:50:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
