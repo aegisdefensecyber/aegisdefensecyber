@@ -236,6 +236,9 @@ def validate_record(raw: Any) -> dict:
         "reported_claims": _claims(raw.get("reported_claims"), "reported_claims", rid, len(sources)),
         "international_perspectives": _claims(raw.get("international_perspectives"), "international_perspectives",
                                               rid, len(sources)),
+        # Optional: what people on the ground report, and what the event means for neighbouring countries.
+        "ground_realities": _claims(raw.get("ground_realities"), "ground_realities", rid, len(sources)),
+        "regional_consequences": _claims(raw.get("regional_consequences"), "regional_consequences", rid, len(sources)),
         "impact_assessment": _text(raw.get("impact_assessment"), "impact_assessment", rid),
         "priority_rationale": _text(raw.get("priority_rationale"), "priority_rationale", rid),
         "unknowns": _texts(raw.get("unknowns"), "unknowns", rid),
@@ -309,7 +312,7 @@ def automated_quality_errors(rec: dict) -> list[str]:
         if independent_count([rec["sources"][i] for i in c["sources"]]) < 2:
             errs.append(f"confirmed fact needs two independent sources (else move it to reported_claims): "
                         f"{c['text'][:80]!r}")
-    for field in ("reported_claims", "international_perspectives"):
+    for field in ("reported_claims", "international_perspectives", "ground_realities", "regional_consequences"):
         for c in rec[field]:
             if not c.get("attributed_to"):
                 errs.append(f"{field} entry needs attributed_to: {c['text'][:80]!r}")
@@ -490,7 +493,7 @@ def perspective_violations(rec: dict, registry: list[dict]) -> list[str]:
             if u.startswith(m):
                 bad[i] = sid
     errs = []
-    for field in ("confirmed_facts", "reported_claims"):
+    for field in ("confirmed_facts", "reported_claims", "ground_realities", "regional_consequences"):
         for c in rec.get(field) or []:
             for i in c["sources"]:
                 if i in bad:

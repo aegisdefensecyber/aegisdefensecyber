@@ -103,6 +103,12 @@
       : [el("p", { text: "No facts are confirmed to AEGIS's standard yet. Everything below is attributed reporting or analysis." })]));
     box.appendChild(section(h("Reported Allegations"), r.reported_claims.length ? r.reported_claims.map(function (c) { return block("claim", "Unverified claim", c); })
       : [el("p", { text: "No unverified allegations are recorded." })]));
+    if ((r.ground_realities || []).length) {
+      box.appendChild(section(h("On the Ground"), r.ground_realities.map(function (c) { return block("persp", "Local report", c); })));
+    }
+    if ((r.regional_consequences || []).length) {
+      box.appendChild(section(h("Regional Consequences"), r.regional_consequences.map(function (c) { return block("persp", "Regional effect", c); })));
+    }
     if (r.international_perspectives.length) {
       box.appendChild(section(h("International Perspectives"), r.international_perspectives.map(function (c) { return block("persp", "Perspective", c); })));
     }

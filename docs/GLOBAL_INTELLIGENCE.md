@@ -20,7 +20,8 @@ Only `published`, `updated` and `archived` appear publicly. Drafts never do.
 
 ## Rules the build enforces
 - Required fields per spec §11; enums for region, category, priority, evidence, trend, source type.
-- Every claim (`confirmed_facts`, `reported_claims`, `international_perspectives`) cites source numbers.
+- Every claim (`confirmed_facts`, `reported_claims`, `international_perspectives`, `ground_realities`,
+  `regional_consequences`) cites source numbers.
 - **Confirmed** evidence needs ≥ 2 independent sources. Mark republished copies with `syndicated_from`; they
   count once. Human approval (`approved_by` + `approved_at`) is optional. A record published without it must
   set `ai_generated: true`, cite ≥ 2 independent sources for every confirmed fact, and name the source of every
@@ -31,6 +32,19 @@ Only `published`, `updated` and `archived` appear publicly. Drafts never do.
   A published record can't be deleted. Set `publication_status: "archived"` instead.
 - Links must be https. All text is rendered as plain text (no HTML).
 - Demonstration records (`GI-DEMO-…`, `demo: true`) can never be published alongside live records.
+
+## World coverage: non-Western sources, ground realities, regional consequences
+For every new **Geopolitical** or **Humanitarian** event rated HIGH or CRITICAL, the drafter should:
+- open at least two outlets based outside North America, Europe, Australia and New Zealand, including one from the
+  affected country or region where one can be opened;
+- fill `international_perspectives` with the positions of the parties involved and of other regions, including
+  those that support the action as well as those that oppose it;
+- fill `ground_realities` (what residents and local reporters describe) and `regional_consequences` (effects on
+  neighbouring countries: travel, trade, energy, displacement, diplomacy). Same format as the other claims: text,
+  source numbers and `attributed_to`. Both are optional: leave them out if no source supports them, never guess.
+No outlet is neutral. State-run media (`state_affiliated: true`) are cited for what their government says. Do not
+count two state-run outlets of the same country as independent, and do not confirm a fact on state media alone.
+Write in AEGIS's own words; do not copy article text.
 
 ## Source registry (monitoring list)
 `global-intelligence/editorial/sources.json` lists the outlets analysts monitor when collecting and drafting

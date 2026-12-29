@@ -29,6 +29,7 @@ def main() -> int:
         if r.get("record_type") == "signal":
             lines += [f"- **Observed:** {r['observed_action']}", f"- **Interpretation:** {r['interpretation']}", ""]
         for key, label in (("confirmed_facts", "Confirmed facts"), ("reported_claims", "Reported claims"),
+                           ("ground_realities", "On the ground"), ("regional_consequences", "Regional consequences"),
                            ("international_perspectives", "Perspectives")):
             if r.get(key):
                 lines.append(f"**{label}**")

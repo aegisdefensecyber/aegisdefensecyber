@@ -141,6 +141,15 @@
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
   }
 
+  // One line under the title saying which non-headline angles the assessment covers.
+  function coverage(r) {
+    var n = (r.international_perspectives || []).length, parts = [];
+    if ((r.ground_realities || []).length) parts.push("On the ground");
+    if ((r.regional_consequences || []).length) parts.push("Regional consequences");
+    if (n) parts.push(n + " world perspective" + (n === 1 ? "" : "s"));
+    return parts.length ? el("span", { cls: "sm", text: parts.join(" · ") }) : null;
+  }
+
   function renderMatrix(rows, total) {
     var tb = $("gi-rows");
     tb.textContent = "";
@@ -154,7 +163,7 @@
       tb.appendChild(el("tr", { cls: r.priority === "CRITICAL" ? "row-crit" : r.priority === "HIGH" ? "row-high" : "" }, [
         el("th", { scope: "row", cls: "gid" }, [r.demo ? el("span", { cls: "demo-tag", text: "Demo" }) : null, r.demo ? el("br") : null, r.id]),
         el("td", { "data-label": "Region" }, [r.regions.join(", "), el("span", { cls: "sm", text: r.countries.join(", ") })]),
-        el("td", { "data-label": "Threat" }, [el("span", { cls: "ttl", text: r.title })]),
+        el("td", { "data-label": "Threat" }, [el("span", { cls: "ttl", text: r.title }), coverage(r)]),
         el("td", { "data-label": "Category / priority" }, [r.primary_category, el("br"), pri(r.priority)]),
         el("td", { "data-label": "Evidence" }, [evi(r.evidence_status)]),
         el("td", { "data-label": "Dates" }, ["Event " + fmt(r.event_date), el("span", { cls: "sm", text: "Verified " + fmt(r.last_verified) })]),
