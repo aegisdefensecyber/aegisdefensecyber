@@ -1,0 +1,147 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "published_at": "2026-12-29T11:38:44Z",
+  "last_verified": "2026-12-29T11:38:44Z",
+  "last_substantive_update": "2026-12-29T11:38:44Z",
+  "update_history": [
+    {
+      "date": "2026-12-29T11:38:44Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "international_perspectives": [],
+  "id": "GI-2026-0212",
+  "title": "Citrix says an attacker exploited an Apache Axis flaw to break into its Endpoint Management cloud service on 24 December and copy customer data, credentials and keys",
+  "location": "Citrix Endpoint Management cloud service (global)",
+  "regions": [
+    "Global"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "secondary_categories": [
+    "Critical Infrastructure"
+  ],
+  "priority": "HIGH",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-24",
+  "trend": "Escalating",
+  "summary": "Citrix says an attacker gained unauthorised access on 24 December 2026 to the production environment of its Citrix Endpoint Management (CEM) cloud service, taking over a cloud server through CVE-2026-90436, a critical unauthenticated flaw in the end-of-life Apache Axis 1.x library, and then reaching service credentials, customer databases and backup data. Customer data was copied. Citrix says it cut off access, rebuilt the service on new servers and notified affected customers directly, and is treating every credential and key stored for affected customers as exposed, including encrypted values. It has not said how many customers are affected or named the attacker. Cloud Software Group separately reports exploitation of the same flaw against unpatched on-premises XenMobile Server instances and has issued fixes in bulletin CTX697472.",
+  "impact_assessment": "Observed: copying of mobile device management data, directory and gateway settings and stored secrets for some CEM cloud customers. Assessment: stolen tokens, certificates and directory credentials could give the attacker a path into customers' Active Directory, Entra ID, VPN and Wi-Fi environments and managed mobile fleets until every secret is rotated; on-premises XenMobile servers left unpatched face active exploitation.",
+  "priority_rationale": "HIGH: a breach of a widely used enterprise device management cloud with exposure of customer credentials and keys, plus active exploitation of the same flaw on on-premises servers.",
+  "confirmed_facts": [
+    {
+      "text": "An attacker gained unauthorised access to the Citrix Endpoint Management cloud service production environment on 24 December 2026 and copied customer data.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "The attacker took over a CEM cloud server by exploiting CVE-2026-90436, a flaw in Apache Axis 1.x, and then reached service credentials, customer databases and backup data.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Citrix is treating all credentials and keys stored for affected customers as exposed, including encrypted values, and has notified affected customers.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Citrix has not disclosed how many customers are affected or named the attacker, and says it has seen no access to other Citrix products.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Citrix bulletin CTX697472 reports exploitation of unpatched on-premises XenMobile Server instances, with fixes in 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 or later.",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "CVE-2026-90436 is rated CVSS 9.8 and was added to CISA's Known Exploited Vulnerabilities catalog on 18 November 2026.",
+      "sources": [
+        0,
+        2
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "Exposed data may include user names, email addresses, mobile numbers, device details including location history, and directory and gateway settings.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "Citrix notice as reported by ForeThreat"
+    },
+    {
+      "text": "Public exploit code for CVE-2026-90436 exists.",
+      "sources": [
+        2
+      ],
+      "attributed_to": "Daily CyberSecurity (securityonline.info), citing Rescana"
+    }
+  ],
+  "unknowns": [
+    "Number of customers affected",
+    "Identity of the attacker",
+    "Whether encrypted secrets were decrypted",
+    "Whether stolen credentials have been used against customers"
+  ],
+  "reassessment_triggers": [
+    "Reports of intrusions into CEM customers using stolen secrets",
+    "A claim of responsibility or data leak",
+    "Disclosure of the number affected"
+  ],
+  "monitoring_actions": [
+    "Rotate all CEM-stored credentials, tokens, certificates and keys",
+    "Patch on-premises XenMobile Server per CTX697472",
+    "Review device enrolments and admin accounts created since 24 December"
+  ],
+  "sources": [
+    {
+      "publisher": "ForeThreat",
+      "title": "Citrix says an attacker copied customer data from its Endpoint Management cloud service through CVE-2026-90436",
+      "published": "2026-12-29",
+      "url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/",
+      "type": "news",
+      "accessed": "2026-12-29",
+      "region": "Global"
+    },
+    {
+      "publisher": "Cyber Security News",
+      "title": "Hackers Breach Citrix Cloud, Steal Customer Data and Expose Access Credentials",
+      "published": "2026-12-29",
+      "url": "https://cybersecuritynews.com/citrix-cloud-breach/",
+      "type": "news",
+      "accessed": "2026-12-29",
+      "region": "Asia-Pacific"
+    },
+    {
+      "publisher": "Daily CyberSecurity",
+      "title": "CVE-2026-90436: Citrix XenMobile RCE Actively Exploited, Patch Now",
+      "published": "2026-12-29",
+      "url": "https://securityonline.info/xenmobile-rce-cve-2026-90436/",
+      "type": "news",
+      "accessed": "2026-12-29",
+      "region": "Asia-Pacific"
+    }
+  ]
+}
