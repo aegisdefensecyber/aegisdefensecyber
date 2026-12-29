@@ -220,6 +220,14 @@ class BuildRules(unittest.TestCase):
         _, errs = G.build(self.root, NOW, write=False, strict=True)
         self.assertFalse(any("commentary source" in e for e in errs), errs)
 
+    def test_ground_and_regional_sections(self):
+        for field in ("ground_realities", "regional_consequences"):
+            rec = G.validate_record(base(**{field: [{"text": "Seen.", "sources": [0], "attributed_to": "Residents"}]}))
+            self.assertEqual(rec[field][0]["attributed_to"], "Residents")
+            with self.assertRaisesRegex(G.RecordError, field + " entry needs attributed_to"):
+                G.validate_record(base(**{field: [{"text": "Seen.", "sources": [0]}]}))
+            self.assertEqual(G.validate_record(base())[field], [])   # optional: older records stay valid
+
     def test_registry_is_validated(self):
         self.put_registry([self.reg(role="opinion", url="http://x.example/")])
         self.put(base())
