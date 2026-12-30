@@ -26,7 +26,7 @@ threatwatch/data/editorial/<YYYY-MM-DD>.json → "report" (see safe_report_edito
 
 Block model (rendered with textContent only; **double asterisks** mark bold runs):
   {"type": "p", "text": "..."}
-  {"type": "table", "columns": ["A", "B"(, "C"(, "D"))], "rows": [["..", ".."], ...]}
+  {"type": "table", "columns": ["A", "B", … up to 6], "rows": [["..", ".."], ...]}
 """
 from __future__ import annotations
 
@@ -567,6 +567,12 @@ class Catalog:
 
     def rows(self) -> list[dict]:
         return self._rows
+
+    def row(self, cid: str) -> dict:
+        """Catalog index row for a CVE (the Vulnerability Validation table's fields); {} if absent."""
+        if not hasattr(self, "_by_cve"):
+            self._by_cve = {r.get("cve"): r for r in self._rows}
+        return self._by_cve.get(cid) or {}
 
     def record(self, cid: str) -> dict | None:
         if cid not in self._cache:
@@ -1406,6 +1412,35 @@ def _evidence_short(it: Item) -> str:
     return "exploitation not established"
 
 
+def _evidence_tags(it: Item, row: dict) -> str:
+    """The Vulnerability Validation table's evidence chips as text ("New 12-29 · KEV · PoC ×1 · Vendor fix").
+    The brief page renders them as chips; the email, PDF and review show the text."""
+    tags = []
+    ex_at = str(row.get("exploitedAt") or "")
+    if ex_at and it.exploited:
+        tags.append(f"New {ex_at[5:10]}")
+    if it.zero_day:
+        tags.append("Zero-day")
+    if it.kev:
+        tags.append("KEV")
+    elif it.exploit_sources:
+        tags.append("Exploited")
+    if it.poc_count:
+        tags.append(f"PoC ×{it.poc_count}")
+    elif row.get("exploitRef"):
+        tags.append("Exploit ref")
+    if it.techniques:
+        tags.append("ATT&CK")
+    vadv = row.get("vendorAdv") or 0
+    if vadv or it.vendor_refs:
+        tags.append("Vendor fix")
+    elif it.fix_refs or it.fixed_versions():
+        tags.append("Fix ref")
+    if vadv == 2:
+        tags.append("Awaiting CVE record")
+    return " · ".join(tags) or "None established"
+
+
 def _vuln_risk(brief: dict, items: list[Item], top: list[Item], catalog: Catalog) -> list[dict]:
     if not top:
         return ([_p("No newly prioritized vulnerabilities in this reporting window. Previously reported issues are "
@@ -1416,10 +1451,17 @@ def _vuln_risk(brief: dict, items: list[Item], top: list[Item], catalog: Catalog
         cat = _category(i)
         path = ("unauthenticated network attack" if i.network_unauth else "network attack" if i.network
                 else "local or adjacent access required" if i.cvss else "attack path not established")
-        rows.append([f"{i.label} {i.cve}", f"{i.score:g} / {i.priority}" if i.score is not None
-                     else f"Not scored / {i.priority}",
-                     f"Potential compromise of {cat[1]} reaching {cat[4]} ({path}); {_evidence_short(i)}."])
-    out = [_table(["Technology / CVE", "CVSS / priority", "Business impact and evidence"], rows),
+        row = catalog.row(i.cve)
+        sev = ((i.cvss or {}).get("severity") or "").upper()
+        rows.append([f"{i.label} {i.cve}",
+                     f"{i.score:g} {sev}".strip() if i.score is not None else "Not scored",
+                     _ord(min(99, int(i.epss[1] * 100))) if i.epss and i.epss[1] is not None else "Unknown",
+                     _evidence_tags(i, row),
+                     str(i.published or row.get("published") or "Unknown")[:10],
+                     f"**{i.priority}.** Potential compromise of {cat[1]} reaching {cat[4]} ({path}); "
+                     f"{_evidence_short(i)}."])
+    out = [_table(["Vendor / product", "CVSS", "EPSS pct", "Evidence", "Published", "Priority and business impact"],
+                  rows),
            _p("**Risk logic.** Emergency means confirmed exploitation of network-reachable technology. Urgent means "
               "confirmed exploitation, a CVSS 9+ weakness reachable without authentication, or public exploit code "
               "for a CVSS 7+ weakness. Routine covers the rest. A priority indicates urgency of validation and "
@@ -1625,8 +1667,8 @@ def _check_blocks(blocks: Any, where: str) -> list[dict]:
         elif b.get("type") == "table":
             cols = b.get("columns")
             rows = b.get("rows")
-            if not (isinstance(cols, list) and 2 <= len(cols) <= 4 and all(isinstance(c, str) for c in cols)):
-                raise ValueError(f"editorial report {where}: table needs 2-4 string columns")
+            if not (isinstance(cols, list) and 2 <= len(cols) <= 6 and all(isinstance(c, str) for c in cols)):
+                raise ValueError(f"editorial report {where}: table needs 2-6 string columns")
             if not isinstance(rows, list) or not rows or not all(
                     isinstance(r, list) and len(r) == len(cols) and all(isinstance(x, str) for x in r) for r in rows):
                 raise ValueError(f"editorial report {where}: every table row needs {len(cols)} string cells")

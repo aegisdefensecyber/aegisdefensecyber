@@ -65,6 +65,14 @@
     });
     return out;
   }
+  // "New 12-29 · KEV · PoC ×1 · Vendor fix" → the same chips as the Vulnerability Validation table
+  function evidenceChips(text) {
+    return el("span", { cls: "chips" }, String(text).split(" · ").map(function (t) {
+      var c = /^New /.test(t) ? "kev new" : /^(KEV|Exploited)$/.test(t) ? "kev" : /^(Zero-day|Awaiting CVE record)$/.test(t) ? "zd"
+        : /^(PoC|Exploit ref)/.test(t) ? "exp" : /^(Vendor fix|Fix ref)$/.test(t) ? "fix" : t === "ATT&CK" ? "att" : "";
+      return c ? el("span", { cls: "chip " + c, text: t }) : el("span", { text: t });
+    }));
+  }
   function block(b) {
     if (b.type === "p") return el("p", null, rich(b.text, true));
     if (b.type === "table") {
@@ -73,6 +81,7 @@
         el("thead", null, [el("tr", null, b.columns.map(function (c) { return el("th", { scope: "col", text: c }); }))]),
         el("tbody", null, b.rows.map(function (r) {
           return el("tr", null, r.map(function (cell, i) {
+            if (b.columns[i] === "Evidence") return el("td", null, [evidenceChips(cell)]);
             return i === 0 ? el("th", { scope: "row" }, rich(cell, true)) : el("td", null, rich(cell, true));
           }));
         }))

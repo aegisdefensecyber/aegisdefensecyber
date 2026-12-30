@@ -114,7 +114,8 @@ def build(brief: dict, out: Path) -> Path:
     def table(bl: dict):
         cols = bl["columns"]
         n = len(cols)
-        weights = {2: [0.32, 0.68], 3: [0.24, 0.36, 0.40], 4: [0.2, 0.14, 0.33, 0.33]}[n]
+        weights = {2: [0.32, 0.68], 3: [0.24, 0.36, 0.40], 4: [0.2, 0.14, 0.33, 0.33],
+                   5: [0.22, 0.12, 0.12, 0.27, 0.27], 6: [0.21, 0.12, 0.08, 0.15, 0.13, 0.31]}[n]
         if n == 3 and cols[0] in ("Time",):
             weights = [0.16, 0.30, 0.54]
         if n == 3 and cols[1].startswith("CVSS"):

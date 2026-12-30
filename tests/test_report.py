@@ -108,6 +108,15 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Defensive hunting", s3)
         self.assertIn("T1190", s3)
         self.assertIn("Risk logic", s3)
+        lead = next(b for s in rep["sections"] if s["id"] == "vulnerability" for b in s["blocks"] if b["type"] == "table")
+        self.assertEqual(lead["columns"], ["Vendor / product", "CVSS", "EPSS pct", "Evidence", "Published",
+                                           "Priority and business impact"])
+        gw = next(r for r in lead["rows"] if "CVE-2099-0001" in r[0])
+        self.assertEqual(gw[1:3], ["9.8 CRITICAL", "99th"])
+        self.assertIn("KEV", gw[3])
+        self.assertIn("ATT&CK", gw[3])
+        self.assertEqual(gw[4], "2026-11-01")
+        self.assertIn("PoC ×3", json.dumps(lead, ensure_ascii=False))
         s2 = self.text(rep, "landscape")
         self.assertIn("Possible ExampleCorp Gateway", s2)
         self.assertNotIn("Healthcare", s2)          # no evidence for the sector, so no boilerplate row
