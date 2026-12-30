@@ -104,6 +104,10 @@ def render(brief: dict) -> tuple[str, str]:
                    f'style="color:{BLUE}">{_inline(r.get("label", ""))}</a></li>'
                    for r in (rep.get("references") or [])[:25] if str(r.get("url", "")).startswith("https://"))
     title = " ".join(rep.get("title") or ["THREAT INTELLIGENCE BRIEF"])
+    pdf = rep.get("pdf") if re.fullmatch(r"pdf/\d{4}-\d{2}-\d{2}\.pdf", str(rep.get("pdf") or "")) else None
+    pdf_link = (f' <a href="{html.escape(SITE_URL + "/threatwatch/" + pdf, quote=True)}" style="display:inline-block;'
+                f'margin-left:8px;color:{BLUE};font:bold 14px/1 {FONT};padding:11px 4px">Download the PDF</a>'
+                if pdf else "")
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -121,7 +125,7 @@ def render(brief: dict) -> tuple[str, str]:
 <tr><td style="padding:26px 28px 8px">
   <div style="font:bold 20px/1.3 {FONT};color:{NAVY}">{html.escape(title)}</div>
   <div style="font:14px/1.5 {FONT};color:{MUTED};margin-top:6px">{html.escape(rep.get("dateLabel", day))} · {html.escape(rep.get("window", ""))}</div>
-  <div style="margin:16px 0 4px"><a href="{html.escape(web, quote=True)}" style="display:inline-block;background:{BLUE};color:#ffffff;text-decoration:none;font:bold 14px/1 {FONT};padding:11px 18px;border-radius:4px">Read the brief on the web</a></div>
+  <div style="margin:16px 0 4px"><a href="{html.escape(web, quote=True)}" style="display:inline-block;background:{BLUE};color:#ffffff;text-decoration:none;font:bold 14px/1 {FONT};padding:11px 18px;border-radius:4px">Read the brief on the web</a>{pdf_link}</div>
   <div style="font:13px/1.5 {FONT};color:{MUTED};margin-top:8px">The website version is updated again at 7:00 PM ET with fresh data.</div>
 </td></tr>
 <tr><td style="padding:0 28px 8px">{sections}</td></tr>

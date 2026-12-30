@@ -1,17 +1,25 @@
 name: Publish ThreatWatch
 
 # Two updates a day at the 07:00 and 19:00 America/New_York slots (since 2 Dec 2026, docs/PUBLISHING.md).
-# The 07:00 slot publishes the day's new edition (and emails subscribers); the 19:00
-# slot refreshes that edition with fresh data (website only).
+# The 07:00 slot issues the day's new edition (emailed to subscribers); the 19:00 slot refreshes that
+# edition with fresh data (website only).
+#
+# ANALYST APPROVAL (since 30 Dec 2026): this workflow never publishes. Each slot opens 45 minutes early
+# (06:15 / 18:15 ET); the draft is built, committed to a `brief-review/<YYYY-MM-DD-HHMM>` branch and
+# put in a pull request (scripts/open_review_pr.py) for an analyst to review at about 06:30 / 18:30.
+# Merging the pull request publishes the edition (GitHub Pages serves main) and triggers
+# publish-approved.yml, which sends the morning email (07:00-09:00 ET only) and the alert emails.
+# Until it is merged the site keeps the last approved edition; a newer draft closes an older one.
+#
 # GitHub's cron is best effort and on this repository it drops most fires, so the
-# workflow wakes every 30 minutes, only in the hours around the two slots (UTC hours
+# workflow wakes every 15 minutes, only in the hours around the two slots (UTC hours
 # cover both EST and EDT), and a cheap gate job (scripts/slot_gate.py, sparse
-# checkout, a few seconds) decides whether a slot is due. Only then do the tests and
-# the full publish run. Manual runs and pull requests skip the gate. A push to .github/heartbeat
-# whose commit message contains [force-update] runs a forced update (no email: same-day edition).
+# checkout, a few seconds) decides whether a slot is due and no draft is already waiting for review.
+# Only then do the tests and the full build run. Manual runs and pull requests skip the gate. A push to
+# .github/heartbeat whose commit message contains [force-update] builds a forced draft.
 on:
   schedule:
-    - cron: "7,37 10-15,22-23,0-3 * * *"
+    - cron: "7,22,37,52 10-15,22-23,0-3 * * *"
   push:
     branches: [main]
     paths: [".github/heartbeat"]   # backup trigger: a scheduled task touches this file around each slot
@@ -24,17 +32,10 @@ on:
         type: boolean
         default: false
       refresh_report:
-        description: "Only re-compose today's brief document (after adding an editorial file)"
+        description: "Only re-compose today's brief document (after adding an editorial file); goes to review"
         type: boolean
         default: false
-      send_email:
-        description: "Send today's morning email if it has not been sent yet (07:00-09:00 ET only)"
-        type: boolean
-        default: false
-      force_resend:
-        description: "DANGER: send the morning email again even if already sent or outside 07:00-09:00 ET"
-        type: boolean
-        default: false
+      # Emails moved to publish-approved.yml (they are sent after an analyst approves the edition).
   pull_request:
     paths: ["scripts/**", "tests/**", "threatwatch/**", ".github/workflows/publish-threatwatch.yml"]
 
@@ -49,9 +50,13 @@ jobs:
   gate:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     timeout-minutes: 5
     outputs:
-      due: ${{ steps.gate.outputs.due }}
+      due: ${{ steps.gate.outputs.due == 'true' && steps.waiting.outputs.skip != 'true' && 'true' || 'false' }}
+      slot: ${{ steps.gate.outputs.slot }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +75,29 @@ jobs:
             schedule|push|repository_dispatch) python3 scripts/slot_gate.py threatwatch ;;
             *) echo "Triggered by ${{ github.event_name }}: running."; echo "due=true" >> "$GITHUB_OUTPUT" ;;
           esac
+      - name: Is a draft for this slot already waiting for review?
+        id: waiting
+        if: steps.gate.outputs.due == 'true' && steps.gate.outputs.slot != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Skip when the slot's review branch or any review pull request for it (open, merged or rejected) exists.
+        # If the check itself fails, skip too: never risk overwriting a draft that is waiting for review.
+        run: |
+          R="${{ github.repository }}"; B="brief-review/${{ steps.gate.outputs.slot }}"
+          code=0
+          git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/$R.git" "$B" >/dev/null 2>&1 || code=$?
+          if [ "$code" = "0" ]; then
+            echo "The draft for slot ${{ steps.gate.outputs.slot }} exists (waiting for approval or rejected): not rebuilding."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          elif [ "$code" != "2" ]; then
+            echo "::warning::Could not check for an existing draft (git ls-remote exit $code): not rebuilding."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          n=$(gh api "repos/$R/pulls?state=all&per_page=5&head=${{ github.repository_owner }}:$B" --jq length 2>/dev/null || echo error)
+          if [ "$n" != "0" ]; then
+            echo "A review pull request for slot ${{ steps.gate.outputs.slot }} already exists (or the check failed: $n): not rebuilding."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
 
   test:
     needs: gate
@@ -101,7 +129,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: write
+      contents: write          # pushes the brief-review/<slot> branch (never main)
+      pull-requests: write     # opens the review pull request
+      issues: write            # fallback review issue, labels
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -133,56 +163,52 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/build_hunt.py
-      - name: Commit generated data
+      - name: Build the PDF
+        continue-on-error: true   # a missing PDF never blocks the review
+        run: |
+          pip install --quiet "reportlab>=4,<6"
+          python scripts/build_brief_pdf.py
+      - name: Commit the draft to a review branch and open the review pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "aegis-threatwatch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add threatwatch/data threatwatch/email 2>/dev/null || git add threatwatch/data
-          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
-          git commit -m "ThreatWatch: edition ${{ steps.build.outputs.edition || 'status update' }}"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push
-      - name: Email the morning brief to subscribers (Zoho Campaigns)
-        if: steps.build.outputs.exit == '0' || inputs.send_email == true || inputs.force_resend == true   # send_digest.py decides: once per edition, 07:00-09:00 ET only
-        continue-on-error: true   # email problems never fail or roll back the brief
-        env:
-          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
-          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
-          ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
-          ZOHO_LIST_KEY: ${{ secrets.ZOHO_LIST_KEY }}
-          ZOHO_FROM_EMAIL: ${{ vars.ZOHO_FROM_EMAIL }}
-          ZOHO_FROM_NAME: ${{ vars.ZOHO_FROM_NAME }}
-          ZOHO_TOPIC_ID: ${{ vars.ZOHO_TOPIC_ID }}
-          ZOHO_ACCOUNTS_URL: ${{ vars.ZOHO_ACCOUNTS_URL }}
-          ZOHO_CAMPAIGNS_URL: ${{ vars.ZOHO_CAMPAIGNS_URL }}
-          FORCE_RESEND: ${{ inputs.force_resend == true }}
-        run: |
-          python scripts/send_digest.py
-          # Record the sent edition so a re-run never emails the same brief twice.
-          git add threatwatch/email/digest-state.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Email: morning brief sent state"
-            for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep $((i * 10)); done
+          if git diff --quiet HEAD -- threatwatch/data/latest.json; then
+            echo "No new or updated edition was built: nothing to review."
+            # Record a failed attempt (status.json: ok/lastError/lastAttemptAt) on main so the site and monitoring see
+            # it. This is operational status only; no assessment content is published without approval.
+            if [ "${{ steps.build.outputs.exit }}" != "0" ] && ! git diff --quiet HEAD -- threatwatch/data/status.json; then
+              git stash push --quiet --include-untracked -- . ':!threatwatch/data/status.json' || true
+              git add threatwatch/data/status.json
+              git commit -q -m "ThreatWatch: draft build failed (status)"
+              for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && break; sleep $((i * 10)); done
+            fi
+            exit 0
           fi
-      - name: Email significant alerts to alert subscribers (Zoho Campaigns)
-        continue-on-error: true   # never blocks publication; alerts stay on the website and RSS
-        env:
-          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
-          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
-          ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
-          ZOHO_ALERTS_LIST_KEY: ${{ vars.ZOHO_ALERTS_LIST_KEY }}
-          ZOHO_ALERTS_SEGMENT_ID: ${{ vars.ZOHO_ALERTS_SEGMENT_ID }}
-          ZOHO_FROM_EMAIL: ${{ vars.ZOHO_FROM_EMAIL }}
-          ZOHO_FROM_NAME: ${{ vars.ZOHO_FROM_NAME }}
-          ZOHO_TOPIC_ID: ${{ vars.ZOHO_TOPIC_ID }}
-          ZOHO_ACCOUNTS_URL: ${{ vars.ZOHO_ACCOUNTS_URL }}
-          ZOHO_CAMPAIGNS_URL: ${{ vars.ZOHO_CAMPAIGNS_URL }}
-        run: |
-          python scripts/send_alerts.py --send
-          git add threatwatch/data/watch/email-state.json threatwatch/email/alerts-pending.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then git commit -m "Alerts: email state" && git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push; fi
+          # A link to a PDF that was not written would 404: drop it from the edition.
+          python3 - <<'PY'
+          import json, pathlib
+          for p in [pathlib.Path("threatwatch/data/latest.json")]:
+              b = json.loads(p.read_text())
+              pdf = (b.get("report") or {}).get("pdf")
+              if pdf and not pathlib.Path("threatwatch", pdf).exists():
+                  for q in (p, pathlib.Path("threatwatch/data/briefs", b["edition"] + ".json")):
+                      d = json.loads(q.read_text()); d["report"].pop("pdf", None)
+                      q.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+                  print("PDF missing: link removed from the edition.")
+          PY
+          SLOT="${{ needs.gate.outputs.slot }}"
+          if [ -z "$SLOT" ]; then SLOT="$(TZ=America/New_York date +%Y-%m-%d)-manual-$(TZ=America/New_York date +%H%M)"; fi
+          case "$SLOT" in *-0700) LABEL="07:00" ;; *-1900) LABEL="19:00" ;; *) LABEL="manual" ;; esac
+          BRANCH="brief-review/$SLOT"
+          git checkout -B "$BRANCH"
+          git add threatwatch/data threatwatch/email threatwatch/pdf 2>/dev/null || git add threatwatch/data threatwatch/email
+          git commit -q -m "ThreatWatch draft for review: edition ${{ steps.build.outputs.edition || 'update' }} ($SLOT)"
+          git push --force origin "$BRANCH"
+          python scripts/open_review_pr.py --branch "$BRANCH" --slot "$LABEL" --build-exit "${{ steps.build.outputs.exit }}"
       - name: Fail if a quality gate blocked publication
         if: steps.build.outputs.exit != '0'
         run: |
-          echo "::error::Publication blocked — see the 'Build brief' / 'Build CVE catalog' logs. Last good data remains live."
+          echo "::error::The build reported errors — see the 'Build brief' / 'Build CVE catalog' logs. If a review pull request was opened it carries a warning; nothing is published unless it is merged."
           exit 1

@@ -1,4 +1,4 @@
-"""Tests for the seven-section daily report (synthetic CVE-2099 data)."""
+"""Tests for the six-section daily executive assessment (synthetic CVE-2099 data)."""
 import json
 import sys
 import tempfile
@@ -83,31 +83,87 @@ class ReportTests(unittest.TestCase):
     def test_structure_and_selection(self):
         rep, track = self.compose()
         self.assertEqual(R.validate_report(rep), [])
-        self.assertEqual([s["title"] for s in rep["sections"]][0], "Executive Intelligence Summary")
+        self.assertEqual(rep["version"], 2)
+        self.assertEqual([s["title"] for s in rep["sections"]],
+                         ["Executive Summary", "Global Threat Landscape", "Vulnerability Risk Assessment",
+                          "Business Impact", "Executive Response Plan", "Intelligence Confidence"])
         self.assertEqual(rep["dateLabel"], "Sunday, November 22, 2026")
         self.assertEqual(rep["window"], "Reporting window: November 21-22, 2026")
         self.assertEqual(rep["footer"], "Enterprise Cyber Threat Intelligence | 22 Nov 2026")
         self.assertEqual(set(rep["prioritized"]), {"CVE-2099-0001", "CVE-2099-0002", "CVE-2099-0003"})
         s1 = self.text(rep, "summary")
+        self.assertIn("Overall assessment: Critical", s1)
+        self.assertIn("Authorize an emergency response", s1)
+        self.assertIn("Require evidence of closure", s1)
         self.assertIn("1,790", s1)
-        self.assertIn("Top five actions", s1)
         self.assertIn("New zero-day / in-the-wild reports", s1)
-        s2 = self.text(rep, "critical")
-        self.assertIn("OS command injection (CVSS 9.8)", s2)
-        self.assertIn("gateway 4.2.1", s2)          # fixed version from NVD range
-        self.assertIn("91.0% probability", s2)
-        self.assertIn("unvetted GitHub", s2)
-        s3 = self.text(rep, "exploitation")
+        self.assertIn("No new or updated cyber events", s1)      # no Global Intelligence data in this fixture
+        s3 = self.text(rep, "vulnerability")
+        self.assertIn("OS command injection (CVSS 9.8)", s3)
+        self.assertIn("gateway 4.2.1", s3)          # fixed version from NVD range
+        self.assertIn("91.0% probability", s3)
+        self.assertIn("unvetted GitHub", s3)
         self.assertIn("December 12, 2026", s3)
         self.assertIn("Example Panda (G9999)", s3)
         self.assertIn("Defensive hunting", s3)
-        s4 = self.text(rep, "industry")
-        self.assertIn("Healthcare / medical imaging", s4)
-        s5 = self.text(rep, "actors")
-        self.assertIn("T1190", s5)
-        s6 = self.text(rep, "remediation")
-        self.assertIn("Isolate immediately", s6)
+        self.assertIn("T1190", s3)
+        self.assertIn("Risk logic", s3)
+        s2 = self.text(rep, "landscape")
+        self.assertIn("Possible ExampleCorp Gateway", s2)
+        self.assertNotIn("Healthcare", s2)          # no evidence for the sector, so no boilerplate row
+        self.assertIn("No newly verified cyber reporting", s2)
+        s4 = self.text(rep, "impact")
+        self.assertIn("Potential blast radius", s4)
+        self.assertIn("Risk quantification", s4)
+        s5 = self.text(rep, "response")
+        self.assertIn("0-4 hours", s5)
+        self.assertIn("Top five actions", s5)
+        self.assertIn("Remediation leads", s5)
+        s6 = self.text(rep, "confidence")
+        self.assertIn("Confidence:", s6)
+        self.assertIn("Intelligence gaps", s6)
         self.assertIn("2026-11-22", track["editions"])
+
+    def test_global_intelligence_and_cia(self):
+        gi = self.dir / "gi"
+        gi.mkdir()
+        (gi / "active-threats.json").write_text(json.dumps({"records": [
+            {"id": "GI-1", "title": "Regional hospital network restricts systems after ransomware attack;",
+             "regions": ["Europe"], "primary_category": "Cybersecurity", "secondary_categories": [],
+             "priority": "HIGH", "evidence_status": "Confirmed", "event_date": "2026-11-21",
+             "last_substantive_update": "2026-11-21T20:00:00Z",
+             "impact_assessment": "Observed: clinics moved to paper records. Assessment: further disruption likely;"},
+            {"id": "GI-2", "title": "Flood in region", "regions": ["Africa"], "primary_category": "Environmental",
+             "secondary_categories": [], "priority": "HIGH", "evidence_status": "Confirmed",
+             "event_date": "2026-11-21", "last_substantive_update": "2026-11-21T20:00:00Z"},
+            {"id": "GI-3", "title": "Old bank breach", "regions": ["Europe"], "primary_category": "Cybersecurity",
+             "secondary_categories": [], "priority": "HIGH", "evidence_status": "Confirmed",
+             "event_date": "2026-10-01", "last_substantive_update": "2026-10-02T00:00:00Z"}]}))
+        (gi / "last-updated.json").write_text(json.dumps({"last_verified": "2026-11-22T11:00:00Z"}))
+        self.recs[0]["cvss"]["vector"] = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        self.write_catalog()
+        rep, _ = R.compose(self.brief, R.Catalog(self.dir, gi_dir=gi), {}, None, NOW)
+        self.assertEqual(R.validate_report(rep), [])
+        s1, s2, s4 = self.text(rep, "summary"), self.text(rep, "landscape"), self.text(rep, "impact")
+        self.assertIn("recorded 1 cyber event", s1)               # flood (not cyber) and October breach excluded
+        self.assertIn("Regional hospital network restricts systems after ransomware attack (Confirmed, 21 Nov)", s2)
+        self.assertIn("Further disruption likely.", s2)
+        self.assertNotIn("Old bank breach", s2)
+        self.assertIn("Clinics moved to paper records", s4)
+        self.assertIn("Confidentiality", s4)
+        self.assertIn("Regulatory / reputation", s4)
+        self.assertIn("last verified 2026-11-22 11:00 UTC", s2)
+
+    def test_legacy_report_still_validates(self):
+        legacy = {"version": 1, "title": ["T"], "dateLabel": "d", "window": "w", "sourceNote": "s", "footer": "f",
+                  "references": [], "sections": [{"id": sid, "blocks": [{"type": "p", "text": "x"}]}
+                                                 for sid in R.LEGACY_SECTION_IDS]}
+        self.assertEqual(R.validate_report(legacy), [])
+        legacy["version"] = 2
+        self.assertTrue(R.validate_report(legacy))
+        # old daily editorial files with the seven-section ids still load
+        self.assertIn("critical", R.safe_report_editorial({"sections": {"critical": [{"type": "p", "text": "x"}]}})
+                      ["sections"])
 
     def test_changes_next_day(self):
         rep1, track = self.compose()
@@ -119,7 +175,7 @@ class ReportTests(unittest.TestCase):
         b2 = dict(self.brief, edition="2026-11-23", cves=[],
                   window={"start": "2026-11-22T11:50:00+00:00", "end": "2026-11-23T11:50:00+00:00"})
         rep2, track2 = self.compose(track, brief=b2)
-        s7 = self.text(rep2, "changes")
+        s7 = self.text(rep2, "confidence")
         self.assertIn("Added to CISA KEV on 2026-11-23", s7)
         self.assertIn("public exploit code now referenced", s7)
         self.assertIn("No significant new development established since November 22", s7)
@@ -156,7 +212,8 @@ class ReportTests(unittest.TestCase):
         rep, _ = self.compose(brief=dict(self.brief, cves=[]))
         self.assertEqual(R.validate_report(rep), [])
         self.assertIn("No CVE met ThreatWatch prioritization criteria", self.text(rep, "summary"))
-        self.assertIn("No new CISA KEV additions were verified", self.text(rep, "exploitation"))
+        self.assertIn("No new CISA KEV additions were verified", self.text(rep, "vulnerability"))
+        self.assertIn("Continue routine patching", self.text(rep, "summary"))
 
     def test_monthly_summary(self):
         doc = {"month": "2026-11", "complete": False, "metrics": [{"id": "vendors", "value": 1}, {"id": "ransomware", "value": 1},

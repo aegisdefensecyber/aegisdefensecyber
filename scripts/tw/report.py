@@ -1,24 +1,32 @@
-"""Daily Enterprise Cybersecurity Threat Intelligence Brief — the published document.
+"""Daily Global Cyber Threat & Vulnerability Assessment — the published document.
 
-The brief page renders `brief["report"]`: a fixed seven-section document (plus primary
-references) laid out like Aegis's reference brief of 2026-11-22.
+The brief page renders `brief["report"]`: a fixed six-section executive assessment (plus
+primary references), adopted 30 Dec 2026 from the Executive Global Cyber Assessment format:
 
-  1. Executive Intelligence Summary         5. Threat Actor Intelligence
-  2. Critical Vulnerability Intelligence    6. Enterprise Risk and Remediation Decisions
-  3. Active Exploitation and Threat Campaigns  7. Significant Changes to Previously Reported Issues
-  4. Industry and Market Threat Landscape   Primary Public References
+  1. Executive Summary               strategic threats, enterprise risk, leadership decisions
+  2. Global Threat Landscape         regional reporting (AEGIS Global Intelligence), sector exposure
+  3. Vulnerability Risk Assessment   exploitation evidence, severity, exposure, technical detail
+  4. Business Impact                 availability / confidentiality / integrity / financial / regulatory
+  5. Executive Response Plan         actions, suggested owners, time windows, completion evidence
+  6. Intelligence Confidence         evidence quality, gaps, changes to previously reported issues
+  Primary Public References
 
-Every section is generated automatically each morning from the feeds (CISA KEV, NVD, FIRST
-EPSS, Google Project Zero, ENISA EUVD, VulnCheck KEV, Metasploit, Exploit-DB, PoC-in-GitHub,
-MITRE ATT&CK / CTID). The wording is deliberately conservative: anything the feeds cannot
-establish is stated as "not established" / "not verified", never guessed.
+Every section is generated automatically from the feeds (CISA KEV, NVD, FIRST EPSS, Google
+Project Zero, ENISA EUVD, VulnCheck KEV, Metasploit, Exploit-DB, PoC-in-GitHub, MITRE ATT&CK /
+CTID) and the AEGIS Global Intelligence records. The wording is deliberately conservative:
+anything the sources cannot establish is stated as "not established" / "not verified", and
+business impacts are labelled as conditional assessments, never as confirmed losses. Rows with
+no supporting evidence are left out rather than filled with boilerplate.
+
+Since 30 Dec 2026 each edition is published only after an analyst approves its review pull
+request (docs/PUBLISHING.md).
 
 An analyst can replace any section for a given day with reviewed text by adding
 threatwatch/data/editorial/<YYYY-MM-DD>.json → "report" (see safe_report_editorial).
 
 Block model (rendered with textContent only; **double asterisks** mark bold runs):
   {"type": "p", "text": "..."}
-  {"type": "table", "columns": ["A", "B"(, "C")], "rows": [["..", ".."], ...]}
+  {"type": "table", "columns": ["A", "B"(, "C"(, "D"))], "rows": [["..", ".."], ...]}
 """
 from __future__ import annotations
 
@@ -31,22 +39,23 @@ from typing import Any, Callable
 
 from .common import ET, affirms, iso, safe_url
 
-REPORT_VERSION = 1
+REPORT_VERSION = 2
 TITLE = ["DAILY ENTERPRISE CYBERSECURITY", "THREAT INTELLIGENCE BRIEF"]
 FOOTER = "Enterprise Cyber Threat Intelligence"
 SECTIONS = [
-    ("summary", "Executive Intelligence Summary"),
-    ("critical", "Critical Vulnerability Intelligence"),
-    ("exploitation", "Active Exploitation and Threat Campaigns"),
-    ("industry", "Industry and Market Threat Landscape"),
-    ("actors", "Threat Actor Intelligence"),
-    ("remediation", "Enterprise Risk and Remediation Decisions"),
-    ("changes", "Significant Changes to Previously Reported Issues"),
+    ("summary", "Executive Summary"),
+    ("landscape", "Global Threat Landscape"),
+    ("vulnerability", "Vulnerability Risk Assessment"),
+    ("impact", "Business Impact"),
+    ("response", "Executive Response Plan"),
+    ("confidence", "Intelligence Confidence"),
 ]
 SECTION_IDS = [s for s, _ in SECTIONS]
+# The seven-section layout used until 29 Dec 2026 (report version 1). Archived editions keep it.
+LEGACY_SECTION_IDS = ["summary", "critical", "exploitation", "industry", "actors", "remediation", "changes"]
 MAX_PRIORITIZED = 6          # CVEs given full write-ups in section 2
 MAX_NEW_CRITICAL = 3         # newly published (not exploited) critical CVEs among them
-TRACK_DAYS = 14              # how long a prioritized CVE is followed in section 7
+TRACK_DAYS = 14              # how long a prioritized CVE is followed (section 6 changes table)
 MAX_CHANGES = 10
 KEV_PAGE = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 EPSS_PAGE = "https://www.first.org/epss/"
@@ -545,8 +554,10 @@ def select_items(brief: dict, catalog: "Catalog", tracked_before: set[str], now:
 
 # ------------------------------------------------------------------ catalog access
 class Catalog:
-    def __init__(self, data_dir: Path):
+    def __init__(self, data_dir: Path, gi_dir: Path | None = None):
         self.dir = data_dir / "cves"
+        # AEGIS Global Intelligence public data (repo root/global-intelligence/data next to threatwatch/data)
+        self.gi_dir = gi_dir if gi_dir is not None else data_dir.parent.parent / "global-intelligence" / "data"
         idx = _read(self.dir / "index.json") or {}
         fields = idx.get("fields") or []
         self._rows = [dict(zip(fields, r)) for r in idx.get("items") or []]
@@ -599,6 +610,14 @@ class Catalog:
                           (_read(inc / "cwe-history.json") or {}).get("cwes") or {})
         return self._hist
 
+    def global_intel(self) -> tuple[list[dict], dict]:
+        """(active records, last-updated doc) from AEGIS Global Intelligence; empty when unavailable."""
+        if not hasattr(self, "_gi"):
+            recs = (_read(self.gi_dir / "active-threats.json") or {}).get("records") or []
+            self._gi = ([r for r in recs if isinstance(r, dict) and not r.get("demo")],
+                        _read(self.gi_dir / "last-updated.json") or {})
+        return self._gi
+
     def high_critical_published(self, start: date, end: date) -> int:
         return sum(1 for r in self._rows if (r.get("severity") in ("HIGH", "CRITICAL"))
                    and (d := _d(r.get("published"))) and start <= d <= end)
@@ -634,25 +653,25 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
     if w_start == w_end:
         w_start = w_end - timedelta(days=1)
 
+    events = _gi_events(catalog, w_start, w_end)
     gen = {
-        "summary": _summary(brief, items, top, tracked, catalog, w_start, w_end),
-        "critical": _critical(top, items, catalog),
-        "exploitation": _exploitation(brief, top, catalog),
-        "industry": _industry(top),
-        "actors": _actors(top),
-        "remediation": _remediation(top, tracked),
-        "changes": _changes(tracked, catalog, brief),
+        "summary": _exec_summary(brief, items, top, tracked, catalog, events, w_start, w_end),
+        "landscape": _landscape(top, events, catalog),
+        "vulnerability": _vuln_risk(brief, items, top, catalog),
+        "impact": _impact(top, events),
+        "response": _response(top, tracked),
+        "confidence": _confidence(brief, items, top, tracked, catalog, events),
     }
     ed = (editorial or {}).get("report") or {}
     ed_secs = ed.get("sections") or {}
     sections = []
-    for (sid, title), num in zip(SECTIONS, range(1, 8)):
+    for num, (sid, title) in enumerate(SECTIONS, 1):
         blocks = ed_secs.get(sid) or gen[sid]
         sections.append({"id": sid, "num": num, "title": title, "source": "editorial" if ed_secs.get(sid) else "generated",
                          "blocks": blocks})
     refs = ed.get("references") or _references(top, brief)
     sources_used = ["CISA KEV", "NVD", "FIRST EPSS", "Google Project Zero", "ENISA EUVD", "Metasploit", "Exploit-DB",
-                    "PoC-in-GitHub", "MITRE ATT&CK"]
+                    "PoC-in-GitHub", "MITRE ATT&CK", "AEGIS Global Intelligence"]
     any_ed = any(s["source"] == "editorial" for s in sections)
     report = {
         "version": REPORT_VERSION,
@@ -660,11 +679,13 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
         "dateLabel": _day_label(ed_date),
         "window": ed.get("window") or f"Reporting window: {_window_label(w_start, w_end)}",
         "prepared": ed.get("prepared") or ("Analyst-reviewed edition" if any_ed
-                                           else "Automated edition, issued 7:00 AM ET and updated at 7:00 PM ET"),
+                                           else "Automated edition, approved by an Aegis analyst before publication; issued 7:00 AM ET and "
+                                                "updated at 7:00 PM ET"),
         "sourceNote": ed.get("sourceNote") or (
             "This brief is compiled automatically from public sources (" + ", ".join(sources_used) + "). "
             "Exploitation statuses reflect what those sources report; anything they do not establish is stated as "
-            "not established or not verified." + (" Sections marked analyst-reviewed carry Aegis analyst text."
+            "not established or not verified. Business impacts are conditional assessments, not confirmed "
+            "organizational losses or exposure." + (" Sections marked analyst-reviewed carry Aegis analyst text."
                                                   if any_ed else "")),
         "sections": sections,
         "references": refs,
@@ -672,6 +693,7 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
         "reviewedBy": (editorial or {}).get("reviewedBy") if any_ed or ed else None,
         "generatedAt": iso(now),
         "prioritized": [i.cve for i in items],
+        "pdf": f"pdf/{edition}.pdf",   # written by scripts/build_brief_pdf.py, path relative to threatwatch/
     }
     snaps = {i.cve: i.snapshot(edition, (tracked.get(i.cve) or {}).get("firstReported")) for i in items}
     # keep following previously reported issues with fresh snapshots
@@ -712,7 +734,7 @@ def _summary(brief, items, top, tracked, catalog, w_start, w_end) -> list[dict]:
     else:
         out.append(_p("No CVE met ThreatWatch prioritization criteria in this reporting window (new CISA KEV "
                       "additions, newly reported zero-day or in-the-wild exploitation, or newly published "
-                      "network-reachable CVSS 9+ vulnerabilities). Previously reported issues are tracked in section 7."))
+                      "network-reachable CVSS 9+ vulnerabilities). Previously reported issues are tracked in section 6."))
     zero = [i for i in items if i.zero_day or i.exploit_sources]
     kev_total = c.get("kevTotal") if c.get("kevTotal") is not None else catalog.kev_count()
     kl = brief.get("kevLatest") or catalog.kev_latest()
@@ -1082,6 +1104,514 @@ def _references(top: list[Item], brief: dict) -> list[dict]:
     return refs[:16]
 
 
+# ------------------------------------------------------------------ executive assessment (report v2)
+# Technology categories: who usually owns the asset and what a compromise could reach. Matched against
+# vendor/product first, then the CVE description. Only categories present in today's CVEs are shown.
+TECH_CATEGORIES = [
+    ("identity", "identity and authentication services",
+     ("authentication manager", "single sign-on", "sso", "saml", "oidc", "openid", "oauth", "ldap", "active directory",
+      "kerberos", "mfa", "multi-factor", "identity", "keycloak", "okta", "entra", "radius", "authentik", "duo"),
+     "IAM / identity team", "dependent applications and privileged identities"),
+    ("api", "API gateways and integration platforms",
+     ("api gateway", "api manager", "api management", "apigee", "kong", "apinizer", "mulesoft", "tyk", "wso2"),
+     "API / application owners", "downstream protected services and data"),
+    ("virtualization", "hypervisors and virtualization",
+     ("hypervisor", "proxmox", "vmware", "esxi", "vcenter", "hyper-v", "xen", "virtualbox", "nutanix", "qemu"),
+     "Infrastructure / platform team", "multiple guest workloads on the same host"),
+    ("edge", "firewalls, VPNs and network edge devices",
+     ("firewall", "vpn", "fortigate", "fortios", "fortinet", "palo alto", "pan-os", "ivanti", "pulse secure",
+      "sonicwall", "netscaler", "citrix adc", "big-ip", "f5 ", "cisco asa", "juniper", "zscaler", "check point",
+      "router", "sd-wan", "wireless controller"),
+     "Network / perimeter team", "the internal network behind the device"),
+    ("storage", "storage and backup systems",
+     ("minio", "object storage", "nas", "storage", "backup", "veeam", "synology", "qnap", "netapp"),
+     "Infrastructure / storage owners", "stored business data and backups"),
+    ("mail", "email and messaging",
+     ("mail", "exchange server", "imap", "smtp", "dovecot", "zimbra", "roundcube", "postfix", "exim"),
+     "Messaging owners", "mailboxes and trust in internal email"),
+    ("database", "databases and data platforms",
+     ("database", "postgres", "mysql", "mariadb", "oracle database", "mongodb", "redis", "elasticsearch",
+      "sql server", "clickhouse"),
+     "Database / data platform owners", "business records and the applications that use them"),
+    ("ot", "industrial control and OT systems",
+     ("scada", "plc", "hmi", "ics", "modbus", "siemens", "schneider", "rockwell", "honeywell", "omron",
+      "mitsubishi electric", "industrial"),
+     "OT / engineering team", "physical processes and safety systems"),
+    ("devops", "software build and DevOps platforms",
+     ("jenkins", "gitlab", "github", "kubernetes", "docker", "container", "ansible", "terraform", "artifactory",
+      "npm", "pypi"),
+     "DevOps / platform engineering", "build pipelines and the software they ship"),
+    ("print", "print and document management",
+     ("papercut", "print server", "printer", "cups", "print management"),
+     "End-user services / application owners", "print servers, stored documents and the user accounts they hold"),
+    ("web", "websites and web applications",
+     ("wordpress", "drupal", "joomla", "cms", "plugin", "web application", "php", "tomcat", "nginx", "apache http",
+      "iis"),
+     "Web / application owners", "public websites and the data behind them"),
+    ("endpoint", "user devices, browsers and office software",
+     ("browser", "chrome", "chromium", "firefox", "safari", "windows", "macos", "android", "ios", "office",
+      "outlook", "acrobat", "reader"),
+     "Endpoint / desktop team", "user devices and the credentials stored on them"),
+]
+OTHER_CATEGORY = ("other", "the affected application", (), "Application owners", "the data and systems the application can reach")
+SHARED_CATEGORIES = {"identity", "api", "virtualization", "edge", "storage"}
+REGIONS = ["North America", "Europe", "Asia-Pacific", "Middle East", "Africa", "Latin America", "Global"]
+GI_SECTORS = [
+    ("Healthcare", ("hospital", "health", "medical", "patient", "clinic", "pharma")),
+    ("Financial services", ("bank", "financial", "crypto", "exchange", "payment", "insurer", "insurance", "fintech")),
+    ("Government / defense", ("government", "ministry", "municipal", "council", "federal", "state systems", "state agenc",
+                              "defense", "defence", "military", "parliament", "election")),
+    ("Technology / MSPs", ("software", "cloud", "saas", "managed service", "msp", "data center", "telecom",
+                           "gemini", "ai model", "developer", "psa platform", "endpoint management")),
+    ("Education / research", ("university", "school", "college", "education", "research institute")),
+    ("Manufacturing / energy / utilities", ("energy", "utility", "power", "electric", "oil", "gas", "manufactur",
+                                            "factory", "water", "pipeline", "nuclear")),
+    ("Retail / transportation", ("retail", "airline", "airport", "railway", "rail operator", "seaport", "logistics",
+                                 "shipping", "supermarket", "e-commerce", "delivery")),
+]
+# map the CVE-side SECTOR_KEYWORDS labels onto the GI sector labels above
+CVE_SECTOR = {"Healthcare / medical imaging": "Healthcare", "Education / research": "Education / research",
+              "Technology / software": "Technology / MSPs", "Government / defense": "Government / defense",
+              "Financial services": "Financial services",
+              "Manufacturing / energy / utilities": "Manufacturing / energy / utilities",
+              "Retail / transportation": "Retail / transportation"}
+
+
+def _category(it: Item) -> tuple:
+    name = f" {it.vendor} {it.product} {it.title or ''} ".lower()
+    for cat in TECH_CATEGORIES:
+        if any(w in name for w in cat[2]):
+            return cat
+    desc = f" {it.description[:300]} ".lower()
+    for cat in TECH_CATEGORIES:
+        if any(re.search(r"\b" + re.escape(w.strip()) + r"\b", desc) for w in cat[2] if len(w.strip()) > 3):
+            return cat
+    return OTHER_CATEGORY
+
+
+def _cia(it: Item) -> set[str]:
+    """Which of C/I/A the CVSS vector rates High (v3 C:H, v4 VC:H)."""
+    vec = (it.cvss or {}).get("vector") or ""
+    out = set()
+    for k in "CIA":
+        if re.search(rf"(?:^|/)V?{k}:H", vec):
+            out.add(k)
+    return out
+
+
+def _labels(items: list[Item], n: int = 3) -> str:
+    names = []
+    for i in items:
+        if i.label not in names:
+            names.append(i.label)
+    return _join(names[:n]) + (f" and {len(names) - n} more" if len(names) > n else "")
+
+
+def _gi_date(ts: str | None) -> date | None:
+    return _et_date(ts) if ts and "T" in ts else _d(ts)
+
+
+def _gi_events(catalog: Catalog, w_start: date, w_end: date) -> list[dict]:
+    """AEGIS Global Intelligence cyber records new or substantively updated in (or just before) the window."""
+    recs, _ = catalog.global_intel()
+    lo = w_start - timedelta(days=1)
+    out = []
+    for r in recs:
+        cats = [r.get("primary_category") or ""] + list(r.get("secondary_categories") or [])
+        if not any("cyber" in str(c).lower() for c in cats):
+            continue
+        dates = [d for d in (_gi_date(r.get("last_substantive_update")), _d(r.get("event_date"))) if d]
+        if not any(lo <= d <= w_end for d in dates):
+            continue
+        out.append(r)
+    pri = {"CRITICAL": 0, "HIGH": 1, "MODERATE": 2, "LOW": 3}
+    out.sort(key=lambda r: (pri.get(r.get("priority"), 4), r.get("primary_category") != "Cybersecurity",
+                            -((_d(r.get("event_date")) or date.min).toordinal()), r.get("id") or ""))
+    return out
+
+
+def _gi_part(r: dict, which: str) -> str:
+    """'Observed' or 'Assessment' part of a GI impact_assessment ("Observed: ... Assessment: ...")."""
+    t = _clean_text(r.get("impact_assessment"))
+    m = re.search(r"Observed:\s*(.*?)(?:\s*Assessment:|$)", t) if which == "Observed" else \
+        re.search(r"Assessment:\s*(.*)$", t)
+    if not m:
+        return ""
+    t = _trim(m.group(1).strip(), 240).rstrip(" ;,:")
+    return t[:1].upper() + t[1:]
+
+
+def _gt(r: dict, n: int) -> str:
+    return _trim(_clean_text(r.get("title")), n).rstrip(" ;,:")
+
+
+def _gi_title(r: dict) -> str:
+    d = _d(r.get("event_date"))
+    when = f"{d.day} {MONTHS[d.month - 1][:3]}" if d else "date not established"
+    return f"{_gt(r, 150)} ({r.get('evidence_status') or 'Reported'}, {when})"
+
+
+def _risk_level(top: list[Item]) -> tuple[str, str]:
+    if any(i.priority == "Emergency" and i.network for i in top):
+        return "Critical", "confirmed exploitation of network-reachable technology requires an emergency response"
+    if any(i.priority == "Emergency" for i in top):
+        return "Elevated", "confirmed exploitation requires prompt validation and remediation"
+    if any(i.priority == "Urgent" for i in top):
+        return "Elevated", "severe, remotely reachable weaknesses warrant priority remediation"
+    if top:
+        return "Guarded", "newly prioritized issues can follow normal patching windows"
+    return "Guarded", "no new issue met the prioritization criteria in this window"
+
+
+def _exec_summary(brief, items, top, tracked, catalog, events, w_start, w_end) -> list[dict]:
+    level, why = _risk_level(top)
+    cats = []
+    for i in top:
+        c = _category(i)
+        if c[0] != "other" and c[1] not in cats:
+            cats.append(c[1])
+    s = f"**Overall assessment: {level} — {why}.**"
+    if cats:
+        s += f" Newly prioritized weaknesses affect {_join(cats[:4])}"
+        s += (", which several business functions typically depend on." if any(
+            _category(i)[0] in SHARED_CATEGORIES for i in top) else ".")
+    if top:
+        conf = [i for i in top if i.exploited]
+        s += (f" All {len(top)} lead issues have reported exploitation." if len(conf) == len(top) else
+              f" {len(conf)} of the {len(top)} lead issues {'has' if len(conf) == 1 else 'have'} reported exploitation; "
+              "the rest are prioritized on severity and reachability, not observed attacks." if conf else
+              " None of the lead issues has confirmed exploitation; they are prioritized on severity and reachability.")
+    out = [_p(s)]
+    old = _summary(brief, items, top, tracked, catalog, w_start, w_end)
+    out.append(old[0])  # lead-issue paragraph
+    if events:
+        regions = []
+        for r in events:
+            for g in r.get("regions") or []:
+                if g not in regions and g != "Global":
+                    regions.append(g)
+        lead = "; ".join(_gt(r, 140) for r in events[:2])
+        out.append(_p(f"**Global picture.** AEGIS Global Intelligence recorded {_n(len(events), 'cyber event')} new or "
+                      f"updated in the reporting window" + (f", across {_join(regions[:5])}" if regions else "")
+                      + f". Leading reports: {lead}{'' if lead.endswith('…') else '.'} These reports do not by themselves establish a common actor "
+                        "or a worldwide campaign."))
+    else:
+        out.append(_p("**Global picture.** No new or updated cyber events were recorded by AEGIS Global Intelligence "
+                      "in the reporting window."))
+    rows = []
+    emerg = [i for i in top if i.priority == "Emergency"]
+    urgent = [i for i in top if i.priority == "Urgent"]
+    if emerg:
+        rows.append(["Authorize an emergency response",
+                     f"Validate exposure to {_labels(emerg)} within 4 hours; patch or isolate confirmed exposed "
+                     "systems within 24 hours."])
+    if urgent:
+        rows.append(["Schedule priority remediation",
+                     f"Update {_labels(urgent)} within 24-72 hours where present; track any exceptions."])
+    shared = []
+    for i in top:
+        c = _category(i)
+        if c[0] in SHARED_CATEGORIES and c[1] not in shared:
+            shared.append(c[1])
+    if shared:
+        rows.append(["Protect shared infrastructure",
+                     f"Prioritize {_join(shared)} that support multiple business units."])
+    prev_kev = sorted({s["label"] for s in tracked.values() if s.get("kev")})
+    if prev_kev:
+        rows.append(["Maintain existing incident controls",
+                     f"Keep containment in place for previously reported {_join(prev_kev[:3])} exposure until fixes "
+                     "are verified."])
+    if not rows:
+        rows.append(["Continue routine patching",
+                     "No newly prioritized issue requires emergency action; apply vendor updates in normal "
+                     "maintenance windows."])
+    rows.append(["Require evidence of closure",
+                 "Ask for asset coverage, verified fixes, compensating controls and a review for prior compromise."])
+    out.append(_table(["Decision (recommended)", "Executive implication"], rows))
+    out.append(old[1])  # key metrics table
+    impact = "high" if level in ("Critical", "Elevated") else "limited"
+    out.append(_p(f"**Bottom line:** potential impact is {impact}, but organization-specific exposure and financial "
+                  "loss cannot be established from public sources. Do not equate a CVSS score with confirmed "
+                  "exploitation."))
+    return out
+
+
+def _landscape(top: list[Item], events: list[dict], catalog: Catalog) -> list[dict]:
+    by_region: dict[str, list[dict]] = {g: [] for g in REGIONS}
+    for r in events:
+        regs = [g for g in r.get("regions") or [] if g in by_region and g != "Global"] or ["Global"]
+        by_region[regs[0]].append(r)   # one row per event: its first named region
+    rows = []
+    for g in REGIONS:
+        evs = by_region[g][:2]
+        if evs:
+            imp = " ".join(x + ("" if x.endswith((".", "…")) else ".")
+                           for x in (_gi_part(r, "Assessment") for r in evs) if x) or \
+                "Business implications not yet assessed by AEGIS Global Intelligence."
+            rows.append([g, "; ".join(_gi_title(r) for r in evs) + (
+                f" (+{len(by_region[g]) - 2} more)" if len(by_region[g]) > 2 else ""), imp])
+        elif g != "Global":
+            rows.append([g, "No newly verified cyber reporting in this window.",
+                         "No regional incident claim; assess the same technology exposure as elsewhere."])
+    out = [_table(["Region", "Observed reporting", "Business implications (assessment)"], rows)]
+    # sectors: observed (GI) and possible exposure (today's CVEs); rows with neither are left out
+    observed: dict[str, list[dict]] = {}
+    for r in events:
+        text = _clean_text(r.get("title")).lower()
+        for sector, words in GI_SECTORS:
+            if any(re.search(r"\b" + re.escape(w), text) for w in words):
+                observed.setdefault(sector, []).append(r)
+    exposure: dict[str, list[str]] = {}
+    for sector, words in SECTOR_KEYWORDS:
+        hits = [i for i in top if words and any(re.search(r"\b" + re.escape(w) + r"\b",
+                                                          f"{i.vendor} {i.product} {i.description}".lower())
+                                                for w in words)]
+        if hits:
+            exposure.setdefault(CVE_SECTOR[sector], []).extend(sorted({i.label for i in hits}))
+    if top:
+        exposure.setdefault("Technology / MSPs", []).extend(sorted({i.label for i in top})[:3])
+    srows = []
+    for sector, _ in GI_SECTORS:
+        obs, exp = observed.get(sector) or [], exposure.get(sector) or []
+        if not obs and not exp:
+            continue
+        o = (f"{_n(len(obs), 'event')}: " + "; ".join(_gt(r, 110) for r in obs[:2])
+             if obs else "No sector incident recorded in this window")
+        e = (f"Possible {_join(list(dict.fromkeys(exp))[:3])} exposure; sector targeting not established"
+             if exp else "No newly prioritized CVE specific to this sector")
+        srows.append([sector, o, e])
+    if srows:
+        out.append(_p("**Sector exposure.** Observed reporting comes from AEGIS Global Intelligence; possible exposure "
+                      "comes from the products named in today's prioritized CVEs."))
+        out.append(_table(["Sector", "Observed reporting", "Possible exposure (today's CVEs)"], srows))
+    _, lu = catalog.global_intel()
+    when = lu.get("last_verified") or lu.get("collected_at")
+    out.append(_p("Regional and sector exposure is qualitative. No prevalence, victim count, regional risk ranking or "
+                  "financial loss estimate is established. Product use indicates possible exposure, not observed "
+                  "attacker selection." + (f" Global Intelligence records last verified {when[:16].replace('T', ' ')} UTC."
+                                           if when else " Global Intelligence data was not available for this edition.")))
+    return out
+
+
+def _evidence_short(it: Item) -> str:
+    if it.kev:
+        return f"exploitation confirmed by CISA KEV ({it.kev.get('dateAdded')})"
+    if it.zero_day:
+        return "exploited in the wild as a zero-day (Google Project Zero)"
+    if it.exploit_sources:
+        return "reported exploited by " + _join(sorted({_src(s["source"]) for s in it.exploit_sources})) + \
+            "; not yet confirmed by CISA KEV"
+    if it.poc_count:
+        return "exploitation not established; public exploit code referenced"
+    return "exploitation not established"
+
+
+def _vuln_risk(brief: dict, items: list[Item], top: list[Item], catalog: Catalog) -> list[dict]:
+    if not top:
+        return ([_p("No newly prioritized vulnerabilities in this reporting window. Previously reported issues are "
+                    "followed in section 6."), _p("**Exploitation evidence and KEV status.**")]
+                + _exploitation(brief, top, catalog) + watchlist_blocks(catalog))
+    rows = []
+    for i in top:
+        cat = _category(i)
+        path = ("unauthenticated network attack" if i.network_unauth else "network attack" if i.network
+                else "local or adjacent access required" if i.cvss else "attack path not established")
+        rows.append([f"{i.label} {i.cve}", f"{i.score:g} / {i.priority}" if i.score is not None
+                     else f"Not scored / {i.priority}",
+                     f"Potential compromise of {cat[1]} reaching {cat[4]} ({path}); {_evidence_short(i)}."])
+    out = [_table(["Technology / CVE", "CVSS / priority", "Business impact and evidence"], rows),
+           _p("**Risk logic.** Emergency means confirmed exploitation of network-reachable technology. Urgent means "
+              "confirmed exploitation, a CVSS 9+ weakness reachable without authentication, or public exploit code "
+              "for a CVSS 7+ weakness. Routine covers the rest. A priority indicates urgency of validation and "
+              "remediation, not confirmed compromise of any organization."),
+           _p("**Technical detail by CVE.**")]
+    out += _critical(top, items, catalog)
+    out.append(_p("**Exploitation evidence and KEV status.**"))
+    out += _exploitation(brief, top, catalog)
+    out.append(_p("**Threat actor attribution.**"))
+    out += _actors(top)
+    out += watchlist_blocks(catalog)
+    return out
+
+
+def _impact(top: list[Item], events: list[dict]) -> list[dict]:
+    out = []
+    if top:
+        cia = {k: [i for i in top if k in _cia(i)] for k in "CIA"}
+        cats = []
+        for i in top:
+            c = _category(i)
+            if c[1] not in cats:
+                cats.append(c[1])
+        rows = []
+        if cia["A"] or any("execution" in (i.kind or "").lower() for i in top):
+            rows.append(["Availability", f"Interruption of {_join(cats[:3])} and the services that depend on them.",
+                         "Critical services affected; recovery time against RTO."])
+        if cia["C"]:
+            rows.append(["Confidentiality", f"Unauthorized access to data handled by {_labels(cia['C'])}.",
+                         "Sensitive data and privileged accounts exposed."])
+        if cia["I"]:
+            rows.append(["Integrity", f"Unauthorized changes to configuration, access policy or transactions in "
+                                      f"{_labels(cia['I'])}.", "Unapproved changes and transaction anomalies."])
+        if any(i.priority in ("Emergency", "Urgent") for i in top):
+            rows.append(["Financial", "Response labor, downtime, recovery and possible contractual costs.",
+                         "Downtime cost per hour and recovery expense."])
+        if cia["C"] and any(i.exploited or i.network_unauth for i in cia["C"]):
+            rows.append(["Regulatory / reputation", "Possible breach-notification duties and loss of customer trust "
+                                                    "if a breach is confirmed.",
+                         "Legal assessment and confirmed affected records."])
+        if rows:
+            out.append(_table(["Impact dimension", "Potential consequence", "Leadership measure"], rows))
+        else:
+            out.append(_p("CVSS impact ratings are not yet published for today's lead issues, so availability, "
+                          "confidentiality and integrity consequences cannot be rated."))
+        paths, seen = [], set()
+        for i in top:
+            c = _category(i)
+            if c[0] in seen:
+                continue
+            seen.add(c[0])
+            same = [x for x in top if _category(x)[0] == c[0]]
+            paths.append(f"{c[1][0].upper() + c[1][1:]} compromise ({_labels(same, 2)}) → {c[4]}")
+        out.append(_p("**Potential blast radius.** " + "; ".join(paths) + ". These are conditional impact pathways, "
+                      "not documented attack sequences."))
+    else:
+        out.append(_p("No newly prioritized vulnerability in this window has a business-impact pathway to assess. "
+                      "Previously reported issues keep the impact assessed in their original editions."))
+    seen_obs = [(r, _gi_part(r, "Observed")) for r in events[:6]]
+    seen_obs = [(r, o) for r, o in seen_obs if o][:3]
+    if seen_obs:
+        out.append(_p("**Business consequences observed elsewhere (AEGIS Global Intelligence).** "
+                      + " ".join(f"{_gt(r, 110)}: {o}" + ("" if o.endswith(".") else ".")
+                                 for r, o in seen_obs)))
+    out.append(_p("**Risk quantification.** Estimate downtime exposure as affected service hours × business cost per "
+                  "hour, plus response and recovery costs. Actual losses, exposure counts and probabilities need your "
+                  "own asset, business-dependency and incident data; ThreatWatch does not access them."))
+    return out
+
+
+def _owners(items: list[Item]) -> str:
+    return _join(list(dict.fromkeys(_category(i)[3] for i in items))[:3])
+
+
+def _response(top: list[Item], tracked: dict) -> list[dict]:
+    rows = []
+    emerg = [i for i in top if i.priority == "Emergency"]
+    urgent = [i for i in top if i.priority == "Urgent"]
+    routine = [i for i in top if i.priority == "Routine"]
+    if emerg:
+        rows.append(["0-4 hours", f"Vulnerability management; {_owners(emerg)}",
+                     f"Confirm whether {_labels(emerg)} are present and reachable; record versions and exposure. "
+                     "Evidence: asset list with versions."])
+        rows.append(["0-24 hours", _owners(emerg),
+                     f"Patch or isolate confirmed exposed {_labels(emerg)}; restrict access where no fix exists. "
+                     "Evidence: fixed version or isolation confirmed."])
+    if top:
+        hunts = "; ".join(f"{i.label}: {i.hunting()[1]}" for i in top[:3])
+        rows.append(["0-24 hours" if emerg else "0-72 hours", "SOC / incident response",
+                     f"Hunt for signs of prior compromise ({hunts}). Evidence: hunt completed and findings logged."])
+    if urgent:
+        rows.append(["24-72 hours", _owners(urgent),
+                     f"Update {_labels(urgent, 4)} where present. Evidence: fixed version verified."])
+    if routine:
+        rows.append(["Next maintenance window", _owners(routine),
+                     f"Apply vendor updates for {_labels(routine, 4)}. Evidence: change record closed."])
+    prev_kev = sorted({s["label"] for s in tracked.values() if s.get("kev")})
+    if prev_kev:
+        rows.append(["Ongoing", "Vulnerability management",
+                     f"Close previously reported {_join(prev_kev[:4])} exposure. Evidence: verified fixes."])
+    if not top and not prev_kev:
+        rows.append(["0-72 hours", "Vulnerability management",
+                     "Confirm remediation of CISA KEV entries in scope for your environment. Evidence: KEV coverage "
+                     "report."])
+    rows.append(["Daily", "Threat intelligence / risk leadership",
+                 "Re-check CISA KEV, EPSS and vendor advisories; escalate new exploitation or missed deadlines."])
+    out = [_table(["Time", "Accountable function (suggested)", "Action / completion evidence"], rows),
+           _p("**Top five actions:** " + _top_actions(top, tracked))]
+    leads = []
+    for i in top:
+        fixed = i.fixed_versions()
+        if fixed:
+            leads.append(f"{i.label}: {', '.join(fixed[:2])}")
+        elif i.fix_refs or i.vendor_refs:
+            leads.append(f"{i.label}: vendor fix reference available")
+        else:
+            leads.append(f"{i.label}: no fixed release identified")
+    if leads:
+        out.append(_p("**Remediation leads — verify before deployment.** " + "; ".join(leads) + ". Versions come "
+                      "from NVD ranges and vendor references and are not independently validated."))
+    out.append(_p("**Executive reporting measures.** Track applicable assets, internet-reachable assets, Emergency and "
+                  "Urgent remediation completed within the windows above, overdue exceptions, verified compensating "
+                  "controls and open investigations."))
+    out.append(_p("Owners and response windows are suggestions, not mandatory policy. No organization-specific "
+                  "exposure, compromise, asset criticality or patch status was established."))
+    return out
+
+
+def _confidence(brief, items, top, tracked, catalog, events) -> list[dict]:
+    c = brief["executive"]["counts"]
+    kev_conf = [i for i in top if i.kev]
+    other = [i for i in top if not i.kev and (i.exploit_sources or i.zero_day)]
+    claims = [i for i in top if not i.exploited and i.text_itw]
+    unscored = [i for i in top if i.score is None]
+    nofix = [i for i in top if not i.fixed_versions() and not i.fix_refs and not i.vendor_refs]
+    if not top or (len(kev_conf) == len(top) and not unscored):
+        level = "High" if top else "Moderate"
+    elif unscored or claims or (other and not kev_conf):
+        level = "Low to moderate"
+    else:
+        level = "Moderate"
+    why = []
+    if kev_conf:
+        why.append(f"{len(kev_conf)} lead issue{'s are' if len(kev_conf) > 1 else ' is'} confirmed by CISA KEV")
+    if other:
+        why.append(f"{len(other)} lead issue{'s rely' if len(other) > 1 else ' relies'} on exploitation reports not yet "
+                   "confirmed by CISA KEV")
+    if unscored:
+        why.append(f"{len(unscored)} ha{'ve' if len(unscored) > 1 else 's'} no CVSS score yet")
+    if claims:
+        why.append(f"{len(claims)} carr{'y' if len(claims) > 1 else 'ies'} an unverified exploitation claim")
+    if not top:
+        why.append("no new issue was prioritized, so the assessment rests on the absence of new evidence")
+    out = [_p(f"**Confidence: {level}.** " + ("; ".join(why) + "." if why else
+                                               "All lead issues have scored, corroborated evidence."))]
+    kev_total = c.get("kevTotal") if c.get("kevTotal") is not None else catalog.kev_count()
+    kl = brief.get("kevLatest") or catalog.kev_latest()
+    with_epss = [i for i in top if i.epss]
+    _, lu = catalog.global_intel()
+    hist_c, hist_w = catalog.history()
+    rows = [
+        ["CISA KEV", (f"{kev_total:,} entries" if isinstance(kev_total, int) else "Total not verified")
+         + (f"; catalog version {kl['catalogVersion']}" if kl.get("catalogVersion") else "")
+         + f"; {_n(len(brief.get('cves') or []), 'new addition')} verified in the window"],
+        ["NVD scoring", (f"{len(top) - len(unscored)} of {len(top)} lead issues scored" if top else "No lead issues")
+         + ("; " + _join([i.cve for i in unscored[:3]]) + " awaiting a score" if unscored else "")],
+        ["FIRST EPSS", f"Scores available for {len(with_epss)} of {len(top)} lead issues" if top else "Not applicable"],
+        ["Exploitation evidence", (f"{len(kev_conf)} confirmed by CISA KEV; {len(other)} reported by other "
+                                   f"sources (vendor advisories, Project Zero, EUVD, VulnCheck); {len(claims)} unverified CVE-text claims")
+         if top else "No newly prioritized issues"],
+        ["AEGIS Global Intelligence", (f"{_n(len(events), 'cyber event')} in the window; records last verified "
+                                       f"{(lu.get('last_verified') or lu.get('collected_at'))[:16].replace('T', ' ')} UTC")
+         if (lu.get("last_verified") or lu.get("collected_at")) else "Not available for this edition"],
+        ["Incident history", "Available (AEGIS public incident enrichment)" if (hist_c or hist_w) else "Not available"],
+    ]
+    out.append(_table(["Evidence source", "Status"], rows))
+    gaps = ["organization-specific exposure, asset criticality and patch status are not visible to ThreatWatch",
+            "a complete worldwide count of High/Critical vulnerabilities is not established",
+            "actor attribution is shown only where MITRE ATT&CK cites it"]
+    if nofix:
+        gaps.append(f"no fixed release is identified for {_labels(nofix)}")
+    if c.get("kevTotal") is None:
+        gaps.append("the official KEV total could not be re-verified for this edition")
+    out.append(_p("**Intelligence gaps.** " + "; ".join(g[0].upper() + g[1:] if n == 0 else g
+                                                        for n, g in enumerate(gaps)) + "."))
+    out.append(_p("**Significant changes to previously reported issues.**"))
+    out += _changes(tracked, catalog, brief)
+    out.append(_p("Verification resources are listed under Primary Public References below. Each edition is reviewed "
+                  "and approved by an Aegis analyst before publication."))
+    return out
+
+
 # ------------------------------------------------------------------ editorial + validation
 def _check_blocks(blocks: Any, where: str) -> list[dict]:
     if not isinstance(blocks, list) or not blocks:
@@ -1121,7 +1651,8 @@ def safe_report_editorial(raw: Any, section_ids: list[str] | None = None) -> dic
     secs = raw.get("sections") or {}
     if not isinstance(secs, dict):
         raise ValueError("editorial report sections must be an object")
-    allowed = section_ids or SECTION_IDS
+    # daily editorial may still carry the pre-2026-12-30 section ids; compose() ignores ids it does not use
+    allowed = section_ids or (SECTION_IDS + [x for x in LEGACY_SECTION_IDS if x not in SECTION_IDS])
     bad = set(secs) - set(allowed)
     if bad:
         raise ValueError(f"editorial report: unknown sections {sorted(bad)}; use {allowed}")
@@ -1147,7 +1678,8 @@ def validate_report(rep: Any, section_ids: list[str] | None = None) -> list[str]
     if errs:
         return errs
     ids = [s.get("id") for s in rep["sections"]]
-    if ids != (section_ids or SECTION_IDS):
+    expected = section_ids or (LEGACY_SECTION_IDS if rep.get("version", 1) < 2 else SECTION_IDS)
+    if ids != expected:
         errs.append(f"report sections out of order: {ids}")
     for s in rep["sections"]:
         try:

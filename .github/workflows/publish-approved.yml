@@ -1,0 +1,98 @@
+name: Publish approved ThreatWatch edition
+
+# Runs when an analyst approves a daily assessment by merging its brief-review pull request
+# (opened by publish-threatwatch.yml at about 06:30 / 18:30 ET; docs/PUBLISHING.md). The merge itself
+# publishes the website (GitHub Pages serves main); this workflow then sends what goes to people:
+#   - the morning email of the 7:00 AM edition, once per edition and only 07:00-09:00 ET
+#     (send_digest.py decides; an edition approved before 07:00 waits here until 07:00);
+#   - the significant-alert emails rendered with the draft.
+# Bot pushes to main never change latest.json, so only an approved merge (or a manual run) triggers this.
+
+on:
+  push:
+    branches: [main]
+    paths: ["threatwatch/data/latest.json"]
+  workflow_dispatch:
+    inputs:
+      force_resend:
+        description: "DANGER: send the morning email again even if already sent or outside 07:00-09:00 ET"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threatwatch-email
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for 7:00 AM ET if the edition was approved early
+        run: |
+          python3 - <<'EOF'
+          import time
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("America/New_York"))
+          if 5 <= now.hour < 7:
+              target = now.replace(hour=7, minute=0, second=30, microsecond=0)
+              wait = (target - now).total_seconds()
+              print(f"Approved at {now:%H:%M} ET: waiting {wait / 60:.0f} minutes for the 07:00 ET email window.")
+              time.sleep(wait)
+          else:
+              print(f"{now:%H:%M} ET: no wait needed.")
+          EOF
+      - name: Email the morning brief to subscribers (Zoho Campaigns)
+        continue-on-error: true   # email problems never roll back the published brief
+        env:
+          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
+          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
+          ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
+          ZOHO_LIST_KEY: ${{ secrets.ZOHO_LIST_KEY }}
+          ZOHO_FROM_EMAIL: ${{ vars.ZOHO_FROM_EMAIL }}
+          ZOHO_FROM_NAME: ${{ vars.ZOHO_FROM_NAME }}
+          ZOHO_TOPIC_ID: ${{ vars.ZOHO_TOPIC_ID }}
+          ZOHO_ACCOUNTS_URL: ${{ vars.ZOHO_ACCOUNTS_URL }}
+          ZOHO_CAMPAIGNS_URL: ${{ vars.ZOHO_CAMPAIGNS_URL }}
+          FORCE_RESEND: ${{ inputs.force_resend == true }}
+        run: |
+          git pull --rebase --autostash origin main
+          python scripts/send_digest.py
+          # Record the sent edition so a re-run never emails the same brief twice.
+          git config user.name "aegis-threatwatch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threatwatch/email/digest-state.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Email: morning brief sent state"
+            for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep $((i * 10)); done
+          fi
+      - name: Email significant alerts to alert subscribers (Zoho Campaigns)
+        continue-on-error: true   # alerts stay on the website and RSS
+        env:
+          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
+          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
+          ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
+          ZOHO_ALERTS_LIST_KEY: ${{ vars.ZOHO_ALERTS_LIST_KEY }}
+          ZOHO_ALERTS_SEGMENT_ID: ${{ vars.ZOHO_ALERTS_SEGMENT_ID }}
+          ZOHO_FROM_EMAIL: ${{ vars.ZOHO_FROM_EMAIL }}
+          ZOHO_FROM_NAME: ${{ vars.ZOHO_FROM_NAME }}
+          ZOHO_TOPIC_ID: ${{ vars.ZOHO_TOPIC_ID }}
+          ZOHO_ACCOUNTS_URL: ${{ vars.ZOHO_ACCOUNTS_URL }}
+          ZOHO_CAMPAIGNS_URL: ${{ vars.ZOHO_CAMPAIGNS_URL }}
+        run: |
+          git config user.name "aegis-threatwatch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python scripts/send_alerts.py --send
+          git add threatwatch/data/watch/email-state.json threatwatch/email/alerts-pending.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Alerts: email state"
+            for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep $((i * 10)); done
+          fi

@@ -4,6 +4,31 @@ Implements *AEGIS Automated publishing and update recommendations* (1 December 2
 own, twice a day, and automated quality checks take the place of mandatory human approval. A record that fails
 a check is held back on its own and never stops anything else from publishing.
 
+## Daily assessment: analyst approval before publication (since 30 December 2026)
+
+The Daily ThreatWatch assessment is the one exception to automatic publishing below: **every edition is published
+only after an Aegis analyst approves it.**
+
+| Step | When (ET) | What happens |
+|---|---|---|
+| Draft | 06:15 / 18:15 (slot opens 45 minutes early) | `publish-threatwatch.yml` builds the edition, the CVE catalog, alerts and the PDF (`scripts/build_brief_pdf.py`), commits them to branch `brief-review/<YYYY-MM-DD-HHMM>` and runs `scripts/open_review_pr.py`. |
+| Review | about 06:30 / 18:30 | A pull request into `main` titled "Review: daily assessment …" carries the full assessment as Markdown, the PDF link and a reviewer checklist. |
+| Approve | when the analyst merges | Merging publishes the edition (GitHub Pages serves `main`). `publish-approved.yml` then sends the morning email (once per edition, 07:00-09:00 ET; an edition approved before 07:00 waits until 07:00) and the alert emails. |
+| Not approved | — | Nothing is published or emailed; the site keeps the last approved edition. A newer draft closes the older pull request and deletes its branch. Closing a pull request rejects that slot's draft; run the workflow manually with *force* for a new one. |
+
+- The gate job does not rebuild a slot while its `brief-review/<slot>` branch or any review pull request for it
+  exists (or when that check fails). Superseded and rejected drafts keep their branch for this reason; delete old
+  `brief-review/*` branches only after their slot has passed.
+- If the build reports an error, the draft still goes to review with a warning banner and a `build-warning` label;
+  if no edition was built, only `status.json` (the failure status) is committed to `main`.
+- If GitHub does not allow Actions to open pull requests (organization and repository setting *Allow GitHub
+  Actions to create and approve pull requests*), the script opens an issue labelled `brief-review` with a
+  one-click link to create the pull request instead.
+- Only the daily assessment is gated. Global Intelligence, advisories and briefings keep the automatic rules below.
+- The assessment follows the six-section executive format (Executive Summary, Global Threat Landscape,
+  Vulnerability Risk Assessment, Business Impact, Executive Response Plan, Intelligence Confidence; see
+  `scripts/tw/report.py`). Archived editions keep the earlier seven-section layout (report version 1).
+
 ## Why this changed
 On 1 December 2026, PR #23 merged two Global Intelligence drafts (GI-2026-0034, GI-2026-0035) into `main`
 without approval. The Global Intelligence build refused to run with unapproved drafts on `main`. The ThreatWatch
@@ -16,15 +41,15 @@ publish job also failed, because its test step ran the repository-data test for 
 
 | Service | Morning | Evening | Where |
 |---|---|---|---|
-| Daily ThreatWatch Brief (new edition + email) | 7:00 AM | 7:00 PM refresh, website only | `publish-threatwatch.yml`, `SLOTS_ET` in `scripts/build_brief.py` |
+| Daily ThreatWatch Brief (new edition + email) | 7:00 AM, after analyst approval (draft at 6:15) | 7:00 PM refresh, website only, after approval (draft at 6:15 PM) | `publish-threatwatch.yml`, `publish-approved.yml`, `SLOTS_ET` in `scripts/build_brief.py` |
 | CVE database, exploitation, zero-day and threat-actor intelligence, EPSS and CISA KEV, vendor watchlist | 7:00 AM | 7:00 PM | built inside the ThreatWatch publish run (`build_catalog.py`, `build_watch.py`) |
-| Vendor security advisories | 6:23 AM | 6:23 PM | `advisories.yml`, collected just before each slot |
-| Global Intelligence | 7:00 AM | 7:00 PM | `global-intelligence.yml` |
+| Vendor security advisories | 5:53 AM | 5:53 PM | `advisories.yml`, collected before each ThreatWatch draft |
+| Global Intelligence | 5:45 AM build | 5:45 PM build | `global-intelligence.yml` (`GLOBAL_SLOTS`), before the ThreatWatch draft so section 2 uses fresh records |
 | Monthly intelligence summary | refreshed | refreshed | with each ThreatWatch run |
 
 Times are America/New_York, so daylight saving time is handled automatically (`slot_gate.py` uses `zoneinfo`;
-the cron hours cover both EST and EDT). A slot opens 15 minutes early and runs once. The workflows now wake every
-30 minutes and only in the hours around the two slots (previously every 15 minutes, around the clock). A missed
+the cron hours cover both EST and EDT). A slot opens 15 minutes early (the ThreatWatch draft 45 minutes early)
+and runs once. The workflows wake only in the hours around the two slots (ThreatWatch every 15 minutes). A missed
 wake-up is caught on the next one. The brief turns **Stale** after 14 hours (one missed slot).
 
 ## 2. Automated editorial quality requirements
@@ -55,7 +80,7 @@ wake-up is caught on the next one. The brief turns **Stale** after 14 hours (one
   pending review, is a warning on scheduled runs, and ThreatWatch keeps publishing. Pull requests run with
   `--strict`, so the same problem fails the PR check before merge.
 - **Email**: delivery failures never block website updates (`continue-on-error`, unchanged). The morning email
-  goes out only after the website commit.
+  goes out only after the analyst approves the edition (`publish-approved.yml`).
 - **Tests**: scheduled runs set `AEGIS_TEST_SCOPE=code`. They test the code, then each product validates its own
   data with quarantine. Pull requests run every test and the strict data checks.
 

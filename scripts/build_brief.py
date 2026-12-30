@@ -31,8 +31,10 @@ from tw.validate import validate_brief, validate_month  # noqa: E402
 from tw.report import (Catalog, M_SECTION_IDS, compose, compose_month, safe_report_editorial,  # noqa: E402
                        validate_report)
 
-# Update slots (ET). Each opens 15 minutes early so a cron fired at :50 lands in it.
-SLOTS_ET = [((6, 45), "07:00"), ((18, 45), "19:00")]
+# Update slots (ET). Each opens 45 minutes early: the draft is built at about 06:15-06:40 / 18:15-18:40 and
+# goes to an analyst-review pull request; it is published when the analyst merges it (docs/PUBLISHING.md).
+# Must match SLOTS in scripts/slot_gate.py.
+SLOTS_ET = [((6, 15), "07:00"), ((18, 15), "19:00")]
 EARLIEST_ET = SLOTS_ET[0][0]
 REPORT_STATE = "report-state.json"
 BASE_STATE = "state-base.json"   # the state the current edition is measured against
@@ -185,7 +187,7 @@ def main() -> int:
 
 
 def attach_report(brief: dict, editorial: dict | None, now, track: dict | None = None) -> dict:
-    """Compose the seven-section report into brief['report']; returns the new tracking state.
+    """Compose the six-section assessment into brief['report']; returns the new tracking state.
 
     `track` is the state the edition is measured against; by default the base state of
     the brief's edition (so intra-day updates compare with yesterday, not with the morning)."""

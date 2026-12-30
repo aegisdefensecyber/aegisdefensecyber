@@ -111,8 +111,8 @@
 
   var DAY_MS = 864e5;
   function isoDay(t) { return new Date(t).toISOString().slice(0, 10); }
-  function printButton() {
-    var btn = el("button", { type: "button", cls: "btn-print", text: "Print / Save as PDF" });
+  function printButton(label) {
+    var btn = el("button", { type: "button", cls: "btn-print", text: label || "Print / Save as PDF" });
     btn.addEventListener("click", function () { window.print(); });
     return btn;
   }
@@ -146,7 +146,9 @@
       })(isoDay(end - i * DAY_MS));
     }
     bar.appendChild(strip);
-    bar.appendChild(printButton());
+    var pdf = b.report && typeof b.report.pdf === "string" && /^pdf\/\d{4}-\d{2}-\d{2}\.pdf$/.test(b.report.pdf) ? b.report.pdf : null;
+    if (pdf) bar.appendChild(el("a", { cls: "btn-print btn-pdf", href: pdf, download: "", text: "Download PDF" }));
+    bar.appendChild(printButton(pdf ? "Print" : null));
     // sit at the top of the Full daily brief pane, just under the navy band
     var fp = document.getElementById("ws-p-full");
     if (fp && fp.firstElementChild !== bar) fp.insertBefore(bar, fp.firstChild);
