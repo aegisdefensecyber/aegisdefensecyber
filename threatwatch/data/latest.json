@@ -4,48 +4,393 @@
   "publishedAt": "2026-12-29T11:58:49Z",
   "window": {
     "start": "2026-12-28T23:58:27Z",
-    "end": "2026-12-29T11:58:49Z",
+    "end": "2026-12-29T23:59:02Z",
     "note": "KEV additions not present in the previous edition’s catalog snapshot."
   },
   "executive": {
-    "summary": "CISA published no new Known Exploited Vulnerabilities since the previous edition. That does not mean no new threats emerged — KEV is one confirmed-exploitation source, and campaigns or zero-days outside it are not covered by today’s automated feeds.",
+    "summary": "CISA added 4 vulnerabilities to the Known Exploited Vulnerabilities catalog since the previous edition, affecting GLPI Project / Teclib, Validator, CAREL. 2 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
     "summarySource": "generated",
     "counts": {
-      "kevAdded": 0,
+      "kevAdded": 4,
       "kevRansomware": 0,
-      "emergency": 0,
-      "urgent": 0,
-      "criticalHigh": 0,
-      "materialChanges": 0,
-      "kevTotal": 1870
+      "emergency": 2,
+      "urgent": 1,
+      "criticalHigh": 3,
+      "materialChanges": 1,
+      "kevTotal": 1874
     },
-    "developments": []
+    "developments": [
+      "CVE-2020-15175 — GLPI Project / Teclib GLPI: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability (emergency)",
+      "CVE-2026-161211 — Validator Nu.Validator: Validator Nu.Validator Improper Control of Generation of Code Vulnerability (emergency)",
+      "CVE-2026-149358 — CAREL boss Supervisors: CAREL boss Supervisors Use of Weak Credentials Vulnerability (urgent)",
+      "CVE-2026-90436: EPSS rose from 0.72 to 0.99 (score date 2026-12-29)."
+    ]
   },
   "kevLatest": {
-    "date": "2026-12-28",
-    "dueDate": "2026-12-31",
-    "catalogVersion": "2026.12.28",
-    "released": "2026-12-28T18:50:03.3861Z",
+    "date": "2026-12-29",
+    "dueDate": "2027-01-01",
+    "catalogVersion": "2026.12.29",
+    "released": "2026-12-29T17:48:43.0698Z",
     "items": [
       {
-        "cve": "CVE-2026-139968",
-        "vendor": "Six Apart",
-        "product": "Movable Type"
+        "cve": "CVE-2020-15175",
+        "vendor": "GLPI Project / Teclib",
+        "product": "GLPI"
       },
       {
-        "cve": "CVE-2026-152654",
-        "vendor": "SonicWall",
-        "product": "SMA1000 Appliances"
+        "cve": "CVE-2026-149358",
+        "vendor": "CAREL",
+        "product": "boss Supervisors"
       },
       {
-        "cve": "CVE-2026-155261",
-        "vendor": "Rocket Software",
-        "product": "Rocket Terminal Emulator"
+        "cve": "CVE-2026-161211",
+        "vendor": "Validator",
+        "product": "Nu.Validator"
+      },
+      {
+        "cve": "CVE-2026-52728",
+        "vendor": "pluginsGLPI",
+        "product": "GenericObject"
       }
     ]
   },
-  "actions": [],
-  "cves": [],
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2020-15175",
+      "priority": "emergency",
+      "title": "Patch or mitigate GLPI Project / Teclib GLPI (CVE-2020-15175)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.1; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal GLPI Project / Teclib GLPI instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2027-01-01."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 2,
+      "cve": "CVE-2026-161211",
+      "priority": "emergency",
+      "title": "Patch or mitigate Validator Nu.Validator (CVE-2026-161211)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.8; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Validator Nu.Validator instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2027-01-01."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+        "https://www.first.org/epss/"
+      ]
+    },
+    {
+      "rank": 3,
+      "cve": "CVE-2026-149358",
+      "priority": "urgent",
+      "title": "Patch or mitigate CAREL boss Supervisors (CVE-2026-149358)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS not yet available from NVD.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal CAREL boss Supervisors instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2027-01-01."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2020-15175",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "name": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "description": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+      "kev": {
+        "dateAdded": "2026-12-29",
+        "dueDate": "2027-01-01",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.1",
+        "score": 9.1,
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "nvd@nist.gov"
+      },
+      "epss": {
+        "score": 0.69859,
+        "percentile": 0.99401,
+        "date": "2026-12-29"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-552"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.1; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.glpi-project.org/en/glpi-9-5-2"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://github.com/glpi-project/glpi/security"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "description": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+      "kev": {
+        "dateAdded": "2026-12-29",
+        "dueDate": "2027-01-01",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "3.1",
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "security-advisories@github.com"
+      },
+      "epss": {
+        "score": 0.02955,
+        "percentile": 0.87987,
+        "date": "2026-12-29"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-73",
+        "CWE-94"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 3.1 9.8; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://github.com/validator/validator/releases/tag/26.12.22"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "description": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision.",
+      "kev": {
+        "dateAdded": "2026-12-29",
+        "dueDate": "2027-01-01",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": null,
+      "epss": null,
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-1391"
+      ],
+      "nvdStatus": null,
+      "priority": "urgent",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS not yet available from NVD.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+        }
+      ],
+      "unknown": [
+        "CVSS",
+        "EPSS",
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+      "kev": {
+        "dateAdded": "2026-12-29",
+        "dueDate": "2027-01-01",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 8.9,
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "HIGH",
+        "userInteraction": "NONE",
+        "source": "security-advisories@github.com"
+      },
+      "epss": {
+        "score": 0.00685,
+        "percentile": 0.54233,
+        "date": "2026-12-29"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-78",
+        "CWE-94"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "routine",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 8.9; requires local access or high privileges.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
   "overflow": 0,
   "campaigns": {
     "status": "not_covered",
@@ -64,9 +409,16 @@
   },
   "remediation": {
     "groups": {
-      "emergency": [],
-      "urgent": [],
-      "routine": [],
+      "emergency": [
+        "CVE-2020-15175",
+        "CVE-2026-161211"
+      ],
+      "urgent": [
+        "CVE-2026-149358"
+      ],
+      "routine": [
+        "CVE-2026-52728"
+      ],
       "monitor": []
     },
     "guidance": {
@@ -76,28 +428,54 @@
       "monitor": "Track for exploitation or scope changes."
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "cve": "CVE-2020-15175",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-29."
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-29."
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-29."
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-29."
+    },
+    {
+      "cve": "CVE-2026-90436",
+      "type": "epss_change",
+      "detail": "EPSS rose from 0.72 to 0.99 (score date 2026-12-29)."
+    }
+  ],
   "sources": [
     {
       "name": "CISA Known Exploited Vulnerabilities",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "version": "2026.12.28",
-      "released": "2026-12-28T18:50:03.3861Z",
-      "fetchedAt": "2026-12-29T11:58:50Z",
+      "version": "2026.12.29",
+      "released": "2026-12-29T17:48:43.0698Z",
+      "fetchedAt": "2026-12-29T23:59:03Z",
       "status": "ok"
     },
     {
       "name": "FIRST EPSS",
       "url": "https://www.first.org/epss/",
-      "fetchedAt": "2026-12-29T11:58:50Z",
+      "fetchedAt": "2026-12-29T23:59:03Z",
       "status": "ok",
       "note": "Probability estimate; not evidence of exploitation."
     },
     {
       "name": "NVD CVE API 2.0",
       "url": "https://nvd.nist.gov/",
-      "fetchedAt": "2026-12-29T11:58:50Z",
-      "status": "no data",
+      "fetchedAt": "2026-12-29T23:59:03Z",
+      "status": "ok",
       "note": "Enrichment can lag publication by days."
     }
   ],
@@ -112,15 +490,21 @@
       "Zero-days not yet in CISA KEV",
       "Vendor-specific fixed-version validation"
     ],
-    "unknownFields": [],
+    "unknownFields": [
+      "Affected versions",
+      "CVSS",
+      "EPSS",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
     "editorial": {
       "present": false,
       "reviewedBy": null,
       "reviewedAt": null
     }
   },
-  "updatedAt": "2026-12-29T11:58:49Z",
-  "updateSlot": "07:00",
+  "updatedAt": "2026-12-29T23:59:02Z",
+  "updateSlot": "19:00",
   "report": {
     "version": 1,
     "title": [
@@ -140,7 +524,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The leading newly prioritized issue is **CVE-2026-160697 (LeedRSS Leed)**, a critical missing authentication flaw. Malicious exploitation was not confirmed by tracked sources. No fixed release is mapped in NVD data yet. **CVE-2026-160639 (skyhook-io radar)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+            "text": "The leading newly prioritized issue is **CVE-2020-15175 (GLPI Project / Teclib GLPI)**, a critical security flaw; it is listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29. A fixed release is identified (glpi 9.5.2). **CVE-2026-161211 (Validator Nu.Validator)** is another important newly highlighted issue; it is listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29."
           },
           {
             "type": "table",
@@ -151,33 +535,37 @@
             "rows": [
               [
                 "Newly prioritized CVEs",
-                "3: LeedRSS Leed, skyhook-io radar and PrivateContent Free"
+                "7: GLPI Project / Teclib GLPI, Validator Nu.Validator, pluginsGLPI GenericObject, CAREL boss Supervisors, LeedRSS Leed, PaperCut NG, MF and 1 more"
               ],
               [
                 "Latest KEV baseline",
-                "1,870 (catalog version 2026.12.28, released 2026-12-28)"
+                "1,874 (catalog version 2026.12.29, released 2026-12-29)"
               ],
               [
                 "New KEV additions",
-                "None verified in reporting window"
+                "CVE-2020-15175 (GLPI Project / Teclib GLPI), CVE-2026-161211 (Validator Nu.Validator), CVE-2026-52728 (pluginsGLPI GenericObject) and CVE-2026-149358 (CAREL boss Supervisors)"
+              ],
+              [
+                "New zero-day / in-the-wild reports",
+                "CVE-2020-15175 (GLPI Project / Teclib GLPI), CVE-2026-161211 (Validator Nu.Validator) and CVE-2026-52728 (pluginsGLPI GenericObject)"
               ],
               [
                 "Emergency candidates",
-                "None newly highlighted"
+                "4 newly highlighted: exposed GLPI Project / Teclib GLPI, exposed Validator Nu.Validator, exposed pluginsGLPI GenericObject and CAREL boss Supervisors"
               ],
               [
                 "Complete worldwide High/Critical count",
-                "Not established; 244 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+                "Not established; 487 High/Critical CVEs published to NVD in the window (NVD-scored only)"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**Top five actions:** (1) Apply the vendor fix for LeedRSS Leed (CVE-2026-160697); (2) apply the vendor fix for skyhook-io radar (CVE-2026-160639); (3) apply the vendor fix for PrivateContent Free (CVE-2026-84255); (4) close previously reported Broadcom VMware vCenter Server, ONLYOFFICE Workspace, Project MONAI MONAI Label and Vates Xen Orchestra KEV exposure; (5) examine LeedRSS Leed hosts for unexpected child processes and outbound connections."
+            "text": "**Top five actions:** (1) Isolate or patch exposed GLPI Project / Teclib GLPI (CVE-2020-15175); (2) isolate or patch exposed Validator Nu.Validator (CVE-2026-161211); (3) isolate or patch exposed pluginsGLPI GenericObject (CVE-2026-52728); (4) close previously reported Broadcom VMware vCenter Server, ONLYOFFICE Workspace, Project MONAI MONAI Label and Vates Xen Orchestra KEV exposure; (5) examine GLPI Project / Teclib GLPI hosts for unusual requests and changes."
           },
           {
             "type": "p",
-            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **2** need action now, **0** should be reviewed today, **1** had routine vendor security updates and **34** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **2** need action now, **1** should be reviewed today, **2** had routine vendor security updates and **32** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
           },
           {
             "type": "table",
@@ -201,15 +589,27 @@
                 "Attackers are actively using this flaw. If your organization runs SonicWall, patch or mitigate it now."
               ],
               [
+                "Web servers, proxies, libraries & runtimes",
+                "Review today",
+                "Public exploit code now available for CVE-2026-21636 (Nodejs Node.Js)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "International & coordinated disclosures",
+                "Routine vendor updates",
+                "New advisory: GROWI vulnerable to missing authorization (+2 more)",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
                 "Servers, workstations & management firmware",
                 "Routine vendor updates",
                 "1 new critical CVE in Servers, workstations & management firmware",
                 "Newly published critical flaws in technology in this category. Check whether you run the named products and plan updates."
               ],
               [
-                "Other monitored areas (34)",
+                "Other monitored areas (32)",
                 "No significant change",
-                "Campaigns & urgent alerts; Citrix & NetScaler (application delivery, gateway & virtual apps); Cloud platforms; Databases, middleware & analytics; DevOps, containers & artifact repositories; Identity & federation; Linux distributions; Managed file transfer; Mobile, desktop & browsers; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Web servers, proxies, libraries & runtimes; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial automation & engineering; Industrial networks & edge devices; International & coordinated disclosures; Medical devices & clinical systems; Other firewal",
+                "Campaigns & urgent alerts; Citrix & NetScaler (application delivery, gateway & virtual apps); Cloud platforms; Databases, middleware & analytics; DevOps, containers & artifact repositories; Identity & federation; Linux distributions; Managed file transfer; Mobile, desktop & browsers; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Virtualization & private cloud; Windows & Microsoft enterprise software; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; Cameras, video & access control; DNS, CDN & web security; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial automation & engineering; Industrial networks & edge devices; Medical devices & clinical systems; Other firewalls, routers & wireless; PCs & motherboards; Power, utilities & building systems; Prin",
                 "No action needed today. Monitoring continues twice a day."
               ]
             ]
@@ -228,7 +628,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "**CVE-2026-160697 - LeedRSS Leed missing authentication (CVSS 9.3).** LeedRSS Leed before 1.16.1 allows unauthenticated remote code execution because the installPlugin action in action.php omits an authentication check, allowing a remote user to invoke Plugin::install() in Plugin.class.php with an arbitrary archive URL that is extracted into the plugins/ directory and automatically included via common.php when declared with @type component. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2020-15175 - GLPI Project / Teclib GLPI Teclib GLPI Files or Directories Accessible to External Parties Vulnerability (CVSS 9.1).** In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. Affected releases (NVD): glpi >= 0.70, < 9.5.2. Fixed version (first unaffected release per NVD ranges): glpi 9.5.2. Attack path: network-accessible; no authentication required; no user interaction required."
           },
           {
             "type": "table",
@@ -239,19 +639,19 @@
             "rows": [
               [
                 "EPSS / percentile",
-                "1.1% probability / 67th percentile (FIRST EPSS)"
+                "69.9% probability / 99th percentile (FIRST EPSS)"
               ],
               [
                 "CISA KEV",
-                "Not listed in latest verified baseline"
+                "Listed 2026-12-29; federal due date 2027-01-01"
               ],
               [
                 "Exploitation",
-                "No malicious exploitation confirmed by tracked sources"
+                "Listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29; independently corroborated victim evidence not established"
               ],
               [
                 "Attack precedent",
-                "Its weakness type, CWE-306 (missing authentication), has 58 known-exploited CVEs (16 used by ransomware), including CVE-2023-27532 (Veeam Backup & Replication, 4 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents)"
+                "Its weakness type, CWE-552, has 6 known-exploited CVEs"
               ],
               [
                 "Public exploit",
@@ -259,25 +659,140 @@
               ],
               [
                 "Mitigation",
-                "Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation"
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-160639 - skyhook-io radar remote code execution (CVSS 9.4).** Radar 1.4.4 before 1.21.5 contains a remote code execution vulnerability that allows users who can edit Secrets to run commands via untrusted kubeconfig exec plugins in handleCAPIClusterConnect(). Attackers can plant a malicious -kubeconfig Cluster API Secret whose exec plugin runs on the operator's workstation upon Connect, exposing kubeconfig and cloud credentials. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; low-privileged authentication required; passive user interaction required."
+            "text": "**CVE-2026-161211 - Validator Nu.Validator arbitrary file write (CVSS 9.8).** The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. Affected releases (NVD): the nu html checker < 26.12.22. Fixed version (first unaffected release per NVD ranges): the nu html checker 26.12.22. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "3.0% probability / 87th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-29; federal due date 2027-01-01"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-94 (code injection), has 90 known-exploited CVEs (17 used by ransomware), including CVE-2012-0158 (Microsoft MSCOMCTL.OCX, 88 incidents) and CVE-2008-4250 (Microsoft Windows, 88 incidents)"
+              ],
+              [
+                "Public exploit",
+                "Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
           },
           {
             "type": "p",
-            "text": "EPSS: 0.9% probability / 61st percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-829 (untrusted functionality inclusion), has 3 known-exploited CVEs. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; monitor for exploitation."
+            "text": "**CVE-2026-52728 - pluginsGLPI GenericObject OS command injection (CVSS 8.9).** GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. Affected releases (NVD): genericobject >= 2.12.0, < 2.14.15. Fixed version (first unaffected release per NVD ranges): genericobject 2.14.15. Attack path: network-accessible; high-privileged authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "0.7% probability / 54th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-29; federal due date 2027-01-01"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-78 (OS command injection), has 135 known-exploited CVEs (15 used by ransomware), including CVE-2020-12641 (Roundcube Webmail, 3 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents)"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
           },
           {
             "type": "p",
-            "text": "**CVE-2026-84255 - PrivateContent Free authentication bypass (CVSS 9.8).** The PrivateContent Free WordPress plugin before 1.6.0, Private Content WordPress plugin before 9.11.0 do not correctly validate a token before issuing an authentication cookie for a user identifier taken from the request, allowing unauthenticated attackers to obtain a session as any user, including administrators. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+            "text": "**CVE-2026-149358 - CAREL boss Supervisors CAREL boss Supervisors Use of Weak Credentials Vulnerability.** CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC… Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: not established (no CVSS vector published yet)."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "Not verified"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-29; federal due date 2027-01-01"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA); independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history"
+              ],
+              [
+                "Public exploit",
+                "No public exploit or proof-of-concept identified in tracked sources"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
           },
           {
             "type": "p",
-            "text": "EPSS: 0.3% probability / 25th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-287 (authentication bypass), has 62 known-exploited CVEs (22 used by ransomware), including CVE-2026-147577 (Fortinet FortiAnalyzer and FortiManager, 5 incidents) and CVE-2023-46805 (Ivanti Connect Secure and Policy Secure, 4 incidents). Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+            "text": "**CVE-2026-160697 - LeedRSS Leed missing authentication (CVSS 9.3).** LeedRSS Leed before 1.16.1 allows unauthenticated remote code execution because the installPlugin action in action.php omits an authentication check, allowing a remote user to invoke Plugin::install() in Plugin.class.php with an arbitrary archive URL that is extracted into the plugins/ directory and automatically included via common.php when declared with @type component. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 1.3% probability / 72nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-306 (missing authentication), has 59 known-exploited CVEs (16 used by ransomware), including CVE-2023-27532 (Veeam Backup & Replication, 4 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-160619 - PaperCut NG, MF unsafe deserialization (CVSS 9.2).** Under some circumstances, a PaperCut MF device integration will deserialize untrusted data. This allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 1.2% probability / 71st percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-502 (unsafe deserialization), has 81 known-exploited CVEs (30 used by ransomware), including CVE-2023-0669 (Fortra GoAnywhere MFT, 28 incidents) and CVE-2021-44228 (Apache Log4j2, 13 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "Also prioritized: CVE-2026-160850 (gggeek phpxmlrpc, urgent). Details are in the Vulnerability Validation catalog."
           }
         ]
       },
@@ -289,15 +804,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "No new zero-day or in-the-wild exploitation reports beyond CISA KEV were identified for newly prioritized CVEs in tracked sources (Google Project Zero, ENISA EUVD, VulnCheck KEV). No reliable campaign-specific IP addresses, hashes or domains were identified."
+            "text": "CVE-2020-15175 (GLPI Project / Teclib GLPI): listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-161211 (Validator Nu.Validator): listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29. No named actor, verified victim count or campaign is established in tracked sources. CVE-2026-52728 (pluginsGLPI GenericObject): listed in CISA KEV on 2026-12-29 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-29. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
           },
           {
             "type": "p",
-            "text": "No new CISA KEV additions were verified in the reporting window. The latest additions remain the 3 entries added December 28, 2026: Six Apart Movable Type, SonicWall SMA1000 Appliances and Rocket Software Rocket Terminal Emulator. The federal remediation deadline for those entries is **December 31, 2026**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+            "text": "CISA added 4 vulnerabilities to the KEV catalog in the reporting window: GLPI Project / Teclib GLPI, Validator Nu.Validator, CAREL boss Supervisors and pluginsGLPI GenericObject. The federal remediation deadline is **January 1, 2027**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
           },
           {
             "type": "p",
-            "text": "**Defensive hunting:** for LeedRSS Leed (CVE-2026-160697), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for skyhook-io radar (CVE-2026-160639), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for PrivateContent Free (CVE-2026-84255), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record."
+            "text": "**Defensive hunting:** for GLPI Project / Teclib GLPI (CVE-2020-15175), review the affected service's logs for unusual requests and changes around the disclosure date; for Validator Nu.Validator (CVE-2026-161211), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for pluginsGLPI GenericObject (CVE-2026-52728), inspect unexpected child processes of the service, new scheduled jobs or services, and unusual outbound connections from the host; for CAREL boss Supervisors (CVE-2026-149358), review the affected service's logs for unusual requests and changes around the disclosure date."
           }
         ]
       },
@@ -316,31 +831,31 @@
             "rows": [
               [
                 "Healthcare / medical imaging",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; targeting unknown"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; targeting unknown"
               ],
               [
                 "Education / research",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; targeting unknown"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; targeting unknown"
               ],
               [
                 "Technology / software",
-                "Potential LeedRSS Leed, PrivateContent Free and skyhook-io radar dependency exposure"
+                "Potential CAREL boss Supervisors, GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF dependency exposure"
               ],
               [
                 "Government / defense",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; no new sector-specific targeting confirmed"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; no new sector-specific targeting confirmed"
               ],
               [
                 "Financial services",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; targeting unknown"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; targeting unknown"
               ],
               [
                 "Manufacturing / energy / utilities",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; targeting unknown"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; targeting unknown"
               ],
               [
                 "Retail / transportation",
-                "Possible LeedRSS Leed, PrivateContent Free and skyhook-io radar exposure; targeting unknown"
+                "Possible GLPI Project / Teclib GLPI, LeedRSS Leed and PaperCut NG, MF exposure; targeting unknown"
               ]
             ]
           },
@@ -364,22 +879,34 @@
             ],
             "rows": [
               [
+                "GLPI Project / Teclib GLPI operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "Validator Nu.Validator operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "pluginsGLPI GenericObject operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "CAREL boss Supervisors operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
                 "LeedRSS Leed operators",
                 "No confirmed malicious exploitation or attribution."
               ],
               [
-                "skyhook-io radar operators",
-                "No confirmed malicious exploitation or attribution."
-              ],
-              [
-                "PrivateContent Free operators",
+                "PaperCut NG, MF operators",
                 "No confirmed malicious exploitation or attribution."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed LeedRSS Leed, skyhook-io radar and PrivateContent Free services. These mappings support defensive detection and do not establish actor attribution."
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed GLPI Project / Teclib GLPI, Validator Nu.Validator, pluginsGLPI GenericObject and LeedRSS Leed services. These mappings support defensive detection and do not establish actor attribution."
           }
         ]
       },
@@ -399,6 +926,26 @@
             "rows": [
               [
                 "Emergency",
+                "GLPI Project / Teclib GLPI (CVE-2020-15175) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "Validator Nu.Validator (CVE-2026-161211) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "pluginsGLPI GenericObject (CVE-2026-52728) reachable from untrusted networks",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
+                "CAREL boss Supervisors (CVE-2026-149358) on exposed hosts",
+                "Isolate immediately; investigate and mitigate within 24 hours"
+              ],
+              [
+                "Emergency",
                 "Unremediated confirmed-exploited ADOdb, Acronis Backup, Adobe Experience Manager, Apache HTTP Server or Apache Tomcat exposure",
                 "Immediate containment and applicable forensic triage"
               ],
@@ -409,12 +956,7 @@
               ],
               [
                 "Urgent",
-                "Vulnerable skyhook-io radar (CVE-2026-160639)",
-                "Apply applicable vendor fix in 24-72 hours"
-              ],
-              [
-                "Urgent",
-                "Vulnerable PrivateContent Free (CVE-2026-84255)",
+                "Vulnerable PaperCut NG, MF (CVE-2026-160619)",
                 "Apply applicable vendor fix in 24-72 hours"
               ],
               [
@@ -495,16 +1037,40 @@
     ],
     "references": [
       {
+        "label": "GLPI Project / Teclib GLPI vendor advisory",
+        "url": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65"
+      },
+      {
+        "label": "CVE-2020-15175 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+      },
+      {
+        "label": "Validator Nu.Validator vendor advisory",
+        "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+      },
+      {
+        "label": "CVE-2026-161211 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+      },
+      {
+        "label": "pluginsGLPI GenericObject vendor advisory",
+        "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"
+      },
+      {
+        "label": "CVE-2026-52728 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+      },
+      {
+        "label": "CVE-2026-149358 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+      },
+      {
         "label": "CVE-2026-160697 NVD record",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160697"
       },
       {
-        "label": "CVE-2026-160639 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160639"
-      },
-      {
-        "label": "CVE-2026-84255 NVD record",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84255"
+        "label": "CVE-2026-160619 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
       },
       {
         "label": "CISA KEV catalog",
@@ -517,11 +1083,15 @@
     ],
     "footer": "Enterprise Cyber Threat Intelligence | 29 Dec 2026",
     "reviewedBy": null,
-    "generatedAt": "2026-12-29T12:11:31Z",
+    "generatedAt": "2026-12-30T00:22:37Z",
     "prioritized": [
+      "CVE-2020-15175",
+      "CVE-2026-161211",
+      "CVE-2026-52728",
+      "CVE-2026-149358",
       "CVE-2026-160697",
-      "CVE-2026-160639",
-      "CVE-2026-84255"
+      "CVE-2026-160619",
+      "CVE-2026-160850"
     ]
   }
 }
