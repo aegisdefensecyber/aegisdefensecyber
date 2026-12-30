@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "cloud-platforms",
+  "watchName": "Cloud platforms",
+  "priority": "ELEVATED",
+  "title": "Repository claims bypass of Amazon Deep Java Library fix for model-loading code execution CVE-2026-158040 - Threat Intelligence Update",
+  "headline": "AEGIS listed a GitHub repository on 2026-12-30 that describes a djl-serving remote code execution through the model package option customOpLibrary as a bypass of the CVE-2026-158040 fix. CVE-2026-158040 (CVSS 4.0 9.3) lets a malicious model package run code in Amazon Deep Java Library before 0.39.0; no exploitation is reported.",
+  "summary": "AWS bulletin 2026-238-AWS and GitHub advisory GHSA-22vv-96cp-pw5j (2026-12-22) say Deep Java Library (ai.djl:api) 0.7.0 to before 0.39.0 loads precompiled classes or JAR files bundled in a model package, so loading an untrusted model runs attacker code. The fix is 0.39.0, where bundled classes load only when explicitly enabled; the workaround is to load models only from trusted sources or reject packages containing .class or .jar files. The new AEGIS signal is a repository (xnamishx/djl-serving-customoplibrary-rce, 0 stars, updated 2026-12-30) whose description claims a fix bypass in djl-serving via customOpLibrary, described as an AWS VDP write-up. The repository could not be opened, so the bypass claim is unverified and AWS has not published a new advisory for it in the sources read.",
+  "changes": [
+    "2026-12-30 12:09 UTC: AEGIS first-PoC alert for CVE-2026-158040; reference GitHub xnamishx/djl-serving-customoplibrary-rce, described as a fix bypass (alert 0bd6a7da8793).",
+    "EPSS 0.01225, 70.6th percentile (AEGIS EPSS dated 2026-12-29). AEGIS record lastModified 2026-12-23."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-158040, CVSS 4.0 9.3 (AWS, CNA); GitHub advisory shows CVSS 3.1 9.8; AWS rates it Important. AEGIS record lastModified 2026-12-23."
+    ],
+    [
+      "Attack vector / authentication",
+      "Delivered through a model package that the victim application loads; no authentication if a service accepts models from untrusted users."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution in the process that loads the model (vendor advisory)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "One repository claiming a djl-serving fix bypass (not opened, unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01225, 70.6th percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "ai.djl:api 0.39.0 or later (AWS and GitHub advisories). No fix is stated for the claimed djl-serving customOpLibrary bypass. Priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Applications and model-serving stacks using Deep Java Library 0.7.0 to 0.38.x (vendor advisory)",
+      "Code execution when loading third-party or user-supplied models."
+    ],
+    [
+      "djl-serving deployments accepting model packages (claimed bypass, unverified)",
+      "Possible code execution even after upgrading DJL."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Upgrade ai.djl:api and dependent serving images to 0.39.0 or later.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P2",
+      "Accept model packages only from trusted sources; reject packages containing .class, .jar or native libraries and review use of the customOpLibrary option in djl-serving.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Watch the AWS security bulletins for a revision or new CVE covering the claimed bypass.",
+      "Ongoing (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "AWS 2026-238-AWS (2026-12-22) read; no revision seen."
+    ],
+    [
+      "Release date",
+      "DJL 0.39.0."
+    ],
+    [
+      "New CVEs",
+      "Possible new issue if the claimed customOpLibrary bypass is confirmed."
+    ],
+    [
+      "Affected-version changes",
+      "0.7.0 to before 0.39.0."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The bypass repository could not be opened (rate limited), so its claim, scope and accuracy are unknown. No AWS statement on the claimed bypass was found in the pages read.",
+  "judgment": "Confirmed: the original flaw is fixed in DJL 0.39.0 and there is no reported exploitation or KEV listing. Unverified: a public claim that djl-serving can still be driven to code execution through customOpLibrary. Model-serving teams should keep model sources restricted regardless of version until this is clarified.",
+  "sources": [
+    {
+      "title": "AWS security bulletin 2026-238-AWS: CVE-2026-158040 Amazon Deep Java Library",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
+    },
+    {
+      "title": "GitHub advisory GHSA-22vv-96cp-pw5j (deepjavalibrary/djl)",
+      "url": "https://github.com/deepjavalibrary/djl/security/advisories/GHSA-22vv-96cp-pw5j"
+    },
+    {
+      "title": "GitHub xnamishx/djl-serving-customoplibrary-rce (claimed fix bypass; not opened, unvetted)",
+      "url": "https://github.com/xnamishx/djl-serving-customoplibrary-rce"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-158040 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-158040"
+    }
+  ],
+  "alertIds": [
+    "0bd6a7da8793"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

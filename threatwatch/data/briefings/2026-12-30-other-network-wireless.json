@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "other-network-wireless",
+  "watchName": "Other firewalls, routers & wireless",
+  "priority": "ROUTINE",
+  "title": "EPSS rises to top 10% for D-Link R95 and DMS-3130 command injection flaws with public exploits - Threat Intelligence Update",
+  "headline": "AEGIS recorded EPSS 0.0356 (90.0th percentile) on 2026-12-30 for D-Link R95 router CVE-2026-135789 and DMS-3130/DXS-3130 switch CVE-2026-138356, both authenticated OS command injection flaws (CVSS 4.0 8.5) with public exploits. No D-Link advisory or fix was found; no exploitation is reported.",
+  "summary": "CVE-2026-135789 is OS command injection in the DHMAPI SOAP handler of D-Link R95 firmware 101B06; the researcher's write-up gives a working exploit that runs root commands after login with the default Admin account and empty password. CVE-2026-138356 is OS command injection through the http_src_file parameter of 369_copyfile.lua in DMS-3130 and DXS-3130 firmware 1.20.P006. VulDB, the CNA, rates both very critical, reports public exploits and lists no known mitigation; neither VulDB entry states a vendor response or patch. The only change is the EPSS rise.",
+  "changes": [
+    "2026-12-30 00:22 UTC: AEGIS EPSS-jump alerts, both at EPSS 0.03561, 90.0th percentile (AEGIS EPSS dated 2026-12-29) (alerts ed2788908463, 0f351d880d91).",
+    "AEGIS records lastModified 2026-11-24 (R95) and 2026-11-30 (DMS-3130)."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-135789 and CVE-2026-138356, both CVSS 4.0 8.5 with high privileges required (VulDB, CNA); VulDB base 9.1. AEGIS records dated 2026-11-24 and 2026-11-30."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires authentication to the management interface. The R95 write-up uses the default Admin account with an empty password."
+    ],
+    [
+      "Potential impact",
+      "Root command execution on the router or switch."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes per VulDB; the R95 write-up with full exploit was read."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.03561, 90.0th percentile for both (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Not stated by the vendor; no D-Link advisory found and VulDB lists no known mitigation. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "D-Link R95 router firmware 101B06 (VulDB, write-up)",
+      "Device takeover where the admin interface is reachable and default credentials remain."
+    ],
+    [
+      "D-Link DMS-3130 and DXS-3130 switches firmware 1.20.P006 (VulDB)",
+      "Switch takeover by anyone with management credentials."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Set strong admin passwords on any D-Link R95 and restrict management interfaces of R95, DMS-3130 and DXS-3130 to trusted networks.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Check D-Link support pages for firmware updates and plan replacement if none is issued.",
+      "Next maintenance cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "No D-Link advisory found."
+    ],
+    [
+      "Release date",
+      "Not stated by the vendor."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "D-Link's support site was not checked for these specific models; patch and end-of-life status are unknown. EPSS is a probability estimate, not evidence of exploitation.",
+  "judgment": "Confirmed: both flaws have public exploits and need authenticated access; no exploitation, KEV listing or vendor fix is reported. Exposure depends on reachable management interfaces and default credentials, which are the controls to fix now.",
+  "sources": [
+    {
+      "title": "VulDB 442752: D-Link R95 DHMAPI SOAP command injection (CVE-2026-135789; CNA)",
+      "url": "https://vuldb.com/vuln/442752"
+    },
+    {
+      "title": "VulDB 445159: D-Link DMS-3130/DXS-3130 369_copyfile.lua command injection (CVE-2026-138356; CNA)",
+      "url": "https://vuldb.com/vuln/445159"
+    },
+    {
+      "title": "Researcher write-up: D-Link R95 RCE (exploit, unvetted)",
+      "url": "https://github.com/nenghun/IoT/blob/main/D-link%20R95/rce.md"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-135789 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-135789"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-138356 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-138356"
+    }
+  ],
+  "alertIds": [
+    "ed2788908463",
+    "0f351d880d91"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

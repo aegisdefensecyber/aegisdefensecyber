@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "identity-federation",
+  "watchName": "Identity & federation",
+  "priority": "HIGH",
+  "title": "PingIDM CVE-2026-80325: new hunting scripts listed; AEGIS no longer shows it on CISA KEV - Threat Intelligence Update",
+  "headline": "AEGIS listed a new public repository for PingIDM script execution flaw CVE-2026-80325 (CVSS 4.0 9.3, authenticated) on 2026-12-30; it holds detection and hunting scripts, not an exploit. AEGIS's KEV catalog copy (2026.12.29) no longer lists the CVE, which earlier AEGIS briefings called KEV-confirmed; a secondary source reports CISA removed it on 2026-12-17.",
+  "summary": "CVE-2026-80325 lets an authenticated PingIDM user use policy object validation to run arbitrary scripts on the IDM server (Ping CVE text). Ping's fix is a configuration update: new installations of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default, but upgraded systems need the configuration change (CVE text). AEGIS briefings of 2026-12-05 and 2026-12-09 reported a CISA KEV listing on 2026-12-04. Today's AEGIS record shows no KEV listing, and pentestit (updated 2026-12-29) reports that CISA removed CVE-2026-80325 and CVE-2026-80326 from KEV on 2026-12-17 for insufficient evidence; the CISA page could not be opened to confirm this. ENISA EUVD still flags it as exploited (AEGIS data), and a ProjectDiscovery nuclei template exists. EPSS is 0.07677, 94.9th percentile.",
+  "changes": [
+    "2026-12-30 12:09 UTC: AEGIS first-PoC alert for CVE-2026-80325; the reference is GitHub mayur-esh/PingIDM (detection and hunting scripts, Sigma and Suricata rules; updated 2026-12-29) (alert 79215cce432f).",
+    "AEGIS record (lastModified 2026-12-21) and KEV catalog copy 2026.12.29 show no KEV entry for CVE-2026-80325, unlike the 2026-12-05 and 2026-12-09 briefings.",
+    "pentestit, updated 2026-12-29 (secondary): CISA removed CVE-2026-80325 and CVE-2026-80326 from KEV on 2026-12-17; Ping's advisory of 2026-12-11 does not mention exploitation."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-80325, CVSS 4.0 9.3 (Ping, CNA); NVD CVSS 3.1 9.9 per pentestit. AEGIS record lastModified 2026-12-21."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; requires an authenticated low-privilege PingIDM user."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary script execution on the IDM server and control of the identity management application (CVE text)."
+    ],
+    [
+      "Exploitation attempts",
+      "ENISA EUVD flags it exploited (AEGIS data, page not loadable). CISA KEV status reportedly withdrawn on 2026-12-17 (secondary, unverified). Ping does not state exploitation (pentestit)."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No victims named."
+    ],
+    [
+      "Public PoC / exploit",
+      "The newly listed repository is detection and hunting material, not exploit code. A nuclei detection template exists (community, unreviewed)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not in AEGIS KEV catalog copy 2026.12.29; previously listed 2026-12-04 per AEGIS briefings. VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.07677, 94.9th percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Upgrade to 8.1.2, 8.0.3 or 7.5.4 and apply Ping's configuration update (CVE text); upgrade alone does not apply the fix for existing installs. Ping's advisory requires sign-in and was not read. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "PingIDM 7.3.0 to 7.3.3, 7.4.0 to 7.4.3, 7.5.0 to 7.5.3, 8.0 to 8.0.2 and 8.1 to 8.1.1 (NVD CPE in AEGIS record)",
+      "Takeover of the identity management server that provisions accounts across connected systems."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Confirm every PingIDM instance runs 8.1.2, 8.0.3 or 7.5.4 or later and that Ping's configuration update has been applied on upgraded systems.",
+      "Within 72 hours (recommended target; KEV status not confirmed)"
+    ],
+    [
+      "P2",
+      "Run the published detection logic or your own review of policy validation scripts and IDM logs for unexpected script execution since early December.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Treat the earlier AEGIS KEV statement for this CVE as superseded until CISA's current listing is confirmed.",
+      "Next review (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Ping advisory PingIDM-SECADV202607 requires sign-in; not read."
+    ],
+    [
+      "Release date",
+      "Ping advisory dated 2026-12-11 per pentestit; CVE published 2026-12-02."
+    ],
+    [
+      "New CVEs",
+      "None (CVE-2026-80326 is the companion flaw)."
+    ],
+    [
+      "Affected-version changes",
+      "pentestit says Ping lists all versions; NVD starts at 7.3.0."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "EUVD exploited flag; CISA KEV removal reported 2026-12-17 (unverified)."
+    ],
+    [
+      "KEV additions",
+      "None; listing reportedly withdrawn."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "Ping's advisory needs a sign-in and returned no content. The CISA alert of 2026-12-04 and the EUVD page could not be opened. The KEV removal is reported only by pentestit and is consistent with, but not proven by, AEGIS's current KEV data. The repository was read but its scripts were not run.",
+  "judgment": "Confirmed: the new public repository is detection tooling, not an exploit, and AEGIS's current CISA KEV data does not list CVE-2026-80325. Reported but unverified: CISA's removal on 2026-12-17 and EUVD's exploited flag. The flaw is still a critical authenticated code execution path in an identity system, so finishing upgrade plus configuration change remains a high priority even if KEV status has changed.",
+  "sources": [
+    {
+      "title": "Ping Identity: PingIDM security advisory SECADV202607 (vendor; sign-in required, not read)",
+      "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+      "title": "pentestit: PingIDM CVE-2026-80325 and CVE-2026-80326, why upgrading is not enough (updated 2026-12-29, secondary)",
+      "url": "https://pentestit.com/pingidm-cve-2026-80325-cve-2026-80326/"
+    },
+    {
+      "title": "GitHub mayur-esh/PingIDM detection and hunting scripts",
+      "url": "https://github.com/mayur-esh/PingIDM"
+    },
+    {
+      "title": "CISA alert 2026-12-04: three KEV additions (could not be opened)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "ENISA EUVD-2026-141864 (exploited flag per AEGIS; page could not be loaded)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141864"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-80325 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-80325"
+    }
+  ],
+  "alertIds": [
+    "79215cce432f"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

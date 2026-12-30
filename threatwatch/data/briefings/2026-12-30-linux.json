@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "linux",
+  "watchName": "Linux distributions",
+  "priority": "HIGH",
+  "title": "ENISA EUVD flags Linux kernel Dirty Wrap privilege escalation CVE-2026-145930 as exploited; public root exploit available - Threat Intelligence Update",
+  "headline": "AEGIS recorded on 2026-12-30 that ENISA EUVD marks Linux kernel kTLS flaw CVE-2026-145930 (Dirty Wrap, CVSS 7.8, local) as exploited, and listed public exploit code that gives an unprivileged user root and can escape default Docker containers. It is not on CISA KEV; fixed stable kernels were released 2026-12-14.",
+  "summary": "Dirty Wrap is a bug in the kernel TLS (kTLS) send path: spliced page cache pages of a read-only file can be overwritten, so an unprivileged local user can change cached contents of files it cannot write (kernel CVE text). The researcher's write-up says it gives root in under a second with high reliability on kernels since v4.20, and was used to escape a default Docker container to host root on Ubuntu 22.04 and 24.04 where the tls module is loaded. Fixes are in mainline 7.4-rc6 and stable 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9 (2026-12-14). SUSE rates it important and lists fixed kernels for SLES and Liberty Linux. The new signals today are an ENISA EUVD exploited flag in AEGIS data and AEGIS PoC listings (an Android root chain with 211 stars and a container lateral-movement tool). The EUVD page could not be opened, and The Hacker News (2026-12-16) and SecurityOnline (updated 2026-12-24) reported no confirmed exploitation at the time.",
+  "changes": [
+    "2026-12-30 12:09 UTC: AEGIS exploitation alert for CVE-2026-145930 citing ENISA EUVD (exploited), EUVD-2026-158386 (alert d794e5b61e6b).",
+    "2026-12-30 12:09 UTC: AEGIS first-PoC alert; listed repositories include HoneyWhiteCloud/DirtyWrap-Android (211 stars, updated 2026-12-23) and B1a0k/pcx (container lateral movement, 103 stars) (alert 42a7cc6ebd33).",
+    "EPSS 0.00631, 51.7th percentile (AEGIS EPSS dated 2026-12-29). AEGIS record lastModified 2026-12-24."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-145930, CVSS 3.1 7.8 AV:L/AC:L/PR:L/UI:N (kernel CNA; SUSE matches; SUSE CVSS 4.0 8.5). AEGIS record lastModified 2026-12-24."
+    ],
+    [
+      "Attack vector / authentication",
+      "Local, low privilege: any user or process able to run code, including inside a default container, on a host where the tls module loads."
+    ],
+    [
+      "Potential impact",
+      "Root on the host; container escape to the host on affected container hosts (researcher write-up); tampering with cached contents of read-only files."
+    ],
+    [
+      "Exploitation attempts",
+      "ENISA EUVD exploited flag recorded by AEGIS on 2026-12-30 (page not opened, not independently verified). Earlier reporting (2026-12-16 to 2026-12-24) found no confirmed attacks."
+    ],
+    [
+      "Successful compromise",
+      "Not confirmed. No victims or campaigns named in the sources read."
+    ],
+    [
+      "Public PoC / exploit",
+      "Yes: the researcher's exploit is public and linked from the write-up; derived Android and container tools are on GitHub (unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS KEV catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.00631, 51.7th percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Upstream stable 6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9 and mainline 7.4-rc6. Distribution fixes vary (SUSE fixed packages listed; Red Hat, Ubuntu and Debian bookworm status per The Hacker News was pending on 2026-12-16). Interim mitigation from the researcher: block the tls module. Priority: high."
+    ]
+  ],
+  "affected": [
+    [
+      "Multi-user Linux servers, shared hosts and CI runners on kernels since v4.20 without the fix (researcher write-up)",
+      "Any local account or job becomes root."
+    ],
+    [
+      "Container hosts running untrusted workloads where the tls module is loaded (researcher write-up)",
+      "Container escape and compromise of the node and neighbouring containers."
+    ],
+    [
+      "RHEL 8.10, RHEL 9, SLES, Debian, Ubuntu, Fedora distribution kernels listed as tested-vulnerable by the researcher",
+      "Privilege escalation until distribution kernels are updated and hosts rebooted."
+    ]
+  ],
+  "actions": [
+    [
+      "P1",
+      "Install your distribution's fixed kernel and reboot, starting with container hosts, CI runners and multi-user systems.",
+      "Within 72 hours (recommended target; not a CISA deadline)"
+    ],
+    [
+      "P1",
+      "Where a fixed kernel is not yet available, prevent the tls module from loading (install tls /bin/false in modprobe.d) if kTLS is not needed, and check it is not already loaded.",
+      "Within 24 hours (recommended target)"
+    ],
+    [
+      "P2",
+      "Review hosts for unexpected root activity or modified setuid binaries since mid-December, and track the EUVD exploitation flag and CISA KEV.",
+      "Within 7 days (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "SUSE CVE page last modified 2026-12-30 (fixed packages for SLES 15/16 and Liberty Linux); other distribution advisories not re-read."
+    ],
+    [
+      "Release date",
+      "Upstream stable fixes 2026-12-14; CVE published 2026-12-16."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "Researcher notes distribution kernels can be affected outside v4.20+ (for example RHEL 8.10 4.18)."
+    ],
+    [
+      "CVSS changes",
+      "None (7.8)."
+    ],
+    [
+      "Exploitation intelligence",
+      "ENISA EUVD exploited flag new on 2026-12-30; not KEV."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The ENISA EUVD page could not be loaded (script-only page), so the exploitation flag is taken from AEGIS data without seeing EUVD's evidence. Red Hat, Ubuntu and Debian advisories were not opened; their status comes from The Hacker News on 2026-12-16 and may have changed. Exploit repositories were read from stored copies and not run.",
+  "judgment": "Confirmed: a reliable public root exploit exists, fixed upstream kernels have been available since 2026-12-14, and the flaw is not on CISA KEV. Reported but unverified: ENISA EUVD's exploited flag. Because the exploit is public, simple and works across most distributions and from inside containers, patching and rebooting container and multi-user hosts should be treated as urgent.",
+  "sources": [
+    {
+      "title": "Dirty Wrap write-up and fix details (researcher disclosure linked from the kernel CVE)",
+      "url": "https://agus.red/DirtyWrap#fix"
+    },
+    {
+      "title": "Linux kernel stable fix commit 80a141905909 (CVE-2026-145930)",
+      "url": "https://git.kernel.org/stable/c/80a141905909ae1f46938180e7fb8c7291363c9a"
+    },
+    {
+      "title": "SUSE: CVE-2026-145930 (rating and fixed packages)",
+      "url": "https://www.suse.com/security/cve/CVE-2026-145930/"
+    },
+    {
+      "title": "ENISA EUVD-2026-158386 (exploited flag per AEGIS; page could not be loaded)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386"
+    },
+    {
+      "title": "The Hacker News: New Linux Dirty Wrap exploit (2026-12-16, secondary)",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+    },
+    {
+      "title": "SecurityOnline: Linux Dirty Wrap CVE-2026-145930 PoC (updated 2026-12-24, secondary)",
+      "url": "https://securityonline.info/linux-dirty-wrap-cve-2026-145930-poc/"
+    },
+    {
+      "title": "GitHub HoneyWhiteCloud/DirtyWrap-Android (unvetted)",
+      "url": "https://github.com/HoneyWhiteCloud/DirtyWrap-Android"
+    },
+    {
+      "title": "GitHub B1a0k/pcx container lateral-movement tool (unvetted)",
+      "url": "https://github.com/B1a0k/pcx"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-145930 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-145930"
+    }
+  ],
+  "alertIds": [
+    "d794e5b61e6b",
+    "42a7cc6ebd33"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "databases-analytics",
+  "watchName": "Databases, middleware & analytics",
+  "priority": "ROUTINE",
+  "title": "Hardening-tool repository listed as PoC reference for Oracle Text CVE-2026-127506 (CVSS 9.9) - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert on 2026-12-30 for Oracle Database Oracle Text CVE-2026-127506 (CVSS 9.9, needs Create Session), fixed in Oracle's December 2026 CSPU. The listed repository describes itself as a hardening and rules engine, not an exploit; no exploitation is reported.",
+  "summary": "Oracle's December 2026 Critical Security Patch Update (2026-12-15) lists CVE-2026-127506 in Oracle Text with CVSS 3.1 9.9: a network attacker with only Create Session privilege over Oracle Net can take over Oracle Text, with scope change. Affected versions are 19.3-19.33, 21.3-21.24 and 23.4.0-23.26.4; patches are in Oracle's Database patch document. The repository that triggered the alert (syzygy-oracle-hardening, 0 stars, updated 2026-12-30) is described in AEGIS data as a security rules engine covering this CVE; it could not be opened and does not appear to be exploit code.",
+  "changes": [
+    "2026-12-30 12:09 UTC: AEGIS first-PoC alert for CVE-2026-127506; reference GitHub arrowv14342492abdoul-ship-it/syzygy-oracle-hardening (alert 7a5eede92736).",
+    "EPSS 0.01137, 68.4th percentile (AEGIS EPSS dated 2026-12-29). AEGIS record lastModified 2026-12-17."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-127506, CVSS 3.1 9.9 AV:N/AC:L/PR:L/UI:N/S:C (Oracle CSPU December 2026)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network via Oracle Net; requires a database account with Create Session."
+    ],
+    [
+      "Potential impact",
+      "Takeover of Oracle Text with impact on other components (scope change)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported for this CVE. Oracle gives only its general warning about exploitation attempts against unpatched systems."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "Listed repository appears to be a hardening or scanning tool (not opened, unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.01137, 68.4th percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Patches in the December 2026 CSPU; fixed patch levels per version are in Oracle's patch availability document, not stated on the advisory page. Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Oracle Database 19.3-19.33, 21.3-21.24 and 23.4.0-23.26.4 with Oracle Text (Oracle)",
+      "Any database user with Create Session could gain control beyond their privileges."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply the December 2026 Oracle CSPU to affected databases, prioritising those with many low-privileged or application accounts.",
+      "Within 30 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Review which accounts hold Create Session and remove unused ones.",
+      "Next maintenance cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "CSPU December 2026, Rev 1, 2026-12-15."
+    ],
+    [
+      "Release date",
+      "2026-12-15."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "19 January 2027 (Critical Patch Update), per Oracle."
+    ]
+  ],
+  "limitations": "The repository could not be opened (rate limited); its nature is inferred from its description in AEGIS data. Oracle's per-version patch document was not read.",
+  "judgment": "Confirmed: Oracle fixed the flaw on 2026-12-15 and there is no reported exploitation or KEV listing. The alert was triggered by a hardening tool rather than exploit code, so risk is unchanged; patch in the normal cycle.",
+  "sources": [
+    {
+      "title": "Oracle Critical Security Patch Update Advisory, December 2026",
+      "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+    },
+    {
+      "title": "GitHub syzygy-oracle-hardening (AEGIS pocs data; not opened)",
+      "url": "https://github.com/arrowv14342492abdoul-ship-it/syzygy-oracle-hardening"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-127506 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-127506"
+    }
+  ],
+  "alertIds": [
+    "7a5eede92736"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

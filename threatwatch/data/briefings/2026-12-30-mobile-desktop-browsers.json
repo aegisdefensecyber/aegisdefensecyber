@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "mobile-desktop-browsers",
+  "watchName": "Mobile, desktop & browsers",
+  "priority": "ROUTINE",
+  "title": "PoC repository listed for Chrome ANGLE sandbox escape CVE-2026-14382, fixed in June 2026 - Threat Intelligence Update",
+  "headline": "AEGIS raised a first-PoC alert on 2026-12-30 for Google Chrome ANGLE flaw CVE-2026-14382 (Chrome severity High, CVSS 9.6), fixed in Chrome 150.0.7871.46 on 2026-06-30. The listed repository dates from July 2026; no exploitation or KEV listing is reported.",
+  "summary": "Google's 2026-06-30 Chrome stable update lists CVE-2026-14382, insufficient validation of untrusted input in ANGLE, rated High, in Chrome 150.0.7871.46 (Linux) and 150.0.7871.46/.47 (Windows and Mac). The CVE text says a crafted HTML page could allow a sandbox escape. Google made no in-the-wild statement. The repository now listed (jaf0rk/CVE-2026-14382, 7 stars, last updated 2026-07-10) could not be opened. Browsers that update automatically have had the fix for six months; risk is limited to unmanaged or pinned Chrome and Chromium-based builds.",
+  "changes": [
+    "2026-12-30 00:22 UTC: AEGIS first-PoC alert for CVE-2026-14382; reference GitHub jaf0rk/CVE-2026-14382, updated 2026-07-10 (alert 1eab5312e5a1).",
+    "EPSS 0.0028, 21.2nd percentile (AEGIS EPSS dated 2026-12-29). AEGIS record has no NVD analysis yet."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-14382, Chrome severity High (Google, 2026-06-30); CVSS 3.1 9.6 from the CVE record (AEGIS)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; user must visit a crafted page; no authentication."
+    ],
+    [
+      "Potential impact",
+      "Possible sandbox escape (CVE text)."
+    ],
+    [
+      "Exploitation attempts",
+      "None reported; Google made no in-the-wild statement."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "One GitHub repository (7 stars, updated 2026-07-10; not opened, unvetted)."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0028, 21.2nd percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "Chrome 150.0.7871.46 (Linux) and 150.0.7871.46/.47 (Windows, Mac) or later (Google). Priority: routine."
+    ]
+  ],
+  "affected": [
+    [
+      "Google Chrome before 150.0.7871.46 and Chromium-based builds without the fix (Google, Debian tracker)",
+      "Browser sandbox escape from a malicious web page on unpatched endpoints."
+    ]
+  ],
+  "actions": [
+    [
+      "P3",
+      "Confirm managed browsers are on current Chrome releases and find any pinned or unmanaged Chrome or Chromium builds older than 150.0.7871.46.",
+      "Next maintenance cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "Chrome stable update of 2026-06-30; no revision."
+    ],
+    [
+      "Release date",
+      "2026-06-30."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "No NVD analysis yet."
+    ],
+    [
+      "Exploitation intelligence",
+      "None reported."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "The repository could not be opened (rate limited), so its content and whether it works are unknown.",
+  "judgment": "Confirmed: Google fixed the flaw in June 2026, and there is no reported exploitation or KEV listing. An old, unreviewed repository does not change risk for browsers that update automatically.",
+  "sources": [
+    {
+      "title": "Google Chrome Releases: Stable Channel Update for Desktop, 2026-06-30",
+      "url": "https://chromereleases.googleblog.com/2026/06/stable-channel-update-for-desktop_0175352312.html"
+    },
+    {
+      "title": "GitHub jaf0rk/CVE-2026-14382 (not opened, unvetted)",
+      "url": "https://github.com/jaf0rk/CVE-2026-14382"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-14382 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-14382"
+    }
+  ],
+  "alertIds": [
+    "1eab5312e5a1"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}

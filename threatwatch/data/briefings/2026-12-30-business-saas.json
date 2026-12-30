@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "watch": "business-saas",
+  "watchName": "Business applications & SaaS",
+  "priority": "ELEVATED",
+  "title": "EPSS for Adobe Experience Manager path traversal code execution CVE-2026-121278 rises to top 5% - Threat Intelligence Update",
+  "headline": "AEGIS recorded EPSS 0.0825 (95.2nd percentile) on 2026-12-30 for Adobe Experience Manager CVE-2026-121278 (CVSS 9.9), a path traversal that lets a low-privileged user execute code. Adobe fixed it on 2026-12-22 (APSB26-199) and says it is not aware of exploits in the wild.",
+  "summary": "Adobe bulletin APSB26-199 (2026-12-22) rates CVE-2026-121278 critical, CVSS 9.9, priority 2: a path traversal in AEM leading to arbitrary code execution, needing low privileges and no user interaction, with scope change. Affected are AEM 6.5 Service Pack 26 and earlier and AEM 6.5 LTS Service Pack 3 and earlier; fixes are the Service Pack 26 hotfix and the 6.5 LTS Service Pack hotfixes for GRANITE-77606. Adobe says it is not aware of any exploits in the wild. The only change is the EPSS rise; AEGIS lists no public exploit and no KEV entry.",
+  "changes": [
+    "2026-12-30 00:22 UTC: AEGIS EPSS-jump alert, EPSS 0.0825, 95.2nd percentile (AEGIS EPSS dated 2026-12-29) (alert ce0e26c62a22).",
+    "AEGIS record lastModified 2026-12-23; no public PoC listed."
+  ],
+  "assessment": [
+    [
+      "CVE / CVSS",
+      "CVE-2026-121278, CVSS 3.1 9.9 AV:N/AC:L/PR:L/UI:N/S:C (Adobe, APSB26-199, 2026-12-22)."
+    ],
+    [
+      "Attack vector / authentication",
+      "Network; low-privileged authenticated user; no user interaction."
+    ],
+    [
+      "Potential impact",
+      "Arbitrary code execution in the context of the current user (Adobe)."
+    ],
+    [
+      "Exploitation attempts",
+      "None. Adobe: not aware of any exploits in the wild."
+    ],
+    [
+      "Successful compromise",
+      "None reported."
+    ],
+    [
+      "Public PoC / exploit",
+      "None listed in AEGIS data."
+    ],
+    [
+      "CISA KEV / VulnCheck KEV",
+      "Not on CISA KEV (AEGIS catalog 2026.12.29). VulnCheck KEV not checked."
+    ],
+    [
+      "EPSS",
+      "0.0825, 95.2nd percentile (AEGIS EPSS dated 2026-12-29)."
+    ],
+    [
+      "Patch availability / priority",
+      "AEM 6.5 Service Pack 26 hotfix for GRANITE-77606; AEM 6.5 LTS Service Pack 3 (and SP2, SP1) hotfixes for GRANITE-77606 (Adobe). Adobe priority 2. AEGIS priority: elevated."
+    ]
+  ],
+  "affected": [
+    [
+      "Adobe Experience Manager 6.5 Service Pack 26 and earlier, and 6.5 LTS Service Pack 3 and earlier (Adobe)",
+      "Code execution on web content management servers by any low-privileged author account."
+    ]
+  ],
+  "actions": [
+    [
+      "P2",
+      "Apply the GRANITE-77606 hotfix to AEM 6.5 and 6.5 LTS author and publish instances.",
+      "Within 7 days (recommended target)"
+    ],
+    [
+      "P3",
+      "Review low-privileged AEM accounts and restrict author interfaces to trusted networks.",
+      "Next maintenance cycle (recommended target)"
+    ]
+  ],
+  "monitoring": [
+    [
+      "Vendor advisory revision",
+      "APSB26-199, published and last updated 2026-12-22."
+    ],
+    [
+      "Release date",
+      "2026-12-22."
+    ],
+    [
+      "New CVEs",
+      "None."
+    ],
+    [
+      "Affected-version changes",
+      "None."
+    ],
+    [
+      "CVSS changes",
+      "None."
+    ],
+    [
+      "Exploitation intelligence",
+      "Adobe not aware of exploits."
+    ],
+    [
+      "KEV additions",
+      "None."
+    ],
+    [
+      "Next scheduled vendor release",
+      "Not stated by the vendor."
+    ]
+  ],
+  "limitations": "EPSS is a probability estimate, not evidence of exploitation. No public exploit or attack reporting was found in AEGIS data; wider web reporting was not searched.",
+  "judgment": "Confirmed: Adobe has fixed the flaw and reports no known exploitation; it is not on KEV. The EPSS rise signals higher modelled likelihood only, but a 9.9 low-privilege code execution in an internet-facing CMS justifies patching within a week.",
+  "sources": [
+    {
+      "title": "Adobe security bulletin APSB26-199: Adobe Experience Manager",
+      "url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"
+    },
+    {
+      "title": "AEGIS validate: CVE-2026-121278 (AEGIS record and alert data)",
+      "url": "https://aegisdefensecyber.com/threatwatch/validate.html?cve=CVE-2026-121278"
+    }
+  ],
+  "alertIds": [
+    "ce0e26c62a22"
+  ],
+  "draftedBy": "AI-drafted by Claude (AEGIS briefing scheduled task) from AEGIS data and public sources",
+  "review": {
+    "status": "automated",
+    "at": "2026-12-30T12:54:06Z",
+    "note": "Published automatically after passing quality validation."
+  },
+  "corrections": []
+}
