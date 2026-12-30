@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "month": "2026-12",
   "complete": false,
-  "updatedAt": "2026-12-29T23:59:02Z",
+  "updatedAt": "2026-12-30T11:59:01Z",
   "metrics": [
     {
       "id": "kev_added",
@@ -10,8 +10,8 @@
       "value": 64,
       "rule": "CVE entries whose CISA dateAdded falls in the month.",
       "source": "CISA KEV",
-      "window": "2026-12-01 to 2026-12-29 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-29T23:59:02Z"
+      "window": "2026-12-01 to 2026-12-30 (dateAdded, ET calendar)",
+      "updatedAt": "2026-12-30T11:59:01Z"
     },
     {
       "id": "vendors",
@@ -19,8 +19,8 @@
       "value": 38,
       "rule": "Unique vendorProject values among the month’s KEV entries.",
       "source": "CISA KEV",
-      "window": "2026-12-01 to 2026-12-29 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-29T23:59:02Z"
+      "window": "2026-12-01 to 2026-12-30 (dateAdded, ET calendar)",
+      "updatedAt": "2026-12-30T11:59:01Z"
     },
     {
       "id": "ransomware",
@@ -28,8 +28,8 @@
       "value": 1,
       "rule": "Month’s KEV entries where CISA sets knownRansomwareCampaignUse = Known.",
       "source": "CISA KEV",
-      "window": "2026-12-01 to 2026-12-29 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-29T23:59:02Z"
+      "window": "2026-12-01 to 2026-12-30 (dateAdded, ET calendar)",
+      "updatedAt": "2026-12-30T11:59:01Z"
     },
     {
       "id": "epss90",
@@ -37,8 +37,8 @@
       "value": 33,
       "rule": "Month’s KEV entries with EPSS percentile ≥ 0.90 (scores as of 2026-12-29).",
       "source": "FIRST EPSS",
-      "window": "2026-12-01 to 2026-12-29 (dateAdded, ET calendar)",
-      "updatedAt": "2026-12-29T23:59:02Z"
+      "window": "2026-12-01 to 2026-12-30 (dateAdded, ET calendar)",
+      "updatedAt": "2026-12-30T11:59:01Z"
     }
   ],
   "notice": "These are CISA KEV catalog counts, not a count of total cyber incidents.",
@@ -756,7 +756,7 @@
       "THREAT INTELLIGENCE SUMMARY"
     ],
     "dateLabel": "December 2026",
-    "window": "Reporting period: December 1-29, 2026 (month to date)",
+    "window": "Reporting period: December 1-30, 2026 (month to date)",
     "prepared": "Automated summary, updated twice a day",
     "sourceNote": "Compiled automatically from CISA KEV, NVD, FIRST EPSS, Google Project Zero, ENISA EUVD, VulnCheck, Metasploit, Exploit-DB, PoC-in-GitHub and MITRE ATT&CK. Counts are catalog counts, not a count of cyber incidents; anything the sources do not establish is stated as not established.",
     "sections": [
@@ -768,7 +768,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "CISA added **64 vulnerabilities** to the KEV catalog in December 2026 (month to date through December 29, 2026), spanning 38 vendors. CISA flags known ransomware use for 1 of them. The highest-likelihood additions by EPSS were **CVE-2022-0342 (Zyxel Multiple Firewalls)** and **CVE-2026-142748 (Microsoft .NET Framework)**. Outside KEV, 12 further CVEs were reported exploited or tracked as zero-days by Google Project Zero, ENISA EUVD or VulnCheck."
+            "text": "CISA added **64 vulnerabilities** to the KEV catalog in December 2026 (month to date through December 30, 2026), spanning 38 vendors. CISA flags known ransomware use for 1 of them. The highest-likelihood additions by EPSS were **CVE-2022-0342 (Zyxel Multiple Firewalls)** and **CVE-2026-142748 (Microsoft .NET Framework)**. Outside KEV, 20 further CVEs were reported exploited or tracked as zero-days by Google Project Zero, ENISA EUVD or VulnCheck."
           },
           {
             "type": "table",
@@ -795,7 +795,7 @@
               ],
               [
                 "Exploited or zero-day outside KEV",
-                "12 (Project Zero, ENISA EUVD, VulnCheck)"
+                "20 (Project Zero, ENISA EUVD, VulnCheck)"
               ],
               [
                 "Public exploit code referenced",
@@ -803,7 +803,7 @@
               ],
               [
                 "CVEs published to NVD",
-                "20,729 (9,225 High/Critical)"
+                "20,973 (9,280 High/Critical)"
               ]
             ]
           },
@@ -890,7 +890,7 @@
                 "CVE-2026-80325",
                 "Pingidentity Pingidm",
                 "vulnerability",
-                "ENISA EUVD; EPSS 94th pct; no public exploit identified"
+                "ENISA EUVD; EPSS 94th pct; public exploit"
               ]
             ]
           },
@@ -989,6 +989,21 @@
                 "2026-12-16",
                 "CVE-2026-54196 (Jetmonsters JetFormBuilder)",
                 "ENISA EUVD"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-150054 (PaperCut NG, MF)",
+                "Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160616 (PaperCut NG, MF)",
+                "Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160617 (PaperCut NG, MF)",
+                "Papercut advisory"
               ]
             ]
           },
@@ -998,7 +1013,7 @@
           },
           {
             "type": "p",
-            "text": "**Defensive hunting focus:** unauthorized administrative access and configuration changes (19 CVEs); unusual requests and changes (19 CVEs); unexpected child processes and outbound connections (19 CVEs)."
+            "text": "**Defensive hunting focus:** unusual requests and changes (23 CVEs); unexpected child processes and outbound connections (21 CVEs); unauthorized administrative access and configuration changes (19 CVEs)."
           }
         ]
       },
@@ -1125,7 +1140,7 @@
             ],
             "rows": [
               [
-                "Remaining 76 exploited CVEs",
+                "Remaining 84 exploited CVEs",
                 "Unknown; identity, motivation and geographic targeting not established in tracked sources."
               ]
             ]
@@ -1157,7 +1172,7 @@
               ],
               [
                 "Urgent",
-                "Products with exploitation reported outside KEV: Jetmonsters JetFormBuilder, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition, NuPoint Unified Messaging, Perforce Akana and Pingidentity Pingidm",
+                "Products with exploitation reported outside KEV: Jetmonsters JetFormBuilder, Linux, Magnolia International Ltd. Magnolia DX Core and Magnolia CMS Community Edition, NuPoint Unified Messaging and PaperCut NG, MF",
                 "Apply vendor fixes in 24-72 hours"
               ],
               [
@@ -1613,6 +1628,41 @@
                 "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability"
               ],
               [
+                "2026-12-24",
+                "CVE-2026-150054",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160616",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160617",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160618",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160619",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160620",
+                "PaperCut NG, PaperCut MF: exploitation reported by Papercut advisory"
+              ],
+              [
+                "2026-12-24",
+                "CVE-2026-160621",
+                "PaperCut NG, MF: exploitation reported by Papercut advisory"
+              ],
+              [
                 "2026-12-28",
                 "CVE-2026-139968",
                 "Six Apart Movable Type Code Injection Vulnerability"
@@ -1646,6 +1696,11 @@
                 "2026-12-29",
                 "CVE-2026-52728",
                 "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability"
+              ],
+              [
+                "2026-12-30",
+                "CVE-2026-145930",
+                "Linux: exploitation reported by ENISA EUVD"
               ]
             ]
           }
@@ -1691,6 +1746,6 @@
       }
     ],
     "footer": "Enterprise Cyber Threat Intelligence | December 2026",
-    "generatedAt": "2026-12-30T00:22:38Z"
+    "generatedAt": "2026-12-30T12:09:32Z"
   }
 }
