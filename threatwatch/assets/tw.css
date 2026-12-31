@@ -184,6 +184,12 @@ select, input[type="search"], input[type="date"] { background: var(--panel); col
 .doc-tbl .chip.fix { color: #1d4ed8; border-color: #1d4ed8; }
 .doc-tbl .chip.zd { color: #fff; background: #b42318; border-color: #b42318; }
 .doc-tbl .chip.att { border-style: dashed; }
+/* evidence chips link to the artifact behind them; extra artifacts are numbered links */
+.doc-tbl .chip-grp { display: inline-flex; align-items: center; gap: 2px; }
+.doc-tbl a.chip-link { text-decoration: none; cursor: pointer; }
+.doc-tbl a.chip-link:hover, .doc-tbl a.chip-link:focus-visible { text-decoration: underline; text-underline-offset: 2px; box-shadow: 0 0 0 1px currentColor; }
+.doc-tbl a.chip-more { font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 4px; border-radius: 3px; color: #4a5a6d; border: 1px solid #c3ccd8; text-decoration: none; }
+.doc-tbl a.chip-more:hover, .doc-tbl a.chip-more:focus-visible { text-decoration: underline; }
 .doc-tbl.cols-3 th:first-child { width: 15%; }
 .doc-tbl.cols-3 td:last-child { width: 30%; }
 .doc-refs p { margin: 0 0 8px; font-size: 14px; }

@@ -66,11 +66,27 @@
     return out;
   }
   // "New 12-29 · KEV · PoC ×1 · Vendor fix" → the same chips as the Vulnerability Validation table
-  function evidenceChips(text) {
+  // Each chip links to the artifact behind it (links[chip] = [{label, url}], built by scripts/tw/report.py);
+  // extra artifacts follow as numbered links. A chip without a public artifact opens the CVE's validation page.
+  function safeUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"'<>\\]+$/.test(u) ? u : null; }
+  function evidenceChips(text, links, cve) {
+    links = links || {};
     return el("span", { cls: "chips" }, String(text).split(" · ").map(function (t) {
       var c = /^New /.test(t) ? "kev new" : /^(KEV|Exploited)$/.test(t) ? "kev" : /^(Zero-day|Awaiting CVE record)$/.test(t) ? "zd"
         : /^(PoC|Exploit ref)/.test(t) ? "exp" : /^(Vendor fix|Fix ref)$/.test(t) ? "fix" : t === "ATT&CK" ? "att" : "";
-      return c ? el("span", { cls: "chip " + c, text: t }) : el("span", { text: t });
+      if (!c) return el("span", { text: t });
+      var arts = (links[t] || []).filter(function (a) { return a && safeUrl(a.url); });
+      if (!arts.length) {
+        return cve ? el("a", { cls: "chip chip-link " + c, href: "validate.html?cve=" + encodeURIComponent(cve),
+          title: t + ": see the evidence AEGIS holds for " + cve, text: t }) : el("span", { cls: "chip " + c, text: t });
+      }
+      var kids = [el("a", { cls: "chip chip-link " + c, href: arts[0].url, target: "_blank", rel: "noopener noreferrer nofollow",
+        title: arts[0].label + " (opens the source)", text: t })];
+      arts.slice(1).forEach(function (a, k) {
+        kids.push(el("a", { cls: "chip-more", href: a.url, target: "_blank", rel: "noopener noreferrer nofollow",
+          title: a.label, "aria-label": t + " evidence " + (k + 2) + ": " + a.label, text: String(k + 2) }));
+      });
+      return el("span", { cls: "chip-grp" }, kids);
     }));
   }
   function block(b) {
@@ -79,9 +95,12 @@
       var cls = "doc-tbl cols-" + b.columns.length;
       return el("div", { cls: "doc-tbl-wrap" }, [el("table", { cls: cls }, [
         el("thead", null, [el("tr", null, b.columns.map(function (c) { return el("th", { scope: "col", text: c }); }))]),
-        el("tbody", null, b.rows.map(function (r) {
+        el("tbody", null, b.rows.map(function (r, ri) {
           return el("tr", null, r.map(function (cell, i) {
-            if (b.columns[i] === "Evidence") return el("td", null, [evidenceChips(cell)]);
+            if (b.columns[i] === "Evidence") {
+              var cm = /CVE-\d{4}-\d{4,7}/.exec(r[0] || "");
+              return el("td", null, [evidenceChips(cell, (b.evidenceLinks || [])[ri], cm ? cm[0] : null)]);
+            }
             return i === 0 ? el("th", { scope: "row" }, rich(cell, true)) : el("td", null, rich(cell, true));
           }));
         }))

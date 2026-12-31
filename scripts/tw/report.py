@@ -1441,12 +1441,81 @@ def _evidence_tags(it: Item, row: dict) -> str:
     return " · ".join(tags) or "None established"
 
 
+def _url(u: Any) -> str | None:
+    return u if isinstance(u, str) and u.startswith("https://") and len(u) <= 2000 and not any(
+        c in u for c in ' "<>\\\n\r\t') else None
+
+
+def _attack_url(tid: Any) -> str | None:
+    m = re.fullmatch(r"T(\d{4})(?:\.(\d{3}))?", str(tid or ""))
+    return f"https://attack.mitre.org/techniques/T{m[1]}/" + (f"{m[2]}/" if m[2] else "") if m else None
+
+
+def _evidence_links(it: Item, row: dict, rec: dict | None = None) -> dict[str, list[dict]]:
+    """Where each evidence chip's artifact can be read: {chip text: [{"label", "url"}]} (https only, at most 5
+    per chip). The brief page links each chip to its first artifact and numbers the rest; a chip with no
+    public artifact links to the AEGIS validation page for the CVE, which lists everything AEGIS holds."""
+    def links(pairs):
+        out, seen = [], set()
+        for label, u in pairs:
+            u = _url(u)
+            if u and u not in seen:
+                seen.add(u)
+                out.append({"label": str(label)[:120], "url": u})
+        return out[:5]
+
+    kev_url = f"{KEV_PAGE}?search_api_fulltext={it.cve}"
+    nvd_url = f"https://nvd.nist.gov/vuln/detail/{it.cve}"
+    ex_src = sorted(it.exploit_sources, key=lambda x: str(x.get("date") or ""))
+    rec = rec or {}
+    p = it.pocs or {}
+    poc = ([(f"Metasploit: {m.get('name') or m.get('module')}", m.get("url")) for m in p.get("metasploit") or []]
+           + [(f"Exploit-DB {e.get('id')}: {e.get('title')}", e.get("url")) for e in p.get("exploitdb") or []]
+           + [(f"VulnCheck XDB: {x.get('name') or x.get('id') or 'exploit'}", x.get("url"))
+              for x in p.get("vulncheckXdb") or [] if isinstance(x, dict)]
+           + [(f"GitHub: {g.get('repo')}", g.get("url")) for g in p.get("github") or []]
+           + [("NVD exploit reference", u) for u in p.get("nvdTagged") or []]
+           + [("Exploit reference", u) for u in rec.get("exploitRefs") or [] if isinstance(u, str)])
+    def adv_label(a):
+        aid = str(a.get("id") or "")
+        return f"{a.get('publisher') or a.get('vendor') or 'Vendor'} advisory {'' if '://' in aid else aid}".strip()
+    vendor = ([(adv_label(a), a.get("url"))
+               for a in rec.get("vendorAdvisories") or [] if isinstance(a, dict)]
+              + [("Vendor advisory", r.get("url")) for r in it.vendor_refs]
+              + [("Fix reference", r.get("url")) for r in it.fix_refs])
+    p0 = it.p0 or {}
+    out = {
+        "KEV": links([("CISA KEV entry", kev_url)]),
+        "Exploited": links((f"{x.get('source')} ({x.get('date')})", x.get("url")) for x in ex_src),
+        "Zero-day": links([("Project Zero analysis", p0.get("rcaUrl") or p0.get("analysisUrl")),
+                           ("Vendor advisory", p0.get("advisoryUrl")), ("Project Zero tracker", P0_PAGE)]),
+        "ATT&CK": links((f"ATT&CK {t.get('id')} {t.get('name') or ''}".strip(), t.get("url") or _attack_url(t.get("id")))
+                        for t in it.techniques if isinstance(t, dict)),
+        "Vendor fix": links(vendor),
+        "Fix ref": links(vendor) or links([("NVD record", nvd_url)]),
+        "Awaiting CVE record": links(vendor),
+        "Exploit ref": links(poc),
+    }
+    first = ([(f"{x.get('source')} ({x.get('date')})", x.get("url")) for x in ex_src]
+             + ([("CISA KEV entry", kev_url)] if it.kev else []))
+    tags = _evidence_tags(it, row).split(" · ")
+    res = {}
+    for t in tags:
+        if t.startswith("New "):
+            res[t] = links(first)
+        elif t.startswith("PoC "):
+            res[t] = links(poc)
+        elif t in out:
+            res[t] = out[t]
+    return {t: v for t, v in res.items() if v}
+
+
 def _vuln_risk(brief: dict, items: list[Item], top: list[Item], catalog: Catalog) -> list[dict]:
     if not top:
         return ([_p("No newly prioritized vulnerabilities in this reporting window. Previously reported issues are "
                     "followed in section 6."), _p("**Exploitation evidence and KEV status.**")]
                 + _exploitation(brief, top, catalog) + watchlist_blocks(catalog))
-    rows = []
+    rows, ev_links = [], []
     for i in top:
         cat = _category(i)
         path = ("unauthenticated network attack" if i.network_unauth else "network attack" if i.network
@@ -1460,8 +1529,11 @@ def _vuln_risk(brief: dict, items: list[Item], top: list[Item], catalog: Catalog
                      str(i.published or row.get("published") or "Unknown")[:10],
                      f"**{i.priority}.** Potential compromise of {cat[1]} reaching {cat[4]} ({path}); "
                      f"{_evidence_short(i)}."])
-    out = [_table(["Vendor / product", "CVSS", "EPSS pct", "Evidence", "Published", "Priority and business impact"],
-                  rows),
+    for i in top:
+        ev_links.append(_evidence_links(i, catalog.row(i.cve), catalog.record(i.cve)))
+    tbl = _table(["Vendor / product", "CVSS", "EPSS pct", "Evidence", "Published", "Priority and business impact"], rows)
+    tbl["evidenceLinks"] = ev_links   # one {chip text: [{label, url}]} per row; the page makes each chip a link
+    out = [tbl,
            _p("**Risk logic.** Emergency means confirmed exploitation of network-reachable technology. Urgent means "
               "confirmed exploitation, a CVSS 9+ weakness reachable without authentication, or public exploit code "
               "for a CVSS 7+ weakness. Routine covers the rest. A priority indicates urgency of validation and "
