@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
@@ -35,8 +36,13 @@ STORE = Path(os.environ.get("TW_INCIDENTS_STORE") or REPO_ROOT / ".incident-stor
 DATA = REPO_ROOT / "threatwatch" / "data"
 ACCUMULATE = {"news", "directory", "ransomware_live"}   # keep earlier records; feeds only show recent items
 ALL_SOURCES = ["vcdb", "ransomwatch", "ransomware_live", "eurepoc", "csis", "attack", "news", "directory", "imports"]
-RESOLVE_PER_RUN = int(os.environ.get("TW_RESOLVE_PER_RUN", "200"))     # directory listings -> outlet website
-DISCOVER_PER_RUN = int(os.environ.get("TW_DISCOVER_PER_RUN", "300"))   # websites -> feed address
+RESOLVE_PER_RUN = int(os.environ.get("TW_RESOLVE_PER_RUN", "450"))     # directory listings -> outlet website
+RESOLVE_WORKERS = int(os.environ.get("TW_RESOLVE_WORKERS", "3"))       # parallel reads of the directory host
+RESOLVE_DELAY = float(os.environ.get("TW_RESOLVE_DELAY", "0.5"))       # seconds' pause before each listing read
+RESOLVE_BREAKER = int(os.environ.get("TW_RESOLVE_BREAKER", "15"))      # failures in a row that end the step
+WIKIDATA_PER_RUN = int(os.environ.get("TW_WIKIDATA_PER_RUN", "250"))   # outlets looked up on Wikidata (0 = off)
+WIKIDATA_MAX_SECONDS = int(os.environ.get("TW_WIKIDATA_MAX_SECONDS", "600"))  # time cap for those lookups
+DISCOVER_PER_RUN = int(os.environ.get("TW_DISCOVER_PER_RUN", "500"))   # websites -> feed address
 POLL_PER_RUN = int(os.environ.get("TW_POLL_PER_RUN", "700"))           # discovered feeds read per run
 WORKERS = int(os.environ.get("TW_FEED_WORKERS", "24"))
 RL_BACKFILL_FROM = os.environ.get("TW_RL_BACKFILL_FROM", "2025-01")
@@ -291,17 +297,75 @@ def main() -> int:
         def get(url: str, n: int = 2) -> str:
             return fetch_text(url, retries=1, timeout=15, limit_mb=n)
 
-        # 1. directory listing -> website
-        todo = [o for o in outlets if not o[3] and o[4] and o[0] not in sites][:RESOLVE_PER_RUN]
+        # 1. directory listing -> website. Gentle with the directory host: few workers, a pause per request, and
+        # the step stops early when the host keeps refusing (the rest waits for the next run). A failed load is
+        # recorded as an error and retried later; only a page that loads without a website counts as "none".
+        todo = I.resolve_due(outlets, sites, today, RESOLVE_PER_RUN)
 
         def resolve(o):
+            time.sleep(RESOLVE_DELAY)
             try:
-                return o[0], I.listing_website(get(o[4]))
-            except Exception:  # noqa: BLE001
-                return o[0], None
-        with ThreadPoolExecutor(max_workers=min(WORKERS, 8)) as ex:  # be gentle with the directory host
-            for oid, web in ex.map(resolve, todo):
-                sites[oid] = {"website": web, "resolvedAt": stamp}
+                return o[0], I.listing_website(get(o[4])), None
+            except Exception as exc:  # noqa: BLE001
+                return o[0], None, f"{type(exc).__name__}: {exc}"
+        streak = 0
+        with ThreadPoolExecutor(max_workers=RESOLVE_WORKERS) as ex:
+            for start in range(0, len(todo), RESOLVE_WORKERS):
+                for oid, web, err in ex.map(resolve, todo[start:start + RESOLVE_WORKERS]):
+                    I.record_resolve(sites.setdefault(oid, {}), web, err, stamp)
+                    streak = streak + 1 if err else 0
+                if streak >= RESOLVE_BREAKER:
+                    print(f"::warning title=Outlet directory::{streak} listing pages failed in a row; "
+                          f"pausing website lookups until the next run")
+                    break
+        # 1b. outlets still without a website: Wikidata's official website (P856), matched by exact name and country
+        if WIKIDATA_PER_RUN > 0:
+            wd_country = disc.setdefault("wikidataCountries", {})
+            wd_todo = I.wikidata_due(outlets, sites, today, WIKIDATA_PER_RUN)
+            wd_stop = time.monotonic() + WIKIDATA_MAX_SECONDS
+
+            def wd_get(url: str) -> dict:
+                reply = fetch_json(url, retries=2, timeout=20)
+                if not isinstance(reply, dict) or reply.get("error"):   # e.g. maxlag: try again another run
+                    raise SourceError(f"Wikidata: {str((reply or {}).get('error'))[:100]}")
+                return reply
+
+            def wd_lookup(o):
+                ids: list[str] = []
+                for lang in I.wikidata_langs(o[7] if len(o) > 7 else None):
+                    for name in I.wikidata_names(o[1]):
+                        ids = I.wikidata_matches(wd_get(I.wikidata_search_url(name, lang)), name)
+                        if ids:
+                            break
+                    if ids:
+                        break
+                if not ids:
+                    return None
+                ents = wd_get(I.wikidata_entities_url(ids[:7]))
+                missing = sorted(I.wikidata_country_ids(ents) - set(wd_country))
+                if missing:
+                    wd_country.update(I.wikidata_iso2(wd_get(I.wikidata_entities_url(missing[:50]))))
+                    for q in missing:
+                        wd_country.setdefault(q, "")
+                return I.wikidata_pick_website(ents, o[2], {k: v for k, v in wd_country.items() if v})
+            wd_found = wd_err = 0
+            for o in wd_todo:            # one at a time: Wikidata asks bots not to send parallel requests
+                if time.monotonic() > wd_stop:
+                    break
+                try:
+                    hit = wd_lookup(o)
+                except Exception as exc:  # noqa: BLE001
+                    wd_err += 1
+                    if wd_err >= 10:
+                        print(f"::warning title=Wikidata lookups::stopped after 10 errors ({str(exc)[:120]})")
+                        break
+                    continue
+                e = sites.setdefault(o[0], {})
+                e["wikidataAt"] = today.isoformat()
+                if hit:
+                    e.update({"website": hit[1], "websiteSource": "wikidata", "wikidataId": hit[0]})
+                    wd_found += 1
+            directory_stats["wikidataThisRun"] = {"asked": len(wd_todo), "found": wd_found, "errors": wd_err}
         # 2. website -> feed
         def website(o):
             return o[3] or (sites.get(o[0]) or {}).get("website")
@@ -367,6 +431,11 @@ def main() -> int:
         _write_if_changed(STORE / "feeds-discovered.json", disc, ignore=())
         directory_stats.update({
             "outlets": len(outlets), "withWebsite": sum(1 for o in outlets if website(o)),
+            "websiteFromWikidata": sum(1 for e in sites.values() if e.get("websiteSource") == "wikidata"),
+            "listingNotTried": sum(1 for o in outlets if not o[3] and o[4] and o[0] not in sites),
+            "listingFailing": sum(1 for o in outlets if not o[3] and o[4] and o[0] in sites
+                                  and not sites[o[0]].get("website") and not sites[o[0]].get("noListedSite")),
+            "listingNoWebsite": sum(1 for e in sites.values() if e.get("noListedSite") and not e.get("website")),
             "checked": sum(1 for e in sites.values() if "feed" in e),
             "feedsFound": sum(1 for e in sites.values() if e.get("feed")),
             "polledThisRun": len(known), "eventsThisRun": len(out)})
