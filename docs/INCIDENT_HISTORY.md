@@ -43,14 +43,20 @@ checks that no restricted text or link reaches a public file.
 | `directory` | Feeds of the 9,497 outlets in `outlets.json` (Worldwide News Outlet Directory) | see below | full |
 | `import:<file>` | Files in the store's `imports/`, e.g. `import:cedb`, the UMD Cyber Events Database export (docs/INCIDENT_IMPORTS.md) | CSV / JSON | aggregate |
 
-**Outlet directory feeds.** Each run (1) resolves up to `TW_RESOLVE_PER_RUN` (200) outlet websites from their
-directory listing pages, (2) looks for a feed on up to `TW_DISCOVER_PER_RUN` (300) websites (`<link rel=alternate>`,
+**Outlet directory feeds.** Each run (1) resolves up to `TW_RESOLVE_PER_RUN` (450) outlet websites from their
+directory listing pages, gently (`TW_RESOLVE_WORKERS` 3 at a time, `TW_RESOLVE_DELAY` 0.5 s apart, stopping after
+`TW_RESOLVE_BREAKER` 15 failures in a row). A page that fails to load is retried after 3 days, up to 4 tries; a page
+that loads without a website is not. (1b) Outlets still without a website (no website on the listing, 2+ failed
+loads, or no listing) are looked up on Wikidata, up to `TW_WIKIDATA_PER_RUN` (250, 0 = off) in at most
+`TW_WIKIDATA_MAX_SECONDS` (600): an item whose label or alias equals the outlet name and that names the outlet's
+country gives its official website (P856); ambiguous matches are dropped, and misses are asked again after 90 days.
+(2) looks for a feed on up to `TW_DISCOVER_PER_RUN` (500) websites (`<link rel=alternate>`,
 then common paths), and (3) reads the `TW_POLL_PER_RUN` (700) least recently read feeds. These are general news
 outlets, so an item must name a cyber event outright (multilingual filter `CYBER_STRICT`: cyberattack, ransomware,
 data breach, DDoS, CVE … in English, Spanish, French, German, Italian, Portuguese, Turkish, Indonesian, Russian,
 Ukrainian, Chinese, Japanese, Korean and Arabic) before the usual event classification. A feed that fails five
-times is rediscovered after 60 days. Progress (outlets with a website, feeds found, polled) is in `index.json →
-directory`. All 9,497 outlets are covered after roughly six weeks of daily runs; polling then cycles through every
+times is rediscovered after 60 days. Progress (outlets with a website, websites from Wikidata, listings not tried,
+failing or without a website, feeds found, polled) is in `index.json → directory`. Polling cycles through every
 known feed about every two weeks.
 
 News and directory items stay `reported` leads (`news-latest.json` in the store). Nothing is promoted into the

@@ -263,6 +263,70 @@ class Directory(unittest.TestCase):
         self.assertTrue(I.CYBER_STRICT.search("Hackers stole data after a ransomware attack"))
         self.assertFalse(I.CYBER_STRICT.search("Local team wins the derby"))
 
+    def test_website_lookup_retries_failed_loads_only(self):
+        L = "https://worldnm.com/media/{}/"
+        outlets = [["new", "New", "DZ", None, L.format("new")],
+                   ["legacy", "Legacy", "DZ", None, L.format("legacy")],     # old entry: no website, no error kept
+                   ["recent", "Recent", "DZ", None, L.format("recent")],
+                   ["none", "None", "DZ", None, L.format("none")],
+                   ["maxed", "Maxed", "DZ", None, L.format("maxed")],
+                   ["found", "Found", "DZ", None, L.format("found")],
+                   ["own", "Own", "DZ", "https://own.example", L.format("own")]]
+        sites = {"legacy": {"website": None, "resolvedAt": "2026-12-01T00:00:00Z"},
+                 "recent": {"website": None, "resolvedAt": "2026-12-30T00:00:00Z", "resolveTries": 1,
+                            "resolveError": "HTTP 429"},
+                 "none": {"website": None, "resolvedAt": "2026-12-01T00:00:00Z", "noListedSite": True},
+                 "maxed": {"website": None, "resolvedAt": "2026-12-01T00:00:00Z", "resolveTries": 4},
+                 "found": {"website": "https://found.example", "resolvedAt": "2026-12-01T00:00:00Z"}}
+        due = [o[0] for o in I.resolve_due(outlets, sites, date(2026, 12, 31), 10)]
+        self.assertEqual(due, ["new", "legacy"])
+        self.assertEqual(len(I.resolve_due(outlets, sites, date(2026, 12, 31), 1)), 1)
+
+        e = I.record_resolve({}, None, "SourceError: HTTP Error 429: Too Many Requests", "s1")
+        self.assertEqual((e["resolveTries"], e["website"], "noListedSite" in e), (1, None, False))
+        e = I.record_resolve(sites["legacy"], None, "boom", "s2")
+        self.assertEqual(e["resolveTries"], 2)                    # the legacy attempt counts as the first
+        e = I.record_resolve(e, "https://paper.example", None, "s3")
+        self.assertEqual((e["website"], e["websiteSource"], "resolveError" in e), ("https://paper.example",
+                                                                                  "listing", False))
+        e = I.record_resolve(e, None, "timeout", "s4")            # a later failure keeps the website
+        self.assertEqual(e["website"], "https://paper.example")
+        self.assertTrue(I.record_resolve({}, None, None, "s5")["noListedSite"])
+
+        wd = [o[0] for o in I.wikidata_due(outlets + [["nolist", "No list", "DZ", None, None]], sites,
+                                           date(2026, 12, 31), 10)]
+        self.assertEqual(sorted(wd), ["maxed", "nolist", "none"])
+        sites["none"]["wikidataAt"] = "2026-12-20"
+        self.assertNotIn("none", [o[0] for o in I.wikidata_due(outlets, sites, date(2026, 12, 31), 10)])
+
+    def test_wikidata_website_match(self):
+        self.assertEqual(I.wikidata_names("TSA — Tout sur l'Algérie (Algeria)"),
+                         ["TSA — Tout sur l'Algérie (Algeria)", "TSA — Tout sur l'Algérie", "TSA"])
+        self.assertEqual(I.wikidata_langs("Bengali, English"), ["bn", "en"])
+        self.assertEqual(I.wikidata_langs(None), ["en"])
+        self.assertIn("wbsearchentities", I.wikidata_search_url("El Watan", "fr"))
+        search = {"search": [
+            {"id": "Q1", "label": "El Watan", "match": {"type": "label", "text": "El Watan"}},
+            {"id": "Q2", "label": "El Watan Sport", "match": {"type": "label", "text": "El Watan Sport"}},
+            {"id": "Q3", "label": "Some paper", "aliases": ["El-Watan"], "match": {"type": "alias", "text": "x"}}]}
+        self.assertEqual(I.wikidata_matches(search, "el watan"), ["Q1", "Q3"])
+        self.assertEqual(I.wikidata_matches({"error": {"code": "maxlag"}}, "El Watan"), [])
+
+        def item(site, country):
+            return {"claims": {"P856": [{"mainsnak": {"datavalue": {"value": site}}}],
+                               "P17": [{"mainsnak": {"datavalue": {"value": {"id": country}}}}]}}
+        ents = {"entities": {"Q1": item("https://www.elwatan-dz.com/fr", "Q262"),
+                             "Q3": item("https://elwatan.example.fr", "Q142")}}
+        self.assertEqual(I.wikidata_country_ids(ents), {"Q262", "Q142"})
+        iso = I.wikidata_iso2({"entities": {"Q262": {"claims": {"P297": [{"mainsnak": {"datavalue": {"value": "DZ"}}}]}},
+                                            "Q142": {"claims": {"P297": [{"mainsnak": {"datavalue": {"value": "fr"}}}]}}}})
+        self.assertEqual(iso, {"Q262": "DZ", "Q142": "FR"})
+        self.assertEqual(I.wikidata_pick_website(ents, "DZ", iso), ("Q1", "https://www.elwatan-dz.com"))
+        self.assertIsNone(I.wikidata_pick_website(ents, "MA", iso))          # wrong country
+        self.assertIsNone(I.wikidata_pick_website(ents, None, iso))          # two candidates, no country: ambiguous
+        social = {"entities": {"Q9": item("https://www.facebook.com/elwatan", "Q262")}}
+        self.assertIsNone(I.wikidata_pick_website(social, "DZ", iso))
+
 
 if __name__ == "__main__":
     unittest.main()

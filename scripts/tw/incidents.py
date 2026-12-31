@@ -1176,6 +1176,173 @@ def listing_website(page_html: str) -> str | None:
     return None
 
 
+# ------------------------------------------------------------------ outlet website lookup state
+# sites[outlet id] in feeds-discovered.json keeps, besides the feed fields:
+#   website, websiteSource ("listing" | "wikidata"), resolvedAt, resolveTries, resolveError (last fetch error),
+#   noListedSite (the listing page loaded but names no website), wikidataAt, wikidataId.
+# A listing page that failed to load is retried; one that loaded without a website is not (Wikidata is tried).
+RESOLVE_MAX_TRIES = 4
+RESOLVE_RETRY_DAYS = 3
+WIKIDATA_RETRY_DAYS = 90
+
+
+def resolve_due(outlets: list, sites: dict, today: date, limit: int) -> list:
+    """Outlets whose directory listing should be read this run: never tried first, then failed loads whose retry
+    wait has passed (oldest first). Legacy entries with no website and no error recorded count as one failed load."""
+    retry_before = (today - timedelta(days=RESOLVE_RETRY_DAYS)).isoformat()
+    new, retry = [], []
+    for o in outlets:
+        if o[3] or not o[4]:
+            continue
+        e = sites.get(o[0])
+        if e is None:
+            new.append(o)
+        elif (not e.get("website") and not e.get("noListedSite")
+              and int(e.get("resolveTries", 1)) < RESOLVE_MAX_TRIES and (e.get("resolvedAt") or "") < retry_before):
+            retry.append(o)
+    retry.sort(key=lambda o: sites[o[0]].get("resolvedAt") or "")
+    return (new + retry)[:limit]
+
+
+def record_resolve(entry: dict, website: str | None, error: str | None, stamp: str) -> dict:
+    """Store the result of one listing-page read. A failed load never erases a website found earlier."""
+    tries = int(entry.get("resolveTries", 1 if "resolvedAt" in entry else 0)) + 1
+    entry["resolvedAt"] = stamp
+    entry["resolveTries"] = tries
+    if error:
+        entry["resolveError"] = error[:80]
+        entry.setdefault("website", None)
+        return entry
+    entry.pop("resolveError", None)
+    entry["website"] = website
+    if website:
+        entry["websiteSource"] = "listing"
+        entry.pop("noListedSite", None)
+    else:
+        entry["noListedSite"] = True
+    return entry
+
+
+def wikidata_due(outlets: list, sites: dict, today: date, limit: int) -> list:
+    """Outlets still without a website whose listing names none, keeps failing (2+ tries) or is missing,
+    and that Wikidata has not been asked about in the last WIKIDATA_RETRY_DAYS days."""
+    before = (today - timedelta(days=WIKIDATA_RETRY_DAYS)).isoformat()
+    out = []
+    for o in outlets:
+        if o[3]:
+            continue
+        e = sites.get(o[0]) or {}
+        if e.get("website") or (e.get("wikidataAt") or "") >= before:
+            continue
+        if not o[4] or e.get("noListedSite") or int(e.get("resolveTries", 1 if e else 0)) >= 2:
+            out.append(o)
+    out.sort(key=lambda o: (sites.get(o[0]) or {}).get("wikidataAt") or "")
+    return out[:limit]
+
+
+_WD_LANG = {"english": "en", "spanish": "es", "french": "fr", "arabic": "ar", "bengali": "bn",
+            "portuguese": "pt", "german": "de", "finnish": "fi", "albanian": "sq", "catalan": "ca",
+            "italian": "it", "dutch": "nl", "russian": "ru", "turkish": "tr", "swedish": "sv", "polish": "pl"}
+
+
+def _norm_name(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c)).casefold()
+    s = re.sub(r"^the\s+", "", s.strip())
+    return re.sub(r"[^\w]+", "", s)
+
+
+def wikidata_names(name: str) -> list[str]:
+    """Search forms of a directory name: as given, without a trailing "(...)", and the part before a dash
+    ("TSA — Tout sur l'Algérie (Algeria)" -> also "TSA — Tout sur l'Algérie", "TSA")."""
+    out = [name.strip()]
+    bare = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    out.append(bare)
+    out.append(re.split(r"\s+[—–-]\s+", bare)[0].strip())
+    return [n for n in dict.fromkeys(out) if len(_norm_name(n)) >= 2]
+
+
+def wikidata_langs(language: str | None) -> list[str]:
+    first = (language or "").split(",")[0].strip().lower()
+    return list(dict.fromkeys([_WD_LANG.get(first, "en"), "en"]))
+
+
+def wikidata_search_url(name: str, lang: str) -> str:
+    from urllib.parse import urlencode
+    return "https://www.wikidata.org/w/api.php?" + urlencode(
+        {"action": "wbsearchentities", "search": name, "language": lang, "uselang": lang, "type": "item",
+         "limit": 7, "format": "json", "maxlag": 5})
+
+
+def wikidata_entities_url(ids: list[str], props: str = "claims") -> str:
+    from urllib.parse import urlencode
+    return "https://www.wikidata.org/w/api.php?" + urlencode(
+        {"action": "wbgetentities", "ids": "|".join(ids), "props": props, "format": "json", "maxlag": 5})
+
+
+def wikidata_matches(search_json: dict, name: str) -> list[str]:
+    """Item ids from a wbsearchentities reply whose label or alias equals `name` (ignoring case, accents,
+    punctuation and a leading "the"). Prefix or description matches are not accepted."""
+    want = _norm_name(name)
+    out = []
+    for r in (search_json or {}).get("search", []) or []:
+        texts = [r.get("label"), (r.get("match") or {}).get("text"), *(r.get("aliases") or [])]
+        if r.get("id") and any(t and _norm_name(t) == want for t in texts):
+            out.append(r["id"])
+    return out
+
+
+def _claim_values(entity: dict, prop: str) -> list:
+    out = []
+    for c in (entity.get("claims") or {}).get(prop, []) or []:
+        if (c.get("rank") or "normal") == "deprecated":
+            continue
+        v = ((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+        if isinstance(v, dict) and v.get("id"):
+            v = v["id"]
+        if v:
+            out.append(v)
+    return out
+
+
+def wikidata_country_ids(entities_json: dict) -> set[str]:
+    """Country item ids (P17 country, P495 country of origin) named by the items of a wbgetentities reply."""
+    return {q for e in ((entities_json or {}).get("entities") or {}).values()
+            for p in ("P17", "P495") for q in _claim_values(e, p)}
+
+
+def wikidata_iso2(countries_json: dict) -> dict[str, str]:
+    """Country item id -> ISO 3166-1 alpha-2 code (P297) from a wbgetentities reply."""
+    out = {}
+    for qid, e in ((countries_json or {}).get("entities") or {}).items():
+        codes = _claim_values(e, "P297")
+        if codes:
+            out[qid] = str(codes[0]).upper()
+    return out
+
+
+def wikidata_pick_website(entities_json: dict, iso2: str | None, country_iso: dict[str, str]) -> tuple | None:
+    """(item id, https origin) of the outlet's official website (P856) among the matched items, or None.
+    With a known outlet country the item must name that country; without one, exactly one item may qualify.
+    Several qualifying items with different websites are ambiguous and give None."""
+    from urllib.parse import urlparse
+    hits = []
+    for qid, e in ((entities_json or {}).get("entities") or {}).items():
+        sites = [s for s in _claim_values(e, "P856") if isinstance(s, str)]
+        hosts = [urlparse(s).netloc.lower() for s in sites if s.startswith(("http://", "https://"))]
+        hosts = [h for h in hosts if h and "." in h and not _SOCIAL.search(h)]
+        if not hosts:
+            continue
+        isos = {country_iso.get(q) for p in ("P17", "P495") for q in _claim_values(e, p)} - {None}
+        if iso2 and iso2.upper() not in isos:
+            continue
+        hits.append((qid, f"https://{hosts[0]}"))
+    if not hits or (not iso2 and len(hits) > 1) or len({h for _, h in hits}) > 1:
+        return None
+    return sorted(hits)[0]
+
+
 def looks_like_feed(text: str) -> bool:
     head = (text or "")[:2000].lower()
     return "<rss" in head or "<feed" in head or "<rdf:rdf" in head
