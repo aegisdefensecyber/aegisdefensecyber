@@ -150,6 +150,16 @@
     return parts.length ? el("span", { cls: "sm", text: parts.join(" · ") }) : null;
   }
 
+  // "Update to GI-..." / "Updated by GI-..." under the title, so readers can follow an event's developments.
+  function updateNote(r) {
+    var rel = r.related_records || [];
+    var up = rel.filter(function (x) { return x.relationship === "update_of"; })[0];
+    var later = rel.filter(function (x) { return x.relationship === "updated_by"; });
+    if (up) return el("span", { cls: "sm", text: "Update to " + up.id + (up.title ? ": " + up.title : "") });
+    if (later.length) return el("span", { cls: "sm", text: "Later development: " + later[later.length - 1].id });
+    return null;
+  }
+
   function renderMatrix(rows, total) {
     var tb = $("gi-rows");
     tb.textContent = "";
@@ -163,7 +173,7 @@
       tb.appendChild(el("tr", { cls: r.priority === "CRITICAL" ? "row-crit" : r.priority === "HIGH" ? "row-high" : "" }, [
         el("th", { scope: "row", cls: "gid" }, [r.demo ? el("span", { cls: "demo-tag", text: "Demo" }) : null, r.demo ? el("br") : null, r.id]),
         el("td", { "data-label": "Region" }, [r.regions.join(", "), el("span", { cls: "sm", text: r.countries.join(", ") })]),
-        el("td", { "data-label": "Threat" }, [el("span", { cls: "ttl", text: r.title }), coverage(r)]),
+        el("td", { "data-label": "Threat" }, [el("span", { cls: "ttl", text: r.title }), updateNote(r), coverage(r)]),
         el("td", { "data-label": "Category / priority" }, [r.primary_category, el("br"), pri(r.priority)]),
         el("td", { "data-label": "Evidence" }, [evi(r.evidence_status)]),
         el("td", { "data-label": "Dates" }, ["Event " + fmt(r.event_date), el("span", { cls: "sm", text: "Verified " + fmt(r.last_verified) })]),
