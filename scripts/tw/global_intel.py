@@ -44,6 +44,10 @@ PUBLIC_STATUSES = {"published", "updated", "archived"}
 SOURCE_TYPES = ["primary", "official", "international_org", "news", "research", "humanitarian", "advisory"]
 HISTORY_TYPES = ["published", "substantive", "evidence_status", "priority", "trend", "correction", "resolved"]
 RECORD_TYPES = ["event", "signal"]
+# Links between records. "update_of": this record reports a new development of an earlier event (it must then
+# carry `background`). "updated_by" is the reverse link; the build adds it to the earlier record automatically.
+RELATIONSHIPS = ["update_of", "updated_by", "related"]
+MAX_RELATED = 12
 ID_RE = re.compile(r"^GI-(?:DEMO-)?\d{4}-\d{3,4}$")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$")
 MAX_TEXT = 4000
@@ -201,6 +205,31 @@ def _history(v: Any, rid: str) -> list[dict]:
     return out
 
 
+def _related(v: Any, rid: str) -> list[dict]:
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        raise RecordError(f"{rid}: related_records must be a list")
+    if len(v) > MAX_RELATED:
+        raise RecordError(f"{rid}: related_records lists more than {MAX_RELATED} records")
+    out, seen = [], set()
+    for i, x in enumerate(v):
+        if not isinstance(x, dict):
+            raise RecordError(f"{rid}: related_records[{i}] must be an object")
+        oid = x.get("id")
+        if not isinstance(oid, str) or not ID_RE.match(oid):
+            raise RecordError(f"{rid}: related_records[{i}].id must be a GI record id, got {oid!r}")
+        if oid == rid:
+            raise RecordError(f"{rid}: a record cannot be related to itself")
+        if oid in seen:
+            raise RecordError(f"{rid}: related_records lists {oid} more than once")
+        seen.add(oid)
+        out.append({"id": oid,
+                    "relationship": _enum(x.get("relationship"), RELATIONSHIPS, f"related_records[{i}].relationship", rid),
+                    "note": _text(x.get("note"), f"related_records[{i}].note", rid, required=False, max_len=300)})
+    return out
+
+
 def validate_record(raw: Any) -> dict:
     if not isinstance(raw, dict):
         raise RecordError("record must be a JSON object")
@@ -239,6 +268,9 @@ def validate_record(raw: Any) -> dict:
         # Optional: what people on the ground report, and what the event means for neighbouring countries.
         "ground_realities": _claims(raw.get("ground_realities"), "ground_realities", rid, len(sources)),
         "regional_consequences": _claims(raw.get("regional_consequences"), "regional_consequences", rid, len(sources)),
+        # Optional: what led up to this event, for readers arriving at an update (required with update_of).
+        "background": _text(raw.get("background"), "background", rid, required=False, max_len=3000),
+        "related_records": _related(raw.get("related_records"), rid),
         "impact_assessment": _text(raw.get("impact_assessment"), "impact_assessment", rid),
         "priority_rationale": _text(raw.get("priority_rationale"), "priority_rationale", rid),
         "unknowns": _texts(raw.get("unknowns"), "unknowns", rid),
@@ -263,6 +295,8 @@ def validate_record(raw: Any) -> dict:
         rec["threatwatch_cves"].append(c)
 
     # ---- editorial integrity
+    if any(x["relationship"] == "update_of" for x in rec["related_records"]) and not rec["background"]:
+        raise RecordError(f"{rid}: a record that updates an earlier event (update_of) needs a background section")
     if rec["evidence_status"] == "Confirmed":
         if not rec["confirmed_facts"]:
             raise RecordError(f"{rid}: Confirmed evidence status needs at least one confirmed fact")
@@ -357,6 +391,27 @@ def _public(rec: dict) -> dict:
     return out
 
 
+def _link_related(items: list[dict]) -> None:
+    """Keep only links to records that are public, and make every update link two-way, so an earlier event
+    always points readers to its later developments (and an update back to the event it continues)."""
+    by_id = {r["id"]: r for r in items}
+    reverse = {"update_of": "updated_by", "updated_by": "update_of", "related": "related"}
+    for r in items:
+        r["related_records"] = [dict(x) for x in (r.get("related_records") or []) if x.get("id") in by_id]
+        r.setdefault("background", "")
+    for r in items:
+        for x in list(r["related_records"]):
+            other = by_id[x["id"]]
+            if not any(y["id"] == r["id"] for y in other["related_records"]):
+                other["related_records"].append({"id": r["id"], "relationship": reverse[x["relationship"]], "note": ""})
+    for r in items:
+        for x in r["related_records"]:
+            o = by_id[x["id"]]
+            x["title"] = o["title"]
+            x["event_date"] = o.get("event_date")
+        r["related_records"].sort(key=lambda x: (x.get("event_date") or "", x["id"]))
+
+
 def _sort_key(r: dict):
     return (PRIORITY_ORDER[r["priority"]], [-ord(c) for c in r["last_substantive_update"]], r["id"])
 
@@ -430,6 +485,8 @@ def executive_summary(events: list[dict], signals: list[dict], now: datetime) ->
 
 
 SOURCE_ROLES = ["reporting", "perspective"]
+# core: checked on every source scan. discovered: outlets the scan found cited and added; checked in rotation.
+SOURCE_TIERS = ["core", "discovered"]
 
 
 def _norm_url(u: str) -> str:
@@ -475,6 +532,13 @@ def load_source_registry(root: Path) -> tuple[list[dict], list[str]]:
         if not isinstance(match, list) or not match or not all(_https(m) for m in match):
             errs.append(f"{tag}: match must list https URL prefixes")
             match = []
+        if s.get("tier", "core") not in SOURCE_TIERS:
+            errs.append(f"{tag}: tier must be one of {SOURCE_TIERS}")
+        if s.get("last_checked") is not None:
+            try:
+                _ts(s["last_checked"], "last_checked", tag)
+            except RecordError as exc:
+                errs.append(str(exc))
         out.append({"id": sid, "role": s.get("role"), "match": [_norm_url(m) for m in match]})
     if not out and not errs:
         errs.append("sources.json: no sources listed")
@@ -575,6 +639,7 @@ def build(root: Path, now: datetime | None = None, write: bool = True,
             quar.append({"id": rid, "file": f"{rid}.json", "kept_last_good": True,
                          "errors": ["a published record was removed; set publication_status to archived instead"]})
         items.append(old)
+    _link_related(items)
     demo = {bool(r.get("demo")) for r in items}
     if len(demo) > 1:
         errs.append("demonstration records cannot be published alongside live records; archive or delete the demo "

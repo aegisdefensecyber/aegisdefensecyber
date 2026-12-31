@@ -228,6 +228,41 @@ class BuildRules(unittest.TestCase):
                 G.validate_record(base(**{field: [{"text": "Seen.", "sources": [0]}]}))
             self.assertEqual(G.validate_record(base())[field], [])   # optional: older records stay valid
 
+    def test_update_links_need_background_and_are_two_way(self):
+        upd = [{"id": "GI-2026-0001", "relationship": "update_of", "note": "Ceasefire talks resumed."}]
+        with self.assertRaisesRegex(G.RecordError, "needs a background section"):
+            G.validate_record(base(id="GI-2026-0002", related_records=upd))
+        with self.assertRaisesRegex(G.RecordError, "related to itself"):
+            G.validate_record(base(related_records=[{"id": "GI-2026-0001", "relationship": "related"}]))
+        with self.assertRaisesRegex(G.RecordError, "relationship"):
+            G.validate_record(base(id="GI-2026-0002", background="B.",
+                                   related_records=[{"id": "GI-2026-0001", "relationship": "parent"}]))
+        self.put(base(title="Original event"))
+        self.put(base(id="GI-2026-0002", title="New development", background="What happened before.",
+                      related_records=upd + [{"id": "GI-2026-0099", "relationship": "related"}]))
+        out, errs = G.build(self.root, NOW, write=False, strict=True)
+        self.assertEqual(errs, [])
+        recs = {r["id"]: r for r in out["active-threats.json"]["records"]}
+        new, old = recs["GI-2026-0002"], recs["GI-2026-0001"]
+        # a link to a record that is not public is dropped, not fatal
+        self.assertEqual([(x["id"], x["relationship"], x["title"]) for x in new["related_records"]],
+                         [("GI-2026-0001", "update_of", "Original event")])
+        self.assertEqual(new["background"], "What happened before.")
+        # the earlier record points forward to the update without being edited
+        self.assertEqual([(x["id"], x["relationship"]) for x in old["related_records"]], [("GI-2026-0002", "updated_by")])
+        self.assertEqual(old["background"], "")
+
+    def test_registry_tiers(self):
+        self.put(base())
+        self.put_registry([self.reg(role="reporting", tier="discovered", last_checked="2026-11-22T10:00:00Z"),
+                           self.reg(id="core-site", role="reporting")])
+        _, errs = G.build(self.root, NOW, write=False)
+        self.assertEqual(errs, [])
+        self.put_registry([self.reg(role="reporting", tier="maybe", last_checked="yesterday")])
+        _, errs = G.build(self.root, NOW, write=False)
+        self.assertTrue(any("tier must be" in e for e in errs), errs)
+        self.assertTrue(any("last_checked" in e for e in errs), errs)
+
     def test_registry_is_validated(self):
         self.put_registry([self.reg(role="opinion", url="http://x.example/")])
         self.put(base())

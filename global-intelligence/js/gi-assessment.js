@@ -6,6 +6,7 @@
   var HIST_LABEL = { published: "Published", substantive: "Substantive update", evidence_status: "Evidence status change",
     priority: "Priority change", trend: "Trend change", correction: "Correction", resolved: "Resolved" };
   var ID_RE = /^GI-(?:DEMO-)?\d{4}-\d{3,4}$/;
+  var REL_LABEL = { update_of: "Earlier event this update continues", updated_by: "Later development", related: "Related event" };
   var box = document.getElementById("gi-asm");
 
   function el(tag, attrs, kids) {
@@ -70,6 +71,23 @@
     box.appendChild(el("h1", { cls: "doc-title", text: r.title }));
     box.appendChild(el("p", { cls: "doc-meta" }, [el("strong", { text: r.location || r.countries.join(", ") }), " | " + r.regions.join(", ") + " | Last verified " + fmt(r.last_verified, true) + "."]));
     box.appendChild(el("p", { cls: "doc-meta", text: reviewText(r) }));
+    var rel = (r.related_records || []).filter(function (x) { return ID_RE.test(x.id); });
+    var earlier = rel.filter(function (x) { return x.relationship === "update_of"; });
+    var later = rel.filter(function (x) { return x.relationship === "updated_by"; });
+    function link(x) { return el("a", { href: "assessment.html?id=" + encodeURIComponent(x.id), text: (x.title || x.id) + " (" + x.id + ")" }); }
+    function joinLinks(xs) {
+      var out = [];
+      xs.forEach(function (x, i) { if (i) out.push(", "); out.push(link(x)); });
+      return out;
+    }
+    if (earlier.length) {
+      box.appendChild(el("div", { cls: "gi-block aegis" }, [el("span", { cls: "lbl", text: "Update to an earlier event" }),
+        el("p", null, ["This assessment reports a new development. Background is in section 2; the earlier assessment: "].concat(joinLinks(earlier)).concat(["."]))]));
+    }
+    if (later.length) {
+      box.appendChild(el("div", { cls: "gi-block aegis" }, [el("span", { cls: "lbl", text: "There are later developments" }),
+        el("p", null, ["Read the newer assessment" + (later.length > 1 ? "s" : "") + ": "].concat(joinLinks(later.slice().reverse())).concat(["."]))]));
+    }
 
     var ident = [
       ["Threat ID", r.id], ["Location", r.location || "—"], ["Countries", r.countries.join(", ")],
@@ -93,6 +111,18 @@
     var n = 0;
     function h(t) { n += 1; return n + ". " + t; }
     box.appendChild(section(h("Executive Summary"), [el("p", { text: r.summary })]));
+    if (r.background || rel.length) {
+      var bg = [];
+      if (r.background) bg.push(el("div", { cls: "gi-block aegis" }, [el("span", { cls: "lbl", text: "Background (AEGIS summary of earlier reporting)" }), el("p", { text: r.background })]));
+      if (rel.length) {
+        bg.push(el("p", null, [el("strong", { text: "Linked assessments" })]));
+        bg.push(el("ul", { cls: "gi-list" }, rel.map(function (x) {
+          return el("li", null, [(REL_LABEL[x.relationship] || "Related event") + (x.event_date ? " (" + fmt(x.event_date) + ")" : "") + ": ", link(x),
+            x.note ? el("span", { cls: "m", text: " — " + x.note }) : null]);
+        })));
+      }
+      box.appendChild(section(h("Background and Linked Events"), bg));
+    }
     if (r.record_type === "signal") {
       box.appendChild(section(h("Observed Action and Interpretation"), [
         el("div", { cls: "gi-block fact" }, [el("span", { cls: "lbl", text: "Observed action" }), el("p", { text: r.observed_action })]),
