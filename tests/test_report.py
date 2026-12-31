@@ -117,6 +117,17 @@ class ReportTests(unittest.TestCase):
         self.assertIn("ATT&CK", gw[3])
         self.assertEqual(gw[4], "2026-11-01")
         self.assertIn("PoC ×3", json.dumps(lead, ensure_ascii=False))
+        # every evidence chip carries the https artifacts behind it, one map per row
+        self.assertEqual(len(lead["evidenceLinks"]), len(lead["rows"]))
+        gl = lead["evidenceLinks"][lead["rows"].index(gw)]
+        self.assertEqual(gl["KEV"][0]["url"],
+                         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2099-0001")
+        self.assertTrue(gl["ATT&CK"][0]["url"].startswith("https://attack.mitre.org/"))
+        for row, links in zip(lead["rows"], lead["evidenceLinks"]):
+            self.assertTrue(set(links) <= set(row[3].split(" · ")), (row[3], list(links)))
+            for arts in links.values():
+                self.assertTrue(1 <= len(arts) <= 5)
+                self.assertTrue(all(a["url"].startswith("https://") and a["label"] for a in arts))
         s2 = self.text(rep, "landscape")
         self.assertIn("Possible ExampleCorp Gateway", s2)
         self.assertNotIn("Healthcare", s2)          # no evidence for the sector, so no boilerplate row
