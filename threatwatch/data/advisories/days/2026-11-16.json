@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-16",
-  "count": 3067,
+  "count": 3069,
   "items": [
     {
       "id": "CERTFR-2026-AVI-1540",
@@ -5344,6 +5344,78 @@
       ],
       "lang": "en",
       "seen": "2026-12-16"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-99289",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix app-instance non-durable supersede session UAF ksmbd_close_fd_app_instance_id() supersedes a prior open that has the same AppInstanceId. It …",
+      "url": "https://ubuntu.com/security/notices/USN-9765-1",
+      "released": "2026-11-16T10:17:00Z",
+      "updated": "2026-12-30T17:07:39Z",
+      "cves": [
+        "CVE-2026-99289"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 7.3.0-15.15",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 7.3.0-1009.9",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 7.3.0-1008.8",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-31"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-99291",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix SMB2 CREATE response buffer overflow smb2_allocate_rsp_buf() uses the MAX_CIFS_SMALL_BUFFER_SIZE (448-byte) buffer for a single SMB2_CREATE …",
+      "url": "https://ubuntu.com/security/notices/USN-9765-1",
+      "released": "2026-11-16T10:17:00Z",
+      "updated": "2026-12-30T17:07:39Z",
+      "cves": [
+        "CVE-2026-99291"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux 7.3.0-15.15",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-aws 7.3.0-1009.9",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure 7.3.0-1008.8",
+          "u": null
+        }
+      ],
+      "seen": "2026-12-31"
     },
     {
       "id": "UBUNTU-CVE-2026-99294",
@@ -22708,7 +22780,7 @@
       "title": "kin-openapi openapi3filter: nil-pointer panic in ValidateResponse on a response header declared with content",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-100349.json",
       "released": "2026-11-16T22:28:59Z",
-      "updated": "2026-12-06T01:19:15Z",
+      "updated": "2026-12-31T01:06:25Z",
       "cves": [
         "CVE-2026-100349"
       ],
@@ -33112,7 +33184,7 @@
       "title": "Apache Qpid Proton C: Unbounded recursion in parsing AMQP message bodies can lead to crash",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-105042.json",
       "released": "2026-11-16T22:38:53Z",
-      "updated": "2026-12-06T01:24:04Z",
+      "updated": "2026-12-31T01:06:36Z",
       "cves": [
         "CVE-2026-105042"
       ],
@@ -33120,8 +33192,8 @@
       "cvss": 9.8,
       "products": [
         "Azure Linux",
-        "qpid-proton",
-        "rsyslog"
+        "rsyslog",
+        "qpid-proton"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -33897,7 +33969,7 @@
       "title": "Apache Qpid Proton C: Potential authentication bypass: regular AMQP frames can be sent as SASL frames",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-114230.json",
       "released": "2026-11-16T22:40:14Z",
-      "updated": "2026-12-06T01:14:55Z",
+      "updated": "2026-12-31T01:07:55Z",
       "cves": [
         "CVE-2026-114230"
       ],
@@ -33905,8 +33977,8 @@
       "cvss": 9.8,
       "products": [
         "Azure Linux",
-        "qpid-proton",
-        "rsyslog"
+        "rsyslog",
+        "qpid-proton"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -40467,7 +40539,7 @@
       "title": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-128085.json",
       "released": "2026-11-16T22:46:57Z",
-      "updated": "2026-12-26T14:03:07Z",
+      "updated": "2026-12-31T01:03:36Z",
       "cves": [
         "CVE-2026-128085"
       ],
@@ -40809,12 +40881,15 @@
       "title": "Buffer Overflow vulnerability in SQLite affected version source snapshots/builds containing Fossil check-in 8bdc0d485e3ad0c7a1e818da66f106951d496b05cbe61d12c2c448f2f24b6d5d (Git mirror 169f68ed88b34cb68f720191c64c058f2c…",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-39113.json",
       "released": "2026-11-16T22:47:11Z",
-      "updated": "2026-11-16T22:47:11Z",
+      "updated": "2026-12-30T01:17:44Z",
       "cves": [
         "CVE-2026-39113"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
+        "sqlite",
         "azl4 sqlite 0:3.50.2-7.azl4"
       ],
       "lang": "en",
@@ -41545,7 +41620,7 @@
       "title": "OpenTelemetry-Go: Eager W3C baggage-property materialization causes bounded memory-allocation amplification",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-128086.json",
       "released": "2026-11-16T22:47:39Z",
-      "updated": "2026-12-26T14:03:01Z",
+      "updated": "2026-12-31T01:03:47Z",
       "cves": [
         "CVE-2026-128086"
       ],
@@ -43211,7 +43286,7 @@
       "title": "Dbus: server accept watch can be stalled by blocking nonce-tcp accept_with_noncefile path",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-128886.json",
       "released": "2026-11-16T22:50:40Z",
-      "updated": "2026-12-19T01:08:55Z",
+      "updated": "2026-12-30T01:12:59Z",
       "cves": [
         "CVE-2026-128886"
       ],
@@ -43220,9 +43295,9 @@
       "products": [
         "Azure Linux",
         "dbus",
+        "rust",
         "azl3 rust 0:1.75.0-31.azl3",
         "azl3 rust 0:1.98.1-1.azl3",
-        "azl4 rust 0:1.99.0-2.azl4",
         "azl4 rust-libdbus-sys 0:0.2.7-4.azl4"
       ],
       "fix": [
@@ -43307,7 +43382,7 @@
       "title": "Dbus: infinite cpu-spin loop in libdbus socket transport when epipe is received during write operations",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-128987.json",
       "released": "2026-11-16T22:50:47Z",
-      "updated": "2026-12-19T01:09:03Z",
+      "updated": "2026-12-30T01:13:08Z",
       "cves": [
         "CVE-2026-128987"
       ],
@@ -43318,7 +43393,6 @@
         "dbus",
         "rust",
         "azl3 rust 0:1.75.0-31.azl3",
-        "azl4 rust 0:1.99.0-2.azl4",
         "azl4 rust-libdbus-sys 0:0.2.7-4.azl4"
       ],
       "fix": [
@@ -50062,13 +50136,15 @@
       "title": "Wasmtime segfault or unused out-of-sandbox load with f64.copysign operator on x86-64",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-24116.json",
       "released": "2026-11-16T22:56:57Z",
-      "updated": "2026-11-16T22:56:57Z",
+      "updated": "2026-12-30T01:17:14Z",
       "cves": [
         "CVE-2026-24116"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
-        "azl4 rust 0:1.99.0-2.azl4"
+        "rust"
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -50423,7 +50499,7 @@
       "title": "Dulwich's submodule path traversal in porcelain.submodule_update / porcelain.clone(recurse_submodules=True) yields RCE via attacker-dropped .git/hooks payload",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-52726.json",
       "released": "2026-11-16T22:57:15Z",
-      "updated": "2026-12-07T01:07:19Z",
+      "updated": "2026-12-30T01:19:01Z",
       "cves": [
         "CVE-2026-52726"
       ],
@@ -50611,7 +50687,7 @@
       "title": "Puma PROXY Protocol v1 Accepts Repeated Protocol Headers on Persistent Connections",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-47737.json",
       "released": "2026-11-16T22:57:21Z",
-      "updated": "2026-12-06T01:09:00Z",
+      "updated": "2026-12-30T01:18:29Z",
       "cves": [
         "CVE-2026-47737"
       ],
@@ -51685,7 +51761,7 @@
       "title": "Nothings stb stb_vorbis.c start_decoder out-of-bounds write",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-5317.json",
       "released": "2026-11-16T22:59:10Z",
-      "updated": "2026-12-07T01:07:26Z",
+      "updated": "2026-12-30T01:19:13Z",
       "cves": [
         "CVE-2026-5317"
       ],
@@ -60090,7 +60166,7 @@
       "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-84375.json",
       "released": "2026-11-16T23:11:07Z",
-      "updated": "2026-12-06T01:24:57Z",
+      "updated": "2026-12-30T01:21:05Z",
       "cves": [
         "CVE-2026-84375"
       ],
@@ -60098,9 +60174,9 @@
       "cvss": 7.5,
       "products": [
         "Azure Linux",
+        "yarnpkg",
         "python-jupytext",
         "python-furo",
-        "yarnpkg",
         "azl4 grafana 0:10.2.6-25.azl4",
         "azl4 grafana-pcp 0:5.3.0-6.azl4"
       ],
@@ -61528,12 +61604,15 @@
       "title": "Sssd: sssd: nss responder out-of-bounds read via unchecked addrlen in gethostbyaddr",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-68742.json",
       "released": "2026-11-16T23:13:25Z",
-      "updated": "2026-11-16T23:13:25Z",
+      "updated": "2026-12-30T01:20:12Z",
       "cves": [
         "CVE-2026-68742"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -61867,12 +61946,15 @@
       "title": "Sssd: sssd: fail-open in ldap ppolicy access check allows continued authorization",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-90462.json",
       "released": "2026-11-16T23:13:54Z",
-      "updated": "2026-11-16T23:13:54Z",
+      "updated": "2026-12-30T01:21:54Z",
       "cves": [
         "CVE-2026-90462"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.4,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -61885,12 +61967,15 @@
       "title": "Sssd: local oob read in nss service request parsers (`sss_nss_protocol_parse_svc_name` / `sss_nss_protocol_parse_svc_port`)",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-90463.json",
       "released": "2026-11-16T23:13:57Z",
-      "updated": "2026-11-16T23:13:57Z",
+      "updated": "2026-12-30T01:21:59Z",
       "cves": [
         "CVE-2026-90463"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -62084,12 +62169,15 @@
       "title": "Sssd: sssd: denial of service via responder connection retry loop during file descriptor exhaustion",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-88252.json",
       "released": "2026-11-16T23:14:11Z",
-      "updated": "2026-11-16T23:14:11Z",
+      "updated": "2026-12-30T01:21:16Z",
       "cves": [
         "CVE-2026-88252"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.7,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -63025,12 +63113,15 @@
       "title": "Sssd: sssd: denial of service via malformed pam v1 requests",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-90994.json",
       "released": "2026-11-16T23:15:47Z",
-      "updated": "2026-11-16T23:15:47Z",
+      "updated": "2026-12-30T01:22:04Z",
       "cves": [
         "CVE-2026-90994"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -63085,12 +63176,15 @@
       "title": "Sssd: sssd: local denial of service due to null pointer dereference in pam responder",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-90995.json",
       "released": "2026-11-16T23:15:50Z",
-      "updated": "2026-11-16T23:15:50Z",
+      "updated": "2026-12-30T01:22:11Z",
       "cves": [
         "CVE-2026-90995"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -63124,12 +63218,15 @@
       "title": "Sssd: sssd: denial of service in nss responder via crafted zero-length requests",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-90996.json",
       "released": "2026-11-16T23:15:53Z",
-      "updated": "2026-11-16T23:15:53Z",
+      "updated": "2026-12-30T01:22:17Z",
       "cves": [
         "CVE-2026-90996"
       ],
+      "sev": "MEDIUM",
+      "cvss": 4.0,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
@@ -63790,7 +63887,7 @@
       "title": "Open Asset Import Library Assimp MD5Loader.cpp MakeDataUnique heap-based overflow",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-82591.json",
       "released": "2026-11-16T23:17:27Z",
-      "updated": "2026-11-16T23:17:27Z",
+      "updated": "2026-12-30T01:20:50Z",
       "cves": [
         "CVE-2026-82591"
       ],
@@ -63798,9 +63895,15 @@
       "cvss": 5.3,
       "products": [
         "Azure Linux",
-        "assimp",
         "qt6-qtquick3d",
+        "assimp",
         "azl4 qt6-qt3d 0:6.10.3-6.azl4"
+      ],
+      "fix": [
+        {
+          "t": "0:6.0.6-6.azl4:Security Update:https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade",
+          "u": "https://learn.microsoft.com/en-us/azure/azure-linux/tutorial-azure-linux-upgrade"
+        }
       ],
       "lang": "en",
       "seen": "2026-11-26"
@@ -65847,12 +65950,15 @@
       "title": "Sssd: sssd-kcm: local denial of service via excessive memory preallocation",
       "url": "https://msrc.microsoft.com/csaf/vex/2026/msrc_cve-2026-80048.json",
       "released": "2026-11-16T23:22:10Z",
-      "updated": "2026-11-16T23:22:10Z",
+      "updated": "2026-12-30T01:20:34Z",
       "cves": [
         "CVE-2026-80048"
       ],
+      "sev": "MEDIUM",
+      "cvss": 5.5,
       "products": [
         "Azure Linux",
+        "sssd",
         "azl4 sssd 0:2.12.0-8.azl4"
       ],
       "lang": "en",
