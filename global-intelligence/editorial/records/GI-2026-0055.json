@@ -1,16 +1,21 @@
 {
   "record_type": "event",
-  "publication_status": "published",
+  "publication_status": "updated",
   "ai_generated": true,
   "threatwatch_cves": [],
   "published_at": "2026-12-03T23:42:28Z",
-  "last_verified": "2026-12-03T23:42:28Z",
-  "last_substantive_update": "2026-12-03T23:42:28Z",
+  "last_verified": "2027-01-01T04:20:14Z",
+  "last_substantive_update": "2027-01-01T04:20:14Z",
   "update_history": [
     {
       "date": "2026-12-03T23:42:28Z",
       "type": "published",
       "summary": "Published automatically after passing quality validation."
+    },
+    {
+      "date": "2027-01-01T04:20:14Z",
+      "type": "substantive",
+      "summary": "US agencies' 30 December joint statement names the affected algorithms and urges immediate mitigation of DSA and deprecated Diffie-Hellman. New update record GI-2026-0236."
     }
   ],
   "id": "GI-2026-0055",
@@ -32,7 +37,7 @@
   "evidence_status": "Confirmed",
   "event_date": "2026-12-02",
   "trend": "Escalating",
-  "summary": "On 2 December 2026 the US National Security Agency said unspecified discoveries by leading AI companies pose a significant threat to cryptographic systems protecting sensitive information, and urged an immediate acceleration of the transition to post-quantum cryptography (PQC). A separate statement from the NSA, the White House Office of the National Cyber Director and CISA said the government's current assessment is that the advances do not present an immediate and widespread threat to that cryptography. Late on 2 December, major US technology companies including Anthropic, OpenAI, Google, Microsoft, Apple and Cloudflare publicly urged organisations to adopt PQC and accelerate the migration as soon as possible. The statements do not identify which algorithms or findings are involved.",
+  "summary": "On 2 December 2026 the US National Security Agency said unspecified discoveries by leading AI companies pose a significant threat to cryptographic systems protecting sensitive information, and urged an immediate acceleration of the transition to post-quantum cryptography (PQC). A separate statement from the NSA, the White House Office of the National Cyber Director and CISA said the government's current assessment is that the advances do not present an immediate and widespread threat to that cryptography. Late on 2 December, major US technology companies including Anthropic, OpenAI, Google, Microsoft, Apple and Cloudflare publicly urged organisations to adopt PQC and accelerate the migration as soon as possible. The statements do not identify which algorithms or findings are involved. Update (1 January 2027): a new joint statement on 30 December named DSA, deprecated Diffie-Hellman and some elliptic-curve cryptography as affected (see GI-2026-0236).",
   "impact_assessment": "Observed: the US signals intelligence agency and major technology vendors have jointly escalated urgency on replacing public-key cryptography, citing AI-driven mathematical advances. Potential: compressed migration timelines for governments, critical infrastructure and enterprises; heightened risk to long-lived sensitive data from harvest-now-decrypt-later collection; uncertainty while the nature of the discoveries remains undisclosed. The two government statements differ in tone, so the actual near-term exposure is unclear.",
   "priority_rationale": "HIGH: a coordinated government and industry warning that AI advances threaten the cryptography protecting sensitive systems affects security planning globally; would rise to CRITICAL if a practical break of deployed algorithms (for example RSA or ML-KEM) were confirmed.",
   "confirmed_facts": [
@@ -69,6 +74,13 @@
       "sources": [
         0,
         1
+      ]
+    },
+    {
+      "text": "On 30 December 2026 the NSA, the Office of the National Cyber Director and CISA named the affected algorithms: DSA and deprecated Diffie-Hellman groups, which need immediate mitigation, plus pairing-based and some prime-field elliptic-curve cryptography.",
+      "sources": [
+        2,
+        3
       ]
     }
   ],
@@ -112,15 +124,15 @@
   ],
   "international_perspectives": [],
   "unknowns": [
-    "Which algorithms or mathematical problems the AI discoveries affect",
+    "The technical details of the AI-found attacks",
     "Whether the warning refers to Anthropic's published module-lattice research or to other undisclosed results",
-    "Why the two government statements differ in their assessment of the threat",
     "Whether any deployed public-key cryptography is practically breakable today"
   ],
   "reassessment_triggers": [
     "Public disclosure of the underlying findings",
     "A demonstrated practical attack on RSA, elliptic-curve or ML-KEM/ML-DSA cryptography",
-    "New binding migration deadlines from CISA, NIST or allied agencies"
+    "New binding migration deadlines from CISA, NIST or allied agencies",
+    "Publication of NIST and CISA migration timelines following the 30 December joint statement"
   ],
   "monitoring_actions": [
     "Track NSA, CISA, NIST and NCSC guidance updates",
@@ -146,10 +158,35 @@
       "type": "news",
       "accessed": "2026-12-03",
       "region": "Global"
+    },
+    {
+      "publisher": "CyberScoop",
+      "title": "Some encryption algorithms need to be mitigated 'immediately,' federal agencies warn",
+      "published": "2026-12-30",
+      "url": "https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/",
+      "type": "news",
+      "accessed": "2027-01-01",
+      "region": "North America"
+    },
+    {
+      "publisher": "Cybersecurity Dive",
+      "title": "US authorities urge abandonment of older encryption algorithms that AI can crack",
+      "published": "2026-12-31",
+      "url": "https://www.cybersecuritydive.com/news/encryption-ai-vulnerable-algorithms-government-warning/886812/",
+      "type": "news",
+      "accessed": "2027-01-01",
+      "region": "North America"
     }
   ],
   "automated_validation": {
     "passed_at": "2026-12-03T23:42:28Z",
     "checks": "global-intel-v1"
-  }
+  },
+  "related_records": [
+    {
+      "id": "GI-2026-0236",
+      "relationship": "updated_by",
+      "note": "Agencies name the algorithms affected and urge immediate mitigation"
+    }
+  ]
 }
