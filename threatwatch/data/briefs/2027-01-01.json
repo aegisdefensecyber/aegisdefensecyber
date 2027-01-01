@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 1,
+  "edition": "2027-01-01",
+  "publishedAt": "2027-01-01T11:59:48Z",
+  "window": {
+    "start": "2026-12-31T11:59:00Z",
+    "end": "2027-01-01T11:59:48Z",
+    "note": "KEV additions not present in the previous edition’s catalog snapshot."
+  },
+  "executive": {
+    "summary": "CISA added 1 vulnerability to the Known Exploited Vulnerabilities catalog since the previous edition, affecting Halo Service Solutions. 1 meet the emergency criteria (confirmed exploitation plus critical severity or unauthenticated network exposure).",
+    "summarySource": "generated",
+    "counts": {
+      "kevAdded": 1,
+      "kevRansomware": 0,
+      "emergency": 1,
+      "urgent": 0,
+      "criticalHigh": 1,
+      "materialChanges": 0,
+      "kevTotal": 1883
+    },
+    "developments": [
+      "CVE-2026-160777 — Halo Service Solutions HaloPSA: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability (emergency)"
+    ]
+  },
+  "kevLatest": {
+    "date": "2026-12-31",
+    "dueDate": "2027-01-03",
+    "catalogVersion": "2026.12.31",
+    "released": "2026-12-31T16:00:17.7836Z",
+    "items": [
+      {
+        "cve": "CVE-2026-160777",
+        "vendor": "Halo Service Solutions",
+        "product": "HaloPSA"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "rank": 1,
+      "cve": "CVE-2026-160777",
+      "priority": "emergency",
+      "title": "Patch or mitigate Halo Service Solutions HaloPSA (CVE-2026-160777)",
+      "why": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3; network-reachable without authentication.",
+      "steps": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "Identify internet-facing and internal Halo Service Solutions HaloPSA instances.",
+        "Confirm fixed versions in the vendor advisory before closing the action.",
+        "CISA due date for federal agencies: 2027-01-03."
+      ],
+      "evidence": [
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+        "https://www.first.org/epss/"
+      ]
+    }
+  ],
+  "cves": [
+    {
+      "cve": "CVE-2026-160777",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+      "kev": {
+        "dateAdded": "2026-12-31",
+        "dueDate": "2027-01-03",
+        "ransomware": "unknown",
+        "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines."
+      },
+      "exploitation": {
+        "status": "Confirmed exploited",
+        "basis": "Listed in CISA KEV (dateAdded is the listing date, not first exploitation)."
+      },
+      "exploitMaturity": null,
+      "cvss": {
+        "version": "4.0",
+        "score": 9.3,
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "attackVector": "NETWORK",
+        "privileges": "NONE",
+        "userInteraction": "NONE",
+        "source": "disclosure@vulncheck.com"
+      },
+      "epss": {
+        "score": 0.01446,
+        "percentile": 0.74947,
+        "date": "2026-12-31"
+      },
+      "affectedVersions": null,
+      "fixedVersions": null,
+      "cwes": [
+        "CWE-288"
+      ],
+      "nvdStatus": "Analyzed",
+      "priority": "emergency",
+      "rationale": "Exploitation confirmed by CISA KEV; CVSS 4.0 9.3; network-reachable without authentication.",
+      "sources": [
+        {
+          "label": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+        },
+        {
+          "label": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+        },
+        {
+          "label": "Vendor advisory",
+          "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+        },
+        {
+          "label": "KEV reference",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+        }
+      ],
+      "unknown": [
+        "Affected versions",
+        "Fixed versions",
+        "Exploit maturity"
+      ]
+    }
+  ],
+  "overflow": 0,
+  "campaigns": {
+    "status": "not_covered",
+    "items": [],
+    "note": "No reviewed, source-linked intelligence for this section in today’s edition."
+  },
+  "industries": {
+    "status": "not_covered",
+    "items": [],
+    "note": "No reviewed, source-linked intelligence for this section in today’s edition."
+  },
+  "actors": {
+    "status": "not_covered",
+    "items": [],
+    "note": "No reviewed, source-linked intelligence for this section in today’s edition."
+  },
+  "remediation": {
+    "groups": {
+      "emergency": [
+        "CVE-2026-160777"
+      ],
+      "urgent": [],
+      "routine": [],
+      "monitor": []
+    },
+    "guidance": {
+      "emergency": "Mitigate exposed instances within 24–72 hours (guidance, not policy).",
+      "urgent": "Remediate within the CISA due date or your next emergency change window.",
+      "routine": "Remediate in the normal patch cycle; prerequisites limit exposure.",
+      "monitor": "Track for exploitation or scope changes."
+    }
+  },
+  "changes": [
+    {
+      "cve": "CVE-2026-160777",
+      "type": "kev_added",
+      "detail": "Added to CISA KEV on 2026-12-31."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "version": "2026.12.31",
+      "released": "2026-12-31T16:00:17.7836Z",
+      "fetchedAt": "2027-01-01T11:59:48Z",
+      "status": "ok"
+    },
+    {
+      "name": "FIRST EPSS",
+      "url": "https://www.first.org/epss/",
+      "fetchedAt": "2027-01-01T11:59:48Z",
+      "status": "ok",
+      "note": "Probability estimate; not evidence of exploitation."
+    },
+    {
+      "name": "NVD CVE API 2.0",
+      "url": "https://nvd.nist.gov/",
+      "fetchedAt": "2027-01-01T11:59:48Z",
+      "status": "ok",
+      "note": "Enrichment can lag publication by days."
+    }
+  ],
+  "coverage": {
+    "covered": [
+      "CISA KEV additions",
+      "FIRST EPSS",
+      "NVD CVSS and references"
+    ],
+    "notCovered": [
+      "Campaign, threat actor and industry analysis (requires reviewed editorial input)",
+      "Zero-days not yet in CISA KEV",
+      "Vendor-specific fixed-version validation"
+    ],
+    "unknownFields": [
+      "Affected versions",
+      "Exploit maturity",
+      "Fixed versions"
+    ],
+    "editorial": {
+      "present": false,
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  },
+  "updatedAt": "2027-01-01T11:59:48Z",
+  "updateSlot": "07:00",
+  "report": {
+    "version": 2,
+    "title": [
+      "DAILY ENTERPRISE CYBERSECURITY",
+      "THREAT INTELLIGENCE BRIEF"
+    ],
+    "dateLabel": "Friday, January 1, 2027",
+    "window": "Reporting window: December 31, 2026 - January 1, 2027",
+    "prepared": "Automated edition, approved by an Aegis analyst before publication; issued 7:00 AM ET and updated at 7:00 PM ET",
+    "sourceNote": "This brief is compiled automatically from public sources (CISA KEV, NVD, FIRST EPSS, Google Project Zero, ENISA EUVD, Metasploit, Exploit-DB, PoC-in-GitHub, MITRE ATT&CK, AEGIS Global Intelligence). Exploitation statuses reflect what those sources report; anything they do not establish is stated as not established or not verified. Business impacts are conditional assessments, not confirmed organizational losses or exposure.",
+    "sections": [
+      {
+        "id": "summary",
+        "num": 1,
+        "title": "Executive Summary",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Overall assessment: Critical — confirmed exploitation of network-reachable technology requires an emergency response.** Newly prioritized weaknesses affect user devices, browsers and office software. 1 of the 4 lead issues has reported exploitation; the rest are prioritized on severity and reachability, not observed attacks."
+          },
+          {
+            "type": "p",
+            "text": "The leading newly prioritized issue is **CVE-2026-160777 (Halo Service Solutions HaloPSA)**, a critical authentication bypass flaw; it is listed in CISA KEV on 2026-12-31 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-31. A fixed release is identified (halopsa 2.250.115). **CVE-2026-162826 (BaaRai ARTEX)** is another important newly highlighted issue; malicious exploitation was not confirmed."
+          },
+          {
+            "type": "p",
+            "text": "**Global picture.** AEGIS Global Intelligence recorded 16 cyber events new or updated in the reporting window, across North America, Europe and Latin America. Leading reports: Virginia declares a state of emergency over escalating AI-fuelled cyberattacks on state agencies, the fifth US state to do so in December; Bittensor halts its blockchain after a suspected exploit moves about 229,000 TAO (about $39 million) out of five accounts. These reports do not by themselves establish a common actor or a worldwide campaign."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Decision (recommended)",
+              "Executive implication"
+            ],
+            "rows": [
+              [
+                "Authorize an emergency response",
+                "Validate exposure to Halo Service Solutions HaloPSA within 4 hours; patch or isolate confirmed exposed systems within 24 hours."
+              ],
+              [
+                "Schedule priority remediation",
+                "Update BaaRai ARTEX and OpenSID within 24-72 hours where present; track any exceptions."
+              ],
+              [
+                "Maintain existing incident controls",
+                "Keep containment in place for previously reported ADOdb, Acronis Backup and Adobe Experience Manager exposure until fixes are verified."
+              ],
+              [
+                "Require evidence of closure",
+                "Ask for asset coverage, verified fixes, compensating controls and a review for prior compromise."
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Metric",
+              "Assessment"
+            ],
+            "rows": [
+              [
+                "Newly prioritized CVEs",
+                "4: Halo Service Solutions HaloPSA, BaaRai ARTEX, OpenSID and BaaRai ARTEX"
+              ],
+              [
+                "Latest KEV baseline",
+                "1,883 (catalog version 2026.12.31, released 2026-12-31)"
+              ],
+              [
+                "New KEV additions",
+                "CVE-2026-160777 (Halo Service Solutions HaloPSA)"
+              ],
+              [
+                "New zero-day / in-the-wild reports",
+                "CVE-2026-160777 (Halo Service Solutions HaloPSA)"
+              ],
+              [
+                "Emergency candidates",
+                "1 newly highlighted: exposed Halo Service Solutions HaloPSA"
+              ],
+              [
+                "Complete worldwide High/Critical count",
+                "Not established; 256 High/Critical CVEs published to NVD in the window (NVD-scored only)"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Bottom line:** potential impact is high, but organization-specific exposure and financial loss cannot be established from public sources. Do not equate a CVSS score with confirmed exploitation."
+          }
+        ]
+      },
+      {
+        "id": "landscape",
+        "num": 2,
+        "title": "Global Threat Landscape",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              "Region",
+              "Observed reporting",
+              "Business implications (assessment)"
+            ],
+            "rows": [
+              [
+                "North America",
+                "Virginia declares a state of emergency over escalating AI-fuelled cyberattacks on state agencies, the fifth US state to do so in December (Confirmed, 31 Dec); Baylor Scott & White Health tells Texas regulators a November intrusion exposed data of nearly 8 million Texans, including Social Security numbers (Confirmed, 30 Dec) (+7 more)",
+                "Benefit payments and public services remain at risk of disruption into January; vendors that host state services are a weak point, and the pattern suggests automated, AI-assisted campaigns that can hit many targets at once. The scale gives fraudsters material for identity theft and convincing phishing that impersonates the health system or insurers; a later extortion or leak-site claim would raise the risk."
+              ],
+              [
+                "Europe",
+                "French PM Lecornu says France faces a wave of cyberattacks of unprecedented scale and warns of more temporary shutdowns of public online services (Confirmed, 30 Dec); Cyberattack on DXC-owned IT provider Xchanging Italy exposed customer data at about 30 Italian financial firms (Confirmed, 30 Dec) (+1 more)",
+                "More French public services are likely to go offline at short notice in early January; citizens and businesses face delays in tax and licensing procedures and heightened phishing risk using stolen administrative data, and the campaign fits… The stolen identity data supports targeted fraud and phishing against investors, and the incident is a further example of concentration risk in shared financial-sector IT providers."
+              ],
+              [
+                "Asia-Pacific",
+                "No newly verified cyber reporting in this window.",
+                "No regional incident claim; assess the same technology exposure as elsewhere."
+              ],
+              [
+                "Middle East",
+                "No newly verified cyber reporting in this window.",
+                "No regional incident claim; assess the same technology exposure as elsewhere."
+              ],
+              [
+                "Africa",
+                "No newly verified cyber reporting in this window.",
+                "No regional incident claim; assess the same technology exposure as elsewhere."
+              ],
+              [
+                "Latin America",
+                "Brazilian crypto exchange Brasil Bitcoin suspends platform access after a breach of its crypto wallets (Confirmed, 29 Dec)",
+                "Valid outgoing transfers point to a compromise of the exchange's signing systems rather than a smart-contract flaw; the incident adds pressure on Brazil's pending exchange licensing and may prompt freezes by stablecoin issuers."
+              ],
+              [
+                "Global",
+                "Bittensor halts its blockchain after a suspected exploit moves about 229,000 TAO (about $39 million) out of five accounts (Confirmed, 30 Dec); Zoho says attackers socially engineered two employees and copied customer contact, billing and contract records (Confirmed, 30 Dec) (+1 more)",
+                "If the theft is confirmed as a flaw in a new key-migration feature or a proof library, other projects using the same components may be exposed; a prolonged halt freezes funds for all TAO holders. The stolen contract and invoice details give fraudsters convincing material for invoice-redirection and business email compromise scams against Zoho customers worldwide."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Sector exposure.** Observed reporting comes from AEGIS Global Intelligence; possible exposure comes from the products named in today's prioritized CVEs."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Sector",
+              "Observed reporting",
+              "Possible exposure (today's CVEs)"
+            ],
+            "rows": [
+              [
+                "Healthcare",
+                "1 event: Baylor Scott & White Health tells Texas regulators a November intrusion exposed data of nearly 8 million…",
+                "No newly prioritized CVE specific to this sector"
+              ],
+              [
+                "Financial services",
+                "6 events: US agencies name DSA, deprecated Diffie-Hellman and some elliptic-curve cryptography as weakened by AI lab…; NSA tells national security system owners to move to post-quantum cryptography immediately after undisclosed…",
+                "No newly prioritized CVE specific to this sector"
+              ],
+              [
+                "Government / defense",
+                "3 events: Virginia declares a state of emergency over escalating AI-fuelled cyberattacks on state agencies, the fifth…; Wyoming declares a state of emergency after four December cyberattacks on state systems, confirming theft of…",
+                "No newly prioritized CVE specific to this sector"
+              ],
+              [
+                "Technology / MSPs",
+                "1 event: Google says an attacker used an employee credential to break into a Gemini testing environment on 24-25…",
+                "Possible BaaRai ARTEX, Halo Service Solutions HaloPSA and OpenSID exposure; sector targeting not established"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Regional and sector exposure is qualitative. No prevalence, victim count, regional risk ranking or financial loss estimate is established. Product use indicates possible exposure, not observed attacker selection. Global Intelligence records last verified 2027-01-01 11:50 UTC."
+          }
+        ]
+      },
+      {
+        "id": "vulnerability",
+        "num": 3,
+        "title": "Vulnerability Risk Assessment",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              "Vendor / product",
+              "CVSS",
+              "EPSS pct",
+              "Evidence",
+              "Published",
+              "Priority and business impact"
+            ],
+            "rows": [
+              [
+                "Halo Service Solutions HaloPSA CVE-2026-160777",
+                "9.3 CRITICAL",
+                "74th",
+                "New 12-31 · KEV · PoC ×5 · Vendor fix",
+                "2026-12-28",
+                "**Emergency.** Potential compromise of the affected application reaching the data and systems the application can reach (unauthenticated network attack); exploitation confirmed by CISA KEV (2026-12-31)."
+              ],
+              [
+                "BaaRai ARTEX CVE-2026-162826",
+                "9.3 CRITICAL",
+                "66th",
+                "PoC ×1",
+                "2026-12-31",
+                "**Urgent.** Potential compromise of user devices, browsers and office software reaching user devices and the credentials stored on them (unauthenticated network attack); exploitation not established; public exploit code referenced."
+              ],
+              [
+                "OpenSID CVE-2026-162918",
+                "9.2 CRITICAL",
+                "62nd",
+                "PoC ×1",
+                "2026-12-31",
+                "**Urgent.** Potential compromise of the affected application reaching the data and systems the application can reach (unauthenticated network attack); exploitation not established; public exploit code referenced."
+              ],
+              [
+                "BaaRai ARTEX CVE-2026-162808",
+                "9.2 CRITICAL",
+                "54th",
+                "PoC ×1",
+                "2026-12-31",
+                "**Urgent.** Potential compromise of the affected application reaching the data and systems the application can reach (unauthenticated network attack); exploitation not established; public exploit code referenced."
+              ]
+            ],
+            "evidenceLinks": [
+              {
+                "New 12-31": [
+                  {
+                    "label": "ENISA EUVD (exploited) (2026-12-31)",
+                    "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169051"
+                  },
+                  {
+                    "label": "CISA KEV entry",
+                    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777"
+                  }
+                ],
+                "KEV": [
+                  {
+                    "label": "CISA KEV entry",
+                    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777"
+                  }
+                ],
+                "PoC ×5": [
+                  {
+                    "label": "GitHub: foxcornlab/halopsa-scanner",
+                    "url": "https://github.com/foxcornlab/halopsa-scanner"
+                  },
+                  {
+                    "label": "GitHub: koalstingkdelaney-gif/ghostcorp-halopsa-mitigation",
+                    "url": "https://github.com/koalstingkdelaney-gif/ghostcorp-halopsa-mitigation"
+                  },
+                  {
+                    "label": "NVD exploit reference",
+                    "url": "https://github.com/MSPNightmare/CVEs/tree/main/0-Days/Halo/Halo2Shell"
+                  },
+                  {
+                    "label": "NVD exploit reference",
+                    "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+                  },
+                  {
+                    "label": "NVD exploit reference",
+                    "url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets"
+                  }
+                ],
+                "Vendor fix": [
+                  {
+                    "label": "CISA advisory",
+                    "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+                  },
+                  {
+                    "label": "Halo Service Solutions advisory NCSC-2026-0602",
+                    "url": "https://status.haloservicesolutions.com/pages/63ef45da7ee94905308a1a4a"
+                  },
+                  {
+                    "label": "Vendor advisory",
+                    "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+                  },
+                  {
+                    "label": "Fix reference",
+                    "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+                  }
+                ]
+              },
+              {
+                "PoC ×1": [
+                  {
+                    "label": "GitHub: superslop/CVE-2026-162826",
+                    "url": "https://github.com/superslop/CVE-2026-162826"
+                  }
+                ]
+              },
+              {
+                "PoC ×1": [
+                  {
+                    "label": "GitHub: carlosbudiman/CVE-2026-162918",
+                    "url": "https://github.com/carlosbudiman/CVE-2026-162918"
+                  }
+                ]
+              },
+              {
+                "PoC ×1": [
+                  {
+                    "label": "GitHub: superslop/CVE-2026-162808",
+                    "url": "https://github.com/superslop/CVE-2026-162808"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Risk logic.** Emergency means confirmed exploitation of network-reachable technology. Urgent means confirmed exploitation, a CVSS 9+ weakness reachable without authentication, or public exploit code for a CVSS 7+ weakness. Routine covers the rest. A priority indicates urgency of validation and remediation, not confirmed compromise of any organization."
+          },
+          {
+            "type": "p",
+            "text": "**Technical detail by CVE.**"
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-160777 - Halo Service Solutions HaloPSA authentication bypass (CVSS 9.3).** HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Affected releases (NVD): halopsa < 2.250.115; halopsa >= 2.251.0, < 2.264.9. Fixed version (first unaffected release per NVD ranges): halopsa 2.250.115, halopsa 2.264.9. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Field",
+              "Status"
+            ],
+            "rows": [
+              [
+                "EPSS / percentile",
+                "1.4% probability / 74th percentile (FIRST EPSS)"
+              ],
+              [
+                "CISA KEV",
+                "Listed 2026-12-31; federal due date 2027-01-03"
+              ],
+              [
+                "Exploitation",
+                "Listed in CISA KEV on 2026-12-31 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-31; independently corroborated victim evidence not established"
+              ],
+              [
+                "Attack precedent",
+                "Its weakness type, CWE-288 (authentication bypass), has 25 known-exploited CVEs (8 used by ransomware), including CVE-2024-1709 (ConnectWise ScreenConnect, 3 incidents) and CVE-2026-152654 (SonicWall SMA1000 Appliances, 2 incidents)"
+              ],
+              [
+                "Public exploit",
+                "Public exploit code referenced: 2 unvetted GitHub repositories; weaponized exploit not verified"
+              ],
+              [
+                "Mitigation",
+                "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk guidance and CISA’s “Forensics Triage Requirements”. Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-162826 - BaaRai ARTEX arbitrary file write (CVSS 9.3).** BaaRai ARTEX 0.7.2 contains a remote code execution vulnerability because sandboxCheckBrowserInput inspects only URL arguments and ignores the filename argument of shared-browser MCP tools. A malicious scanned page can steer the agent into browser_network_request writing attacker bytes into the panel, planting a PKCS#11 module that Chromium loads to run code as the executor. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; passive user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 1.1% probability / 66th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-73 (arbitrary file write), has 9 known-exploited CVEs. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-162918 - OpenSID missing authentication (CVSS 9.2).** OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright/artisan, /playwright/query, /playwright/select and /playwright/user) without any authentication or authorization check. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 0.9% probability / 62nd percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: Its weakness type, CWE-306 (missing authentication), has 58 known-exploited CVEs (16 used by ransomware), including CVE-2023-27532 (Veeam Backup & Replication, 4 incidents) and CVE-2026-151754 (Barracuda Networks Email Security Gateway (ESG), 3 incidents). Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**CVE-2026-162808 - BaaRai ARTEX vulnerability (CVSS 9.2).** BaaRai ARTEX from 0.5.1 before 0.7.3 contains a rate limit bypass vulnerability that allows remote attackers to brute force the admin password by rotating IPv6 addresses. The loginLimiter.allow function keys buckets on full client addresses, so attackers can send POST requests to /api/auth/login from one /64 without triggering 429 responses. Affected releases: not yet published in NVD configuration data. Fixed package release: none identified in tracked sources. Attack path: network-accessible; no authentication required; no user interaction required."
+          },
+          {
+            "type": "p",
+            "text": "EPSS: 0.7% probability / 54th percentile (FIRST EPSS). CISA KEV: Not listed in latest verified baseline. Exploitation: No malicious exploitation confirmed by tracked sources. Attack precedent: No recorded attack precedent for this CVE or its weakness type in the AEGIS incident history. Public exploit code referenced: 1 unvetted GitHub repository; weaponized exploit not verified. Mitigation: Apply the vendor fix or mitigation; remove untrusted network reachability until patched; place the service behind authentication or a VPN; monitor for exploitation."
+          },
+          {
+            "type": "p",
+            "text": "**Exploitation evidence and KEV status.**"
+          },
+          {
+            "type": "p",
+            "text": "CVE-2026-160777 (Halo Service Solutions HaloPSA): listed in CISA KEV on 2026-12-31 (exploitation confirmed by CISA) and reported exploited by ENISA EUVD since 2026-12-31. No named actor, verified victim count or campaign is established in tracked sources. No campaign-specific IP addresses, hashes or domains are collected by ThreatWatch's automated feeds."
+          },
+          {
+            "type": "p",
+            "text": "CISA added 1 vulnerability to the KEV catalog in the reporting window: Halo Service Solutions HaloPSA. The federal remediation deadline is **January 3, 2027**. This deadline applies to covered federal agencies under applicable requirements; it is not a universal private-sector mandate."
+          },
+          {
+            "type": "p",
+            "text": "**Defensive hunting:** for Halo Service Solutions HaloPSA (CVE-2026-160777), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for BaaRai ARTEX (CVE-2026-162826), inspect unexpected file writes outside the application's data directories, new web-accessible files, modified application code, altered SSH authorized_keys files and suspicious scheduled jobs; for OpenSID (CVE-2026-162918), review administrative logins, newly created accounts or API tokens, and configuration changes made without a matching change record; for BaaRai ARTEX (CVE-2026-162808), review the affected service's logs for unusual requests and changes around the disclosure date."
+          },
+          {
+            "type": "p",
+            "text": "**Threat actor attribution.**"
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Actor / cluster",
+              "Attribution and activity"
+            ],
+            "rows": [
+              [
+                "Halo Service Solutions HaloPSA operators",
+                "Unknown. Exploitation reported; identity, motivation and geographic targeting not established."
+              ],
+              [
+                "BaaRai ARTEX operators",
+                "No confirmed malicious exploitation or attribution."
+              ],
+              [
+                "OpenSID operators",
+                "No confirmed malicious exploitation or attribution."
+              ],
+              [
+                "BaaRai ARTEX operators",
+                "No confirmed malicious exploitation or attribution."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**MITRE ATT&CK defensive mapping:** T1190 (Exploit Public-Facing Application) may be relevant to exposed Halo Service Solutions HaloPSA, BaaRai ARTEX, OpenSID and BaaRai ARTEX services. These mappings support defensive detection and do not establish actor attribution."
+          },
+          {
+            "type": "p",
+            "text": "**Your technology watchlist (last 24 hours).** AEGIS monitors 37 technology areas, from firewalls, identity and cloud platforms to industrial and medical devices, against vendor advisories, national CERTs, CISA KEV and exploitation reports. **4** need action now, **6** should be reviewed today, **3** had routine vendor security updates and **24** had no significant change. “Act now” means confirmed exploitation or a CISA KEV addition; “Review today” means public exploit code, a sharp rise in exploitation likelihood or an exploited vendor advisory."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Technology area",
+              "Status",
+              "What happened",
+              "What it means for you"
+            ],
+            "rows": [
+              [
+                "Confirmed exploitation (CISA KEV)",
+                "Act now",
+                "New exploitation evidence for CVE-2026-149566 (Broadcom VMware vCenter) (+8 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Broadcom and prioritise the fix."
+              ],
+              [
+                "Virtualization & private cloud",
+                "Act now",
+                "New exploitation evidence for CVE-2026-149566 (Broadcom VMware vCenter) (+3 more)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Broadcom and prioritise the fix."
+              ],
+              [
+                "Cameras, video & access control",
+                "Act now",
+                "New exploitation evidence for CVE-2026-13312 (Axis Communications AB AXIS Camera Station Pro)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Axis Communications AB and prioritise the fix."
+              ],
+              [
+                "Processors, GPUs & chipsets",
+                "Act now",
+                "New exploitation evidence for CVE-2026-149566 (Broadcom VMware vCenter)",
+                "Security researchers or authorities now report attacks using this flaw. Confirm whether you run Broadcom and prioritise the fix."
+              ],
+              [
+                "Campaigns & urgent alerts",
+                "Review today",
+                "Urgent alert: CISA Adds One Known Exploited Vulnerability to Catalog (+2 more)",
+                "A government or vendor security team issued an urgent warning. Read it and confirm whether it applies to you."
+              ],
+              [
+                "Linux distributions",
+                "Review today",
+                "Public exploit code now available for CVE-2026-157840 (Linux Linux) (+1 more)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Web servers, proxies, libraries & runtimes",
+                "Review today",
+                "Exploitation likelihood jumped for CVE-2026-149118 (Apache Software Foundation Apache ActiveMQ HTTP) (+2 more)",
+                "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
+              ],
+              [
+                "Windows & Microsoft enterprise software",
+                "Review today",
+                "Exploitation likelihood jumped for CVE-2020-37282 (vworld4u office-converter)",
+                "Forecasting models now rate this flaw among the most likely to be exploited in the next 30 days."
+              ],
+              [
+                "Other firewalls, routers & wireless",
+                "Review today",
+                "Public exploit code now available for CVE-2026-162357 (Ubiquiti Inc Cloud Keys)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "Telecom & service-provider equipment",
+                "Review today",
+                "Public exploit code now available for CVE-2026-162129 (Vantiva SBG10)",
+                "Public attack code lowers the bar for attackers. Expect exploitation attempts to rise; patch ahead of them."
+              ],
+              [
+                "DNS, CDN & web security",
+                "Routine vendor updates",
+                "New advisory: tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
+                "Industrial automation & engineering",
+                "Routine vendor updates",
+                "New advisory: SSA-096728: Multiple Vulnerabilities in RUGGEDCOM ROS Devices (+3 more)",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
+                "International & coordinated disclosures",
+                "Routine vendor updates",
+                "New advisory: DNN: Mehrere Schwachstellen (+7 more)",
+                "The vendor published a security advisory rated high or critical. Confirm whether you use the affected products and apply the fix."
+              ],
+              [
+                "Other monitored areas (24)",
+                "No significant change",
+                "Citrix & NetScaler (application delivery, gateway & virtual apps); Cloud platforms; Databases, middleware & analytics; DevOps, containers & artifact repositories; Enterprise firewalls, VPNs & application delivery; Identity & federation; Managed file transfer; Mobile, desktop & browsers; Privileged access & secrets; Remote monitoring & support; Storage, NAS & backup; Zscaler (secure web gateway, zero-trust access & client connector); Business applications & SaaS; Embedded & real-time operating systems; Endpoint & email security; IT operations & observability; Industrial networks & edge devices; Medical devices & clinical systems; PCs & motherboards; Power, utilities & building systems; Printers, scanners & office devices; Self-hosted websites, email & collaboration; Servers, workstations & management firmware; UNIX & BSD",
+                "No action needed today. Monitoring continues twice a day."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Full details, links and RSS feeds per technology area: [Alerts & briefings](https://aegisdefensecyber.com/threatwatch/alerts.html)."
+          }
+        ]
+      },
+      {
+        "id": "impact",
+        "num": 4,
+        "title": "Business Impact",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              "Impact dimension",
+              "Potential consequence",
+              "Leadership measure"
+            ],
+            "rows": [
+              [
+                "Availability",
+                "Interruption of the affected application and user devices, browsers and office software and the services that depend on them.",
+                "Critical services affected; recovery time against RTO."
+              ],
+              [
+                "Confidentiality",
+                "Unauthorized access to data handled by Halo Service Solutions HaloPSA, BaaRai ARTEX and OpenSID.",
+                "Sensitive data and privileged accounts exposed."
+              ],
+              [
+                "Integrity",
+                "Unauthorized changes to configuration, access policy or transactions in Halo Service Solutions HaloPSA, BaaRai ARTEX and OpenSID.",
+                "Unapproved changes and transaction anomalies."
+              ],
+              [
+                "Financial",
+                "Response labor, downtime, recovery and possible contractual costs.",
+                "Downtime cost per hour and recovery expense."
+              ],
+              [
+                "Regulatory / reputation",
+                "Possible breach-notification duties and loss of customer trust if a breach is confirmed.",
+                "Legal assessment and confirmed affected records."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Potential blast radius.** The affected application compromise (Halo Service Solutions HaloPSA and OpenSID and 1 more) → the data and systems the application can reach; User devices, browsers and office software compromise (BaaRai ARTEX) → user devices and the credentials stored on them. These are conditional impact pathways, not documented attack sequences."
+          },
+          {
+            "type": "p",
+            "text": "**Business consequences observed elsewhere (AEGIS Global Intelligence).** Virginia declares a state of emergency over escalating AI-fuelled cyberattacks on state agencies, the fifth…: A coordinated-looking wave of attacks on US state government systems, especially unemployment and social services, has now pushed five states into emergency declarations in one month. Bittensor halts its blockchain after a suspected exploit moves about 229,000 TAO (about $39 million) out of…: A layer-1 network halt and exchange suspensions after one of the largest crypto thefts of the week, following the Coinbase and Brasil Bitcoin incidents. Baylor Scott & White Health tells Texas regulators a November intrusion exposed data of nearly 8 million…: Identity data, including Social Security numbers, of millions of patients was stolen from a major US health system."
+          },
+          {
+            "type": "p",
+            "text": "**Risk quantification.** Estimate downtime exposure as affected service hours × business cost per hour, plus response and recovery costs. Actual losses, exposure counts and probabilities need your own asset, business-dependency and incident data; ThreatWatch does not access them."
+          }
+        ]
+      },
+      {
+        "id": "response",
+        "num": 5,
+        "title": "Executive Response Plan",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              "Time",
+              "Accountable function (suggested)",
+              "Action / completion evidence"
+            ],
+            "rows": [
+              [
+                "0-4 hours",
+                "Vulnerability management; Application owners",
+                "Confirm whether Halo Service Solutions HaloPSA are present and reachable; record versions and exposure. Evidence: asset list with versions."
+              ],
+              [
+                "0-24 hours",
+                "Application owners",
+                "Patch or isolate confirmed exposed Halo Service Solutions HaloPSA; restrict access where no fix exists. Evidence: fixed version or isolation confirmed."
+              ],
+              [
+                "0-24 hours",
+                "SOC / incident response",
+                "Hunt for signs of prior compromise (Halo Service Solutions HaloPSA: unauthorized administrative access and configuration changes; BaaRai ARTEX: unexpected file writes and persistence; OpenSID: unauthorized administrative access and configuration changes). Evidence: hunt completed and findings logged."
+              ],
+              [
+                "24-72 hours",
+                "Endpoint / desktop team and Application owners",
+                "Update BaaRai ARTEX and OpenSID where present. Evidence: fixed version verified."
+              ],
+              [
+                "Ongoing",
+                "Vulnerability management",
+                "Close previously reported ADOdb, Acronis Backup, Adobe Experience Manager and Apache HTTP Server exposure. Evidence: verified fixes."
+              ],
+              [
+                "Daily",
+                "Threat intelligence / risk leadership",
+                "Re-check CISA KEV, EPSS and vendor advisories; escalate new exploitation or missed deadlines."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Top five actions:** (1) Isolate or patch exposed Halo Service Solutions HaloPSA (CVE-2026-160777); (2) apply the vendor fix for BaaRai ARTEX (CVE-2026-162826); (3) apply the vendor fix for OpenSID (CVE-2026-162918); (4) close previously reported Mitel MiCollab and MiVoice, Mitel MiCollab, Mitel MiCollab and Mitel MiCollab KEV exposure; (5) examine Halo Service Solutions HaloPSA hosts for unauthorized administrative access and configuration changes."
+          },
+          {
+            "type": "p",
+            "text": "**Remediation leads — verify before deployment.** Halo Service Solutions HaloPSA: halopsa 2.250.115, halopsa 2.264.9; BaaRai ARTEX: no fixed release identified; OpenSID: no fixed release identified; BaaRai ARTEX: no fixed release identified. Versions come from NVD ranges and vendor references and are not independently validated."
+          },
+          {
+            "type": "p",
+            "text": "**Executive reporting measures.** Track applicable assets, internet-reachable assets, Emergency and Urgent remediation completed within the windows above, overdue exceptions, verified compensating controls and open investigations."
+          },
+          {
+            "type": "p",
+            "text": "Owners and response windows are suggestions, not mandatory policy. No organization-specific exposure, compromise, asset criticality or patch status was established."
+          }
+        ]
+      },
+      {
+        "id": "confidence",
+        "num": 6,
+        "title": "Intelligence Confidence",
+        "source": "generated",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Confidence: Moderate.** 1 lead issue is confirmed by CISA KEV."
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Evidence source",
+              "Status"
+            ],
+            "rows": [
+              [
+                "CISA KEV",
+                "1,883 entries; catalog version 2026.12.31; 1 new addition verified in the window"
+              ],
+              [
+                "NVD scoring",
+                "4 of 4 lead issues scored"
+              ],
+              [
+                "FIRST EPSS",
+                "Scores available for 4 of 4 lead issues"
+              ],
+              [
+                "Exploitation evidence",
+                "1 confirmed by CISA KEV; 0 reported by other sources (vendor advisories, Project Zero, EUVD, VulnCheck); 0 unverified CVE-text claims"
+              ],
+              [
+                "AEGIS Global Intelligence",
+                "16 cyber events in the window; records last verified 2027-01-01 11:50 UTC"
+              ],
+              [
+                "Incident history",
+                "Available (AEGIS public incident enrichment)"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "**Intelligence gaps.** Organization-specific exposure, asset criticality and patch status are not visible to ThreatWatch; a complete worldwide count of High/Critical vulnerabilities is not established; actor attribution is shown only where MITRE ATT&CK cites it; no fixed release is identified for BaaRai ARTEX and OpenSID."
+          },
+          {
+            "type": "p",
+            "text": "**Significant changes to previously reported issues.**"
+          },
+          {
+            "type": "table",
+            "columns": [
+              "Issue",
+              "Material development"
+            ],
+            "rows": [
+              [
+                "PaperCut NG/MF CVE-2026-94182",
+                "No significant new development established since December 31"
+              ],
+              [
+                "Broadcom VMware vCenter CVE-2026-149566",
+                "No significant new development established since December 31"
+              ],
+              [
+                "ShortPixel Image Optimizer CVE-2026-159389",
+                "No significant new development established since December 31"
+              ],
+              [
+                "Ubiquiti Inc Cloud Keys CVE-2026-162357",
+                "No significant new development established since December 31"
+              ],
+              [
+                "Vantiva SBG10 CVE-2026-162129",
+                "No significant new development established since December 31"
+              ],
+              [
+                "PaperCut NG, MF CVE-2026-160621",
+                "No significant new development established since December 30"
+              ],
+              [
+                "PaperCut NG, PaperCut MF CVE-2026-160620",
+                "No significant new development established since December 30"
+              ],
+              [
+                "PaperCut NG/MF CVE-2026-160618",
+                "No significant new development established since December 30"
+              ],
+              [
+                "PaperCut NG, MF CVE-2026-160617",
+                "No significant new development established since December 30"
+              ],
+              [
+                "PaperCut NG/MF CVE-2026-160616",
+                "No significant new development established since December 30"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Verification resources are listed under Primary Public References below. Each edition is reviewed and approved by an Aegis analyst before publication."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Halo Service Solutions HaloPSA vendor advisory",
+        "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+      },
+      {
+        "label": "CVE-2026-160777 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+      },
+      {
+        "label": "CVE-2026-162826 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826"
+      },
+      {
+        "label": "CVE-2026-162918 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162918"
+      },
+      {
+        "label": "CVE-2026-162808 NVD record",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162808"
+      },
+      {
+        "label": "CISA KEV catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "FIRST EPSS",
+        "url": "https://www.first.org/epss/"
+      }
+    ],
+    "footer": "Enterprise Cyber Threat Intelligence | 1 Jan 2027",
+    "reviewedBy": null,
+    "generatedAt": "2027-01-01T12:16:19Z",
+    "prioritized": [
+      "CVE-2026-160777",
+      "CVE-2026-162826",
+      "CVE-2026-162918",
+      "CVE-2026-162808"
+    ],
+    "pdf": "pdf/2027-01-01.pdf"
+  }
+}
