@@ -1,15 +1,25 @@
 {
   "record_type": "event",
-  "publication_status": "published",
+  "publication_status": "updated",
   "ai_generated": true,
   "published_at": "2026-12-28T11:49:00Z",
-  "last_verified": "2026-12-28T11:49:00Z",
-  "last_substantive_update": "2026-12-28T11:49:00Z",
+  "last_verified": "2027-01-01T23:50:00Z",
+  "last_substantive_update": "2027-01-01T23:50:00Z",
   "update_history": [
     {
       "date": "2026-12-28T11:49:00Z",
       "type": "published",
       "summary": "Published automatically after passing quality validation."
+    },
+    {
+      "date": "2027-01-01T23:50:00Z",
+      "type": "substantive",
+      "summary": "Added CISA's 31 December KEV listing of CVE-2026-160777 with a 3 January federal deadline, and Halo's report of exploitation of unpatched self-hosted instances."
+    },
+    {
+      "date": "2027-01-01T23:50:00Z",
+      "type": "trend",
+      "summary": "Trend changed from Stable to Escalating: exploitation of self-hosted instances reported and the flaw added to CISA's KEV catalog."
     }
   ],
   "threatwatch_cves": [],
@@ -31,8 +41,8 @@
   "priority": "HIGH",
   "evidence_status": "Confirmed",
   "event_date": "2026-12-27",
-  "trend": "Stable",
-  "summary": "A proof-of-concept exploit chain dubbed Halo2Shell for HaloPSA, a professional services automation and ticketing platform widely used by managed service providers, was published on GitHub at about 20:35 UTC on 27 December 2026. The chain lets an unauthenticated attacker go from an anonymous request to the ticket creation API to creating an administrator API key and running code on the Windows server as SYSTEM. The researcher rated it 9.8 out of 10 and demonstrated it against version 2.250.112; no CVE had been assigned. Halo took every hosted instance offline at 22:37 UTC while it patched the original flaw and further critical flaws, and reported all hosted instances patched and back online at 06:25 UTC on 28 December, with fix files uploaded for self-hosted customers. Halo says its firewall logs show no evidence of breach, and Huntress has not observed exploitation in its partners' environments. Self-hosted servers remain exposed until patched.",
+  "trend": "Escalating",
+  "summary": "A proof-of-concept exploit chain dubbed Halo2Shell for HaloPSA, a professional services automation and ticketing platform widely used by managed service providers, was published on GitHub at about 20:35 UTC on 27 December 2026. The chain lets an unauthenticated attacker go from an anonymous request to the ticket creation API to creating an administrator API key and running code on the Windows server as SYSTEM. The researcher rated it 9.8 out of 10 and demonstrated it against version 2.250.112; no CVE had been assigned. Halo took every hosted instance offline at 22:37 UTC while it patched the original flaw and further critical flaws, and reported all hosted instances patched and back online at 06:25 UTC on 28 December, with fix files uploaded for self-hosted customers. Halo says its firewall logs show no evidence of breach, and Huntress has not observed exploitation in its partners' environments. Self-hosted servers remain exposed until patched. On 31 December CISA added the flaw, now CVE-2026-160777, to its catalog of exploited vulnerabilities after Halo said attackers had exploited some unpatched self-hosted instances.",
   "impact_assessment": "Observed: a vendor-wide shutdown of a hosted MSP platform after a working unauthenticated exploit became public. Assessment: because MSPs use HaloPSA to manage many client environments, unpatched self-hosted servers are an attractive supply-chain entry point; the public exploit and the December wave of AI-assisted attacks make rapid exploitation of unpatched systems likely.",
   "priority_rationale": "HIGH: public, unauthenticated remote code execution exploit for an MSP platform that forced a global hosted-service shutdown; no confirmed exploitation yet.",
   "confirmed_facts": [
@@ -117,12 +127,27 @@
         2
       ],
       "attributed_to": "Huntress"
+    },
+    {
+      "text": "CISA added the Halo2Shell flaw, tracked as CVE-2026-160777, to its Known Exploited Vulnerabilities catalog on 31 December 2026 and ordered federal agencies to patch by 3 January 2027.",
+      "sources": [
+        4
+      ],
+      "attributed_to": "CISA (as reported by The Hacker News)"
+    },
+    {
+      "text": "Attackers exploited the flaw on some unpatched self-hosted HaloPSA instances; fixed versions are 2.250.115 (stable) and 2.264.9 (beta), and self-hosted customers should take instances offline and update. Widespread scanning with agentic offensive frameworks such as ARTEX has been observed.",
+      "sources": [
+        4
+      ],
+      "attributed_to": "Halo Service Solutions (as reported by The Hacker News)"
     }
   ],
   "unknowns": [
     "Full range of affected versions",
     "Number of internet-exposed self-hosted HaloPSA servers",
-    "Whether any server was compromised before patching"
+    "Whether any server was compromised before patching",
+    "How many self-hosted HaloPSA servers were compromised before patching"
   ],
   "reassessment_triggers": [
     "Confirmed exploitation in the wild",
@@ -169,6 +194,15 @@
       "url": "https://nvdium.com/en/articles/318671882",
       "type": "news",
       "accessed": "2026-12-28",
+      "region": "Global"
+    },
+    {
+      "publisher": "The Hacker News",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "published": "2027-01-01",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "type": "news",
+      "accessed": "2027-01-01",
       "region": "Global"
     }
   ],
