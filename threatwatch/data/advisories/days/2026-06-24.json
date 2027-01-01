@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-06-24",
-  "count": 467,
+  "count": 483,
   "items": [
     {
       "id": "ALSA-2026:28999",
@@ -840,7 +840,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: batman-adv: v: stop OGMv2 on disabled interface When a batadv_hard_iface is disabled, its mesh_iface pointer is set to NULL. However, batadv_v_ogm_send…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-12-24T03:27:56Z",
+      "updated": "2026-12-31T09:01:02Z",
       "cves": [
         "CVE-2026-52913"
       ],
@@ -1596,7 +1596,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: crypto: jitterentropy - replace long-held spinlock with mutex jent_kcapi_random() serializes the shared jitterentropy state, but it currently holds a s…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T08:16:00Z",
-      "updated": "2026-12-22T06:38:09Z",
+      "updated": "2026-12-31T09:01:08Z",
       "cves": [
         "CVE-2026-52936"
       ],
@@ -1624,6 +1624,42 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52937",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: tap: fix stack info leak in tap_ioctl() SIOCGIFHWADDR In the SIOCGIFHWADDR path, tap_ioctl() copies 16 bytes of an uninitialised on-stack struct sockad…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T08:16:00Z",
+      "updated": "2026-12-31T09:01:08Z",
+      "cves": [
+        "CVE-2026-52937"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-52938",
@@ -6788,7 +6824,7 @@
       "vendor": "Ubuntu",
       "title": "In the Linux kernel, the following vulnerability has been resolved: fs/fcntl: fix SOFTIRQ-unsafe lock order in fasync signaling A SOFTIRQ-safe to SOFTIRQ-unsafe lock order deadlock can occur in send_sigio() and send_sig…",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:11Z",
+      "updated": "2026-12-31T09:01:10Z",
       "cves": [
         "CVE-2026-52946"
       ],
@@ -7054,6 +7090,42 @@
         }
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52956",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() In __ceph_x_decrypt(), a part of the buffer p is interpreted as a ceph_x_encrypt_head…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:12Z",
+      "cves": [
+        "CVE-2026-52956"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-52957",
@@ -7443,7 +7515,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: KVM: s390: pci: fix GAIT table indexing due to double-scaling pointer arithmetic kvm_s390_pci_aif_enable(), kvm_s390_pci_aif_disable(), and aen_host_fo…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:16Z",
+      "updated": "2026-12-31T09:01:14Z",
       "cves": [
         "CVE-2026-52968"
       ],
@@ -7586,7 +7658,7 @@
       "vendor": "Ubuntu",
       "title": "In the Linux kernel, the following vulnerability has been resolved: crypto: af_alg - Cap AEAD AD length to 0x80000000 In order to prevent arithmetic overflows when checking the TX buffer size, cap the associated data le…",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:17Z",
+      "updated": "2026-12-31T09:01:15Z",
       "cves": [
         "CVE-2026-52972"
       ],
@@ -7680,7 +7752,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bonding: 3ad: implement proper RCU rules for port->aggregator syzbot found a data-race in bond_3ad_get_active_agg_info / bond_3ad_state_machine_handler…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:18Z",
+      "updated": "2026-12-31T09:01:16Z",
       "cves": [
         "CVE-2026-52975"
       ],
@@ -7896,7 +7968,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: neigh: let neigh_xmit take skb ownership neigh_xmit always releases the skb, except when no neighbour table is found. But even the first added user of …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:19Z",
+      "updated": "2026-12-31T09:01:17Z",
       "cves": [
         "CVE-2026-52981"
       ],
@@ -8220,7 +8292,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: fsnotify: fix inode reference leak in fsnotify_recalc_mask() fsnotify_recalc_mask() fails to handle the return value of __fsnotify_recalc_mask(), which…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:21Z",
+      "updated": "2026-12-31T09:01:19Z",
       "cves": [
         "CVE-2026-52990"
       ],
@@ -8248,6 +8320,42 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-52991",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: sched/psi: fix race between file release and pressure write A potential race condition exists between pressure write and cgroup file release regarding …",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:19Z",
+      "cves": [
+        "CVE-2026-52991"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-52992",
@@ -8538,6 +8646,42 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-53000",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nat: use kfree_rcu to release ops Florian Westphal says: \"Historically this is not an issue, even for normal base hooks: the data path doesn…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:21Z",
+      "cves": [
+        "CVE-2026-53000"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
       "id": "UBUNTU-CVE-2026-53001",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -8680,6 +8824,42 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53005",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: af_unix: Drop all SCM attributes for SOCKMAP. SOCKMAP can hide inflight fd from AF_UNIX GC. When a socket in SOCKMAP receives skb with inflight fd, sk_…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:22Z",
+      "cves": [
+        "CVE-2026-53005"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1069.74~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1073.82~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1071.78~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53006",
@@ -8976,7 +9156,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: erofs: unify lcn as u64 for 32-bit platforms As sashiko reported [1], `lcn` was typed as `unsigned long` (or `unsigned int` sometimes), which is only 3…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:27Z",
+      "updated": "2026-12-31T09:01:24Z",
       "cves": [
         "CVE-2026-53015"
       ],
@@ -9040,6 +9220,78 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53017",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: f2fs: fix data loss caused by incorrect use of nat_entry flag Data loss can occur when fsync is performed on a newly created file (before any checkpoin…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:25Z",
+      "cves": [
+        "CVE-2026-53017"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53018",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: f2fs: avoid reading already updated pages during GC We found the following issue during fuzz testing: page: refcount:3 mapcount:0 mapping:00000000b6e89…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:25Z",
+      "cves": [
+        "CVE-2026-53018"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53019",
@@ -9220,6 +9472,78 @@
         }
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53024",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: greybus: raw: fix use-after-free if write is called after disconnect If a user writes to the chardev after disconnect has been called, the kernel panic…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:26Z",
+      "cves": [
+        "CVE-2026-53024"
+      ],
+      "sev": "HIGH",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53025",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: greybus: raw: fix use-after-free on cdev close This addresses a use-after-free bug when a raw bundle is disconnected but its chardev is still opened by…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:27Z",
+      "cves": [
+        "CVE-2026-53025"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53026",
@@ -9480,7 +9804,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf, sockmap: Take state lock for af_unix iter When a BPF iterator program updates a sockmap, there is a race condition in unix_stream_bpf_update_proto…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:30Z",
+      "updated": "2026-12-31T09:01:28Z",
       "cves": [
         "CVE-2026-53033"
       ],
@@ -9516,7 +9840,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf, sockmap: Fix af_unix null-ptr-deref in proto update unix_stream_connect() sets sk_state (`WRITE_ONCE(sk->sk_state, TCP_ESTABLISHED)`) _before_ it …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:30Z",
+      "updated": "2026-12-31T09:01:28Z",
       "cves": [
         "CVE-2026-53034"
       ],
@@ -9552,7 +9876,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf, sockmap: Fix af_unix iter deadlock bpf_iter_unix_seq_show() may deadlock when lock_sock_fast() takes the fast path and the iter prog attempts to u…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:31Z",
+      "updated": "2026-12-31T09:01:28Z",
       "cves": [
         "CVE-2026-53035"
       ],
@@ -10158,6 +10482,42 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-53053",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: iommu/amd: Fix clone_alias() to use the original device's devid Currently clone_alias() assumes first argument (pdev) is always the original device poi…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:32Z",
+      "cves": [
+        "CVE-2026-53053"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
       "id": "UBUNTU-CVE-2026-53054",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -10236,7 +10596,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/msm/dpu: fix mismatch between power and frequency During DPU runtime suspend, calling dev_pm_opp_set_rate(dev, 0) drops the MMCX rail to MIN_SVS wh…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:36Z",
+      "updated": "2026-12-31T09:01:33Z",
       "cves": [
         "CVE-2026-53056"
       ],
@@ -10488,7 +10848,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: dm cache: fix write hang in passthrough mode The invalidate_remove() function has incomplete logic for handling write hit bios after cache invalidation…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:37Z",
+      "updated": "2026-12-31T09:01:35Z",
       "cves": [
         "CVE-2026-53063"
       ],
@@ -10596,7 +10956,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: drm/sun4i: backend: fix error pointer dereference The function drm_atomic_get_plane_state() can return an error pointer and is not checked for it. Add …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:38Z",
+      "updated": "2026-12-31T09:01:35Z",
       "cves": [
         "CVE-2026-53066"
       ],
@@ -10732,6 +11092,42 @@
         }
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53070",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: sctp: disable BH before calling udp_tunnel_xmit_skb() udp_tunnel_xmit_skb() / udp_tunnel6_xmit_skb() are expected to run with BH disabled. After commit…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:36Z",
+      "cves": [
+        "CVE-2026-53070"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1069.74~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1073.82~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1071.78~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53071",
@@ -10920,7 +11316,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix OOB in pcpu_init_value An out-of-bounds read occurs when copying element from a BPF_MAP_TYPE_CGROUP_STORAGE map to another pcpu map with the s…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:40Z",
+      "updated": "2026-12-31T09:01:37Z",
       "cves": [
         "CVE-2026-53076"
       ],
@@ -11100,7 +11496,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Fix RCU stall in bpf_fd_array_map_clear() Add a missing cond_resched() in bpf_fd_array_map_clear() loop. For PROG_ARRAY maps with many entries thi…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:42Z",
+      "updated": "2026-12-31T09:01:39Z",
       "cves": [
         "CVE-2026-53083"
       ],
@@ -11344,6 +11740,42 @@
         }
       ],
       "seen": "2026-12-19"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53091",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: net: pull headers in qdisc_pkt_len_segs_init() Most ndo_start_xmit() methods expects headers of gso packets to be already in skb->head. net/core/tso.c …",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:40Z",
+      "cves": [
+        "CVE-2026-53091"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53092",
@@ -11784,7 +12216,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: Do not allow deleting local storage in NMI Currently, local storage may deadlock when deferring freeing selem or local storage through kfree_rcu()…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:47Z",
+      "updated": "2026-12-31T09:01:43Z",
       "cves": [
         "CVE-2026-53106"
       ],
@@ -11820,7 +12252,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: wifi: libertas: don't kill URBs in interrupt context Serialization for the TX path was enforced by calling usb_kill_urb()/usb_kill_anchored_urbs(), to …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:47Z",
+      "updated": "2026-12-31T09:01:44Z",
       "cves": [
         "CVE-2026-53107"
       ],
@@ -11848,6 +12280,42 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53108",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: powerpc/64s: Fix unmap race with PMD migration entries The following race is possible with migration swap entries or device-private THP entries. e.g. w…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:44Z",
+      "cves": [
+        "CVE-2026-53108"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53110",
@@ -11892,7 +12360,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bpf: test_run: Fix the null pointer dereference issue in bpf_lwt_xmit_push_encap The bpf_lwt_xmit_push_encap helper needs to access skb_dst(skb)->dev t…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:48Z",
+      "updated": "2026-12-31T09:01:44Z",
       "cves": [
         "CVE-2026-53111"
       ],
@@ -12036,7 +12504,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bus: fsl-mc: use generic driver_override infrastructure When a driver is probed through __driver_attach(), the bus' match() callback is called without …",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:49Z",
+      "updated": "2026-12-31T09:01:45Z",
       "cves": [
         "CVE-2026-53115"
       ],
@@ -12108,7 +12576,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: s390/cio: use generic driver_override infrastructure When a driver is probed through __driver_attach(), the bus' match() callback is called without the…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:49Z",
+      "updated": "2026-12-31T09:01:46Z",
       "cves": [
         "CVE-2026-53117"
       ],
@@ -12174,6 +12642,42 @@
       "seen": "2026-12-19"
     },
     {
+      "id": "UBUNTU-CVE-2026-53120",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: PCI: use generic driver_override infrastructure When a driver is probed through __driver_attach(), the bus' match() callback is called without the devi…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:46Z",
+      "cves": [
+        "CVE-2026-53120"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
       "id": "UBUNTU-CVE-2026-53121",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
@@ -12216,7 +12720,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: btrfs: fix deadlock between reflink and transaction commit when using flushoncommit When using the flushoncommit mount option, we can have a deadlock b…",
       "url": "https://ubuntu.com/security/notices/USN-8566-1",
       "released": "2026-06-24T17:17:00Z",
-      "updated": "2026-12-22T06:38:50Z",
+      "updated": "2026-12-31T09:01:47Z",
       "cves": [
         "CVE-2026-53122"
       ],
@@ -12460,6 +12964,42 @@
         }
       ],
       "seen": "2026-12-29"
+    },
+    {
+      "id": "UBUNTU-CVE-2026-53129",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: fs/mbcache: cancel shrink work before destroying the cache mb_cache_destroy() calls shrinker_free() and then frees all cache entries and the cache itse…",
+      "url": "https://ubuntu.com/security/notices/USN-8566-1",
+      "released": "2026-06-24T17:17:00Z",
+      "updated": "2026-12-31T09:01:48Z",
+      "cves": [
+        "CVE-2026-53129"
+      ],
+      "sev": "LOW",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1070.76~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1074.83~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde-6.8 6.8.0-1072.79~22.04.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "UBUNTU-CVE-2026-53130",
@@ -13091,6 +13631,28 @@
       ],
       "reviewed": true,
       "seen": "2026-12-15"
+    },
+    {
+      "id": "DRUPAL-CONTRIB-2026-062",
+      "src": "drupal",
+      "vendor": "Drupal",
+      "title": "Geolocation modules adds a field to store coordinates and provides supporting plumbing for views and other modules. One of the provided views filters does not sufficiently sanitize values if exposed to user input result…",
+      "url": "https://www.drupal.org/sa-contrib-2026-062",
+      "released": "2026-06-24T18:46:12Z",
+      "updated": "2026-12-30T22:57:42Z",
+      "cves": [
+        "CVE-2026-13242"
+      ],
+      "products": [
+        "Packagist: drupal/geolocation"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in drupal/geolocation 3.15.0",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
     },
     {
       "id": "RHSA-2026:29210",

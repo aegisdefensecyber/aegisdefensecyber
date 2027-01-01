@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-02-14",
-  "count": 139,
+  "count": 140,
   "items": [
     {
       "id": "openSUSE-SU-2026:10201-1",
@@ -557,7 +557,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: rxrpc: Fix data-race warning and potential load/store tearing Fix the following: BUG: KCSAN: data-race in rxrpc_peer_keepalive_worker / rxrpc_send_data…",
       "url": "https://ubuntu.com/security/notices/USN-8570-1",
       "released": "2026-02-14T15:16:00Z",
-      "updated": "2026-12-22T06:31:10Z",
+      "updated": "2026-12-31T08:54:42Z",
       "cves": [
         "CVE-2026-23118"
       ],
@@ -845,7 +845,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: netdevsim: fix a race issue related to the operation on bpf_bound_progs list The netdevsim driver lacks a protection mechanism for operations on the bp…",
       "url": "https://ubuntu.com/security/notices/USN-8278-1",
       "released": "2026-02-14T15:16:00Z",
-      "updated": "2026-12-22T06:31:11Z",
+      "updated": "2026-12-31T08:54:43Z",
       "cves": [
         "CVE-2026-23126"
       ],
@@ -1155,7 +1155,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: iommu/sva: invalidate stale IOTLB entries for kernel address space Introduce a new IOMMU interface to flush IOTLB paging cache entries for the CPU kern…",
       "url": "https://ubuntu.com/security/notices/USN-8781-1",
       "released": "2026-02-14T16:15:00Z",
-      "updated": "2026-12-22T06:30:03Z",
+      "updated": "2026-12-31T08:53:38Z",
       "cves": [
         "CVE-2025-71202"
       ],
@@ -1333,7 +1333,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: of: unittest: Fix memory leak in unittest_data_add() In unittest_data_add(), if of_resolve_phandles() fails, the allocated unittest_data is not freed, …",
       "url": "https://ubuntu.com/security/notices/USN-8570-1",
       "released": "2026-02-14T16:15:00Z",
-      "updated": "2026-12-24T03:23:25Z",
+      "updated": "2026-12-31T08:54:45Z",
       "cves": [
         "CVE-2026-23137"
       ],
@@ -1369,7 +1369,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: tracing: Add recursion protection in kernel stack trace recording A bug was reported about an infinite recursion caused by tracing the rcu events with …",
       "url": "https://ubuntu.com/security/notices/USN-8570-1",
       "released": "2026-02-14T16:15:00Z",
-      "updated": "2026-12-22T06:31:14Z",
+      "updated": "2026-12-31T08:54:45Z",
       "cves": [
         "CVE-2026-23138"
       ],
@@ -1915,7 +1915,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: net: fix segmentation of forwarding fraglist GRO This patch enhances GSO segment handling by properly checking the SKB_GSO_DODGY flag for frag_list GSO…",
       "url": "https://ubuntu.com/security/notices/USN-8570-1",
       "released": "2026-02-14T16:15:00Z",
-      "updated": "2026-12-22T06:31:17Z",
+      "updated": "2026-12-31T08:54:48Z",
       "cves": [
         "CVE-2026-23154"
       ],
@@ -2512,7 +2512,7 @@
       "title": "In the Linux kernel, the following vulnerability has been resolved: bonding: fix use-after-free due to enslave fail after slave array update Fix a use-after-free which happens due to enslave failure after the new slave …",
       "url": "https://ubuntu.com/security/notices/USN-8570-1",
       "released": "2026-02-14T16:15:00Z",
-      "updated": "2026-12-22T06:31:20Z",
+      "updated": "2026-12-31T08:54:52Z",
       "cves": [
         "CVE-2026-23171"
       ],
@@ -3964,13 +3964,49 @@
       "seen": "2026-12-18"
     },
     {
+      "id": "UBUNTU-CVE-2026-23207",
+      "src": "osv_ubuntu",
+      "vendor": "Ubuntu",
+      "title": "In the Linux kernel, the following vulnerability has been resolved: spi: tegra210-quad: Protect curr_xfer check in IRQ handler Now that all other accesses to curr_xfer are done under the lock, protect the curr_xfer NULL…",
+      "url": "https://ubuntu.com/security/notices/USN-8100-1",
+      "released": "2026-02-14T17:15:00Z",
+      "updated": "2026-12-31T08:54:58Z",
+      "cves": [
+        "CVE-2026-23207"
+      ],
+      "sev": "MEDIUM",
+      "products": [
+        "Ubuntu: linux",
+        "Ubuntu: linux-allwinner-5.19",
+        "Ubuntu: linux-aws",
+        "Ubuntu: linux-aws-5.0",
+        "Ubuntu: linux-aws-5.11",
+        "Ubuntu: linux-aws-5.13"
+      ],
+      "fix": [
+        {
+          "t": "Fixed in linux-aws-6.8 6.8.0-1061.64~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-6.8 6.8.0-1063.71~22.04.1",
+          "u": null
+        },
+        {
+          "t": "Fixed in linux-azure-fde 5.15.0-1109.118.1",
+          "u": null
+        }
+      ],
+      "seen": "2027-01-01"
+    },
+    {
       "id": "UBUNTU-CVE-2026-23208",
       "src": "osv_ubuntu",
       "vendor": "Ubuntu",
       "title": "In the Linux kernel, the following vulnerability has been resolved: ALSA: usb-audio: Prevent excessive number of frames In this case, the user constructed the parameters with maxpacksize 40 for rate 22050 / pps 1000, an…",
       "url": "https://ubuntu.com/security/notices/USN-8781-1",
       "released": "2026-02-14T17:15:00Z",
-      "updated": "2026-12-24T03:23:34Z",
+      "updated": "2026-12-31T08:54:58Z",
       "cves": [
         "CVE-2026-23208"
       ],
