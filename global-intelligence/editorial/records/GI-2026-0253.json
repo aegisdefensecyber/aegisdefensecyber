@@ -1,0 +1,99 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "id": "GI-2026-0253",
+  "published_at": "2027-01-01T14:26:24Z",
+  "last_verified": "2027-01-01T14:26:24Z",
+  "last_substantive_update": "2027-01-01T14:26:24Z",
+  "update_history": [
+    {
+      "date": "2027-01-01T14:26:24Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "secondary_categories": [],
+  "international_perspectives": [],
+  "related_records": [],
+  "title": "Foxit says attackers exploited a cross-tenant flaw in its Admin Console to steal customer Microsoft Entra integration credentials, then used them to sign in to customer tenants",
+  "location": "Foxit Admin Console (global)",
+  "regions": [
+    "Global"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "priority": "HIGH",
+  "evidence_status": "Reported",
+  "event_date": "2026-12-29",
+  "trend": "Escalating",
+  "summary": "PDF software maker Foxit says attackers exploited a cross-tenant authorisation vulnerability in its Foxit Admin Console and accessed customer integration settings and credentials, including client secrets used for Foxit single sign-on and directory sync with Microsoft Entra ID. According to The Hacker News, Foxit traced the first related activity to 24 November, detected unusual activity on 29 December, blocked known attacker addresses and began notifying customers on 31 December, and issued a hotfix that does not revoke credentials already taken. Security firm Huntress reported one address signing in to Foxit apps in 100 customer tenants within 16 minutes on 31 December, then testing tokens for Azure services.",
+  "impact_assessment": "Observed: a SaaS vendor's stolen app secrets were used for mass sign-ins to customer Microsoft tenants, the same pattern seen in the Ivanti cloud ITSM breach in December. Assessment: any organisation that connected Foxit to Entra ID should treat the Foxit app secret as compromised, revoke it and review sign-in logs; depending on the permissions granted, attackers may reach mail, storage or key vaults. Further SaaS-to-tenant credential theft campaigns are likely.",
+  "priority_rationale": "HIGH: confirmed use of stolen credentials against many customer cloud tenants; single news source so far.",
+  "confirmed_facts": [],
+  "reported_claims": [
+    {
+      "text": "Attackers exploited a cross-tenant authorisation vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Foxit's advisory"
+    },
+    {
+      "text": "First related activity dates to 24 November 2026; unusual Admin Console activity was detected on 29 December; on 31 December Foxit blocked known attacker IPs and began notifying customers.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Foxit"
+    },
+    {
+      "text": "Foxit released an emergency hotfix that does not revoke existing credentials, and told customers to revoke Foxit app client secrets, pause directory sync and preserve audit logs.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Foxit"
+    },
+    {
+      "text": "On 31 December one IP address signed in with client secrets to Foxit apps in 100 tenants within 16 minutes (591 sign-ins), then tested tokens for Microsoft Graph, Azure Resource Manager, Key Vault, Storage and Exchange Online.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Huntress"
+    },
+    {
+      "text": "Huntress observed 400 attempts and 237 successful logins across the environments it monitors.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Huntress"
+    }
+  ],
+  "unknowns": [
+    "How many Foxit customers are affected",
+    "Who is behind the attack",
+    "What data was accessed in customer tenants"
+  ],
+  "reassessment_triggers": [
+    "Confirmed data theft from customer tenants",
+    "Attribution to a known threat actor",
+    "A CISA or Microsoft advisory"
+  ],
+  "monitoring_actions": [
+    "Advise clients using Foxit SSO or directory sync to revoke the Foxit Entra app secret and review sign-ins",
+    "Track Foxit's advisory updates"
+  ],
+  "sources": [
+    {
+      "publisher": "The Hacker News",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "published": "2027-01-01",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "type": "news",
+      "accessed": "2027-01-01",
+      "region": "Global"
+    }
+  ]
+}

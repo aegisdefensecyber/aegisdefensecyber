@@ -1,0 +1,115 @@
+{
+  "record_type": "event",
+  "publication_status": "verification_pending",
+  "ai_generated": true,
+  "id": "GI-2026-0254",
+  "published_at": "2027-01-01T14:26:24Z",
+  "last_verified": "2027-01-01T14:26:24Z",
+  "last_substantive_update": "2027-01-01T14:26:24Z",
+  "update_history": [
+    {
+      "date": "2027-01-01T14:26:24Z",
+      "type": "published",
+      "summary": "Draft created by the AI source scan"
+    }
+  ],
+  "threatwatch_cves": [],
+  "secondary_categories": [],
+  "international_perspectives": [],
+  "related_records": [],
+  "title": "Zapier says an intruder used a staff account to query customer records and Zap configurations for four months, and tells customers to treat secrets in Zap steps as exposed",
+  "location": "Zapier (global)",
+  "regions": [
+    "Global"
+  ],
+  "countries": [
+    "United States"
+  ],
+  "primary_category": "Cybersecurity",
+  "priority": "MODERATE",
+  "evidence_status": "Confirmed",
+  "event_date": "2026-12-31",
+  "trend": "Stable",
+  "summary": "Automation platform Zapier disclosed on 31 December 2026 that an unauthorised third party used a Zapier team member's account to access Looker, its internal analytics tool, and queried customer records and Zap configuration data between 30 March and 27 July 2026. The data queried included customer names, email addresses, hashed passwords and some support ticket content. Zapier says credentials stored in standard App Connections show no sign of exposure, but credentials typed directly into Webhooks or Code steps or into URLs should be treated as exposed; it has released a credential clean-up tool and enforced SSO and MFA on internal analytics tools.",
+  "impact_assessment": "Observed: a long-running, undetected intrusion via an employee account into a data warehouse holding customer workflow configurations. Assessment: API keys and tokens embedded in Zaps may give attackers access to downstream business systems; organisations using Zapier should rotate any secrets placed in Zap steps and review third-party logs for misuse since March.",
+  "priority_rationale": "MODERATE: broad customer exposure and possible downstream credential abuse, but no confirmed misuse reported.",
+  "confirmed_facts": [
+    {
+      "text": "An unauthorised third party used a Zapier team member's account to access the internal analytics tool Looker and queried customer records and Zap configuration data between 30 March and 27 July 2026.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "The data queried included customer names, email addresses, hashed passwords and a subset of support ticket content; Zapier is still determining the scope.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Zapier says it has no evidence that App Connections credentials were affected, but credentials entered directly into Zap steps such as Webhooks, Code by Zapier or URLs should be treated as exposed.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "Zapier released a credential clean-up tool and enforced SSO and MFA on its internal analytics tools.",
+      "sources": [
+        0,
+        1
+      ]
+    }
+  ],
+  "reported_claims": [
+    {
+      "text": "How the employee account was compromised has not been disclosed, and the number of affected users is not known.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News"
+    },
+    {
+      "text": "The attacker did not access payloads processed during Zap execution and did not log in to customer accounts.",
+      "sources": [
+        0
+      ],
+      "attributed_to": "The Hacker News, citing Zapier"
+    }
+  ],
+  "unknowns": [
+    "How the staff account was compromised",
+    "How many customers are affected",
+    "Whether exposed credentials have been used"
+  ],
+  "reassessment_triggers": [
+    "Reports of downstream compromises using secrets taken from Zaps",
+    "A larger scope from Zapier's investigation"
+  ],
+  "monitoring_actions": [
+    "Advise clients using Zapier to rotate secrets embedded in Zap steps",
+    "Track Zapier's security bulletin"
+  ],
+  "sources": [
+    {
+      "publisher": "The Hacker News",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "published": "2027-01-01",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "type": "news",
+      "accessed": "2027-01-01",
+      "region": "Global"
+    },
+    {
+      "publisher": "GBHackers",
+      "title": "Zapier Suffers Data Breach, Warns of Potential Exposure of Sensitive Credentials",
+      "published": "2027-01-01",
+      "url": "https://gbhackers.com/zapier-data-breach/",
+      "type": "news",
+      "accessed": "2027-01-01",
+      "region": "Global"
+    }
+  ]
+}
