@@ -93,10 +93,17 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(set(rep["prioritized"]), {"CVE-2099-0001", "CVE-2099-0002", "CVE-2099-0003"})
         s1 = self.text(rep, "summary")
         self.assertIn("Overall assessment: Critical", s1)
-        self.assertIn("Authorize an emergency response", s1)
-        self.assertIn("Require evidence of closure", s1)
-        self.assertIn("1,790", s1)
-        self.assertIn("New zero-day / in-the-wild reports", s1)
+        # Recommended decisions and key metrics sit at the bottom (end of the last section), not in the summary.
+        self.assertNotIn("Decision (recommended)", s1)
+        self.assertNotIn("New zero-day / in-the-wild reports", s1)
+        last = rep["sections"][-1]["blocks"]
+        self.assertEqual(last[-2]["columns"], ["Decision (recommended)", "Executive implication"])
+        self.assertEqual(last[-1]["columns"], ["Metric", "Assessment"])
+        s6 = self.text(rep, "confidence")
+        self.assertIn("Authorize an emergency response", s6)
+        self.assertIn("Require evidence of closure", s6)
+        self.assertIn("1,790", s6)
+        self.assertIn("New zero-day / in-the-wild reports", s6)
         self.assertIn("No new or updated cyber events", s1)      # no Global Intelligence data in this fixture
         s3 = self.text(rep, "vulnerability")
         self.assertIn("OS command injection (CVSS 9.8)", s3)
@@ -233,7 +240,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(R.validate_report(rep), [])
         self.assertIn("No CVE met ThreatWatch prioritization criteria", self.text(rep, "summary"))
         self.assertIn("No new CISA KEV additions were verified", self.text(rep, "vulnerability"))
-        self.assertIn("Continue routine patching", self.text(rep, "summary"))
+        self.assertIn("Continue routine patching", self.text(rep, "confidence"))
 
     def test_monthly_summary(self):
         doc = {"month": "2026-11", "complete": False, "metrics": [{"id": "vendors", "value": 1}, {"id": "ransomware", "value": 1},

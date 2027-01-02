@@ -675,6 +675,9 @@ def compose(brief: dict, catalog: Catalog, track: dict, editorial: dict | None, 
         blocks = ed_secs.get(sid) or gen[sid]
         sections.append({"id": sid, "num": num, "title": title, "source": "editorial" if ed_secs.get(sid) else "generated",
                          "blocks": blocks})
+    # Recommended decisions and the key metrics table sit at the bottom of the document (end of the last section).
+    sections[-1]["blocks"] = list(sections[-1]["blocks"]) + _decisions_metrics(
+        brief, items, top, tracked, catalog, w_start, w_end)
     refs = ed.get("references") or _references(top, brief)
     sources_used = ["CISA KEV", "NVD", "FIRST EPSS", "Google Project Zero", "ENISA EUVD", "Metasploit", "Exploit-DB",
                     "PoC-in-GitHub", "MITRE ATT&CK", "AEGIS Global Intelligence"]
@@ -1304,6 +1307,15 @@ def _exec_summary(brief, items, top, tracked, catalog, events, w_start, w_end) -
     else:
         out.append(_p("**Global picture.** No new or updated cyber events were recorded by AEGIS Global Intelligence "
                       "in the reporting window."))
+    impact = "high" if level in ("Critical", "Elevated") else "limited"
+    out.append(_p(f"**Bottom line:** potential impact is {impact}, but organization-specific exposure and financial "
+                  "loss cannot be established from public sources. Do not equate a CVSS score with confirmed "
+                  "exploitation."))
+    return out
+
+
+def _decisions_metrics(brief, items, top, tracked, catalog, w_start, w_end) -> list[dict]:
+    """Recommended decisions and key metrics, placed at the bottom of the assessment (since 2 Jan 2027)."""
     rows = []
     emerg = [i for i in top if i.priority == "Emergency"]
     urgent = [i for i in top if i.priority == "Urgent"]
@@ -1333,13 +1345,9 @@ def _exec_summary(brief, items, top, tracked, catalog, events, w_start, w_end) -
                      "maintenance windows."])
     rows.append(["Require evidence of closure",
                  "Ask for asset coverage, verified fixes, compensating controls and a review for prior compromise."])
-    out.append(_table(["Decision (recommended)", "Executive implication"], rows))
-    out.append(old[1])  # key metrics table
-    impact = "high" if level in ("Critical", "Elevated") else "limited"
-    out.append(_p(f"**Bottom line:** potential impact is {impact}, but organization-specific exposure and financial "
-                  "loss cannot be established from public sources. Do not equate a CVSS score with confirmed "
-                  "exploitation."))
-    return out
+    metrics = _summary(brief, items, top, tracked, catalog, w_start, w_end)[1]  # key metrics table
+    return [_p("**Recommended decisions and key metrics**"),
+            _table(["Decision (recommended)", "Executive implication"], rows), metrics]
 
 
 def _landscape(top: list[Item], events: list[dict], catalog: Catalog) -> list[dict]:
